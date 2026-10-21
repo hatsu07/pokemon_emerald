@@ -1,3 +1,16 @@
+#if defined(B6386_TV_GETPLAYERIDASU32)
+typedef unsigned char B6386_u8;
+typedef signed char B6386_s8;
+typedef unsigned short B6386_u16;
+typedef signed short B6386_s16;
+typedef unsigned int B6386_u32;
+typedef signed int B6386_s32;
+
+#ifdef B6386_TV_GETPLAYERIDASU32
+extern B6386_u8 *gSaveBlock2Ptr;
+B6386_u32 GetPlayerIDAsU32(void){B6386_u8 *p=gSaveBlock2Ptr;return ((B6386_u32)p[13]<<24)|((B6386_u32)p[12]<<16)|((B6386_u32)p[11]<<8)|p[10];}
+#endif
+#else
 #if defined(B6371_TV_ALERTTVTHATPLAYERPLAYEDSLOTMACHINE)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -40,3 +53,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* B6366 ROM-exact matching-C slices */
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6386 ROM-exact matching-C slices */

@@ -3021,44 +3021,9 @@ _0811C092:
 	bx r1
 	thumb_func_end MoveWordSelectCursor
 
-	thumb_func_start GetWordIndexToReplace
-GetWordIndexToReplace:
-	ldr r0, _0811C0B4
-	ldr r0, [r0]
-	movs r2, #6
-	ldrsb r2, [r0, r2]
-	ldrb r1, [r0, #2]
-	muls r1, r2, r1
-	ldrb r0, [r0, #5]
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	adds r0, r0, r1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bx lr
-	.align 2, 0
-_0811C0B4: .4byte sEasyChatScreen
-	thumb_func_end GetWordIndexToReplace
+	.section .text.b6386_after_getwordindextoreplace, "ax", %progbits
 
-	thumb_func_start GetSelectedGroupIndex
-GetSelectedGroupIndex:
-	ldr r0, _0811C0D4
-	ldr r2, [r0]
-	movs r0, #0xb
-	ldrsb r0, [r2, r0]
-	ldrb r1, [r2, #0xc]
-	adds r0, r0, r1
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	movs r0, #0xa
-	ldrsb r0, [r2, r0]
-	adds r0, r0, r1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bx lr
-	.align 2, 0
-_0811C0D4: .4byte sEasyChatScreen
-	thumb_func_end GetSelectedGroupIndex
+	.section .text.b6386_after_getselectedgroupindex, "ax", %progbits
 
 	thumb_func_start GetFooterIndex
 GetFooterIndex:
@@ -8874,23 +8839,7 @@ _0811ECFA:
 _0811ED00: .4byte sScreenControl
 	thumb_func_end UpdateModeWindowAnim
 
-	thumb_func_start IsModeWindowAnimActive
-IsModeWindowAnimActive:
-	ldr r0, _0811ED1C
-	ldr r0, [r0]
-	movs r1, #0xba
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	adds r0, #0x3f
-	ldrb r1, [r0]
-	lsrs r1, r1, #4
-	movs r0, #1
-	bics r0, r1
-	bx lr
-	.align 2, 0
-_0811ED1C: .4byte sScreenControl
-	thumb_func_end IsModeWindowAnimActive
+	.section .text.b6386_after_ismodewindowanimactive, "ax", %progbits
 
 	thumb_func_start CreateScrollIndicatorSprites
 CreateScrollIndicatorSprites:

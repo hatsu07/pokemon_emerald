@@ -1695,25 +1695,7 @@ _080E3038: .4byte gPlttBufferFaded
 _080E303C: .4byte gPlttBufferUnfaded
 	thumb_func_end RestoreButtonColor
 
-	thumb_func_start StartButtonFlash
-StartButtonFlash:
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	movs r3, #0
-	strh r1, [r0, #8]
-	strh r2, [r0, #0xa]
-	movs r1, #1
-	strh r1, [r0, #0xc]
-	movs r2, #4
-	strh r2, [r0, #0xe]
-	movs r1, #2
-	strh r1, [r0, #0x10]
-	strh r3, [r0, #0x12]
-	strh r2, [r0, #0x14]
-	bx lr
-	thumb_func_end StartButtonFlash
+	.section .text.b6386_after_startbuttonflash, "ax", %progbits
 
 	thumb_func_start NamingScreen_SpriteCB_Cursor
 NamingScreen_SpriteCB_Cursor:

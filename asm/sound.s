@@ -145,22 +145,7 @@ _080A27C8: .4byte sSoundWork4
 
 	.section .text.sound_after_getcurrentmapmusic, "ax", %progbits
 
-	thumb_func_start PlayNewMapMusic
-PlayNewMapMusic:
-	ldr r1, _080A27EC
-	strh r0, [r1]
-	ldr r1, _080A27F0
-	movs r0, #0
-	strh r0, [r1]
-	ldr r1, _080A27F4
-	movs r0, #1
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_080A27EC: .4byte sSoundWork1
-_080A27F0: .4byte sSoundWork2
-_080A27F4: .4byte sSoundWork3
-	thumb_func_end PlayNewMapMusic
+	.section .text.b6386_after_playnewmapmusic, "ax", %progbits
 
 	thumb_func_start StopMapMusic
 StopMapMusic:

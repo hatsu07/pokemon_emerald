@@ -8201,24 +8201,7 @@ _080F0AE8:
 	bx r1
 	thumb_func_end GetTVChannelByShowType
 
-	thumb_func_start GetPlayerIDAsU32
-GetPlayerIDAsU32:
-	ldr r0, _080F0B08
-	ldr r2, [r0]
-	ldrb r0, [r2, #0xd]
-	lsls r0, r0, #0x18
-	ldrb r1, [r2, #0xc]
-	lsls r1, r1, #0x10
-	orrs r0, r1
-	ldrb r1, [r2, #0xb]
-	lsls r1, r1, #8
-	orrs r0, r1
-	ldrb r1, [r2, #0xa]
-	orrs r0, r1
-	bx lr
-	.align 2, 0
-_080F0B08: .4byte gSaveBlock2Ptr
-	thumb_func_end GetPlayerIDAsU32
+	.section .text.b6386_after_getplayeridasu32, "ax", %progbits
 
 	thumb_func_start CheckForBigMovieOrEmergencyNewsOnTV
 CheckForBigMovieOrEmergencyNewsOnTV:

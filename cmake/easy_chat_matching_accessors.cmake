@@ -32,6 +32,15 @@ add_agbcc_module(B6371_EASY_CHAT_GETWORDSELECTSCROLLOFFSET easy_chat_b6371_getwo
 add_agbcc_module(B6371_EASY_CHAT_GETWORDSELECTLASTROW easy_chat_b6371_getwordselectlastrow NO_APPEND
     SOURCE easy_chat DEFINES B6371_EASY_CHAT_GETWORDSELECTLASTROW
     SYMBOL_SIZES "GetWordSelectLastRow=12")
+add_agbcc_module(B6386_EASY_CHAT_GETWORDINDEXTOREPLACE easy_chat_b6386_getwordindextoreplace NO_APPEND
+    SOURCE easy_chat DEFINES B6386_EASY_CHAT_GETWORDINDEXTOREPLACE
+    SYMBOL_SIZES "GetWordIndexToReplace=32")
+add_agbcc_module(B6386_EASY_CHAT_GETSELECTEDGROUPINDEX easy_chat_b6386_getselectedgroupindex NO_APPEND
+    SOURCE easy_chat DEFINES B6386_EASY_CHAT_GETSELECTEDGROUPINDEX
+    SYMBOL_SIZES "GetSelectedGroupIndex=32")
+add_agbcc_module(B6386_EASY_CHAT_ISMODEWINDOWANIMACTIVE easy_chat_b6386_ismodewindowanimactive NO_APPEND
+    SOURCE easy_chat DEFINES B6386_EASY_CHAT_ISMODEWINDOWANIMACTIVE
+    SYMBOL_SIZES "IsModeWindowAnimActive=28")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -39,6 +48,10 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatbackupstate)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6386_getwordindextoreplace.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6386_after_getwordindextoreplace)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6386_getselectedgroupindex.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6386_after_getselectedgroupindex)\n"
     "    \"${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatscreentype)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6366_gettitletext.o\"(.text)\n"
@@ -61,6 +74,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectscrolloffset)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getwordselectlastrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectlastrow)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6386_ismodewindowanimactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6386_after_ismodewindowanimactive)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -80,6 +95,9 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6371_getkeyboardscrolloffset.o"
         "${C_BUILD_DIR}/easy_chat_b6371_getwordselectscrolloffset.o"
         "${C_BUILD_DIR}/easy_chat_b6371_getwordselectlastrow.o"
+        "${C_BUILD_DIR}/easy_chat_b6386_getwordindextoreplace.o"
+        "${C_BUILD_DIR}/easy_chat_b6386_getselectedgroupindex.o"
+        "${C_BUILD_DIR}/easy_chat_b6386_ismodewindowanimactive.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -94,4 +112,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6371_getkeyboardscrolloffset.o"
         "${C_BUILD_DIR}/easy_chat_b6371_getwordselectscrolloffset.o"
         "${C_BUILD_DIR}/easy_chat_b6371_getwordselectlastrow.o"
+        "${C_BUILD_DIR}/easy_chat_b6386_getwordindextoreplace.o"
+        "${C_BUILD_DIR}/easy_chat_b6386_getselectedgroupindex.o"
+        "${C_BUILD_DIR}/easy_chat_b6386_ismodewindowanimactive.o"
     VERBATIM)

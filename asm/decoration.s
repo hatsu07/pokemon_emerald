@@ -5855,22 +5855,7 @@ _081296C0:
 _081296D0: .4byte gSprites
 	thumb_func_end AddDecorationIconObject
 
-	thumb_func_start ClearDecorationContextIndex
-ClearDecorationContextIndex:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r3, _081296EC
-	ldr r1, [r3]
-	adds r1, r1, r0
-	movs r2, #0
-	strb r2, [r1]
-	ldr r1, [r3, #4]
-	adds r1, r1, r0
-	strb r2, [r1]
-	bx lr
-	.align 2, 0
-_081296EC: .4byte sDecorationContext
-	thumb_func_end ClearDecorationContextIndex
+	.section .text.b6386_after_cleardecorationcontextindex, "ax", %progbits
 
 	thumb_func_start PutAwayDecorationIteration
 PutAwayDecorationIteration:

@@ -648,22 +648,7 @@ _08173868:
 _0817386C: .4byte Task_Hof_SetMonDisplayTask
 	thumb_func_end Task_Hof_WaitForFrames
 
-	thumb_func_start Task_Hof_SetMonDisplayTask
-Task_Hof_SetMonDisplayTask:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _08173884
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	ldr r0, _08173888
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_08173884: .4byte gTasks
-_08173888: .4byte Task_Hof_DisplayMon
-	thumb_func_end Task_Hof_SetMonDisplayTask
+	.section .text.b6386_after_task_hof_setmondisplaytask, "ax", %progbits
 
 	thumb_func_start Task_Hof_DisplayMon
 Task_Hof_DisplayMon:

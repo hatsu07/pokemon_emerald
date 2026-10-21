@@ -215,22 +215,7 @@ _0817F41C: .4byte Task_HandleMonAnimation
 _0817F420: .4byte gTasks
 	thumb_func_end LaunchAnimationTaskForFrontSprite
 
-	thumb_func_start StartMonSummaryAnimation
-StartMonSummaryAnimation:
-	lsls r1, r1, #0x18
-	ldr r3, _0817F438
-	movs r2, #1
-	str r2, [r3]
-	ldr r2, _0817F43C
-	lsrs r1, r1, #0x16
-	adds r1, r1, r2
-	ldr r1, [r1]
-	str r1, [r0, #0x1c]
-	bx lr
-	.align 2, 0
-_0817F438: .4byte sPokemonAnimationWork3
-_0817F43C: .4byte gMonAnimFunctions
-	thumb_func_end StartMonSummaryAnimation
+	.section .text.b6386_after_startmonsummaryanimation, "ax", %progbits
 
 	thumb_func_start LaunchAnimationTaskForBackSprite
 LaunchAnimationTaskForBackSprite:

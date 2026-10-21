@@ -159,21 +159,7 @@ ScrSpecial_GetCurrentMauvilleMan:
 _08120710: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_GetCurrentMauvilleMan
 
-	thumb_func_start ScrSpecial_HasBardSongBeenChanged
-ScrSpecial_HasBardSongBeenChanged:
-	ldr r1, _08120724
-	ldr r0, _08120728
-	ldr r0, [r0]
-	ldr r2, _0812072C
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_08120724: .4byte gSpecialVar_Result
-_08120728: .4byte gSaveBlock1Ptr
-_0812072C: .4byte 0x00002E51
-	thumb_func_end ScrSpecial_HasBardSongBeenChanged
+	.section .text.b6386_after_scrspecial_hasbardsongbeenchanged, "ax", %progbits
 
 	thumb_func_start ScrSpecial_SaveBardSongLyrics
 ScrSpecial_SaveBardSongLyrics:
@@ -1409,24 +1395,7 @@ StorytellerGetRecordedTrainerStat:
 _08121074: .4byte sStorytellerPtr
 	thumb_func_end StorytellerGetRecordedTrainerStat
 
-	thumb_func_start StorytellerSetRecordedTrainerStat
-StorytellerSetRecordedTrainerStat:
-	ldr r2, _08121094
-	lsls r0, r0, #2
-	adds r0, #0x24
-	ldr r2, [r2]
-	adds r2, r2, r0
-	strb r1, [r2]
-	lsrs r0, r1, #8
-	strb r0, [r2, #1]
-	lsrs r0, r1, #0x10
-	strb r0, [r2, #2]
-	lsrs r1, r1, #0x18
-	strb r1, [r2, #3]
-	bx lr
-	.align 2, 0
-_08121094: .4byte sStorytellerPtr
-	thumb_func_end StorytellerSetRecordedTrainerStat
+	.section .text.b6386_after_storytellersetrecordedtrainerstat, "ax", %progbits
 
 	thumb_func_start HasTrainerStatIncreased
 HasTrainerStatIncreased:

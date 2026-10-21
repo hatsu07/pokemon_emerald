@@ -2241,22 +2241,7 @@ _0816DCAA:
 _0816DCB0: .4byte Task_IntroLoadPart3Graphics3
 	thumb_func_end Task_IntroLoadPart3Graphics2
 
-	thumb_func_start Task_IntroLoadPart3Graphics3
-Task_IntroLoadPart3Graphics3:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0816DCC8
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	ldr r0, _0816DCCC
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_0816DCC8: .4byte gTasks
-_0816DCCC: .4byte Task_IntroLoadPart3Graphics4
-	thumb_func_end Task_IntroLoadPart3Graphics3
+	.section .text.b6386_after_task_introloadpart3graphics3, "ax", %progbits
 
 	thumb_func_start Task_IntroLoadPart3Graphics4
 Task_IntroLoadPart3Graphics4:

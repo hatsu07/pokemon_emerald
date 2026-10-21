@@ -1,3 +1,15 @@
+#if defined(B6386_MATCH_CALL_GETCURRENTTOTALMINUTES)
+typedef unsigned char B6386_u8;
+typedef signed char B6386_s8;
+typedef unsigned short B6386_u16;
+typedef signed short B6386_s16;
+typedef unsigned int B6386_u32;
+typedef signed int B6386_s32;
+
+#ifdef B6386_MATCH_CALL_GETCURRENTTOTALMINUTES
+B6386_s32 GetCurrentTotalMinutes(void *time){B6386_u8 *p=(B6386_u8 *)time;return (B6386_s16)(*(B6386_s16 *)p)*1440+(B6386_s8)p[2]*60+(B6386_s8)p[3];}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner match_call. */
 #if defined(B5771_MATCH_CALL_ISMATCHCALLTASKACTIVE) || defined(B5783_MATCH_CALL_GETREMATCHTRAINERLOCATION) || defined(B5785_MATCH_CALL_GETTRAINERMATCHCALLID) || defined(B5897_MATCH_CALL_DRAW_TEXTBOX_BORDER)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -28,3 +40,5 @@ void MatchCall_DrawTextBoxBorder(unsigned int windowId, unsigned int tileStart, 
 
 #endif
 #endif
+
+#endif /* B6386 ROM-exact matching-C slices */

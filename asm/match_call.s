@@ -21,27 +21,7 @@ _08195A2C: .4byte gLocalTime
 _08195A30: .4byte sMatchCallState
 	thumb_func_end InitMatchCallCounters
 
-	thumb_func_start GetCurrentTotalMinutes
-GetCurrentTotalMinutes:
-	adds r3, r0, #0
-	movs r1, #0
-	ldrsh r0, [r3, r1]
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	lsls r0, r1, #4
-	subs r0, r0, r1
-	lsls r0, r0, #5
-	movs r2, #2
-	ldrsb r2, [r3, r2]
-	lsls r1, r2, #4
-	subs r1, r1, r2
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	movs r1, #3
-	ldrsb r1, [r3, r1]
-	adds r0, r0, r1
-	bx lr
-	thumb_func_end GetCurrentTotalMinutes
+	.section .text.b6386_after_getcurrenttotalminutes, "ax", %progbits
 
 	thumb_func_start UpdateMatchCallMinutesCounter
 UpdateMatchCallMinutesCounter:

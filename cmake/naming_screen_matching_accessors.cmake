@@ -29,6 +29,9 @@ add_agbcc_module(B5774_NAMING_SCREEN_SETCURSORPOS naming_screen_setcursorpos NO_
     SYMBOL_SIZES
         "SetCursorPos=32"
 )
+add_agbcc_module(B6386_NAMING_SCREEN_STARTBUTTONFLASH naming_screen_b6386_startbuttonflash NO_APPEND
+    SOURCE naming_screen DEFINES B6386_NAMING_SCREEN_STARTBUTTONFLASH
+    SYMBOL_SIZES "StartButtonFlash=32")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -36,6 +39,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.naming_screen_after_ispageswapanimnotinprogress)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6386_startbuttonflash.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6386_after_startbuttonflash)\n"
     "    \"${C_BUILD_DIR}/naming_screen_pageswapspriteidle_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_pageswapspriteidle)\n"
     "    \"${C_BUILD_DIR}/naming_screen_taskdummy2_b6100.o\"(.text)\n"
@@ -59,6 +64,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_taskdummy2_b6100.o"
         "${C_BUILD_DIR}/naming_screen_inputstate2_b6100.o"
         "${C_BUILD_DIR}/naming_screen_dummygendericon_b6100.o"
+        "${C_BUILD_DIR}/naming_screen_b6386_startbuttonflash.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -67,4 +73,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_inputstate2_b6100.o"
         "${C_BUILD_DIR}/naming_screen_dummygendericon_b6100.o"
         "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/naming_screen_b6386_startbuttonflash.o"
     VERBATIM)

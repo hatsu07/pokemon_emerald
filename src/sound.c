@@ -1,3 +1,16 @@
+#if defined(B6386_SOUND_PLAYNEWMAPMUSIC)
+typedef unsigned char B6386_u8;
+typedef signed char B6386_s8;
+typedef unsigned short B6386_u16;
+typedef signed short B6386_s16;
+typedef unsigned int B6386_u32;
+typedef signed int B6386_s32;
+
+#ifdef B6386_SOUND_PLAYNEWMAPMUSIC
+extern B6386_u16 sSoundWork1;extern B6386_u16 sSoundWork2;extern B6386_u8 sSoundWork3;
+void PlayNewMapMusic(B6386_u16 music){sSoundWork1=music;sSoundWork2=0;sSoundWork3=1;}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner sound. */
 #if defined(B5764_SOUND_GETCURRENTMAPMUSIC)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -6,3 +19,5 @@ extern u8 sSoundWork1[];
 u16 GetCurrentMapMusic(void) { return *( u16 *)((u8 *)sSoundWork1 + 0); }
 #endif
 #endif
+
+#endif /* B6386 ROM-exact matching-C slices */

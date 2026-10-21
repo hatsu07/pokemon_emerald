@@ -1,3 +1,20 @@
+#if defined(B6386_MAUVILLE_OLD_MAN_SCRSPECIAL_HASBARDSONGBEENCHANGED) || defined(B6386_MAUVILLE_OLD_MAN_STORYTELLERSETRECORDEDTRAINERSTAT)
+typedef unsigned char B6386_u8;
+typedef signed char B6386_s8;
+typedef unsigned short B6386_u16;
+typedef signed short B6386_s16;
+typedef unsigned int B6386_u32;
+typedef signed int B6386_s32;
+
+#ifdef B6386_MAUVILLE_OLD_MAN_SCRSPECIAL_HASBARDSONGBEENCHANGED
+extern B6386_u8 *gSaveBlock1Ptr;extern B6386_u16 gSpecialVar_Result;
+void ScrSpecial_HasBardSongBeenChanged(void){gSpecialVar_Result=gSaveBlock1Ptr[0x2e51];}
+#endif
+#ifdef B6386_MAUVILLE_OLD_MAN_STORYTELLERSETRECORDEDTRAINERSTAT
+extern B6386_u8 *sStorytellerPtr;
+void StorytellerSetRecordedTrainerStat(B6386_u32 index,B6386_u32 value){B6386_u8 *p=sStorytellerPtr+0x24+4*index;p[0]=value;p[1]=value>>8;p[2]=value>>16;p[3]=value>>24;}
+#endif
+#else
 #if defined(B6371_MAUVILLE_OLD_MAN_ENABLETEXTPRINTERS) || defined(B6371_MAUVILLE_OLD_MAN_BARDSONG_TEXTSUBPRINTER)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -45,3 +62,5 @@ void SetupTrader(void) { Storyteller_ResetFlag(); }
 #endif
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6386 ROM-exact matching-C slices */

@@ -1,3 +1,24 @@
+#if defined(B6386_EASY_CHAT_GETWORDINDEXTOREPLACE) || defined(B6386_EASY_CHAT_GETSELECTEDGROUPINDEX) || defined(B6386_EASY_CHAT_ISMODEWINDOWANIMACTIVE)
+typedef unsigned char B6386_u8;
+typedef signed char B6386_s8;
+typedef unsigned short B6386_u16;
+typedef signed short B6386_s16;
+typedef unsigned int B6386_u32;
+typedef signed int B6386_s32;
+
+#ifdef B6386_EASY_CHAT_GETWORDINDEXTOREPLACE
+extern B6386_u8 *sEasyChatScreen;
+B6386_u16 GetWordIndexToReplace(void){B6386_u8 *p=sEasyChatScreen;return (B6386_u16)((B6386_s8)p[6]*p[2]+(B6386_s8)p[5]);}
+#endif
+#ifdef B6386_EASY_CHAT_GETSELECTEDGROUPINDEX
+extern B6386_u8 *sEasyChatScreen;
+B6386_u16 GetSelectedGroupIndex(void){B6386_u8 *p=sEasyChatScreen;return (B6386_u16)(((B6386_s8)p[11]+p[12])*3+(B6386_s8)p[10]);}
+#endif
+#ifdef B6386_EASY_CHAT_ISMODEWINDOWANIMACTIVE
+extern B6386_u8 *sScreenControl;
+B6386_u8 IsModeWindowAnimActive(void){B6386_u8 *p=*(B6386_u8 **)(sScreenControl+0x2e8);return !(p[0x3f]&0x10);}
+#endif
+#else
 #if defined(B6371_EASY_CHAT_GETMAINCURSORROW) || defined(B6371_EASY_CHAT_GETINALPHABETMODE) || defined(B6371_EASY_CHAT_GETKEYBOARDSCROLLOFFSET) || defined(B6371_EASY_CHAT_GETWORDSELECTSCROLLOFFSET) || defined(B6371_EASY_CHAT_GETWORDSELECTLASTROW)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -70,3 +91,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* B6366 ROM-exact matching-C slices */
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6386 ROM-exact matching-C slices */

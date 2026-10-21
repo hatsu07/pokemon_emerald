@@ -1,3 +1,16 @@
+#if defined(B6386_SPRITE_AFFINEANIMSTATERESTARTANIM)
+typedef unsigned char B6386_u8;
+typedef signed char B6386_s8;
+typedef unsigned short B6386_u16;
+typedef signed short B6386_s16;
+typedef unsigned int B6386_u32;
+typedef signed int B6386_s32;
+
+#ifdef B6386_SPRITE_AFFINEANIMSTATERESTARTANIM
+typedef struct{B6386_u8 pad;B6386_u8 a;B6386_u8 b;B6386_u8 c;B6386_u8 rest[8];} AffineWork12;extern AffineWork12 sSpriteWork3[];
+void AffineAnimStateRestartAnim(B6386_u8 index){sSpriteWork3[(B6386_u8)index].a=0;sSpriteWork3[(B6386_u8)index].b=0;sSpriteWork3[(B6386_u8)index].c=0;}
+#endif
+#else
 #if defined(B6371_SPRITE_ANIMCMD_END)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -51,3 +64,5 @@ u16 GetSpritePaletteTagByPaletteNum(u8 index) { return sSpriteWork4[index]; }
 #endif /* B6366 ROM-exact matching-C slices */
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6386 ROM-exact matching-C slices */
