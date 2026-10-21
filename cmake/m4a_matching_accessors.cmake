@@ -7,6 +7,12 @@ add_agbcc_module(B5762_M4A_SETPOKEMONCRYVOLUME m4a_setpokemoncryvolume NO_APPEND
     SOURCE m4a DEFINES B5762_M4A_SETPOKEMONCRYVOLUME)
 add_agbcc_module(B5762_M4A_SETPOKEMONCRYPANPOT m4a_setpokemoncrypanpot NO_APPEND
     SOURCE m4a DEFINES B5762_M4A_SETPOKEMONCRYPANPOT)
+add_agbcc_module(B6378_M4A_SETPOKEMONCRYLENGTH m4a_b6378_setpokemoncrylength NO_APPEND
+    SOURCE m4a DEFINES B6378_M4A_SETPOKEMONCRYLENGTH
+    SYMBOL_SIZES "SetPokemonCryLength=12")
+add_agbcc_module(B6378_M4A_SETPOKEMONCRYRELEASE m4a_b6378_setpokemoncryrelease NO_APPEND
+    SOURCE m4a DEFINES B6378_M4A_SETPOKEMONCRYRELEASE
+    SYMBOL_SIZES "SetPokemonCryRelease=12")
 set(B5760_M4A_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/m4a_matching_partial.ld")
 file(WRITE "${B5760_M4A_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -16,6 +22,10 @@ file(WRITE "${B5760_M4A_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/m4a.o\"(.text.m4a_after_setpokemoncryvolume)\n"
     "    \"${C_BUILD_DIR}/m4a_setpokemoncrypanpot.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/m4a.o\"(.text.m4a_after_setpokemoncrypanpot)\n"
+    "    \"${C_BUILD_DIR}/m4a_b6378_setpokemoncrylength.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/m4a.o\"(.text.b6378_after_setpokemoncrylength)\n"
+    "    \"${C_BUILD_DIR}/m4a_b6378_setpokemoncryrelease.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/m4a.o\"(.text.b6378_after_setpokemoncryrelease)\n"
     "    \"${C_BUILD_DIR}/m4a_setpokemoncryprogress.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/m4a.o\"(.text.m4a_after_setpokemoncryprogress)\n"
     "    \"${C_BUILD_DIR}/m4a_setpokemoncrypriority.o\"(.text)\n"
@@ -31,10 +41,14 @@ add_custom_command(
         "${C_BUILD_DIR}/m4a_setpokemoncrypanpot.o"
         "${C_BUILD_DIR}/m4a_setpokemoncryprogress.o"
         "${C_BUILD_DIR}/m4a_setpokemoncrypriority.o"
+        "${C_BUILD_DIR}/m4a_b6378_setpokemoncrylength.o"
+        "${C_BUILD_DIR}/m4a_b6378_setpokemoncryrelease.o"
     DEPENDS "${ASM_BUILD_DIR}/m4a.o"
         "${C_BUILD_DIR}/m4a_setpokemoncryvolume.o"
         "${C_BUILD_DIR}/m4a_setpokemoncrypanpot.o"
         "${C_BUILD_DIR}/m4a_setpokemoncryprogress.o"
         "${C_BUILD_DIR}/m4a_setpokemoncrypriority.o"
         "${B5760_M4A_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/m4a_b6378_setpokemoncrylength.o"
+        "${C_BUILD_DIR}/m4a_b6378_setpokemoncryrelease.o"
     VERBATIM)

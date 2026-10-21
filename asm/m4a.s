@@ -5186,24 +5186,9 @@ SetPokemonCryPitch:
 _0828FD2C: .4byte sM4aWork12
 	thumb_func_end SetPokemonCryPitch
 
-	thumb_func_start SetPokemonCryLength
-SetPokemonCryLength:
-	ldr r1, _0828FD38
-	strh r0, [r1, #0x2e]
-	bx lr
-	.align 2, 0
-_0828FD38: .4byte sM4aWork12
-	thumb_func_end SetPokemonCryLength
+	.section .text.b6378_after_setpokemoncrylength, "ax", %progbits
 
-	thumb_func_start SetPokemonCryRelease
-SetPokemonCryRelease:
-	ldr r1, _0828FD44
-	adds r1, #0x26
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0828FD44: .4byte sM4aWork12
-	thumb_func_end SetPokemonCryRelease
+	.section .text.b6378_after_setpokemoncryrelease, "ax", %progbits
 
 
 	.section .text.m4a_after_setpokemoncryprogress, "ax", %progbits
