@@ -431,6 +431,21 @@ add_agbcc_module(B6306_OVERWORLD_FIELDCB_FADETRYSHOWMAPPOPUP overworld_b6306_fie
 add_agbcc_module(B6306_OVERWORLD_MOVEMENTSTATUSHANDLER_TRYADVANCESCRIPT overworld_b6306_movementstatushandler_tryadvancescript NO_APPEND
     SOURCE overworld DEFINES B6306_OVERWORLD_MOVEMENTSTATUSHANDLER_TRYADVANCESCRIPT
     SYMBOL_SIZES "MovementStatusHandler_TryAdvanceScript=56")
+add_agbcc_module(B6308_OVERWORLD_ISDUMMYWARP overworld_b6308_isdummywarp NO_APPEND
+    SOURCE overworld DEFINES B6308_OVERWORLD_ISDUMMYWARP
+    SYMBOL_SIZES "IsDummyWarp=60")
+add_agbcc_module(B6308_OVERWORLD_SETWARPDESTINATIONTOFIXEDHOLEWARP overworld_b6308_setwarpdestinationtofixedholewarp NO_APPEND
+    SOURCE overworld DEFINES B6308_OVERWORLD_SETWARPDESTINATIONTOFIXEDHOLEWARP
+    SYMBOL_SIZES "SetWarpDestinationToFixedHoleWarp=88")
+add_agbcc_module(B6308_OVERWORLD_GETWARPDESTINATIONMUSIC overworld_b6308_getwarpdestinationmusic NO_APPEND
+    SOURCE overworld DEFINES B6308_OVERWORLD_GETWARPDESTINATIONMUSIC
+    SYMBOL_SIZES "GetWarpDestinationMusic=64")
+add_agbcc_module(B6308_OVERWORLD_CHOOSEAMBIENTCRYSPECIES overworld_b6308_chooseambientcryspecies NO_APPEND
+    SOURCE overworld DEFINES B6308_OVERWORLD_CHOOSEAMBIENTCRYSPECIES
+    SYMBOL_SIZES "ChooseAmbientCrySpecies=72")
+add_agbcc_module(B6308_OVERWORLD_PLAYERISATSOUTHEXIT overworld_b6308_playerisatsouthexit NO_APPEND
+    SOURCE overworld DEFINES B6308_OVERWORLD_PLAYERISATSOUTHEXIT
+    SYMBOL_SIZES "PlayerIsAtSouthExit=44")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -462,6 +477,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_getmaplayout)\n"
     "    \"${C_BUILD_DIR}/overworld_b6283_setwarpdata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_setwarpdata)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6308_isdummywarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6308_after_isdummywarp)\n"
     "    \"${C_BUILD_DIR}/overworld_b6283_overworld_getmapheaderbygroupandid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_overworld_getmapheaderbygroupandid)\n"
     "    \"${C_BUILD_DIR}/overworld_b6294_getdestinationwarpmapheader.o\"(.text)\n"
@@ -494,6 +511,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtodivewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_b6298_setfixedholewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_setfixedholewarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6308_setwarpdestinationtofixedholewarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6308_after_setwarpdestinationtofixedholewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtocontinuegamewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtocontinuegamewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_setcontinuegamewarp.o\"(.text)\n"
@@ -522,6 +541,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_getobjecteventloadflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getobjecteventloadflag)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6308_getwarpdestinationmusic.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6308_after_getwarpdestinationmusic)\n"
     "    \"${C_BUILD_DIR}/overworld_resetmapmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworld_resetmapmusic)\n"
     "    \"${C_BUILD_DIR}/overworld_setsavedmusic.o\"(.text)\n"
@@ -536,6 +557,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bgmusicstopped)\n"
     "    \"${C_BUILD_DIR}/overworld_fadeoutmapmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworld_fadeoutmapmusic)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6308_chooseambientcryspecies.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6308_after_chooseambientcryspecies)\n"
     "    \"${C_BUILD_DIR}/overworld_getmaptypebygroupandid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getmaptypebygroupandid)\n"
     "    \"${C_BUILD_DIR}/overworld_getmaptypebywarpdata.o\"(.text)\n"
@@ -654,6 +677,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cableclub_state_cbc)\n"
     "    \"${C_BUILD_DIR}/overworld_trygettileeventscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_trygettileeventscript)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6308_playerisatsouthexit.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6308_after_playerisatsouthexit)\n"
     "    \"${C_BUILD_DIR}/overworld_initlinkplayerqueuescript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_initlinkplayerqueuescript)\n"
     "    \"${C_BUILD_DIR}/overworld_initlinkroomstartmenuscript.o\"(.text)\n"
@@ -842,6 +867,11 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6306_cb2_overworld.o"
         "${C_BUILD_DIR}/overworld_b6306_fieldcb_fadetryshowmappopup.o"
         "${C_BUILD_DIR}/overworld_b6306_movementstatushandler_tryadvancescript.o"
+        "${C_BUILD_DIR}/overworld_b6308_isdummywarp.o"
+        "${C_BUILD_DIR}/overworld_b6308_setwarpdestinationtofixedholewarp.o"
+        "${C_BUILD_DIR}/overworld_b6308_getwarpdestinationmusic.o"
+        "${C_BUILD_DIR}/overworld_b6308_chooseambientcryspecies.o"
+        "${C_BUILD_DIR}/overworld_b6308_playerisatsouthexit.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -977,4 +1007,9 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6306_cb2_overworld.o"
         "${C_BUILD_DIR}/overworld_b6306_fieldcb_fadetryshowmappopup.o"
         "${C_BUILD_DIR}/overworld_b6306_movementstatushandler_tryadvancescript.o"
+        "${C_BUILD_DIR}/overworld_b6308_isdummywarp.o"
+        "${C_BUILD_DIR}/overworld_b6308_setwarpdestinationtofixedholewarp.o"
+        "${C_BUILD_DIR}/overworld_b6308_getwarpdestinationmusic.o"
+        "${C_BUILD_DIR}/overworld_b6308_chooseambientcryspecies.o"
+        "${C_BUILD_DIR}/overworld_b6308_playerisatsouthexit.o"
     VERBATIM)

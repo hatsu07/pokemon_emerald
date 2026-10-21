@@ -222,41 +222,7 @@ _08084398: .4byte sFixedHoleWarp
 
 	.section .text.b6283_after_setwarpdata, "ax", %progbits
 
-	thumb_func_start IsDummyWarp
-IsDummyWarp:
-	push {lr}
-	adds r1, r0, #0
-	movs r2, #0
-	ldrsb r2, [r1, r2]
-	movs r0, #1
-	rsbs r0, r0, #0
-	cmp r2, r0
-	bne _080843F0
-	movs r0, #1
-	ldrsb r0, [r1, r0]
-	cmp r0, r2
-	bne _080843F0
-	movs r2, #2
-	ldrsb r2, [r1, r2]
-	cmp r2, r0
-	bne _080843F0
-	movs r0, #4
-	ldrsh r3, [r1, r0]
-	cmp r3, r2
-	bne _080843F0
-	movs r2, #6
-	ldrsh r0, [r1, r2]
-	cmp r0, r3
-	bne _080843F0
-	movs r0, #1
-	b _080843F2
-_080843F0:
-	movs r0, #0
-_080843F2:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsDummyWarp
+	.section .text.b6308_after_isdummywarp, "ax", %progbits
 
 	.section .text.b6283_after_overworld_getmapheaderbygroupandid, "ax", %progbits
 
@@ -493,50 +459,7 @@ _08084738: .4byte gSaveBlock1Ptr
 
 	.section .text.b6298_after_setfixedholewarp, "ax", %progbits
 
-	thumb_func_start SetWarpDestinationToFixedHoleWarp
-SetWarpDestinationToFixedHoleWarp:
-	push {r4, r5, r6, lr}
-	sub sp, #4
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-	lsls r1, r1, #0x10
-	lsrs r6, r1, #0x10
-	ldr r4, _0808484C
-	adds r0, r4, #0
-	bl IsDummyWarp
-	cmp r0, #1
-	bne _08084858
-	ldr r2, _08084850
-	ldr r0, _08084854
-	ldr r1, [r0, #4]
-	ldr r0, [r0]
-	str r0, [r2]
-	str r1, [r2, #4]
-	b _08084872
-	.align 2, 0
-_0808484C: .4byte sFixedHoleWarp
-_08084850: .4byte sWarpDestination
-_08084854: .4byte gLastUsedWarp
-_08084858:
-	movs r0, #0
-	ldrsb r0, [r4, r0]
-	movs r1, #1
-	ldrsb r1, [r4, r1]
-	movs r2, #1
-	rsbs r2, r2, #0
-	lsls r3, r5, #0x18
-	asrs r3, r3, #0x18
-	lsls r4, r6, #0x18
-	asrs r4, r4, #0x18
-	str r4, [sp]
-	bl SetWarpDestination
-_08084872:
-	add sp, #4
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetWarpDestinationToFixedHoleWarp
+	.section .text.b6308_after_setwarpdestinationtofixedholewarp, "ax", %progbits
 
 
 	.section .text.overworld_after_setwarpdestinationtocontinuegamewarp, "ax", %progbits
@@ -1409,40 +1332,7 @@ _08085098:
 	.align 2, 0
 	thumb_func_end GetCurrLocationDefaultMusic
 
-	thumb_func_start GetWarpDestinationMusic
-GetWarpDestinationMusic:
-	push {lr}
-	ldr r0, _080850B8
-	bl GetLocationMusic
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	ldr r0, _080850BC
-	cmp r1, r0
-	beq _080850C0
-	adds r0, r1, #0
-	b _080850DC
-	.align 2, 0
-_080850B8: .4byte sWarpDestination
-_080850BC: .4byte 0x00007FFF
-_080850C0:
-	ldr r0, _080850D4
-	ldr r0, [r0]
-	ldrh r1, [r0, #4]
-	movs r0, #0x80
-	lsls r0, r0, #2
-	cmp r1, r0
-	beq _080850D8
-	subs r0, #0x6e
-	b _080850DC
-	.align 2, 0
-_080850D4: .4byte gSaveBlock1Ptr
-_080850D8:
-	movs r0, #0xb4
-	lsls r0, r0, #1
-_080850DC:
-	pop {r1}
-	bx r1
-	thumb_func_end GetWarpDestinationMusic
+	.section .text.b6308_after_getwarpdestinationmusic, "ax", %progbits
 
 	.section .text.overworld_after_overworld_resetmapmusic, "ax", %progbits
 
@@ -1846,40 +1736,7 @@ _08085486:
 	bx r0
 	thumb_func_end UpdateAmbientCry
 
-	thumb_func_start ChooseAmbientCrySpecies
-ChooseAmbientCrySpecies:
-	push {lr}
-	ldr r0, _080854BC
-	ldr r0, [r0]
-	ldrh r1, [r0, #4]
-	movs r0, #0xb4
-	lsls r0, r0, #6
-	cmp r1, r0
-	bne _080854C4
-	bl IsMirageIslandPresent
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _080854C4
-	ldr r1, _080854C0
-	movs r0, #1
-	strb r0, [r1]
-	bl GetLocalWaterMon
-	b _080854CA
-	.align 2, 0
-_080854BC: .4byte gSaveBlock1Ptr
-_080854C0: .4byte sIsAmbientCryWaterMon
-_080854C4:
-	ldr r0, _080854D4
-	bl GetLocalWildMon
-_080854CA:
-	ldr r1, _080854D8
-	strh r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080854D4: .4byte sIsAmbientCryWaterMon
-_080854D8: .4byte sAmbientCrySpecies
-	thumb_func_end ChooseAmbientCrySpecies
+	.section .text.b6308_after_chooseambientcryspecies, "ax", %progbits
 
 
 	.section .text.overworld_after_getmaptypebygroupandid, "ax", %progbits
@@ -4120,33 +3977,7 @@ _08086CA0: .4byte gLinkPlayerObjectEvents
 
 	.section .text.overworld_after_trygettileeventscript, "ax", %progbits
 
-	thumb_func_start PlayerIsAtSouthExit
-PlayerIsAtSouthExit:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4, #2]
-	cmp r0, #2
-	beq _08086CFA
-	cmp r0, #0
-	bne _08086D10
-_08086CFA:
-	ldrb r0, [r4, #0xc]
-	bl MetatileBehavior_IsSouthArrowWarp
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _08086D10
-	ldrb r0, [r4, #3]
-	cmp r0, #1
-	bne _08086D10
-	movs r0, #1
-	b _08086D12
-_08086D10:
-	movs r0, #0
-_08086D12:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end PlayerIsAtSouthExit
+	.section .text.b6308_after_playerisatsouthexit, "ax", %progbits
 
 	thumb_func_start TryInteractWithPlayer
 TryInteractWithPlayer:

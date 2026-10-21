@@ -1,3 +1,31 @@
+#if defined(B6308_OVERWORLD_ISDUMMYWARP) || defined(B6308_OVERWORLD_SETWARPDESTINATIONTOFIXEDHOLEWARP) || defined(B6308_OVERWORLD_GETWARPDESTINATIONMUSIC) || defined(B6308_OVERWORLD_CHOOSEAMBIENTCRYSPECIES) || defined(B6308_OVERWORLD_PLAYERISATSOUTHEXIT)
+typedef unsigned char B6308_u8;
+typedef signed char B6308_s8;
+typedef unsigned short B6308_u16;
+typedef signed short B6308_s16;
+typedef unsigned int B6308_u32;
+typedef signed int B6308_s32;
+
+#ifdef B6308_OVERWORLD_ISDUMMYWARP
+int IsDummyWarp(const B6308_u8 *w){if((B6308_s8)w[0]==-1&&(B6308_s8)w[1]==-1&&(B6308_s8)w[2]==-1&&*(const B6308_s16 *)(w+4)==-1&&*(const B6308_s16 *)(w+6)==-1)return 1;return 0;}
+#endif
+#ifdef B6308_OVERWORLD_SETWARPDESTINATIONTOFIXEDHOLEWARP
+extern B6308_u8 sFixedHoleWarp[];extern B6308_u8 sWarpDestination[];extern B6308_u8 gLastUsedWarp[];extern int IsDummyWarp(const void *);extern void SetWarpDestination(B6308_s8,B6308_s8,B6308_s8,B6308_s8,B6308_s8);
+void SetWarpDestinationToFixedHoleWarp(B6308_u16 x,B6308_u16 y){if(IsDummyWarp(sFixedHoleWarp)==1){struct W {B6308_u32 a,b;};*(struct W *)sWarpDestination=*(struct W *)gLastUsedWarp;}else{SetWarpDestination((B6308_s8)sFixedHoleWarp[0],(B6308_s8)sFixedHoleWarp[1],-1,(B6308_s8)x,(B6308_s8)y);}}
+#endif
+#ifdef B6308_OVERWORLD_GETWARPDESTINATIONMUSIC
+extern B6308_u8 sWarpDestination[];extern B6308_u16 GetLocationMusic(const void *);extern B6308_u8 *gSaveBlock1Ptr;
+int GetWarpDestinationMusic(void){B6308_u16 music=GetLocationMusic(sWarpDestination);if(music!=0x7fff)return music;if(*(B6308_u16 *)(gSaveBlock1Ptr+4)==0x200)return 360;return 402;}
+#endif
+#ifdef B6308_OVERWORLD_CHOOSEAMBIENTCRYSPECIES
+extern B6308_u8 *gSaveBlock1Ptr;extern B6308_u8 sIsAmbientCryWaterMon;extern B6308_u16 sAmbientCrySpecies;extern B6308_u8 IsMirageIslandPresent(void);extern B6308_u16 GetLocalWaterMon(void);extern B6308_u16 GetLocalWildMon(B6308_u8 *);
+void ChooseAmbientCrySpecies(void){if(*(B6308_u16 *)(gSaveBlock1Ptr+4)==0x2d00){if(!IsMirageIslandPresent()){sIsAmbientCryWaterMon=1;sAmbientCrySpecies=GetLocalWaterMon();return;}}sAmbientCrySpecies=GetLocalWildMon(&sIsAmbientCryWaterMon);}
+#endif
+#ifdef B6308_OVERWORLD_PLAYERISATSOUTHEXIT
+extern B6308_u8 MetatileBehavior_IsSouthArrowWarp(B6308_u8);
+int PlayerIsAtSouthExit(const B6308_u8 *player){if((player[2]==2||player[2]==0)&&MetatileBehavior_IsSouthArrowWarp(player[0xc])&&player[3]==1)return 1;return 0;}
+#endif
+#else
 #if defined(B6306_OVERWORLD_INCREMENTGAMESTAT) || defined(B6306_OVERWORLD_SETWARPDESTINATIONTOHEALLOCATION) || defined(B6306_OVERWORLD_SETLASTHEALLOCATIONWARP) || defined(B6306_OVERWORLD_SETCONTINUEGAMEWARPTOHEALLOCATION) || defined(B6306_OVERWORLD_ISMAPTYPEOUTDOORS) || defined(B6306_OVERWORLD_CB2_OVERWORLD) || defined(B6306_OVERWORLD_FIELDCB_FADETRYSHOWMAPPOPUP) || defined(B6306_OVERWORLD_MOVEMENTSTATUSHANDLER_TRYADVANCESCRIPT)
 typedef unsigned char B6306_u8;
 typedef signed char B6306_s8;
@@ -892,3 +920,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6304 ROM-exact matching-C slices */
 
 #endif /* B6306 ROM-exact matching-C slices */
+
+#endif /* B6308 ROM-exact matching-C slices */
