@@ -3144,18 +3144,7 @@ _0801F44E:
 	bx r0
 	thumb_func_end StartDisplaySubtask
 
-	thumb_func_start GetDisplaySubtaskStatus
-GetDisplaySubtaskStatus:
-	lsls r0, r0, #0x18
-	ldr r1, _0801F464
-	ldr r1, [r1]
-	lsrs r0, r0, #0x15
-	adds r1, r1, r0
-	ldrb r0, [r1, #4]
-	bx lr
-	.align 2, 0
-_0801F464: .4byte sDisplayWork
-	thumb_func_end GetDisplaySubtaskStatus
+	.section .text.b6375_after_getdisplaysubtaskstatus, "ax", %progbits
 
 	thumb_func_start Display_LoadGfx
 Display_LoadGfx:

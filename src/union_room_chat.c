@@ -1,3 +1,16 @@
+#if defined(B6375_UNION_ROOM_CHAT_GETDISPLAYSUBTASKSTATUS)
+typedef unsigned char B6375_u8;
+typedef signed char B6375_s8;
+typedef unsigned short B6375_u16;
+typedef signed short B6375_s16;
+typedef unsigned int B6375_u32;
+typedef signed int B6375_s32;
+
+#ifdef B6375_UNION_ROOM_CHAT_GETDISPLAYSUBTASKSTATUS
+extern B6375_u8 *sDisplayWork;
+B6375_u8 GetDisplaySubtaskStatus(B6375_u8 id){B6375_u8 *p=sDisplayWork;B6375_u32 ofs=(B6375_u32)(B6375_u8)id<<3;p+=ofs;return p[4];}
+#endif
+#else
 #if defined(B6371_UNION_ROOM_CHAT_GETCURRENTKEYBOARDCOLANDROW)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -83,3 +96,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* B6368 ROM-exact matching-C slices */
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6375 ROM-exact matching-C slices */

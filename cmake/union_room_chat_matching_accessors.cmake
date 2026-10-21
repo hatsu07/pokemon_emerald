@@ -25,6 +25,9 @@ add_agbcc_module(B6368_UNION_ROOM_CHAT_SETCHATFUNCTION union_room_chat_b6368_set
 add_agbcc_module(B6371_UNION_ROOM_CHAT_GETCURRENTKEYBOARDCOLANDROW union_room_chat_b6371_getcurrentkeyboardcolandrow NO_APPEND
     SOURCE union_room_chat DEFINES B6371_UNION_ROOM_CHAT_GETCURRENTKEYBOARDCOLANDROW
     SYMBOL_SIZES "GetCurrentKeyboardColAndRow=20")
+add_agbcc_module(B6375_UNION_ROOM_CHAT_GETDISPLAYSUBTASKSTATUS union_room_chat_b6375_getdisplaysubtaskstatus NO_APPEND
+    SOURCE union_room_chat DEFINES B6375_UNION_ROOM_CHAT_GETDISPLAYSUBTASKSTATUS
+    SYMBOL_SIZES "GetDisplaySubtaskStatus=20")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -50,6 +53,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getreceivedplayername)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6363_resetdisplaystatedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6363_after_resetdisplaystatedata)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6375_getdisplaysubtaskstatus.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6375_after_getdisplaysubtaskstatus)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -67,6 +72,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o"
         "${C_BUILD_DIR}/union_room_chat_b6368_setchatfunction.o"
         "${C_BUILD_DIR}/union_room_chat_b6371_getcurrentkeyboardcolandrow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6375_getdisplaysubtaskstatus.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -79,4 +85,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o"
         "${C_BUILD_DIR}/union_room_chat_b6368_setchatfunction.o"
         "${C_BUILD_DIR}/union_room_chat_b6371_getcurrentkeyboardcolandrow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6375_getdisplaysubtaskstatus.o"
     VERBATIM)
