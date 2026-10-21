@@ -98,6 +98,12 @@ add_agbcc_module(B6306_FIELD_WEATHER_EFFECT_CLOUDS_FINISH field_weather_effect_b
 add_agbcc_module(B6310_FIELD_WEATHER_EFFECT_SNOW_FINISH field_weather_effect_b6310_snow_finish NO_APPEND
     SOURCE field_weather_effect DEFINES B6310_FIELD_WEATHER_EFFECT_SNOW_FINISH
     SYMBOL_SIZES "Snow_Finish=100")
+add_agbcc_module(B6316_FIELD_WEATHER_EFFECT_DESTROYCLOUDSPRITES field_weather_effect_b6316_destroycloudsprites NO_APPEND
+    SOURCE field_weather_effect DEFINES B6316_FIELD_WEATHER_EFFECT_DESTROYCLOUDSPRITES
+    SYMBOL_SIZES "DestroyCloudSprites=84")
+add_agbcc_module(B6316_FIELD_WEATHER_EFFECT_DESTROYFOG2SPRITES field_weather_effect_b6316_destroyfog2sprites NO_APPEND
+    SOURCE field_weather_effect DEFINES B6316_FIELD_WEATHER_EFFECT_DESTROYFOG2SPRITES
+    SYMBOL_SIZES "DestroyFog2Sprites=84")
 set(B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_weather_effect_matching_partial.ld")
 file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -115,6 +121,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6088_weather_after_sunny_main)\n"
     "    \"${C_BUILD_DIR}/field_weather_shade_finish_b6088.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6088_weather_after_shade_finish)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6316_destroycloudsprites.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6316_after_destroycloudsprites)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6283_updatecloudsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6283_after_updatecloudsprite)\n"
     "    \"${C_BUILD_DIR}/field_weather_drought_initall_b6098.o\"(.text)\n"
@@ -147,6 +155,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6286_after_loadashspritesheet)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6294_fog2_initall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_fog2_initall)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6316_destroyfog2sprites.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6316_after_destroyfog2sprites)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6294_sandstorm_initall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_sandstorm_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6290_waitsandswirlspriteentrance.o\"(.text)\n"
@@ -221,6 +231,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6296_setthundercounter.o"
         "${C_BUILD_DIR}/field_weather_effect_b6306_clouds_finish.o"
         "${C_BUILD_DIR}/field_weather_effect_b6310_snow_finish.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6316_destroycloudsprites.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6316_destroyfog2sprites.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
@@ -260,4 +272,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6296_setthundercounter.o"
         "${C_BUILD_DIR}/field_weather_effect_b6306_clouds_finish.o"
         "${C_BUILD_DIR}/field_weather_effect_b6310_snow_finish.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6316_destroycloudsprites.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6316_destroyfog2sprites.o"
     VERBATIM)

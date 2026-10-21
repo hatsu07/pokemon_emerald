@@ -1,3 +1,20 @@
+#if defined(B6316_FIELD_WEATHER_EFFECT_DESTROYCLOUDSPRITES) || defined(B6316_FIELD_WEATHER_EFFECT_DESTROYFOG2SPRITES)
+typedef unsigned char B6316_u8;
+typedef signed char B6316_s8;
+typedef unsigned short B6316_u16;
+typedef signed short B6316_s16;
+typedef unsigned int B6316_u32;
+typedef signed int B6316_s32;
+
+#ifdef B6316_FIELD_WEATHER_EFFECT_DESTROYCLOUDSPRITES
+extern B6316_u8 *gWeatherPtr;extern void DestroySprite(void *);extern void FreeSpriteTilesByTag(B6316_u16);
+void DestroyCloudSprites(void){B6316_u8 *w=gWeatherPtr;if(w[0x6de]){B6316_u16 i=0;B6316_u8 *base=w+0x1f4;while(i<3){B6316_u32 offset=(B6316_u32)i<<2;void *spr=*(void **)(base+offset);if(spr)DestroySprite(spr);++i;}FreeSpriteTilesByTag(0x1200);gWeatherPtr[0x6de]=0;}}
+#endif
+#ifdef B6316_FIELD_WEATHER_EFFECT_DESTROYFOG2SPRITES
+extern B6316_u8 *gWeatherPtr;extern void DestroySprite(void *);extern void FreeSpriteTilesByTag(B6316_u16);
+void DestroyFog2Sprites(void){B6316_u8 *w=gWeatherPtr;if(w[0x724]){B6316_u16 i=0;B6316_u8 *base=w+0x140;while(i<20){B6316_u32 offset=(B6316_u32)i<<2;void *spr=*(void **)(base+offset);if(spr)DestroySprite(spr);++i;}FreeSpriteTilesByTag(0x1203);gWeatherPtr[0x724]=0;}}
+#endif
+#else
 #if defined(B6310_FIELD_WEATHER_EFFECT_SNOW_FINISH)
 typedef unsigned char B6310_u8;
 typedef signed char B6310_s8;
@@ -301,3 +318,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6306 ROM-exact matching-C slices */
 
 #endif /* B6310 ROM-exact matching-C slices */
+
+#endif /* B6316 ROM-exact matching-C slices */

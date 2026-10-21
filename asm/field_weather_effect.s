@@ -205,50 +205,7 @@ _080ABF54: .4byte gWeatherPtr
 _080ABF58: .4byte 0x000006DE
 	thumb_func_end CreateCloudSprites
 
-	thumb_func_start DestroyCloudSprites
-DestroyCloudSprites:
-	push {r4, r5, lr}
-	ldr r0, _080ABFA8
-	ldr r1, [r0]
-	ldr r2, _080ABFAC
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _080ABFA0
-	movs r4, #0
-	movs r0, #0xfa
-	lsls r0, r0, #1
-	adds r5, r1, r0
-_080ABF74:
-	lsls r0, r4, #2
-	adds r0, r5, r0
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _080ABF82
-	bl DestroySprite
-_080ABF82:
-	adds r0, r4, #1
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	cmp r4, #2
-	bls _080ABF74
-	movs r0, #0x90
-	lsls r0, r0, #5
-	bl FreeSpriteTilesByTag
-	ldr r0, _080ABFA8
-	ldr r0, [r0]
-	ldr r1, _080ABFAC
-	adds r0, r0, r1
-	movs r1, #0
-	strb r1, [r0]
-_080ABFA0:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ABFA8: .4byte gWeatherPtr
-_080ABFAC: .4byte 0x000006DE
-	thumb_func_end DestroyCloudSprites
+	.section .text.b6316_after_destroycloudsprites, "ax", %progbits
 
 	.section .text.b6283_after_updatecloudsprite, "ax", %progbits
 
@@ -3644,50 +3601,7 @@ _080ADC9C: .4byte gWeatherPtr
 _080ADCA0: .4byte 0x724
 	thumb_func_end CreateFog2Sprites
 
-	thumb_func_start DestroyFog2Sprites
-DestroyFog2Sprites:
-	push {r4, r5, lr}
-	ldr r0, _080ADCEC
-	ldr r1, [r0]
-	ldr r2, _080ADCF0
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _080ADCE6
-	movs r4, #0
-	movs r0, #0xa0
-	lsls r0, r0, #1
-	adds r5, r1, r0
-_080ADCBC:
-	lsls r0, r4, #2
-	adds r0, r5, r0
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _080ADCCA
-	bl DestroySprite
-_080ADCCA:
-	adds r0, r4, #1
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	cmp r4, #0x13
-	bls _080ADCBC
-	ldr r0, _080ADCF4
-	bl FreeSpriteTilesByTag
-	ldr r0, _080ADCEC
-	ldr r0, [r0]
-	ldr r1, _080ADCF0
-	adds r0, r0, r1
-	movs r1, #0
-	strb r1, [r0]
-_080ADCE6:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ADCEC: .4byte gWeatherPtr
-_080ADCF0: .4byte 0x724
-_080ADCF4: .4byte 0x1203
-	thumb_func_end DestroyFog2Sprites
+	.section .text.b6316_after_destroyfog2sprites, "ax", %progbits
 
 	thumb_func_start UpdateFog2Sprite
 UpdateFog2Sprite:

@@ -1,3 +1,28 @@
+#if defined(B6316_OVERWORLD_LOADCURRENTMAPDATA) || defined(B6316_OVERWORLD_LOADSAVEBLOCKMAPHEADER) || defined(B6316_OVERWORLD_SETDEFAULTFLASHLEVEL) || defined(B6316_OVERWORLD_CB2_RETURNTOFIELDLINK)
+typedef unsigned char B6316_u8;
+typedef signed char B6316_s8;
+typedef unsigned short B6316_u16;
+typedef signed short B6316_s16;
+typedef unsigned int B6316_u32;
+typedef signed int B6316_s32;
+
+#ifdef B6316_OVERWORLD_LOADCURRENTMAPDATA
+extern B6316_u8 gMapHeader[];extern B6316_u16 sLastMapSectionId;extern B6316_u8 *gSaveBlock1Ptr;extern void *Overworld_GetMapHeaderByGroupAndId(B6316_u16,B6316_u16);extern void *GetMapLayout(void);
+typedef struct {B6316_u32 word[7];} B6316Header;void LoadCurrentMapData(void){sLastMapSectionId=gMapHeader[20];{B6316_u8 *save=gSaveBlock1Ptr;B6316Header *dst=(B6316Header *)gMapHeader;B6316Header *src=(B6316Header *)Overworld_GetMapHeaderByGroupAndId((B6316_u16)(B6316_s8)save[4],(B6316_u16)(B6316_s8)save[5]);*dst=*src;*(B6316_u16 *)(gSaveBlock1Ptr+50)=*(B6316_u16 *)(gMapHeader+18);dst->word[0]=(B6316_u32)GetMapLayout();}}
+#endif
+#ifdef B6316_OVERWORLD_LOADSAVEBLOCKMAPHEADER
+extern B6316_u8 *gSaveBlock1Ptr;extern B6316_u8 gMapHeader[];extern void *Overworld_GetMapHeaderByGroupAndId(B6316_u16,B6316_u16);extern void *GetMapLayout(void);
+typedef struct {B6316_u32 fields[7];} B6316Seven;void LoadSaveblockMapHeader(void){B6316Seven *dst=(B6316Seven *)gMapHeader;B6316_u8 *save=gSaveBlock1Ptr;B6316Seven *src=(B6316Seven *)Overworld_GetMapHeaderByGroupAndId((B6316_u16)(B6316_s8)save[4],(B6316_u16)(B6316_s8)save[5]);*dst=*src;dst->fields[0]=(B6316_u32)GetMapLayout();}
+#endif
+#ifdef B6316_OVERWORLD_SETDEFAULTFLASHLEVEL
+extern B6316_u8 gMapHeader[];extern B6316_u8 *gSaveBlock1Ptr;extern B6316_u32 gMaxFlashLevel;extern B6316_u8 FlagGet(B6316_u16);
+void SetDefaultFlashLevel(void){if(!gMapHeader[0x15])gSaveBlock1Ptr[0x30]=0;else if(FlagGet(0x888))gSaveBlock1Ptr[0x30]=1;else{B6316_u8 *save=gSaveBlock1Ptr;B6316_u32 level=gMaxFlashLevel;level=level-1;save[0x30]=(B6316_u8)level;}}
+#endif
+#ifdef B6316_OVERWORLD_CB2_RETURNTOFIELDLINK
+extern int Overworld_IsRecvQueueAtMax(void);extern int map_loading_iteration_2_link(void *);extern void SetMainCallback2(void (*)(void));extern void CB2_Overworld(void);extern B6316_u8 sMainRuntimeWork7[];
+void CB2_ReturnToFieldLink(void){if(Overworld_IsRecvQueueAtMax()==0){if(map_loading_iteration_2_link(sMainRuntimeWork7)!=0)SetMainCallback2(CB2_Overworld);}}
+#endif
+#else
 #if defined(B6314_OVERWORLD_GETGAMESTAT) || defined(B6314_OVERWORLD_OVERWORLD_SETEVENTOBJTEMPLATECOORDS) || defined(B6314_OVERWORLD_GETMAPCONNECTION)
 typedef unsigned char B6314_u8;
 typedef signed char B6314_s8;
@@ -994,3 +1019,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6312 ROM-exact matching-C slices */
 
 #endif /* B6314 ROM-exact matching-C slices */
+
+#endif /* B6316 ROM-exact matching-C slices */

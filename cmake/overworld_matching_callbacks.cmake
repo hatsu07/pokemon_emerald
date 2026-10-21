@@ -476,6 +476,18 @@ add_agbcc_module(B6314_OVERWORLD_OVERWORLD_SETEVENTOBJTEMPLATECOORDS overworld_b
 add_agbcc_module(B6314_OVERWORLD_GETMAPCONNECTION overworld_b6314_getmapconnection NO_APPEND
     SOURCE overworld DEFINES B6314_OVERWORLD_GETMAPCONNECTION
     SYMBOL_SIZES "GetMapConnection=56")
+add_agbcc_module(B6316_OVERWORLD_LOADCURRENTMAPDATA overworld_b6316_loadcurrentmapdata NO_APPEND
+    SOURCE overworld DEFINES B6316_OVERWORLD_LOADCURRENTMAPDATA
+    SYMBOL_SIZES "LoadCurrentMapData=80")
+add_agbcc_module(B6316_OVERWORLD_LOADSAVEBLOCKMAPHEADER overworld_b6316_loadsaveblockmapheader NO_APPEND
+    SOURCE overworld DEFINES B6316_OVERWORLD_LOADSAVEBLOCKMAPHEADER
+    SYMBOL_SIZES "LoadSaveblockMapHeader=64")
+add_agbcc_module(B6316_OVERWORLD_SETDEFAULTFLASHLEVEL overworld_b6316_setdefaultflashlevel NO_APPEND
+    SOURCE overworld DEFINES B6316_OVERWORLD_SETDEFAULTFLASHLEVEL
+    SYMBOL_SIZES "SetDefaultFlashLevel=88")
+add_agbcc_module(B6316_OVERWORLD_CB2_RETURNTOFIELDLINK overworld_b6316_cb2_returntofieldlink NO_APPEND
+    SOURCE overworld DEFINES B6316_OVERWORLD_CB2_RETURNTOFIELDLINK
+    SYMBOL_SIZES "CB2_ReturnToFieldLink=40")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -517,6 +529,10 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6283_after_overworld_getmapheaderbygroupandid)\n"
     "    \"${C_BUILD_DIR}/overworld_b6294_getdestinationwarpmapheader.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_getdestinationwarpmapheader)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6316_loadcurrentmapdata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6316_after_loadcurrentmapdata)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6316_loadsaveblockmapheader.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6316_after_loadsaveblockmapheader)\n"
     "    \"${C_BUILD_DIR}/overworld_warpintomap.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_warpintomap)\n"
     "    \"${C_BUILD_DIR}/overworld_b6298_setwarpdestination.o\"(.text)\n"
@@ -567,6 +583,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_getcenterscreenmetatilebehavior)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_overworld_isbikingallowed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_overworld_isbikingallowed)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6316_setdefaultflashlevel.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6316_after_setdefaultflashlevel)\n"
     "    \"${C_BUILD_DIR}/overworld_b6298_overworld_setflashlevel.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_overworld_setflashlevel)\n"
     "    \"${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o\"(.text)\n"
@@ -643,6 +661,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_cb2_returntofieldcableclub)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_cb2_returntofieldlocal.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_cb2_returntofieldlocal)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6316_cb2_returntofieldlink.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6316_after_cb2_returntofieldlink)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08085afc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08085afc)\n"
     "    \"${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescript.o\"(.text)\n"
@@ -932,6 +952,10 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6314_getgamestat.o"
         "${C_BUILD_DIR}/overworld_b6314_overworld_seteventobjtemplatecoords.o"
         "${C_BUILD_DIR}/overworld_b6314_getmapconnection.o"
+        "${C_BUILD_DIR}/overworld_b6316_loadcurrentmapdata.o"
+        "${C_BUILD_DIR}/overworld_b6316_loadsaveblockmapheader.o"
+        "${C_BUILD_DIR}/overworld_b6316_setdefaultflashlevel.o"
+        "${C_BUILD_DIR}/overworld_b6316_cb2_returntofieldlink.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -1082,4 +1106,8 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6314_getgamestat.o"
         "${C_BUILD_DIR}/overworld_b6314_overworld_seteventobjtemplatecoords.o"
         "${C_BUILD_DIR}/overworld_b6314_getmapconnection.o"
+        "${C_BUILD_DIR}/overworld_b6316_loadcurrentmapdata.o"
+        "${C_BUILD_DIR}/overworld_b6316_loadsaveblockmapheader.o"
+        "${C_BUILD_DIR}/overworld_b6316_setdefaultflashlevel.o"
+        "${C_BUILD_DIR}/overworld_b6316_cb2_returntofieldlink.o"
     VERBATIM)

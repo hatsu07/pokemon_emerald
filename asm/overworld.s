@@ -164,78 +164,9 @@ _08084398: .4byte sFixedHoleWarp
 
 	.section .text.b6294_after_getdestinationwarpmapheader, "ax", %progbits
 
-	thumb_func_start LoadCurrentMapData
-LoadCurrentMapData:
-	push {r4, r5, r6, lr}
-	ldr r1, _08084478
-	ldr r4, _0808447C
-	ldrb r0, [r4, #0x14]
-	strh r0, [r1]
-	ldr r5, _08084480
-	ldr r1, [r5]
-	movs r0, #4
-	ldrsb r0, [r1, r0]
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldrb r1, [r1, #5]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	bl Overworld_GetMapHeaderByGroupAndId
-	adds r1, r4, #0
-	ldm r0!, {r2, r3, r6}
-	stm r1!, {r2, r3, r6}
-	ldm r0!, {r2, r3, r6}
-	stm r1!, {r2, r3, r6}
-	ldr r0, [r0]
-	str r0, [r1]
-	ldr r1, [r5]
-	ldrh r0, [r4, #0x12]
-	strh r0, [r1, #0x32]
-	bl GetMapLayout
-	str r0, [r4]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084478: .4byte sLastMapSectionId
-_0808447C: .4byte gMapHeader
-_08084480: .4byte gSaveBlock1Ptr
-	thumb_func_end LoadCurrentMapData
+	.section .text.b6316_after_loadcurrentmapdata, "ax", %progbits
 
-	thumb_func_start LoadSaveblockMapHeader
-LoadSaveblockMapHeader:
-	push {r4, r5, lr}
-	ldr r4, _080844BC
-	ldr r0, _080844C0
-	ldr r1, [r0]
-	movs r0, #4
-	ldrsb r0, [r1, r0]
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldrb r1, [r1, #5]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	bl Overworld_GetMapHeaderByGroupAndId
-	adds r1, r4, #0
-	ldm r0!, {r2, r3, r5}
-	stm r1!, {r2, r3, r5}
-	ldm r0!, {r2, r3, r5}
-	stm r1!, {r2, r3, r5}
-	ldr r0, [r0]
-	str r0, [r1]
-	bl GetMapLayout
-	str r0, [r4]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080844BC: .4byte gMapHeader
-_080844C0: .4byte gSaveBlock1Ptr
-	thumb_func_end LoadSaveblockMapHeader
+	.section .text.b6316_after_loadsaveblockmapheader, "ax", %progbits
 
 	thumb_func_start SetPlayerCoordsFromWarp
 SetPlayerCoordsFromWarp:
@@ -910,51 +841,7 @@ _08084DB0:
 
 	.section .text.b6300_after_overworld_isbikingallowed, "ax", %progbits
 
-	thumb_func_start SetDefaultFlashLevel
-SetDefaultFlashLevel:
-	push {lr}
-	ldr r0, _08084E10
-	ldrb r1, [r0, #0x15]
-	cmp r1, #0
-	bne _08084E18
-	ldr r0, _08084E14
-	ldr r0, [r0]
-	adds r0, #0x30
-	strb r1, [r0]
-	b _08084E46
-	.align 2, 0
-_08084E10: .4byte gMapHeader
-_08084E14: .4byte gSaveBlock1Ptr
-_08084E18:
-	ldr r0, _08084E30
-	bl FlagGet
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _08084E38
-	ldr r0, _08084E34
-	ldr r0, [r0]
-	adds r0, #0x30
-	movs r1, #1
-	strb r1, [r0]
-	b _08084E46
-	.align 2, 0
-_08084E30: .4byte 0x888
-_08084E34: .4byte gSaveBlock1Ptr
-_08084E38:
-	ldr r0, _08084E4C
-	ldr r1, [r0]
-	ldr r0, _08084E50
-	ldr r0, [r0]
-	subs r0, #1
-	adds r1, #0x30
-	strb r0, [r1]
-_08084E46:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084E4C: .4byte gSaveBlock1Ptr
-_08084E50: .4byte gMaxFlashLevel
-	thumb_func_end SetDefaultFlashLevel
+	.section .text.b6316_after_setdefaultflashlevel, "ax", %progbits
 
 	.section .text.b6298_after_overworld_setflashlevel, "ax", %progbits
 
@@ -1935,25 +1822,7 @@ _08085A58: .4byte CB2_ReturnToFieldLocal
 
 	.section .text.b6300_after_cb2_returntofieldlocal, "ax", %progbits
 
-	thumb_func_start CB2_ReturnToFieldLink
-CB2_ReturnToFieldLink:
-	push {lr}
-	bl Overworld_IsRecvQueueAtMax
-	cmp r0, #0
-	bne _08085A9A
-	ldr r0, _08085AA0
-	bl map_loading_iteration_2_link
-	cmp r0, #0
-	beq _08085A9A
-	ldr r0, _08085AA4
-	bl SetMainCallback2
-_08085A9A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08085AA0: .4byte sMainRuntimeWork7
-_08085AA4: .4byte CB2_Overworld
-	thumb_func_end CB2_ReturnToFieldLink
+	.section .text.b6316_after_cb2_returntofieldlink, "ax", %progbits
 
 	thumb_func_start CB2_ReturnToFieldFromMultiplayer
 CB2_ReturnToFieldFromMultiplayer:
