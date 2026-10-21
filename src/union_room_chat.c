@@ -1,3 +1,16 @@
+#if defined(B6368_UNION_ROOM_CHAT_SETCHATFUNCTION)
+typedef unsigned char B6368_u8;
+typedef signed char B6368_s8;
+typedef unsigned short B6368_u16;
+typedef signed short B6368_s16;
+typedef unsigned int B6368_u32;
+typedef signed int B6368_s32;
+
+#ifdef B6368_UNION_ROOM_CHAT_SETCHATFUNCTION
+extern B6368_u8 *sWork;
+void SetChatFunction(B6368_u16 function){B6368_u16 *w=(B6368_u16 *)sWork;B6368_u16 zero=0;w[2]=function;w[3]=zero;}
+#endif
+#else
 #if defined(B6366_UNION_ROOM_CHAT_PREPARESENDBUFFER_NULL)
 typedef unsigned char B6366_u8;
 typedef signed char B6366_s8;
@@ -53,3 +66,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* B6363 ROM-exact matching-C slices */
 
 #endif /* B6366 ROM-exact matching-C slices */
+
+#endif /* B6368 ROM-exact matching-C slices */

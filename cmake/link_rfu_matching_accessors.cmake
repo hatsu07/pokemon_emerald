@@ -49,6 +49,9 @@ add_agbcc_module(B6366_LINK_RFU_RFUSETSTATUS link_rfu_b6366_rfusetstatus NO_APPE
 add_agbcc_module(B6366_LINK_RFU_RFU_ISPLAYEREXCHANGEACTIVE link_rfu_b6366_rfu_isplayerexchangeactive NO_APPEND
     SOURCE link_rfu DEFINES B6366_LINK_RFU_RFU_ISPLAYEREXCHANGEACTIVE
     SYMBOL_SIZES "Rfu_IsPlayerExchangeActive=16")
+add_agbcc_module(B6368_LINK_RFU_RESETERRORSTATE link_rfu_b6368_reseterrorstate NO_APPEND
+    SOURCE link_rfu DEFINES B6368_LINK_RFU_RESETERRORSTATE
+    SYMBOL_SIZES "ResetErrorState=16")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -72,6 +75,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_getlinkplayercount)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6368_after_reseterrorstate)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6366_rfusetstatus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfusetstatus)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfugetstatus.o\"(.text)\n"
@@ -112,6 +117,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6366_rfu_getindexofnewestchild.o"
         "${C_BUILD_DIR}/link_rfu_b6366_rfusetstatus.o"
         "${C_BUILD_DIR}/link_rfu_b6366_rfu_isplayerexchangeactive.o"
+        "${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -131,4 +137,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6366_rfu_getindexofnewestchild.o"
         "${C_BUILD_DIR}/link_rfu_b6366_rfusetstatus.o"
         "${C_BUILD_DIR}/link_rfu_b6366_rfu_isplayerexchangeactive.o"
+        "${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o"
     VERBATIM)

@@ -1,3 +1,16 @@
+#if defined(B6368_LINK_RFU_RESETERRORSTATE)
+typedef unsigned char B6368_u8;
+typedef signed char B6368_s8;
+typedef unsigned short B6368_u16;
+typedef signed short B6368_s16;
+typedef unsigned int B6368_u32;
+typedef signed int B6368_s32;
+
+#ifdef B6368_LINK_RFU_RESETERRORSTATE
+extern volatile B6368_u8 sRfuLinkWork8[];
+void ResetErrorState(void){volatile B6368_u8 *p=sRfuLinkWork8;B6368_u8 prev=p[0xee];p[0xee]=0;(void)prev;}
+#endif
+#else
 #if defined(B6366_LINK_RFU_RFU_GETINDEXOFNEWESTCHILD) || defined(B6366_LINK_RFU_RFUSETSTATUS) || defined(B6366_LINK_RFU_RFU_ISPLAYEREXCHANGEACTIVE)
 typedef unsigned char B6366_u8;
 typedef signed char B6366_s8;
@@ -111,3 +124,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6363 ROM-exact matching-C slices */
 
 #endif /* B6366 ROM-exact matching-C slices */
+
+#endif /* B6368 ROM-exact matching-C slices */

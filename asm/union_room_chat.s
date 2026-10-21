@@ -1778,17 +1778,7 @@ _0801E9F0: .4byte gPaletteFade
 _0801E9F4: .4byte CB2_ReturnToField
 	thumb_func_end Chat_SaveAndExit
 
-	thumb_func_start SetChatFunction
-SetChatFunction:
-	ldr r1, _0801EA04
-	ldr r1, [r1]
-	movs r2, #0
-	strh r0, [r1, #4]
-	strh r2, [r1, #6]
-	bx lr
-	.align 2, 0
-_0801EA04: .4byte sWork
-	thumb_func_end SetChatFunction
+	.section .text.b6368_after_setchatfunction, "ax", %progbits
 
 	thumb_func_start HandleDPadInput
 HandleDPadInput:

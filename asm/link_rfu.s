@@ -10872,17 +10872,7 @@ _08010C88: .4byte sRfuLinkWork8
 _08010C8C: .4byte sRfuLinkWork5
 	thumb_func_end RfuSetErrorParams
 
-	thumb_func_start ResetErrorState
-ResetErrorState:
-	ldr r0, _08010C9C
-	adds r0, #0xee
-	ldrb r1, [r0]
-	movs r1, #0
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_08010C9C: .4byte sRfuLinkWork8
-	thumb_func_end ResetErrorState
+	.section .text.b6368_after_reseterrorstate, "ax", %progbits
 
 	thumb_func_start RfuSetIgnoreError
 RfuSetIgnoreError:
