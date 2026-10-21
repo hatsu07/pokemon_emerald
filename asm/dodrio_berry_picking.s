@@ -6466,19 +6466,7 @@ _08027804:
 	bx r1
 	thumb_func_end Min
 
-	thumb_func_start GetPlayerIdByPos
-GetPlayerIdByPos:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _08027818
-	ldr r1, [r1]
-	adds r1, #0x34
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	bx lr
-	.align 2, 0
-_08027818: .4byte sDodrioGame
-	thumb_func_end GetPlayerIdByPos
+	.section .text.b6373_after_getplayeridbypos, "ax", %progbits
 
 	thumb_func_start IsDodrioInParty
 IsDodrioInParty:
