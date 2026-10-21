@@ -1,3 +1,16 @@
+#if defined(B6350_FIELD_WEATHER_EFFECT_UPDATESANDSTORMSWIRLSPRITE)
+typedef unsigned char B6350_u8;
+typedef signed char B6350_s8;
+typedef unsigned short B6350_u16;
+typedef signed short B6350_s16;
+typedef unsigned int B6350_u32;
+typedef signed int B6350_s32;
+
+#ifdef B6350_FIELD_WEATHER_EFFECT_UPDATESANDSTORMSWIRLSPRITE
+extern B6350_s16 gSineTable[];
+void UpdateSandstormSwirlSprite(void *sprite){B6350_u8 *s=(B6350_u8 *)sprite;{int y=*(B6350_u16 *)(s+0x22)-1;int limit=48;*(B6350_u16 *)(s+0x22)=y;if((B6350_s16)y< -limit){*(B6350_u16 *)(s+0x22)=208;*(B6350_u16 *)(s+0x2e)=4;}}{int radius=*(B6350_s16 *)(s+0x2e);B6350_s16 *table=gSineTable;int phase=*(B6350_s16 *)(s+0x30);B6350_u32 a=(B6350_u32)(radius*table[phase]);B6350_u32 b=(B6350_u32)(radius*gSineTable[phase+64]);*(B6350_u16 *)(s+0x24)=a>>8;*(B6350_u16 *)(s+0x26)=b>>8;}{B6350_u16 *p=(B6350_u16 *)(s+0x30);*p=(*p+10)&255;}{B6350_u16 *c=(B6350_u16 *)(s+0x32);B6350_u32 next=*c+1;*c=next;if((B6350_s16)next>8){*c=0;*(B6350_u16 *)(s+0x2e)=*(B6350_u16 *)(s+0x2e)+1;}}}
+#endif
+#else
 #if defined(B6346_FIELD_WEATHER_EFFECT_CREATESNOWFLAKESPRITE)
 typedef unsigned char B6346_u8;
 typedef signed char B6346_s8;
@@ -449,3 +462,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6344 ROM-exact matching-C slices */
 
 #endif /* B6346 ROM-exact matching-C slices */
+
+#endif /* B6350 ROM-exact matching-C slices */
