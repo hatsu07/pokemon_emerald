@@ -3805,24 +3805,7 @@ _0811C720: .4byte gSpecialVar_0x8004
 
 	.section .text.b6414_after_didplayerinputquestionnairephrase1, "ax", %progbits
 
-	thumb_func_start DidPlayerInputQuestionnairePhrase2
-DidPlayerInputQuestionnairePhrase2:
-	push {lr}
-	ldr r0, _0811C760
-	movs r1, #4
-	bl IsPhraseDifferentThanPlayerInput
-	movs r1, #0
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0811C758
-	movs r1, #1
-_0811C758:
-	adds r0, r1, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0811C760: .4byte sEasyChatJpPhraseData1
-	thumb_func_end DidPlayerInputQuestionnairePhrase2
+	.section .text.b6417_after_didplayerinputquestionnairephrase2, "ax", %progbits
 
 	thumb_func_start DidPlayerInputABerryMasterWifePhrase
 DidPlayerInputABerryMasterWifePhrase:
@@ -6290,29 +6273,7 @@ _0811DADC: .4byte gText_YouCannotQuitHere
 _0811DAE0: .4byte gText_SectionMustBeCompleted
 	thumb_func_end PrintEasyChatStdMessage
 
-	thumb_func_start CreateEasyChatYesNoMenu
-CreateEasyChatYesNoMenu:
-	push {lr}
-	sub sp, #0xc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0811DB0C
-	movs r1, #1
-	str r1, [sp]
-	movs r1, #0xe
-	str r1, [sp, #4]
-	str r0, [sp, #8]
-	adds r0, r2, #0
-	movs r1, #1
-	movs r2, #0
-	movs r3, #2
-	bl CreateYesNoMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811DB0C: .4byte sEasyChatYesNoWindowTemplate
-	thumb_func_end CreateEasyChatYesNoMenu
+	.section .text.b6417_after_createeasychatyesnomenu, "ax", %progbits
 
 	thumb_func_start AddPhraseWindow
 AddPhraseWindow:
@@ -7694,26 +7655,7 @@ _0811E590: .4byte 0x0000400A
 _0811E594: .4byte 0x0000400B
 	thumb_func_end BufferLowerWindowFrame
 
-	thumb_func_start ResetLowerWindowScroll
-ResetLowerWindowScroll:
-	push {lr}
-	movs r1, #0x80
-	lsls r1, r1, #4
-	movs r0, #2
-	movs r2, #0
-	bl ChangeBgY
-	ldr r0, _0811E5B8
-	ldr r0, [r0]
-	ldr r1, _0811E5BC
-	adds r0, r0, r1
-	movs r1, #0
-	strh r1, [r0]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811E5B8: .4byte sScreenControl
-_0811E5BC: .4byte 0x000002CE
-	thumb_func_end ResetLowerWindowScroll
+	.section .text.b6417_after_resetlowerwindowscroll, "ax", %progbits
 
 	thumb_func_start InitLowerWindowScroll
 InitLowerWindowScroll:

@@ -421,25 +421,7 @@ TakeSelectedPokemonMonFromDaycareShiftSlots:
 	.align 2, 0
 	thumb_func_end TakeSelectedPokemonMonFromDaycareShiftSlots
 
-	thumb_func_start TakePokemonFromDaycare
-TakePokemonFromDaycare:
-	push {lr}
-	ldr r0, _0806F838
-	ldr r0, [r0]
-	ldr r1, _0806F83C
-	adds r0, r0, r1
-	ldr r1, _0806F840
-	ldrb r1, [r1]
-	bl TakeSelectedPokemonMonFromDaycareShiftSlots
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0806F838: .4byte gSaveBlock1Ptr
-_0806F83C: .4byte 0x3030
-_0806F840: .4byte gSpecialVar_0x8004
-	thumb_func_end TakePokemonFromDaycare
+	.section .text.b6417_after_takepokemonfromdaycare, "ax", %progbits
 
 	thumb_func_start GetLevelAfterDaycareSteps
 GetLevelAfterDaycareSteps:

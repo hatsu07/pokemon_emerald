@@ -1453,25 +1453,7 @@ ScrCmd_applymovement_at:
 _08099FF4: .4byte sMovingNpcId
 	thumb_func_end ScrCmd_applymovement_at
 
-	thumb_func_start WaitForMovementFinish
-WaitForMovementFinish:
-	push {lr}
-	ldr r0, _0809A014
-	ldrb r0, [r0]
-	ldr r1, _0809A018
-	ldrb r1, [r1]
-	ldr r2, _0809A01C
-	ldrb r2, [r2]
-	bl ScriptMovement_IsObjectMovementFinished
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A014: .4byte sMovingNpcId
-_0809A018: .4byte sMovingNpcMapNum
-_0809A01C: .4byte sMovingNpcMapGroup
-	thumb_func_end WaitForMovementFinish
+	.section .text.b6417_after_waitformovementfinish, "ax", %progbits
 
 	thumb_func_start ScrCmd_waitmovement
 ScrCmd_waitmovement:

@@ -10934,27 +10934,7 @@ _081B5520:
 	bx r0
 	thumb_func_end DisplayCantUseSurfMessage
 
-	thumb_func_start SetUpFieldMove_Fly
-SetUpFieldMove_Fly:
-	push {lr}
-	ldr r0, _081B553C
-	ldrb r0, [r0, #0x17]
-	bl Overworld_MapTypeAllowsTeleportAndFly
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B5540
-	movs r0, #0
-	b _081B5542
-	.align 2, 0
-_081B553C: .4byte gMapHeader
-_081B5540:
-	movs r0, #1
-_081B5542:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end SetUpFieldMove_Fly
+	.section .text.b6417_after_setupfieldmove_fly, "ax", %progbits
 
 	thumb_func_start CB2_ReturnToPartyMenuFromFlyMap
 CB2_ReturnToPartyMenuFromFlyMap:
@@ -13521,36 +13501,7 @@ _081B69C4: .4byte 0xFEDF0000
 _081B69C8: .4byte sTMHMMoves
 	thumb_func_end ItemIdToBattleMoveId
 
-	thumb_func_start IsMoveHm
-IsMoveHm:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	movs r1, #0
-	ldr r3, _081B69E8
-_081B69D6:
-	adds r0, r1, #0
-	adds r0, #0x32
-	lsls r0, r0, #1
-	adds r0, r0, r3
-	ldrh r0, [r0]
-	cmp r0, r2
-	bne _081B69EC
-	movs r0, #1
-	b _081B69F8
-	.align 2, 0
-_081B69E8: .4byte sTMHMMoves
-_081B69EC:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #7
-	bls _081B69D6
-	movs r0, #0
-_081B69F8:
-	pop {r1}
-	bx r1
-	thumb_func_end IsMoveHm
+	.section .text.b6417_after_ismovehm, "ax", %progbits
 
 	thumb_func_start MonKnowsMove
 MonKnowsMove:

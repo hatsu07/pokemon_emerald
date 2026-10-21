@@ -1,3 +1,16 @@
+#if defined(B6417_SCRCMD_WAITFORMOVEMENTFINISH)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_SCRCMD_WAITFORMOVEMENTFINISH
+extern B6417_u8 sMovingNpcId;extern B6417_u8 sMovingNpcMapNum;extern B6417_u8 sMovingNpcMapGroup;extern B6417_u8 ScriptMovement_IsObjectMovementFinished(B6417_u8,B6417_u8,B6417_u8);
+B6417_u8 WaitForMovementFinish(void){return ScriptMovement_IsObjectMovementFinished(sMovingNpcId,sMovingNpcMapNum,sMovingNpcMapGroup);}
+#endif
+#else
 #if defined(B6397_SCRCMD_COMPARE_012)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -800,3 +813,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

@@ -36,6 +36,12 @@ add_agbcc_module(B6411_PARTY_MENU_CHOOSEMONFORTRADINGBOARD party_menu_b6411_choo
 add_agbcc_module(B6414_PARTY_MENU_BRM_GET_SELECTED_SPECIES party_menu_b6414_brm_get_selected_species NO_APPEND
     SOURCE party_menu DEFINES B6414_PARTY_MENU_BRM_GET_SELECTED_SPECIES
     SYMBOL_SIZES "brm_get_selected_species=40")
+add_agbcc_module(B6417_PARTY_MENU_SETUPFIELDMOVE_FLY party_menu_b6417_setupfieldmove_fly NO_APPEND
+    SOURCE party_menu DEFINES B6417_PARTY_MENU_SETUPFIELDMOVE_FLY
+    SYMBOL_SIZES "SetUpFieldMove_Fly=36")
+add_agbcc_module(B6417_PARTY_MENU_ISMOVEHM party_menu_b6417_ismovehm NO_APPEND
+    SOURCE party_menu DEFINES B6417_PARTY_MENU_ISMOVEHM
+    SYMBOL_SIZES "IsMoveHm=48")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -61,10 +67,14 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6414_after_brm_get_selected_species)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6417_setupfieldmove_fly.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_setupfieldmove_fly)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_createsmallpokeballbuttonsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_partymenustartspriteanim)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6417_ismovehm.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_ismovehm)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_haspartyslotalreadybeenselected)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o\"(.text)\n"
@@ -90,6 +100,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o"
         "${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o"
         "${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o"
+        "${C_BUILD_DIR}/party_menu_b6417_setupfieldmove_fly.o"
+        "${C_BUILD_DIR}/party_menu_b6417_ismovehm.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -106,4 +118,6 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o"
         "${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o"
         "${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o"
+        "${C_BUILD_DIR}/party_menu_b6417_setupfieldmove_fly.o"
+        "${C_BUILD_DIR}/party_menu_b6417_ismovehm.o"
     VERBATIM)

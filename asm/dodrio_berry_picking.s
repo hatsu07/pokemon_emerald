@@ -7963,29 +7963,7 @@ _080283B4: .4byte sDodrioSpriteIds
 
 	.section .text.b6406_after_setalldodrioinvisibility, "ax", %progbits
 
-	thumb_func_start SetDodrioAnim
-SetDodrioAnim:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r2, _08028404
-	lsrs r0, r0, #0x16
-	adds r0, r0, r2
-	ldr r0, [r0]
-	ldrh r2, [r0]
-	lsls r0, r2, #4
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	ldr r2, _08028408
-	adds r0, r0, r2
-	bl StartSpriteAnim
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08028404: .4byte sDodrioSpriteIds
-_08028408: .4byte gSprites
-	thumb_func_end SetDodrioAnim
+	.section .text.b6417_after_setdodrioanim, "ax", %progbits
 
 	.section .text.b6075_dodrio_after_1, "ax", %progbits
 	.align 2, 0
@@ -8744,29 +8722,7 @@ _080289C8: .4byte gSprites
 _080289CC: .4byte sBerrySpriteIds
 	thumb_func_end SetBerryYPos
 
-	thumb_func_start SetBerryAnim
-SetBerryAnim:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r2, _080289F4
-	lsrs r0, r0, #0xe
-	adds r0, r0, r2
-	ldr r0, [r0]
-	ldrh r2, [r0]
-	lsls r0, r2, #4
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	ldr r2, _080289F8
-	adds r0, r0, r2
-	bl StartSpriteAnim
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080289F4: .4byte sBerrySpriteIds
-_080289F8: .4byte gSprites
-	thumb_func_end SetBerryAnim
+	.section .text.b6417_after_setberryanim, "ax", %progbits
 
 	thumb_func_start UnusedSetSpritePos
 UnusedSetSpritePos:

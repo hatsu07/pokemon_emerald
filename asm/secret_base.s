@@ -114,33 +114,7 @@ _080E984C: .4byte 0x00001A9C
 _080E9850: .4byte 0x4054
 	thumb_func_end TrySetCurSecretBaseIndex
 
-	thumb_func_start CheckPlayerHasSecretBase
-CheckPlayerHasSecretBase:
-	push {lr}
-	ldr r0, _080E986C
-	ldr r0, [r0]
-	ldr r1, _080E9870
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	cmp r1, #0
-	beq _080E9878
-	ldr r1, _080E9874
-	movs r0, #1
-	strh r0, [r1]
-	b _080E987C
-	.align 2, 0
-_080E986C: .4byte gSaveBlock1Ptr
-_080E9870: .4byte 0x00001A9C
-_080E9874: .4byte gSpecialVar_Result
-_080E9878:
-	ldr r0, _080E9880
-	strh r1, [r0]
-_080E987C:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E9880: .4byte gSpecialVar_Result
-	thumb_func_end CheckPlayerHasSecretBase
+	.section .text.b6417_after_checkplayerhassecretbase, "ax", %progbits
 
 	thumb_func_start GetSecretBaseTypeInFrontOfPlayer_
 GetSecretBaseTypeInFrontOfPlayer_:

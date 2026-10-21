@@ -1,3 +1,24 @@
+#if defined(B6417_BATTLE_MAIN_SPRITECB_MOVEWILDMONTORIGHT) || defined(B6417_BATTLE_MAIN_SPRITECB_WILDMONANIMATE) || defined(B6417_BATTLE_MAIN_SPRITECB_TRAINERTHROWOBJECT_MAIN)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_BATTLE_MAIN_SPRITECB_MOVEWILDMONTORIGHT
+extern B6417_u16 gIntroSlideFlags;extern void SpriteCb_WildMonShowHealthbox(void *);
+void SpriteCb_MoveWildMonToRight(void *sprite){B6417_u8 *p=(B6417_u8 *)sprite;B6417_u16 *x=(B6417_u16 *)(p+36);if((gIntroSlideFlags&1)==0){*x+=2;if(*x==0)*(void (**)(void *))(p+28)=SpriteCb_WildMonShowHealthbox;}}
+#endif
+#ifdef B6417_BATTLE_MAIN_SPRITECB_WILDMONANIMATE
+extern B6417_u8 gPaletteFade[];extern void BattleAnimateFrontSprite(void *,B6417_u16,B6417_u8,B6417_u8);
+void SpriteCb_WildMonAnimate(void *sprite){B6417_u8 *p=(B6417_u8 *)sprite;if((gPaletteFade[7]&0x80)==0)BattleAnimateFrontSprite(sprite,*(B6417_u16 *)(p+0x32),0,1);}
+#endif
+#ifdef B6417_BATTLE_MAIN_SPRITECB_TRAINERTHROWOBJECT_MAIN
+extern void AnimSetCenterToCornerVecX(void *);extern void SpriteCallbackDummy_3(void *);
+void SpriteCB_TrainerThrowObject_Main(void *sprite){B6417_u8 *p=(B6417_u8 *)sprite;AnimSetCenterToCornerVecX(sprite);if(p[0x3f]&0x10)*(void (**)(void *))(p+0x1c)=SpriteCallbackDummy_3;}
+#endif
+#else
 #if defined(B6411_BATTLE_MAIN_BEGINBATTLEINTRO)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -109,3 +130,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* B6400 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

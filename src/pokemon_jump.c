@@ -1,3 +1,16 @@
+#if defined(B6417_POKEMON_JUMP_SENDPACKET_MEMBERSTATE)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_POKEMON_JUMP_SENDPACKET_MEMBERSTATE
+extern void Rfu_SendPacket(void *);
+void SendPacket_MemberState(void *member,B6417_u8 state,B6417_u16 arg){B6417_u8 packet[12];B6417_u8 *p=(B6417_u8 *)member;packet[0]=4;packet[1]=*(B6417_u16 *)(p+0x10);packet[2]=*(B6417_u32 *)(p+0x14);packet[3]=*(B6417_u32 *)(p+0x18);*(B6417_u16 *)(packet+4)=*(B6417_u16 *)(p+0xe);packet[6]=state;*(B6417_u16 *)(packet+8)=arg;Rfu_SendPacket(packet);}
+#endif
+#else
 #if defined(B6414_POKEMON_JUMP_TRYUPDATEVINESWING)
 typedef unsigned char B6414_u8;
 typedef signed char B6414_s8;
@@ -152,3 +165,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* B6411 ROM-exact matching-C slices */
 
 #endif /* B6414 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

@@ -43,6 +43,12 @@ add_agbcc_module(B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DROP union_room_chat_b6
 add_agbcc_module(B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DISBAND union_room_chat_b6414_preparesendbuffer_disband NO_APPEND
     SOURCE union_room_chat DEFINES B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DISBAND
     SYMBOL_SIZES "PrepareSendBuffer_Disband=40")
+add_agbcc_module(B6417_UNION_ROOM_CHAT_DESTROYYESNOMENUWINDOW union_room_chat_b6417_destroyyesnomenuwindow NO_APPEND
+    SOURCE union_room_chat DEFINES B6417_UNION_ROOM_CHAT_DESTROYYESNOMENUWINDOW
+    SYMBOL_SIZES "DestroyYesNoMenuWindow=36")
+add_agbcc_module(B6417_UNION_ROOM_CHAT_DESTROYSTDMESSAGEWINDOW union_room_chat_b6417_destroystdmessagewindow NO_APPEND
+    SOURCE union_room_chat DEFINES B6417_UNION_ROOM_CHAT_DESTROYSTDMESSAGEWINDOW
+    SYMBOL_SIZES "DestroyStdMessageWindow=36")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -80,6 +86,10 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6363_after_resetdisplaystatedata)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6375_getdisplaysubtaskstatus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6375_after_getdisplaysubtaskstatus)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6417_destroyyesnomenuwindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6417_after_destroyyesnomenuwindow)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6417_destroystdmessagewindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6417_after_destroystdmessagewindow)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -103,6 +113,8 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_join.o"
         "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_drop.o"
         "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_disband.o"
+        "${C_BUILD_DIR}/union_room_chat_b6417_destroyyesnomenuwindow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6417_destroystdmessagewindow.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -121,4 +133,6 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_join.o"
         "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_drop.o"
         "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_disband.o"
+        "${C_BUILD_DIR}/union_room_chat_b6417_destroyyesnomenuwindow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6417_destroystdmessagewindow.o"
     VERBATIM)

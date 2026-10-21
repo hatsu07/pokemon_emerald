@@ -118,28 +118,7 @@ _0800BA52:
 	.align 2, 0
 	thumb_func_end rfu_LMAN_initializeManager
 
-	thumb_func_start rfu_LMAN_endManager
-rfu_LMAN_endManager:
-	push {r4, lr}
-	sub sp, #4
-	mov r1, sp
-	movs r0, #0
-	strh r0, [r1]
-	ldr r4, _0800BA80
-	ldr r2, _0800BA84
-	mov r0, sp
-	adds r1, r4, #0
-	bl CpuSet
-	movs r0, #0xff
-	strb r0, [r4, #6]
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800BA80: .4byte sRfuLinkWork5
-_0800BA84: .4byte 0x1000020
-	thumb_func_end rfu_LMAN_endManager
+	.section .text.b6417_after_rfu_lman_endmanager, "ax", %progbits
 
 	thumb_func_start rfu_LMAN_initializeRFU
 rfu_LMAN_initializeRFU:

@@ -1,3 +1,24 @@
+#if defined(B6417_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE2) || defined(B6417_EASY_CHAT_CREATEEASYCHATYESNOMENU) || defined(B6417_EASY_CHAT_RESETLOWERWINDOWSCROLL)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE2
+extern B6417_u16 sEasyChatJpPhraseData1[];extern B6417_u8 IsPhraseDifferentThanPlayerInput(const B6417_u16 *,B6417_u8);
+B6417_u8 DidPlayerInputQuestionnairePhrase2(void){return !IsPhraseDifferentThanPlayerInput(sEasyChatJpPhraseData1,4);}
+#endif
+#ifdef B6417_EASY_CHAT_CREATEEASYCHATYESNOMENU
+extern B6417_u8 sEasyChatYesNoWindowTemplate[];extern void CreateYesNoMenu(const void *,B6417_u8,B6417_u8,B6417_u8,B6417_u16,B6417_u8,B6417_u8);
+void CreateEasyChatYesNoMenu(B6417_u8 window){CreateYesNoMenu(sEasyChatYesNoWindowTemplate,1,0,2,1,14,window);}
+#endif
+#ifdef B6417_EASY_CHAT_RESETLOWERWINDOWSCROLL
+extern void ChangeBgY(B6417_u8,B6417_u32,B6417_u8);extern B6417_u8 *sScreenControl;
+void ResetLowerWindowScroll(void){ChangeBgY(2,0x800,0);*(B6417_u16 *)(sScreenControl+0x2ce)=0;}
+#endif
+#else
 #if defined(B6414_EASY_CHAT_DOQUIZSETANSWEREASYCHATSCREEN) || defined(B6414_EASY_CHAT_DOQUIZSETQUESTIONEASYCHATSCREEN) || defined(B6414_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE1)
 typedef unsigned char B6414_u8;
 typedef signed char B6414_s8;
@@ -192,3 +213,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* B6411 ROM-exact matching-C slices */
 
 #endif /* B6414 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

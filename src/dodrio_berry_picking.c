@@ -1,3 +1,20 @@
+#if defined(B6417_DODRIO_BERRY_PICKING_SETDODRIOANIM) || defined(B6417_DODRIO_BERRY_PICKING_SETBERRYANIM)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_DODRIO_BERRY_PICKING_SETDODRIOANIM
+extern B6417_u16 *sDodrioSpriteIds[];extern B6417_u8 gSprites[];extern void StartSpriteAnim(void *,B6417_u8);
+void SetDodrioAnim(B6417_u8 index,B6417_u8 anim){B6417_u16 id=*sDodrioSpriteIds[index];StartSpriteAnim(gSprites+68*id,anim);}
+#endif
+#ifdef B6417_DODRIO_BERRY_PICKING_SETBERRYANIM
+extern B6417_u16 *sBerrySpriteIds[];extern B6417_u8 gSprites[];extern void StartSpriteAnim(void *,B6417_u8);
+void SetBerryAnim(B6417_u16 index,B6417_u8 anim){B6417_u16 id=*sBerrySpriteIds[index];StartSpriteAnim(gSprites+68*id,anim);}
+#endif
+#else
 #if defined(B6414_DODRIO_BERRY_PICKING_SETALLDODRIODISABLED)
 typedef unsigned char B6414_u8;
 typedef signed char B6414_s8;
@@ -92,3 +109,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* B6406 ROM-exact matching-C slices */
 
 #endif /* B6414 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

@@ -51,6 +51,12 @@ add_agbcc_module(B6408_LINK_ISSIOMULTIMASTER link_b6408_issiomultimaster NO_APPE
 add_agbcc_module(B6411_LINK_CHECKSHOULDADVANCELINKSTATE link_b6411_checkshouldadvancelinkstate NO_APPEND
     SOURCE link DEFINES B6411_LINK_CHECKSHOULDADVANCELINKSTATE
     SYMBOL_SIZES "CheckShouldAdvanceLinkState=40")
+add_agbcc_module(B6417_LINK_CLEARLINKCALLBACK link_b6417_clearlinkcallback NO_APPEND
+    SOURCE link DEFINES B6417_LINK_CLEARLINKCALLBACK
+    SYMBOL_SIZES "ClearLinkCallback=32")
+add_agbcc_module(B6417_LINK_CLEARLINKCALLBACK_2 link_b6417_clearlinkcallback_2 NO_APPEND
+    SOURCE link DEFINES B6417_LINK_CLEARLINKCALLBACK_2
+    SYMBOL_SIZES "ClearLinkCallback_2=32")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -58,6 +64,10 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/link_setlocallinkplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlocallinkplayerid)\n"
+    "    \"${C_BUILD_DIR}/link_b6417_clearlinkcallback.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6417_after_clearlinkcallback)\n"
+    "    \"${C_BUILD_DIR}/link_b6417_clearlinkcallback_2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6417_after_clearlinkcallback_2)\n"
     "    \"${C_BUILD_DIR}/link_getlinkplayertrainerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getlinkplayertrainerid)\n"
     "    \"${C_BUILD_DIR}/link_b6371_resetblocksend.o\"(.text)\n"
@@ -129,6 +139,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6400_linkcb_blocksendbegin.o"
         "${C_BUILD_DIR}/link_b6408_issiomultimaster.o"
         "${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o"
+        "${C_BUILD_DIR}/link_b6417_clearlinkcallback.o"
+        "${C_BUILD_DIR}/link_b6417_clearlinkcallback_2.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -153,4 +165,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6400_linkcb_blocksendbegin.o"
         "${C_BUILD_DIR}/link_b6408_issiomultimaster.o"
         "${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o"
+        "${C_BUILD_DIR}/link_b6417_clearlinkcallback.o"
+        "${C_BUILD_DIR}/link_b6417_clearlinkcallback_2.o"
     VERBATIM)

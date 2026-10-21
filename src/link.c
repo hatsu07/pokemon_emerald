@@ -1,3 +1,20 @@
+#if defined(B6417_LINK_CLEARLINKCALLBACK) || defined(B6417_LINK_CLEARLINKCALLBACK_2)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_LINK_CLEARLINKCALLBACK
+extern B6417_u8 gWirelessCommType;extern B6417_u32 sLinkWork39;extern void Rfu_set_zero(void);
+void ClearLinkCallback(void){if(gWirelessCommType)Rfu_set_zero();else sLinkWork39=0;}
+#endif
+#ifdef B6417_LINK_CLEARLINKCALLBACK_2
+extern B6417_u8 gWirelessCommType;extern B6417_u32 sLinkWork39;extern void Rfu_set_zero(void);
+void ClearLinkCallback_2(void){if(gWirelessCommType)Rfu_set_zero();else sLinkWork39=0;}
+#endif
+#else
 #if defined(B6411_LINK_CHECKSHOULDADVANCELINKSTATE)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -150,3 +167,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* B6408 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

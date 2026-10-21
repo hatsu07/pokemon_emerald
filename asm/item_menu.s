@@ -114,25 +114,7 @@ CB2_GoToItemDepositMenu:
 _081AA99C: .4byte CB2_PlayerPCExitBagMenu
 	thumb_func_end CB2_GoToItemDepositMenu
 
-	thumb_func_start ApprenticeOpenBagMenu
-ApprenticeOpenBagMenu:
-	push {lr}
-	ldr r2, _081AA9BC
-	movs r0, #9
-	movs r1, #5
-	bl GoToBagMenu
-	ldr r0, _081AA9C0
-	movs r1, #0
-	strh r1, [r0]
-	ldr r0, _081AA9C4
-	strh r1, [r0]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AA9BC: .4byte bag_menu_leave_maybe_3
-_081AA9C0: .4byte gSpecialVar_0x8005
-_081AA9C4: .4byte gSpecialVar_Result
-	thumb_func_end ApprenticeOpenBagMenu
+	.section .text.b6417_after_apprenticeopenbagmenu, "ax", %progbits
 
 	.section .text.b6403_after_favorladyopenbagmenu, "ax", %progbits
 

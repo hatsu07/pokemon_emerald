@@ -5585,31 +5585,7 @@ _08039448: .4byte SpriteCb_MoveWildMonToRight
 _0803944C: .4byte 0x2108
 	thumb_func_end SpriteCb_WildMon
 
-	thumb_func_start SpriteCb_MoveWildMonToRight
-SpriteCb_MoveWildMonToRight:
-	push {lr}
-	adds r2, r0, #0
-	ldr r0, _08039474
-	ldrh r1, [r0]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	bne _08039470
-	ldrh r0, [r2, #0x24]
-	adds r0, #2
-	strh r0, [r2, #0x24]
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _08039470
-	ldr r0, _08039478
-	str r0, [r2, #0x1c]
-_08039470:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08039474: .4byte gIntroSlideFlags
-_08039478: .4byte SpriteCb_WildMonShowHealthbox
-	thumb_func_end SpriteCb_MoveWildMonToRight
+	.section .text.b6417_after_spritecb_movewildmontoright, "ax", %progbits
 
 	thumb_func_start SpriteCb_WildMonShowHealthbox
 SpriteCb_WildMonShowHealthbox:
@@ -5656,27 +5632,7 @@ _080394D0: .4byte SpriteCb_WildMonAnimate
 _080394D4: .4byte 0x2108
 	thumb_func_end SpriteCb_WildMonShowHealthbox
 
-	thumb_func_start SpriteCb_WildMonAnimate
-SpriteCb_WildMonAnimate:
-	push {lr}
-	adds r2, r0, #0
-	ldr r0, _080394F8
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _080394F4
-	ldrh r1, [r2, #0x32]
-	adds r0, r2, #0
-	movs r2, #0
-	movs r3, #1
-	bl BattleAnimateFrontSprite
-_080394F4:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080394F8: .4byte gPaletteFade
-	thumb_func_end SpriteCb_WildMonAnimate
+	.section .text.b6417_after_spritecb_wildmonanimate, "ax", %progbits
 
 	.section .text.b6074_main_after_2, "ax", %progbits
 	.align 2, 0
@@ -6407,27 +6363,7 @@ _08039AA0:
 	bx r0
 	thumb_func_end SpriteCB_PlayerMonFromBall
 
-	thumb_func_start SpriteCB_TrainerThrowObject_Main
-SpriteCB_TrainerThrowObject_Main:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl AnimSetCenterToCornerVecX
-	adds r0, r4, #0
-	adds r0, #0x3f
-	ldrb r1, [r0]
-	movs r0, #0x10
-	ands r0, r1
-	cmp r0, #0
-	beq _08039ABE
-	ldr r0, _08039AC4
-	str r0, [r4, #0x1c]
-_08039ABE:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08039AC4: .4byte SpriteCallbackDummy_3
-	thumb_func_end SpriteCB_TrainerThrowObject_Main
+	.section .text.b6417_after_spritecb_trainerthrowobject_main, "ax", %progbits
 
 	thumb_func_start SpriteCB_TrainerThrowObject
 SpriteCB_TrainerThrowObject:

@@ -4157,31 +4157,7 @@ _081A3890: .4byte 0x00000CB4
 _081A3894: .4byte 0x0000FFFF
 	thumb_func_end ResetFrontierTrainerIds
 
-	thumb_func_start IsTrainerFrontierBrain
-IsTrainerFrontierBrain:
-	push {lr}
-	ldr r0, _081A38AC
-	ldrh r1, [r0]
-	ldr r0, _081A38B0
-	cmp r1, r0
-	bne _081A38B8
-	ldr r1, _081A38B4
-	movs r0, #1
-	b _081A38BC
-	.align 2, 0
-_081A38AC: .4byte gTrainerBattleOpponent_A
-_081A38B0: .4byte 0x000003FE
-_081A38B4: .4byte gSpecialVar_Result
-_081A38B8:
-	ldr r1, _081A38C4
-	movs r0, #0
-_081A38BC:
-	strh r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A38C4: .4byte gSpecialVar_Result
-	thumb_func_end IsTrainerFrontierBrain
+	.section .text.b6417_after_istrainerfrontierbrain, "ax", %progbits
 
 	thumb_func_start GetPlayerSymbolCountForFacility
 GetPlayerSymbolCountForFacility:
@@ -4480,33 +4456,7 @@ _081A3B2C:
 _081A3B34: .4byte (0x08C5 << 16) @ FLAG_SYS_TOWER_GOLD base; high-half form used by original Thumb code
 	thumb_func_end GiveFacilitySymbol
 
-	thumb_func_start CheckBattleTypeFlag
-CheckBattleTypeFlag:
-	push {lr}
-	ldr r0, _081A3B50
-	ldr r1, _081A3B54
-	ldrh r1, [r1]
-	ldr r2, [r0]
-	ands r2, r1
-	cmp r2, #0
-	beq _081A3B5C
-	ldr r1, _081A3B58
-	movs r0, #1
-	strh r0, [r1]
-	b _081A3B60
-	.align 2, 0
-_081A3B50: .4byte gBattleTypeFlags
-_081A3B54: .4byte gSpecialVar_0x8005
-_081A3B58: .4byte gSpecialVar_Result
-_081A3B5C:
-	ldr r0, _081A3B64
-	strh r2, [r0]
-_081A3B60:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A3B64: .4byte gSpecialVar_Result
-	thumb_func_end CheckBattleTypeFlag
+	.section .text.b6417_after_checkbattletypeflag, "ax", %progbits
 
 	thumb_func_start AppendCaughtBannedMonSpeciesName
 AppendCaughtBannedMonSpeciesName:

@@ -4202,27 +4202,7 @@ _0801FD02:
 _0801FD08: .4byte sDisplayWork
 	thumb_func_end HideYesNoMenuWindow
 
-	thumb_func_start DestroyYesNoMenuWindow
-DestroyYesNoMenuWindow:
-	push {r4, lr}
-	ldr r4, _0801FD2C
-	ldr r0, [r4]
-	ldrh r0, [r0, #0x18]
-	cmp r0, #0xff
-	beq _0801FD26
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl RemoveWindow
-	ldr r1, [r4]
-	movs r0, #0xff
-	strh r0, [r1, #0x18]
-_0801FD26:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801FD2C: .4byte sDisplayWork
-	thumb_func_end DestroyYesNoMenuWindow
+	.section .text.b6417_after_destroyyesnomenuwindow, "ax", %progbits
 
 	thumb_func_start ProcessMenuInput
 ProcessMenuInput:
@@ -4446,27 +4426,7 @@ _0801FEDA:
 _0801FEEC: .4byte sDisplayWork
 	thumb_func_end HideStdMessageWindow
 
-	thumb_func_start DestroyStdMessageWindow
-DestroyStdMessageWindow:
-	push {r4, lr}
-	ldr r4, _0801FF10
-	ldr r0, [r4]
-	ldrh r0, [r0, #0x1e]
-	cmp r0, #0xff
-	beq _0801FF0A
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl RemoveWindow
-	ldr r1, [r4]
-	movs r0, #0xff
-	strh r0, [r1, #0x1e]
-_0801FF0A:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801FF10: .4byte sDisplayWork
-	thumb_func_end DestroyStdMessageWindow
+	.section .text.b6417_after_destroystdmessagewindow, "ax", %progbits
 
 	thumb_func_start FillTextEntryWindow
 FillTextEntryWindow:

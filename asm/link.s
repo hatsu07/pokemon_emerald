@@ -1471,47 +1471,9 @@ _08009B1C: .4byte sLinkWork37
 _08009B20: .4byte 0x0000CAFE
 	thumb_func_end LinkCB_SendHeldKeys
 
-	thumb_func_start ClearLinkCallback
-ClearLinkCallback:
-	push {lr}
-	ldr r0, _08009B34
-	ldrb r1, [r0]
-	cmp r1, #0
-	beq _08009B38
-	bl Rfu_set_zero
-	b _08009B3C
-	.align 2, 0
-_08009B34: .4byte gWirelessCommType
-_08009B38:
-	ldr r0, _08009B40
-	str r1, [r0]
-_08009B3C:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08009B40: .4byte sLinkWork39
-	thumb_func_end ClearLinkCallback
+	.section .text.b6417_after_clearlinkcallback, "ax", %progbits
 
-	thumb_func_start ClearLinkCallback_2
-ClearLinkCallback_2:
-	push {lr}
-	ldr r0, _08009B54
-	ldrb r1, [r0]
-	cmp r1, #0
-	beq _08009B58
-	bl Rfu_set_zero
-	b _08009B5C
-	.align 2, 0
-_08009B54: .4byte gWirelessCommType
-_08009B58:
-	ldr r0, _08009B60
-	str r1, [r0]
-_08009B5C:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08009B60: .4byte sLinkWork39
-	thumb_func_end ClearLinkCallback_2
+	.section .text.b6417_after_clearlinkcallback_2, "ax", %progbits
 
 	thumb_func_start GetLinkPlayerCount
 GetLinkPlayerCount:

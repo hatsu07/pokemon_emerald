@@ -27,6 +27,12 @@ add_agbcc_module(B6406_DODRIO_BERRY_PICKING_SETALLDODRIOINVISIBILITY dodrio_berr
 add_agbcc_module(B6414_DODRIO_BERRY_PICKING_SETALLDODRIODISABLED dodrio_berry_picking_b6414_setalldodriodisabled NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6414_DODRIO_BERRY_PICKING_SETALLDODRIODISABLED
     SYMBOL_SIZES "SetAllDodrioDisabled=44")
+add_agbcc_module(B6417_DODRIO_BERRY_PICKING_SETDODRIOANIM dodrio_berry_picking_b6417_setdodrioanim NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6417_DODRIO_BERRY_PICKING_SETDODRIOANIM
+    SYMBOL_SIZES "SetDodrioAnim=44")
+add_agbcc_module(B6417_DODRIO_BERRY_PICKING_SETBERRYANIM dodrio_berry_picking_b6417_setberryanim NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6417_DODRIO_BERRY_PICKING_SETBERRYANIM
+    SYMBOL_SIZES "SetBerryAnim=44")
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -42,8 +48,12 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6403_after_sendpacket_readytoend)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6406_setalldodrioinvisibility.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6406_after_setalldodrioinvisibility)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6417_setdodrioanim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6417_after_setdodrioanim)\n"
     "    \"${C_BUILD_DIR}/dodrio_noop_1_b6075.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6075_dodrio_after_1)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6417_setberryanim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6417_after_setberryanim)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_freeallwindowbuffers_)\n"
     "    \"${C_BUILD_DIR}/dodrio_noop_2_b6075.o\"(.text)\n"
@@ -72,6 +82,8 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6403_sendpacket_readytoend.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6406_setalldodrioinvisibility.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6414_setalldodriodisabled.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6417_setdodrioanim.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6417_setberryanim.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -85,4 +97,6 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6403_sendpacket_readytoend.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6406_setalldodrioinvisibility.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6414_setalldodriodisabled.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6417_setdodrioanim.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6417_setberryanim.o"
     VERBATIM)

@@ -1907,25 +1907,7 @@ Script_StorytellerDisplayStory:
 _0812149C: .4byte sMauvilleOldManWork1
 	thumb_func_end Script_StorytellerDisplayStory
 
-	thumb_func_start ScrSpecial_StorytellerInitializeRandomStat
-ScrSpecial_StorytellerInitializeRandomStat:
-	push {lr}
-	ldr r1, _081214BC
-	ldr r0, _081214C0
-	ldr r0, [r0]
-	ldr r2, _081214C4
-	adds r0, r0, r2
-	str r0, [r1]
-	bl GetFreeStorySlot
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081214BC: .4byte sStorytellerPtr
-_081214C0: .4byte gSaveBlock1Ptr
-_081214C4: .4byte 0x00002E28
-	thumb_func_end ScrSpecial_StorytellerInitializeRandomStat
+	.section .text.b6417_after_scrspecial_storytellerinitializerandomstat, "ax", %progbits
 
 	thumb_func_start ScrSpecial_StorytellerUpdateStat
 ScrSpecial_StorytellerUpdateStat:
@@ -1990,23 +1972,5 @@ _0812153A:
 	.align 2, 0
 	thumb_func_end ScrSpecial_HasStorytellerAlreadyRecorded
 
-	thumb_func_start SanitizeReceivedEmeraldOldMan
-SanitizeReceivedEmeraldOldMan:
-	push {lr}
-	ldr r1, _0812155C
-	ldr r0, _08121560
-	ldr r0, [r0]
-	ldr r2, _08121564
-	adds r0, r0, r2
-	str r0, [r1]
-	bl StorytellerInitializeRandomStat
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0812155C: .4byte sStorytellerPtr
-_08121560: .4byte gSaveBlock1Ptr
-_08121564: .4byte 0x00002E28
-	thumb_func_end SanitizeReceivedEmeraldOldMan
+	.section .text.b6417_after_sanitizereceivedemeraldoldman, "ax", %progbits
 

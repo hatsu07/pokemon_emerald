@@ -74,6 +74,15 @@ add_agbcc_module(B6414_EASY_CHAT_DOQUIZSETQUESTIONEASYCHATSCREEN easy_chat_b6414
 add_agbcc_module(B6414_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE1 easy_chat_b6414_didplayerinputquestionnairephrase1 NO_APPEND
     SOURCE easy_chat DEFINES B6414_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE1
     SYMBOL_SIZES "DidPlayerInputQuestionnairePhrase1=32")
+add_agbcc_module(B6417_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE2 easy_chat_b6417_didplayerinputquestionnairephrase2 NO_APPEND
+    SOURCE easy_chat DEFINES B6417_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE2
+    SYMBOL_SIZES "DidPlayerInputQuestionnairePhrase2=32")
+add_agbcc_module(B6417_EASY_CHAT_CREATEEASYCHATYESNOMENU easy_chat_b6417_createeasychatyesnomenu NO_APPEND
+    SOURCE easy_chat DEFINES B6417_EASY_CHAT_CREATEEASYCHATYESNOMENU
+    SYMBOL_SIZES "CreateEasyChatYesNoMenu=44")
+add_agbcc_module(B6417_EASY_CHAT_RESETLOWERWINDOWSCROLL easy_chat_b6417_resetlowerwindowscroll NO_APPEND
+    SOURCE easy_chat DEFINES B6417_EASY_CHAT_RESETLOWERWINDOWSCROLL
+    SYMBOL_SIZES "ResetLowerWindowScroll=40")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -121,6 +130,12 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectlastrow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6414_didplayerinputquestionnairephrase1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_didplayerinputquestionnairephrase1)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6417_didplayerinputquestionnairephrase2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_didplayerinputquestionnairephrase2)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_createeasychatyesnomenu)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6417_resetlowerwindowscroll.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_resetlowerwindowscroll)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6406_destroyrectanglecursorsprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6406_after_destroyrectanglecursorsprites)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o\"(.text)\n"
@@ -164,6 +179,9 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6414_doquizsetanswereasychatscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6414_doquizsetquestioneasychatscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6414_didplayerinputquestionnairephrase1.o"
+        "${C_BUILD_DIR}/easy_chat_b6417_didplayerinputquestionnairephrase2.o"
+        "${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o"
+        "${C_BUILD_DIR}/easy_chat_b6417_resetlowerwindowscroll.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -192,4 +210,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6414_doquizsetanswereasychatscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6414_doquizsetquestioneasychatscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6414_didplayerinputquestionnairephrase1.o"
+        "${C_BUILD_DIR}/easy_chat_b6417_didplayerinputquestionnairephrase2.o"
+        "${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o"
+        "${C_BUILD_DIR}/easy_chat_b6417_resetlowerwindowscroll.o"
     VERBATIM)

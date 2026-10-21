@@ -7,6 +7,9 @@ add_agbcc_module(B6371_BATTLE_PYRAMID_BAG_INITBATTLEPYRAMIDBAGCURSORPOSITION bat
 add_agbcc_module(B6406_BATTLE_PYRAMID_BAG_SETSWAPLINEINVISIBILITY battle_pyramid_bag_b6406_setswaplineinvisibility NO_APPEND
     SOURCE battle_pyramid_bag DEFINES B6406_BATTLE_PYRAMID_BAG_SETSWAPLINEINVISIBILITY
     SYMBOL_SIZES "SetSwapLineInvisibility=36")
+add_agbcc_module(B6417_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGYESNO battle_pyramid_bag_b6417_createpyramidbagyesno NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6417_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGYESNO
+    SYMBOL_SIZES "CreatePyramidBagYesNo=44")
 set(B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pyramid_bag_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -16,6 +19,8 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6371_after_initbattlepyramidbagcursorposition)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.battle_pyramid_bag_after_getmenuactionwindowid)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6417_createpyramidbagyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6417_after_createpyramidbagyesno)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6406_setswaplineinvisibility.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6406_after_setswaplineinvisibility)\n"
     "  }\n"
@@ -28,9 +33,11 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6371_initbattlepyramidbagcursorposition.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6406_setswaplineinvisibility.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6417_createpyramidbagyesno.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pyramid_bag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
         "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6371_initbattlepyramidbagcursorposition.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6406_setswaplineinvisibility.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6417_createpyramidbagyesno.o"
     VERBATIM)

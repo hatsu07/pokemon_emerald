@@ -1,3 +1,16 @@
+#if defined(B6417_LINK_RFU_RFU_LMAN_ENDMANAGER)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_LINK_RFU_RFU_LMAN_ENDMANAGER
+extern B6417_u8 sRfuLinkWork5[];extern void CpuSet(const void *,void *,B6417_u32);
+void rfu_LMAN_endManager(void){B6417_u16 src[2];src[0]=0;CpuSet(src,sRfuLinkWork5,0x01000020);sRfuLinkWork5[6]=255;}
+#endif
+#else
 #if defined(B6414_LINK_RFU_DEBUG_PRINTEMPTY)
 typedef unsigned char B6414_u8;
 typedef signed char B6414_s8;
@@ -266,3 +279,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6411 ROM-exact matching-C slices */
 
 #endif /* B6414 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

@@ -1,3 +1,16 @@
+#if defined(B6417_SECRET_BASE_CHECKPLAYERHASSECRETBASE)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_SECRET_BASE_CHECKPLAYERHASSECRETBASE
+extern B6417_u8 *gSaveBlock1Ptr;extern B6417_u16 gSpecialVar_Result;
+void CheckPlayerHasSecretBase(void){if(gSaveBlock1Ptr[0x1a9c]!=0)gSpecialVar_Result=1;else gSpecialVar_Result=0;}
+#endif
+#else
 #if defined(B6403_SECRET_BASE_CURMAPISSECRETBASE)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -40,3 +53,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* B6400 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

@@ -3733,30 +3733,7 @@ _081C6564: .4byte gPyramidBagMenu
 _081C6568: .4byte 0x0000080F
 	thumb_func_end CloseMenuActionWindowById
 
-	thumb_func_start CreatePyramidBagYesNo
-CreatePyramidBagYesNo:
-	push {lr}
-	sub sp, #0x10
-	adds r3, r1, #0
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _081C6594
-	movs r2, #2
-	str r2, [sp]
-	movs r2, #1
-	str r2, [sp, #4]
-	movs r2, #0xe
-	str r2, [sp, #8]
-	str r3, [sp, #0xc]
-	movs r2, #1
-	movs r3, #0
-	bl CreateYesNoMenuWithCallbacks
-	add sp, #0x10
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C6594: .4byte sBattlePyramidBagYesNoWindowTemplate
-	thumb_func_end CreatePyramidBagYesNo
+	.section .text.b6417_after_createpyramidbagyesno, "ax", %progbits
 
 	thumb_func_start DisplayItemMessageInBattlePyramid
 DisplayItemMessageInBattlePyramid:

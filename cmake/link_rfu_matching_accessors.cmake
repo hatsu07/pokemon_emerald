@@ -91,11 +91,16 @@ add_agbcc_module(B6411_LINK_RFU_RFU_LMAN_CHILD_LINKRECOVERYPROCESS link_rfu_b641
 add_agbcc_module(B6414_LINK_RFU_DEBUG_PRINTEMPTY link_rfu_b6414_debug_printempty NO_APPEND
     SOURCE link_rfu DEFINES B6414_LINK_RFU_DEBUG_PRINTEMPTY
     SYMBOL_SIZES "Debug_PrintEmpty=32")
+add_agbcc_module(B6417_LINK_RFU_RFU_LMAN_ENDMANAGER link_rfu_b6417_rfu_lman_endmanager NO_APPEND
+    SOURCE link_rfu DEFINES B6417_LINK_RFU_RFU_LMAN_ENDMANAGER
+    SYMBOL_SIZES "rfu_LMAN_endManager=44")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6417_rfu_lman_endmanager.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6417_after_rfu_lman_endmanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_lman_powerdownrfu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_lman_powerdownrfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6411_rfu_lman_child_linkrecoveryprocess.o\"(.text)\n"
@@ -196,6 +201,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6408_clearrecvcommands.o"
         "${C_BUILD_DIR}/link_rfu_b6411_rfu_lman_child_linkrecoveryprocess.o"
         "${C_BUILD_DIR}/link_rfu_b6414_debug_printempty.o"
+        "${C_BUILD_DIR}/link_rfu_b6417_rfu_lman_endmanager.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -229,4 +235,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6408_clearrecvcommands.o"
         "${C_BUILD_DIR}/link_rfu_b6411_rfu_lman_child_linkrecoveryprocess.o"
         "${C_BUILD_DIR}/link_rfu_b6414_debug_printempty.o"
+        "${C_BUILD_DIR}/link_rfu_b6417_rfu_lman_endmanager.o"
     VERBATIM)

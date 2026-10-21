@@ -7373,32 +7373,7 @@ _0802DF22:
 	.align 2, 0
 	thumb_func_end RecvPacket_LeaderState
 
-	thumb_func_start SendPacket_MemberState
-SendPacket_MemberState:
-	push {r4, lr}
-	sub sp, #0xc
-	mov r4, sp
-	movs r3, #4
-	strb r3, [r4]
-	ldrh r3, [r0, #0x10]
-	strb r3, [r4, #1]
-	ldr r3, [r0, #0x14]
-	strb r3, [r4, #2]
-	ldr r3, [r0, #0x18]
-	strb r3, [r4, #3]
-	mov r3, sp
-	ldrh r0, [r0, #0xe]
-	strh r0, [r3, #4]
-	mov r0, sp
-	strb r1, [r0, #6]
-	strh r2, [r0, #8]
-	bl Rfu_SendPacket
-	add sp, #0xc
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SendPacket_MemberState
+	.section .text.b6417_after_sendpacket_memberstate, "ax", %progbits
 
 	thumb_func_start RecvPacket_MemberStateToLeader
 RecvPacket_MemberStateToLeader:

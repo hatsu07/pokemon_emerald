@@ -1,3 +1,20 @@
+#if defined(B6417_MAUVILLE_OLD_MAN_SCRSPECIAL_STORYTELLERINITIALIZERANDOMSTAT) || defined(B6417_MAUVILLE_OLD_MAN_SANITIZERECEIVEDEMERALDOLDMAN)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_MAUVILLE_OLD_MAN_SCRSPECIAL_STORYTELLERINITIALIZERANDOMSTAT
+extern B6417_u8 *gSaveBlock1Ptr;extern B6417_u8 *sStorytellerPtr;extern B6417_u8 GetFreeStorySlot(void);
+B6417_u8 ScrSpecial_StorytellerInitializeRandomStat(void){sStorytellerPtr=gSaveBlock1Ptr+0x2e28;return GetFreeStorySlot();}
+#endif
+#ifdef B6417_MAUVILLE_OLD_MAN_SANITIZERECEIVEDEMERALDOLDMAN
+extern B6417_u8 *gSaveBlock1Ptr;extern B6417_u8 *sStorytellerPtr;extern B6417_u8 StorytellerInitializeRandomStat(void);
+B6417_u8 SanitizeReceivedEmeraldOldMan(void){sStorytellerPtr=gSaveBlock1Ptr+0x2e28;return StorytellerInitializeRandomStat();}
+#endif
+#else
 #if defined(B6386_MAUVILLE_OLD_MAN_SCRSPECIAL_HASBARDSONGBEENCHANGED) || defined(B6386_MAUVILLE_OLD_MAN_STORYTELLERSETRECORDEDTRAINERSTAT)
 typedef unsigned char B6386_u8;
 typedef signed char B6386_s8;
@@ -64,3 +81,5 @@ void SetupTrader(void) { Storyteller_ResetFlag(); }
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6386 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

@@ -1,3 +1,16 @@
+#if defined(B6417_ITEM_MENU_APPRENTICEOPENBAGMENU)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_ITEM_MENU_APPRENTICEOPENBAGMENU
+extern B6417_u16 gSpecialVar_0x8005;extern B6417_u16 gSpecialVar_Result;extern void bag_menu_leave_maybe_3(void);extern void GoToBagMenu(B6417_u8,B6417_u8,void (*)(void));
+void ApprenticeOpenBagMenu(void){GoToBagMenu(9,5,bag_menu_leave_maybe_3);gSpecialVar_0x8005=0;gSpecialVar_Result=0;}
+#endif
+#else
 #if defined(B6406_ITEM_MENU_CANSWAPITEMS) || defined(B6406_ITEM_MENU_BAG_MENU_LEAVE_MAYBE_3) || defined(B6406_ITEM_MENU_CB2_FAVORLADYEXITBAGMENU) || defined(B6406_ITEM_MENU_CB2_QUIZLADYEXITBAGMENU)
 typedef unsigned char B6406_u8;
 typedef signed char B6406_s8;
@@ -59,3 +72,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* B6403 ROM-exact matching-C slices */
 
 #endif /* B6406 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

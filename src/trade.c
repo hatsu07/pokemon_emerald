@@ -1,3 +1,16 @@
+#if defined(B6417_TRADE_SPRITECB_GBASCREEN)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_TRADE_SPRITECB_GBASCREEN
+extern void PlaySE(B6417_u16);
+void SpriteCB_GbaScreen(void *sprite){B6417_u8 *p=(B6417_u8 *)sprite;B6417_u16 *t=(B6417_u16 *)(p+0x2e);++*t;if((B6417_s16)*t==15){PlaySE(204);*t=0;}}
+#endif
+#else
 #if defined(B6414_TRADE_SPRITECB_LINKMONGLOW) || defined(B6414_TRADE_SPRITECB_CABLEENDSENDING) || defined(B6414_TRADE_SPRITECB_CABLEENDRECEIVING)
 typedef unsigned char B6414_u8;
 typedef signed char B6414_s8;
@@ -94,3 +107,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* B6411 ROM-exact matching-C slices */
 
 #endif /* B6414 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

@@ -25,11 +25,16 @@ add_agbcc_module(B6406_ITEM_MENU_CB2_FAVORLADYEXITBAGMENU item_menu_b6406_cb2_fa
 add_agbcc_module(B6406_ITEM_MENU_CB2_QUIZLADYEXITBAGMENU item_menu_b6406_cb2_quizladyexitbagmenu NO_APPEND
     SOURCE item_menu DEFINES B6406_ITEM_MENU_CB2_QUIZLADYEXITBAGMENU
     SYMBOL_SIZES "CB2_QuizLadyExitBagMenu=32")
+add_agbcc_module(B6417_ITEM_MENU_APPRENTICEOPENBAGMENU item_menu_b6417_apprenticeopenbagmenu NO_APPEND
+    SOURCE item_menu DEFINES B6417_ITEM_MENU_APPRENTICEOPENBAGMENU
+    SYMBOL_SIZES "ApprenticeOpenBagMenu=40")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6417_apprenticeopenbagmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6417_after_apprenticeopenbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_favorladyopenbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_favorladyopenbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_quizladyopenbagmenu.o\"(.text)\n"
@@ -61,6 +66,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6406_bag_menu_leave_maybe_3.o"
         "${C_BUILD_DIR}/item_menu_b6406_cb2_favorladyexitbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6417_apprenticeopenbagmenu.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -71,4 +77,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6406_bag_menu_leave_maybe_3.o"
         "${C_BUILD_DIR}/item_menu_b6406_cb2_favorladyexitbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6417_apprenticeopenbagmenu.o"
     VERBATIM)

@@ -7123,27 +7123,7 @@ _0807A528: .4byte sLinkMonShadow_Pal
 
 	.section .text.b6414_after_spritecb_cableendreceiving, "ax", %progbits
 
-	thumb_func_start SpriteCB_GbaScreen
-SpriteCB_GbaScreen:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrh r0, [r4, #0x2e]
-	adds r0, #1
-	strh r0, [r4, #0x2e]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0xf
-	bne _0807A590
-	movs r0, #0xcc
-	bl PlaySE
-	movs r0, #0
-	strh r0, [r4, #0x2e]
-_0807A590:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SpriteCB_GbaScreen
+	.section .text.b6417_after_spritecb_gbascreen, "ax", %progbits
 
 	thumb_func_start SetTradeBGAffine
 SetTradeBGAffine:

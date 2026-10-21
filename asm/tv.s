@@ -9880,28 +9880,7 @@ _080F192C: .4byte sTvWork2
 _080F1930: .4byte sTaskWork10
 	thumb_func_end SetMixedPokeNews
 
-	thumb_func_start InitTryMixPokeNewsShow
-InitTryMixPokeNewsShow:
-	push {lr}
-	ldr r0, [r0]
-	ldr r1, [r1]
-	ldr r2, _080F1958
-	ldrb r2, [r2]
-	lsls r2, r2, #0x18
-	asrs r2, r2, #0x18
-	lsls r2, r2, #2
-	adds r1, r1, r2
-	ldr r2, _080F195C
-	ldrb r2, [r2]
-	lsls r2, r2, #0x18
-	asrs r2, r2, #0x18
-	bl TryMixPokeNewsShow
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F1958: .4byte sTvWork3
-_080F195C: .4byte sTaskWork10
-	thumb_func_end InitTryMixPokeNewsShow
+	.section .text.b6417_after_inittrymixpokenewsshow, "ax", %progbits
 
 	thumb_func_start TryMixPokeNewsShow
 TryMixPokeNewsShow:

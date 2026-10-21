@@ -1,3 +1,20 @@
+#if defined(B6417_UNION_ROOM_CHAT_DESTROYYESNOMENUWINDOW) || defined(B6417_UNION_ROOM_CHAT_DESTROYSTDMESSAGEWINDOW)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_UNION_ROOM_CHAT_DESTROYYESNOMENUWINDOW
+extern B6417_u8 *sDisplayWork;extern void RemoveWindow(B6417_u8);
+void DestroyYesNoMenuWindow(void){B6417_u8 *p=sDisplayWork;B6417_u16 id=*(B6417_u16 *)(p+24);if(id!=0xff){RemoveWindow((B6417_u8)id);*(B6417_u16 *)(sDisplayWork+24)=0xff;}}
+#endif
+#ifdef B6417_UNION_ROOM_CHAT_DESTROYSTDMESSAGEWINDOW
+extern B6417_u8 *sDisplayWork;extern void RemoveWindow(B6417_u8);
+void DestroyStdMessageWindow(void){B6417_u8 *p=sDisplayWork;B6417_u16 id=*(B6417_u16 *)(p+30);if(id!=0xff){RemoveWindow((B6417_u8)id);*(B6417_u16 *)(sDisplayWork+30)=0xff;}}
+#endif
+#else
 #if defined(B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_JOIN) || defined(B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DROP) || defined(B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DISBAND)
 typedef unsigned char B6414_u8;
 typedef signed char B6414_s8;
@@ -151,3 +168,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* B6403 ROM-exact matching-C slices */
 
 #endif /* B6414 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

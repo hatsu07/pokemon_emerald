@@ -1,3 +1,16 @@
+#if defined(B6417_TV_INITTRYMIXPOKENEWSSHOW)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_TV_INITTRYMIXPOKENEWSSHOW
+extern B6417_u8 sTvWork3;extern B6417_u8 sTaskWork10;extern void TryMixPokeNewsShow(void *,void *,B6417_s8);
+void InitTryMixPokeNewsShow(void *left,void *right){B6417_u8 *p=*(B6417_u8 **)left;B6417_u8 *q=*(B6417_u8 **)right;TryMixPokeNewsShow(p,q+4*(B6417_s8)sTvWork3,(B6417_s8)sTaskWork10);}
+#endif
+#else
 #if defined(B6411_TV_GETFIRSTEMPTYPOKENEWSSLOT) || defined(B6411_TV_FINDEMPTYTVSLOTWITHINFIRSTFIVESHOWSOFARRAY) || defined(B6411_TV_TV_BERNOULLITRIAL)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -106,3 +119,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* B6406 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

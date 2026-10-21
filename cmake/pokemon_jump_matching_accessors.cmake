@@ -44,6 +44,9 @@ add_agbcc_module(B6411_POKEMON_JUMP_GETPOKEMONJUMPSPECIESIDX pokemon_jump_b6411_
 add_agbcc_module(B6414_POKEMON_JUMP_TRYUPDATEVINESWING pokemon_jump_b6414_tryupdatevineswing NO_APPEND
     SOURCE pokemon_jump DEFINES B6414_POKEMON_JUMP_TRYUPDATEVINESWING
     SYMBOL_SIZES "TryUpdateVineSwing=32")
+add_agbcc_module(B6417_POKEMON_JUMP_SENDPACKET_MEMBERSTATE pokemon_jump_b6417_sendpacket_memberstate NO_APPEND
+    SOURCE pokemon_jump DEFINES B6417_POKEMON_JUMP_SENDPACKET_MEMBERSTATE
+    SYMBOL_SIZES "SendPacket_MemberState=48")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -79,6 +82,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6406_after_setupresetvinegfx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6403_after_sendpacket_moninfo)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6417_sendpacket_memberstate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6417_after_sendpacket_memberstate)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_getpokejumprecords.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.pokemon_jump_after_getpokejumprecords)\n"
     "  }\n"
@@ -104,6 +109,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o"
         "${C_BUILD_DIR}/pokemon_jump_b6411_getpokemonjumpspeciesidx.o"
         "${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6417_sendpacket_memberstate.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -122,4 +128,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o"
         "${C_BUILD_DIR}/pokemon_jump_b6411_getpokemonjumpspeciesidx.o"
         "${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6417_sendpacket_memberstate.o"
     VERBATIM)

@@ -33,6 +33,9 @@ add_agbcc_module(B6411_TV_FINDEMPTYTVSLOTWITHINFIRSTFIVESHOWSOFARRAY tv_b6411_fi
 add_agbcc_module(B6411_TV_TV_BERNOULLITRIAL tv_b6411_tv_bernoullitrial NO_APPEND
     SOURCE tv DEFINES B6411_TV_TV_BERNOULLITRIAL
     SYMBOL_SIZES "TV_BernoulliTrial=32")
+add_agbcc_module(B6417_TV_INITTRYMIXPOKENEWSSHOW tv_b6417_inittrymixpokenewsshow NO_APPEND
+    SOURCE tv DEFINES B6417_TV_INITTRYMIXPOKENEWSSHOW
+    SYMBOL_SIZES "InitTryMixPokeNewsShow=44")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -58,6 +61,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6386_after_getplayeridasu32)\n"
     "    \"${C_BUILD_DIR}/tv_b6389_settvshowinactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6389_after_settvshowinactive)\n"
+    "    \"${C_BUILD_DIR}/tv_b6417_inittrymixpokenewsshow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6417_after_inittrymixpokenewsshow)\n"
     "    \"${C_BUILD_DIR}/tv_noop_dummied_b6085.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6085_tv_after_dummied)\n"
     "    \"${C_BUILD_DIR}/tv_b6366_resettvshowstate.o\"(.text)\n"
@@ -81,6 +86,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6411_getfirstemptypokenewsslot.o"
         "${C_BUILD_DIR}/tv_b6411_findemptytvslotwithinfirstfiveshowsofarray.o"
         "${C_BUILD_DIR}/tv_b6411_tv_bernoullitrial.o"
+        "${C_BUILD_DIR}/tv_b6417_inittrymixpokenewsshow.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -95,4 +101,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6411_getfirstemptypokenewsslot.o"
         "${C_BUILD_DIR}/tv_b6411_findemptytvslotwithinfirstfiveshowsofarray.o"
         "${C_BUILD_DIR}/tv_b6411_tv_bernoullitrial.o"
+        "${C_BUILD_DIR}/tv_b6417_inittrymixpokenewsshow.o"
     VERBATIM)

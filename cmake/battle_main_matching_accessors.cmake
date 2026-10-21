@@ -45,6 +45,15 @@ add_agbcc_module(B6400_BATTLE_MAIN_ANIMSETCENTERTOCORNERVECX battle_main_b6400_a
 add_agbcc_module(B6411_BATTLE_MAIN_BEGINBATTLEINTRO battle_main_b6411_beginbattleintro NO_APPEND
     SOURCE battle_main DEFINES B6411_BATTLE_MAIN_BEGINBATTLEINTRO
     SYMBOL_SIZES "BeginBattleIntro=36")
+add_agbcc_module(B6417_BATTLE_MAIN_SPRITECB_MOVEWILDMONTORIGHT battle_main_b6417_spritecb_movewildmontoright NO_APPEND
+    SOURCE battle_main DEFINES B6417_BATTLE_MAIN_SPRITECB_MOVEWILDMONTORIGHT
+    SYMBOL_SIZES "SpriteCb_MoveWildMonToRight=44")
+add_agbcc_module(B6417_BATTLE_MAIN_SPRITECB_WILDMONANIMATE battle_main_b6417_spritecb_wildmonanimate NO_APPEND
+    SOURCE battle_main DEFINES B6417_BATTLE_MAIN_SPRITECB_WILDMONANIMATE
+    SYMBOL_SIZES "SpriteCb_WildMonAnimate=36")
+add_agbcc_module(B6417_BATTLE_MAIN_SPRITECB_TRAINERTHROWOBJECT_MAIN battle_main_b6417_spritecb_trainerthrowobject_main NO_APPEND
+    SOURCE battle_main DEFINES B6417_BATTLE_MAIN_SPRITECB_TRAINERTHROWOBJECT_MAIN
+    SYMBOL_SIZES "SpriteCB_TrainerThrowObject_Main=36")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -54,6 +63,10 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6371_after_spritecb_unusedbattleinit)\n"
     "    \"${C_BUILD_DIR}/battle_main_noop_1_b6074.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6074_main_after_1)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6417_spritecb_movewildmontoright.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6417_after_spritecb_movewildmontoright)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6417_spritecb_wildmonanimate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6417_after_spritecb_wildmonanimate)\n"
     "    \"${C_BUILD_DIR}/battle_main_noop_2_b6074.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6074_main_after_2)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6371_spritecb_initflicker.o\"(.text)\n"
@@ -66,6 +79,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6074_main_after_3)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6397_spritecb_faintslideanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6397_after_spritecb_faintslideanim)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6417_spritecb_trainerthrowobject_main.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6417_after_spritecb_trainerthrowobject_main)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6400_animsetcentertocornervecx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6400_after_animsetcentertocornervecx)\n"
     "    \"${C_BUILD_DIR}/battle_main_noop_4_b6074.o\"(.text)\n"
@@ -108,6 +123,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6397_battleintroskiprecordmonstodex.o"
         "${C_BUILD_DIR}/battle_main_b6400_animsetcentertocornervecx.o"
         "${C_BUILD_DIR}/battle_main_b6411_beginbattleintro.o"
+        "${C_BUILD_DIR}/battle_main_b6417_spritecb_movewildmontoright.o"
+        "${C_BUILD_DIR}/battle_main_b6417_spritecb_wildmonanimate.o"
+        "${C_BUILD_DIR}/battle_main_b6417_spritecb_trainerthrowobject_main.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -127,4 +145,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6397_battleintroskiprecordmonstodex.o"
         "${C_BUILD_DIR}/battle_main_b6400_animsetcentertocornervecx.o"
         "${C_BUILD_DIR}/battle_main_b6411_beginbattleintro.o"
+        "${C_BUILD_DIR}/battle_main_b6417_spritecb_movewildmontoright.o"
+        "${C_BUILD_DIR}/battle_main_b6417_spritecb_wildmonanimate.o"
+        "${C_BUILD_DIR}/battle_main_b6417_spritecb_trainerthrowobject_main.o"
     VERBATIM)

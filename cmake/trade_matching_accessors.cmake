@@ -38,6 +38,9 @@ add_agbcc_module(B6414_TRADE_SPRITECB_CABLEENDSENDING trade_b6414_spritecb_cable
 add_agbcc_module(B6414_TRADE_SPRITECB_CABLEENDRECEIVING trade_b6414_spritecb_cableendreceiving NO_APPEND
     SOURCE trade DEFINES B6414_TRADE_SPRITECB_CABLEENDRECEIVING
     SYMBOL_SIZES "SpriteCB_CableEndReceiving=36")
+add_agbcc_module(B6417_TRADE_SPRITECB_GBASCREEN trade_b6417_spritecb_gbascreen NO_APPEND
+    SOURCE trade DEFINES B6417_TRADE_SPRITECB_GBASCREEN
+    SYMBOL_SIZES "SpriteCB_GbaScreen=36")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -61,6 +64,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6414_after_spritecb_cableendsending)\n"
     "    \"${C_BUILD_DIR}/trade_b6414_spritecb_cableendreceiving.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6414_after_spritecb_cableendreceiving)\n"
+    "    \"${C_BUILD_DIR}/trade_b6417_spritecb_gbascreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6417_after_spritecb_gbascreen)\n"
     "    \"${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
     "    \"${C_BUILD_DIR}/trade_loadtradeanimgfx.o\"(.text)\n"
@@ -83,6 +88,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6414_spritecb_linkmonglow.o"
         "${C_BUILD_DIR}/trade_b6414_spritecb_cableendsending.o"
         "${C_BUILD_DIR}/trade_b6414_spritecb_cableendreceiving.o"
+        "${C_BUILD_DIR}/trade_b6417_spritecb_gbascreen.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -96,4 +102,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6414_spritecb_linkmonglow.o"
         "${C_BUILD_DIR}/trade_b6414_spritecb_cableendsending.o"
         "${C_BUILD_DIR}/trade_b6414_spritecb_cableendreceiving.o"
+        "${C_BUILD_DIR}/trade_b6417_spritecb_gbascreen.o"
     VERBATIM)

@@ -1,3 +1,20 @@
+#if defined(B6417_FRONTIER_UTIL_ISTRAINERFRONTIERBRAIN) || defined(B6417_FRONTIER_UTIL_CHECKBATTLETYPEFLAG)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_FRONTIER_UTIL_ISTRAINERFRONTIERBRAIN
+extern B6417_u16 gTrainerBattleOpponent_A;extern B6417_u16 gSpecialVar_Result;
+void IsTrainerFrontierBrain(void){if(gTrainerBattleOpponent_A==0x3fe)gSpecialVar_Result=1;else gSpecialVar_Result=0;}
+#endif
+#ifdef B6417_FRONTIER_UTIL_CHECKBATTLETYPEFLAG
+extern B6417_u32 gBattleTypeFlags;extern B6417_u16 gSpecialVar_0x8005;extern B6417_u16 gSpecialVar_Result;
+void CheckBattleTypeFlag(void){if(gBattleTypeFlags&gSpecialVar_0x8005)gSpecialVar_Result=1;else gSpecialVar_Result=0;}
+#endif
+#else
 #if defined(B6403_FRONTIER_UTIL_CALLFRONTIERUTILFUNC)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -46,3 +63,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* B6400 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

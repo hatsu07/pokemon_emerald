@@ -1,3 +1,16 @@
+#if defined(B6417_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGYESNO)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGYESNO
+extern B6417_u8 sBattlePyramidBagYesNoWindowTemplate[];extern void CreateYesNoMenuWithCallbacks(B6417_u8,const void *,B6417_u8,B6417_u8,B6417_u8,B6417_u8,B6417_u8,void *);
+void CreatePyramidBagYesNo(B6417_u8 window,void *cb){CreateYesNoMenuWithCallbacks(window,sBattlePyramidBagYesNoWindowTemplate,1,0,2,1,14,cb);}
+#endif
+#else
 #if defined(B6406_BATTLE_PYRAMID_BAG_SETSWAPLINEINVISIBILITY)
 typedef unsigned char B6406_u8;
 typedef signed char B6406_s8;
@@ -36,3 +49,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6406 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */

@@ -4769,47 +4769,7 @@ _080E4864: .4byte sText_AlphabetUpperLower
 
 	.section .text.b6414_after_debug_namingscreenbox, "ax", %progbits
 
-	thumb_func_start Debug_NamingScreenCaughtMon
-Debug_NamingScreenCaughtMon:
-	push {lr}
-	sub sp, #8
-	ldr r0, _080E48D8
-	ldr r1, [r0]
-	ldrb r2, [r1, #8]
-	movs r0, #0
-	str r0, [sp]
-	ldr r0, _080E48DC
-	str r0, [sp, #4]
-	movs r0, #2
-	movs r3, #0
-	bl DoNamingScreen
-	add sp, #8
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E48D8: .4byte gSaveBlock2Ptr
-_080E48DC: .4byte CB2_ReturnToFieldWithOpenMenu
-	thumb_func_end Debug_NamingScreenCaughtMon
+	.section .text.b6417_after_debug_namingscreencaughtmon, "ax", %progbits
 
-	thumb_func_start Debug_NamingScreenNickname
-Debug_NamingScreenNickname:
-	push {lr}
-	sub sp, #8
-	ldr r0, _080E4900
-	ldr r1, [r0]
-	ldrb r2, [r1, #8]
-	movs r0, #0
-	str r0, [sp]
-	ldr r0, _080E4904
-	str r0, [sp, #4]
-	movs r0, #3
-	movs r3, #0
-	bl DoNamingScreen
-	add sp, #8
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E4900: .4byte gSaveBlock2Ptr
-_080E4904: .4byte CB2_ReturnToFieldWithOpenMenu
-	thumb_func_end Debug_NamingScreenNickname
+	.section .text.b6417_after_debug_namingscreennickname, "ax", %progbits
 

@@ -53,6 +53,12 @@ add_agbcc_module(B6414_NAMING_SCREEN_DEBUG_NAMINGSCREENPLAYER naming_screen_b641
 add_agbcc_module(B6414_NAMING_SCREEN_DEBUG_NAMINGSCREENBOX naming_screen_b6414_debug_namingscreenbox NO_APPEND
     SOURCE naming_screen DEFINES B6414_NAMING_SCREEN_DEBUG_NAMINGSCREENBOX
     SYMBOL_SIZES "Debug_NamingScreenBox=40")
+add_agbcc_module(B6417_NAMING_SCREEN_DEBUG_NAMINGSCREENCAUGHTMON naming_screen_b6417_debug_namingscreencaughtmon NO_APPEND
+    SOURCE naming_screen DEFINES B6417_NAMING_SCREEN_DEBUG_NAMINGSCREENCAUGHTMON
+    SYMBOL_SIZES "Debug_NamingScreenCaughtMon=40")
+add_agbcc_module(B6417_NAMING_SCREEN_DEBUG_NAMINGSCREENNICKNAME naming_screen_b6417_debug_namingscreennickname NO_APPEND
+    SOURCE naming_screen DEFINES B6417_NAMING_SCREEN_DEBUG_NAMINGSCREENNICKNAME
+    SYMBOL_SIZES "Debug_NamingScreenNickname=40")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -86,6 +92,10 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6414_after_debug_namingscreenplayer)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenbox.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6414_after_debug_namingscreenbox)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreencaughtmon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6417_after_debug_namingscreencaughtmon)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreennickname.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6417_after_debug_namingscreennickname)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -107,6 +117,8 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6414_restorebuttoncolor.o"
         "${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenplayer.o"
         "${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenbox.o"
+        "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreencaughtmon.o"
+        "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreennickname.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -123,4 +135,6 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6414_restorebuttoncolor.o"
         "${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenplayer.o"
         "${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenbox.o"
+        "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreencaughtmon.o"
+        "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreennickname.o"
     VERBATIM)

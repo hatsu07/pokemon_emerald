@@ -1,3 +1,16 @@
+#if defined(B6417_DAYCARE_TAKEPOKEMONFROMDAYCARE)
+typedef unsigned char B6417_u8;
+typedef signed char B6417_s8;
+typedef unsigned short B6417_u16;
+typedef signed short B6417_s16;
+typedef unsigned int B6417_u32;
+typedef signed int B6417_s32;
+
+#ifdef B6417_DAYCARE_TAKEPOKEMONFROMDAYCARE
+extern B6417_u8 *gSaveBlock1Ptr;extern B6417_u16 gSpecialVar_0x8004;extern B6417_u16 TakeSelectedPokemonMonFromDaycareShiftSlots(void *,B6417_u8);
+B6417_u16 TakePokemonFromDaycare(void){return (B6417_u16)TakeSelectedPokemonMonFromDaycareShiftSlots(gSaveBlock1Ptr+0x3030,(B6417_u8)gSpecialVar_0x8004);}
+#endif
+#else
 #if defined(B6403_DAYCARE_SHOULDEGGHATCH)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -72,3 +85,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* B6389 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6417 ROM-exact matching-C slices */
