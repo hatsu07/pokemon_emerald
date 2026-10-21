@@ -82,6 +82,9 @@ add_agbcc_module(B6403_LINK_RFU_DISCONNECTNEWCHILD link_rfu_b6403_disconnectnewc
 add_agbcc_module(B6406_LINK_RFU_ISLINKRFUTASKFINISHED link_rfu_b6406_islinkrfutaskfinished NO_APPEND
     SOURCE link_rfu DEFINES B6406_LINK_RFU_ISLINKRFUTASKFINISHED
     SYMBOL_SIZES "IsLinkRfuTaskFinished=40")
+add_agbcc_module(B6408_LINK_RFU_CLEARRECVCOMMANDS link_rfu_b6408_clearrecvcommands NO_APPEND
+    SOURCE link_rfu DEFINES B6408_LINK_RFU_CLEARRECVCOMMANDS
+    SYMBOL_SIZES "ClearRecvCommands=32")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -135,6 +138,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_ismaster)\n"
     "    \"${C_BUILD_DIR}/link_rfu_rfuvsync.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_rfuvsync)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6408_clearrecvcommands.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6408_after_clearrecvcommands)\n"
     "    \"${C_BUILD_DIR}/link_rfu_isunionroomlistentaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_isunionroomlistentaskactive)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6363_readu16.o\"(.text)\n"
@@ -178,6 +183,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6403_rfu_stoppartnersearch.o"
         "${C_BUILD_DIR}/link_rfu_b6403_disconnectnewchild.o"
         "${C_BUILD_DIR}/link_rfu_b6406_islinkrfutaskfinished.o"
+        "${C_BUILD_DIR}/link_rfu_b6408_clearrecvcommands.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -208,4 +214,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6403_rfu_stoppartnersearch.o"
         "${C_BUILD_DIR}/link_rfu_b6403_disconnectnewchild.o"
         "${C_BUILD_DIR}/link_rfu_b6406_islinkrfutaskfinished.o"
+        "${C_BUILD_DIR}/link_rfu_b6408_clearrecvcommands.o"
     VERBATIM)

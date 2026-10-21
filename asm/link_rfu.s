@@ -11901,23 +11901,7 @@ _08011586:
 
 	.section .text.link_rfu_after_rfuvsync, "ax", %progbits
 
-	thumb_func_start ClearRecvCommands
-ClearRecvCommands:
-	push {lr}
-	sub sp, #4
-	movs r0, #0
-	str r0, [sp]
-	ldr r1, _080115CC
-	ldr r2, _080115D0
-	mov r0, sp
-	bl CpuSet
-	add sp, #4
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080115CC: .4byte sLinkWork23
-_080115D0: .4byte PLTT + 0x14
-	thumb_func_end ClearRecvCommands
+	.section .text.b6408_after_clearrecvcommands, "ax", %progbits
 
 	thumb_func_start VBlank_RfuIdle
 VBlank_RfuIdle:

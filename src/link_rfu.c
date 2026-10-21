@@ -1,3 +1,16 @@
+#if defined(B6408_LINK_RFU_CLEARRECVCOMMANDS)
+typedef unsigned char B6408_u8;
+typedef signed char B6408_s8;
+typedef unsigned short B6408_u16;
+typedef signed short B6408_s16;
+typedef unsigned int B6408_u32;
+typedef signed int B6408_s32;
+
+#ifdef B6408_LINK_RFU_CLEARRECVCOMMANDS
+extern B6408_u8 sLinkWork23[];extern void CpuSet(const void *,void *,B6408_u32);
+void ClearRecvCommands(void){B6408_u32 zero=0;CpuSet(&zero,sLinkWork23,0x05000014u);}
+#endif
+#else
 #if defined(B6406_LINK_RFU_ISLINKRFUTASKFINISHED)
 typedef unsigned char B6406_u8;
 typedef signed char B6406_s8;
@@ -221,3 +234,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6403 ROM-exact matching-C slices */
 
 #endif /* B6406 ROM-exact matching-C slices */
+
+#endif /* B6408 ROM-exact matching-C slices */

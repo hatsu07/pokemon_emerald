@@ -1,3 +1,16 @@
+#if defined(B6408_LINK_ISSIOMULTIMASTER)
+typedef unsigned char B6408_u8;
+typedef signed char B6408_s8;
+typedef unsigned short B6408_u16;
+typedef signed short B6408_s16;
+typedef unsigned int B6408_u32;
+typedef signed int B6408_s32;
+
+#ifdef B6408_LINK_ISSIOMULTIMASTER
+
+B6408_u8 IsSioMultiMaster(void){return ((*(volatile B6408_u16 *)0x04000128&8)!=0)&&((*(volatile B6408_u16 *)0x04000128&4)==0);}
+#endif
+#else
 #if defined(B6400_LINK_LINKCB_BLOCKSENDBEGIN)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -120,3 +133,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* B6397 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6408 ROM-exact matching-C slices */

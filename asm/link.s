@@ -3823,29 +3823,7 @@ _0800ADC0: .4byte gMain
 
 	.section .text.link_after_getsiomultisi, "ax", %progbits
 
-	thumb_func_start IsSioMultiMaster
-IsSioMultiMaster:
-	push {lr}
-	movs r3, #0
-	ldr r2, _0800ADF8
-	ldrh r1, [r2]
-	movs r0, #8
-	ands r0, r1
-	cmp r0, #0
-	beq _0800ADF0
-	ldrh r1, [r2]
-	movs r0, #4
-	ands r0, r1
-	cmp r0, #0
-	bne _0800ADF0
-	movs r3, #1
-_0800ADF0:
-	adds r0, r3, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0800ADF8: .4byte REG_SIOCNT
-	thumb_func_end IsSioMultiMaster
+	.section .text.b6408_after_issiomultimaster, "ax", %progbits
 
 
 	.section .text.link_after_islinkconnectionestablished, "ax", %progbits
