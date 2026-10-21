@@ -2939,14 +2939,7 @@ _0800CFF8: .4byte sRfuLinkWork5
 _0800CFFC: .4byte rfu_LMAN_MSC_callback
 	thumb_func_end rfu_LMAN_setMSCCallback
 
-	thumb_func_start rfu_LMAN_setLMANCallback
-rfu_LMAN_setLMANCallback:
-	ldr r1, _0800D008
-	str r0, [r1, #0x40]
-	bx lr
-	.align 2, 0
-_0800D008: .4byte sRfuLinkWork5
-	thumb_func_end rfu_LMAN_setLMANCallback
+	.section .text.b6361_after_rfu_lman_setlmancallback, "ax", %progbits
 
 	thumb_func_start rfu_LMAN_setLinkRecovery
 rfu_LMAN_setLinkRecovery:

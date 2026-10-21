@@ -34,6 +34,9 @@ add_agbcc_module(B6359_LINK_RFU_RFUGETSTATUS link_rfu_b6359_rfugetstatus NO_APPE
 add_agbcc_module(B6359_LINK_RFU_RFU_ISMASTER link_rfu_b6359_rfu_ismaster NO_APPEND
     SOURCE link_rfu DEFINES B6359_LINK_RFU_RFU_ISMASTER
     SYMBOL_SIZES "Rfu_IsMaster=12")
+add_agbcc_module(B6361_LINK_RFU_RFU_LMAN_SETLMANCALLBACK link_rfu_b6361_rfu_lman_setlmancallback NO_APPEND
+    SOURCE link_rfu DEFINES B6361_LINK_RFU_RFU_LMAN_SETLMANCALLBACK
+    SYMBOL_SIZES "rfu_LMAN_setLMANCallback=12")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -41,6 +44,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_lman_powerdownrfu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_lman_powerdownrfu)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6361_after_rfu_lman_setlmancallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6082_link_rfu_after_debug_noops)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_stopunionroomlinkmanager.o\"(.text)\n"
@@ -82,6 +87,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6359_rfu_getlinkplayercount.o"
         "${C_BUILD_DIR}/link_rfu_b6359_rfugetstatus.o"
         "${C_BUILD_DIR}/link_rfu_b6359_rfu_ismaster.o"
+        "${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -96,4 +102,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6359_rfu_getlinkplayercount.o"
         "${C_BUILD_DIR}/link_rfu_b6359_rfugetstatus.o"
         "${C_BUILD_DIR}/link_rfu_b6359_rfu_ismaster.o"
+        "${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o"
     VERBATIM)

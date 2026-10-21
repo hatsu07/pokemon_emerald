@@ -1,3 +1,16 @@
+#if defined(B6361_LINK_RFU_RFU_LMAN_SETLMANCALLBACK)
+typedef unsigned char B6361_u8;
+typedef signed char B6361_s8;
+typedef unsigned short B6361_u16;
+typedef signed short B6361_s16;
+typedef unsigned int B6361_u32;
+typedef signed int B6361_s32;
+
+#ifdef B6361_LINK_RFU_RFU_LMAN_SETLMANCALLBACK
+extern B6361_u32 sRfuLinkWork5[];
+void rfu_LMAN_setLMANCallback(void (*fn)(void)){sRfuLinkWork5[16]=(B6361_u32)fn;}
+#endif
+#else
 #if defined(B6359_LINK_RFU_RFU_LMAN_POWERDOWNRFU) || defined(B6359_LINK_RFU_STOPUNIONROOMLINKMANAGER) || defined(B6359_LINK_RFU_RFU_SET_ZERO) || defined(B6359_LINK_RFU_RFU_GETLINKPLAYERCOUNT) || defined(B6359_LINK_RFU_RFUGETSTATUS) || defined(B6359_LINK_RFU_RFU_ISMASTER)
 typedef unsigned char B6359_u8;
 typedef signed char B6359_s8;
@@ -58,3 +71,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif
 
 #endif /* B6359 ROM-exact matching-C slices */
+
+#endif /* B6361 ROM-exact matching-C slices */
