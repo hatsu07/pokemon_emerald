@@ -491,6 +491,9 @@ add_agbcc_module(B6316_OVERWORLD_CB2_RETURNTOFIELDLINK overworld_b6316_cb2_retur
 add_agbcc_module(B6318_OVERWORLD_KEYINTERCB_READY overworld_b6318_keyintercb_ready NO_APPEND
     SOURCE overworld DEFINES B6318_OVERWORLD_KEYINTERCB_READY
     SYMBOL_SIZES "KeyInterCB_Ready=60")
+add_agbcc_module(B6321_OVERWORLD_LOADEVENTOBJTEMPLATESFROMHEADER overworld_b6321_loadeventobjtemplatesfromheader NO_APPEND
+    SOURCE overworld DEFINES B6321_OVERWORLD_LOADEVENTOBJTEMPLATESFROMHEADER
+    SYMBOL_SIZES "LoadEventObjTemplatesFromHeader=76")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -516,6 +519,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_setgamestat)\n"
     "    \"${C_BUILD_DIR}/overworld_b6298_applynewencryptionkeytogamestats.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_applynewencryptionkeytogamestats)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6321_loadeventobjtemplatesfromheader.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6321_after_loadeventobjtemplatesfromheader)\n"
     "    \"${C_BUILD_DIR}/overworld_b6314_overworld_seteventobjtemplatecoords.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6314_after_overworld_seteventobjtemplatecoords)\n"
     "    \"${C_BUILD_DIR}/overworld_b6304_overworld_seteventobjtemplatemovementtype.o\"(.text)\n"
@@ -962,6 +967,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6316_setdefaultflashlevel.o"
         "${C_BUILD_DIR}/overworld_b6316_cb2_returntofieldlink.o"
         "${C_BUILD_DIR}/overworld_b6318_keyintercb_ready.o"
+        "${C_BUILD_DIR}/overworld_b6321_loadeventobjtemplatesfromheader.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -1117,4 +1123,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6316_setdefaultflashlevel.o"
         "${C_BUILD_DIR}/overworld_b6316_cb2_returntofieldlink.o"
         "${C_BUILD_DIR}/overworld_b6318_keyintercb_ready.o"
+        "${C_BUILD_DIR}/overworld_b6321_loadeventobjtemplatesfromheader.o"
     VERBATIM)

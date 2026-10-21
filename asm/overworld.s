@@ -51,42 +51,7 @@ _08083FE4: .4byte gSaveBlock1Ptr
 
 	.section .text.b6298_after_applynewencryptionkeytogamestats, "ax", %progbits
 
-	thumb_func_start LoadEventObjTemplatesFromHeader
-LoadEventObjTemplatesFromHeader:
-	push {r4, r5, lr}
-	sub sp, #4
-	movs r0, #0
-	str r0, [sp]
-	ldr r5, _0808425C
-	ldr r1, [r5]
-	movs r4, #0xc7
-	lsls r4, r4, #4
-	adds r1, r1, r4
-	ldr r2, _08084260
-	mov r0, sp
-	bl CpuSet
-	ldr r0, _08084264
-	ldr r2, [r0, #4]
-	ldr r0, [r2, #4]
-	ldr r1, [r5]
-	adds r1, r1, r4
-	ldrb r3, [r2]
-	lsls r2, r3, #1
-	adds r2, r2, r3
-	lsls r2, r2, #1
-	movs r3, #0x80
-	lsls r3, r3, #0x13
-	orrs r2, r3
-	bl CpuSet
-	add sp, #4
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808425C: .4byte gSaveBlock1Ptr
-_08084260: .4byte PLTT + 0x180
-_08084264: .4byte gMapHeader
-	thumb_func_end LoadEventObjTemplatesFromHeader
+	.section .text.b6321_after_loadeventobjtemplatesfromheader, "ax", %progbits
 
 	thumb_func_start LoadSaveblockEventObjScripts
 LoadSaveblockEventObjScripts:

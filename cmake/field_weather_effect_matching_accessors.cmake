@@ -110,6 +110,9 @@ add_agbcc_module(B6318_FIELD_WEATHER_EFFECT_DESTROYASHSPRITES field_weather_effe
 add_agbcc_module(B6318_FIELD_WEATHER_EFFECT_BUBBLES_INITVARS field_weather_effect_b6318_bubbles_initvars NO_APPEND
     SOURCE field_weather_effect DEFINES B6318_FIELD_WEATHER_EFFECT_BUBBLES_INITVARS
     SYMBOL_SIZES "Bubbles_InitVars=84")
+add_agbcc_module(B6321_FIELD_WEATHER_EFFECT_CREATEALTERNATINGWEATHERTASK field_weather_effect_b6321_createalternatingweathertask NO_APPEND O1
+    SOURCE field_weather_effect DEFINES B6321_FIELD_WEATHER_EFFECT_CREATEALTERNATINGWEATHERTASK
+    SYMBOL_SIZES "CreateAlternatingWeatherTask=84")
 set(B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_weather_effect_matching_partial.ld")
 file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -185,6 +188,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6095_weather_after_bubbles_finish)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6283_unusedsetcurrentalternatingweather.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6283_after_unusedsetcurrentalternatingweather)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6321_createalternatingweathertask.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6321_after_createalternatingweathertask)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6290_setsav1weather.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_setsav1weather)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_getsav1weather.o\"(.text)\n"
@@ -245,6 +250,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6316_destroyfog2sprites.o"
         "${C_BUILD_DIR}/field_weather_effect_b6318_destroyashsprites.o"
         "${C_BUILD_DIR}/field_weather_effect_b6318_bubbles_initvars.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6321_createalternatingweathertask.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
@@ -288,4 +294,5 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6316_destroyfog2sprites.o"
         "${C_BUILD_DIR}/field_weather_effect_b6318_destroyashsprites.o"
         "${C_BUILD_DIR}/field_weather_effect_b6318_bubbles_initvars.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6321_createalternatingweathertask.o"
     VERBATIM)

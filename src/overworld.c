@@ -1,3 +1,16 @@
+#if defined(B6321_OVERWORLD_LOADEVENTOBJTEMPLATESFROMHEADER)
+typedef unsigned char B6321_u8;
+typedef signed char B6321_s8;
+typedef unsigned short B6321_u16;
+typedef signed short B6321_s16;
+typedef unsigned int B6321_u32;
+typedef signed int B6321_s32;
+
+#ifdef B6321_OVERWORLD_LOADEVENTOBJTEMPLATESFROMHEADER
+extern B6321_u8 *gSaveBlock1Ptr;typedef struct {B6321_u32 pad;B6321_u8 *events;} B6321MapHeader;extern B6321MapHeader gMapHeader;extern void CpuSet(const void *,void *,B6321_u32);
+void LoadEventObjTemplatesFromHeader(void){B6321_u32 zero=0;B6321_u8 *save=gSaveBlock1Ptr;CpuSet(&zero,save+0xc70,0x05000180);{B6321_u8 *events=gMapHeader.events;B6321_u8 *templates=*(B6321_u8 **)(events+4);B6321_u8 *dest=gSaveBlock1Ptr+0xc70;B6321_u8 count=events[0];CpuSet(templates,dest,0x04000000 | (count*6));}}
+#endif
+#else
 #if defined(B6318_OVERWORLD_KEYINTERCB_READY)
 typedef unsigned char B6318_u8;
 typedef signed char B6318_s8;
@@ -1036,3 +1049,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6316 ROM-exact matching-C slices */
 
 #endif /* B6318 ROM-exact matching-C slices */
+
+#endif /* B6321 ROM-exact matching-C slices */

@@ -1,3 +1,16 @@
+#if defined(B6321_FIELD_WEATHER_EFFECT_CREATEALTERNATINGWEATHERTASK)
+typedef unsigned char B6321_u8;
+typedef signed char B6321_s8;
+typedef unsigned short B6321_u16;
+typedef signed short B6321_s16;
+typedef unsigned int B6321_u32;
+typedef signed int B6321_s32;
+
+#ifdef B6321_FIELD_WEATHER_EFFECT_CREATEALTERNATINGWEATHERTASK
+extern B6321_u8 sCurrentAbnormalWeather;extern B6321_u8 sTaskWork1[];extern B6321_u8 CreateTask(void (*)(B6321_u8),B6321_u8);extern void Task_DoAlternatingWeather(B6321_u8);
+void CreateAlternatingWeatherTask(void){B6321_u8 idx=CreateTask(Task_DoAlternatingWeather,0);B6321_u8 *data=sTaskWork1+40*idx;*(B6321_u16 *)(data+0x1e)=0x258;{B6321_u8 *ptr=&sCurrentAbnormalWeather;B6321_u8 n=*ptr;if(n==13){*(B6321_u16 *)(data+2)=12;*(B6321_u16 *)(data+4)=n;return;}if(n==12){*(B6321_u16 *)(data+2)=13;*(B6321_u16 *)(data+4)=n;return;}*ptr=13;*(B6321_u16 *)(data+2)=12;*(B6321_u16 *)(data+4)=13;}}
+#endif
+#else
 #if defined(B6318_FIELD_WEATHER_EFFECT_DESTROYASHSPRITES) || defined(B6318_FIELD_WEATHER_EFFECT_BUBBLES_INITVARS)
 typedef unsigned char B6318_u8;
 typedef signed char B6318_s8;
@@ -339,3 +352,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6316 ROM-exact matching-C slices */
 
 #endif /* B6318 ROM-exact matching-C slices */
+
+#endif /* B6321 ROM-exact matching-C slices */

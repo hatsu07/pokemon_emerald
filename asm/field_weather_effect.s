@@ -4606,52 +4606,7 @@ _080AE618:
 _080AE620: .4byte sCurrentAbnormalWeather
 	thumb_func_end Task_DoAlternatingWeather
 
-	thumb_func_start CreateAlternatingWeatherTask
-CreateAlternatingWeatherTask:
-	push {lr}
-	ldr r0, _080AE650
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	ldr r0, _080AE654
-	adds r1, r1, r0
-	movs r2, #0x96
-	lsls r2, r2, #2
-	adds r0, r2, #0
-	strh r0, [r1, #0x1e]
-	ldr r3, _080AE658
-	ldrb r2, [r3]
-	cmp r2, #0xd
-	bne _080AE65C
-	movs r0, #0xc
-	b _080AE662
-	.align 2, 0
-_080AE650: .4byte Task_DoAlternatingWeather
-_080AE654: .4byte sTaskWork1
-_080AE658: .4byte sCurrentAbnormalWeather
-_080AE65C:
-	cmp r2, #0xc
-	bne _080AE668
-	movs r0, #0xd
-_080AE662:
-	strh r0, [r1, #2]
-	strh r2, [r1, #4]
-	b _080AE674
-_080AE668:
-	movs r0, #0xd
-	strb r0, [r3]
-	movs r0, #0xc
-	strh r0, [r1, #2]
-	movs r0, #0xd
-	strh r0, [r1, #4]
-_080AE674:
-	pop {r0}
-	bx r0
-	thumb_func_end CreateAlternatingWeatherTask
+	.section .text.b6321_after_createalternatingweathertask, "ax", %progbits
 
 	.section .text.b6290_after_setsav1weather, "ax", %progbits
 
