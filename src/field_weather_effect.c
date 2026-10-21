@@ -1,3 +1,16 @@
+#if defined(B6344_FIELD_WEATHER_EFFECT_WAITSNOWFLAKESPRITE)
+typedef unsigned char B6344_u8;
+typedef signed char B6344_s8;
+typedef unsigned short B6344_u16;
+typedef signed short B6344_s16;
+typedef unsigned int B6344_u32;
+typedef signed int B6344_s32;
+
+#ifdef B6344_FIELD_WEATHER_EFFECT_WAITSNOWFLAKESPRITE
+extern B6344_u8 *gWeatherPtr;extern B6344_u16 gSpriteCoordOffsetY;extern void UpdateSnowflakeSprite(void *);
+void WaitSnowflakeSprite(void *sprite){B6344_u8 *s=(B6344_u8 *)sprite;B6344_u8 *w=gWeatherPtr;B6344_u16 *timer=(B6344_u16 *)(w+0x6e2);if(*timer>18){B6344_u8 *p=s+0x3e;B6344_u32 mask=5;B6344_u32 flags=*p;mask=(B6344_u32)(-(B6344_s32)mask);mask=mask&flags;*p=mask;*(void (**)(void *))(s+0x1c)=UpdateSnowflakeSprite;{B6344_u16 *coord=&gSpriteCoordOffsetY;int delta=(B6344_s8)*(s+0x29);int y=250-(delta+*coord);int zero=0;*(B6344_s16 *)(s+0x22)=y;*(B6344_s16 *)(s+0x2e)=((B6344_s16)*(B6344_s16 *)(s+0x22))*128;*timer=zero;}}}
+#endif
+#else
 #if defined(B6337_FIELD_WEATHER_EFFECT_DESTROYSNOWFLAKESPRITE)
 typedef unsigned char B6337_u8;
 typedef signed char B6337_s8;
@@ -419,3 +432,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6329 ROM-exact matching-C slices */
 
 #endif /* B6337 ROM-exact matching-C slices */
+
+#endif /* B6344 ROM-exact matching-C slices */

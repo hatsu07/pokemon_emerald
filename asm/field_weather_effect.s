@@ -1492,53 +1492,7 @@ _080ACBA4: .4byte gSpriteCoordOffsetY
 _080ACBA8: .4byte gSpriteCoordOffsetX
 	thumb_func_end InitSnowflakeSpriteMovement
 
-	thumb_func_start WaitSnowflakeSprite
-WaitSnowflakeSprite:
-	push {r4, lr}
-	adds r3, r0, #0
-	ldr r0, _080ACBF8
-	ldr r0, [r0]
-	ldr r1, _080ACBFC
-	adds r4, r0, r1
-	ldrh r0, [r4]
-	cmp r0, #0x12
-	bls _080ACBF2
-	adds r2, r3, #0
-	adds r2, #0x3e
-	ldrb r1, [r2]
-	movs r0, #5
-	rsbs r0, r0, #0
-	ands r0, r1
-	strb r0, [r2]
-	ldr r0, _080ACC00
-	str r0, [r3, #0x1c]
-	ldr r1, _080ACC04
-	adds r0, r3, #0
-	adds r0, #0x29
-	ldrb r0, [r0]
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	ldrh r1, [r1]
-	adds r0, r0, r1
-	movs r1, #0xfa
-	subs r1, r1, r0
-	movs r2, #0
-	strh r1, [r3, #0x22]
-	movs r1, #0x22
-	ldrsh r0, [r3, r1]
-	lsls r0, r0, #7
-	strh r0, [r3, #0x2e]
-	strh r2, [r4]
-_080ACBF2:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ACBF8: .4byte gWeatherPtr
-_080ACBFC: .4byte 0x000006E2
-_080ACC00: .4byte UpdateSnowflakeSprite
-_080ACC04: .4byte gSpriteCoordOffsetY
-	thumb_func_end WaitSnowflakeSprite
+	.section .text.b6344_after_waitsnowflakesprite, "ax", %progbits
 
 	thumb_func_start UpdateSnowflakeSprite
 UpdateSnowflakeSprite:
