@@ -209,31 +209,7 @@ _080ABF58: .4byte 0x000006DE
 
 	.section .text.b6283_after_updatecloudsprite, "ax", %progbits
 
-	thumb_func_start Drought_InitVars
-Drought_InitVars:
-	ldr r0, _080ABFF0
-	ldr r1, [r0]
-	ldr r0, _080ABFF4
-	adds r3, r1, r0
-	movs r2, #0
-	movs r0, #0
-	strh r0, [r3]
-	ldr r3, _080ABFF8
-	adds r0, r1, r3
-	strb r2, [r0]
-	subs r3, #0x11
-	adds r0, r1, r3
-	strb r2, [r0]
-	ldr r0, _080ABFFC
-	adds r1, r1, r0
-	strb r2, [r1]
-	bx lr
-	.align 2, 0
-_080ABFF0: .4byte gWeatherPtr
-_080ABFF4: .4byte 0x000006CC
-_080ABFF8: .4byte 0x000006D2
-_080ABFFC: .4byte 0x000006C2
-	thumb_func_end Drought_InitVars
+	.section .text.b6329_after_drought_initvars, "ax", %progbits
 
 
 	.section .text.b6098_weather_after_drought_initall, "ax", %progbits
@@ -1249,45 +1225,7 @@ _080AC880: .4byte 0x000006DA
 _080AC884: .4byte 0x1206
 	thumb_func_end DestroyRainSprites
 
-	thumb_func_start Snow_InitVars
-Snow_InitVars:
-	push {r4, lr}
-	ldr r0, _080AC8C4
-	ldr r1, [r0]
-	ldr r2, _080AC8C8
-	adds r0, r1, r2
-	movs r2, #0
-	movs r3, #0
-	strh r3, [r0]
-	ldr r4, _080AC8CC
-	adds r0, r1, r4
-	strb r2, [r0]
-	ldr r0, _080AC8D0
-	adds r2, r1, r0
-	movs r0, #3
-	strb r0, [r2]
-	subs r4, #0x10
-	adds r2, r1, r4
-	movs r0, #0x14
-	strb r0, [r2]
-	ldr r0, _080AC8D4
-	adds r2, r1, r0
-	movs r0, #0x10
-	strb r0, [r2]
-	movs r2, #0xdc
-	lsls r2, r2, #3
-	adds r1, r1, r2
-	strh r3, [r1]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AC8C4: .4byte gWeatherPtr
-_080AC8C8: .4byte 0x000006CC
-_080AC8CC: .4byte 0x000006D2
-_080AC8D0: .4byte 0x000006C1
-_080AC8D4: .4byte 0x000006E5
-	thumb_func_end Snow_InitVars
+	.section .text.b6329_after_snow_initvars, "ax", %progbits
 
 	thumb_func_start Snow_InitAll
 Snow_InitAll:

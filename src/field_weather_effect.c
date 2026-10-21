@@ -1,3 +1,21 @@
+#if defined(B6329_FIELD_WEATHER_EFFECT_DROUGHT_INITVARS) || defined(B6329_FIELD_WEATHER_EFFECT_SNOW_INITVARS)
+typedef unsigned char B6329_u8;
+typedef signed char B6329_s8;
+typedef unsigned short B6329_u16;
+typedef signed short B6329_s16;
+typedef unsigned int B6329_u32;
+typedef signed int B6329_s32;
+typedef struct B6329_WeatherInitView {B6329_u8 pad[0x6c1];B6329_u8 c1;B6329_u8 c2;B6329_u8 gap1[9];B6329_u16 cc;B6329_u8 gap2[4];B6329_u8 d2;B6329_u8 gap3[13];B6329_u16 e0;B6329_u8 gap4[3];B6329_u8 e5;} B6329_WeatherInitView;
+
+#ifdef B6329_FIELD_WEATHER_EFFECT_DROUGHT_INITVARS
+extern B6329_u8 *gWeatherPtr;
+void Drought_InitVars(void){B6329_WeatherInitView *p=(B6329_WeatherInitView *)gWeatherPtr;p->cc=0;p->d2=0;p->c1=0;p->c2=0;}
+#endif
+#ifdef B6329_FIELD_WEATHER_EFFECT_SNOW_INITVARS
+extern B6329_u8 *gWeatherPtr;
+void Snow_InitVars(void){B6329_WeatherInitView *p=(B6329_WeatherInitView *)gWeatherPtr;p->cc=0;p->d2=0;p->c1=3;p->c2=20;p->e5=16;p->e0=0;}
+#endif
+#else
 #if defined(B6327_FIELD_WEATHER_EFFECT_DESTROYBUBBLESPRITES)
 typedef unsigned char B6327_u8;
 typedef signed char B6327_s8;
@@ -384,3 +402,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6323 ROM-exact matching-C slices */
 
 #endif /* B6327 ROM-exact matching-C slices */
+
+#endif /* B6329 ROM-exact matching-C slices */

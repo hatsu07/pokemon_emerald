@@ -119,6 +119,12 @@ add_agbcc_module(B6323_FIELD_WEATHER_EFFECT_UPDATEBUBBLESPRITE field_weather_eff
 add_agbcc_module(B6327_FIELD_WEATHER_EFFECT_DESTROYBUBBLESPRITES field_weather_effect_b6327_destroybubblesprites NO_APPEND
     SOURCE field_weather_effect DEFINES B6327_FIELD_WEATHER_EFFECT_DESTROYBUBBLESPRITES
     SYMBOL_SIZES "DestroyBubbleSprites=100")
+add_agbcc_module(B6329_FIELD_WEATHER_EFFECT_DROUGHT_INITVARS field_weather_effect_b6329_drought_initvars NO_APPEND
+    SOURCE field_weather_effect DEFINES B6329_FIELD_WEATHER_EFFECT_DROUGHT_INITVARS
+    SYMBOL_SIZES "Drought_InitVars=52")
+add_agbcc_module(B6329_FIELD_WEATHER_EFFECT_SNOW_INITVARS field_weather_effect_b6329_snow_initvars NO_APPEND
+    SOURCE field_weather_effect DEFINES B6329_FIELD_WEATHER_EFFECT_SNOW_INITVARS
+    SYMBOL_SIZES "Snow_InitVars=80")
 set(B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_weather_effect_matching_partial.ld")
 file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -140,6 +146,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6316_after_destroycloudsprites)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6283_updatecloudsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6283_after_updatecloudsprite)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6329_drought_initvars.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6329_after_drought_initvars)\n"
     "    \"${C_BUILD_DIR}/field_weather_drought_initall_b6098.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6098_weather_after_drought_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_sunny_finish_b6088.o\"(.text)\n"
@@ -152,6 +160,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_waitrainsprite)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6286_loadrainspritesheet.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6286_after_loadrainspritesheet)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6329_snow_initvars.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6329_after_snow_initvars)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6294_snow_main.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_snow_main)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6310_snow_finish.o\"(.text)\n"
@@ -263,6 +273,8 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6321_createalternatingweathertask.o"
         "${C_BUILD_DIR}/field_weather_effect_b6323_updatebubblesprite.o"
         "${C_BUILD_DIR}/field_weather_effect_b6327_destroybubblesprites.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6329_drought_initvars.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6329_snow_initvars.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
@@ -309,4 +321,6 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6321_createalternatingweathertask.o"
         "${C_BUILD_DIR}/field_weather_effect_b6323_updatebubblesprite.o"
         "${C_BUILD_DIR}/field_weather_effect_b6327_destroybubblesprites.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6329_drought_initvars.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6329_snow_initvars.o"
     VERBATIM)
