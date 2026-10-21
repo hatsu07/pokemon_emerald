@@ -1391,58 +1391,7 @@ _080AC940: .4byte 0x000006E4
 
 	.section .text.b6294_after_snow_main, "ax", %progbits
 
-	thumb_func_start Snow_Finish
-Snow_Finish:
-	push {r4, lr}
-	ldr r0, _080AC998
-	ldr r2, [r0]
-	ldr r0, _080AC99C
-	adds r3, r2, r0
-	ldrh r1, [r3]
-	cmp r1, #0
-	beq _080AC9A0
-	cmp r1, #1
-	beq _080AC9B2
-	movs r0, #0
-	b _080AC9DE
-	.align 2, 0
-_080AC998: .4byte gWeatherPtr
-_080AC99C: .4byte 0x000006CE
-_080AC9A0:
-	ldr r4, _080AC9D0
-	adds r0, r2, r4
-	strb r1, [r0]
-	subs r4, #5
-	adds r0, r2, r4
-	strh r1, [r0]
-	ldrh r0, [r3]
-	adds r0, #1
-	strh r0, [r3]
-_080AC9B2:
-	bl UpdateVisibleSnowflakeSprites
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _080AC9DC
-	ldr r0, _080AC9D4
-	ldr r1, [r0]
-	ldr r0, _080AC9D8
-	adds r1, r1, r0
-	ldrh r0, [r1]
-	adds r0, #1
-	strh r0, [r1]
-	movs r0, #0
-	b _080AC9DE
-	.align 2, 0
-_080AC9D0: .4byte 0x000006E5
-_080AC9D4: .4byte gWeatherPtr
-_080AC9D8: .4byte 0x000006CE
-_080AC9DC:
-	movs r0, #1
-_080AC9DE:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end Snow_Finish
+	.section .text.b6310_after_snow_finish, "ax", %progbits
 
 	thumb_func_start UpdateVisibleSnowflakeSprites
 UpdateVisibleSnowflakeSprites:

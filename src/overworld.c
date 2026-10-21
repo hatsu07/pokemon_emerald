@@ -1,3 +1,19 @@
+#if defined(B6310_OVERWORLD_NOMUSICINSOTOPOLISWITHLEGENDARIES) || defined(B6310_OVERWORLD_FLIPVERTICALANDCLEARFORCED)
+typedef unsigned char B6310_u8;
+typedef signed char B6310_s8;
+typedef unsigned short B6310_u16;
+typedef signed short B6310_s16;
+typedef unsigned int B6310_u32;
+typedef signed int B6310_s32;
+
+#ifdef B6310_OVERWORLD_NOMUSICINSOTOPOLISWITHLEGENDARIES
+extern B6310_u16 VarGet(B6310_u16);
+int NoMusicInSotopolisWithLegendaries(const B6310_s8 *map){if(VarGet(0x40ca)!=1||map[0]!=0||map[1]!=7)return 0;else return 1;}
+#endif
+#ifdef B6310_OVERWORLD_FLIPVERTICALANDCLEARFORCED
+B6310_u8 FlipVerticalAndClearForced(B6310_u8 a,B6310_u8 b){switch(a){case 1:case 7:return 2;case 2:case 8:return 1;case 3:case 9:return 3;case 4:case 10:return 4;default:return b;}}
+#endif
+#else
 #if defined(B6308_OVERWORLD_ISDUMMYWARP) || defined(B6308_OVERWORLD_SETWARPDESTINATIONTOFIXEDHOLEWARP) || defined(B6308_OVERWORLD_GETWARPDESTINATIONMUSIC) || defined(B6308_OVERWORLD_CHOOSEAMBIENTCRYSPECIES) || defined(B6308_OVERWORLD_PLAYERISATSOUTHEXIT)
 typedef unsigned char B6308_u8;
 typedef signed char B6308_s8;
@@ -922,3 +938,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6306 ROM-exact matching-C slices */
 
 #endif /* B6308 ROM-exact matching-C slices */
+
+#endif /* B6310 ROM-exact matching-C slices */

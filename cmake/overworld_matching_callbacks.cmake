@@ -446,6 +446,12 @@ add_agbcc_module(B6308_OVERWORLD_CHOOSEAMBIENTCRYSPECIES overworld_b6308_choosea
 add_agbcc_module(B6308_OVERWORLD_PLAYERISATSOUTHEXIT overworld_b6308_playerisatsouthexit NO_APPEND
     SOURCE overworld DEFINES B6308_OVERWORLD_PLAYERISATSOUTHEXIT
     SYMBOL_SIZES "PlayerIsAtSouthExit=44")
+add_agbcc_module(B6310_OVERWORLD_NOMUSICINSOTOPOLISWITHLEGENDARIES overworld_b6310_nomusicinsotopoliswithlegendaries NO_APPEND
+    SOURCE overworld DEFINES B6310_OVERWORLD_NOMUSICINSOTOPOLISWITHLEGENDARIES
+    SYMBOL_SIZES "NoMusicInSotopolisWithLegendaries=52")
+add_agbcc_module(B6310_OVERWORLD_FLIPVERTICALANDCLEARFORCED overworld_b6310_flipverticalandclearforced NO_APPEND
+    SOURCE overworld DEFINES B6310_OVERWORLD_FLIPVERTICALANDCLEARFORCED
+    SYMBOL_SIZES "FlipVerticalAndClearForced=96")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -541,6 +547,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_getobjecteventloadflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getobjecteventloadflag)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6310_nomusicinsotopoliswithlegendaries.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6310_after_nomusicinsotopoliswithlegendaries)\n"
     "    \"${C_BUILD_DIR}/overworld_b6308_getwarpdestinationmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6308_after_getwarpdestinationmusic)\n"
     "    \"${C_BUILD_DIR}/overworld_resetmapmusic.o\"(.text)\n"
@@ -727,6 +735,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_movementstatushandler_enterfreemode)\n"
     "    \"${C_BUILD_DIR}/overworld_b6306_movementstatushandler_tryadvancescript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6306_after_movementstatushandler_tryadvancescript)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6310_flipverticalandclearforced.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6310_after_flipverticalandclearforced)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -872,6 +882,8 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6308_getwarpdestinationmusic.o"
         "${C_BUILD_DIR}/overworld_b6308_chooseambientcryspecies.o"
         "${C_BUILD_DIR}/overworld_b6308_playerisatsouthexit.o"
+        "${C_BUILD_DIR}/overworld_b6310_nomusicinsotopoliswithlegendaries.o"
+        "${C_BUILD_DIR}/overworld_b6310_flipverticalandclearforced.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -1012,4 +1024,6 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6308_getwarpdestinationmusic.o"
         "${C_BUILD_DIR}/overworld_b6308_chooseambientcryspecies.o"
         "${C_BUILD_DIR}/overworld_b6308_playerisatsouthexit.o"
+        "${C_BUILD_DIR}/overworld_b6310_nomusicinsotopoliswithlegendaries.o"
+        "${C_BUILD_DIR}/overworld_b6310_flipverticalandclearforced.o"
     VERBATIM)

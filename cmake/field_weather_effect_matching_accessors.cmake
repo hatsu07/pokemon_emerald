@@ -95,6 +95,9 @@ add_agbcc_module(B6296_FIELD_WEATHER_EFFECT_SETTHUNDERCOUNTER field_weather_effe
 add_agbcc_module(B6306_FIELD_WEATHER_EFFECT_CLOUDS_FINISH field_weather_effect_b6306_clouds_finish NO_APPEND
     SOURCE field_weather_effect DEFINES B6306_FIELD_WEATHER_EFFECT_CLOUDS_FINISH
     SYMBOL_SIZES "Clouds_Finish=72")
+add_agbcc_module(B6310_FIELD_WEATHER_EFFECT_SNOW_FINISH field_weather_effect_b6310_snow_finish NO_APPEND
+    SOURCE field_weather_effect DEFINES B6310_FIELD_WEATHER_EFFECT_SNOW_FINISH
+    SYMBOL_SIZES "Snow_Finish=100")
 set(B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_weather_effect_matching_partial.ld")
 file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -128,6 +131,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6286_after_loadrainspritesheet)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6294_snow_main.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_snow_main)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6310_snow_finish.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6310_after_snow_finish)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6294_medrain_initall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_medrain_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6294_heavyrain_initall.o\"(.text)\n"
@@ -215,6 +220,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6294_sandstorm_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_b6296_setthundercounter.o"
         "${C_BUILD_DIR}/field_weather_effect_b6306_clouds_finish.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6310_snow_finish.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
@@ -253,4 +259,5 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6294_sandstorm_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_b6296_setthundercounter.o"
         "${C_BUILD_DIR}/field_weather_effect_b6306_clouds_finish.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6310_snow_finish.o"
     VERBATIM)

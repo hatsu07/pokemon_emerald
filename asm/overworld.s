@@ -1117,36 +1117,7 @@ _08084F16:
 	bx r1
 	thumb_func_end ShouldLegendaryMusicPlayAtLocation
 
-	thumb_func_start NoMusicInSotopolisWithLegendaries
-NoMusicInSotopolisWithLegendaries:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r0, _08084F44
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #1
-	bne _08084F3E
-	movs r0, #0
-	ldrsb r0, [r4, r0]
-	cmp r0, #0
-	bne _08084F3E
-	movs r0, #1
-	ldrsb r0, [r4, r0]
-	cmp r0, #7
-	beq _08084F48
-_08084F3E:
-	movs r0, #0
-	b _08084F4A
-	.align 2, 0
-_08084F44: .4byte 0x000040CA
-_08084F48:
-	movs r0, #1
-_08084F4A:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end NoMusicInSotopolisWithLegendaries
+	.section .text.b6310_after_nomusicinsotopoliswithlegendaries, "ax", %progbits
 
 	thumb_func_start IsInfiltratedWeatherInstitute
 IsInfiltratedWeatherInstitute:
@@ -4630,53 +4601,7 @@ _080873E4:
 
 	.section .text.b6306_after_movementstatushandler_tryadvancescript, "ax", %progbits
 
-	thumb_func_start FlipVerticalAndClearForced
-FlipVerticalAndClearForced:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r2, r1, #0x18
-	subs r0, #1
-	cmp r0, #9
-	bhi .LFlipVerticalAndClearForced_Case4_5
-	lsls r0, r0, #2
-	ldr r1, _08087460
-	adds r0, r0, r1
-	ldr r0, [r0]
-	mov pc, r0
-	.align 2, 0
-_08087460: .4byte .LFlipVerticalAndClearForced_JumpTable
-.LFlipVerticalAndClearForced_JumpTable: @ jump table
-	.4byte .LFlipVerticalAndClearForced_Case0_6 @ case 0
-	.4byte .LFlipVerticalAndClearForced_Case1_7 @ case 1
-	.4byte .LFlipVerticalAndClearForced_Case2_8 @ case 2
-	.4byte .LFlipVerticalAndClearForced_Case3_9 @ case 3
-	.4byte .LFlipVerticalAndClearForced_Case4_5 @ case 4
-	.4byte .LFlipVerticalAndClearForced_Case4_5 @ case 5
-	.4byte .LFlipVerticalAndClearForced_Case0_6 @ case 6
-	.4byte .LFlipVerticalAndClearForced_Case1_7 @ case 7
-	.4byte .LFlipVerticalAndClearForced_Case2_8 @ case 8
-	.4byte .LFlipVerticalAndClearForced_Case3_9 @ case 9
-.LFlipVerticalAndClearForced_Case0_6:
-	movs r0, #2
-	b _0808749E
-.LFlipVerticalAndClearForced_Case1_7:
-	movs r0, #1
-	b _0808749E
-.LFlipVerticalAndClearForced_Case2_8:
-	movs r0, #3
-	b _0808749E
-.LFlipVerticalAndClearForced_Case3_9:
-	movs r0, #4
-	b _0808749E
-.LFlipVerticalAndClearForced_Case4_5:
-	adds r0, r2, #0
-_0808749E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end FlipVerticalAndClearForced
+	.section .text.b6310_after_flipverticalandclearforced, "ax", %progbits
 
 	thumb_func_start LinkPlayerDetectCollision
 LinkPlayerDetectCollision:

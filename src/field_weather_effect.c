@@ -1,3 +1,17 @@
+#if defined(B6310_FIELD_WEATHER_EFFECT_SNOW_FINISH)
+typedef unsigned char B6310_u8;
+typedef signed char B6310_s8;
+typedef unsigned short B6310_u16;
+typedef signed short B6310_s16;
+typedef unsigned int B6310_u32;
+typedef signed int B6310_s32;
+
+#ifdef B6310_FIELD_WEATHER_EFFECT_SNOW_FINISH
+extern B6310_u8 *gWeatherPtr;
+extern B6310_u8 UpdateVisibleSnowflakeSprites(void);
+int Snow_Finish(void){B6310_u8 *w=gWeatherPtr;B6310_u16 *p=(B6310_u16 *)(w+0x6ce);if(*p==0){w[0x6e5]=0;*(B6310_u16 *)(w+0x6e0)=0;++*p;}else if(*p!=1)return 0;if(UpdateVisibleSnowflakeSprites()!=0)return 1;++*(B6310_u16 *)(gWeatherPtr+0x6ce);return 0;}
+#endif
+#else
 #if defined(B6306_FIELD_WEATHER_EFFECT_CLOUDS_FINISH)
 typedef unsigned char B6306_u8;
 typedef signed char B6306_s8;
@@ -285,3 +299,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6296 ROM-exact matching-C slices */
 
 #endif /* B6306 ROM-exact matching-C slices */
+
+#endif /* B6310 ROM-exact matching-C slices */
