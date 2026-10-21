@@ -1147,32 +1147,7 @@ _08006F08: .4byte sSpriteCopyRequestCount
 _08006F0C: .4byte sSpriteCopyRequests
 	thumb_func_end ClearSpriteCopyRequests
 
-	thumb_func_start ResetOamMatrices
-ResetOamMatrices:
-	push {r4, lr}
-	movs r1, #0
-	ldr r4, _08006F38
-	movs r3, #0
-	movs r2, #0x80
-	lsls r2, r2, #1
-_08006F1C:
-	lsls r0, r1, #3
-	adds r0, r0, r4
-	strh r2, [r0]
-	strh r3, [r0, #2]
-	strh r3, [r0, #4]
-	strh r2, [r0, #6]
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0x1f
-	bls _08006F1C
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08006F38: .4byte gOamMatrices
-	thumb_func_end ResetOamMatrices
+	.section .text.b6400_after_resetoammatrices, "ax", %progbits
 
 	.section .text.b6397_after_setoammatrix, "ax", %progbits
 

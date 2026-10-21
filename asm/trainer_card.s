@@ -5416,30 +5416,7 @@ _080C48C6:
 _080C48CC: .4byte 0x517
 	thumb_func_end GetSetCardType
 
-	thumb_func_start VersionToCardType
-VersionToCardType:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	movs r2, #0xfc
-	lsls r2, r2, #0x18
-	adds r0, r0, r2
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bhi _080C48E6
-	movs r0, #0
-	b _080C48F0
-_080C48E6:
-	cmp r1, #3
-	beq _080C48EE
-	movs r0, #1
-	b _080C48F0
-_080C48EE:
-	movs r0, #2
-_080C48F0:
-	pop {r1}
-	bx r1
-	thumb_func_end VersionToCardType
+	.section .text.b6400_after_versiontocardtype, "ax", %progbits
 
 	thumb_func_start CreateTrainerCardTrainerPic
 CreateTrainerCardTrainerPic:

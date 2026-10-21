@@ -2066,59 +2066,11 @@ _081A9C50:
 	bx r0
 	thumb_func_end SoftResetInBattlePyramid
 
-	thumb_func_start CopyPyramidTrainerSpeechBefore
-CopyPyramidTrainerSpeechBefore:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r2, _081A9C70
-	movs r1, #0x34
-	muls r1, r0, r1
-	ldr r0, [r2]
-	adds r0, r0, r1
-	adds r0, #0xc
-	bl FrontierSpeechToString
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A9C70: .4byte gFacilityTrainers
-	thumb_func_end CopyPyramidTrainerSpeechBefore
+	.section .text.b6400_after_copypyramidtrainerspeechbefore, "ax", %progbits
 
-	thumb_func_start CopyPyramidTrainerWinSpeech
-CopyPyramidTrainerWinSpeech:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r2, _081A9C90
-	movs r1, #0x34
-	muls r1, r0, r1
-	ldr r0, [r2]
-	adds r0, r0, r1
-	adds r0, #0x18
-	bl FrontierSpeechToString
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A9C90: .4byte gFacilityTrainers
-	thumb_func_end CopyPyramidTrainerWinSpeech
+	.section .text.b6400_after_copypyramidtrainerwinspeech, "ax", %progbits
 
-	thumb_func_start CopyPyramidTrainerLoseSpeech
-CopyPyramidTrainerLoseSpeech:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r2, _081A9CB0
-	movs r1, #0x34
-	muls r1, r0, r1
-	ldr r0, [r2]
-	adds r0, r0, r1
-	adds r0, #0x24
-	bl FrontierSpeechToString
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A9CB0: .4byte gFacilityTrainers
-	thumb_func_end CopyPyramidTrainerLoseSpeech
+	.section .text.b6400_after_copypyramidtrainerlosespeech, "ax", %progbits
 
 	thumb_func_start GetBattlePyramindTrainerEncounterMusicId
 GetBattlePyramindTrainerEncounterMusicId:

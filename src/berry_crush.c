@@ -1,3 +1,15 @@
+#if defined(B6400_BERRY_CRUSH_SPRITECB_IMPACT)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_BERRY_CRUSH_SPRITECB_IMPACT
+void SpriteCB_Impact(void *sprite){B6400_u8 *p=(B6400_u8 *)sprite;if(p[0x3f]&0x10){p[0x3e]|=4;p[0x2c]|=0x40;}}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner berry_crush. */
 #if defined(B5787_BERRY_CRUSH_GETBERRYCRUSHGAME)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -6,3 +18,5 @@ extern u32 sGame;
 u32 GetBerryCrushGame(void) { return sGame; }
 #endif
 #endif
+
+#endif /* B6400 ROM-exact matching-C slices */

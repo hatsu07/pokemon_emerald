@@ -1,3 +1,20 @@
+#if defined(B6400_POKEMON_SPECIESTOHOENNPOKEDEXNUM) || defined(B6400_POKEMON_SPECIESTONATIONALPOKEDEXNUM)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_POKEMON_SPECIESTOHOENNPOKEDEXNUM
+extern B6400_u16 sSpeciesToHoennPokedexNum[];
+B6400_u16 SpeciesToHoennPokedexNum(B6400_u16 species){if(species==0)return 0;return sSpeciesToHoennPokedexNum[(B6400_u16)species-1];}
+#endif
+#ifdef B6400_POKEMON_SPECIESTONATIONALPOKEDEXNUM
+extern B6400_u16 sHoennToNationalOrder[];
+B6400_u16 SpeciesToNationalPokedexNum(B6400_u16 species){if(species==0)return 0;return sHoennToNationalOrder[(B6400_u16)species-1];}
+#endif
+#else
 #if defined(B6397_POKEMON_ENCRYPTBOXMON) || defined(B6397_POKEMON_DECRYPTBOXMON) || defined(B6397_POKEMON_HOENNTONATIONALORDER) || defined(B6397_POKEMON_GETTRAINERNAMEFROMID)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -58,3 +75,5 @@ void CopyMon(void *dest, void *src, u32 size) { CopyMonMemcpy(dest, src, size); 
 #endif /* B6366 ROM-exact matching-C slices */
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6400 ROM-exact matching-C slices */

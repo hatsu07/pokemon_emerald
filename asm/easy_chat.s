@@ -2217,33 +2217,7 @@ ExitKeyboardToMainScreen:
 _0811BB08: .4byte sEasyChatScreen
 	thumb_func_end ExitKeyboardToMainScreen
 
-	thumb_func_start StartSwitchKeyboardMode
-StartSwitchKeyboardMode:
-	push {lr}
-	ldr r1, _0811BB2C
-	ldr r0, [r1]
-	movs r2, #0
-	strb r2, [r0, #0xa]
-	ldr r0, [r1]
-	strb r2, [r0, #0xb]
-	ldr r0, [r1]
-	strb r2, [r0, #0xc]
-	ldr r1, [r1]
-	ldrb r0, [r1, #9]
-	cmp r0, #0
-	bne _0811BB30
-	movs r0, #1
-	strb r0, [r1, #9]
-	b _0811BB32
-	.align 2, 0
-_0811BB2C: .4byte sEasyChatScreen
-_0811BB30:
-	strb r2, [r1, #9]
-_0811BB32:
-	movs r0, #0x17
-	pop {r1}
-	bx r1
-	thumb_func_end StartSwitchKeyboardMode
+	.section .text.b6400_after_startswitchkeyboardmode, "ax", %progbits
 
 	thumb_func_start DeleteSelectedWord
 DeleteSelectedWord:

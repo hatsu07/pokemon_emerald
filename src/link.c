@@ -1,3 +1,16 @@
+#if defined(B6400_LINK_LINKCB_BLOCKSENDBEGIN)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_LINK_LINKCB_BLOCKSENDBEGIN
+extern B6400_u32 sLinkWork3;extern void (*sLinkWork39)(void);extern void LinkCB_BlockSend(void);
+void LinkCB_BlockSendBegin(void){B6400_u32 n=++sLinkWork3;if(n>2)sLinkWork39=LinkCB_BlockSend;}
+#endif
+#else
 #if defined(B6397_LINK_LINKTESTCALCBLOCKCHECKSUM)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -105,3 +118,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6400 ROM-exact matching-C slices */

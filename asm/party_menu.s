@@ -2471,27 +2471,7 @@ _081B10B0:
 _081B10B8: .4byte sPartyMenuInternal
 	thumb_func_end Task_HandleChooseMonInput
 
-	thumb_func_start GetCurrentPartySlotPtr
-GetCurrentPartySlotPtr:
-	push {lr}
-	ldr r0, _081B10D0
-	ldrb r1, [r0, #0xb]
-	cmp r1, #8
-	beq _081B10CA
-	cmp r1, #0xa
-	bne _081B10D4
-_081B10CA:
-	adds r0, #0xa
-	b _081B10D6
-	.align 2, 0
-_081B10D0: .4byte gPartyMenu
-_081B10D4:
-	adds r0, #9
-_081B10D6:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetCurrentPartySlotPtr
+	.section .text.b6400_after_getcurrentpartyslotptr, "ax", %progbits
 
 	thumb_func_start HandleChooseMonSelection
 HandleChooseMonSelection:

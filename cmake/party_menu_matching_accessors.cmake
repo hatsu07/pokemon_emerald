@@ -12,6 +12,9 @@ add_agbcc_module(B5762_PARTY_MENU_GETPARTYMENUPALETTEFROMBUFFER party_menu_getpa
 add_agbcc_module(B6389_PARTY_MENU_RESET_BRM party_menu_b6389_reset_brm NO_APPEND
     SOURCE party_menu DEFINES B6389_PARTY_MENU_RESET_BRM
     SYMBOL_SIZES "reset_brm=36")
+add_agbcc_module(B6400_PARTY_MENU_GETCURRENTPARTYSLOTPTR party_menu_b6400_getcurrentpartyslotptr NO_APPEND
+    SOURCE party_menu DEFINES B6400_PARTY_MENU_GETCURRENTPARTYSLOTPTR
+    SYMBOL_SIZES "GetCurrentPartySlotPtr=32")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -25,6 +28,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getcursorselectionmonid)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymenutype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymenutype)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6400_getcurrentpartyslotptr.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6400_after_getcurrentpartyslotptr)\n"
     "    \"${C_BUILD_DIR}/party_menu_gettutormove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_gettutormove)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o\"(.text)\n"
@@ -42,6 +47,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_gettutormove.o"
         "${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o"
         "${C_BUILD_DIR}/party_menu_b6389_reset_brm.o"
+        "${C_BUILD_DIR}/party_menu_b6400_getcurrentpartyslotptr.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -50,4 +56,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o"
         "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/party_menu_b6389_reset_brm.o"
+        "${C_BUILD_DIR}/party_menu_b6400_getcurrentpartyslotptr.o"
     VERBATIM)

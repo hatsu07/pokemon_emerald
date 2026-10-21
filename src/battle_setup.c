@@ -1,3 +1,23 @@
+#if defined(B6400_BATTLE_SETUP_FIRSTBATTLETRAINERIDTOREMATCHTABLEID) || defined(B6400_BATTLE_SETUP_DOESSOMEONEWANTREMATCHIN) || defined(B6400_BATTLE_SETUP_ISREMATCHTRAINERIN)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_BATTLE_SETUP_FIRSTBATTLETRAINERIDTOREMATCHTABLEID
+int FirstBattleTrainerIdToRematchTableId(B6400_u8 *table,B6400_u16 trainerId){int i;for(i=0;i<78;i++){if(*(B6400_u16 *)(table+16*i)==trainerId)return i;}return -1;}
+#endif
+#ifdef B6400_BATTLE_SETUP_DOESSOMEONEWANTREMATCHIN
+extern B6400_u8 gRematchTable[];extern int DoesSomeoneWantRematchIn_(const void *,B6400_u16,B6400_u16);
+int DoesSomeoneWantRematchIn(B6400_u16 a,B6400_u16 b){return DoesSomeoneWantRematchIn_(gRematchTable,a,b);}
+#endif
+#ifdef B6400_BATTLE_SETUP_ISREMATCHTRAINERIN
+extern B6400_u8 gRematchTable[];extern int IsRematchTrainerIn_(const void *,B6400_u16,B6400_u16);
+int IsRematchTrainerIn(B6400_u16 a,B6400_u16 b){return IsRematchTrainerIn_(gRematchTable,a,b);}
+#endif
+#else
 #if defined(B6371_BATTLE_SETUP_TRAINERBATTLELOADARG32)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -88,3 +108,5 @@ void BattleSetup_StartBattlePikeWildBattle(void) { DoBattlePikeWildBattle(); }
 #endif /* B6363 ROM-exact matching-C slices */
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6400 ROM-exact matching-C slices */

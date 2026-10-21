@@ -1,3 +1,16 @@
+#if defined(B6400_PARTY_MENU_GETCURRENTPARTYSLOTPTR)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_PARTY_MENU_GETCURRENTPARTYSLOTPTR
+extern B6400_u8 gPartyMenu[];
+B6400_u8 * GetCurrentPartySlotPtr(void){if(gPartyMenu[0xb]==8||gPartyMenu[0xb]==10)return gPartyMenu+10;return gPartyMenu+9;}
+#endif
+#else
 #if defined(B6389_PARTY_MENU_RESET_BRM)
 typedef unsigned char B6389_u8;
 typedef signed char B6389_s8;
@@ -33,3 +46,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif
 
 #endif /* B6389 ROM-exact matching-C slices */
+
+#endif /* B6400 ROM-exact matching-C slices */

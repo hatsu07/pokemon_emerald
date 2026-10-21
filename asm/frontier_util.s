@@ -560,29 +560,7 @@ _081A1AC6:
 	.align 2, 0
 	thumb_func_end ShowFacilityResultsWindow
 
-	thumb_func_start IsWinStreakActive
-IsWinStreakActive:
-	push {lr}
-	ldr r1, _081A1AE4
-	ldr r1, [r1]
-	ldr r2, _081A1AE8
-	adds r1, r1, r2
-	ldr r1, [r1]
-	ands r1, r0
-	cmp r1, #0
-	bne _081A1AEC
-	movs r0, #0
-	b _081A1AEE
-	.align 2, 0
-_081A1AE4: .4byte gSaveBlock2Ptr
-_081A1AE8: .4byte 0x00000CDC
-_081A1AEC:
-	movs r0, #1
-_081A1AEE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsWinStreakActive
+	.section .text.b6400_after_iswinstreakactive, "ax", %progbits
 
 	thumb_func_start TowerPrintStreak
 TowerPrintStreak:

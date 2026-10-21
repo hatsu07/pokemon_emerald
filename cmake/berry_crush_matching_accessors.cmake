@@ -1,6 +1,9 @@
 # Batch5787 original-position matching C composite for berry_crush
 add_agbcc_module(B5787_BERRY_CRUSH_GETBERRYCRUSHGAME berry_crush_getberrycrushgame NO_APPEND
     SOURCE berry_crush DEFINES B5787_BERRY_CRUSH_GETBERRYCRUSHGAME)
+add_agbcc_module(B6400_BERRY_CRUSH_SPRITECB_IMPACT berry_crush_b6400_spritecb_impact NO_APPEND
+    SOURCE berry_crush DEFINES B6400_BERRY_CRUSH_SPRITECB_IMPACT
+    SYMBOL_SIZES "SpriteCB_Impact=44")
 set(B5787_BERRY_CRUSH_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/berry_crush_matching_partial.ld")
 file(WRITE "${B5787_BERRY_CRUSH_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -8,6 +11,8 @@ file(WRITE "${B5787_BERRY_CRUSH_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/berry_crush.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/berry_crush_getberrycrushgame.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/berry_crush.o\"(.text.berry_crush_after_getberrycrushgame)\n"
+    "    \"${C_BUILD_DIR}/berry_crush_b6400_spritecb_impact.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/berry_crush.o\"(.text.b6400_after_spritecb_impact)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -16,7 +21,9 @@ add_custom_command(
         -o "${ASM_BUILD_DIR}/berry_crush_matching.o"
         "${ASM_BUILD_DIR}/berry_crush.o"
         "${C_BUILD_DIR}/berry_crush_getberrycrushgame.o"
+        "${C_BUILD_DIR}/berry_crush_b6400_spritecb_impact.o"
     DEPENDS "${ASM_BUILD_DIR}/berry_crush.o"
         "${C_BUILD_DIR}/berry_crush_getberrycrushgame.o"
         "${B5787_BERRY_CRUSH_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/berry_crush_b6400_spritecb_impact.o"
     VERBATIM)

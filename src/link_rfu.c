@@ -1,3 +1,16 @@
+#if defined(B6400_LINK_RFU_RFU_GET_MULTIPLAYER_ID)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_LINK_RFU_RFU_GET_MULTIPLAYER_ID
+extern B6400_u8 sRfuLinkWork8[];
+B6400_u8 rfu_get_multiplayer_id(void){if(sRfuLinkWork8[12]==1)return 0;return sRfuLinkWork8[0x986];}
+#endif
+#else
 #if defined(B6397_LINK_RFU_ISSENDINGKEYSTORFU) || defined(B6397_LINK_RFU_RFU_SETLINKSTANDBYCALLBACK)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -172,3 +185,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6400 ROM-exact matching-C slices */

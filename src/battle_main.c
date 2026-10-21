@@ -1,3 +1,16 @@
+#if defined(B6400_BATTLE_MAIN_ANIMSETCENTERTOCORNERVECX)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_BATTLE_MAIN_ANIMSETCENTERTOCORNERVECX
+extern B6400_u8 sCenterToCornerVecXs[];
+void AnimSetCenterToCornerVecX(void *sprite){B6400_u8 *p=(B6400_u8 *)sprite;B6400_u32 flags=p[0x2c]&63;if(flags==0){B6400_u8 v=sCenterToCornerVecXs[p[0x2b]];p[0x28]=v;}}
+#endif
+#else
 #if defined(B6397_BATTLE_MAIN_SPRITECB_FAINTSLIDEANIM) || defined(B6397_BATTLE_MAIN_BATTLEINTROSKIPRECORDMONSTODEX)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -79,3 +92,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* B6392 ROM-exact matching-C slices */
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6400 ROM-exact matching-C slices */

@@ -34,6 +34,15 @@ add_agbcc_module(B6363_BATTLE_SETUP_TRAINERBATTLELOADARG16 battle_setup_b6363_tr
 add_agbcc_module(B6371_BATTLE_SETUP_TRAINERBATTLELOADARG32 battle_setup_b6371_trainerbattleloadarg32 NO_APPEND
     SOURCE battle_setup DEFINES B6371_BATTLE_SETUP_TRAINERBATTLELOADARG32
     SYMBOL_SIZES "TrainerBattleLoadArg32=24")
+add_agbcc_module(B6400_BATTLE_SETUP_FIRSTBATTLETRAINERIDTOREMATCHTABLEID battle_setup_b6400_firstbattletraineridtorematchtableid NO_APPEND
+    SOURCE battle_setup DEFINES B6400_BATTLE_SETUP_FIRSTBATTLETRAINERIDTOREMATCHTABLEID
+    SYMBOL_SIZES "FirstBattleTrainerIdToRematchTableId=36")
+add_agbcc_module(B6400_BATTLE_SETUP_DOESSOMEONEWANTREMATCHIN battle_setup_b6400_doessomeonewantrematchin NO_APPEND
+    SOURCE battle_setup DEFINES B6400_BATTLE_SETUP_DOESSOMEONEWANTREMATCHIN
+    SYMBOL_SIZES "DoesSomeoneWantRematchIn=32")
+add_agbcc_module(B6400_BATTLE_SETUP_ISREMATCHTRAINERIN battle_setup_b6400_isrematchtrainerin NO_APPEND
+    SOURCE battle_setup DEFINES B6400_BATTLE_SETUP_ISREMATCHTRAINERIN
+    SYMBOL_SIZES "IsRematchTrainerIn=32")
 set(B5760_BATTLE_SETUP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_setup_matching_partial.ld")
 file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -65,6 +74,12 @@ file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainerwonspeech)\n"
     "    \"${C_BUILD_DIR}/battle_setup_gettrainercantbattlespeech.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainercantbattlespeech)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_b6400_firstbattletraineridtorematchtableid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.b6400_after_firstbattletraineridtorematchtableid)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_b6400_doessomeonewantrematchin.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.b6400_after_doessomeonewantrematchin)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_b6400_isrematchtrainerin.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.b6400_after_isrematchtrainerin)\n"
     "    \"${C_BUILD_DIR}/battle_setup_getrematchtrainerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_getrematchtrainerid)\n"
     "    \"${C_BUILD_DIR}/battle_setup_getlastbeatenrematchtrainerid.o\"(.text)\n"
@@ -91,6 +106,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_setup_battlesetup_startbattlepikewildbattle.o"
         "${C_BUILD_DIR}/battle_setup_b6363_trainerbattleloadarg16.o"
         "${C_BUILD_DIR}/battle_setup_b6371_trainerbattleloadarg32.o"
+        "${C_BUILD_DIR}/battle_setup_b6400_firstbattletraineridtorematchtableid.o"
+        "${C_BUILD_DIR}/battle_setup_b6400_doessomeonewantrematchin.o"
+        "${C_BUILD_DIR}/battle_setup_b6400_isrematchtrainerin.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_setup.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbflag.o"
         "${C_BUILD_DIR}/battle_setup_gettraineraflag.o"
@@ -108,4 +126,7 @@ add_custom_command(
         "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/battle_setup_b6363_trainerbattleloadarg16.o"
         "${C_BUILD_DIR}/battle_setup_b6371_trainerbattleloadarg32.o"
+        "${C_BUILD_DIR}/battle_setup_b6400_firstbattletraineridtorematchtableid.o"
+        "${C_BUILD_DIR}/battle_setup_b6400_doessomeonewantrematchin.o"
+        "${C_BUILD_DIR}/battle_setup_b6400_isrematchtrainerin.o"
     VERBATIM)

@@ -6444,31 +6444,7 @@ SpriteCB_TrainerThrowObject:
 _08039ADC: .4byte SpriteCB_TrainerThrowObject_Main
 	thumb_func_end SpriteCB_TrainerThrowObject
 
-	thumb_func_start AnimSetCenterToCornerVecX
-AnimSetCenterToCornerVecX:
-	push {lr}
-	adds r2, r0, #0
-	adds r0, #0x2c
-	ldrb r1, [r0]
-	movs r0, #0x3f
-	ands r0, r1
-	cmp r0, #0
-	bne _08039B02
-	ldr r1, _08039B08
-	adds r0, r2, #0
-	adds r0, #0x2b
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	adds r0, r2, #0
-	adds r0, #0x28
-	strb r1, [r0]
-_08039B02:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08039B08: .4byte sCenterToCornerVecXs
-	thumb_func_end AnimSetCenterToCornerVecX
+	.section .text.b6400_after_animsetcentertocornervecx, "ax", %progbits
 
 	.section .text.b6074_main_after_4, "ax", %progbits
 	.align 2, 0

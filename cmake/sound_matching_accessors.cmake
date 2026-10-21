@@ -10,6 +10,9 @@ add_agbcc_module(B6389_SOUND_RESETMAPMUSIC sound_b6389_resetmapmusic NO_APPEND
 add_agbcc_module(B6389_SOUND_STOPMAPMUSIC sound_b6389_stopmapmusic NO_APPEND
     SOURCE sound DEFINES B6389_SOUND_STOPMAPMUSIC
     SYMBOL_SIZES "StopMapMusic=32")
+add_agbcc_module(B6400_SOUND_PLAYCRY2 sound_b6400_playcry2 NO_APPEND
+    SOURCE sound DEFINES B6400_SOUND_PLAYCRY2
+    SYMBOL_SIZES "PlayCry2=36")
 set(B5764_SOUND_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/sound_matching_partial.ld")
 file(WRITE "${B5764_SOUND_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -23,6 +26,8 @@ file(WRITE "${B5764_SOUND_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/sound.o\"(.text.b6386_after_playnewmapmusic)\n"
     "    \"${C_BUILD_DIR}/sound_b6389_stopmapmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/sound.o\"(.text.b6389_after_stopmapmusic)\n"
+    "    \"${C_BUILD_DIR}/sound_b6400_playcry2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/sound.o\"(.text.b6400_after_playcry2)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -34,10 +39,12 @@ add_custom_command(
         "${C_BUILD_DIR}/sound_b6386_playnewmapmusic.o"
         "${C_BUILD_DIR}/sound_b6389_resetmapmusic.o"
         "${C_BUILD_DIR}/sound_b6389_stopmapmusic.o"
+        "${C_BUILD_DIR}/sound_b6400_playcry2.o"
     DEPENDS "${ASM_BUILD_DIR}/sound.o"
         "${C_BUILD_DIR}/sound_getcurrentmapmusic.o"
         "${B5764_SOUND_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/sound_b6386_playnewmapmusic.o"
         "${C_BUILD_DIR}/sound_b6389_resetmapmusic.o"
         "${C_BUILD_DIR}/sound_b6389_stopmapmusic.o"
+        "${C_BUILD_DIR}/sound_b6400_playcry2.o"
     VERBATIM)

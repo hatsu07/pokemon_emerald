@@ -1,3 +1,16 @@
+#if defined(B6400_SOUND_PLAYCRY2)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_SOUND_PLAYCRY2
+extern void PlayCryInternal(B6400_u16,B6400_s8,B6400_s8,B6400_u8,B6400_u32);
+void PlayCry2(B6400_u16 species,B6400_s8 pan,B6400_s8 pitch,B6400_u8 mode){PlayCryInternal(species,(B6400_s8)pan,(B6400_s8)pitch,mode,0);}
+#endif
+#else
 #if defined(B6389_SOUND_RESETMAPMUSIC) || defined(B6389_SOUND_STOPMAPMUSIC)
 typedef unsigned char B6389_u8;
 typedef signed char B6389_s8;
@@ -40,3 +53,5 @@ u16 GetCurrentMapMusic(void) { return *( u16 *)((u8 *)sSoundWork1 + 0); }
 #endif /* B6386 ROM-exact matching-C slices */
 
 #endif /* B6389 ROM-exact matching-C slices */
+
+#endif /* B6400 ROM-exact matching-C slices */

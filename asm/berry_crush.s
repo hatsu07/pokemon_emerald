@@ -3760,32 +3760,7 @@ _0802277C:
 	.align 2, 0
 	thumb_func_end DestroyGameSprites
 
-	thumb_func_start SpriteCB_Impact
-SpriteCB_Impact:
-	push {lr}
-	adds r3, r0, #0
-	adds r0, #0x3f
-	ldrb r1, [r0]
-	movs r0, #0x10
-	ands r0, r1
-	cmp r0, #0
-	beq _080227AA
-	adds r2, r3, #0
-	adds r2, #0x3e
-	ldrb r0, [r2]
-	movs r1, #4
-	orrs r0, r1
-	strb r0, [r2]
-	subs r2, #0x12
-	ldrb r0, [r2]
-	movs r1, #0x40
-	orrs r0, r1
-	strb r0, [r2]
-_080227AA:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SpriteCB_Impact
+	.section .text.b6400_after_spritecb_impact, "ax", %progbits
 
 	thumb_func_start SpriteCB_Sparkle_End
 SpriteCB_Sparkle_End:

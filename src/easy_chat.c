@@ -1,3 +1,16 @@
+#if defined(B6400_EASY_CHAT_STARTSWITCHKEYBOARDMODE)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_EASY_CHAT_STARTSWITCHKEYBOARDMODE
+extern B6400_u8 *sEasyChatScreen;
+B6400_u8 StartSwitchKeyboardMode(void){sEasyChatScreen[10]=0;sEasyChatScreen[11]=0;sEasyChatScreen[12]=0;if(sEasyChatScreen[9]==0)sEasyChatScreen[9]=1;else sEasyChatScreen[9]=0;return 23;}
+#endif
+#else
 #if defined(B6389_EASY_CHAT_GETSELECTEDWORDINDEX) || defined(B6389_EASY_CHAT_HIDESCROLLINDICATORS) || defined(B6389_EASY_CHAT_HIDESTARTSELECTBUTTONS)
 typedef unsigned char B6389_u8;
 typedef signed char B6389_s8;
@@ -116,3 +129,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* B6386 ROM-exact matching-C slices */
 
 #endif /* B6389 ROM-exact matching-C slices */
+
+#endif /* B6400 ROM-exact matching-C slices */

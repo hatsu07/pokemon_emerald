@@ -1,3 +1,28 @@
+#if defined(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_0F) || defined(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_4C) || defined(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_57) || defined(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_58)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_0F
+extern void HorizontalShake(void *);
+void pokemonanimfunc_0F(void *sprite){B6400_u8 *p=(B6400_u8 *)sprite;*(B6400_u16 *)(p+0x2e)=60;*(B6400_u16 *)(p+0x3c)=3;HorizontalShake(sprite);*(void (**)(void *))(p+0x1c)=HorizontalShake;}
+#endif
+#ifdef B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_4C
+extern void HorizontalShake(void *);
+void pokemonanimfunc_4C(void *sprite){B6400_u8 *p=(B6400_u8 *)sprite;*(B6400_u16 *)(p+0x2e)=30;*(B6400_u16 *)(p+0x3c)=3;HorizontalShake(sprite);*(void (**)(void *))(p+0x1c)=HorizontalShake;}
+#endif
+#ifdef B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_57
+extern void VerticalShakeBack(void *);
+void pokemonanimfunc_57(void *sprite){B6400_u8 *p=(B6400_u8 *)sprite;*(B6400_u16 *)(p+0x2e)=60;*(B6400_u16 *)(p+0x3c)=3;VerticalShakeBack(sprite);*(void (**)(void *))(p+0x1c)=VerticalShakeBack;}
+#endif
+#ifdef B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_58
+extern void VerticalShakeBack(void *);
+void pokemonanimfunc_58(void *sprite){B6400_u8 *p=(B6400_u8 *)sprite;*(B6400_u16 *)(p+0x2e)=30;*(B6400_u16 *)(p+0x3c)=3;VerticalShakeBack(sprite);*(void (**)(void *))(p+0x1c)=VerticalShakeBack;}
+#endif
+#else
 #if defined(B6397_POKEMON_ANIMATION_GETSPECIESBACKANIMSET) || defined(B6397_POKEMON_ANIMATION_ROTATEUPSLAMDOWN_1)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -40,3 +65,5 @@ void SetSpriteCB_MonAnimDummy(void * obj) { *(u32 *)((u8 *)obj+0x1c)=(u32)MonAni
 #endif /* B6386 ROM-exact matching-C slices */
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6400 ROM-exact matching-C slices */

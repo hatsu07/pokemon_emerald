@@ -50,6 +50,9 @@ add_agbcc_module(B6389_EASY_CHAT_HIDESCROLLINDICATORS easy_chat_b6389_hidescroll
 add_agbcc_module(B6389_EASY_CHAT_HIDESTARTSELECTBUTTONS easy_chat_b6389_hidestartselectbuttons NO_APPEND
     SOURCE easy_chat DEFINES B6389_EASY_CHAT_HIDESTARTSELECTBUTTONS
     SYMBOL_SIZES "HideStartSelectButtons=48")
+add_agbcc_module(B6400_EASY_CHAT_STARTSWITCHKEYBOARDMODE easy_chat_b6400_startswitchkeyboardmode NO_APPEND
+    SOURCE easy_chat DEFINES B6400_EASY_CHAT_STARTSWITCHKEYBOARDMODE
+    SYMBOL_SIZES "StartSwitchKeyboardMode=44")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -57,6 +60,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatbackupstate)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6400_after_startswitchkeyboardmode)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6386_getwordindextoreplace.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6386_after_getwordindextoreplace)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6386_getselectedgroupindex.o\"(.text)\n"
@@ -116,6 +121,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6389_getselectedwordindex.o"
         "${C_BUILD_DIR}/easy_chat_b6389_hidescrollindicators.o"
         "${C_BUILD_DIR}/easy_chat_b6389_hidestartselectbuttons.o"
+        "${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -136,4 +142,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6389_getselectedwordindex.o"
         "${C_BUILD_DIR}/easy_chat_b6389_hidescrollindicators.o"
         "${C_BUILD_DIR}/easy_chat_b6389_hidestartselectbuttons.o"
+        "${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o"
     VERBATIM)

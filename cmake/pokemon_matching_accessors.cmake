@@ -26,6 +26,12 @@ add_agbcc_module(B6397_POKEMON_HOENNTONATIONALORDER pokemon_b6397_hoenntonationa
 add_agbcc_module(B6397_POKEMON_GETTRAINERNAMEFROMID pokemon_b6397_gettrainernamefromid NO_APPEND
     SOURCE pokemon DEFINES B6397_POKEMON_GETTRAINERNAMEFROMID
     SYMBOL_SIZES "GetTrainerNameFromId=32")
+add_agbcc_module(B6400_POKEMON_SPECIESTOHOENNPOKEDEXNUM pokemon_b6400_speciestohoennpokedexnum NO_APPEND
+    SOURCE pokemon DEFINES B6400_POKEMON_SPECIESTOHOENNPOKEDEXNUM
+    SYMBOL_SIZES "SpeciesToHoennPokedexNum=36")
+add_agbcc_module(B6400_POKEMON_SPECIESTONATIONALPOKEDEXNUM pokemon_b6400_speciestonationalpokedexnum NO_APPEND
+    SOURCE pokemon DEFINES B6400_POKEMON_SPECIESTONATIONALPOKEDEXNUM
+    SYMBOL_SIZES "SpeciesToNationalPokedexNum=36")
 set(B5768_POKEMON_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_matching_partial.ld")
 file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -43,6 +49,10 @@ file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.pokemon_after_getnaturefrompersonality)\n"
     "    \"${C_BUILD_DIR}/pokemon_b6397_hoenntonationalorder.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6397_after_hoenntonationalorder)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6400_speciestohoennpokedexnum.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6400_after_speciestohoennpokedexnum)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6400_speciestonationalpokedexnum.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6400_after_speciestonationalpokedexnum)\n"
     "    \"${C_BUILD_DIR}/pokemon_b6366_facilityclasstopicindex.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6366_after_facilityclasstopicindex)\n"
     "    \"${C_BUILD_DIR}/pokemon_b6397_gettrainernamefromid.o\"(.text)\n"
@@ -62,6 +72,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_b6397_decryptboxmon.o"
         "${C_BUILD_DIR}/pokemon_b6397_hoenntonationalorder.o"
         "${C_BUILD_DIR}/pokemon_b6397_gettrainernamefromid.o"
+        "${C_BUILD_DIR}/pokemon_b6400_speciestohoennpokedexnum.o"
+        "${C_BUILD_DIR}/pokemon_b6400_speciestonationalpokedexnum.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon.o"
         "${C_BUILD_DIR}/pokemon_getmongender.o"
         "${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o"
@@ -72,4 +84,6 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_b6397_decryptboxmon.o"
         "${C_BUILD_DIR}/pokemon_b6397_hoenntonationalorder.o"
         "${C_BUILD_DIR}/pokemon_b6397_gettrainernamefromid.o"
+        "${C_BUILD_DIR}/pokemon_b6400_speciestohoennpokedexnum.o"
+        "${C_BUILD_DIR}/pokemon_b6400_speciestonationalpokedexnum.o"
     VERBATIM)

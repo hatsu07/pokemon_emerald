@@ -409,30 +409,7 @@ _080E9A74:
 	bx r0
 	thumb_func_end ToggleSecretBaseEntranceMetatile
 
-	thumb_func_start GetNameLength
-GetNameLength:
-	push {lr}
-	adds r2, r0, #0
-	movs r1, #0
-_080E9A86:
-	adds r0, r2, r1
-	ldrb r0, [r0]
-	cmp r0, #0xff
-	bne _080E9A92
-	adds r0, r1, #0
-	b _080E9A9E
-_080E9A92:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #6
-	bls _080E9A86
-	movs r0, #7
-_080E9A9E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetNameLength
+	.section .text.b6400_after_getnamelength, "ax", %progbits
 
 	thumb_func_start SetPlayerSecretBase
 SetPlayerSecretBase:

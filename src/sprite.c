@@ -1,3 +1,16 @@
+#if defined(B6400_SPRITE_RESETOAMMATRICES)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_SPRITE_RESETOAMMATRICES
+typedef struct{B6400_s16 a,b,c,d;} Matrix;extern Matrix gOamMatrices[];
+void ResetOamMatrices(void){B6400_u8 i;for(i=0;i<32;i++){gOamMatrices[i].a=0x100;gOamMatrices[i].b=0;gOamMatrices[i].c=0;gOamMatrices[i].d=0x100;}}
+#endif
+#else
 #if defined(B6397_SPRITE_SETOAMMATRIX)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -81,3 +94,5 @@ u16 GetSpritePaletteTagByPaletteNum(u8 index) { return sSpriteWork4[index]; }
 #endif /* B6386 ROM-exact matching-C slices */
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6400 ROM-exact matching-C slices */

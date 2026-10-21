@@ -70,6 +70,9 @@ add_agbcc_module(B6397_LINK_RFU_ISSENDINGKEYSTORFU link_rfu_b6397_issendingkeyst
 add_agbcc_module(B6397_LINK_RFU_RFU_SETLINKSTANDBYCALLBACK link_rfu_b6397_rfu_setlinkstandbycallback NO_APPEND
     SOURCE link_rfu DEFINES B6397_LINK_RFU_RFU_SETLINKSTANDBYCALLBACK
     SYMBOL_SIZES "Rfu_SetLinkStandbyCallback=32")
+add_agbcc_module(B6400_LINK_RFU_RFU_GET_MULTIPLAYER_ID link_rfu_b6400_rfu_get_multiplayer_id NO_APPEND
+    SOURCE link_rfu DEFINES B6400_LINK_RFU_RFU_GET_MULTIPLAYER_ID
+    SYMBOL_SIZES "rfu_get_multiplayer_id=36")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -95,6 +98,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_resetsenddatamanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6397_after_rfu_setlinkstandbycallback)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6400_rfu_get_multiplayer_id.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6400_after_rfu_get_multiplayer_id)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_getlinkplayercount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_getlinkplayercount)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
@@ -154,6 +159,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6371_getrfurecvqueuelength.o"
         "${C_BUILD_DIR}/link_rfu_b6397_issendingkeystorfu.o"
         "${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o"
+        "${C_BUILD_DIR}/link_rfu_b6400_rfu_get_multiplayer_id.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -180,4 +186,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6371_getrfurecvqueuelength.o"
         "${C_BUILD_DIR}/link_rfu_b6397_issendingkeystorfu.o"
         "${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o"
+        "${C_BUILD_DIR}/link_rfu_b6400_rfu_get_multiplayer_id.o"
     VERBATIM)

@@ -2779,30 +2779,7 @@ _080B15EC: .4byte sTrainerBDefeatSpeech
 
 	.section .text.battle_setup_after_gettrainercantbattlespeech, "ax", %progbits
 
-	thumb_func_start FirstBattleTrainerIdToRematchTableId
-FirstBattleTrainerIdToRematchTableId:
-	push {lr}
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	movs r3, #0
-	adds r2, r0, #0
-_080B1622:
-	ldrh r0, [r2]
-	cmp r0, r1
-	bne _080B162C
-	adds r0, r3, #0
-	b _080B1638
-_080B162C:
-	adds r2, #0x10
-	adds r3, #1
-	cmp r3, #0x4d
-	ble _080B1622
-	movs r0, #1
-	rsbs r0, r0, #0
-_080B1638:
-	pop {r1}
-	bx r1
-	thumb_func_end FirstBattleTrainerIdToRematchTableId
+	.section .text.b6400_after_firstbattletraineridtorematchtableid, "ax", %progbits
 
 	thumb_func_start TrainerIdToRematchTableId
 TrainerIdToRematchTableId:
@@ -3482,41 +3459,9 @@ _080B1AD8: .4byte gSaveBlock1Ptr
 _080B1ADC: .4byte 0x000009C8
 	thumb_func_end TryUpdateRandomTrainerRematches
 
-	thumb_func_start DoesSomeoneWantRematchIn
-DoesSomeoneWantRematchIn:
-	push {lr}
-	adds r3, r0, #0
-	adds r2, r1, #0
-	lsls r3, r3, #0x10
-	lsrs r3, r3, #0x10
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	ldr r0, _080B1AFC
-	adds r1, r3, #0
-	bl DoesSomeoneWantRematchIn_
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080B1AFC: .4byte gRematchTable
-	thumb_func_end DoesSomeoneWantRematchIn
+	.section .text.b6400_after_doessomeonewantrematchin, "ax", %progbits
 
-	thumb_func_start IsRematchTrainerIn
-IsRematchTrainerIn:
-	push {lr}
-	adds r3, r0, #0
-	adds r2, r1, #0
-	lsls r3, r3, #0x10
-	lsrs r3, r3, #0x10
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	ldr r0, _080B1B1C
-	adds r1, r3, #0
-	bl IsRematchTrainerIn_
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080B1B1C: .4byte gRematchTable
-	thumb_func_end IsRematchTrainerIn
+	.section .text.b6400_after_isrematchtrainerin, "ax", %progbits
 
     .section .text.battle_setup_after_getrematchtrainerid, "ax", %progbits
 

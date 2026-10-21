@@ -3812,28 +3812,7 @@ _0802C378:
 	bx r1
 	thumb_func_end ShouldPlayAgain
 
-	thumb_func_start AddJumpScore
-AddJumpScore:
-	push {lr}
-	ldr r1, _0802C39C
-	ldr r2, [r1]
-	ldr r1, [r2, #0x78]
-	adds r1, r1, r0
-	str r1, [r2, #0x78]
-	movs r0, #1
-	str r0, [r2, #0x5c]
-	ldr r0, _0802C3A0
-	cmp r1, r0
-	bls _0802C396
-	adds r0, #1
-	str r0, [r2, #0x78]
-_0802C396:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802C39C: .4byte sPokemonJump
-_0802C3A0: .4byte 0x18695
-	thumb_func_end AddJumpScore
+	.section .text.b6400_after_addjumpscore, "ax", %progbits
 
 	thumb_func_start GetPlayersAtJumpPeak
 GetPlayersAtJumpPeak:

@@ -11311,51 +11311,9 @@ _0806CF62:
 
 	.section .text.b6397_after_hoenntonationalorder, "ax", %progbits
 
-	thumb_func_start SpeciesToHoennPokedexNum
-SpeciesToHoennPokedexNum:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	cmp r1, #0
-	beq _0806CFA8
-	ldr r0, _0806CFA4
-	subs r1, #1
-	lsls r1, r1, #1
-	adds r1, r1, r0
-	ldrh r0, [r1]
-	b _0806CFAA
-	.align 2, 0
-_0806CFA4: .4byte sSpeciesToHoennPokedexNum
-_0806CFA8:
-	movs r0, #0
-_0806CFAA:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end SpeciesToHoennPokedexNum
+	.section .text.b6400_after_speciestohoennpokedexnum, "ax", %progbits
 
-	thumb_func_start SpeciesToNationalPokedexNum
-SpeciesToNationalPokedexNum:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	cmp r1, #0
-	beq _0806CFCC
-	ldr r0, _0806CFC8
-	subs r1, #1
-	lsls r1, r1, #1
-	adds r1, r1, r0
-	ldrh r0, [r1]
-	b _0806CFCE
-	.align 2, 0
-_0806CFC8: .4byte sHoennToNationalOrder
-_0806CFCC:
-	movs r0, #0
-_0806CFCE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end SpeciesToNationalPokedexNum
+	.section .text.b6400_after_speciestonationalpokedexnum, "ax", %progbits
 
 	thumb_func_start SpeciesToCryId
 SpeciesToCryId:

@@ -2021,26 +2021,7 @@ _08009F20: .4byte LinkCB_BlockSendBegin
 _08009F24: .4byte sLinkWork3
 	thumb_func_end InitBlockSend
 
-	thumb_func_start LinkCB_BlockSendBegin
-LinkCB_BlockSendBegin:
-	push {lr}
-	ldr r1, _08009F40
-	ldr r0, [r1]
-	adds r0, #1
-	str r0, [r1]
-	cmp r0, #2
-	bls _08009F3C
-	ldr r1, _08009F44
-	ldr r0, _08009F48
-	str r0, [r1]
-_08009F3C:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08009F40: .4byte sLinkWork3
-_08009F44: .4byte sLinkWork39
-_08009F48: .4byte LinkCB_BlockSend
-	thumb_func_end LinkCB_BlockSendBegin
+	.section .text.b6400_after_linkcb_blocksendbegin, "ax", %progbits
 
 	thumb_func_start LinkCB_BlockSend
 LinkCB_BlockSend:

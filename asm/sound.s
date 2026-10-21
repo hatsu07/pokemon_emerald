@@ -611,26 +611,7 @@ _080A2B80: .4byte 0x0000FFFF
 _080A2B84: .4byte gPokemonCryBGMDuckingCounter
 	thumb_func_end PlayCry1
 
-	thumb_func_start PlayCry2
-PlayCry2:
-	push {r4, lr}
-	sub sp, #4
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	lsls r2, r2, #0x18
-	asrs r2, r2, #0x18
-	movs r4, #0
-	str r4, [sp]
-	bl PlayCryInternal
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PlayCry2
+	.section .text.b6400_after_playcry2, "ax", %progbits
 
 	thumb_func_start PlayCry3
 PlayCry3:

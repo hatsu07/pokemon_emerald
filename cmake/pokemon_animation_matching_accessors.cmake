@@ -10,6 +10,18 @@ add_agbcc_module(B6397_POKEMON_ANIMATION_GETSPECIESBACKANIMSET pokemon_animation
 add_agbcc_module(B6397_POKEMON_ANIMATION_ROTATEUPSLAMDOWN_1 pokemon_animation_b6397_rotateupslamdown_1 NO_APPEND
     SOURCE pokemon_animation DEFINES B6397_POKEMON_ANIMATION_ROTATEUPSLAMDOWN_1
     SYMBOL_SIZES "RotateUpSlamDown_1=36")
+add_agbcc_module(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_0F pokemon_animation_b6400_pokemonanimfunc_0f NO_APPEND
+    SOURCE pokemon_animation DEFINES B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_0F
+    SYMBOL_SIZES "pokemonanimfunc_0F=32")
+add_agbcc_module(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_4C pokemon_animation_b6400_pokemonanimfunc_4c NO_APPEND
+    SOURCE pokemon_animation DEFINES B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_4C
+    SYMBOL_SIZES "pokemonanimfunc_4C=32")
+add_agbcc_module(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_57 pokemon_animation_b6400_pokemonanimfunc_57 NO_APPEND
+    SOURCE pokemon_animation DEFINES B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_57
+    SYMBOL_SIZES "pokemonanimfunc_57=32")
+add_agbcc_module(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_58 pokemon_animation_b6400_pokemonanimfunc_58 NO_APPEND
+    SOURCE pokemon_animation DEFINES B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_58
+    SYMBOL_SIZES "pokemonanimfunc_58=32")
 set(B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_animation_matching_partial.ld")
 file(WRITE "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -21,8 +33,16 @@ file(WRITE "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6386_after_startmonsummaryanimation)\n"
     "    \"${C_BUILD_DIR}/pokemon_animation_setspritecb_monanimdummy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.pokemon_animation_after_setspritecb_monanimdummy)\n"
+    "    \"${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_0f.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6400_after_pokemonanimfunc_0f)\n"
     "    \"${C_BUILD_DIR}/pokemon_animation_b6397_rotateupslamdown_1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6397_after_rotateupslamdown_1)\n"
+    "    \"${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_4c.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6400_after_pokemonanimfunc_4c)\n"
+    "    \"${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_57.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6400_after_pokemonanimfunc_57)\n"
+    "    \"${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_58.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6400_after_pokemonanimfunc_58)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -34,10 +54,18 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_animation_b6386_startmonsummaryanimation.o"
         "${C_BUILD_DIR}/pokemon_animation_b6397_getspeciesbackanimset.o"
         "${C_BUILD_DIR}/pokemon_animation_b6397_rotateupslamdown_1.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_0f.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_4c.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_57.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_58.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_animation.o"
         "${C_BUILD_DIR}/pokemon_animation_setspritecb_monanimdummy.o"
         "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/pokemon_animation_b6386_startmonsummaryanimation.o"
         "${C_BUILD_DIR}/pokemon_animation_b6397_getspeciesbackanimset.o"
         "${C_BUILD_DIR}/pokemon_animation_b6397_rotateupslamdown_1.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_0f.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_4c.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_57.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_58.o"
     VERBATIM)

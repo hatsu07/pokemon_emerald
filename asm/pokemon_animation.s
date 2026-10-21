@@ -1237,24 +1237,7 @@ _0817FBBE:
 	.align 2, 0
 	thumb_func_end HorizontalShake
 
-	thumb_func_start pokemonanimfunc_0F
-pokemonanimfunc_0F:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #0x3c
-	strh r0, [r4, #0x2e]
-	movs r0, #3
-	strh r0, [r4, #0x3c]
-	adds r0, r4, #0
-	bl HorizontalShake
-	ldr r0, _0817FBEC
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0817FBEC: .4byte HorizontalShake
-	thumb_func_end pokemonanimfunc_0F
+	.section .text.b6400_after_pokemonanimfunc_0f, "ax", %progbits
 
 	thumb_func_start VerticalShake
 VerticalShake:
@@ -7688,24 +7671,7 @@ _08182CA4:
 	bx r0
 	thumb_func_end pokemonanimfunc_4B
 
-	thumb_func_start pokemonanimfunc_4C
-pokemonanimfunc_4C:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #0x1e
-	strh r0, [r4, #0x2e]
-	movs r0, #3
-	strh r0, [r4, #0x3c]
-	adds r0, r4, #0
-	bl HorizontalShake
-	ldr r0, _08182CC8
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08182CC8: .4byte HorizontalShake
-	thumb_func_end pokemonanimfunc_4C
+	.section .text.b6400_after_pokemonanimfunc_4c, "ax", %progbits
 
 	thumb_func_start pokemonanimfunc_4D
 pokemonanimfunc_4D:
@@ -8175,43 +8141,9 @@ _0818302C:
 _0818303C: .4byte 0x000001BF
 	thumb_func_end VerticalShakeBack
 
-	thumb_func_start pokemonanimfunc_57
-pokemonanimfunc_57:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #0x3c
-	strh r0, [r4, #0x2e]
-	movs r0, #3
-	strh r0, [r4, #0x3c]
-	adds r0, r4, #0
-	bl VerticalShakeBack
-	ldr r0, _0818305C
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818305C: .4byte VerticalShakeBack
-	thumb_func_end pokemonanimfunc_57
+	.section .text.b6400_after_pokemonanimfunc_57, "ax", %progbits
 
-	thumb_func_start pokemonanimfunc_58
-pokemonanimfunc_58:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #0x1e
-	strh r0, [r4, #0x2e]
-	movs r0, #3
-	strh r0, [r4, #0x3c]
-	adds r0, r4, #0
-	bl VerticalShakeBack
-	ldr r0, _0818307C
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818307C: .4byte VerticalShakeBack
-	thumb_func_end pokemonanimfunc_58
+	.section .text.b6400_after_pokemonanimfunc_58, "ax", %progbits
 
 	thumb_func_start pokemonanimfunc_59
 pokemonanimfunc_59:

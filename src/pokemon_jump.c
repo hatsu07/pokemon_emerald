@@ -1,3 +1,16 @@
+#if defined(B6400_POKEMON_JUMP_ADDJUMPSCORE)
+typedef unsigned char B6400_u8;
+typedef signed char B6400_s8;
+typedef unsigned short B6400_u16;
+typedef signed short B6400_s16;
+typedef unsigned int B6400_u32;
+typedef signed int B6400_s32;
+
+#ifdef B6400_POKEMON_JUMP_ADDJUMPSCORE
+extern B6400_u8 *sPokemonJump;
+void AddJumpScore(B6400_u32 score){B6400_u8 *p=sPokemonJump;B6400_u32 total=*(B6400_u32 *)(p+0x78)+score;*(B6400_u32 *)(p+0x78)=total;*(B6400_u32 *)(p+0x5c)=1;if(total>0x18695)*(B6400_u32 *)(p+0x78)=0x18696;}
+#endif
+#else
 #if defined(B6389_POKEMON_JUMP_POKEJUMPRANDOM) || defined(B6389_POKEMON_JUMP_GETMONINFOBYMULTIPLAYERID)
 typedef unsigned char B6389_u8;
 typedef signed char B6389_s8;
@@ -77,3 +90,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* B6366 ROM-exact matching-C slices */
 
 #endif /* B6389 ROM-exact matching-C slices */
+
+#endif /* B6400 ROM-exact matching-C slices */

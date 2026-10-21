@@ -9151,27 +9151,7 @@ _0800FFC8: .4byte sRfuLinkWork8
 _0800FFCC: .4byte 0x991
 	thumb_func_end Rfu_StopPartnerSearch
 
-	thumb_func_start rfu_get_multiplayer_id
-rfu_get_multiplayer_id:
-	push {lr}
-	ldr r1, _0800FFE4
-	ldrb r0, [r1, #0xc]
-	cmp r0, #1
-	beq _0800FFEC
-	ldr r2, _0800FFE8
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	b _0800FFEE
-	.align 2, 0
-_0800FFE4: .4byte sRfuLinkWork8
-_0800FFE8: .4byte 0x986
-_0800FFEC:
-	movs r0, #0
-_0800FFEE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end rfu_get_multiplayer_id
+	.section .text.b6400_after_rfu_get_multiplayer_id, "ax", %progbits
 
 	.section .text.b6359_after_rfu_getlinkplayercount, "ax", %progbits
 

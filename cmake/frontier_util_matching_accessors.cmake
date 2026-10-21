@@ -5,6 +5,9 @@ add_agbcc_module(B5771_FRONTIER_UTIL_GETFRONTIERBRAINTRAINERPICINDEX frontier_ut
     SOURCE frontier_util DEFINES B5771_FRONTIER_UTIL_GETFRONTIERBRAINTRAINERPICINDEX)
 add_agbcc_module(B5882_FRONTIER_UTIL_DOSOFTRESET_ frontier_util_dosoftreset_ NO_APPEND
     SOURCE frontier_util DEFINES B5882_FRONTIER_UTIL_DOSOFTRESET_)
+add_agbcc_module(B6400_FRONTIER_UTIL_ISWINSTREAKACTIVE frontier_util_b6400_iswinstreakactive NO_APPEND
+    SOURCE frontier_util DEFINES B6400_FRONTIER_UTIL_ISWINSTREAKACTIVE
+    SYMBOL_SIZES "IsWinStreakActive=40")
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -14,6 +17,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_dosoftreset_)\n"
     "    \"${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_setfrontiertrainers)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6400_iswinstreakactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6400_after_iswinstreakactive)\n"
     "    \"${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_getfrontierbraintrainerpicindex)\n"
     "  }\n"
@@ -26,9 +31,11 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
         "${C_BUILD_DIR}/frontier_util_dosoftreset_.o"
+        "${C_BUILD_DIR}/frontier_util_b6400_iswinstreakactive.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
         "${C_BUILD_DIR}/frontier_util_dosoftreset_.o"
         "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/frontier_util_b6400_iswinstreakactive.o"
     VERBATIM)
