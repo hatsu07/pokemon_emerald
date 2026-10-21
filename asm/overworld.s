@@ -3913,44 +3913,7 @@ _080870FC: .4byte gObjectEvents
 
 	.section .text.b6302_after_setlinkplayerobjectrange, "ax", %progbits
 
-	thumb_func_start DestroyLinkPlayerObject
-DestroyLinkPlayerObject:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x16
-	ldr r1, _080871B0
-	adds r5, r0, r1
-	ldrb r1, [r5, #2]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _080871B4
-	adds r4, r0, r1
-	ldrb r0, [r4, #4]
-	cmp r0, #0x40
-	beq _0808719C
-	adds r1, r0, #0
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _080871B8
-	adds r0, r0, r1
-	bl DestroySprite
-_0808719C:
-	movs r0, #0
-	strb r0, [r5]
-	ldrb r1, [r4]
-	subs r0, #2
-	ands r0, r1
-	strb r0, [r4]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080871B0: .4byte gLinkPlayerObjectEvents
-_080871B4: .4byte gObjectEvents
-_080871B8: .4byte gSprites
-	thumb_func_end DestroyLinkPlayerObject
+	.section .text.b6332_after_destroylinkplayerobject, "ax", %progbits
 
 	.section .text.b6300_after_getspriteforlinkedplayer, "ax", %progbits
 

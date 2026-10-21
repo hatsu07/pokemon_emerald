@@ -494,6 +494,9 @@ add_agbcc_module(B6318_OVERWORLD_KEYINTERCB_READY overworld_b6318_keyintercb_rea
 add_agbcc_module(B6321_OVERWORLD_LOADEVENTOBJTEMPLATESFROMHEADER overworld_b6321_loadeventobjtemplatesfromheader NO_APPEND
     SOURCE overworld DEFINES B6321_OVERWORLD_LOADEVENTOBJTEMPLATESFROMHEADER
     SYMBOL_SIZES "LoadEventObjTemplatesFromHeader=76")
+add_agbcc_module(B6332_OVERWORLD_DESTROYLINKPLAYEROBJECT overworld_b6332_destroylinkplayerobject NO_APPEND
+    SOURCE overworld DEFINES B6332_OVERWORLD_DESTROYLINKPLAYEROBJECT
+    SYMBOL_SIZES "DestroyLinkPlayerObject=76")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -781,6 +784,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_initlinkplayereventobjectpos)\n"
     "    \"${C_BUILD_DIR}/overworld_b6302_setlinkplayerobjectrange.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6302_after_setlinkplayerobjectrange)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6332_destroylinkplayerobject.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6332_after_destroylinkplayerobject)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_getspriteforlinkedplayer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_getspriteforlinkedplayer)\n"
     "    \"${C_BUILD_DIR}/overworld_b6292_getlinkplayercoords.o\"(.text)\n"
@@ -968,6 +973,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6316_cb2_returntofieldlink.o"
         "${C_BUILD_DIR}/overworld_b6318_keyintercb_ready.o"
         "${C_BUILD_DIR}/overworld_b6321_loadeventobjtemplatesfromheader.o"
+        "${C_BUILD_DIR}/overworld_b6332_destroylinkplayerobject.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -1124,4 +1130,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6316_cb2_returntofieldlink.o"
         "${C_BUILD_DIR}/overworld_b6318_keyintercb_ready.o"
         "${C_BUILD_DIR}/overworld_b6321_loadeventobjtemplatesfromheader.o"
+        "${C_BUILD_DIR}/overworld_b6332_destroylinkplayerobject.o"
     VERBATIM)

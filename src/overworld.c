@@ -1,3 +1,16 @@
+#if defined(B6332_OVERWORLD_DESTROYLINKPLAYEROBJECT)
+typedef unsigned char B6332_u8;
+typedef signed char B6332_s8;
+typedef unsigned short B6332_u16;
+typedef signed short B6332_s16;
+typedef unsigned int B6332_u32;
+typedef signed int B6332_s32;
+
+#ifdef B6332_OVERWORLD_DESTROYLINKPLAYEROBJECT
+extern B6332_u8 gLinkPlayerObjectEvents[][4];extern B6332_u8 gObjectEvents[][36];extern B6332_u8 gSprites[][68];extern void DestroySprite(void *);
+void DestroyLinkPlayerObject(B6332_u8 index){B6332_u8 *link=gLinkPlayerObjectEvents[index];B6332_u8 *obj=gObjectEvents[link[2]];if(obj[4]!=64)DestroySprite(gSprites[obj[4]]);{volatile B6332_u8 *f=(volatile B6332_u8 *)obj;int z=0;B6332_u8 old;link[0]=0;old=*f;z-=2;obj[0]=(B6332_u8)(z&old);}}
+#endif
+#else
 #if defined(B6321_OVERWORLD_LOADEVENTOBJTEMPLATESFROMHEADER)
 typedef unsigned char B6321_u8;
 typedef signed char B6321_s8;
@@ -1051,3 +1064,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6318 ROM-exact matching-C slices */
 
 #endif /* B6321 ROM-exact matching-C slices */
+
+#endif /* B6332 ROM-exact matching-C slices */
