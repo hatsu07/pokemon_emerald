@@ -4268,66 +4268,11 @@ _08086A4A:
 
 	.section .text.overworld_after_sub08086a50, "ax", %progbits
 
-	thumb_func_start KeyInterCB_DeferToEventScript
-KeyInterCB_DeferToEventScript:
-	push {r4, lr}
-	bl ScriptContext2_IsEnabled
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r4, #0x11
-	cmp r0, #1
-	beq _08086A74
-	movs r4, #0x1a
-	ldr r0, _08086A7C
-	bl SetKeyInterceptCallback
-_08086A74:
-	adds r0, r4, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08086A7C: .4byte KeyInterCB_Idle
-	thumb_func_end KeyInterCB_DeferToEventScript
+	.section .text.b6302_after_keyintercb_defertoeventscript, "ax", %progbits
 
-	thumb_func_start KeyInterCB_DeferToRecvQueue
-KeyInterCB_DeferToRecvQueue:
-	push {r4, lr}
-	bl GetLinkRecvQueueLength
-	movs r4, #0x11
-	cmp r0, #2
-	bhi _08086A98
-	movs r4, #0x1a
-	bl ScriptContext2_Disable
-	ldr r0, _08086AA0
-	bl SetKeyInterceptCallback
-_08086A98:
-	adds r0, r4, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08086AA0: .4byte KeyInterCB_Idle
-	thumb_func_end KeyInterCB_DeferToRecvQueue
+	.section .text.b6302_after_keyintercb_defertorecvqueue, "ax", %progbits
 
-	thumb_func_start KeyInterCB_DeferToSendQueue
-KeyInterCB_DeferToSendQueue:
-	push {r4, lr}
-	bl GetLinkSendQueueLength
-	movs r4, #0x11
-	cmp r0, #2
-	bhi _08086ABC
-	movs r4, #0x1a
-	bl ScriptContext2_Disable
-	ldr r0, _08086AC4
-	bl SetKeyInterceptCallback
-_08086ABC:
-	adds r0, r4, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08086AC4: .4byte KeyInterCB_Idle
-	thumb_func_end KeyInterCB_DeferToSendQueue
+	.section .text.b6302_after_keyintercb_defertosendqueue, "ax", %progbits
 
 	.section .text.overworld_after_keyintercb_donothingandkeepalive, "ax", %progbits
 
@@ -5013,32 +4958,7 @@ InitLinkPlayerEventObjectPos:
 	.align 2, 0
 	thumb_func_end InitLinkPlayerEventObjectPos
 
-	thumb_func_start SetLinkPlayerObjectRange
-SetLinkPlayerObjectRange:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r2, r1, #0x18
-	ldr r1, _08087168
-	lsrs r0, r0, #0x16
-	adds r1, r0, r1
-	ldrb r0, [r1]
-	cmp r0, #0
-	beq _08087162
-	ldrb r0, [r1, #2]
-	lsls r1, r0, #3
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	ldr r0, _0808716C
-	adds r1, r1, r0
-	strb r2, [r1, #0x19]
-_08087162:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08087168: .4byte gLinkPlayerObjectEvents
-_0808716C: .4byte gObjectEvents
-	thumb_func_end SetLinkPlayerObjectRange
+	.section .text.b6302_after_setlinkplayerobjectrange, "ax", %progbits
 
 	thumb_func_start DestroyLinkPlayerObject
 DestroyLinkPlayerObject:

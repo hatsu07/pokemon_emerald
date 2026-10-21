@@ -374,6 +374,18 @@ add_agbcc_module(B6300_OVERWORLD_GETLINKPLAYERELEVATION overworld_b6300_getlinkp
 add_agbcc_module(B6300_OVERWORLD_GETLINKPLAYEROBJECTSTEPTIMER overworld_b6300_getlinkplayerobjectsteptimer NO_APPEND
     SOURCE overworld DEFINES B6300_OVERWORLD_GETLINKPLAYEROBJECTSTEPTIMER
     SYMBOL_SIZES "GetLinkPlayerObjectStepTimer=40")
+add_agbcc_module(B6302_OVERWORLD_KEYINTERCB_DEFERTOEVENTSCRIPT overworld_b6302_keyintercb_defertoeventscript NO_APPEND
+    SOURCE overworld DEFINES B6302_OVERWORLD_KEYINTERCB_DEFERTOEVENTSCRIPT
+    SYMBOL_SIZES "KeyInterCB_DeferToEventScript=36")
+add_agbcc_module(B6302_OVERWORLD_KEYINTERCB_DEFERTORECVQUEUE overworld_b6302_keyintercb_defertorecvqueue NO_APPEND
+    SOURCE overworld DEFINES B6302_OVERWORLD_KEYINTERCB_DEFERTORECVQUEUE
+    SYMBOL_SIZES "KeyInterCB_DeferToRecvQueue=36")
+add_agbcc_module(B6302_OVERWORLD_KEYINTERCB_DEFERTOSENDQUEUE overworld_b6302_keyintercb_defertosendqueue NO_APPEND
+    SOURCE overworld DEFINES B6302_OVERWORLD_KEYINTERCB_DEFERTOSENDQUEUE
+    SYMBOL_SIZES "KeyInterCB_DeferToSendQueue=36")
+add_agbcc_module(B6302_OVERWORLD_SETLINKPLAYEROBJECTRANGE overworld_b6302_setlinkplayerobjectrange NO_APPEND
+    SOURCE overworld DEFINES B6302_OVERWORLD_SETLINKPLAYEROBJECTRANGE
+    SYMBOL_SIZES "SetLinkPlayerObjectRange=48")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -539,6 +551,12 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_checkrfukeepalivetimer)\n"
     "    \"${C_BUILD_DIR}/overworld_sub08086a50.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub08086a50)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6302_keyintercb_defertoeventscript.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6302_after_keyintercb_defertoeventscript)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6302_keyintercb_defertorecvqueue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6302_after_keyintercb_defertorecvqueue)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6302_keyintercb_defertosendqueue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6302_after_keyintercb_defertosendqueue)\n"
     "    \"${C_BUILD_DIR}/overworld_keyintercb_donothingandkeepalive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_keyintercb_donothingandkeepalive)\n"
     "    \"${C_BUILD_DIR}/overworld_keyintercb_setter_b10.o\"(.text)\n"
@@ -585,6 +603,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_clearlinkplayereventobjects)\n"
     "    \"${C_BUILD_DIR}/overworld_zeroeventobject.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zeroeventobject)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6302_setlinkplayerobjectrange.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6302_after_setlinkplayerobjectrange)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_getspriteforlinkedplayer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_getspriteforlinkedplayer)\n"
     "    \"${C_BUILD_DIR}/overworld_b6292_getlinkplayercoords.o\"(.text)\n"
@@ -728,6 +748,10 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6300_getlinkplayerfacingdirection.o"
         "${C_BUILD_DIR}/overworld_b6300_getlinkplayerelevation.o"
         "${C_BUILD_DIR}/overworld_b6300_getlinkplayerobjectsteptimer.o"
+        "${C_BUILD_DIR}/overworld_b6302_keyintercb_defertoeventscript.o"
+        "${C_BUILD_DIR}/overworld_b6302_keyintercb_defertorecvqueue.o"
+        "${C_BUILD_DIR}/overworld_b6302_keyintercb_defertosendqueue.o"
+        "${C_BUILD_DIR}/overworld_b6302_setlinkplayerobjectrange.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -844,4 +868,8 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6300_getlinkplayerfacingdirection.o"
         "${C_BUILD_DIR}/overworld_b6300_getlinkplayerelevation.o"
         "${C_BUILD_DIR}/overworld_b6300_getlinkplayerobjectsteptimer.o"
+        "${C_BUILD_DIR}/overworld_b6302_keyintercb_defertoeventscript.o"
+        "${C_BUILD_DIR}/overworld_b6302_keyintercb_defertorecvqueue.o"
+        "${C_BUILD_DIR}/overworld_b6302_keyintercb_defertosendqueue.o"
+        "${C_BUILD_DIR}/overworld_b6302_setlinkplayerobjectrange.o"
     VERBATIM)

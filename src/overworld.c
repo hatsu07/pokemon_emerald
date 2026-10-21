@@ -1,3 +1,28 @@
+#if defined(B6302_OVERWORLD_KEYINTERCB_DEFERTOEVENTSCRIPT) || defined(B6302_OVERWORLD_KEYINTERCB_DEFERTORECVQUEUE) || defined(B6302_OVERWORLD_KEYINTERCB_DEFERTOSENDQUEUE) || defined(B6302_OVERWORLD_SETLINKPLAYEROBJECTRANGE)
+typedef unsigned char B6302_u8;
+typedef signed char B6302_s8;
+typedef unsigned short B6302_u16;
+typedef signed short B6302_s16;
+typedef unsigned int B6302_u32;
+typedef signed int B6302_s32;
+
+#ifdef B6302_OVERWORLD_KEYINTERCB_DEFERTOEVENTSCRIPT
+extern B6302_u8 ScriptContext2_IsEnabled(void);extern void SetKeyInterceptCallback(void (*)(void));extern void KeyInterCB_Idle(void);
+int KeyInterCB_DeferToEventScript(void){B6302_u8 active=ScriptContext2_IsEnabled();int state=17;if(active!=1){state=26;SetKeyInterceptCallback(KeyInterCB_Idle);}return state;}
+#endif
+#ifdef B6302_OVERWORLD_KEYINTERCB_DEFERTORECVQUEUE
+extern B6302_u32 GetLinkRecvQueueLength(void);extern void ScriptContext2_Disable(void);extern void SetKeyInterceptCallback(void (*)(void));extern void KeyInterCB_Idle(void);
+int KeyInterCB_DeferToRecvQueue(void){B6302_u32 q=GetLinkRecvQueueLength();int result=17;if(q<=2){result=26;ScriptContext2_Disable();SetKeyInterceptCallback(KeyInterCB_Idle);}return result;}
+#endif
+#ifdef B6302_OVERWORLD_KEYINTERCB_DEFERTOSENDQUEUE
+extern B6302_u32 GetLinkSendQueueLength(void);extern void ScriptContext2_Disable(void);extern void SetKeyInterceptCallback(void (*)(void));extern void KeyInterCB_Idle(void);
+int KeyInterCB_DeferToSendQueue(void){B6302_u32 q=GetLinkSendQueueLength();int result=17;if(q<=2){result=26;ScriptContext2_Disable();SetKeyInterceptCallback(KeyInterCB_Idle);}return result;}
+#endif
+#ifdef B6302_OVERWORLD_SETLINKPLAYEROBJECTRANGE
+extern B6302_u8 gLinkPlayerObjectEvents[][4];extern B6302_u8 gObjectEvents[][36];
+void SetLinkPlayerObjectRange(B6302_u8 index,B6302_u8 value){B6302_u8 (*links)[4]=gLinkPlayerObjectEvents;B6302_u8 *event;if(!links[index][0])return;event=gObjectEvents[links[index][2]];event[25]=value;}
+#endif
+#else
 #if defined(B6300_OVERWORLD_SETESCAPEWARP) || defined(B6300_OVERWORLD_SETCONTINUEGAMEWARP) || defined(B6300_OVERWORLD_OVERWORLD_ISBIKINGALLOWED) || defined(B6300_OVERWORLD_GETMAPMUSICFADEOUTSPEED) || defined(B6300_OVERWORLD_CB2_RETURNTOFIELDLOCAL) || defined(B6300_OVERWORLD_INITOBJECTEVENTSLINK) || defined(B6300_OVERWORLD_OFFSETCAMERAFOCUSBYLINKPLAYERID) || defined(B6300_OVERWORLD_CREATELINKPLAYERSPRITES) || defined(B6300_OVERWORLD_ISSENDINGKEYSOVERCABLE) || defined(B6300_OVERWORLD_GETSPRITEFORLINKEDPLAYER) || defined(B6300_OVERWORLD_GETLINKPLAYERFACINGDIRECTION) || defined(B6300_OVERWORLD_GETLINKPLAYERELEVATION) || defined(B6300_OVERWORLD_GETLINKPLAYEROBJECTSTEPTIMER)
 typedef unsigned char B6300_u8;
 typedef signed char B6300_s8;
@@ -785,3 +810,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6298 ROM-exact matching-C slices */
 
 #endif /* B6300 ROM-exact matching-C slices */
+
+#endif /* B6302 ROM-exact matching-C slices */
