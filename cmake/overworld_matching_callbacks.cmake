@@ -452,6 +452,21 @@ add_agbcc_module(B6310_OVERWORLD_NOMUSICINSOTOPOLISWITHLEGENDARIES overworld_b63
 add_agbcc_module(B6310_OVERWORLD_FLIPVERTICALANDCLEARFORCED overworld_b6310_flipverticalandclearforced NO_APPEND
     SOURCE overworld DEFINES B6310_OVERWORLD_FLIPVERTICALANDCLEARFORCED
     SYMBOL_SIZES "FlipVerticalAndClearForced=96")
+add_agbcc_module(B6312_OVERWORLD_ISINFILTRATEDWEATHERINSTITUTE overworld_b6312_isinfiltratedweatherinstitute NO_APPEND
+    SOURCE overworld DEFINES B6312_OVERWORLD_ISINFILTRATEDWEATHERINSTITUTE
+    SYMBOL_SIZES "IsInfiltratedWeatherInstitute=48")
+add_agbcc_module(B6312_OVERWORLD_ISINFLITRATEDSPACECENTER overworld_b6312_isinflitratedspacecenter NO_APPEND
+    SOURCE overworld DEFINES B6312_OVERWORLD_ISINFLITRATEDSPACECENTER
+    SYMBOL_SIZES "IsInflitratedSpaceCenter=68")
+add_agbcc_module(B6312_OVERWORLD_MAP_POST_LOAD_HOOK_EXEC overworld_b6312_map_post_load_hook_exec NO_APPEND
+    SOURCE overworld DEFINES B6312_OVERWORLD_MAP_POST_LOAD_HOOK_EXEC
+    SYMBOL_SIZES "map_post_load_hook_exec=88")
+add_agbcc_module(B6312_OVERWORLD_OVERWORLD_ISRECVQUEUEATMAX overworld_b6312_overworld_isrecvqueueatmax NO_APPEND
+    SOURCE overworld DEFINES B6312_OVERWORLD_OVERWORLD_ISRECVQUEUEATMAX
+    SYMBOL_SIZES "Overworld_IsRecvQueueAtMax=48")
+add_agbcc_module(B6312_OVERWORLD_OVERWORLD_SENDKEYSTOLINKISRUNNING overworld_b6312_overworld_sendkeystolinkisrunning NO_APPEND
+    SOURCE overworld DEFINES B6312_OVERWORLD_OVERWORLD_SENDKEYSTOLINKISRUNNING
+    SYMBOL_SIZES "Overworld_SendKeysToLinkIsRunning=56")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -549,6 +564,10 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getobjecteventloadflag)\n"
     "    \"${C_BUILD_DIR}/overworld_b6310_nomusicinsotopoliswithlegendaries.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6310_after_nomusicinsotopoliswithlegendaries)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6312_isinfiltratedweatherinstitute.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6312_after_isinfiltratedweatherinstitute)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6312_isinflitratedspacecenter.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6312_after_isinflitratedspacecenter)\n"
     "    \"${C_BUILD_DIR}/overworld_b6308_getwarpdestinationmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6308_after_getwarpdestinationmusic)\n"
     "    \"${C_BUILD_DIR}/overworld_resetmapmusic.o\"(.text)\n"
@@ -603,6 +622,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setmaincallback1)\n"
     "    \"${C_BUILD_DIR}/overworld_setunusedcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setunusedcallback)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6312_map_post_load_hook_exec.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6312_after_map_post_load_hook_exec)\n"
     "    \"${C_BUILD_DIR}/overworld_b6294_cb2_returntofieldcableclub.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_cb2_returntofieldcableclub)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_cb2_returntofieldlocal.o\"(.text)\n"
@@ -699,6 +720,10 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub08086ecc)\n"
     "    \"${C_BUILD_DIR}/overworld_runterminatelinkscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_runterminatelinkscript)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6312_overworld_isrecvqueueatmax.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6312_after_overworld_isrecvqueueatmax)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6312_overworld_sendkeystolinkisrunning.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6312_after_overworld_sendkeystolinkisrunning)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_issendingkeysovercable.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_issendingkeysovercable)\n"
     "    \"${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o\"(.text)\n"
@@ -884,6 +909,11 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6308_playerisatsouthexit.o"
         "${C_BUILD_DIR}/overworld_b6310_nomusicinsotopoliswithlegendaries.o"
         "${C_BUILD_DIR}/overworld_b6310_flipverticalandclearforced.o"
+        "${C_BUILD_DIR}/overworld_b6312_isinfiltratedweatherinstitute.o"
+        "${C_BUILD_DIR}/overworld_b6312_isinflitratedspacecenter.o"
+        "${C_BUILD_DIR}/overworld_b6312_map_post_load_hook_exec.o"
+        "${C_BUILD_DIR}/overworld_b6312_overworld_isrecvqueueatmax.o"
+        "${C_BUILD_DIR}/overworld_b6312_overworld_sendkeystolinkisrunning.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -1026,4 +1056,9 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6308_playerisatsouthexit.o"
         "${C_BUILD_DIR}/overworld_b6310_nomusicinsotopoliswithlegendaries.o"
         "${C_BUILD_DIR}/overworld_b6310_flipverticalandclearforced.o"
+        "${C_BUILD_DIR}/overworld_b6312_isinfiltratedweatherinstitute.o"
+        "${C_BUILD_DIR}/overworld_b6312_isinflitratedspacecenter.o"
+        "${C_BUILD_DIR}/overworld_b6312_map_post_load_hook_exec.o"
+        "${C_BUILD_DIR}/overworld_b6312_overworld_isrecvqueueatmax.o"
+        "${C_BUILD_DIR}/overworld_b6312_overworld_sendkeystolinkisrunning.o"
     VERBATIM)

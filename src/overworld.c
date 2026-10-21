@@ -1,3 +1,32 @@
+#if defined(B6312_OVERWORLD_ISINFILTRATEDWEATHERINSTITUTE) || defined(B6312_OVERWORLD_ISINFLITRATEDSPACECENTER) || defined(B6312_OVERWORLD_MAP_POST_LOAD_HOOK_EXEC) || defined(B6312_OVERWORLD_OVERWORLD_ISRECVQUEUEATMAX) || defined(B6312_OVERWORLD_OVERWORLD_SENDKEYSTOLINKISRUNNING)
+typedef unsigned char B6312_u8;
+typedef signed char B6312_s8;
+typedef unsigned short B6312_u16;
+typedef signed short B6312_s16;
+typedef unsigned int B6312_u32;
+typedef signed int B6312_s32;
+
+#ifdef B6312_OVERWORLD_ISINFILTRATEDWEATHERINSTITUTE
+extern B6312_u16 VarGet(B6312_u16);
+int IsInfiltratedWeatherInstitute(const B6312_s8 *map){if(VarGet(0x40b3)!=0||map[0]!=32||(B6312_u8)map[1]>1)return 0;else return 1;}
+#endif
+#ifdef B6312_OVERWORLD_ISINFLITRATEDSPACECENTER
+extern B6312_u16 VarGet(B6312_u16);
+int IsInflitratedSpaceCenter(const B6312_s8 *map){if(VarGet(0x405d)==0||VarGet(0x405d)>2||map[0]!=14||(B6312_u8)(map[1]-9)>1)return 0;else return 1;}
+#endif
+#ifdef B6312_OVERWORLD_MAP_POST_LOAD_HOOK_EXEC
+extern B6312_u8 (*gFieldCallback2)(void);extern void (*gFieldCallback)(void);extern void mapldr_default(void);
+int map_post_load_hook_exec(void){if(gFieldCallback2){if(!gFieldCallback2())return 0;gFieldCallback2=0;gFieldCallback=0;}else{if(gFieldCallback)gFieldCallback();else mapldr_default();gFieldCallback=0;}return 1;}
+#endif
+#ifdef B6312_OVERWORLD_OVERWORLD_ISRECVQUEUEATMAX
+extern int IsUpdateLinkStateCBActive(void);extern B6312_u32 GetLinkRecvQueueLength(void);extern B6312_u8 sOverworldWork4;
+int Overworld_IsRecvQueueAtMax(void){if(!IsUpdateLinkStateCBActive())return 0;if(GetLinkRecvQueueLength()>2)sOverworldWork4=1;else sOverworldWork4=0;return sOverworldWork4;}
+#endif
+#ifdef B6312_OVERWORLD_OVERWORLD_SENDKEYSTOLINKISRUNNING
+extern B6312_u32 GetLinkSendQueueLength(void);extern int IsUpdateLinkStateCBActive(void);extern int IsSendingKeysToLink(void);extern void *sOverworldWork3;extern void KeyInterCB_DeferToSendQueue(void);
+int Overworld_SendKeysToLinkIsRunning(void){if(GetLinkSendQueueLength()<=1||IsUpdateLinkStateCBActive()!=1||IsSendingKeysToLink()!=1||sOverworldWork3!=(void *)KeyInterCB_DeferToSendQueue)return 0;else return 1;}
+#endif
+#else
 #if defined(B6310_OVERWORLD_NOMUSICINSOTOPOLISWITHLEGENDARIES) || defined(B6310_OVERWORLD_FLIPVERTICALANDCLEARFORCED)
 typedef unsigned char B6310_u8;
 typedef signed char B6310_s8;
@@ -940,3 +969,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6308 ROM-exact matching-C slices */
 
 #endif /* B6310 ROM-exact matching-C slices */
+
+#endif /* B6312 ROM-exact matching-C slices */

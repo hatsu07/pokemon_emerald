@@ -1119,73 +1119,9 @@ _08084F16:
 
 	.section .text.b6310_after_nomusicinsotopoliswithlegendaries, "ax", %progbits
 
-	thumb_func_start IsInfiltratedWeatherInstitute
-IsInfiltratedWeatherInstitute:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r0, _08084F74
-	bl VarGet
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _08084F6E
-	movs r0, #0
-	ldrsb r0, [r4, r0]
-	cmp r0, #0x20
-	bne _08084F6E
-	ldrb r0, [r4, #1]
-	cmp r0, #1
-	bls _08084F78
-_08084F6E:
-	movs r0, #0
-	b _08084F7A
-	.align 2, 0
-_08084F74: .4byte 0x000040B3
-_08084F78:
-	movs r0, #1
-_08084F7A:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end IsInfiltratedWeatherInstitute
+	.section .text.b6312_after_isinfiltratedweatherinstitute, "ax", %progbits
 
-	thumb_func_start IsInflitratedSpaceCenter
-IsInflitratedSpaceCenter:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	ldr r4, _08084FB8
-	adds r0, r4, #0
-	bl VarGet
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	beq _08084FB4
-	adds r0, r4, #0
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #2
-	bhi _08084FB4
-	movs r0, #0
-	ldrsb r0, [r5, r0]
-	cmp r0, #0xe
-	bne _08084FB4
-	ldrb r0, [r5, #1]
-	subs r0, #9
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bls _08084FBC
-_08084FB4:
-	movs r0, #0
-	b _08084FBE
-	.align 2, 0
-_08084FB8: .4byte 0x0000405D
-_08084FBC:
-	movs r0, #1
-_08084FBE:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end IsInflitratedSpaceCenter
+	.section .text.b6312_after_isinflitratedspacecenter, "ax", %progbits
 
 	thumb_func_start GetLocationMusic
 GetLocationMusic:
@@ -1891,53 +1827,7 @@ _08085762:
 
 	.section .text.overworld_after_setunusedcallback, "ax", %progbits
 
-	thumb_func_start map_post_load_hook_exec
-map_post_load_hook_exec:
-	push {r4, lr}
-	ldr r4, _08085820
-	ldr r0, [r4]
-	cmp r0, #0
-	beq _08085834
-	bl _call_via_r0
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _08085824
-	movs r0, #0
-	b _08085854
-	.align 2, 0
-_08085820: .4byte gFieldCallback2
-_08085824:
-	movs r1, #0
-	str r1, [r4]
-	ldr r0, _08085830
-	str r1, [r0]
-	b _08085852
-	.align 2, 0
-_08085830: .4byte gFieldCallback
-_08085834:
-	ldr r0, _08085844
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _08085848
-	bl _call_via_r0
-	b _0808584C
-	.align 2, 0
-_08085844: .4byte gFieldCallback
-_08085848:
-	bl mapldr_default
-_0808584C:
-	ldr r1, _0808585C
-	movs r0, #0
-	str r0, [r1]
-_08085852:
-	movs r0, #1
-_08085854:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0808585C: .4byte gFieldCallback
-	thumb_func_end map_post_load_hook_exec
+	.section .text.b6312_after_map_post_load_hook_exec, "ax", %progbits
 
 	thumb_func_start CB2_NewGame
 CB2_NewGame:
@@ -4133,35 +4023,7 @@ _08086E6E:
 
 	.section .text.overworld_after_runterminatelinkscript, "ax", %progbits
 
-	thumb_func_start Overworld_IsRecvQueueAtMax
-Overworld_IsRecvQueueAtMax:
-	push {lr}
-	bl IsUpdateLinkStateCBActive
-	cmp r0, #0
-	bne _08086F0A
-	movs r0, #0
-	b _08086F24
-_08086F0A:
-	bl GetLinkRecvQueueLength
-	cmp r0, #2
-	bls _08086F1C
-	ldr r1, _08086F18
-	movs r0, #1
-	b _08086F20
-	.align 2, 0
-_08086F18: .4byte sOverworldWork4
-_08086F1C:
-	ldr r1, _08086F28
-	movs r0, #0
-_08086F20:
-	strb r0, [r1]
-	ldrb r0, [r1]
-_08086F24:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08086F28: .4byte sOverworldWork4
-	thumb_func_end Overworld_IsRecvQueueAtMax
+	.section .text.b6312_after_overworld_isrecvqueueatmax, "ax", %progbits
 
 	thumb_func_start Overworld_RecvKeysFromLinkIsRunning
 	.globl Overworld_RecvKeysFromLinkIsRunning
@@ -4218,37 +4080,7 @@ _08086F92:
 	.align 2, 0
 	thumb_func_end Overworld_RecvKeysFromLinkIsRunning
 
-	thumb_func_start Overworld_SendKeysToLinkIsRunning
-	.globl Overworld_SendKeysToLinkIsRunning
-Overworld_SendKeysToLinkIsRunning:
-	push {lr}
-	bl GetLinkSendQueueLength
-	cmp r0, #1
-	bls _08086FBC
-	bl IsUpdateLinkStateCBActive
-	cmp r0, #1
-	bne _08086FBC
-	bl IsSendingKeysToLink
-	cmp r0, #1
-	bne _08086FBC
-	ldr r0, _08086FC0
-	ldr r1, [r0]
-	ldr r0, _08086FC4
-	cmp r1, r0
-	beq _08086FC8
-_08086FBC:
-	movs r0, #0
-	b _08086FCA
-	.align 2, 0
-_08086FC0: .4byte sOverworldWork3
-_08086FC4: .4byte KeyInterCB_DeferToSendQueue
-_08086FC8:
-	movs r0, #1
-_08086FCA:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Overworld_SendKeysToLinkIsRunning
+	.section .text.b6312_after_overworld_sendkeystolinkisrunning, "ax", %progbits
 
 	.section .text.b6300_after_issendingkeysovercable, "ax", %progbits
 
