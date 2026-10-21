@@ -1,3 +1,24 @@
+#if defined(B6414_NAMING_SCREEN_RESTOREBUTTONCOLOR) || defined(B6414_NAMING_SCREEN_DEBUG_NAMINGSCREENPLAYER) || defined(B6414_NAMING_SCREEN_DEBUG_NAMINGSCREENBOX)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_NAMING_SCREEN_RESTOREBUTTONCOLOR
+extern B6414_u16 GetButtonPalOffset(B6414_u8);extern B6414_u16 gPlttBufferFaded[];extern B6414_u16 gPlttBufferUnfaded[];
+void RestoreButtonColor(B6414_u8 button){B6414_u16 id=GetButtonPalOffset(button);gPlttBufferFaded[id]=gPlttBufferUnfaded[id];}
+#endif
+#ifdef B6414_NAMING_SCREEN_DEBUG_NAMINGSCREENPLAYER
+extern B6414_u8 *gSaveBlock2Ptr;extern void CB2_ReturnToFieldWithOpenMenu(void);extern void DoNamingScreen(B6414_u8,B6414_u8 *,B6414_u8,B6414_u8,B6414_u32,void (*)(void));
+void Debug_NamingScreenPlayer(void){B6414_u8 *p=gSaveBlock2Ptr;DoNamingScreen(0,p,p[8],0,0,CB2_ReturnToFieldWithOpenMenu);}
+#endif
+#ifdef B6414_NAMING_SCREEN_DEBUG_NAMINGSCREENBOX
+extern B6414_u8 *gSaveBlock2Ptr;extern void CB2_ReturnToFieldWithOpenMenu(void);extern void DoNamingScreen(B6414_u8,B6414_u8 *,B6414_u8,B6414_u8,B6414_u32,void (*)(void));
+void Debug_NamingScreenBox(void){B6414_u8 *p=gSaveBlock2Ptr;DoNamingScreen(1,p,p[8],0,0,CB2_ReturnToFieldWithOpenMenu);}
+#endif
+#else
 #if defined(B6411_NAMING_SCREEN_ADDTEXTCHARACTER)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -92,3 +113,5 @@ void DummyGenderIcon(void) { }
 #endif /* B6392 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

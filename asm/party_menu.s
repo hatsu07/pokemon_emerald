@@ -10815,26 +10815,7 @@ _081B5424: .4byte gFieldEffectArguments
 _081B5428: .4byte gPostMenuFieldCallback
 	thumb_func_end task_launch_hm_phase_2
 
-	thumb_func_start brm_get_selected_species
-brm_get_selected_species:
-	push {lr}
-	ldr r0, _081B544C
-	movs r1, #9
-	ldrsb r1, [r0, r1]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _081B5450
-	adds r0, r0, r1
-	movs r1, #0xb
-	bl GetMonData
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081B544C: .4byte gPartyMenu
-_081B5450: .4byte gPlayerParty
-	thumb_func_end brm_get_selected_species
+	.section .text.b6414_after_brm_get_selected_species, "ax", %progbits
 
 	thumb_func_start task_brm_cancel_1_on_keypad_a_or_b
 task_brm_cancel_1_on_keypad_a_or_b:

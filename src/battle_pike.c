@@ -1,3 +1,16 @@
+#if defined(B6414_BATTLE_PIKE_ISSTATUSINFLICTIONSCREENFADETASKFINISHED)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_BATTLE_PIKE_ISSTATUSINFLICTIONSCREENFADETASKFINISHED
+extern void DoStatusInflictionScreenFade(B6414_u8);extern B6414_u8 FindTaskIdByFunc(void (*)(B6414_u8));
+B6414_u8 IsStatusInflictionScreenFadeTaskFinished(void){if(FindTaskIdByFunc(DoStatusInflictionScreenFade)==255)return 1;return 0;}
+#endif
+#else
 #if defined(B6411_BATTLE_PIKE_SPECIESTOPIKEMONID)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -41,3 +54,5 @@ void SetRoomType(void) { sBattlePikeWork1 = GetNextRoomType(); }
 #endif
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

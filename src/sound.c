@@ -1,3 +1,16 @@
+#if defined(B6414_SOUND_ISFANFARETASKINACTIVE)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_SOUND_ISFANFARETASKINACTIVE
+extern void Task_Fanfare(B6414_u8);extern B6414_u8 FuncIsActiveTask(void (*)(B6414_u8));
+B6414_u8 IsFanfareTaskInactive(void){if(FuncIsActiveTask(Task_Fanfare)==1)return 0;return 1;}
+#endif
+#else
 #if defined(B6400_SOUND_PLAYCRY2)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -55,3 +68,5 @@ u16 GetCurrentMapMusic(void) { return *( u16 *)((u8 *)sSoundWork1 + 0); }
 #endif /* B6389 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

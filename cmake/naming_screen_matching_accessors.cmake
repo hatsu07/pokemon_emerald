@@ -44,6 +44,15 @@ add_agbcc_module(B6392_NAMING_SCREEN_STARTPAGESWAPBUTTONANIM naming_screen_b6392
 add_agbcc_module(B6411_NAMING_SCREEN_ADDTEXTCHARACTER naming_screen_b6411_addtextcharacter NO_APPEND
     SOURCE naming_screen DEFINES B6411_NAMING_SCREEN_ADDTEXTCHARACTER
     SYMBOL_SIZES "AddTextCharacter=40")
+add_agbcc_module(B6414_NAMING_SCREEN_RESTOREBUTTONCOLOR naming_screen_b6414_restorebuttoncolor NO_APPEND
+    SOURCE naming_screen DEFINES B6414_NAMING_SCREEN_RESTOREBUTTONCOLOR
+    SYMBOL_SIZES "RestoreButtonColor=40")
+add_agbcc_module(B6414_NAMING_SCREEN_DEBUG_NAMINGSCREENPLAYER naming_screen_b6414_debug_namingscreenplayer NO_APPEND
+    SOURCE naming_screen DEFINES B6414_NAMING_SCREEN_DEBUG_NAMINGSCREENPLAYER
+    SYMBOL_SIZES "Debug_NamingScreenPlayer=40")
+add_agbcc_module(B6414_NAMING_SCREEN_DEBUG_NAMINGSCREENBOX naming_screen_b6414_debug_namingscreenbox NO_APPEND
+    SOURCE naming_screen DEFINES B6414_NAMING_SCREEN_DEBUG_NAMINGSCREENBOX
+    SYMBOL_SIZES "Debug_NamingScreenBox=40")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -53,6 +62,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.naming_screen_after_ispageswapanimnotinprogress)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6389_pageswapanimstate_init.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6389_after_pageswapanimstate_init)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6414_restorebuttoncolor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6414_after_restorebuttoncolor)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6386_startbuttonflash.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6386_after_startbuttonflash)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6389_getcursorpos.o\"(.text)\n"
@@ -71,6 +82,10 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6411_after_addtextcharacter)\n"
     "    \"${C_BUILD_DIR}/naming_screen_setcursorpos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.naming_screen_after_setcursorpos)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenplayer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6414_after_debug_namingscreenplayer)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenbox.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6414_after_debug_namingscreenbox)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -89,6 +104,9 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6389_getcursorpos.o"
         "${C_BUILD_DIR}/naming_screen_b6392_startpageswapbuttonanim.o"
         "${C_BUILD_DIR}/naming_screen_b6411_addtextcharacter.o"
+        "${C_BUILD_DIR}/naming_screen_b6414_restorebuttoncolor.o"
+        "${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenplayer.o"
+        "${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenbox.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -102,4 +120,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6389_getcursorpos.o"
         "${C_BUILD_DIR}/naming_screen_b6392_startpageswapbuttonanim.o"
         "${C_BUILD_DIR}/naming_screen_b6411_addtextcharacter.o"
+        "${C_BUILD_DIR}/naming_screen_b6414_restorebuttoncolor.o"
+        "${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenplayer.o"
+        "${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenbox.o"
     VERBATIM)

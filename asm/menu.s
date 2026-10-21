@@ -1141,30 +1141,7 @@ DisplayItemMessageOnField:
 
 	.section .text.b6411_after_displayyesnomenudefaultyes, "ax", %progbits
 
-	thumb_func_start DisplayYesNoMenuWithDefault
-DisplayYesNoMenuWithDefault:
-	push {lr}
-	sub sp, #0xc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _08197764
-	movs r1, #0x85
-	lsls r1, r1, #2
-	str r1, [sp]
-	movs r1, #0xe
-	str r1, [sp, #4]
-	str r0, [sp, #8]
-	adds r0, r2, #0
-	movs r1, #1
-	movs r2, #0
-	movs r3, #2
-	bl CreateYesNoMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08197764: .4byte sMenuYesNoWindowTemplate
-	thumb_func_end DisplayYesNoMenuWithDefault
+	.section .text.b6414_after_displayyesnomenuwithdefault, "ax", %progbits
 
 	thumb_func_start GetPlayerTextSpeed
 GetPlayerTextSpeed:

@@ -49,6 +49,9 @@ add_agbcc_module(B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_6A pokemon_animation_b6
 add_agbcc_module(B6411_POKEMON_ANIMATION_ADDNEWANIM pokemon_animation_b6411_addnewanim NO_APPEND
     SOURCE pokemon_animation DEFINES B6411_POKEMON_ANIMATION_ADDNEWANIM
     SYMBOL_SIZES "AddNewAnim=36")
+add_agbcc_module(B6414_POKEMON_ANIMATION_POKEMONANIMFUNC_8A pokemon_animation_b6414_pokemonanimfunc_8a NO_APPEND
+    SOURCE pokemon_animation DEFINES B6414_POKEMON_ANIMATION_POKEMONANIMFUNC_8A
+    SYMBOL_SIZES "pokemonanimfunc_8A=44")
 set(B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_animation_matching_partial.ld")
 file(WRITE "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -88,6 +91,8 @@ file(WRITE "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6406_after_pokemonanimfunc_69)\n"
     "    \"${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_6a.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6406_after_pokemonanimfunc_6a)\n"
+    "    \"${C_BUILD_DIR}/pokemon_animation_b6414_pokemonanimfunc_8a.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6414_after_pokemonanimfunc_8a)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -112,6 +117,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_69.o"
         "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_6a.o"
         "${C_BUILD_DIR}/pokemon_animation_b6411_addnewanim.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6414_pokemonanimfunc_8a.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_animation.o"
         "${C_BUILD_DIR}/pokemon_animation_setspritecb_monanimdummy.o"
         "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
@@ -131,4 +137,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_69.o"
         "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_6a.o"
         "${C_BUILD_DIR}/pokemon_animation_b6411_addnewanim.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6414_pokemonanimfunc_8a.o"
     VERBATIM)

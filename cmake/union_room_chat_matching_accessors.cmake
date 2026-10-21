@@ -34,6 +34,15 @@ add_agbcc_module(B6397_UNION_ROOM_CHAT_GETBUFFERSELECTIONREGION union_room_chat_
 add_agbcc_module(B6403_UNION_ROOM_CHAT_GETENDOFMESSAGEPTR union_room_chat_b6403_getendofmessageptr NO_APPEND
     SOURCE union_room_chat DEFINES B6403_UNION_ROOM_CHAT_GETENDOFMESSAGEPTR
     SYMBOL_SIZES "GetEndOfMessagePtr=36")
+add_agbcc_module(B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_JOIN union_room_chat_b6414_preparesendbuffer_join NO_APPEND
+    SOURCE union_room_chat DEFINES B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_JOIN
+    SYMBOL_SIZES "PrepareSendBuffer_Join=40")
+add_agbcc_module(B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DROP union_room_chat_b6414_preparesendbuffer_drop NO_APPEND
+    SOURCE union_room_chat DEFINES B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DROP
+    SYMBOL_SIZES "PrepareSendBuffer_Drop=40")
+add_agbcc_module(B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DISBAND union_room_chat_b6414_preparesendbuffer_disband NO_APPEND
+    SOURCE union_room_chat DEFINES B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DISBAND
+    SYMBOL_SIZES "PrepareSendBuffer_Disband=40")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -45,6 +54,12 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6403_after_getendofmessageptr)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6366_after_preparesendbuffer_null)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_join.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6414_after_preparesendbuffer_join)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_drop.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6414_after_preparesendbuffer_drop)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_disband.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6414_after_preparesendbuffer_disband)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getcurrentkeyboardpage)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6371_getcurrentkeyboardcolandrow.o\"(.text)\n"
@@ -85,6 +100,9 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6375_getdisplaysubtaskstatus.o"
         "${C_BUILD_DIR}/union_room_chat_b6397_getbufferselectionregion.o"
         "${C_BUILD_DIR}/union_room_chat_b6403_getendofmessageptr.o"
+        "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_join.o"
+        "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_drop.o"
+        "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_disband.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -100,4 +118,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6375_getdisplaysubtaskstatus.o"
         "${C_BUILD_DIR}/union_room_chat_b6397_getbufferselectionregion.o"
         "${C_BUILD_DIR}/union_room_chat_b6403_getendofmessageptr.o"
+        "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_join.o"
+        "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_drop.o"
+        "${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_disband.o"
     VERBATIM)

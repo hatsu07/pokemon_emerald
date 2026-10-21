@@ -7053,27 +7053,7 @@ _0807A48A:
 	.align 2, 0
 	thumb_func_end CanSpinTradeMon
 
-	thumb_func_start SpriteCB_LinkMonGlow
-SpriteCB_LinkMonGlow:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrh r0, [r4, #0x2e]
-	adds r0, #1
-	strh r0, [r4, #0x2e]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0xa
-	bne _0807A4B4
-	movs r0, #0x17
-	bl PlaySE
-	movs r0, #0
-	strh r0, [r4, #0x2e]
-_0807A4B4:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SpriteCB_LinkMonGlow
+	.section .text.b6414_after_spritecb_linkmonglow, "ax", %progbits
 
 	thumb_func_start SpriteCB_LinkMonGlowWireless
 SpriteCB_LinkMonGlowWireless:
@@ -7139,49 +7119,9 @@ _0807A522:
 _0807A528: .4byte sLinkMonShadow_Pal
 	thumb_func_end SpriteCB_LinkMonShadow
 
-	thumb_func_start SpriteCB_CableEndSending
-SpriteCB_CableEndSending:
-	push {lr}
-	adds r2, r0, #0
-	ldrh r1, [r2, #0x2e]
-	adds r1, #1
-	strh r1, [r2, #0x2e]
-	ldrh r0, [r2, #0x26]
-	adds r0, #1
-	strh r0, [r2, #0x26]
-	lsls r1, r1, #0x10
-	asrs r1, r1, #0x10
-	cmp r1, #0xa
-	bne _0807A54A
-	adds r0, r2, #0
-	bl DestroySprite
-_0807A54A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SpriteCB_CableEndSending
+	.section .text.b6414_after_spritecb_cableendsending, "ax", %progbits
 
-	thumb_func_start SpriteCB_CableEndReceiving
-SpriteCB_CableEndReceiving:
-	push {lr}
-	adds r2, r0, #0
-	ldrh r1, [r2, #0x2e]
-	adds r1, #1
-	strh r1, [r2, #0x2e]
-	ldrh r0, [r2, #0x26]
-	subs r0, #1
-	strh r0, [r2, #0x26]
-	lsls r1, r1, #0x10
-	asrs r1, r1, #0x10
-	cmp r1, #0xa
-	bne _0807A56E
-	adds r0, r2, #0
-	bl DestroySprite
-_0807A56E:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SpriteCB_CableEndReceiving
+	.section .text.b6414_after_spritecb_cableendreceiving, "ax", %progbits
 
 	thumb_func_start SpriteCB_GbaScreen
 SpriteCB_GbaScreen:

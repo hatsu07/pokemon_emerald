@@ -77,45 +77,9 @@ ZeroMonData:
 	.align 2, 0
 	thumb_func_end ZeroMonData
 
-	thumb_func_start ZeroPlayerPartyMons
-ZeroPlayerPartyMons:
-	push {r4, r5, lr}
-	ldr r4, _0806770C
-	movs r0, #0xfa
-	lsls r0, r0, #1
-	adds r5, r4, r0
-_080676FA:
-	adds r0, r4, #0
-	bl ZeroMonData
-	adds r4, #0x64
-	cmp r4, r5
-	ble _080676FA
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0806770C: .4byte gPlayerParty
-	thumb_func_end ZeroPlayerPartyMons
+	.section .text.b6414_after_zeroplayerpartymons, "ax", %progbits
 
-	thumb_func_start ZeroEnemyPartyMons
-ZeroEnemyPartyMons:
-	push {r4, r5, lr}
-	ldr r4, _0806772C
-	movs r0, #0xfa
-	lsls r0, r0, #1
-	adds r5, r4, r0
-_0806771A:
-	adds r0, r4, #0
-	bl ZeroMonData
-	adds r4, #0x64
-	cmp r4, r5
-	ble _0806771A
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0806772C: .4byte gEnemyParty
-	thumb_func_end ZeroEnemyPartyMons
+	.section .text.b6414_after_zeroenemypartymons, "ax", %progbits
 
 	thumb_func_start CreateMon
 CreateMon:

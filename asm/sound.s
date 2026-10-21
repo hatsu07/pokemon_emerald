@@ -379,26 +379,7 @@ _080A29E2:
 	.align 2, 0
 	thumb_func_end PlayFanfare
 
-	thumb_func_start IsFanfareTaskInactive
-IsFanfareTaskInactive:
-	push {lr}
-	ldr r0, _080A29FC
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _080A2A00
-	movs r0, #1
-	b _080A2A02
-	.align 2, 0
-_080A29FC: .4byte Task_Fanfare
-_080A2A00:
-	movs r0, #0
-_080A2A02:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsFanfareTaskInactive
+	.section .text.b6414_after_isfanfaretaskinactive, "ax", %progbits
 
 	thumb_func_start Task_Fanfare
 Task_Fanfare:

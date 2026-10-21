@@ -17,6 +17,9 @@ add_agbcc_module(B5800_BATTLE_PIKE_SETROOMTYPE battle_pike_setroomtype NO_APPEND
 add_agbcc_module(B6411_BATTLE_PIKE_SPECIESTOPIKEMONID battle_pike_b6411_speciestopikemonid NO_APPEND
     SOURCE battle_pike DEFINES B6411_BATTLE_PIKE_SPECIESTOPIKEMONID
     SYMBOL_SIZES "SpeciesToPikeMonId=40")
+add_agbcc_module(B6414_BATTLE_PIKE_ISSTATUSINFLICTIONSCREENFADETASKFINISHED battle_pike_b6414_isstatusinflictionscreenfadetaskfinished NO_APPEND
+    SOURCE battle_pike DEFINES B6414_BATTLE_PIKE_ISSTATUSINFLICTIONSCREENFADETASKFINISHED
+    SYMBOL_SIZES "IsStatusInflictionScreenFadeTaskFinished=32")
 set(B5760_BATTLE_PIKE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pike_matching_partial.ld")
 file(WRITE "${B5760_BATTLE_PIKE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -36,6 +39,8 @@ file(WRITE "${B5760_BATTLE_PIKE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pike.o\"(.text.battle_pike_after_getroominflictedstatusmon)\n"
     "    \"${C_BUILD_DIR}/battle_pike_getinwildmonroom.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pike.o\"(.text.battle_pike_after_getinwildmonroom)\n"
+    "    \"${C_BUILD_DIR}/battle_pike_b6414_isstatusinflictionscreenfadetaskfinished.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pike.o\"(.text.b6414_after_isstatusinflictionscreenfadetaskfinished)\n"
     "    \"${C_BUILD_DIR}/battle_pike_b6411_speciestopikemonid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pike.o\"(.text.b6411_after_speciestopikemonid)\n"
     "  }\n"
@@ -53,6 +58,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pike_getroominflictedstatusmon.o"
         "${C_BUILD_DIR}/battle_pike_setroomtype.o"
         "${C_BUILD_DIR}/battle_pike_b6411_speciestopikemonid.o"
+        "${C_BUILD_DIR}/battle_pike_b6414_isstatusinflictionscreenfadetaskfinished.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pike.o"
         "${C_BUILD_DIR}/battle_pike_noops_b6065.o"
         "${C_BUILD_DIR}/battle_pike_getroomtype.o"
@@ -63,4 +69,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pike_setroomtype.o"
         "${B5760_BATTLE_PIKE_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/battle_pike_b6411_speciestopikemonid.o"
+        "${C_BUILD_DIR}/battle_pike_b6414_isstatusinflictionscreenfadetaskfinished.o"
     VERBATIM)

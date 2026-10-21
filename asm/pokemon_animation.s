@@ -10957,29 +10957,7 @@ pokemonanimfunc_89:
 _081845EC: .4byte JoltRight
 	thumb_func_end pokemonanimfunc_89
 
-	thumb_func_start pokemonanimfunc_8A
-pokemonanimfunc_8A:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl HandleStartAffineAnim
-	movs r1, #0
-	strh r1, [r4, #0x3c]
-	movs r0, #6
-	strh r0, [r4, #0x3a]
-	strh r0, [r4, #0x38]
-	movs r0, #2
-	strh r0, [r4, #0x36]
-	strh r1, [r4, #0x34]
-	movs r0, #1
-	strh r0, [r4, #0x32]
-	ldr r0, _08184618
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08184618: .4byte JoltRight
-	thumb_func_end pokemonanimfunc_8A
+	.section .text.b6414_after_pokemonanimfunc_8a, "ax", %progbits
 
 	thumb_func_start SetShakeFlashYellowPos
 SetShakeFlashYellowPos:

@@ -24,11 +24,16 @@ add_agbcc_module(B6403_DODRIO_BERRY_PICKING_SENDPACKET_READYTOEND dodrio_berry_p
 add_agbcc_module(B6406_DODRIO_BERRY_PICKING_SETALLDODRIOINVISIBILITY dodrio_berry_picking_b6406_setalldodrioinvisibility NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6406_DODRIO_BERRY_PICKING_SETALLDODRIOINVISIBILITY
     SYMBOL_SIZES "SetAllDodrioInvisibility=40")
+add_agbcc_module(B6414_DODRIO_BERRY_PICKING_SETALLDODRIODISABLED dodrio_berry_picking_b6414_setalldodriodisabled NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6414_DODRIO_BERRY_PICKING_SETALLDODRIODISABLED
+    SYMBOL_SIZES "SetAllDodrioDisabled=44")
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6414_setalldodriodisabled.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6414_after_setalldodriodisabled)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getnumplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getnumplayers)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6373_getplayeridbypos.o\"(.text)\n"
@@ -66,6 +71,7 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6397_isgfxfuncactive.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6403_sendpacket_readytoend.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6406_setalldodrioinvisibility.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6414_setalldodriodisabled.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -78,4 +84,5 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6397_isgfxfuncactive.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6403_sendpacket_readytoend.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6406_setalldodrioinvisibility.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6414_setalldodriodisabled.o"
     VERBATIM)

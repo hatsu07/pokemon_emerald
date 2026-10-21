@@ -1,3 +1,20 @@
+#if defined(B6414_POKEBLOCK_PRINTONPOKEBLOCKWINDOW) || defined(B6414_POKEBLOCK_CREATEPOKEBLOCKCASESPRITE)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_POKEBLOCK_PRINTONPOKEBLOCKWINDOW
+extern B6414_u8 sPokeblockTextColor[];extern void AddTextPrinterParameterized4(B6414_u8,B6414_u8,B6414_u8,B6414_u8,B6414_u8,B6414_u8,const B6414_u8 *,B6414_u8,const B6414_u8 *);
+void PrintOnPokeblockWindow(B6414_u8 window,const B6414_u8 *text){AddTextPrinterParameterized4(window,1,0,2,0,0,sPokeblockTextColor,0,text);}
+#endif
+#ifdef B6414_POKEBLOCK_CREATEPOKEBLOCKCASESPRITE
+extern B6414_u8 sPokeblockSpriteTemplate_Case[];extern B6414_u8 CreateSprite(const void *,B6414_s16,B6414_s16,B6414_u8);
+B6414_u8 CreatePokeblockCaseSprite(B6414_s16 x,B6414_s16 y,B6414_u8 subpriority){return (B6414_u8)CreateSprite(sPokeblockSpriteTemplate_Case,x,y,subpriority);}
+#endif
+#else
 #if defined(B6406_POKEBLOCK_POKEBLOCKACTION_USEONFIELD)
 typedef unsigned char B6406_u8;
 typedef signed char B6406_s8;
@@ -36,3 +53,5 @@ u8 GetPokeblocksFeel(u8 *p) { u8 feel=(u8)GetPokeblockData((void *)p,6); if (fee
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6406 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

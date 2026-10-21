@@ -1,3 +1,20 @@
+#if defined(B6414_POKEMON_ZEROPLAYERPARTYMONS) || defined(B6414_POKEMON_ZEROENEMYPARTYMONS)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_POKEMON_ZEROPLAYERPARTYMONS
+extern B6414_u8 gPlayerParty[];extern void ZeroMonData(void *);
+void ZeroPlayerPartyMons(void){int i;for(i=0;i<=5;i++)ZeroMonData(gPlayerParty+i*100);}
+#endif
+#ifdef B6414_POKEMON_ZEROENEMYPARTYMONS
+extern B6414_u8 gEnemyParty[];extern void ZeroMonData(void *);
+void ZeroEnemyPartyMons(void){int i;for(i=0;i<=5;i++)ZeroMonData(gEnemyParty+i*100);}
+#endif
+#else
 #if defined(B6411_POKEMON_GETMONFLAVORRELATION) || defined(B6411_POKEMON_GETFLAVORRELATIONBYPERSONALITY)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -111,3 +128,5 @@ void CopyMon(void *dest, void *src, u32 size) { CopyMonMemcpy(dest, src, size); 
 #endif /* B6403 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

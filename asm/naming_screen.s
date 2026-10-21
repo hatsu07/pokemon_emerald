@@ -1654,26 +1654,7 @@ GetButtonPalOffset:
 _080E3014: .4byte 0x101
 	thumb_func_end GetButtonPalOffset
 
-	thumb_func_start RestoreButtonColor
-RestoreButtonColor:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetButtonPalOffset
-	lsls r0, r0, #0x10
-	ldr r2, _080E3038
-	lsrs r0, r0, #0xf
-	adds r2, r0, r2
-	ldr r1, _080E303C
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	strh r0, [r2]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E3038: .4byte gPlttBufferFaded
-_080E303C: .4byte gPlttBufferUnfaded
-	thumb_func_end RestoreButtonColor
+	.section .text.b6414_after_restorebuttoncolor, "ax", %progbits
 
 	.section .text.b6386_after_startbuttonflash, "ax", %progbits
 
@@ -4784,49 +4765,9 @@ _080E485A:
 _080E4864: .4byte sText_AlphabetUpperLower
 	thumb_func_end IsWideLetter
 
-	thumb_func_start Debug_NamingScreenPlayer
-Debug_NamingScreenPlayer:
-	push {lr}
-	sub sp, #8
-	ldr r0, _080E4888
-	ldr r1, [r0]
-	ldrb r2, [r1, #8]
-	movs r0, #0
-	str r0, [sp]
-	ldr r0, _080E488C
-	str r0, [sp, #4]
-	movs r0, #0
-	movs r3, #0
-	bl DoNamingScreen
-	add sp, #8
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E4888: .4byte gSaveBlock2Ptr
-_080E488C: .4byte CB2_ReturnToFieldWithOpenMenu
-	thumb_func_end Debug_NamingScreenPlayer
+	.section .text.b6414_after_debug_namingscreenplayer, "ax", %progbits
 
-	thumb_func_start Debug_NamingScreenBox
-Debug_NamingScreenBox:
-	push {lr}
-	sub sp, #8
-	ldr r0, _080E48B0
-	ldr r1, [r0]
-	ldrb r2, [r1, #8]
-	movs r0, #0
-	str r0, [sp]
-	ldr r0, _080E48B4
-	str r0, [sp, #4]
-	movs r0, #1
-	movs r3, #0
-	bl DoNamingScreen
-	add sp, #8
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E48B0: .4byte gSaveBlock2Ptr
-_080E48B4: .4byte CB2_ReturnToFieldWithOpenMenu
-	thumb_func_end Debug_NamingScreenBox
+	.section .text.b6414_after_debug_namingscreenbox, "ax", %progbits
 
 	thumb_func_start Debug_NamingScreenCaughtMon
 Debug_NamingScreenCaughtMon:

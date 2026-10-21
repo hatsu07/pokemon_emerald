@@ -2223,27 +2223,7 @@ _0801ED28: .4byte sWork
 
 	.section .text.b6366_after_preparesendbuffer_null, "ax", %progbits
 
-	thumb_func_start PrepareSendBuffer_Join
-PrepareSendBuffer_Join:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #2
-	strb r0, [r4]
-	adds r0, r4, #1
-	ldr r1, _0801ED54
-	ldr r1, [r1]
-	bl StringCopy
-	ldr r0, _0801ED58
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x13]
-	strb r0, [r4, #9]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801ED54: .4byte gSaveBlock2Ptr
-_0801ED58: .4byte sWork
-	thumb_func_end PrepareSendBuffer_Join
+	.section .text.b6414_after_preparesendbuffer_join, "ax", %progbits
 
 	thumb_func_start PrepareSendBuffer_Chat
 PrepareSendBuffer_Chat:
@@ -2292,49 +2272,9 @@ _0801EDB0: .4byte gSaveBlock2Ptr
 _0801EDB4: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Leave
 
-	thumb_func_start PrepareSendBuffer_Drop
-PrepareSendBuffer_Drop:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #4
-	strb r0, [r4]
-	adds r0, r4, #1
-	ldr r1, _0801EDD8
-	ldr r1, [r1]
-	bl StringCopy
-	ldr r0, _0801EDDC
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x13]
-	strb r0, [r4, #9]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801EDD8: .4byte gSaveBlock2Ptr
-_0801EDDC: .4byte sWork
-	thumb_func_end PrepareSendBuffer_Drop
+	.section .text.b6414_after_preparesendbuffer_drop, "ax", %progbits
 
-	thumb_func_start PrepareSendBuffer_Disband
-PrepareSendBuffer_Disband:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #5
-	strb r0, [r4]
-	adds r0, r4, #1
-	ldr r1, _0801EE00
-	ldr r1, [r1]
-	bl StringCopy
-	ldr r0, _0801EE04
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x13]
-	strb r0, [r4, #9]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801EE00: .4byte gSaveBlock2Ptr
-_0801EE04: .4byte sWork
-	thumb_func_end PrepareSendBuffer_Disband
+	.section .text.b6414_after_preparesendbuffer_disband, "ax", %progbits
 
 	thumb_func_start ProcessReceivedChatMessage
 ProcessReceivedChatMessage:

@@ -1869,26 +1869,7 @@ _081A7C3C: .4byte DoStatusInflictionScreenFade
 _081A7C40: .4byte gTasks
 	thumb_func_end StartStatusInflictionScreenFade
 
-	thumb_func_start IsStatusInflictionScreenFadeTaskFinished
-IsStatusInflictionScreenFadeTaskFinished:
-	push {lr}
-	ldr r0, _081A7C58
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	beq _081A7C5C
-	movs r0, #0
-	b _081A7C5E
-	.align 2, 0
-_081A7C58: .4byte DoStatusInflictionScreenFade
-_081A7C5C:
-	movs r0, #1
-_081A7C5E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsStatusInflictionScreenFadeTaskFinished
+	.section .text.b6414_after_isstatusinflictionscreenfadetaskfinished, "ax", %progbits
 
 	thumb_func_start Task_DoStatusInflictionScreenFade
 Task_DoStatusInflictionScreenFade:

@@ -1,3 +1,16 @@
+#if defined(B6414_POKEMON_ANIMATION_POKEMONANIMFUNC_8A)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_POKEMON_ANIMATION_POKEMONANIMFUNC_8A
+extern void HandleStartAffineAnim(void *);extern void JoltRight(void *);
+void pokemonanimfunc_8A(void *sprite){B6414_u8 *p=(B6414_u8 *)sprite;HandleStartAffineAnim(sprite);*(B6414_u16 *)(p+0x3c)=0;*(B6414_u16 *)(p+0x3a)=6;*(B6414_u16 *)(p+0x38)=6;*(B6414_u16 *)(p+0x36)=2;*(B6414_u16 *)(p+0x34)=0;*(B6414_u16 *)(p+0x32)=1;*(void (**)(void *))(p+0x1c)=JoltRight;}
+#endif
+#else
 #if defined(B6411_POKEMON_ANIMATION_ADDNEWANIM)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -136,3 +149,5 @@ void SetSpriteCB_MonAnimDummy(void * obj) { *(u32 *)((u8 *)obj+0x1c)=(u32)MonAni
 #endif /* B6406 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

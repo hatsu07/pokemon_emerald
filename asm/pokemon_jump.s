@@ -3216,24 +3216,7 @@ _0802BF2C: .4byte sPokemonJump
 _0802BF30: .4byte sSoundEffects
 	thumb_func_end UpdateGame
 
-	thumb_func_start TryUpdateVineSwing
-TryUpdateVineSwing:
-	push {lr}
-	ldr r0, _0802BF50
-	ldr r1, [r0]
-	adds r0, r1, #0
-	adds r0, #0x46
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _0802BF4A
-	ldr r0, [r1, #0x14]
-	bl UpdateVineSwing
-_0802BF4A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802BF50: .4byte sPokemonJump
-	thumb_func_end TryUpdateVineSwing
+	.section .text.b6414_after_tryupdatevineswing, "ax", %progbits
 
 	.section .text.b6366_after_disallowvineupdates, "ax", %progbits
 

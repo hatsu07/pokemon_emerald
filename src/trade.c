@@ -1,3 +1,24 @@
+#if defined(B6414_TRADE_SPRITECB_LINKMONGLOW) || defined(B6414_TRADE_SPRITECB_CABLEENDSENDING) || defined(B6414_TRADE_SPRITECB_CABLEENDRECEIVING)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_TRADE_SPRITECB_LINKMONGLOW
+extern void PlaySE(B6414_u16);
+void SpriteCB_LinkMonGlow(void *sprite){B6414_u8 *p=(B6414_u8 *)sprite;B6414_u16 *t=(B6414_u16 *)(p+0x2e);++*t;if((B6414_s16)*t==10){PlaySE(23);*t=0;}}
+#endif
+#ifdef B6414_TRADE_SPRITECB_CABLEENDSENDING
+extern void DestroySprite(void *);
+void SpriteCB_CableEndSending(void *sprite){B6414_u8 *p=(B6414_u8 *)sprite;B6414_u16 *t=(B6414_u16 *)(p+0x2e);++*t;++*(B6414_u16 *)(p+0x26);if((B6414_s16)*t==10)DestroySprite(sprite);}
+#endif
+#ifdef B6414_TRADE_SPRITECB_CABLEENDRECEIVING
+extern void DestroySprite(void *);
+void SpriteCB_CableEndReceiving(void *sprite){B6414_u8 *p=(B6414_u8 *)sprite;B6414_u16 *t=(B6414_u16 *)(p+0x2e);++*t;--*(B6414_u16 *)(p+0x26);if((B6414_s16)*t==10)DestroySprite(sprite);}
+#endif
+#else
 #if defined(B6411_TRADE_ISWIRELESSTRADE) || defined(B6411_TRADE_CB2_STARTCREATETRADEMENU) || defined(B6411_TRADE_ISDEOXYSORMEWUNTRADABLE)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -71,3 +92,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* B6403 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

@@ -651,29 +651,7 @@ _08135DC4: .4byte sPokeblockWindowTemplates
 _08135DC8: .4byte gStandardMenuPalette
 	thumb_func_end HandlePokeblockCaseInitWindows
 
-	thumb_func_start PrintOnPokeblockWindow
-PrintOnPokeblockWindow:
-	push {lr}
-	sub sp, #0x14
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r3, #0
-	str r3, [sp]
-	str r3, [sp, #4]
-	ldr r2, _08135DF4
-	str r2, [sp, #8]
-	str r3, [sp, #0xc]
-	str r1, [sp, #0x10]
-	movs r1, #1
-	movs r2, #0
-	movs r3, #2
-	bl AddTextPrinterParameterized4
-	add sp, #0x14
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08135DF4: .4byte sPokeblockTextColor
-	thumb_func_end PrintOnPokeblockWindow
+	.section .text.b6414_after_printonpokeblockwindow, "ax", %progbits
 
 	thumb_func_start DrawPokeblockMenuTitleText
 DrawPokeblockMenuTitleText:
@@ -1508,30 +1486,7 @@ _0813647C: .4byte sPokeblockMenu
 _08136480: .4byte 0x00000D34
 	thumb_func_end DestroyScrollArrows
 
-	thumb_func_start CreatePokeblockCaseSprite
-CreatePokeblockCaseSprite:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	adds r3, r2, #0
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	ldr r0, _081364AC
-	lsls r4, r4, #0x10
-	asrs r4, r4, #0x10
-	lsls r5, r5, #0x10
-	asrs r5, r5, #0x10
-	adds r1, r4, #0
-	adds r2, r5, #0
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081364AC: .4byte sPokeblockSpriteTemplate_Case
-	thumb_func_end CreatePokeblockCaseSprite
+	.section .text.b6414_after_createpokeblockcasesprite, "ax", %progbits
 
 	thumb_func_start SpriteCB_ShakePokeblockCase
 SpriteCB_ShakePokeblockCase:

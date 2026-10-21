@@ -33,6 +33,9 @@ add_agbcc_module(B6411_PARTY_MENU_HASPARTYSLOTALREADYBEENSELECTED party_menu_b64
 add_agbcc_module(B6411_PARTY_MENU_CHOOSEMONFORTRADINGBOARD party_menu_b6411_choosemonfortradingboard NO_APPEND
     SOURCE party_menu DEFINES B6411_PARTY_MENU_CHOOSEMONFORTRADINGBOARD
     SYMBOL_SIZES "ChooseMonForTradingBoard=40")
+add_agbcc_module(B6414_PARTY_MENU_BRM_GET_SELECTED_SPECIES party_menu_b6414_brm_get_selected_species NO_APPEND
+    SOURCE party_menu DEFINES B6414_PARTY_MENU_BRM_GET_SELECTED_SPECIES
+    SYMBOL_SIZES "brm_get_selected_species=40")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -56,6 +59,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_drawemptyslot)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6414_after_brm_get_selected_species)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_createsmallpokeballbuttonsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o\"(.text)\n"
@@ -84,6 +89,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o"
         "${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o"
         "${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o"
+        "${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -99,4 +105,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o"
         "${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o"
         "${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o"
+        "${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o"
     VERBATIM)

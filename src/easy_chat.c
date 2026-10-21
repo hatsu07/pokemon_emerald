@@ -1,3 +1,24 @@
+#if defined(B6414_EASY_CHAT_DOQUIZSETANSWEREASYCHATSCREEN) || defined(B6414_EASY_CHAT_DOQUIZSETQUESTIONEASYCHATSCREEN) || defined(B6414_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE1)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_EASY_CHAT_DOQUIZSETANSWEREASYCHATSCREEN
+extern B6414_u8 *gSaveBlock1Ptr;extern void CB2_ReturnToFieldContinueScript(void);extern void DoEasyChatScreen(B6414_u8,void *,void (*)(void),B6414_u8);
+void DoQuizSetAnswerEasyChatScreen(void){DoEasyChatScreen(18,gSaveBlock1Ptr+0x3b6c,CB2_ReturnToFieldContinueScript,3);}
+#endif
+#ifdef B6414_EASY_CHAT_DOQUIZSETQUESTIONEASYCHATSCREEN
+extern B6414_u8 *gSaveBlock1Ptr;extern void CB2_ReturnToFieldContinueScript(void);extern void DoEasyChatScreen(B6414_u8,void *,void (*)(void),B6414_u8);
+void DoQuizSetQuestionEasyChatScreen(void){DoEasyChatScreen(17,gSaveBlock1Ptr+0x3b5a,CB2_ReturnToFieldContinueScript,3);}
+#endif
+#ifdef B6414_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE1
+extern B6414_u16 sEasyChatJpPhraseData0[];extern B6414_u8 IsPhraseDifferentThanPlayerInput(const B6414_u16 *,B6414_u8);
+B6414_u8 DidPlayerInputQuestionnairePhrase1(void){return !IsPhraseDifferentThanPlayerInput(sEasyChatJpPhraseData0,4);}
+#endif
+#else
 #if defined(B6411_EASY_CHAT_DOQUIZANSWEREASYCHATSCREEN) || defined(B6411_EASY_CHAT_DOQUIZQUESTIONEASYCHATSCREEN)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -169,3 +190,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* B6406 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

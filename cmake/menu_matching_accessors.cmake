@@ -40,6 +40,9 @@ add_agbcc_module(B6411_MENU_INITSTANDARDTEXTBOXWINDOWS menu_b6411_initstandardte
 add_agbcc_module(B6411_MENU_DISPLAYYESNOMENUDEFAULTYES menu_b6411_displayyesnomenudefaultyes NO_APPEND
     SOURCE menu DEFINES B6411_MENU_DISPLAYYESNOMENUDEFAULTYES
     SYMBOL_SIZES "DisplayYesNoMenuDefaultYes=40")
+add_agbcc_module(B6414_MENU_DISPLAYYESNOMENUWITHDEFAULT menu_b6414_displayyesnomenuwithdefault NO_APPEND
+    SOURCE menu DEFINES B6414_MENU_DISPLAYYESNOMENUWITHDEFAULT
+    SYMBOL_SIZES "DisplayYesNoMenuWithDefault=44")
 set(MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/menu_matching_partial.ld")
 file(WRITE "${MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -55,6 +58,8 @@ file(WRITE "${MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.b6366_after_menu_getstdpal)\n"
     "    \"${C_BUILD_DIR}/menu_b6411_displayyesnomenudefaultyes.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.b6411_after_displayyesnomenudefaultyes)\n"
+    "    \"${C_BUILD_DIR}/menu_b6414_displayyesnomenuwithdefault.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/menu.o\"(.text.b6414_after_displayyesnomenuwithdefault)\n"
     "    \"${C_BUILD_DIR}/menu_getstartmenuwindowid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_getstartmenuwindowid)\n"
     "    \"${C_BUILD_DIR}/menu_getdialogframebasetilenum.o\"(.text)\n"
@@ -91,6 +96,7 @@ add_custom_command(
         "${C_BUILD_DIR}/menu_b6403_createyesnomenuintopleft.o"
         "${C_BUILD_DIR}/menu_b6411_initstandardtextboxwindows.o"
         "${C_BUILD_DIR}/menu_b6411_displayyesnomenudefaultyes.o"
+        "${C_BUILD_DIR}/menu_b6414_displayyesnomenuwithdefault.o"
     DEPENDS "${ASM_BUILD_DIR}/menu.o"
         "${C_BUILD_DIR}/menu_setstandardwindowborderstyle.o"
         "${C_BUILD_DIR}/menu_getstartmenuwindowid.o"
@@ -106,4 +112,5 @@ add_custom_command(
         "${C_BUILD_DIR}/menu_b6403_createyesnomenuintopleft.o"
         "${C_BUILD_DIR}/menu_b6411_initstandardtextboxwindows.o"
         "${C_BUILD_DIR}/menu_b6411_displayyesnomenudefaultyes.o"
+        "${C_BUILD_DIR}/menu_b6414_displayyesnomenuwithdefault.o"
     VERBATIM)

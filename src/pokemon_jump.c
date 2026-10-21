@@ -1,3 +1,16 @@
+#if defined(B6414_POKEMON_JUMP_TRYUPDATEVINESWING)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_POKEMON_JUMP_TRYUPDATEVINESWING
+extern B6414_u8 *sPokemonJump;extern void UpdateVineSwing(void *);
+void TryUpdateVineSwing(void){B6414_u8 *p=sPokemonJump;if(p[0x46])UpdateVineSwing(*(void **)(p+0x14));}
+#endif
+#else
 #if defined(B6411_POKEMON_JUMP_GETPOKEMONJUMPSPECIESIDX)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -137,3 +150,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* B6406 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

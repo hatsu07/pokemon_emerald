@@ -41,6 +41,9 @@ add_agbcc_module(B6406_POKEMON_JUMP_SETUPRESETVINEGFX pokemon_jump_b6406_setupre
 add_agbcc_module(B6411_POKEMON_JUMP_GETPOKEMONJUMPSPECIESIDX pokemon_jump_b6411_getpokemonjumpspeciesidx NO_APPEND
     SOURCE pokemon_jump DEFINES B6411_POKEMON_JUMP_GETPOKEMONJUMPSPECIESIDX
     SYMBOL_SIZES "GetPokemonJumpSpeciesIdx=44")
+add_agbcc_module(B6414_POKEMON_JUMP_TRYUPDATEVINESWING pokemon_jump_b6414_tryupdatevineswing NO_APPEND
+    SOURCE pokemon_jump DEFINES B6414_POKEMON_JUMP_TRYUPDATEVINESWING
+    SYMBOL_SIZES "TryUpdateVineSwing=32")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -52,6 +55,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6389_after_pokejumprandom)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_isgameover.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_isgameover)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6414_after_tryupdatevineswing)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_disallowvineupdates.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_disallowvineupdates)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_allowvineupdates.o\"(.text)\n"
@@ -98,6 +103,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o"
         "${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o"
         "${C_BUILD_DIR}/pokemon_jump_b6411_getpokemonjumpspeciesidx.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -115,4 +121,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o"
         "${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o"
         "${C_BUILD_DIR}/pokemon_jump_b6411_getpokemonjumpspeciesidx.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o"
     VERBATIM)

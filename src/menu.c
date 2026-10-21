@@ -1,3 +1,16 @@
+#if defined(B6414_MENU_DISPLAYYESNOMENUWITHDEFAULT)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_MENU_DISPLAYYESNOMENUWITHDEFAULT
+extern B6414_u8 sMenuYesNoWindowTemplate[];extern void CreateYesNoMenu(const void *,B6414_u8,B6414_u8,B6414_u8,B6414_u16,B6414_u8,B6414_u8);
+void DisplayYesNoMenuWithDefault(B6414_u8 def){CreateYesNoMenu(sMenuYesNoWindowTemplate,1,0,2,0x214,14,def);}
+#endif
+#else
 #if defined(B6411_MENU_INITSTANDARDTEXTBOXWINDOWS) || defined(B6411_MENU_DISPLAYYESNOMENUDEFAULTYES)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -118,3 +131,5 @@ void FreeAllOverworldWindowBuffers(void) { FreeAllWindowBuffers(); }
 #endif /* B6403 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

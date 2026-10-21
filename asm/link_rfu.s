@@ -12825,25 +12825,7 @@ _08011D60:
 	.align 2, 0
 	thumb_func_end IsRfuCommunicatingWithAllChildren
 
-	thumb_func_start Debug_PrintEmpty
-Debug_PrintEmpty:
-	push {r4, lr}
-	movs r4, #0
-_08011D6C:
-	lsls r2, r4, #0x18
-	lsrs r2, r2, #0x18
-	ldr r0, _08011D84
-	movs r1, #0
-	bl Debug_PrintString
-	adds r4, #1
-	cmp r4, #0x13
-	ble _08011D6C
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08011D84: .4byte sASCII_30Spaces
-	thumb_func_end Debug_PrintEmpty
+	.section .text.b6414_after_debug_printempty, "ax", %progbits
 
 	thumb_func_start Debug_PrintStatus
 Debug_PrintStatus:

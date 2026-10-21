@@ -65,6 +65,15 @@ add_agbcc_module(B6411_EASY_CHAT_DOQUIZANSWEREASYCHATSCREEN easy_chat_b6411_doqu
 add_agbcc_module(B6411_EASY_CHAT_DOQUIZQUESTIONEASYCHATSCREEN easy_chat_b6411_doquizquestioneasychatscreen NO_APPEND
     SOURCE easy_chat DEFINES B6411_EASY_CHAT_DOQUIZQUESTIONEASYCHATSCREEN
     SYMBOL_SIZES "DoQuizQuestionEasyChatScreen=36")
+add_agbcc_module(B6414_EASY_CHAT_DOQUIZSETANSWEREASYCHATSCREEN easy_chat_b6414_doquizsetanswereasychatscreen NO_APPEND
+    SOURCE easy_chat DEFINES B6414_EASY_CHAT_DOQUIZSETANSWEREASYCHATSCREEN
+    SYMBOL_SIZES "DoQuizSetAnswerEasyChatScreen=36")
+add_agbcc_module(B6414_EASY_CHAT_DOQUIZSETQUESTIONEASYCHATSCREEN easy_chat_b6414_doquizsetquestioneasychatscreen NO_APPEND
+    SOURCE easy_chat DEFINES B6414_EASY_CHAT_DOQUIZSETQUESTIONEASYCHATSCREEN
+    SYMBOL_SIZES "DoQuizSetQuestionEasyChatScreen=36")
+add_agbcc_module(B6414_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE1 easy_chat_b6414_didplayerinputquestionnairephrase1 NO_APPEND
+    SOURCE easy_chat DEFINES B6414_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE1
+    SYMBOL_SIZES "DidPlayerInputQuestionnairePhrase1=32")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -74,6 +83,10 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6411_after_doquizanswereasychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6411_doquizquestioneasychatscreen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6411_after_doquizquestioneasychatscreen)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6414_doquizsetanswereasychatscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_doquizsetanswereasychatscreen)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6414_doquizsetquestioneasychatscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_doquizsetquestioneasychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatbackupstate)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o\"(.text)\n"
@@ -106,6 +119,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectscrolloffset)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getwordselectlastrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectlastrow)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6414_didplayerinputquestionnairephrase1.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_didplayerinputquestionnairephrase1)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6406_destroyrectanglecursorsprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6406_after_destroyrectanglecursorsprites)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o\"(.text)\n"
@@ -146,6 +161,9 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o"
         "${C_BUILD_DIR}/easy_chat_b6411_doquizanswereasychatscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6411_doquizquestioneasychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6414_doquizsetanswereasychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6414_doquizsetquestioneasychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6414_didplayerinputquestionnairephrase1.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -171,4 +189,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o"
         "${C_BUILD_DIR}/easy_chat_b6411_doquizanswereasychatscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6411_doquizquestioneasychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6414_doquizsetanswereasychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6414_doquizsetquestioneasychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6414_didplayerinputquestionnairephrase1.o"
     VERBATIM)

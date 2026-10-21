@@ -41,11 +41,21 @@ add_agbcc_module(B6411_POKEMON_GETMONFLAVORRELATION pokemon_b6411_getmonflavorre
 add_agbcc_module(B6411_POKEMON_GETFLAVORRELATIONBYPERSONALITY pokemon_b6411_getflavorrelationbypersonality NO_APPEND
     SOURCE pokemon DEFINES B6411_POKEMON_GETFLAVORRELATIONBYPERSONALITY
     SYMBOL_SIZES "GetFlavorRelationByPersonality=40")
+add_agbcc_module(B6414_POKEMON_ZEROPLAYERPARTYMONS pokemon_b6414_zeroplayerpartymons NO_APPEND
+    SOURCE pokemon DEFINES B6414_POKEMON_ZEROPLAYERPARTYMONS
+    SYMBOL_SIZES "ZeroPlayerPartyMons=32")
+add_agbcc_module(B6414_POKEMON_ZEROENEMYPARTYMONS pokemon_b6414_zeroenemypartymons NO_APPEND
+    SOURCE pokemon DEFINES B6414_POKEMON_ZEROENEMYPARTYMONS
+    SYMBOL_SIZES "ZeroEnemyPartyMons=32")
 set(B5768_POKEMON_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_matching_partial.ld")
 file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6414_zeroplayerpartymons.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6414_after_zeroplayerpartymons)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6414_zeroenemypartymons.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6414_after_zeroenemypartymons)\n"
     "    \"${C_BUILD_DIR}/pokemon_getmongender.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.pokemon_after_getmongender)\n"
     "    \"${C_BUILD_DIR}/pokemon_b6397_encryptboxmon.o\"(.text)\n"
@@ -92,6 +102,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_b6403_executetablebaseditemeffect.o"
         "${C_BUILD_DIR}/pokemon_b6411_getmonflavorrelation.o"
         "${C_BUILD_DIR}/pokemon_b6411_getflavorrelationbypersonality.o"
+        "${C_BUILD_DIR}/pokemon_b6414_zeroplayerpartymons.o"
+        "${C_BUILD_DIR}/pokemon_b6414_zeroenemypartymons.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon.o"
         "${C_BUILD_DIR}/pokemon_getmongender.o"
         "${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o"
@@ -107,4 +119,6 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_b6403_executetablebaseditemeffect.o"
         "${C_BUILD_DIR}/pokemon_b6411_getmonflavorrelation.o"
         "${C_BUILD_DIR}/pokemon_b6411_getflavorrelationbypersonality.o"
+        "${C_BUILD_DIR}/pokemon_b6414_zeroplayerpartymons.o"
+        "${C_BUILD_DIR}/pokemon_b6414_zeroenemypartymons.o"
     VERBATIM)

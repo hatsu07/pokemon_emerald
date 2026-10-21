@@ -491,24 +491,7 @@ _08125210: .4byte sTaskWork15
 _08125214: .4byte sTaskWork14
 	thumb_func_end ApplyImageEffect_RedChannelGrayscaleHighlight
 
-	thumb_func_start ApplyImageEffect_Pointillism
-ApplyImageEffect_Pointillism:
-	push {r4, r5, lr}
-	movs r4, #0
-	ldr r5, _08125234
-_0812521E:
-	lsls r0, r4, #0x10
-	lsrs r0, r0, #0x10
-	bl AddPointillismPoints
-	adds r4, #1
-	cmp r4, r5
-	bls _0812521E
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08125234: .4byte 0x00000C7F
-	thumb_func_end ApplyImageEffect_Pointillism
+	.section .text.b6414_after_applyimageeffect_pointillism, "ax", %progbits
 
 	thumb_func_start ApplyImageEffect_Grayscale
 ApplyImageEffect_Grayscale:

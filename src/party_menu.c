@@ -1,3 +1,16 @@
+#if defined(B6414_PARTY_MENU_BRM_GET_SELECTED_SPECIES)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_PARTY_MENU_BRM_GET_SELECTED_SPECIES
+extern B6414_u8 gPartyMenu[];extern B6414_u8 gPlayerParty[];extern B6414_u32 GetMonData(void *,B6414_u32);
+B6414_u16 brm_get_selected_species(void){B6414_s8 idx=(B6414_s8)gPartyMenu[9];return (B6414_u16)GetMonData(gPlayerParty+(int)idx*100,11);}
+#endif
+#else
 #if defined(B6411_PARTY_MENU_DRAWEMPTYSLOT) || defined(B6411_PARTY_MENU_PARTYMENUDISPLAYYESNOMENU) || defined(B6411_PARTY_MENU_HASPARTYSLOTALREADYBEENSELECTED) || defined(B6411_PARTY_MENU_CHOOSEMONFORTRADINGBOARD)
 typedef unsigned char B6411_u8;
 typedef signed char B6411_s8;
@@ -94,3 +107,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* B6403 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

@@ -832,43 +832,9 @@ _0811B118: .4byte sQuizLadyEasyChatScreens
 
 	.section .text.b6411_after_doquizquestioneasychatscreen, "ax", %progbits
 
-	thumb_func_start DoQuizSetAnswerEasyChatScreen
-DoQuizSetAnswerEasyChatScreen:
-	push {lr}
-	ldr r0, _0811B17C
-	ldr r1, [r0]
-	ldr r0, _0811B180
-	adds r1, r1, r0
-	ldr r2, _0811B184
-	movs r0, #0x12
-	movs r3, #3
-	bl DoEasyChatScreen
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811B17C: .4byte gSaveBlock1Ptr
-_0811B180: .4byte 0x00003B6C
-_0811B184: .4byte CB2_ReturnToFieldContinueScript
-	thumb_func_end DoQuizSetAnswerEasyChatScreen
+	.section .text.b6414_after_doquizsetanswereasychatscreen, "ax", %progbits
 
-	thumb_func_start DoQuizSetQuestionEasyChatScreen
-DoQuizSetQuestionEasyChatScreen:
-	push {lr}
-	ldr r0, _0811B1A0
-	ldr r1, [r0]
-	ldr r0, _0811B1A4
-	adds r1, r1, r0
-	ldr r2, _0811B1A8
-	movs r0, #0x11
-	movs r3, #3
-	bl DoEasyChatScreen
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811B1A0: .4byte gSaveBlock1Ptr
-_0811B1A4: .4byte 0x00003B5A
-_0811B1A8: .4byte CB2_ReturnToFieldContinueScript
-	thumb_func_end DoQuizSetQuestionEasyChatScreen
+	.section .text.b6414_after_doquizsetquestioneasychatscreen, "ax", %progbits
 
 	thumb_func_start EasyChat_AllocateResources
 EasyChat_AllocateResources:
@@ -3837,24 +3803,7 @@ _0811C718:
 _0811C720: .4byte gSpecialVar_0x8004
 	thumb_func_end SetSpecialEasyChatResult
 
-	thumb_func_start DidPlayerInputQuestionnairePhrase1
-DidPlayerInputQuestionnairePhrase1:
-	push {lr}
-	ldr r0, _0811C740
-	movs r1, #4
-	bl IsPhraseDifferentThanPlayerInput
-	movs r1, #0
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0811C738
-	movs r1, #1
-_0811C738:
-	adds r0, r1, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0811C740: .4byte sEasyChatJpPhraseData0
-	thumb_func_end DidPlayerInputQuestionnairePhrase1
+	.section .text.b6414_after_didplayerinputquestionnairephrase1, "ax", %progbits
 
 	thumb_func_start DidPlayerInputQuestionnairePhrase2
 DidPlayerInputQuestionnairePhrase2:

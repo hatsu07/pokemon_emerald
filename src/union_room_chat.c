@@ -1,3 +1,24 @@
+#if defined(B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_JOIN) || defined(B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DROP) || defined(B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DISBAND)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_JOIN
+extern B6414_u8 *gSaveBlock2Ptr;extern B6414_u8 *sWork;extern B6414_u8 *StringCopy(B6414_u8 *,const B6414_u8 *);
+void PrepareSendBuffer_Join(void *dst){B6414_u8 *p=(B6414_u8 *)dst;p[0]=2;StringCopy(p+1,gSaveBlock2Ptr);p[9]=sWork[0x13];}
+#endif
+#ifdef B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DROP
+extern B6414_u8 *gSaveBlock2Ptr;extern B6414_u8 *sWork;extern B6414_u8 *StringCopy(B6414_u8 *,const B6414_u8 *);
+void PrepareSendBuffer_Drop(void *dst){B6414_u8 *p=(B6414_u8 *)dst;p[0]=4;StringCopy(p+1,gSaveBlock2Ptr);p[9]=sWork[0x13];}
+#endif
+#ifdef B6414_UNION_ROOM_CHAT_PREPARESENDBUFFER_DISBAND
+extern B6414_u8 *gSaveBlock2Ptr;extern B6414_u8 *sWork;extern B6414_u8 *StringCopy(B6414_u8 *,const B6414_u8 *);
+void PrepareSendBuffer_Disband(void *dst){B6414_u8 *p=(B6414_u8 *)dst;p[0]=5;StringCopy(p+1,gSaveBlock2Ptr);p[9]=sWork[0x13];}
+#endif
+#else
 #if defined(B6403_UNION_ROOM_CHAT_GETENDOFMESSAGEPTR)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -128,3 +149,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* B6397 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

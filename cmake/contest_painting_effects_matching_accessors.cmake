@@ -4,11 +4,16 @@ add_agbcc_module(B5791_CONTEST_PAINTING_EFFECTS_SETPRESETPALETTE_BLACKANDWHITE c
 add_agbcc_module(B6411_CONTEST_PAINTING_EFFECTS_SETPRESETPALETTE_GRAYSCALE contest_painting_effects_b6411_setpresetpalette_grayscale NO_APPEND
     SOURCE contest_painting_effects DEFINES B6411_CONTEST_PAINTING_EFFECTS_SETPRESETPALETTE_GRAYSCALE
     SYMBOL_SIZES "SetPresetPalette_Grayscale=52")
+add_agbcc_module(B6414_CONTEST_PAINTING_EFFECTS_APPLYIMAGEEFFECT_POINTILLISM contest_painting_effects_b6414_applyimageeffect_pointillism NO_APPEND
+    SOURCE contest_painting_effects DEFINES B6414_CONTEST_PAINTING_EFFECTS_APPLYIMAGEEFFECT_POINTILLISM
+    SYMBOL_SIZES "ApplyImageEffect_Pointillism=32")
 set(B5791_CONTEST_PAINTING_EFFECTS_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/contest_painting_effects_matching_partial.ld")
 file(WRITE "${B5791_CONTEST_PAINTING_EFFECTS_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/contest_painting_effects.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/contest_painting_effects_b6414_applyimageeffect_pointillism.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/contest_painting_effects.o\"(.text.b6414_after_applyimageeffect_pointillism)\n"
     "    \"${C_BUILD_DIR}/contest_painting_effects_setpresetpalette_blackandwhite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/contest_painting_effects.o\"(.text.contest_painting_effects_after_setpresetpalette_blackandwhite)\n"
     "    \"${C_BUILD_DIR}/contest_painting_effects_b6411_setpresetpalette_grayscale.o\"(.text)\n"
@@ -22,8 +27,10 @@ add_custom_command(
         "${ASM_BUILD_DIR}/contest_painting_effects.o"
         "${C_BUILD_DIR}/contest_painting_effects_setpresetpalette_blackandwhite.o"
         "${C_BUILD_DIR}/contest_painting_effects_b6411_setpresetpalette_grayscale.o"
+        "${C_BUILD_DIR}/contest_painting_effects_b6414_applyimageeffect_pointillism.o"
     DEPENDS "${ASM_BUILD_DIR}/contest_painting_effects.o"
         "${C_BUILD_DIR}/contest_painting_effects_setpresetpalette_blackandwhite.o"
         "${B5791_CONTEST_PAINTING_EFFECTS_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/contest_painting_effects_b6411_setpresetpalette_grayscale.o"
+        "${C_BUILD_DIR}/contest_painting_effects_b6414_applyimageeffect_pointillism.o"
     VERBATIM)

@@ -1,3 +1,16 @@
+#if defined(B6414_TRAINER_CARD_ISCARDFLIPTASKACTIVE)
+typedef unsigned char B6414_u8;
+typedef signed char B6414_s8;
+typedef unsigned short B6414_u16;
+typedef signed short B6414_s16;
+typedef unsigned int B6414_u32;
+typedef signed int B6414_s32;
+
+#ifdef B6414_TRAINER_CARD_ISCARDFLIPTASKACTIVE
+extern void Task_DoCardFlipTask(B6414_u8);extern B6414_u8 FindTaskIdByFunc(void (*)(B6414_u8));
+B6414_u8 IsCardFlipTaskActive(void){B6414_u8 id=FindTaskIdByFunc(Task_DoCardFlipTask);if(id==0xff)return 1;return 0;}
+#endif
+#else
 #if defined(B6400_TRAINER_CARD_VERSIONTOCARDTYPE)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -36,3 +49,5 @@ void SetTrainerCardCb2(void) { SetMainCallback2(CB2_TrainerCard); }
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6414 ROM-exact matching-C slices */

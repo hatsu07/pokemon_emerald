@@ -88,6 +88,9 @@ add_agbcc_module(B6408_LINK_RFU_CLEARRECVCOMMANDS link_rfu_b6408_clearrecvcomman
 add_agbcc_module(B6411_LINK_RFU_RFU_LMAN_CHILD_LINKRECOVERYPROCESS link_rfu_b6411_rfu_lman_child_linkrecoveryprocess NO_APPEND
     SOURCE link_rfu DEFINES B6411_LINK_RFU_RFU_LMAN_CHILD_LINKRECOVERYPROCESS
     SYMBOL_SIZES "rfu_LMAN_CHILD_linkRecoveryProcess=44")
+add_agbcc_module(B6414_LINK_RFU_DEBUG_PRINTEMPTY link_rfu_b6414_debug_printempty NO_APPEND
+    SOURCE link_rfu DEFINES B6414_LINK_RFU_DEBUG_PRINTEMPTY
+    SYMBOL_SIZES "Debug_PrintEmpty=32")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -149,6 +152,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_isunionroomlistentaskactive)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6363_readu16.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6363_after_readu16)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6414_debug_printempty.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6414_after_debug_printempty)\n"
     "    \"${C_BUILD_DIR}/link_rfu_getrfusendqueuelength.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_getrfusendqueuelength)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6371_getrfurecvqueuelength.o\"(.text)\n"
@@ -190,6 +195,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6406_islinkrfutaskfinished.o"
         "${C_BUILD_DIR}/link_rfu_b6408_clearrecvcommands.o"
         "${C_BUILD_DIR}/link_rfu_b6411_rfu_lman_child_linkrecoveryprocess.o"
+        "${C_BUILD_DIR}/link_rfu_b6414_debug_printempty.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -222,4 +228,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6406_islinkrfutaskfinished.o"
         "${C_BUILD_DIR}/link_rfu_b6408_clearrecvcommands.o"
         "${C_BUILD_DIR}/link_rfu_b6411_rfu_lman_child_linkrecoveryprocess.o"
+        "${C_BUILD_DIR}/link_rfu_b6414_debug_printempty.o"
     VERBATIM)

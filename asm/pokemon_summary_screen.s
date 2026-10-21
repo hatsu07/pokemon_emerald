@@ -10070,27 +10070,7 @@ _081C4460: .4byte sMonSummaryScreen
 _081C4464: .4byte 0x000040C7
 	thumb_func_end SpriteCB_MoveSelector
 
-	thumb_func_start DestroyMoveSelectorSprites
-DestroyMoveSelectorSprites:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	movs r4, #0
-_081C4470:
-	adds r0, r5, r4
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl DestroySpriteInArray
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #9
-	bls _081C4470
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DestroyMoveSelectorSprites
+	.section .text.b6414_after_destroymoveselectorsprites, "ax", %progbits
 
 	thumb_func_start SetMainMoveSelectorColor
 SetMainMoveSelectorColor:

@@ -4590,26 +4590,7 @@ _080C426C: .4byte Task_DoCardFlipTask
 _080C4270: .4byte HblankCb_TrainerCard
 	thumb_func_end FlipTrainerCard
 
-	thumb_func_start IsCardFlipTaskActive
-IsCardFlipTaskActive:
-	push {lr}
-	ldr r0, _080C4288
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	beq _080C428C
-	movs r0, #0
-	b _080C428E
-	.align 2, 0
-_080C4288: .4byte Task_DoCardFlipTask
-_080C428C:
-	movs r0, #1
-_080C428E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsCardFlipTaskActive
+	.section .text.b6414_after_iscardfliptaskactive, "ax", %progbits
 
 	thumb_func_start Task_DoCardFlipTask
 Task_DoCardFlipTask:
