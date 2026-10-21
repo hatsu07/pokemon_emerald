@@ -1,3 +1,16 @@
+#if defined(B6397_DODRIO_BERRY_PICKING_ISGFXFUNCACTIVE)
+typedef unsigned char B6397_u8;
+typedef signed char B6397_s8;
+typedef unsigned short B6397_u16;
+typedef signed short B6397_s16;
+typedef unsigned int B6397_u32;
+typedef signed int B6397_s32;
+
+#ifdef B6397_DODRIO_BERRY_PICKING_ISGFXFUNCACTIVE
+extern B6397_u8 *sGfx;
+B6397_u8 IsGfxFuncActive(void){if(*(B6397_u32 *)(sGfx+0x3000)==1)return 0;return 1;}
+#endif
+#else
 #if defined(B6373_DODRIO_BERRY_PICKING_GETPLAYERIDBYPOS)
 typedef unsigned char B6373_u8;
 typedef signed char B6373_s8;
@@ -32,3 +45,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif
 
 #endif /* B6373 ROM-exact matching-C slices */
+
+#endif /* B6397 ROM-exact matching-C slices */

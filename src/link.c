@@ -1,3 +1,15 @@
+#if defined(B6397_LINK_LINKTESTCALCBLOCKCHECKSUM)
+typedef unsigned char B6397_u8;
+typedef signed char B6397_s8;
+typedef unsigned short B6397_u16;
+typedef signed short B6397_s16;
+typedef unsigned int B6397_u32;
+typedef signed int B6397_s32;
+
+#ifdef B6397_LINK_LINKTESTCALCBLOCKCHECKSUM
+B6397_u16 LinkTestCalcBlockChecksum(const B6397_u16 *data,B6397_u16 len){B6397_u16 sum=0;B6397_u16 i;for(i=0;i<(len>>1);i++)sum+=data[i];return sum;}
+#endif
+#else
 #if defined(B6371_LINK_RESETBLOCKSEND) || defined(B6371_LINK_RESETLINKPLAYERCOUNT)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -91,3 +103,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* B6359 ROM-exact matching-C slices */
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6397 ROM-exact matching-C slices */

@@ -2434,35 +2434,7 @@ _0800A204: .4byte sLinkWork26
 _0800A208: .4byte sLinkWork40
 	thumb_func_end CheckShouldAdvanceLinkState
 
-	thumb_func_start LinkTestCalcBlockChecksum
-LinkTestCalcBlockChecksum:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r1, r1, #0x10
-	movs r3, #0
-	movs r2, #0
-	lsrs r1, r1, #0x11
-	cmp r3, r1
-	bhs _0800A232
-_0800A21C:
-	lsls r0, r2, #1
-	adds r0, r0, r4
-	ldrh r0, [r0]
-	adds r0, r3, r0
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	adds r0, r2, #1
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	cmp r2, r1
-	blo _0800A21C
-_0800A232:
-	adds r0, r3, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end LinkTestCalcBlockChecksum
+	.section .text.b6397_after_linktestcalcblockchecksum, "ax", %progbits
 
 	thumb_func_start LinkTest_prnthexchar
 LinkTest_prnthexchar:

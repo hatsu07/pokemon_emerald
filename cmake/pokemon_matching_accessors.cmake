@@ -14,6 +14,18 @@ add_agbcc_module(B5905_POKEMON_COPYMON pokemon_copymon NO_APPEND
 add_agbcc_module(B6366_POKEMON_FACILITYCLASSTOPICINDEX pokemon_b6366_facilityclasstopicindex NO_APPEND
     SOURCE pokemon DEFINES B6366_POKEMON_FACILITYCLASSTOPICINDEX
     SYMBOL_SIZES "FacilityClassToPicIndex=16")
+add_agbcc_module(B6397_POKEMON_ENCRYPTBOXMON pokemon_b6397_encryptboxmon NO_APPEND
+    SOURCE pokemon DEFINES B6397_POKEMON_ENCRYPTBOXMON
+    SYMBOL_SIZES "EncryptBoxMon=36")
+add_agbcc_module(B6397_POKEMON_DECRYPTBOXMON pokemon_b6397_decryptboxmon NO_APPEND
+    SOURCE pokemon DEFINES B6397_POKEMON_DECRYPTBOXMON
+    SYMBOL_SIZES "DecryptBoxMon=36")
+add_agbcc_module(B6397_POKEMON_HOENNTONATIONALORDER pokemon_b6397_hoenntonationalorder NO_APPEND
+    SOURCE pokemon DEFINES B6397_POKEMON_HOENNTONATIONALORDER
+    SYMBOL_SIZES "HoennToNationalOrder=36")
+add_agbcc_module(B6397_POKEMON_GETTRAINERNAMEFROMID pokemon_b6397_gettrainernamefromid NO_APPEND
+    SOURCE pokemon DEFINES B6397_POKEMON_GETTRAINERNAMEFROMID
+    SYMBOL_SIZES "GetTrainerNameFromId=32")
 set(B5768_POKEMON_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_matching_partial.ld")
 file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -21,12 +33,20 @@ file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/pokemon_getmongender.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.pokemon_after_getmongender)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6397_encryptboxmon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6397_after_encryptboxmon)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6397_decryptboxmon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6397_after_decryptboxmon)\n"
     "    \"${C_BUILD_DIR}/pokemon_copymon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.pokemon_after_copymon)\n"
     "    \"${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.pokemon_after_getnaturefrompersonality)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6397_hoenntonationalorder.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6397_after_hoenntonationalorder)\n"
     "    \"${C_BUILD_DIR}/pokemon_b6366_facilityclasstopicindex.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6366_after_facilityclasstopicindex)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6397_gettrainernamefromid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6397_after_gettrainernamefromid)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -38,10 +58,18 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o"
         "${C_BUILD_DIR}/pokemon_copymon.o"
         "${C_BUILD_DIR}/pokemon_b6366_facilityclasstopicindex.o"
+        "${C_BUILD_DIR}/pokemon_b6397_encryptboxmon.o"
+        "${C_BUILD_DIR}/pokemon_b6397_decryptboxmon.o"
+        "${C_BUILD_DIR}/pokemon_b6397_hoenntonationalorder.o"
+        "${C_BUILD_DIR}/pokemon_b6397_gettrainernamefromid.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon.o"
         "${C_BUILD_DIR}/pokemon_getmongender.o"
         "${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o"
         "${B5768_POKEMON_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/pokemon_copymon.o"
         "${C_BUILD_DIR}/pokemon_b6366_facilityclasstopicindex.o"
+        "${C_BUILD_DIR}/pokemon_b6397_encryptboxmon.o"
+        "${C_BUILD_DIR}/pokemon_b6397_decryptboxmon.o"
+        "${C_BUILD_DIR}/pokemon_b6397_hoenntonationalorder.o"
+        "${C_BUILD_DIR}/pokemon_b6397_gettrainernamefromid.o"
     VERBATIM)

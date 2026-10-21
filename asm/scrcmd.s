@@ -321,28 +321,7 @@ ScrCmd_copylocal:
 	.section .text.scrcmd_after_bulk_080990a8, "ax", %progbits
 	.section .text.scrcmd_after_bulk_080990cc, "ax", %progbits
 	.section .text.scrcmd_after_bulk_080990f8, "ax", %progbits
-	thumb_func_start compare_012
-compare_012:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	cmp r0, r1
-	bhs _08099136
-	movs r0, #0
-	b _08099140
-_08099136:
-	cmp r0, r1
-	beq _0809913E
-	movs r0, #2
-	b _08099140
-_0809913E:
-	movs r0, #1
-_08099140:
-	pop {r1}
-	bx r1
-	thumb_func_end compare_012
+	.section .text.b6397_after_compare_012, "ax", %progbits
 
 	thumb_func_start ScrCmd_compare_local_to_local
 ScrCmd_compare_local_to_local:

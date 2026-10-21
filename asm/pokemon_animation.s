@@ -75,29 +75,7 @@ SetPosForRotation:
 	bx r0
 	thumb_func_end SetPosForRotation
 
-	thumb_func_start GetSpeciesBackAnimSet
-GetSpeciesBackAnimSet:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r1, _0817F334
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0817F338
-	movs r0, #0
-	b _0817F33E
-	.align 2, 0
-_0817F334: .4byte gSpeciesToBackAnimSet
-_0817F338:
-	subs r0, #1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-_0817F33E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetSpeciesBackAnimSet
+	.section .text.b6397_after_getspeciesbackanimset, "ax", %progbits
 
 	thumb_func_start Task_HandleMonAnimation
 Task_HandleMonAnimation:
@@ -4723,27 +4701,7 @@ _0818160C:
 _08181618: .4byte RotateUpSlamDown_1
 	thumb_func_end RotateUpSlamDown_0
 
-	thumb_func_start RotateUpSlamDown_1
-RotateUpSlamDown_1:
-	push {lr}
-	adds r1, r0, #0
-	movs r2, #0x34
-	ldrsh r0, [r1, r2]
-	cmp r0, #0x14
-	bne _08181630
-	ldr r0, _0818163C
-	str r0, [r1, #0x1c]
-	movs r0, #0
-	strh r0, [r1, #0x34]
-_08181630:
-	ldrh r0, [r1, #0x34]
-	adds r0, #1
-	strh r0, [r1, #0x34]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818163C: .4byte RotateUpSlamDown_2
-	thumb_func_end RotateUpSlamDown_1
+	.section .text.b6397_after_rotateupslamdown_1, "ax", %progbits
 
 	thumb_func_start RotateUpSlamDown_2
 RotateUpSlamDown_2:

@@ -2200,27 +2200,7 @@ _08077DE4:
 	bx r0
 	thumb_func_end SetActiveMenuOptions
 
-	thumb_func_start Trade_Memcpy
-Trade_Memcpy:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	adds r4, r1, #0
-	movs r3, #0
-	cmp r3, r2
-	bhs _08077E1A
-_08077E0C:
-	adds r0, r5, r3
-	adds r1, r4, r3
-	ldrb r1, [r1]
-	strb r1, [r0]
-	adds r3, #1
-	cmp r3, r2
-	blo _08077E0C
-_08077E1A:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	thumb_func_end Trade_Memcpy
+	.section .text.b6397_after_trade_memcpy, "ax", %progbits
 
 	thumb_func_start shedinja_maker_maybe
 shedinja_maker_maybe:

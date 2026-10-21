@@ -39,6 +39,9 @@ add_agbcc_module(B6371_LINK_RESETBLOCKSEND link_b6371_resetblocksend NO_APPEND
 add_agbcc_module(B6371_LINK_RESETLINKPLAYERCOUNT link_b6371_resetlinkplayercount NO_APPEND
     SOURCE link DEFINES B6371_LINK_RESETLINKPLAYERCOUNT
     SYMBOL_SIZES "ResetLinkPlayerCount=20")
+add_agbcc_module(B6397_LINK_LINKTESTCALCBLOCKCHECKSUM link_b6397_linktestcalcblockchecksum NO_APPEND
+    SOURCE link DEFINES B6397_LINK_LINKTESTCALCBLOCKCHECKSUM
+    SYMBOL_SIZES "LinkTestCalcBlockChecksum=48")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -54,6 +57,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6359_after_linkcb_blocksendend)\n"
     "    \"${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getberryblenderkeysendattempts)\n"
+    "    \"${C_BUILD_DIR}/link_b6397_linktestcalcblockchecksum.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6397_after_linktestcalcblockchecksum)\n"
     "    \"${C_BUILD_DIR}/link_setlinkdebugvalues.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlinkdebugvalues)\n"
     "    \"${C_BUILD_DIR}/link_getsavedplayercount.o\"(.text)\n"
@@ -105,6 +110,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6359_linkcb_blocksendend.o"
         "${C_BUILD_DIR}/link_b6371_resetblocksend.o"
         "${C_BUILD_DIR}/link_b6371_resetlinkplayercount.o"
+        "${C_BUILD_DIR}/link_b6397_linktestcalcblockchecksum.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -125,4 +131,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6359_linkcb_blocksendend.o"
         "${C_BUILD_DIR}/link_b6371_resetblocksend.o"
         "${C_BUILD_DIR}/link_b6371_resetlinkplayercount.o"
+        "${C_BUILD_DIR}/link_b6397_linktestcalcblockchecksum.o"
     VERBATIM)

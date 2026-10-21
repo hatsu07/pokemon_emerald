@@ -15,6 +15,9 @@ add_agbcc_module(B5882_DODRIO_BERRY_PICKING_FREEALLWINDOWBUFFERS_ dodrio_berry_p
 add_agbcc_module(B6373_DODRIO_BERRY_PICKING_GETPLAYERIDBYPOS dodrio_berry_picking_b6373_getplayeridbypos NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6373_DODRIO_BERRY_PICKING_GETPLAYERIDBYPOS
     SYMBOL_SIZES "GetPlayerIdByPos=20")
+add_agbcc_module(B6397_DODRIO_BERRY_PICKING_ISGFXFUNCACTIVE dodrio_berry_picking_b6397_isgfxfuncactive NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6397_DODRIO_BERRY_PICKING_ISGFXFUNCACTIVE
+    SYMBOL_SIZES "IsGfxFuncActive=36")
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -32,6 +35,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6075_dodrio_after_2)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getgfxfunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getgfxfunc)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6397_isgfxfuncactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6397_after_isgfxfuncactive)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getplayagainstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getplayagainstate)\n"
     "  }\n"
@@ -48,6 +53,7 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_getplayagainstate.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6373_getplayeridbypos.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6397_isgfxfuncactive.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -57,4 +63,5 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o"
         "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6373_getplayeridbypos.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6397_isgfxfuncactive.o"
     VERBATIM)

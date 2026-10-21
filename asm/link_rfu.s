@@ -7443,24 +7443,7 @@ _0800F298: .4byte sRfuLinkWork2
 
 	.section .text.link_rfu_after_gethostrfugamedata, "ax", %progbits
 
-	thumb_func_start IsSendingKeysToRfu
-IsSendingKeysToRfu:
-	push {lr}
-	movs r2, #0
-	ldr r0, _0800F2BC
-	ldr r1, [r0]
-	ldr r0, _0800F2C0
-	cmp r1, r0
-	bne _0800F2B4
-	movs r2, #1
-_0800F2B4:
-	adds r0, r2, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0800F2BC: .4byte sRfuLinkWork8
-_0800F2C0: .4byte SendKeysToRfu
-	thumb_func_end IsSendingKeysToRfu
+	.section .text.b6397_after_issendingkeystorfu, "ax", %progbits
 
 	thumb_func_start StartSendingKeysToRfu
 StartSendingKeysToRfu:
@@ -9093,25 +9076,7 @@ _0800FF2C: .4byte sLinkWork35
 _0800FF30: .4byte LinkLeaderReadyToExitStandby
 	thumb_func_end Rfu_LinkStandby
 
-	thumb_func_start Rfu_SetLinkStandbyCallback
-Rfu_SetLinkStandbyCallback:
-	push {lr}
-	ldr r1, _0800FF4C
-	ldr r2, [r1]
-	cmp r2, #0
-	bne _0800FF48
-	ldr r0, _0800FF50
-	str r0, [r1]
-	adds r0, r1, #0
-	adds r0, #0xfe
-	strh r2, [r0]
-_0800FF48:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800FF4C: .4byte sRfuLinkWork8
-_0800FF50: .4byte Rfu_LinkStandby
-	thumb_func_end Rfu_SetLinkStandbyCallback
+	.section .text.b6397_after_rfu_setlinkstandbycallback, "ax", %progbits
 
 	thumb_func_start IsRfuSerialNumberValid
 IsRfuSerialNumberValid:

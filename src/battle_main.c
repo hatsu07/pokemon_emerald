@@ -1,3 +1,20 @@
+#if defined(B6397_BATTLE_MAIN_SPRITECB_FAINTSLIDEANIM) || defined(B6397_BATTLE_MAIN_BATTLEINTROSKIPRECORDMONSTODEX)
+typedef unsigned char B6397_u8;
+typedef signed char B6397_s8;
+typedef unsigned short B6397_u16;
+typedef signed short B6397_s16;
+typedef unsigned int B6397_u32;
+typedef signed int B6397_s32;
+
+#ifdef B6397_BATTLE_MAIN_SPRITECB_FAINTSLIDEANIM
+extern B6397_u16 gIntroSlideFlags;
+void SpriteCB_FaintSlideAnim(B6397_u8 *p){if(!(gIntroSlideFlags&1)){*(B6397_u16 *)(p+0x24)+=*(B6397_u16 *)(p+0x30);*(B6397_u16 *)(p+0x26)+=*(B6397_u16 *)(p+0x32);}}
+#endif
+#ifdef B6397_BATTLE_MAIN_BATTLEINTROSKIPRECORDMONSTODEX
+extern B6397_u32 gBattleControllerExecFlags;extern void (*sRuntimeWork2)(void);extern void BattleIntroPrintPlayerSendsOut(void);
+void BattleIntroSkipRecordMonsToDex(void){if(gBattleControllerExecFlags==0)sRuntimeWork2=BattleIntroPrintPlayerSendsOut;}
+#endif
+#else
 #if defined(B6392_BATTLE_MAIN_HANDLEENDTURN_MONFLED) || defined(B6392_BATTLE_MAIN_HANDLEACTION_WATCHESCAREFULLY) || defined(B6392_BATTLE_MAIN_HANDLEACTION_SAFARIZONEBALLTHROW) || defined(B6392_BATTLE_MAIN_HANDLEACTION_WALLYBALLTHROW) || defined(B6392_BATTLE_MAIN_HANDLEACTION_NOTHINGISFAINTED)
 typedef unsigned char B6392_u8;
 typedef signed char B6392_s8;
@@ -60,3 +77,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6392 ROM-exact matching-C slices */
+
+#endif /* B6397 ROM-exact matching-C slices */

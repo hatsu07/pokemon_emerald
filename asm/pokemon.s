@@ -4947,51 +4947,9 @@ _08069D60: .4byte gBattlerSpriteTemplates
 _08069D64: .4byte gTrainerFrontAnimsPtrTable
 	thumb_func_end SetMultiuseSpriteTemplateToTrainerFront
 
-	thumb_func_start EncryptBoxMon
-EncryptBoxMon:
-	push {r4, lr}
-	adds r3, r0, #0
-	movs r4, #0
-	adds r2, r3, #0
-	adds r2, #0x20
-_08069D72:
-	ldr r0, [r2]
-	ldr r1, [r3]
-	eors r0, r1
-	str r0, [r2]
-	ldr r1, [r3, #4]
-	eors r0, r1
-	stm r2!, {r0}
-	adds r4, #1
-	cmp r4, #0xb
-	bls _08069D72
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end EncryptBoxMon
+	.section .text.b6397_after_encryptboxmon, "ax", %progbits
 
-	thumb_func_start DecryptBoxMon
-DecryptBoxMon:
-	push {r4, lr}
-	adds r3, r0, #0
-	movs r4, #0
-	adds r2, r3, #0
-	adds r2, #0x20
-_08069D96:
-	ldr r0, [r2]
-	ldr r1, [r3, #4]
-	eors r0, r1
-	str r0, [r2]
-	ldr r1, [r3]
-	eors r0, r1
-	stm r2!, {r0}
-	adds r4, #1
-	cmp r4, #0xb
-	bls _08069D96
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end DecryptBoxMon
+	.section .text.b6397_after_decryptboxmon, "ax", %progbits
 
 	thumb_func_start GetSubstruct
 GetSubstruct:
@@ -11351,28 +11309,7 @@ _0806CF62:
 	bx r1
 	thumb_func_end NationalToHoennOrder
 
-	thumb_func_start HoennToNationalOrder
-HoennToNationalOrder:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	cmp r1, #0
-	beq _0806CF84
-	ldr r0, _0806CF80
-	subs r1, #1
-	lsls r1, r1, #1
-	adds r1, r1, r0
-	ldrh r0, [r1]
-	b _0806CF86
-	.align 2, 0
-_0806CF80: .4byte sSpeciesToNationalPokedexNum
-_0806CF84:
-	movs r0, #0
-_0806CF86:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end HoennToNationalOrder
+	.section .text.b6397_after_hoenntonationalorder, "ax", %progbits
 
 	thumb_func_start SpeciesToHoennPokedexNum
 SpeciesToHoennPokedexNum:
@@ -15070,25 +15007,7 @@ _0806EB30: .4byte gTrainers
 _0806EB34: .4byte gTrainerClassNames
 	thumb_func_end GetTrainerClassNameFromId
 
-	thumb_func_start GetTrainerNameFromId
-GetTrainerNameFromId:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	ldr r0, _0806EB50
-	cmp r1, r0
-	bls _0806EB46
-	movs r1, #0
-_0806EB46:
-	lsls r0, r1, #5
-	ldr r1, _0806EB54
-	adds r0, r0, r1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0806EB50: .4byte 0x356
-_0806EB54: .4byte gTrainers + 4
-	thumb_func_end GetTrainerNameFromId
+	.section .text.b6397_after_gettrainernamefromid, "ax", %progbits
 
 	thumb_func_start HasTwoFramesAnimation
 HasTwoFramesAnimation:

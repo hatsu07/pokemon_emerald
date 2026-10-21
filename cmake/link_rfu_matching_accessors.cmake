@@ -64,6 +64,12 @@ add_agbcc_module(B6371_LINK_RFU_RFUSETNORMALDISCONNECTMODE link_rfu_b6371_rfuset
 add_agbcc_module(B6371_LINK_RFU_GETRFURECVQUEUELENGTH link_rfu_b6371_getrfurecvqueuelength NO_APPEND
     SOURCE link_rfu DEFINES B6371_LINK_RFU_GETRFURECVQUEUELENGTH
     SYMBOL_SIZES "GetRfuRecvQueueLength=20")
+add_agbcc_module(B6397_LINK_RFU_ISSENDINGKEYSTORFU link_rfu_b6397_issendingkeystorfu NO_APPEND
+    SOURCE link_rfu DEFINES B6397_LINK_RFU_ISSENDINGKEYSTORFU
+    SYMBOL_SIZES "IsSendingKeysToRfu=32")
+add_agbcc_module(B6397_LINK_RFU_RFU_SETLINKSTANDBYCALLBACK link_rfu_b6397_rfu_setlinkstandbycallback NO_APPEND
+    SOURCE link_rfu DEFINES B6397_LINK_RFU_RFU_SETLINKSTANDBYCALLBACK
+    SYMBOL_SIZES "Rfu_SetLinkStandbyCallback=32")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -81,10 +87,14 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_stopunionroomlinkmanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_gethostrfugamedata)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6397_issendingkeystorfu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6397_after_issendingkeystorfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_set_zero.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_set_zero)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6371_resetsenddatamanager.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_resetsenddatamanager)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6397_after_rfu_setlinkstandbycallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_getlinkplayercount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_getlinkplayercount)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
@@ -142,6 +152,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6371_startdisconnectnewchild.o"
         "${C_BUILD_DIR}/link_rfu_b6371_rfusetnormaldisconnectmode.o"
         "${C_BUILD_DIR}/link_rfu_b6371_getrfurecvqueuelength.o"
+        "${C_BUILD_DIR}/link_rfu_b6397_issendingkeystorfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -166,4 +178,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6371_startdisconnectnewchild.o"
         "${C_BUILD_DIR}/link_rfu_b6371_rfusetnormaldisconnectmode.o"
         "${C_BUILD_DIR}/link_rfu_b6371_getrfurecvqueuelength.o"
+        "${C_BUILD_DIR}/link_rfu_b6397_issendingkeystorfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o"
     VERBATIM)

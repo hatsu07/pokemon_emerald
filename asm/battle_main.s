@@ -6110,30 +6110,7 @@ _08039830: .4byte SpriteCallbackDummy_3
 	.section .text.b6074_main_after_3, "ax", %progbits
 	.align 2, 0
 
-	thumb_func_start SpriteCB_FaintSlideAnim
-SpriteCB_FaintSlideAnim:
-	push {lr}
-	adds r2, r0, #0
-	ldr r0, _08039868
-	ldrh r1, [r0]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	bne _08039864
-	ldrh r0, [r2, #0x30]
-	ldrh r1, [r2, #0x24]
-	adds r0, r0, r1
-	strh r0, [r2, #0x24]
-	ldrh r0, [r2, #0x32]
-	ldrh r1, [r2, #0x26]
-	adds r0, r0, r1
-	strh r0, [r2, #0x26]
-_08039864:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08039868: .4byte gIntroSlideFlags
-	thumb_func_end SpriteCB_FaintSlideAnim
+	.section .text.b6397_after_spritecb_faintslideanim, "ax", %progbits
 
 	thumb_func_start DoBounceEffect
 DoBounceEffect:
@@ -9087,24 +9064,7 @@ _0803AFE8: .4byte sRuntimeWork2
 _0803AFEC: .4byte BattleIntroPrintPlayerSendsOut
 	thumb_func_end BattleIntroRecordMonsToDex
 
-	thumb_func_start BattleIntroSkipRecordMonsToDex
-BattleIntroSkipRecordMonsToDex:
-	push {lr}
-	ldr r0, _0803B004
-	ldr r0, [r0]
-	cmp r0, #0
-	bne _0803B000
-	ldr r1, _0803B008
-	ldr r0, _0803B00C
-	str r0, [r1]
-_0803B000:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0803B004: .4byte gBattleControllerExecFlags
-_0803B008: .4byte sRuntimeWork2
-_0803B00C: .4byte BattleIntroPrintPlayerSendsOut
-	thumb_func_end BattleIntroSkipRecordMonsToDex
+	.section .text.b6397_after_battleintroskiprecordmonstodex, "ax", %progbits
 
 	thumb_func_start BattleIntroPrintPlayerSendsOut
 BattleIntroPrintPlayerSendsOut:

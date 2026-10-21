@@ -148,30 +148,7 @@ _08195B3A:
 	bx r1
 	thumb_func_end MapAllowsMatchCall
 
-	thumb_func_start UpdateMatchCallStepCounter
-UpdateMatchCallStepCounter:
-	push {lr}
-	ldr r1, _08195B58
-	ldrb r0, [r1, #6]
-	adds r0, #1
-	strb r0, [r1, #6]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #9
-	bhi _08195B5C
-	movs r0, #0
-	b _08195B62
-	.align 2, 0
-_08195B58: .4byte sMatchCallState
-_08195B5C:
-	movs r0, #0
-	strb r0, [r1, #6]
-	movs r0, #1
-_08195B62:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end UpdateMatchCallStepCounter
+	.section .text.b6397_after_updatematchcallstepcounter, "ax", %progbits
 
 	thumb_func_start SelectMatchCallTrainer
 SelectMatchCallTrainer:

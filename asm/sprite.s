@@ -1174,24 +1174,7 @@ _08006F1C:
 _08006F38: .4byte gOamMatrices
 	thumb_func_end ResetOamMatrices
 
-	thumb_func_start SetOamMatrix
-SetOamMatrix:
-	push {r4, r5, lr}
-	ldr r5, [sp, #0xc]
-	lsls r0, r0, #0x18
-	ldr r4, _08006F58
-	lsrs r0, r0, #0x15
-	adds r0, r0, r4
-	strh r1, [r0]
-	strh r2, [r0, #2]
-	strh r3, [r0, #4]
-	strh r5, [r0, #6]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08006F58: .4byte gOamMatrices
-	thumb_func_end SetOamMatrix
+	.section .text.b6397_after_setoammatrix, "ax", %progbits
 
 	thumb_func_start ResetSprite
 ResetSprite:

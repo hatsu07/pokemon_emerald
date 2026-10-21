@@ -14,6 +14,9 @@ add_agbcc_module(B5901_TRADE_LOADTRADEANIMGFX trade_loadtradeanimgfx NO_APPEND
     SYMBOL_SIZES
         "LoadTradeAnimGfx=12"
 )
+add_agbcc_module(B6397_TRADE_TRADE_MEMCPY trade_b6397_trade_memcpy NO_APPEND
+    SOURCE trade DEFINES B6397_TRADE_TRADE_MEMCPY
+    SYMBOL_SIZES "Trade_Memcpy=32")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -21,6 +24,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/trade_settradelinkstandbycallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_settradelinkstandbycallback)\n"
+    "    \"${C_BUILD_DIR}/trade_b6397_trade_memcpy.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6397_after_trade_memcpy)\n"
     "    \"${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
     "    \"${C_BUILD_DIR}/trade_loadtradeanimgfx.o\"(.text)\n"
@@ -35,9 +40,11 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
         "${C_BUILD_DIR}/trade_loadtradeanimgfx.o"
+        "${C_BUILD_DIR}/trade_b6397_trade_memcpy.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
         "${C_BUILD_DIR}/trade_loadtradeanimgfx.o"
         "${B5774_TRADE_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/trade_b6397_trade_memcpy.o"
     VERBATIM)

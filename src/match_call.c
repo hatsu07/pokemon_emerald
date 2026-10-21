@@ -1,3 +1,16 @@
+#if defined(B6397_MATCH_CALL_UPDATEMATCHCALLSTEPCOUNTER)
+typedef unsigned char B6397_u8;
+typedef signed char B6397_s8;
+typedef unsigned short B6397_u16;
+typedef signed short B6397_s16;
+typedef unsigned int B6397_u32;
+typedef signed int B6397_s32;
+
+#ifdef B6397_MATCH_CALL_UPDATEMATCHCALLSTEPCOUNTER
+extern B6397_u8 sMatchCallState[];
+B6397_u8 UpdateMatchCallStepCounter(void){B6397_u8 x=++sMatchCallState[6];if(x>9){sMatchCallState[6]=0;return 1;}return 0;}
+#endif
+#else
 #if defined(B6386_MATCH_CALL_GETCURRENTTOTALMINUTES)
 typedef unsigned char B6386_u8;
 typedef signed char B6386_s8;
@@ -42,3 +55,5 @@ void MatchCall_DrawTextBoxBorder(unsigned int windowId, unsigned int tileStart, 
 #endif
 
 #endif /* B6386 ROM-exact matching-C slices */
+
+#endif /* B6397 ROM-exact matching-C slices */

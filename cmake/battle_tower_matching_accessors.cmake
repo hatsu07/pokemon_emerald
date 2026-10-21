@@ -10,6 +10,15 @@ add_agbcc_module(B5771_BATTLE_TOWER_GETEREADERTRAINERFRONTSPRITEID battle_tower_
     SOURCE battle_tower DEFINES B5771_BATTLE_TOWER_GETEREADERTRAINERFRONTSPRITEID)
 add_agbcc_module(B5771_BATTLE_TOWER_GETEREADERTRAINERCLASSID battle_tower_getereadertrainerclassid NO_APPEND
     SOURCE battle_tower DEFINES B5771_BATTLE_TOWER_GETEREADERTRAINERCLASSID)
+add_agbcc_module(B6397_BATTLE_TOWER_CALCEMERALDBATTLETOWERCHECKSUM battle_tower_b6397_calcemeraldbattletowerchecksum NO_APPEND
+    SOURCE battle_tower DEFINES B6397_BATTLE_TOWER_CALCEMERALDBATTLETOWERCHECKSUM
+    SYMBOL_SIZES "CalcEmeraldBattleTowerChecksum=36")
+add_agbcc_module(B6397_BATTLE_TOWER_CALCRUBYBATTLETOWERCHECKSUM battle_tower_b6397_calcrubybattletowerchecksum NO_APPEND
+    SOURCE battle_tower DEFINES B6397_BATTLE_TOWER_CALCRUBYBATTLETOWERCHECKSUM
+    SYMBOL_SIZES "CalcRubyBattleTowerChecksum=36")
+add_agbcc_module(B6397_BATTLE_TOWER_SETEREADERTRAINERCHECKSUM battle_tower_b6397_setereadertrainerchecksum NO_APPEND
+    SOURCE battle_tower DEFINES B6397_BATTLE_TOWER_SETEREADERTRAINERCHECKSUM
+    SYMBOL_SIZES "SetEReaderTrainerChecksum=36")
 set(B5771_BATTLE_TOWER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_tower_matching_partial.ld")
 file(WRITE "${B5771_BATTLE_TOWER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -21,10 +30,16 @@ file(WRITE "${B5771_BATTLE_TOWER_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_tower.o\"(.text.b6066_tower_after_noops)\n"
     "    \"${C_BUILD_DIR}/battle_tower_setmultipartnergfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_tower.o\"(.text.battle_tower_after_setmultipartnergfx)\n"
+    "    \"${C_BUILD_DIR}/battle_tower_b6397_calcemeraldbattletowerchecksum.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_tower.o\"(.text.b6397_after_calcemeraldbattletowerchecksum)\n"
+    "    \"${C_BUILD_DIR}/battle_tower_b6397_calcrubybattletowerchecksum.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_tower.o\"(.text.b6397_after_calcrubybattletowerchecksum)\n"
     "    \"${C_BUILD_DIR}/battle_tower_getereadertrainerfrontspriteid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_tower.o\"(.text.battle_tower_after_getereadertrainerfrontspriteid)\n"
     "    \"${C_BUILD_DIR}/battle_tower_getereadertrainerclassid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_tower.o\"(.text.battle_tower_after_getereadertrainerclassid)\n"
+    "    \"${C_BUILD_DIR}/battle_tower_b6397_setereadertrainerchecksum.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_tower.o\"(.text.b6397_after_setereadertrainerchecksum)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -37,6 +52,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_tower_setmultipartnergfx.o"
         "${C_BUILD_DIR}/battle_tower_getereadertrainerfrontspriteid.o"
         "${C_BUILD_DIR}/battle_tower_getereadertrainerclassid.o"
+        "${C_BUILD_DIR}/battle_tower_b6397_calcemeraldbattletowerchecksum.o"
+        "${C_BUILD_DIR}/battle_tower_b6397_calcrubybattletowerchecksum.o"
+        "${C_BUILD_DIR}/battle_tower_b6397_setereadertrainerchecksum.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_tower.o"
         "${C_BUILD_DIR}/battle_tower_noops_b6066.o"
         "${C_BUILD_DIR}/battle_tower_setereadertrainergfxid.o"
@@ -44,4 +62,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_tower_getereadertrainerfrontspriteid.o"
         "${C_BUILD_DIR}/battle_tower_getereadertrainerclassid.o"
         "${B5771_BATTLE_TOWER_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/battle_tower_b6397_calcemeraldbattletowerchecksum.o"
+        "${C_BUILD_DIR}/battle_tower_b6397_calcrubybattletowerchecksum.o"
+        "${C_BUILD_DIR}/battle_tower_b6397_setereadertrainerchecksum.o"
     VERBATIM)

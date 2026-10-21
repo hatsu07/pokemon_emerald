@@ -1,3 +1,21 @@
+#if defined(B6397_BATTLE_TOWER_CALCEMERALDBATTLETOWERCHECKSUM) || defined(B6397_BATTLE_TOWER_CALCRUBYBATTLETOWERCHECKSUM) || defined(B6397_BATTLE_TOWER_SETEREADERTRAINERCHECKSUM)
+typedef unsigned char B6397_u8;
+typedef signed char B6397_s8;
+typedef unsigned short B6397_u16;
+typedef signed short B6397_s16;
+typedef unsigned int B6397_u32;
+typedef signed int B6397_s32;
+
+#ifdef B6397_BATTLE_TOWER_CALCEMERALDBATTLETOWERCHECKSUM
+void CalcEmeraldBattleTowerChecksum(B6397_u8 *data){B6397_u32 i;volatile B6397_u32 *sum=(volatile B6397_u32 *)(data+232);*sum=0;for(i=0;i<58;i++)*sum+=((B6397_u32 *)data)[i];}
+#endif
+#ifdef B6397_BATTLE_TOWER_CALCRUBYBATTLETOWERCHECKSUM
+void CalcRubyBattleTowerChecksum(B6397_u8 *data){B6397_u32 i;volatile B6397_u32 *sum=(volatile B6397_u32 *)(data+160);*sum=0;for(i=0;i<40;i++)*sum+=((B6397_u32 *)data)[i];}
+#endif
+#ifdef B6397_BATTLE_TOWER_SETEREADERTRAINERCHECKSUM
+void SetEReaderTrainerChecksum(B6397_u8 *data){B6397_u32 i;volatile B6397_u32 *sum=(volatile B6397_u32 *)(data+184);*sum=0;for(i=0;i<46;i++)*sum+=((B6397_u32 *)data)[i];}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner battle_tower. */
 #if defined(B5771_BATTLE_TOWER_SETEREADERTRAINERGFXID) || defined(B5771_BATTLE_TOWER_SETMULTIPARTNERGFX) || defined(B5771_BATTLE_TOWER_GETEREADERTRAINERFRONTSPRITEID) || defined(B5771_BATTLE_TOWER_GETEREADERTRAINERCLASSID)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -18,3 +36,5 @@ extern u8 * gSaveBlock2Ptr;
 u8 GetEreaderTrainerClassId(void) { return gFacilityClassToTrainerClass[gSaveBlock2Ptr[0xBED]]; }
 #endif
 #endif
+
+#endif /* B6397 ROM-exact matching-C slices */

@@ -5916,51 +5916,9 @@ _08164E34: .4byte 0x0000064C
 _08164E38: .4byte 0x734
 	thumb_func_end ValidateBattleTowerRecordChecksums
 
-	thumb_func_start CalcEmeraldBattleTowerChecksum
-CalcEmeraldBattleTowerChecksum:
-	push {r4, lr}
-	adds r2, r0, #0
-	adds r2, #0xe8
-	movs r1, #0
-	str r1, [r2]
-	movs r3, #0
-	adds r4, r0, #0
-_08164E4A:
-	ldr r0, [r2]
-	ldm r4!, {r1}
-	adds r0, r0, r1
-	str r0, [r2]
-	adds r3, #1
-	cmp r3, #0x39
-	bls _08164E4A
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CalcEmeraldBattleTowerChecksum
+	.section .text.b6397_after_calcemeraldbattletowerchecksum, "ax", %progbits
 
-	thumb_func_start CalcRubyBattleTowerChecksum
-CalcRubyBattleTowerChecksum:
-	push {r4, lr}
-	adds r2, r0, #0
-	adds r2, #0xa0
-	movs r1, #0
-	str r1, [r2]
-	movs r3, #0
-	adds r4, r0, #0
-_08164E6E:
-	ldr r0, [r2]
-	ldm r4!, {r1}
-	adds r0, r0, r1
-	str r0, [r2]
-	adds r3, #1
-	cmp r3, #0x27
-	bls _08164E6E
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CalcRubyBattleTowerChecksum
+	.section .text.b6397_after_calcrubybattletowerchecksum, "ax", %progbits
 
 	thumb_func_start ClearBattleTowerRecord
 ClearBattleTowerRecord:
@@ -6347,28 +6305,7 @@ _0816519C: .4byte 0x00000BEC
 _081651A0: .4byte gSpecialVar_Result
 	thumb_func_end ValidateEReaderTrainer
 
-	thumb_func_start SetEReaderTrainerChecksum
-SetEReaderTrainerChecksum:
-	push {r4, lr}
-	adds r2, r0, #0
-	adds r2, #0xb8
-	movs r1, #0
-	str r1, [r2]
-	movs r3, #0
-	adds r4, r0, #0
-_081651B2:
-	ldr r0, [r2]
-	ldm r4!, {r1}
-	adds r0, r0, r1
-	str r0, [r2]
-	adds r3, #1
-	cmp r3, #0x2d
-	bls _081651B2
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetEReaderTrainerChecksum
+	.section .text.b6397_after_setereadertrainerchecksum, "ax", %progbits
 
 	thumb_func_start ClearEReaderTrainer
 ClearEReaderTrainer:

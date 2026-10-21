@@ -1,3 +1,26 @@
+#if defined(B6397_POKEMON_ENCRYPTBOXMON) || defined(B6397_POKEMON_DECRYPTBOXMON) || defined(B6397_POKEMON_HOENNTONATIONALORDER) || defined(B6397_POKEMON_GETTRAINERNAMEFROMID)
+typedef unsigned char B6397_u8;
+typedef signed char B6397_s8;
+typedef unsigned short B6397_u16;
+typedef signed short B6397_s16;
+typedef unsigned int B6397_u32;
+typedef signed int B6397_s32;
+
+#ifdef B6397_POKEMON_ENCRYPTBOXMON
+void EncryptBoxMon(B6397_u8 *data){B6397_u32 i;B6397_u32 *key=(B6397_u32 *)data;volatile B6397_u32 *p=(volatile B6397_u32 *)(data+0x20);for(i=0;i<12;i++){B6397_u32 a=p[i]^key[0];p[i]=a;p[i]=a^key[1];}}
+#endif
+#ifdef B6397_POKEMON_DECRYPTBOXMON
+void DecryptBoxMon(B6397_u8 *data){B6397_u32 i;B6397_u32 *key=(B6397_u32 *)data;volatile B6397_u32 *p=(volatile B6397_u32 *)(data+0x20);for(i=0;i<12;i++){B6397_u32 a=p[i]^key[1];p[i]=a;p[i]=a^key[0];}}
+#endif
+#ifdef B6397_POKEMON_HOENNTONATIONALORDER
+extern B6397_u16 sSpeciesToNationalPokedexNum[];
+B6397_u16 HoennToNationalOrder(B6397_u16 id){if(id==0)return 0;return sSpeciesToNationalPokedexNum[id-1];}
+#endif
+#ifdef B6397_POKEMON_GETTRAINERNAMEFROMID
+extern B6397_u8 gTrainers[];
+const B6397_u8 * GetTrainerNameFromId(B6397_u16 id){if(id>0x356)id=0;return gTrainers+4+32*id;}
+#endif
+#else
 #if defined(B6366_POKEMON_FACILITYCLASSTOPICINDEX)
 typedef unsigned char B6366_u8;
 typedef signed char B6366_s8;
@@ -33,3 +56,5 @@ void CopyMon(void *dest, void *src, u32 size) { CopyMonMemcpy(dest, src, size); 
 #endif
 
 #endif /* B6366 ROM-exact matching-C slices */
+
+#endif /* B6397 ROM-exact matching-C slices */

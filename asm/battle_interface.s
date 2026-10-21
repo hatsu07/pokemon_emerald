@@ -917,24 +917,7 @@ SetHealthboxSpriteVisible:
 _08072430: .4byte gSprites
 	thumb_func_end SetHealthboxSpriteVisible
 
-	thumb_func_start UpdateSpritePos
-UpdateSpritePos:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r4, _08072450
-	lsls r3, r0, #4
-	adds r3, r3, r0
-	lsls r3, r3, #2
-	adds r3, r3, r4
-	strh r1, [r3, #0x20]
-	strh r2, [r3, #0x22]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08072450: .4byte gSprites
-	thumb_func_end UpdateSpritePos
+	.section .text.b6397_after_updatespritepos, "ax", %progbits
 
 	thumb_func_start DestoryHealthboxSprite
 DestoryHealthboxSprite:

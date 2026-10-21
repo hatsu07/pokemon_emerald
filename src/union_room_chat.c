@@ -1,3 +1,16 @@
+#if defined(B6397_UNION_ROOM_CHAT_GETBUFFERSELECTIONREGION)
+typedef unsigned char B6397_u8;
+typedef signed char B6397_s8;
+typedef unsigned short B6397_u16;
+typedef signed short B6397_s16;
+typedef unsigned int B6397_u32;
+typedef signed int B6397_s32;
+
+#ifdef B6397_UNION_ROOM_CHAT_GETBUFFERSELECTIONREGION
+extern B6397_u8 *sWork;
+void GetBufferSelectionRegion(B6397_u32 *pos,B6397_u32 *len){int end=sWork[21];int begin=sWork[20];int n=end-begin;if(n<0){n=-n;*pos=end;}else *pos=begin;*len=n;}
+#endif
+#else
 #if defined(B6375_UNION_ROOM_CHAT_GETDISPLAYSUBTASKSTATUS)
 typedef unsigned char B6375_u8;
 typedef signed char B6375_s8;
@@ -98,3 +111,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6375 ROM-exact matching-C slices */
+
+#endif /* B6397 ROM-exact matching-C slices */

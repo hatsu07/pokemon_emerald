@@ -1,3 +1,15 @@
+#if defined(B6397_MENU_SETWINDOWTEMPLATEFIELDS)
+typedef unsigned char B6397_u8;
+typedef signed char B6397_s8;
+typedef unsigned short B6397_u16;
+typedef signed short B6397_s16;
+typedef unsigned int B6397_u32;
+typedef signed int B6397_s32;
+
+#ifdef B6397_MENU_SETWINDOWTEMPLATEFIELDS
+void SetWindowTemplateFields(B6397_u8 *dst,B6397_u8 a,B6397_u8 b,B6397_u8 c,B6397_u8 d,B6397_u8 e,B6397_u8 f,B6397_u16 g){dst[0]=a;dst[1]=b;dst[2]=c;dst[3]=d;dst[4]=e;dst[5]=f;*(B6397_u16 *)(dst+6)=g;}
+#endif
+#else
 #if defined(B6371_MENU_SCHEDULEBGCOPYTILEMAPTOVRAM)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -70,3 +82,5 @@ void FreeAllOverworldWindowBuffers(void) { FreeAllWindowBuffers(); }
 #endif /* B6366 ROM-exact matching-C slices */
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6397 ROM-exact matching-C slices */

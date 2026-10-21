@@ -2461,31 +2461,7 @@ GetLengthOfMessageEntry:
 	.align 2, 0
 	thumb_func_end GetLengthOfMessageEntry
 
-	thumb_func_start GetBufferSelectionRegion
-GetBufferSelectionRegion:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r0, _0801EF04
-	ldr r0, [r0]
-	ldrb r3, [r0, #0x15]
-	ldrb r2, [r0, #0x14]
-	subs r0, r3, r2
-	cmp r0, #0
-	bge _0801EF08
-	rsbs r0, r0, #0
-	str r3, [r4]
-	b _0801EF0A
-	.align 2, 0
-_0801EF04: .4byte sWork
-_0801EF08:
-	str r2, [r4]
-_0801EF0A:
-	str r0, [r1]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end GetBufferSelectionRegion
+	.section .text.b6397_after_getbufferselectionregion, "ax", %progbits
 
 	thumb_func_start GetLimitedMessageStartPtr
 GetLimitedMessageStartPtr:

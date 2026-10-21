@@ -13,11 +13,16 @@ add_agbcc_module(B6371_SPRITE_ANIMCMD_END sprite_b6371_animcmd_end NO_APPEND
 add_agbcc_module(B6386_SPRITE_AFFINEANIMSTATERESTARTANIM sprite_b6386_affineanimstaterestartanim NO_APPEND
     SOURCE sprite DEFINES B6386_SPRITE_AFFINEANIMSTATERESTARTANIM
     SYMBOL_SIZES "AffineAnimStateRestartAnim=28")
+add_agbcc_module(B6397_SPRITE_SETOAMMATRIX sprite_b6397_setoammatrix NO_APPEND
+    SOURCE sprite DEFINES B6397_SPRITE_SETOAMMATRIX
+    SYMBOL_SIZES "SetOamMatrix=32")
 set(B5764_SPRITE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/sprite_matching_partial.ld")
 file(WRITE "${B5764_SPRITE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/sprite.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/sprite_b6397_setoammatrix.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.b6397_after_setoammatrix)\n"
     "    \"${C_BUILD_DIR}/sprite_b6371_animcmd_end.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.b6371_after_animcmd_end)\n"
     "    \"${C_BUILD_DIR}/sprite_b6366_setspritematrixanchor.o\"(.text)\n"
@@ -40,6 +45,7 @@ add_custom_command(
         "${C_BUILD_DIR}/sprite_b6366_setspritematrixanchor.o"
         "${C_BUILD_DIR}/sprite_b6371_animcmd_end.o"
         "${C_BUILD_DIR}/sprite_b6386_affineanimstaterestartanim.o"
+        "${C_BUILD_DIR}/sprite_b6397_setoammatrix.o"
     DEPENDS "${ASM_BUILD_DIR}/sprite.o"
         "${C_BUILD_DIR}/sprite_getspritepalettetagbypalettenum.o"
         "${B5764_SPRITE_PARTIAL_SCRIPT}"
@@ -47,4 +53,5 @@ add_custom_command(
         "${C_BUILD_DIR}/sprite_b6366_setspritematrixanchor.o"
         "${C_BUILD_DIR}/sprite_b6371_animcmd_end.o"
         "${C_BUILD_DIR}/sprite_b6386_affineanimstaterestartanim.o"
+        "${C_BUILD_DIR}/sprite_b6397_setoammatrix.o"
     VERBATIM)

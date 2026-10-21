@@ -12027,28 +12027,7 @@ _0802A44C: .4byte 0x3028
 
 	.section .text.dodrio_berry_picking_after_getgfxfunc, "ax", %progbits
 
-	thumb_func_start IsGfxFuncActive
-IsGfxFuncActive:
-	push {lr}
-	ldr r0, _0802A47C
-	ldr r0, [r0]
-	movs r1, #0xc0
-	lsls r1, r1, #6
-	adds r0, r0, r1
-	ldr r0, [r0]
-	cmp r0, #1
-	beq _0802A480
-	movs r0, #1
-	b _0802A482
-	.align 2, 0
-_0802A47C: .4byte sGfx
-_0802A480:
-	movs r0, #0
-_0802A482:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsGfxFuncActive
+	.section .text.b6397_after_isgfxfuncactive, "ax", %progbits
 
 
 	.section .text.dodrio_berry_picking_after_getplayagainstate, "ax", %progbits

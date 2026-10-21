@@ -3762,31 +3762,7 @@ PrintMenuActionTextsAtTopById:
 	bx r0
 	thumb_func_end PrintMenuActionTextsAtTopById
 
-	thumb_func_start SetWindowTemplateFields
-SetWindowTemplateFields:
-	push {r4, r5, r6, r7, lr}
-	mov r7, r8
-	push {r7}
-	ldr r4, [sp, #0x18]
-	ldr r5, [sp, #0x1c]
-	ldr r6, [sp, #0x20]
-	ldr r7, [sp, #0x24]
-	mov r8, r7
-	strb r1, [r0]
-	strb r2, [r0, #1]
-	strb r3, [r0, #2]
-	strb r4, [r0, #3]
-	strb r5, [r0, #4]
-	strb r6, [r0, #5]
-	mov r1, r8
-	strh r1, [r0, #6]
-	pop {r3}
-	mov r8, r3
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetWindowTemplateFields
+	.section .text.b6397_after_setwindowtemplatefields, "ax", %progbits
 
 	thumb_func_start CreateWindowTemplate
 CreateWindowTemplate:

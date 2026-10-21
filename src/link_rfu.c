@@ -1,3 +1,20 @@
+#if defined(B6397_LINK_RFU_ISSENDINGKEYSTORFU) || defined(B6397_LINK_RFU_RFU_SETLINKSTANDBYCALLBACK)
+typedef unsigned char B6397_u8;
+typedef signed char B6397_s8;
+typedef unsigned short B6397_u16;
+typedef signed short B6397_s16;
+typedef unsigned int B6397_u32;
+typedef signed int B6397_s32;
+
+#ifdef B6397_LINK_RFU_ISSENDINGKEYSTORFU
+extern void (*sRfuLinkWork8)(void);extern void SendKeysToRfu(void);
+B6397_u8 IsSendingKeysToRfu(void){return sRfuLinkWork8==SendKeysToRfu;}
+#endif
+#ifdef B6397_LINK_RFU_RFU_SETLINKSTANDBYCALLBACK
+extern B6397_u8 sRfuLinkWork8[];extern void Rfu_LinkStandby(void);
+void Rfu_SetLinkStandbyCallback(void){if(*(B6397_u32 *)sRfuLinkWork8==0){*(void (**)(void))sRfuLinkWork8=Rfu_LinkStandby;*(B6397_u16 *)(sRfuLinkWork8+0xfe)=0;}}
+#endif
+#else
 #if defined(B6371_LINK_RFU_RESETSENDDATAMANAGER) || defined(B6371_LINK_RFU_STARTDISCONNECTNEWCHILD) || defined(B6371_LINK_RFU_RFUSETNORMALDISCONNECTMODE) || defined(B6371_LINK_RFU_GETRFURECVQUEUELENGTH)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -153,3 +170,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6368 ROM-exact matching-C slices */
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6397 ROM-exact matching-C slices */

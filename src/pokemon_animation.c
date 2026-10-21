@@ -1,3 +1,20 @@
+#if defined(B6397_POKEMON_ANIMATION_GETSPECIESBACKANIMSET) || defined(B6397_POKEMON_ANIMATION_ROTATEUPSLAMDOWN_1)
+typedef unsigned char B6397_u8;
+typedef signed char B6397_s8;
+typedef unsigned short B6397_u16;
+typedef signed short B6397_s16;
+typedef unsigned int B6397_u32;
+typedef signed int B6397_s32;
+
+#ifdef B6397_POKEMON_ANIMATION_GETSPECIESBACKANIMSET
+extern B6397_u8 gSpeciesToBackAnimSet[];
+B6397_u8 GetSpeciesBackAnimSet(B6397_u16 id){B6397_u8 n=gSpeciesToBackAnimSet[id];if(n!=0)return (B6397_u8)(n-1);return 0;}
+#endif
+#ifdef B6397_POKEMON_ANIMATION_ROTATEUPSLAMDOWN_1
+extern void RotateUpSlamDown_2(void *);
+void RotateUpSlamDown_1(B6397_u8 *p){if(*(B6397_s16 *)(p+0x34)==20){*(void (**)(void *))(p+0x1c)=RotateUpSlamDown_2;*(B6397_u16 *)(p+0x34)=0;}(*(B6397_u16 *)(p+0x34))++;}
+#endif
+#else
 #if defined(B6386_POKEMON_ANIMATION_STARTMONSUMMARYANIMATION)
 typedef unsigned char B6386_u8;
 typedef signed char B6386_s8;
@@ -21,3 +38,5 @@ void SetSpriteCB_MonAnimDummy(void * obj) { *(u32 *)((u8 *)obj+0x1c)=(u32)MonAni
 #endif
 
 #endif /* B6386 ROM-exact matching-C slices */
+
+#endif /* B6397 ROM-exact matching-C slices */
