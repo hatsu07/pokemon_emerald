@@ -11920,46 +11920,9 @@ _081B5C0C: .4byte sSpriteTemplate_MenuPokeball
 _081B5C10: .4byte gSprites
 	thumb_func_end CreatePokeballButtonSprite
 
-	thumb_func_start CreateSmallPokeballButtonSprite
-CreateSmallPokeballButtonSprite:
-	push {lr}
-	adds r3, r0, #0
-	adds r2, r1, #0
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	ldr r0, _081B5C34
-	adds r1, r3, #0
-	movs r3, #8
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081B5C34: .4byte sSpriteTemplate_MenuPokeballSmall
-	thumb_func_end CreateSmallPokeballButtonSprite
+	.section .text.b6403_after_createsmallpokeballbuttonsprite, "ax", %progbits
 
-	thumb_func_start PartyMenuStartSpriteAnim
-PartyMenuStartSpriteAnim:
-	push {lr}
-	adds r2, r0, #0
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	lsls r0, r2, #4
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	ldr r2, _081B5C58
-	adds r0, r0, r2
-	bl StartSpriteAnim
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B5C58: .4byte gSprites
-	thumb_func_end PartyMenuStartSpriteAnim
+	.section .text.b6403_after_partymenustartspriteanim, "ax", %progbits
 
 	thumb_func_start SpriteCB_BounceConfirmCancelButton
 SpriteCB_BounceConfirmCancelButton:

@@ -7567,25 +7567,7 @@ _08028076:
 	bx r1
 	thumb_func_end RecvPacket_PickState
 
-	thumb_func_start SendPacket_ReadyToEnd
-SendPacket_ReadyToEnd:
-	push {lr}
-	sub sp, #8
-	ldr r2, _0802809C
-	ldr r1, [sp]
-	ands r1, r2
-	movs r2, #4
-	orrs r1, r2
-	str r1, [sp]
-	str r0, [sp, #4]
-	mov r0, sp
-	bl Rfu_SendPacket
-	add sp, #8
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802809C: .4byte 0xFFFFFF00
-	thumb_func_end SendPacket_ReadyToEnd
+	.section .text.b6403_after_sendpacket_readytoend, "ax", %progbits
 
 	thumb_func_start RecvPacket_ReadyToEnd
 RecvPacket_ReadyToEnd:

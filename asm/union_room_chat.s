@@ -2150,28 +2150,7 @@ GetRegisteredTextByRow:
 _0801EC90: .4byte sWork
 	thumb_func_end GetRegisteredTextByRow
 
-	thumb_func_start GetEndOfMessagePtr
-GetEndOfMessagePtr:
-	push {lr}
-	ldr r0, _0801ECB4
-	ldr r0, [r0]
-	adds r1, r0, #0
-	adds r1, #0x1a
-	ldrb r0, [r0, #0x1a]
-	cmp r0, #0xff
-	beq _0801ECAC
-_0801ECA4:
-	adds r1, #1
-	ldrb r0, [r1]
-	cmp r0, #0xff
-	bne _0801ECA4
-_0801ECAC:
-	adds r0, r1, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0801ECB4: .4byte sWork
-	thumb_func_end GetEndOfMessagePtr
+	.section .text.b6403_after_getendofmessageptr, "ax", %progbits
 
 	thumb_func_start GetLastCharOfMessagePtr
 GetLastCharOfMessagePtr:

@@ -3152,25 +3152,7 @@ _SetLinkData:
 	.align 2, 0
 	thumb_func_end _SetLinkData
 
-	thumb_func_start SetLinkData
-SetLinkData:
-	push {lr}
-	adds r3, r0, #0
-	adds r2, r1, #0
-	lsls r3, r3, #0x10
-	lsrs r3, r3, #0x10
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	ldr r0, _08078614
-	ldr r0, [r0]
-	adds r0, #0x80
-	adds r1, r3, #0
-	bl _SetLinkData
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08078614: .4byte sTradeMenu
-	thumb_func_end SetLinkData
+	.section .text.b6403_after_setlinkdata, "ax", %progbits
 
 	thumb_func_start CB1_UpdateLink
 CB1_UpdateLink:

@@ -1,3 +1,16 @@
+#if defined(B6403_APPRENTICE_CALLAPPRENTICEFUNCTION)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_APPRENTICE_CALLAPPRENTICEFUNCTION
+extern void (*sApprenticeFunctions[])(void);extern B6403_u16 gSpecialVar_0x8004;
+void CallApprenticeFunction(void){sApprenticeFunctions[gSpecialVar_0x8004]();}
+#endif
+#else
 #if defined(B6371_APPRENTICE_APPRENTICEGETSHOULDCHECKGONE) || defined(B6371_APPRENTICE_APPRENTICEGETSHOULDLEAVE)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -30,3 +43,5 @@ void Apprentice_EnableBothScriptContexts(void) { EnableBothScriptContexts(); }
 #endif
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

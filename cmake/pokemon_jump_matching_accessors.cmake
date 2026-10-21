@@ -32,6 +32,9 @@ add_agbcc_module(B6389_POKEMON_JUMP_GETMONINFOBYMULTIPLAYERID pokemon_jump_b6389
 add_agbcc_module(B6400_POKEMON_JUMP_ADDJUMPSCORE pokemon_jump_b6400_addjumpscore NO_APPEND
     SOURCE pokemon_jump DEFINES B6400_POKEMON_JUMP_ADDJUMPSCORE
     SYMBOL_SIZES "AddJumpScore=40")
+add_agbcc_module(B6403_POKEMON_JUMP_SENDPACKET_MONINFO pokemon_jump_b6403_sendpacket_moninfo NO_APPEND
+    SOURCE pokemon_jump DEFINES B6403_POKEMON_JUMP_SENDPACKET_MONINFO
+    SYMBOL_SIZES "SendPacket_MonInfo=36")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -59,6 +62,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6389_after_getmoninfobymultiplayerid)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_initpokejumpgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_initpokejumpgfx)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6403_after_sendpacket_moninfo)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_getpokejumprecords.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.pokemon_jump_after_getpokejumprecords)\n"
     "  }\n"
@@ -80,6 +85,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6389_pokejumprandom.o"
         "${C_BUILD_DIR}/pokemon_jump_b6389_getmoninfobymultiplayerid.o"
         "${C_BUILD_DIR}/pokemon_jump_b6400_addjumpscore.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -94,4 +100,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6389_pokejumprandom.o"
         "${C_BUILD_DIR}/pokemon_jump_b6389_getmoninfobymultiplayerid.o"
         "${C_BUILD_DIR}/pokemon_jump_b6400_addjumpscore.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o"
     VERBATIM)

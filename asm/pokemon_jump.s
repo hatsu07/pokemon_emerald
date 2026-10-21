@@ -7239,26 +7239,7 @@ _0802DD9C:
 	.align 2, 0
 	thumb_func_end Task_UpdateBonus
 
-	thumb_func_start SendPacket_MonInfo
-SendPacket_MonInfo:
-	push {lr}
-	sub sp, #0xc
-	mov r2, sp
-	movs r1, #1
-	strb r1, [r2]
-	ldrh r1, [r0]
-	strh r1, [r2, #2]
-	ldr r1, [r0, #4]
-	str r1, [sp, #8]
-	ldr r0, [r0, #8]
-	str r0, [sp, #4]
-	mov r0, sp
-	bl Rfu_SendPacket
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SendPacket_MonInfo
+	.section .text.b6403_after_sendpacket_moninfo, "ax", %progbits
 
 	thumb_func_start RecvPacket_MonInfo
 RecvPacket_MonInfo:

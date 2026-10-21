@@ -134,39 +134,9 @@ _081AA9C0: .4byte gSpecialVar_0x8005
 _081AA9C4: .4byte gSpecialVar_Result
 	thumb_func_end ApprenticeOpenBagMenu
 
-	thumb_func_start FavorLadyOpenBagMenu
-FavorLadyOpenBagMenu:
-	push {lr}
-	ldr r2, _081AA9E0
-	movs r0, #7
-	movs r1, #5
-	bl GoToBagMenu
-	ldr r1, _081AA9E4
-	movs r0, #0
-	strh r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AA9E0: .4byte CB2_FavorLadyExitBagMenu
-_081AA9E4: .4byte gSpecialVar_Result
-	thumb_func_end FavorLadyOpenBagMenu
+	.section .text.b6403_after_favorladyopenbagmenu, "ax", %progbits
 
-	thumb_func_start QuizLadyOpenBagMenu
-QuizLadyOpenBagMenu:
-	push {lr}
-	ldr r2, _081AAA00
-	movs r0, #8
-	movs r1, #5
-	bl GoToBagMenu
-	ldr r1, _081AAA04
-	movs r0, #0
-	strh r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AAA00: .4byte CB2_QuizLadyExitBagMenu
-_081AAA04: .4byte gSpecialVar_Result
-	thumb_func_end QuizLadyOpenBagMenu
+	.section .text.b6403_after_quizladyopenbagmenu, "ax", %progbits
 
 	thumb_func_start GoToBagMenu
 GoToBagMenu:
@@ -4943,22 +4913,7 @@ _081AD166:
 _081AD16C: .4byte gMain
 	thumb_func_end HandleErrorMessage
 
-	thumb_func_start ItemMenu_CheckTag
-ItemMenu_CheckTag:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _081AD188
-	ldr r2, [r1]
-	ldr r1, _081AD18C
-	str r1, [r2]
-	bl Task_FadeAndCloseBagMenu
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AD188: .4byte gBagMenu
-_081AD18C: .4byte DoBerryTagScreen
-	thumb_func_end ItemMenu_CheckTag
+	.section .text.b6403_after_itemmenu_checktag, "ax", %progbits
 
 	thumb_func_start ItemMenu_Cancel
 ItemMenu_Cancel:

@@ -32,6 +32,9 @@ add_agbcc_module(B6400_POKEMON_SPECIESTOHOENNPOKEDEXNUM pokemon_b6400_speciestoh
 add_agbcc_module(B6400_POKEMON_SPECIESTONATIONALPOKEDEXNUM pokemon_b6400_speciestonationalpokedexnum NO_APPEND
     SOURCE pokemon DEFINES B6400_POKEMON_SPECIESTONATIONALPOKEDEXNUM
     SYMBOL_SIZES "SpeciesToNationalPokedexNum=36")
+add_agbcc_module(B6403_POKEMON_EXECUTETABLEBASEDITEMEFFECT pokemon_b6403_executetablebaseditemeffect NO_APPEND
+    SOURCE pokemon DEFINES B6403_POKEMON_EXECUTETABLEBASEDITEMEFFECT
+    SYMBOL_SIZES "ExecuteTableBasedItemEffect=36")
 set(B5768_POKEMON_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_matching_partial.ld")
 file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -45,6 +48,8 @@ file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6397_after_decryptboxmon)\n"
     "    \"${C_BUILD_DIR}/pokemon_copymon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.pokemon_after_copymon)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6403_executetablebaseditemeffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6403_after_executetablebaseditemeffect)\n"
     "    \"${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.pokemon_after_getnaturefrompersonality)\n"
     "    \"${C_BUILD_DIR}/pokemon_b6397_hoenntonationalorder.o\"(.text)\n"
@@ -74,6 +79,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_b6397_gettrainernamefromid.o"
         "${C_BUILD_DIR}/pokemon_b6400_speciestohoennpokedexnum.o"
         "${C_BUILD_DIR}/pokemon_b6400_speciestonationalpokedexnum.o"
+        "${C_BUILD_DIR}/pokemon_b6403_executetablebaseditemeffect.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon.o"
         "${C_BUILD_DIR}/pokemon_getmongender.o"
         "${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o"
@@ -86,4 +92,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_b6397_gettrainernamefromid.o"
         "${C_BUILD_DIR}/pokemon_b6400_speciestohoennpokedexnum.o"
         "${C_BUILD_DIR}/pokemon_b6400_speciestonationalpokedexnum.o"
+        "${C_BUILD_DIR}/pokemon_b6403_executetablebaseditemeffect.o"
     VERBATIM)

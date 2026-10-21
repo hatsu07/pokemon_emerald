@@ -3,24 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start CallFrontierUtilFunc
-CallFrontierUtilFunc:
-	push {lr}
-	ldr r1, _081A1640
-	ldr r0, _081A1644
-	ldrh r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	bl _call_via_r0
-	pop {r0}
-
-
-	bx r0
-	.align 2, 0
-_081A1640: .4byte sFrontierUtilFuncs
-_081A1644: .4byte gSpecialVar_0x8004
-	thumb_func_end CallFrontierUtilFunc
+	.section .text.b6403_after_callfrontierutilfunc, "ax", %progbits
 
 	thumb_func_start GetChallengeStatus
 GetChallengeStatus:

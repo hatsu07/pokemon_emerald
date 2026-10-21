@@ -1,3 +1,28 @@
+#if defined(B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_5C) || defined(B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_5D) || defined(B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_61) || defined(B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_62)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_5C
+extern void VerticalShakeLowTwice(void *);
+void pokemonanimfunc_5C(void *sprite){B6403_u8 *p=(B6403_u8 *)sprite;*(B6403_u16 *)(p+0x2e)=40;*(B6403_u16 *)(p+0x3c)=6;VerticalShakeLowTwice(sprite);*(void (**)(void *))(p+0x1c)=VerticalShakeLowTwice;}
+#endif
+#ifdef B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_5D
+extern void HorizontalShake(void *);
+void pokemonanimfunc_5D(void *sprite){B6403_u8 *p=(B6403_u8 *)sprite;*(B6403_u16 *)(p+0x2e)=70;*(B6403_u16 *)(p+0x3c)=6;HorizontalShake(sprite);*(void (**)(void *))(p+0x1c)=HorizontalShake;}
+#endif
+#ifdef B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_61
+extern void VerticalShakeBack(void *);
+void pokemonanimfunc_61(void *sprite){B6403_u8 *p=(B6403_u8 *)sprite;*(B6403_u16 *)(p+0x2e)=70;*(B6403_u16 *)(p+0x3c)=6;VerticalShakeBack(sprite);*(void (**)(void *))(p+0x1c)=VerticalShakeBack;}
+#endif
+#ifdef B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_62
+extern void VerticalShakeLowTwice(void *);
+void pokemonanimfunc_62(void *sprite){B6403_u8 *p=(B6403_u8 *)sprite;*(B6403_u16 *)(p+0x2e)=24;*(B6403_u16 *)(p+0x3c)=6;VerticalShakeLowTwice(sprite);*(void (**)(void *))(p+0x1c)=VerticalShakeLowTwice;}
+#endif
+#else
 #if defined(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_0F) || defined(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_4C) || defined(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_57) || defined(B6400_POKEMON_ANIMATION_POKEMONANIMFUNC_58)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -67,3 +92,5 @@ void SetSpriteCB_MonAnimDummy(void * obj) { *(u32 *)((u8 *)obj+0x1c)=(u32)MonAni
 #endif /* B6397 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

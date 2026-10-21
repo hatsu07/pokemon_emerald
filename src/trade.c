@@ -1,3 +1,16 @@
+#if defined(B6403_TRADE_SETLINKDATA)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_TRADE_SETLINKDATA
+extern B6403_u8 *sTradeMenu;extern void _SetLinkData(B6403_u8 *,B6403_u16,B6403_u16);
+void SetLinkData(B6403_u16 first,B6403_u16 second){_SetLinkData(sTradeMenu+0x80,first,second);}
+#endif
+#else
 #if defined(B6397_TRADE_TRADE_MEMCPY)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -34,3 +47,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

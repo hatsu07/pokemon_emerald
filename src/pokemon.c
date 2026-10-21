@@ -1,3 +1,16 @@
+#if defined(B6403_POKEMON_EXECUTETABLEBASEDITEMEFFECT)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_POKEMON_EXECUTETABLEBASEDITEMEFFECT
+extern B6403_u8 PokemonUseItemEffects(void *,B6403_u16,B6403_u8,B6403_u8,B6403_u32);
+B6403_u8 ExecuteTableBasedItemEffect(void *mon,B6403_u16 item,B6403_u8 partyIndex,B6403_u8 moveIndex){return PokemonUseItemEffects(mon,item,partyIndex,moveIndex,0);}
+#endif
+#else
 #if defined(B6400_POKEMON_SPECIESTOHOENNPOKEDEXNUM) || defined(B6400_POKEMON_SPECIESTONATIONALPOKEDEXNUM)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -77,3 +90,5 @@ void CopyMon(void *dest, void *src, u32 size) { CopyMonMemcpy(dest, src, size); 
 #endif /* B6397 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

@@ -909,29 +909,7 @@ EnterNewlyCreatedSecretBase:
 _080E9E9C: .4byte Task_EnterNewlyCreatedSecretBase
 	thumb_func_end EnterNewlyCreatedSecretBase
 
-	thumb_func_start CurMapIsSecretBase
-CurMapIsSecretBase:
-	push {lr}
-	ldr r0, _080E9EB8
-	ldr r1, [r0]
-	movs r0, #4
-	ldrsb r0, [r1, r0]
-	cmp r0, #0x19
-	bne _080E9EBC
-	ldrb r0, [r1, #5]
-	cmp r0, #0x17
-	bhi _080E9EBC
-	movs r0, #1
-	b _080E9EBE
-	.align 2, 0
-_080E9EB8: .4byte gSaveBlock1Ptr
-_080E9EBC:
-	movs r0, #0
-_080E9EBE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end CurMapIsSecretBase
+	.section .text.b6403_after_curmapissecretbase, "ax", %progbits
 
 	thumb_func_start InitSecretBaseAppearance
 InitSecretBaseAppearance:

@@ -19,6 +19,9 @@ add_agbcc_module(B6386_MATCH_CALL_GETCURRENTTOTALMINUTES match_call_b6386_getcur
 add_agbcc_module(B6397_MATCH_CALL_UPDATEMATCHCALLSTEPCOUNTER match_call_b6397_updatematchcallstepcounter NO_APPEND
     SOURCE match_call DEFINES B6397_MATCH_CALL_UPDATEMATCHCALLSTEPCOUNTER
     SYMBOL_SIZES "UpdateMatchCallStepCounter=40")
+add_agbcc_module(B6403_MATCH_CALL_POPULATEBATTLEFRONTIERFACILITYNAME match_call_b6403_populatebattlefrontierfacilityname NO_APPEND
+    SOURCE match_call DEFINES B6403_MATCH_CALL_POPULATEBATTLEFRONTIERFACILITYNAME
+    SYMBOL_SIZES "PopulateBattleFrontierFacilityName=32")
 set(B5771_MATCH_CALL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/match_call_matching_partial.ld")
 file(WRITE "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -34,6 +37,8 @@ file(WRITE "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/match_call.o\"(.text.match_call_after_getrematchtrainerlocation)\n"
     "    \"${C_BUILD_DIR}/match_call_gettrainermatchcallid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/match_call.o\"(.text.match_call_after_gettrainermatchcallid)\n"
+    "    \"${C_BUILD_DIR}/match_call_b6403_populatebattlefrontierfacilityname.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/match_call.o\"(.text.b6403_after_populatebattlefrontierfacilityname)\n"
     "    \"${C_BUILD_DIR}/match_call_drawtextboxborder.o\"(.text)\n"
     "  }\n"
     "}\n")
@@ -48,6 +53,7 @@ add_custom_command(
         "${C_BUILD_DIR}/match_call_drawtextboxborder.o"
         "${C_BUILD_DIR}/match_call_b6386_getcurrenttotalminutes.o"
         "${C_BUILD_DIR}/match_call_b6397_updatematchcallstepcounter.o"
+        "${C_BUILD_DIR}/match_call_b6403_populatebattlefrontierfacilityname.o"
     DEPENDS "${ASM_BUILD_DIR}/match_call.o"
         "${C_BUILD_DIR}/match_call_ismatchcalltaskactive.o"
         "${C_BUILD_DIR}/match_call_getrematchtrainerlocation.o"
@@ -56,4 +62,5 @@ add_custom_command(
         "${B5771_MATCH_CALL_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/match_call_b6386_getcurrenttotalminutes.o"
         "${C_BUILD_DIR}/match_call_b6397_updatematchcallstepcounter.o"
+        "${C_BUILD_DIR}/match_call_b6403_populatebattlefrontierfacilityname.o"
     VERBATIM)

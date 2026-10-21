@@ -1,3 +1,16 @@
+#if defined(B6403_BATTLE_TOWER_CALLBATTLETOWERFUNC)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_BATTLE_TOWER_CALLBATTLETOWERFUNC
+extern void (*sBattleTowerFuncs[])(void);extern B6403_u16 gSpecialVar_0x8004;
+void CallBattleTowerFunc(void){sBattleTowerFuncs[gSpecialVar_0x8004]();}
+#endif
+#else
 #if defined(B6397_BATTLE_TOWER_CALCEMERALDBATTLETOWERCHECKSUM) || defined(B6397_BATTLE_TOWER_CALCRUBYBATTLETOWERCHECKSUM) || defined(B6397_BATTLE_TOWER_SETEREADERTRAINERCHECKSUM)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -38,3 +51,5 @@ u8 GetEreaderTrainerClassId(void) { return gFacilityClassToTrainerClass[gSaveBlo
 #endif
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

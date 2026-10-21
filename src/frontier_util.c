@@ -1,3 +1,16 @@
+#if defined(B6403_FRONTIER_UTIL_CALLFRONTIERUTILFUNC)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_FRONTIER_UTIL_CALLFRONTIERUTILFUNC
+extern void (*sFrontierUtilFuncs[])(void);extern B6403_u16 gSpecialVar_0x8004;
+void CallFrontierUtilFunc(void){sFrontierUtilFuncs[gSpecialVar_0x8004]();}
+#endif
+#else
 #if defined(B6400_FRONTIER_UTIL_ISWINSTREAKACTIVE)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -31,3 +44,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

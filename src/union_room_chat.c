@@ -1,3 +1,16 @@
+#if defined(B6403_UNION_ROOM_CHAT_GETENDOFMESSAGEPTR)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_UNION_ROOM_CHAT_GETENDOFMESSAGEPTR
+extern B6403_u8 *sWork;
+B6403_u8 * GetEndOfMessagePtr(void){B6403_u8 *p=sWork+26;while(*p!=0xff)p++;return p;}
+#endif
+#else
 #if defined(B6397_UNION_ROOM_CHAT_GETBUFFERSELECTIONREGION)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -113,3 +126,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* B6375 ROM-exact matching-C slices */
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

@@ -1,3 +1,20 @@
+#if defined(B6403_PARTY_MENU_CREATESMALLPOKEBALLBUTTONSPRITE) || defined(B6403_PARTY_MENU_PARTYMENUSTARTSPRITEANIM)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_PARTY_MENU_CREATESMALLPOKEBALLBUTTONSPRITE
+extern B6403_u8 sSpriteTemplate_MenuPokeballSmall[];extern B6403_u8 CreateSprite(const void *,B6403_s16,B6403_s16,B6403_u8);
+B6403_u8 CreateSmallPokeballButtonSprite(B6403_u8 x,B6403_u8 y){return CreateSprite(sSpriteTemplate_MenuPokeballSmall,x,y,8);}
+#endif
+#ifdef B6403_PARTY_MENU_PARTYMENUSTARTSPRITEANIM
+extern B6403_u8 gSprites[];extern void StartSpriteAnim(void *,B6403_u8);
+void PartyMenuStartSpriteAnim(B6403_u8 index,B6403_u8 anim){StartSpriteAnim(gSprites+68*(B6403_u8)index,anim);}
+#endif
+#else
 #if defined(B6400_PARTY_MENU_GETCURRENTPARTYSLOTPTR)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -48,3 +65,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* B6389 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

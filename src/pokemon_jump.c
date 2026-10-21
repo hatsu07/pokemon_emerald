@@ -1,3 +1,16 @@
+#if defined(B6403_POKEMON_JUMP_SENDPACKET_MONINFO)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_POKEMON_JUMP_SENDPACKET_MONINFO
+extern void Rfu_SendPacket(const void *);
+void SendPacket_MonInfo(const void *mon){B6403_u8 packet[12];const B6403_u8 *p=(const B6403_u8 *)mon;packet[0]=1;*(B6403_u16 *)(packet+2)=*(const B6403_u16 *)p;*(B6403_u32 *)(packet+8)=*(const B6403_u32 *)(p+4);*(B6403_u32 *)(packet+4)=*(const B6403_u32 *)(p+8);Rfu_SendPacket(packet);}
+#endif
+#else
 #if defined(B6400_POKEMON_JUMP_ADDJUMPSCORE)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -92,3 +105,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* B6389 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

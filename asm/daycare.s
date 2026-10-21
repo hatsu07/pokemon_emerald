@@ -2196,22 +2196,7 @@ _080705EA:
 _080705F4: .4byte gPlayerPartyCount
 	thumb_func_end _DoEggActions_CheckHatch
 
-	thumb_func_start ShouldEggHatch
-ShouldEggHatch:
-	push {lr}
-	ldr r0, _08070610
-	ldr r0, [r0]
-	ldr r1, _08070614
-	adds r0, r0, r1
-	bl _DoEggActions_CheckHatch
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08070610: .4byte gSaveBlock1Ptr
-_08070614: .4byte 0x3030
-	thumb_func_end ShouldEggHatch
+	.section .text.b6403_after_shouldegghatch, "ax", %progbits
 
 
 	.section .text.daycare_after_iseggpending, "ax", %progbits

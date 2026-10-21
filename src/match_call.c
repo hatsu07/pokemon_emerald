@@ -1,3 +1,16 @@
+#if defined(B6403_MATCH_CALL_POPULATEBATTLEFRONTIERFACILITYNAME)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_MATCH_CALL_POPULATEBATTLEFRONTIERFACILITYNAME
+extern B6403_u8 *sBattleFrontierFacilityNames[];extern B6403_u16 sBattleFrontierStreakInfo;extern B6403_u8 *StringCopy(B6403_u8 *,const B6403_u8 *);
+void PopulateBattleFrontierFacilityName(B6403_u8 unused,B6403_u8 *dst){StringCopy(dst,sBattleFrontierFacilityNames[sBattleFrontierStreakInfo]);}
+#endif
+#else
 #if defined(B6397_MATCH_CALL_UPDATEMATCHCALLSTEPCOUNTER)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -57,3 +70,5 @@ void MatchCall_DrawTextBoxBorder(unsigned int windowId, unsigned int tileStart, 
 #endif /* B6386 ROM-exact matching-C slices */
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

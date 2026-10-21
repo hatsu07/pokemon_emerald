@@ -3,24 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start CallBattlePyramidFunction
-CallBattlePyramidFunction:
-	push {lr}
-	ldr r1, _081A8C14
-	ldr r0, _081A8C18
-	ldrh r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	bl _call_via_r0
-	pop {r0}
-
-
-	bx r0
-	.align 2, 0
-_081A8C14: .4byte sBattlePyramidFunctions
-_081A8C18: .4byte gSpecialVar_0x8004
-	thumb_func_end CallBattlePyramidFunction
+	.section .text.b6403_after_callbattlepyramidfunction, "ax", %progbits
 
 	thumb_func_start InitPyramidChallenge
 InitPyramidChallenge:

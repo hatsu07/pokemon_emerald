@@ -1926,21 +1926,4 @@ _0818E600: .4byte gSaveBlock1Ptr
 _0818E604: .4byte 0x00003B58
 	thumb_func_end LilycoveLadyGetContestLadyCategory
 
-	thumb_func_start CallLilycoveLadyFunction
-CallLilycoveLadyFunction:
-	push {lr}
-	ldr r1, _0818E620
-	ldr r0, _0818E624
-	ldrh r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	bl _call_via_r0
-	pop {r0}
-
-
-	bx r0
-	.align 2, 0
-_0818E620: .4byte gBattleDomeFunctions
-_0818E624: .4byte gSpecialVar_0x8004
-	thumb_func_end CallLilycoveLadyFunction
+	.section .text.b6403_after_calllilycoveladyfunction, "ax", %progbits

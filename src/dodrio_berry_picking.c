@@ -1,3 +1,16 @@
+#if defined(B6403_DODRIO_BERRY_PICKING_SENDPACKET_READYTOEND)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_DODRIO_BERRY_PICKING_SENDPACKET_READYTOEND
+extern void Rfu_SendPacket(void *);
+void SendPacket_ReadyToEnd(B6403_u32 value){B6403_u32 data[2];data[0]=(data[0]&0xffffff00)|4;data[1]=value;Rfu_SendPacket(data);}
+#endif
+#else
 #if defined(B6397_DODRIO_BERRY_PICKING_ISGFXFUNCACTIVE)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -47,3 +60,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* B6373 ROM-exact matching-C slices */
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

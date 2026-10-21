@@ -8,11 +8,16 @@ add_agbcc_module(B5882_FRONTIER_UTIL_DOSOFTRESET_ frontier_util_dosoftreset_ NO_
 add_agbcc_module(B6400_FRONTIER_UTIL_ISWINSTREAKACTIVE frontier_util_b6400_iswinstreakactive NO_APPEND
     SOURCE frontier_util DEFINES B6400_FRONTIER_UTIL_ISWINSTREAKACTIVE
     SYMBOL_SIZES "IsWinStreakActive=40")
+add_agbcc_module(B6403_FRONTIER_UTIL_CALLFRONTIERUTILFUNC frontier_util_b6403_callfrontierutilfunc NO_APPEND
+    SOURCE frontier_util DEFINES B6403_FRONTIER_UTIL_CALLFRONTIERUTILFUNC
+    SYMBOL_SIZES "CallFrontierUtilFunc=32")
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6403_callfrontierutilfunc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6403_after_callfrontierutilfunc)\n"
     "    \"${C_BUILD_DIR}/frontier_util_dosoftreset_.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_dosoftreset_)\n"
     "    \"${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o\"(.text)\n"
@@ -32,10 +37,12 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
         "${C_BUILD_DIR}/frontier_util_dosoftreset_.o"
         "${C_BUILD_DIR}/frontier_util_b6400_iswinstreakactive.o"
+        "${C_BUILD_DIR}/frontier_util_b6403_callfrontierutilfunc.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
         "${C_BUILD_DIR}/frontier_util_dosoftreset_.o"
         "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/frontier_util_b6400_iswinstreakactive.o"
+        "${C_BUILD_DIR}/frontier_util_b6403_callfrontierutilfunc.o"
     VERBATIM)

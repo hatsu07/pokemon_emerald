@@ -18,6 +18,9 @@ add_agbcc_module(B6373_DODRIO_BERRY_PICKING_GETPLAYERIDBYPOS dodrio_berry_pickin
 add_agbcc_module(B6397_DODRIO_BERRY_PICKING_ISGFXFUNCACTIVE dodrio_berry_picking_b6397_isgfxfuncactive NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6397_DODRIO_BERRY_PICKING_ISGFXFUNCACTIVE
     SYMBOL_SIZES "IsGfxFuncActive=36")
+add_agbcc_module(B6403_DODRIO_BERRY_PICKING_SENDPACKET_READYTOEND dodrio_berry_picking_b6403_sendpacket_readytoend NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6403_DODRIO_BERRY_PICKING_SENDPACKET_READYTOEND
+    SYMBOL_SIZES "SendPacket_ReadyToEnd=36")
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -27,6 +30,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getnumplayers)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6373_getplayeridbypos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6373_after_getplayeridbypos)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6403_sendpacket_readytoend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6403_after_sendpacket_readytoend)\n"
     "    \"${C_BUILD_DIR}/dodrio_noop_1_b6075.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6075_dodrio_after_1)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o\"(.text)\n"
@@ -54,6 +59,7 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6373_getplayeridbypos.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6397_isgfxfuncactive.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6403_sendpacket_readytoend.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -64,4 +70,5 @@ add_custom_command(
         "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6373_getplayeridbypos.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6397_isgfxfuncactive.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6403_sendpacket_readytoend.o"
     VERBATIM)

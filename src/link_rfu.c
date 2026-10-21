@@ -1,3 +1,20 @@
+#if defined(B6403_LINK_RFU_RFU_STOPPARTNERSEARCH) || defined(B6403_LINK_RFU_DISCONNECTNEWCHILD)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_LINK_RFU_RFU_STOPPARTNERSEARCH
+extern B6403_u8 sRfuLinkWork8[];extern void rfu_LMAN_stopManager(B6403_u8);
+void Rfu_StopPartnerSearch(void){sRfuLinkWork8[0x991]=1;rfu_LMAN_stopManager(0);}
+#endif
+#ifdef B6403_LINK_RFU_DISCONNECTNEWCHILD
+extern B6403_u8 sRfuLinkWork5[];extern B6403_u32 sRfuLinkWork8;extern void SendDisconnectCommand(B6403_u8,B6403_u8);
+void DisconnectNewChild(void){SendDisconnectCommand(sRfuLinkWork5[0],1);sRfuLinkWork8=0;}
+#endif
+#else
 #if defined(B6400_LINK_RFU_RFU_GET_MULTIPLAYER_ID)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -187,3 +204,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6397 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

@@ -19,11 +19,16 @@ add_agbcc_module(B6397_BATTLE_TOWER_CALCRUBYBATTLETOWERCHECKSUM battle_tower_b63
 add_agbcc_module(B6397_BATTLE_TOWER_SETEREADERTRAINERCHECKSUM battle_tower_b6397_setereadertrainerchecksum NO_APPEND
     SOURCE battle_tower DEFINES B6397_BATTLE_TOWER_SETEREADERTRAINERCHECKSUM
     SYMBOL_SIZES "SetEReaderTrainerChecksum=36")
+add_agbcc_module(B6403_BATTLE_TOWER_CALLBATTLETOWERFUNC battle_tower_b6403_callbattletowerfunc NO_APPEND
+    SOURCE battle_tower DEFINES B6403_BATTLE_TOWER_CALLBATTLETOWERFUNC
+    SYMBOL_SIZES "CallBattleTowerFunc=32")
 set(B5771_BATTLE_TOWER_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_tower_matching_partial.ld")
 file(WRITE "${B5771_BATTLE_TOWER_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/battle_tower.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_tower_b6403_callbattletowerfunc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_tower.o\"(.text.b6403_after_callbattletowerfunc)\n"
     "    \"${C_BUILD_DIR}/battle_tower_setereadertrainergfxid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_tower.o\"(.text.battle_tower_after_setereadertrainergfxid)\n"
     "    \"${C_BUILD_DIR}/battle_tower_noops_b6066.o\"(.text)\n"
@@ -55,6 +60,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_tower_b6397_calcemeraldbattletowerchecksum.o"
         "${C_BUILD_DIR}/battle_tower_b6397_calcrubybattletowerchecksum.o"
         "${C_BUILD_DIR}/battle_tower_b6397_setereadertrainerchecksum.o"
+        "${C_BUILD_DIR}/battle_tower_b6403_callbattletowerfunc.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_tower.o"
         "${C_BUILD_DIR}/battle_tower_noops_b6066.o"
         "${C_BUILD_DIR}/battle_tower_setereadertrainergfxid.o"
@@ -65,4 +71,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_tower_b6397_calcemeraldbattletowerchecksum.o"
         "${C_BUILD_DIR}/battle_tower_b6397_calcrubybattletowerchecksum.o"
         "${C_BUILD_DIR}/battle_tower_b6397_setereadertrainerchecksum.o"
+        "${C_BUILD_DIR}/battle_tower_b6403_callbattletowerfunc.o"
     VERBATIM)

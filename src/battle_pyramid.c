@@ -1,3 +1,16 @@
+#if defined(B6403_BATTLE_PYRAMID_CALLBATTLEPYRAMIDFUNCTION)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_BATTLE_PYRAMID_CALLBATTLEPYRAMIDFUNCTION
+extern void (*sBattlePyramidFunctions[])(void);extern B6403_u16 gSpecialVar_0x8004;
+void CallBattlePyramidFunction(void){sBattlePyramidFunctions[gSpecialVar_0x8004]();}
+#endif
+#else
 #if defined(B6400_BATTLE_PYRAMID_COPYPYRAMIDTRAINERSPEECHBEFORE) || defined(B6400_BATTLE_PYRAMID_COPYPYRAMIDTRAINERWINSPEECH) || defined(B6400_BATTLE_PYRAMID_COPYPYRAMIDTRAINERLOSESPEECH)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -53,3 +66,5 @@ u8 GetPyramidRunMultiplier(void) { u8 idx=GetPyramidFloorTemplateId(); u8 *base=
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

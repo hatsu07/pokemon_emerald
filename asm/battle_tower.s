@@ -3,22 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start CallBattleTowerFunc
-CallBattleTowerFunc:
-	push {lr}
-	ldr r1, _08161EA0
-	ldr r0, _08161EA4
-	ldrh r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	bl _call_via_r0
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08161EA0: .4byte sBattleTowerFuncs
-_08161EA4: .4byte gSpecialVar_0x8004
-	thumb_func_end CallBattleTowerFunc
+	.section .text.b6403_after_callbattletowerfunc, "ax", %progbits
 
 	thumb_func_start InitTowerChallenge
 InitTowerChallenge:

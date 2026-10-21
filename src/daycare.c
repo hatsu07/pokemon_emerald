@@ -1,3 +1,16 @@
+#if defined(B6403_DAYCARE_SHOULDEGGHATCH)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_DAYCARE_SHOULDEGGHATCH
+extern B6403_u8 *gSaveBlock1Ptr;extern B6403_u8 _DoEggActions_CheckHatch(void *);
+B6403_u8 ShouldEggHatch(void){return _DoEggActions_CheckHatch(gSaveBlock1Ptr+0x3030);}
+#endif
+#else
 #if defined(B6389_DAYCARE_DEBUG_ADDDAYCARESTEPS)
 typedef unsigned char B6389_u8;
 typedef signed char B6389_s8;
@@ -57,3 +70,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6389 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

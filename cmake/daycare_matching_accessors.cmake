@@ -23,6 +23,9 @@ add_agbcc_module(B6371_DAYCARE_REMOVEEGGFROMDAYCARE daycare_b6371_removeeggfromd
 add_agbcc_module(B6389_DAYCARE_DEBUG_ADDDAYCARESTEPS daycare_b6389_debug_adddaycaresteps NO_APPEND
     SOURCE daycare DEFINES B6389_DAYCARE_DEBUG_ADDDAYCARESTEPS
     SYMBOL_SIZES "Debug_AddDaycareSteps=44")
+add_agbcc_module(B6403_DAYCARE_SHOULDEGGHATCH daycare_b6403_shouldegghatch NO_APPEND
+    SOURCE daycare DEFINES B6403_DAYCARE_SHOULDEGGHATCH
+    SYMBOL_SIZES "ShouldEggHatch=32")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -38,6 +41,8 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6389_after_debug_adddaycaresteps)\n"
     "    \"${C_BUILD_DIR}/daycare_b6371_removeeggfromdaycare.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6371_after_removeeggfromdaycare)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6403_shouldegghatch.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6403_after_shouldegghatch)\n"
     "    \"${C_BUILD_DIR}/daycare_iseggpending.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_iseggpending)\n"
     "    \"${C_BUILD_DIR}/daycare_getdaycaremonnicknames.o\"(.text)\n"
@@ -59,6 +64,7 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_getdaycarecompatibilityscorefromsave.o"
         "${C_BUILD_DIR}/daycare_b6371_removeeggfromdaycare.o"
         "${C_BUILD_DIR}/daycare_b6389_debug_adddaycaresteps.o"
+        "${C_BUILD_DIR}/daycare_b6403_shouldegghatch.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -69,4 +75,5 @@ add_custom_command(
         "${B5771_DAYCARE_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/daycare_b6371_removeeggfromdaycare.o"
         "${C_BUILD_DIR}/daycare_b6389_debug_adddaycaresteps.o"
+        "${C_BUILD_DIR}/daycare_b6403_shouldegghatch.o"
     VERBATIM)

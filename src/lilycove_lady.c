@@ -1,3 +1,16 @@
+#if defined(B6403_LILYCOVE_LADY_CALLLILYCOVELADYFUNCTION)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_LILYCOVE_LADY_CALLLILYCOVELADYFUNCTION
+extern void (*gBattleDomeFunctions[])(void);extern B6403_u16 gSpecialVar_0x8004;
+void CallLilycoveLadyFunction(void){gBattleDomeFunctions[gSpecialVar_0x8004]();}
+#endif
+#else
 #if defined(B6394_LILYCOVE_LADY_RESETQUIZLADYFORRECORDMIX) || defined(B6394_LILYCOVE_LADY_CLEARQUIZLADYPLAYERANSWER)
 typedef unsigned char B6394_u8;
 typedef signed char B6394_s8;
@@ -72,3 +85,5 @@ void FieldCallback_QuizLadyEnableScriptContexts(void) { EnableBothScriptContexts
 #endif /* B6392 ROM-exact matching-C slices */
 
 #endif /* B6394 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

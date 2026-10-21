@@ -1922,24 +1922,7 @@ _081A070A:
 _081A0720: .4byte gTasks
 	thumb_func_end CreateChooseAnswerTask
 
-	thumb_func_start CallApprenticeFunction
-CallApprenticeFunction:
-	push {lr}
-	ldr r1, _081A073C
-	ldr r0, _081A0740
-	ldrh r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	bl _call_via_r0
-	pop {r0}
-
-
-	bx r0
-	.align 2, 0
-_081A073C: .4byte sApprenticeFunctions
-_081A0740: .4byte gSpecialVar_0x8004
-	thumb_func_end CallApprenticeFunction
+	.section .text.b6403_after_callapprenticefunction, "ax", %progbits
 
 	thumb_func_start Script_ResetPlayerApprentice
 Script_ResetPlayerApprentice:

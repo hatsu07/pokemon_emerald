@@ -73,6 +73,12 @@ add_agbcc_module(B6397_LINK_RFU_RFU_SETLINKSTANDBYCALLBACK link_rfu_b6397_rfu_se
 add_agbcc_module(B6400_LINK_RFU_RFU_GET_MULTIPLAYER_ID link_rfu_b6400_rfu_get_multiplayer_id NO_APPEND
     SOURCE link_rfu DEFINES B6400_LINK_RFU_RFU_GET_MULTIPLAYER_ID
     SYMBOL_SIZES "rfu_get_multiplayer_id=36")
+add_agbcc_module(B6403_LINK_RFU_RFU_STOPPARTNERSEARCH link_rfu_b6403_rfu_stoppartnersearch NO_APPEND
+    SOURCE link_rfu DEFINES B6403_LINK_RFU_RFU_STOPPARTNERSEARCH
+    SYMBOL_SIZES "Rfu_StopPartnerSearch=32")
+add_agbcc_module(B6403_LINK_RFU_DISCONNECTNEWCHILD link_rfu_b6403_disconnectnewchild NO_APPEND
+    SOURCE link_rfu DEFINES B6403_LINK_RFU_DISCONNECTNEWCHILD
+    SYMBOL_SIZES "DisconnectNewChild=32")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -98,6 +104,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_resetsenddatamanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6397_after_rfu_setlinkstandbycallback)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6403_rfu_stoppartnersearch.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6403_after_rfu_stoppartnersearch)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6400_rfu_get_multiplayer_id.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6400_after_rfu_get_multiplayer_id)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_getlinkplayercount.o\"(.text)\n"
@@ -106,6 +114,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6368_after_reseterrorstate)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6403_disconnectnewchild.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6403_after_disconnectnewchild)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6371_startdisconnectnewchild.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_startdisconnectnewchild)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6371_rfusetnormaldisconnectmode.o\"(.text)\n"
@@ -160,6 +170,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6397_issendingkeystorfu.o"
         "${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o"
         "${C_BUILD_DIR}/link_rfu_b6400_rfu_get_multiplayer_id.o"
+        "${C_BUILD_DIR}/link_rfu_b6403_rfu_stoppartnersearch.o"
+        "${C_BUILD_DIR}/link_rfu_b6403_disconnectnewchild.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -187,4 +199,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6397_issendingkeystorfu.o"
         "${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o"
         "${C_BUILD_DIR}/link_rfu_b6400_rfu_get_multiplayer_id.o"
+        "${C_BUILD_DIR}/link_rfu_b6403_rfu_stoppartnersearch.o"
+        "${C_BUILD_DIR}/link_rfu_b6403_disconnectnewchild.o"
     VERBATIM)

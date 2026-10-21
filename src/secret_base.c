@@ -1,3 +1,16 @@
+#if defined(B6403_SECRET_BASE_CURMAPISSECRETBASE)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_SECRET_BASE_CURMAPISSECRETBASE
+extern B6403_u8 *gSaveBlock1Ptr;
+B6403_u8 CurMapIsSecretBase(void){B6403_u8 *p=gSaveBlock1Ptr;if((B6403_s8)p[4]!=25)return 0;if(p[5]>23)return 0;return 1;}
+#endif
+#else
 #if defined(B6400_SECRET_BASE_GETNAMELENGTH)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -25,3 +38,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

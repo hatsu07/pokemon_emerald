@@ -17,11 +17,16 @@ add_agbcc_module(B6400_BATTLE_PYRAMID_COPYPYRAMIDTRAINERWINSPEECH battle_pyramid
 add_agbcc_module(B6400_BATTLE_PYRAMID_COPYPYRAMIDTRAINERLOSESPEECH battle_pyramid_b6400_copypyramidtrainerlosespeech NO_APPEND
     SOURCE battle_pyramid DEFINES B6400_BATTLE_PYRAMID_COPYPYRAMIDTRAINERLOSESPEECH
     SYMBOL_SIZES "CopyPyramidTrainerLoseSpeech=32")
+add_agbcc_module(B6403_BATTLE_PYRAMID_CALLBATTLEPYRAMIDFUNCTION battle_pyramid_b6403_callbattlepyramidfunction NO_APPEND
+    SOURCE battle_pyramid DEFINES B6403_BATTLE_PYRAMID_CALLBATTLEPYRAMIDFUNCTION
+    SYMBOL_SIZES "CallBattlePyramidFunction=32")
 set(B5771_BATTLE_PYRAMID_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pyramid_matching_partial.ld")
 file(WRITE "${B5771_BATTLE_PYRAMID_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_b6403_callbattlepyramidfunction.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid.o\"(.text.b6403_after_callbattlepyramidfunction)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_b6371_initpyramidfacilitytrainers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid.o\"(.text.b6371_after_initpyramidfacilitytrainers)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_getinbattlepyramid.o\"(.text)\n"
@@ -50,6 +55,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_b6400_copypyramidtrainerspeechbefore.o"
         "${C_BUILD_DIR}/battle_pyramid_b6400_copypyramidtrainerwinspeech.o"
         "${C_BUILD_DIR}/battle_pyramid_b6400_copypyramidtrainerlosespeech.o"
+        "${C_BUILD_DIR}/battle_pyramid_b6403_callbattlepyramidfunction.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pyramid.o"
         "${C_BUILD_DIR}/battle_pyramid_getinbattlepyramid.o"
         "${C_BUILD_DIR}/battle_pyramid_setpyramidfloorpalette.o"
@@ -59,4 +65,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_b6400_copypyramidtrainerspeechbefore.o"
         "${C_BUILD_DIR}/battle_pyramid_b6400_copypyramidtrainerwinspeech.o"
         "${C_BUILD_DIR}/battle_pyramid_b6400_copypyramidtrainerlosespeech.o"
+        "${C_BUILD_DIR}/battle_pyramid_b6403_callbattlepyramidfunction.o"
     VERBATIM)

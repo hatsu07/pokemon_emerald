@@ -15,6 +15,12 @@ add_agbcc_module(B6389_PARTY_MENU_RESET_BRM party_menu_b6389_reset_brm NO_APPEND
 add_agbcc_module(B6400_PARTY_MENU_GETCURRENTPARTYSLOTPTR party_menu_b6400_getcurrentpartyslotptr NO_APPEND
     SOURCE party_menu DEFINES B6400_PARTY_MENU_GETCURRENTPARTYSLOTPTR
     SYMBOL_SIZES "GetCurrentPartySlotPtr=32")
+add_agbcc_module(B6403_PARTY_MENU_CREATESMALLPOKEBALLBUTTONSPRITE party_menu_b6403_createsmallpokeballbuttonsprite NO_APPEND
+    SOURCE party_menu DEFINES B6403_PARTY_MENU_CREATESMALLPOKEBALLBUTTONSPRITE
+    SYMBOL_SIZES "CreateSmallPokeballButtonSprite=36")
+add_agbcc_module(B6403_PARTY_MENU_PARTYMENUSTARTSPRITEANIM party_menu_b6403_partymenustartspriteanim NO_APPEND
+    SOURCE party_menu DEFINES B6403_PARTY_MENU_PARTYMENUSTARTSPRITEANIM
+    SYMBOL_SIZES "PartyMenuStartSpriteAnim=36")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -34,6 +40,10 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_gettutormove)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymenupalettefrombuffer)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_createsmallpokeballbuttonsprite)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_partymenustartspriteanim)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -48,6 +58,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o"
         "${C_BUILD_DIR}/party_menu_b6389_reset_brm.o"
         "${C_BUILD_DIR}/party_menu_b6400_getcurrentpartyslotptr.o"
+        "${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o"
+        "${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -57,4 +69,6 @@ add_custom_command(
         "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/party_menu_b6389_reset_brm.o"
         "${C_BUILD_DIR}/party_menu_b6400_getcurrentpartyslotptr.o"
+        "${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o"
+        "${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o"
     VERBATIM)

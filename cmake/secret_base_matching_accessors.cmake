@@ -6,6 +6,9 @@ add_agbcc_module(B5771_SECRET_BASE_GETSECRETBASETYPEINFRONTOFPLAYER secret_base_
 add_agbcc_module(B6400_SECRET_BASE_GETNAMELENGTH secret_base_b6400_getnamelength NO_APPEND
     SOURCE secret_base DEFINES B6400_SECRET_BASE_GETNAMELENGTH
     SYMBOL_SIZES "GetNameLength=36")
+add_agbcc_module(B6403_SECRET_BASE_CURMAPISSECRETBASE secret_base_b6403_curmapissecretbase NO_APPEND
+    SOURCE secret_base DEFINES B6403_SECRET_BASE_CURMAPISSECRETBASE
+    SYMBOL_SIZES "CurMapIsSecretBase=36")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -17,6 +20,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.secret_base_after_getsecretbasetypeinfrontofplayer)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6400_getnamelength.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6400_after_getnamelength)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6403_after_curmapissecretbase)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -27,9 +32,11 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
         "${C_BUILD_DIR}/secret_base_b6400_getnamelength.o"
+        "${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
         "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/secret_base_b6400_getnamelength.o"
+        "${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o"
     VERBATIM)

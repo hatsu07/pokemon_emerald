@@ -1,3 +1,16 @@
+#if defined(B6403_MENU_CREATEYESNOMENUINTOPLEFT)
+typedef unsigned char B6403_u8;
+typedef signed char B6403_s8;
+typedef unsigned short B6403_u16;
+typedef signed short B6403_s16;
+typedef unsigned int B6403_u32;
+typedef signed int B6403_s32;
+
+#ifdef B6403_MENU_CREATEYESNOMENUINTOPLEFT
+extern void CreateYesNoMenu(const void *,B6403_u8,B6403_u8,B6403_u8,B6403_u16,B6403_u8,B6403_u8);
+void CreateYesNoMenuInTopLeft(const void *template,B6403_u8 style,B6403_u16 spacing,B6403_u8 alt){CreateYesNoMenu(template,style,0,2,spacing,alt,0);}
+#endif
+#else
 #if defined(B6397_MENU_SETWINDOWTEMPLATEFIELDS)
 typedef unsigned char B6397_u8;
 typedef signed char B6397_s8;
@@ -84,3 +97,5 @@ void FreeAllOverworldWindowBuffers(void) { FreeAllWindowBuffers(); }
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6397 ROM-exact matching-C slices */
+
+#endif /* B6403 ROM-exact matching-C slices */

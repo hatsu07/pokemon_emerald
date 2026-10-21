@@ -1601,26 +1601,7 @@ EraseMenuWindow:
 	.align 2, 0
 	thumb_func_end EraseMenuWindow
 
-	thumb_func_start Pokeblock_MenuWindowTextPrint
-Pokeblock_MenuWindowTextPrint:
-	push {lr}
-	sub sp, #0xc
-	ldr r2, _08166DD4
-	movs r0, #2
-	str r0, [sp]
-	movs r0, #0
-	str r0, [sp, #4]
-	str r0, [sp, #8]
-	movs r0, #2
-	movs r1, #1
-	movs r3, #0
-	bl AddTextPrinterParameterized
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08166DD4: .4byte gStringVar4
-	thumb_func_end Pokeblock_MenuWindowTextPrint
+	.section .text.b6403_after_pokeblock_menuwindowtextprint, "ax", %progbits
 
 	thumb_func_start Pokeblock_BufferEnhancedStatText
 Pokeblock_BufferEnhancedStatText:

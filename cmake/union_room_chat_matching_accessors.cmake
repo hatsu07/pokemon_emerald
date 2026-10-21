@@ -31,6 +31,9 @@ add_agbcc_module(B6375_UNION_ROOM_CHAT_GETDISPLAYSUBTASKSTATUS union_room_chat_b
 add_agbcc_module(B6397_UNION_ROOM_CHAT_GETBUFFERSELECTIONREGION union_room_chat_b6397_getbufferselectionregion NO_APPEND
     SOURCE union_room_chat DEFINES B6397_UNION_ROOM_CHAT_GETBUFFERSELECTIONREGION
     SYMBOL_SIZES "GetBufferSelectionRegion=40")
+add_agbcc_module(B6403_UNION_ROOM_CHAT_GETENDOFMESSAGEPTR union_room_chat_b6403_getendofmessageptr NO_APPEND
+    SOURCE union_room_chat DEFINES B6403_UNION_ROOM_CHAT_GETENDOFMESSAGEPTR
+    SYMBOL_SIZES "GetEndOfMessagePtr=36")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -38,6 +41,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6368_setchatfunction.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6368_after_setchatfunction)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6403_getendofmessageptr.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6403_after_getendofmessageptr)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6366_after_preparesendbuffer_null)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o\"(.text)\n"
@@ -79,6 +84,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6371_getcurrentkeyboardcolandrow.o"
         "${C_BUILD_DIR}/union_room_chat_b6375_getdisplaysubtaskstatus.o"
         "${C_BUILD_DIR}/union_room_chat_b6397_getbufferselectionregion.o"
+        "${C_BUILD_DIR}/union_room_chat_b6403_getendofmessageptr.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -93,4 +99,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6371_getcurrentkeyboardcolandrow.o"
         "${C_BUILD_DIR}/union_room_chat_b6375_getdisplaysubtaskstatus.o"
         "${C_BUILD_DIR}/union_room_chat_b6397_getbufferselectionregion.o"
+        "${C_BUILD_DIR}/union_room_chat_b6403_getendofmessageptr.o"
     VERBATIM)

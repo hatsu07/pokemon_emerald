@@ -4002,26 +4002,7 @@ _08198D3C: .4byte sYesNoWindowId
 _08198D40: .4byte gText_YesNo
 	thumb_func_end CreateYesNoMenu
 
-	thumb_func_start CreateYesNoMenuInTopLeft
-CreateYesNoMenuInTopLeft:
-	push {lr}
-	sub sp, #0xc
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	str r2, [sp]
-	str r3, [sp, #4]
-	movs r2, #0
-	str r2, [sp, #8]
-	movs r3, #2
-	bl CreateYesNoMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	thumb_func_end CreateYesNoMenuInTopLeft
+	.section .text.b6403_after_createyesnomenuintopleft, "ax", %progbits
 
 	thumb_func_start Menu_ProcessInputNoWrapClearOnChoose
 Menu_ProcessInputNoWrapClearOnChoose:

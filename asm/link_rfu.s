@@ -9134,22 +9134,7 @@ _0800FFAC:
 	bx r1
 	thumb_func_end Rfu_SetLinkRecovery
 
-	thumb_func_start Rfu_StopPartnerSearch
-Rfu_StopPartnerSearch:
-	push {lr}
-	ldr r0, _0800FFC8
-	ldr r1, _0800FFCC
-	adds r0, r0, r1
-	movs r1, #1
-	strb r1, [r0]
-	movs r0, #0
-	bl rfu_LMAN_stopManager
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800FFC8: .4byte sRfuLinkWork8
-_0800FFCC: .4byte 0x991
-	thumb_func_end Rfu_StopPartnerSearch
+	.section .text.b6403_after_rfu_stoppartnersearch, "ax", %progbits
 
 	.section .text.b6400_after_rfu_get_multiplayer_id, "ax", %progbits
 
@@ -10833,22 +10818,7 @@ _08010CC2:
 _08010CC8: .4byte sRfuLinkWork8
 	thumb_func_end RfuSetIgnoreError
 
-	thumb_func_start DisconnectNewChild
-DisconnectNewChild:
-	push {lr}
-	ldr r0, _08010CE4
-	ldrb r0, [r0]
-	movs r1, #1
-	bl SendDisconnectCommand
-	ldr r1, _08010CE8
-	movs r0, #0
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08010CE4: .4byte sRfuLinkWork5
-_08010CE8: .4byte sRfuLinkWork8
-	thumb_func_end DisconnectNewChild
+	.section .text.b6403_after_disconnectnewchild, "ax", %progbits
 
 	.section .text.b6371_after_startdisconnectnewchild, "ax", %progbits
 

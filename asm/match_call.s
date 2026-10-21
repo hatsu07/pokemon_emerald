@@ -1903,23 +1903,7 @@ _081968CA:
 _081968E4: .4byte gSpeciesNames
 	thumb_func_end PopulateSpeciesFromTrainerParty
 
-	thumb_func_start PopulateBattleFrontierFacilityName
-PopulateBattleFrontierFacilityName:
-	push {lr}
-	adds r0, r1, #0
-	ldr r2, _08196900
-	ldr r1, _08196904
-	ldrh r1, [r1]
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldr r1, [r1]
-	bl StringCopy
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08196900: .4byte sBattleFrontierFacilityNames
-_08196904: .4byte sBattleFrontierStreakInfo
-	thumb_func_end PopulateBattleFrontierFacilityName
+	.section .text.b6403_after_populatebattlefrontierfacilityname, "ax", %progbits
 
 	thumb_func_start PopulateBattleFrontierStreak
 PopulateBattleFrontierStreak:
