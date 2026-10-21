@@ -3410,37 +3410,7 @@ _08086A4A:
 
 	.section .text.overworld_after_keyintercb_donothingandkeepalive, "ax", %progbits
 
-	thumb_func_start KeyInterCB_Ready
-KeyInterCB_Ready:
-	push {lr}
-	ldr r1, _08086AF8
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #0x82
-	bne _08086B04
-	ldr r0, _08086AFC
-	ldrh r1, [r0, #0x2e]
-	movs r0, #2
-	ands r0, r1
-	cmp r0, #0
-	beq _08086B08
-	ldr r0, _08086B00
-	bl SetKeyInterceptCallback
-	movs r0, #0x1d
-	b _08086B0A
-	.align 2, 0
-_08086AF8: .4byte sOverworldWork2
-_08086AFC: .4byte gMain
-_08086B00: .4byte KeyInterCB_DoNothingAndKeepAlive
-_08086B04:
-	bl CheckRfuKeepAliveTimer
-_08086B08:
-	movs r0, #0x11
-_08086B0A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end KeyInterCB_Ready
+	.section .text.b6318_after_keyintercb_ready, "ax", %progbits
 
 	.section .text.overworld_after_keyintercb_setter_b10, "ax", %progbits
 

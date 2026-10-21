@@ -1,3 +1,16 @@
+#if defined(B6318_OVERWORLD_KEYINTERCB_READY)
+typedef unsigned char B6318_u8;
+typedef signed char B6318_s8;
+typedef unsigned short B6318_u16;
+typedef signed short B6318_s16;
+typedef unsigned int B6318_u32;
+typedef signed int B6318_s32;
+
+#ifdef B6318_OVERWORLD_KEYINTERCB_READY
+extern B6318_u8 sOverworldWork2[];typedef struct {B6318_u8 pad[46];B6318_u16 keys;} B6318Main;extern B6318Main gMain;extern void SetKeyInterceptCallback(void (*)(void));extern void KeyInterCB_DoNothingAndKeepAlive(void);extern void CheckRfuKeepAliveTimer(void);
+int KeyInterCB_Ready(int player){if(sOverworldWork2[player]==0x82){if(gMain.keys&2){SetKeyInterceptCallback(KeyInterCB_DoNothingAndKeepAlive);return 29;}}else CheckRfuKeepAliveTimer();return 17;}
+#endif
+#else
 #if defined(B6316_OVERWORLD_LOADCURRENTMAPDATA) || defined(B6316_OVERWORLD_LOADSAVEBLOCKMAPHEADER) || defined(B6316_OVERWORLD_SETDEFAULTFLASHLEVEL) || defined(B6316_OVERWORLD_CB2_RETURNTOFIELDLINK)
 typedef unsigned char B6316_u8;
 typedef signed char B6316_s8;
@@ -1021,3 +1034,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6314 ROM-exact matching-C slices */
 
 #endif /* B6316 ROM-exact matching-C slices */
+
+#endif /* B6318 ROM-exact matching-C slices */

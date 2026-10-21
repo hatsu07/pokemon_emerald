@@ -488,6 +488,9 @@ add_agbcc_module(B6316_OVERWORLD_SETDEFAULTFLASHLEVEL overworld_b6316_setdefault
 add_agbcc_module(B6316_OVERWORLD_CB2_RETURNTOFIELDLINK overworld_b6316_cb2_returntofieldlink NO_APPEND
     SOURCE overworld DEFINES B6316_OVERWORLD_CB2_RETURNTOFIELDLINK
     SYMBOL_SIZES "CB2_ReturnToFieldLink=40")
+add_agbcc_module(B6318_OVERWORLD_KEYINTERCB_READY overworld_b6318_keyintercb_ready NO_APPEND
+    SOURCE overworld DEFINES B6318_OVERWORLD_KEYINTERCB_READY
+    SYMBOL_SIZES "KeyInterCB_Ready=60")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -717,6 +720,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6302_after_keyintercb_defertosendqueue)\n"
     "    \"${C_BUILD_DIR}/overworld_keyintercb_donothingandkeepalive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_keyintercb_donothingandkeepalive)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6318_keyintercb_ready.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6318_after_keyintercb_ready)\n"
     "    \"${C_BUILD_DIR}/overworld_keyintercb_setter_b10.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_keyintercb_setter_b10)\n"
     "    \"${C_BUILD_DIR}/overworld_keyintercb_sendnothing2.o\"(.text)\n"
@@ -956,6 +961,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6316_loadsaveblockmapheader.o"
         "${C_BUILD_DIR}/overworld_b6316_setdefaultflashlevel.o"
         "${C_BUILD_DIR}/overworld_b6316_cb2_returntofieldlink.o"
+        "${C_BUILD_DIR}/overworld_b6318_keyintercb_ready.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -1110,4 +1116,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6316_loadsaveblockmapheader.o"
         "${C_BUILD_DIR}/overworld_b6316_setdefaultflashlevel.o"
         "${C_BUILD_DIR}/overworld_b6316_cb2_returntofieldlink.o"
+        "${C_BUILD_DIR}/overworld_b6318_keyintercb_ready.o"
     VERBATIM)

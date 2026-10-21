@@ -3154,50 +3154,7 @@ _080AD904:
 _080AD90C: .4byte gWeatherPtr
 	thumb_func_end CreateAshSprites
 
-	thumb_func_start DestroyAshSprites
-DestroyAshSprites:
-	push {r4, r5, lr}
-	ldr r0, _080AD95C
-	ldr r1, [r0]
-	movs r2, #0xe0
-	lsls r2, r2, #3
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _080AD954
-	movs r4, #0
-	adds r5, r1, #0
-	adds r5, #0xf0
-_080AD928:
-	lsls r0, r4, #2
-	adds r0, r5, r0
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _080AD936
-	bl DestroySprite
-_080AD936:
-	adds r0, r4, #1
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	cmp r4, #0x13
-	bls _080AD928
-	ldr r0, _080AD960
-	bl FreeSpriteTilesByTag
-	ldr r0, _080AD95C
-	ldr r0, [r0]
-	movs r1, #0xe0
-	lsls r1, r1, #3
-	adds r0, r0, r1
-	movs r1, #0
-	strb r1, [r0]
-_080AD954:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AD95C: .4byte gWeatherPtr
-_080AD960: .4byte 0x1202
-	thumb_func_end DestroyAshSprites
+	.section .text.b6318_after_destroyashsprites, "ax", %progbits
 
 	thumb_func_start UpdateAshSprite
 UpdateAshSprite:
@@ -4344,45 +4301,7 @@ _080AE2E8: .4byte gSineTable
 	.section .text.b6088_weather_after_drought_finish, "ax", %progbits
 	.align 2, 0
 
-	thumb_func_start Bubbles_InitVars
-Bubbles_InitVars:
-	push {r4, r5, lr}
-	bl Fog1_InitVars
-	ldr r0, _080AE370
-	ldr r4, [r0]
-	ldr r1, _080AE374
-	adds r0, r4, r1
-	ldrb r5, [r0]
-	cmp r5, #0
-	bne _080AE368
-	ldr r0, _080AE378
-	bl LoadSpriteSheet
-	movs r2, #0xe5
-	lsls r2, r2, #3
-	adds r0, r4, r2
-	strh r5, [r0]
-	ldr r0, _080AE37C
-	ldrb r1, [r0]
-	subs r2, #2
-	adds r0, r4, r2
-	strh r1, [r0]
-	ldr r1, _080AE380
-	adds r0, r4, r1
-	strh r5, [r0]
-	adds r2, #6
-	adds r0, r4, r2
-	strh r5, [r0]
-_080AE368:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AE370: .4byte gWeatherPtr
-_080AE374: .4byte 0x0000072E
-_080AE378: .4byte sFieldWeatherBubbleSpriteSheet
-_080AE37C: .4byte sFieldWeatherBubbleStartDelays
-_080AE380: .4byte 0x0000072A
-	thumb_func_end Bubbles_InitVars
+	.section .text.b6318_after_bubbles_initvars, "ax", %progbits
 
 
 	.section .text.b6098_weather_after_bubbles_initall, "ax", %progbits

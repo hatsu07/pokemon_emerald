@@ -1,3 +1,20 @@
+#if defined(B6318_FIELD_WEATHER_EFFECT_DESTROYASHSPRITES) || defined(B6318_FIELD_WEATHER_EFFECT_BUBBLES_INITVARS)
+typedef unsigned char B6318_u8;
+typedef signed char B6318_s8;
+typedef unsigned short B6318_u16;
+typedef signed short B6318_s16;
+typedef unsigned int B6318_u32;
+typedef signed int B6318_s32;
+
+#ifdef B6318_FIELD_WEATHER_EFFECT_DESTROYASHSPRITES
+extern B6318_u8 *gWeatherPtr;extern void DestroySprite(void *);extern void FreeSpriteTilesByTag(B6318_u16);
+void DestroyAshSprites(void){B6318_u8 *w=gWeatherPtr;if(w[0x700]){B6318_u16 i=0;B6318_u8 *base=w+0xf0;while(i<20){B6318_u32 offset=(B6318_u32)i<<2;void *spr=*(void **)(base+offset);if(spr)DestroySprite(spr);++i;}FreeSpriteTilesByTag(0x1202);gWeatherPtr[0x700]=0;}}
+#endif
+#ifdef B6318_FIELD_WEATHER_EFFECT_BUBBLES_INITVARS
+extern B6318_u8 *gWeatherPtr;extern void Fog1_InitVars(void);extern void LoadSpriteSheet(void *);extern B6318_u8 sFieldWeatherBubbleSpriteSheet[];extern B6318_u8 sFieldWeatherBubbleStartDelays[];
+void Bubbles_InitVars(void){Fog1_InitVars();{B6318_u8 *w=gWeatherPtr;B6318_u8 zero=w[0x72e];if(zero==0){B6318_u16 *p;LoadSpriteSheet(sFieldWeatherBubbleSpriteSheet);p=(B6318_u16 *)(w+0x728);*p=zero;{B6318_u8 delay=sFieldWeatherBubbleStartDelays[0];*(B6318_u16 *)((B6318_u8 *)p-2)=delay;}*(B6318_u16 *)(w+0x72a)=zero;*(B6318_u16 *)(w+0x72c)=zero;}}}
+#endif
+#else
 #if defined(B6316_FIELD_WEATHER_EFFECT_DESTROYCLOUDSPRITES) || defined(B6316_FIELD_WEATHER_EFFECT_DESTROYFOG2SPRITES)
 typedef unsigned char B6316_u8;
 typedef signed char B6316_s8;
@@ -320,3 +337,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6310 ROM-exact matching-C slices */
 
 #endif /* B6316 ROM-exact matching-C slices */
+
+#endif /* B6318 ROM-exact matching-C slices */
