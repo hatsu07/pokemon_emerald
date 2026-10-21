@@ -1,3 +1,36 @@
+#if defined(B6359_LINK_RFU_RFU_LMAN_POWERDOWNRFU) || defined(B6359_LINK_RFU_STOPUNIONROOMLINKMANAGER) || defined(B6359_LINK_RFU_RFU_SET_ZERO) || defined(B6359_LINK_RFU_RFU_GETLINKPLAYERCOUNT) || defined(B6359_LINK_RFU_RFUGETSTATUS) || defined(B6359_LINK_RFU_RFU_ISMASTER)
+typedef unsigned char B6359_u8;
+typedef signed char B6359_s8;
+typedef unsigned short B6359_u16;
+typedef signed short B6359_s16;
+typedef unsigned int B6359_u32;
+typedef signed int B6359_s32;
+
+#ifdef B6359_LINK_RFU_RFU_LMAN_POWERDOWNRFU
+extern B6359_u8 sRfuLinkWork5[];
+void rfu_LMAN_powerDownRFU(void){sRfuLinkWork5[4]=0x15;}
+#endif
+#ifdef B6359_LINK_RFU_STOPUNIONROOMLINKMANAGER
+extern B6359_u16 sRfuLinkWork8[];
+void StopUnionRoomLinkManager(void){sRfuLinkWork8[2]=0xe;}
+#endif
+#ifdef B6359_LINK_RFU_RFU_SET_ZERO
+extern B6359_u32 sRfuLinkWork8;
+void Rfu_set_zero(void){sRfuLinkWork8=0;}
+#endif
+#ifdef B6359_LINK_RFU_RFU_GETLINKPLAYERCOUNT
+extern B6359_u8 sRfuLinkWork8[];
+B6359_u8 Rfu_GetLinkPlayerCount(void){return sRfuLinkWork8[0xd];}
+#endif
+#ifdef B6359_LINK_RFU_RFUGETSTATUS
+extern B6359_u8 sRfuLinkWork8[];
+B6359_u8 RfuGetStatus(void){return sRfuLinkWork8[0xf1];}
+#endif
+#ifdef B6359_LINK_RFU_RFU_ISMASTER
+extern B6359_u8 sRfuLinkWork8[];
+B6359_u8 Rfu_IsMaster(void){return sRfuLinkWork8[0xc];}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner link_rfu. */
 #if defined(B5760_LINK_RFU_GETHOSTRFUGAMEDATA) || defined(B5762_LINK_RFU_SETHOSTRFUUSERNAME) || defined(B5762_LINK_RFU_ISUNIONROOMLISTENTASKACTIVE) || defined(B5798_LINK_RFU_GETRFUSENDQUEUELENGTH) || defined(B5901_LINK_RFU_RFUVSYNC)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -23,3 +56,5 @@ extern void rfu_syncVBlank_(void);
 void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif
 #endif
+
+#endif /* B6359 ROM-exact matching-C slices */

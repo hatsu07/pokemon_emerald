@@ -16,17 +16,47 @@ add_agbcc_module(B5901_LINK_RFU_RFUVSYNC link_rfu_rfuvsync NO_APPEND
     SYMBOL_SIZES
         "RfuVSync=12"
 )
+add_agbcc_module(B6359_LINK_RFU_RFU_LMAN_POWERDOWNRFU link_rfu_b6359_rfu_lman_powerdownrfu NO_APPEND
+    SOURCE link_rfu DEFINES B6359_LINK_RFU_RFU_LMAN_POWERDOWNRFU
+    SYMBOL_SIZES "rfu_LMAN_powerDownRFU=12")
+add_agbcc_module(B6359_LINK_RFU_STOPUNIONROOMLINKMANAGER link_rfu_b6359_stopunionroomlinkmanager NO_APPEND
+    SOURCE link_rfu DEFINES B6359_LINK_RFU_STOPUNIONROOMLINKMANAGER
+    SYMBOL_SIZES "StopUnionRoomLinkManager=12")
+add_agbcc_module(B6359_LINK_RFU_RFU_SET_ZERO link_rfu_b6359_rfu_set_zero NO_APPEND
+    SOURCE link_rfu DEFINES B6359_LINK_RFU_RFU_SET_ZERO
+    SYMBOL_SIZES "Rfu_set_zero=12")
+add_agbcc_module(B6359_LINK_RFU_RFU_GETLINKPLAYERCOUNT link_rfu_b6359_rfu_getlinkplayercount NO_APPEND
+    SOURCE link_rfu DEFINES B6359_LINK_RFU_RFU_GETLINKPLAYERCOUNT
+    SYMBOL_SIZES "Rfu_GetLinkPlayerCount=12")
+add_agbcc_module(B6359_LINK_RFU_RFUGETSTATUS link_rfu_b6359_rfugetstatus NO_APPEND
+    SOURCE link_rfu DEFINES B6359_LINK_RFU_RFUGETSTATUS
+    SYMBOL_SIZES "RfuGetStatus=12")
+add_agbcc_module(B6359_LINK_RFU_RFU_ISMASTER link_rfu_b6359_rfu_ismaster NO_APPEND
+    SOURCE link_rfu DEFINES B6359_LINK_RFU_RFU_ISMASTER
+    SYMBOL_SIZES "Rfu_IsMaster=12")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_lman_powerdownrfu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_lman_powerdownrfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6082_link_rfu_after_debug_noops)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6359_stopunionroomlinkmanager.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_stopunionroomlinkmanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_gethostrfugamedata)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_set_zero.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_set_zero)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_getlinkplayercount.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_getlinkplayercount)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6359_rfugetstatus.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfugetstatus)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_ismaster.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_ismaster)\n"
     "    \"${C_BUILD_DIR}/link_rfu_rfuvsync.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_rfuvsync)\n"
     "    \"${C_BUILD_DIR}/link_rfu_isunionroomlistentaskactive.o\"(.text)\n"
@@ -46,6 +76,12 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_isunionroomlistentaskactive.o"
         "${C_BUILD_DIR}/link_rfu_getrfusendqueuelength.o"
         "${C_BUILD_DIR}/link_rfu_rfuvsync.o"
+        "${C_BUILD_DIR}/link_rfu_b6359_rfu_lman_powerdownrfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6359_stopunionroomlinkmanager.o"
+        "${C_BUILD_DIR}/link_rfu_b6359_rfu_set_zero.o"
+        "${C_BUILD_DIR}/link_rfu_b6359_rfu_getlinkplayercount.o"
+        "${C_BUILD_DIR}/link_rfu_b6359_rfugetstatus.o"
+        "${C_BUILD_DIR}/link_rfu_b6359_rfu_ismaster.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -54,4 +90,10 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_getrfusendqueuelength.o"
         "${C_BUILD_DIR}/link_rfu_rfuvsync.o"
         "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/link_rfu_b6359_rfu_lman_powerdownrfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6359_stopunionroomlinkmanager.o"
+        "${C_BUILD_DIR}/link_rfu_b6359_rfu_set_zero.o"
+        "${C_BUILD_DIR}/link_rfu_b6359_rfu_getlinkplayercount.o"
+        "${C_BUILD_DIR}/link_rfu_b6359_rfugetstatus.o"
+        "${C_BUILD_DIR}/link_rfu_b6359_rfu_ismaster.o"
     VERBATIM)

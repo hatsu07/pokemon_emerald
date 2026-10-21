@@ -4282,15 +4282,7 @@ _08008584: .4byte sSpriteWork4
 _08008588: .4byte 0x0000FFFF
 	thumb_func_end FreeSpritePaletteByTag
 
-	thumb_func_start SetSubspriteTables
-SetSubspriteTables:
-	str r1, [r0, #0x18]
-	adds r0, #0x42
-	movs r1, #0x40
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-	thumb_func_end SetSubspriteTables
+	.section .text.b6359_after_setsubspritetables, "ax", %progbits
 
 	thumb_func_start AddSpriteToOamBuffer
 AddSpriteToOamBuffer:

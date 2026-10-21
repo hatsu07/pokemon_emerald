@@ -2104,15 +2104,7 @@ _08009FA8: .4byte sLinkWork39
 _08009FAC: .4byte LinkCB_BlockSendEnd
 	thumb_func_end LinkCB_BlockSend
 
-	thumb_func_start LinkCB_BlockSendEnd
-LinkCB_BlockSendEnd:
-	ldr r1, _08009FB8
-	movs r0, #0
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_08009FB8: .4byte sLinkWork39
-	thumb_func_end LinkCB_BlockSendEnd
+	.section .text.b6359_after_linkcb_blocksendend, "ax", %progbits
 
 	thumb_func_start LinkCB_BerryBlenderSendHeldKeys
 LinkCB_BerryBlenderSendHeldKeys:

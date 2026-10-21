@@ -1,3 +1,16 @@
+#if defined(B6359_LINK_LINKCB_BLOCKSENDEND)
+typedef unsigned char B6359_u8;
+typedef signed char B6359_s8;
+typedef unsigned short B6359_u16;
+typedef signed short B6359_s16;
+typedef unsigned int B6359_u32;
+typedef signed int B6359_s32;
+
+#ifdef B6359_LINK_LINKCB_BLOCKSENDEND
+extern B6359_u32 sLinkWork39;
+void LinkCB_BlockSendEnd(void){sLinkWork39=0;}
+#endif
+#else
 /* Matching C getters and accessors at their original ASM offsets. */
 /* Runtime labels keep the original JP linker addresses. */
 #if defined(LINK_GET_BERRY_KEY_SEND_ATTEMPTS) || defined(LINK_GET_SAVED_PLAYER_COUNT) || defined(LINK_GET_SAVED_MULTIPLAYER_ID) || defined(LINK_GET_DUMMY2) || defined(LINK_SET_SUPPRESS_LINK_ERROR_MESSAGE) || defined(LINK_GET_WIRELESS_COMM_TYPE) || defined(LINK_SET_LOCAL_LINK_PLAYER_ID) || defined(LINK_GET_LINK_PLAYER_TRAINER_ID) || defined(LINK_SET_LINK_DEBUG_VALUES) || defined(LINK_GET_LINK_PLAYER_COUNT_2) || defined(LINK_SET_LINK_ERROR_BUFFER) || defined(LINK_GET_SIO_MULTI_SI) || defined(LINK_IS_LINK_CONNECTION_ESTABLISHED) || defined(LINK_IS_LINK_RECV_QUEUE_AT_OVERWORLD_MAX) || defined(B5798_LINK_HASLINKERROROCCURRED)
@@ -57,3 +70,5 @@ extern u8 sLinkWork18;
 u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif
 #endif
+
+#endif /* B6359 ROM-exact matching-C slices */

@@ -210,15 +210,7 @@ _0800BAE4:
 _0800BB00: .4byte sRfuLinkWork5
 	thumb_func_end rfu_LMAN_clearVariables
 
-	thumb_func_start rfu_LMAN_powerDownRFU
-rfu_LMAN_powerDownRFU:
-	ldr r1, _0800BB0C
-	movs r0, #0x15
-	strb r0, [r1, #4]
-	bx lr
-	.align 2, 0
-_0800BB0C: .4byte sRfuLinkWork5
-	thumb_func_end rfu_LMAN_powerDownRFU
+	.section .text.b6359_after_rfu_lman_powerdownrfu, "ax", %progbits
 
 	thumb_func_start rfu_LMAN_establishConnection
 rfu_LMAN_establishConnection:
@@ -6386,15 +6378,7 @@ _0800EA36:
 	.align 2, 0
 	thumb_func_end WaitRfuState
 
-	thumb_func_start StopUnionRoomLinkManager
-StopUnionRoomLinkManager:
-	ldr r1, _0800EA44
-	movs r0, #0xe
-	strh r0, [r1, #4]
-	bx lr
-	.align 2, 0
-_0800EA44: .4byte sRfuLinkWork8
-	thumb_func_end StopUnionRoomLinkManager
+	.section .text.b6359_after_stopunionroomlinkmanager, "ax", %progbits
 
 	thumb_func_start ReadySendDataForSlots
 ReadySendDataForSlots:
@@ -7521,15 +7505,7 @@ _0800F2F0: .4byte sASCII_RfuFuncNullAssertion
 _0800F2F4: .4byte SendKeysToRfu
 	thumb_func_end StartSendingKeysToRfu
 
-	thumb_func_start Rfu_set_zero
-Rfu_set_zero:
-	ldr r1, _0800F300
-	movs r0, #0
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_0800F300: .4byte sRfuLinkWork8
-	thumb_func_end Rfu_set_zero
+	.section .text.b6359_after_rfu_set_zero, "ax", %progbits
 
 	thumb_func_start Rfu_BerryBlenderSendHeldKeys
 Rfu_BerryBlenderSendHeldKeys:
@@ -9261,14 +9237,7 @@ _0800FFEE:
 	.align 2, 0
 	thumb_func_end rfu_get_multiplayer_id
 
-	thumb_func_start Rfu_GetLinkPlayerCount
-Rfu_GetLinkPlayerCount:
-	ldr r0, _0800FFFC
-	ldrb r0, [r0, #0xd]
-	bx lr
-	.align 2, 0
-_0800FFFC: .4byte sRfuLinkWork8
-	thumb_func_end Rfu_GetLinkPlayerCount
+	.section .text.b6359_after_rfu_getlinkplayercount, "ax", %progbits
 
 	thumb_func_start IsLinkRfuTaskFinished
 IsLinkRfuTaskFinished:
@@ -12083,15 +12052,7 @@ RfuSetStatus:
 _08011560: .4byte sRfuLinkWork8
 	thumb_func_end RfuSetStatus
 
-	thumb_func_start RfuGetStatus
-RfuGetStatus:
-	ldr r0, _0801156C
-	adds r0, #0xf1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0801156C: .4byte sRfuLinkWork8
-	thumb_func_end RfuGetStatus
+	.section .text.b6359_after_rfugetstatus, "ax", %progbits
 
 	thumb_func_start RfuHasErrored
 RfuHasErrored:
@@ -12124,14 +12085,7 @@ Rfu_IsPlayerExchangeActive:
 _08011598: .4byte sRfuLinkWork8
 	thumb_func_end Rfu_IsPlayerExchangeActive
 
-	thumb_func_start Rfu_IsMaster
-Rfu_IsMaster:
-	ldr r0, _080115A4
-	ldrb r0, [r0, #0xc]
-	bx lr
-	.align 2, 0
-_080115A4: .4byte sRfuLinkWork8
-	thumb_func_end Rfu_IsMaster
+	.section .text.b6359_after_rfu_ismaster, "ax", %progbits
 
 	.section .text.link_rfu_after_rfuvsync, "ax", %progbits
 

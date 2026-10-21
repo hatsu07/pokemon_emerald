@@ -30,6 +30,9 @@ add_agbcc_module(LINK_IS_LINK_RECV_QUEUE_AT_OVERWORLD_MAX link_islinkrecvqueueat
     SOURCE link DEFINES LINK_IS_LINK_RECV_QUEUE_AT_OVERWORLD_MAX)
 add_agbcc_module(B5798_LINK_HASLINKERROROCCURRED link_haslinkerroroccurred NO_APPEND
     SOURCE link DEFINES B5798_LINK_HASLINKERROROCCURRED)
+add_agbcc_module(B6359_LINK_LINKCB_BLOCKSENDEND link_b6359_linkcb_blocksendend NO_APPEND
+    SOURCE link DEFINES B6359_LINK_LINKCB_BLOCKSENDEND
+    SYMBOL_SIZES "LinkCB_BlockSendEnd=12")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -39,6 +42,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlocallinkplayerid)\n"
     "    \"${C_BUILD_DIR}/link_getlinkplayertrainerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getlinkplayertrainerid)\n"
+    "    \"${C_BUILD_DIR}/link_b6359_linkcb_blocksendend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6359_after_linkcb_blocksendend)\n"
     "    \"${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getberryblenderkeysendattempts)\n"
     "    \"${C_BUILD_DIR}/link_setlinkdebugvalues.o\"(.text)\n"
@@ -87,6 +92,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_haslinkerroroccurred.o"
         "${C_BUILD_DIR}/link_islinkrecvqueueatoverworldmax.o"
         "${C_BUILD_DIR}/link_getwirelesscommtype.o"
+        "${C_BUILD_DIR}/link_b6359_linkcb_blocksendend.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -104,4 +110,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_islinkrecvqueueatoverworldmax.o"
         "${C_BUILD_DIR}/link_getwirelesscommtype.o"
         "${LINK_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/link_b6359_linkcb_blocksendend.o"
     VERBATIM)
