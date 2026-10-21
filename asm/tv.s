@@ -7077,15 +7077,7 @@ _080F0298: .4byte sTaskWork10
 _080F029C: .4byte 0x000027E8
 	thumb_func_end InterviewBefore_PkmnFanClubOpinions
 
-	thumb_func_start InterviewBefore_Dummy
-InterviewBefore_Dummy:
-	ldr r1, _080F02A8
-	movs r0, #1
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_080F02A8: .4byte gSpecialVar_Result
-	thumb_func_end InterviewBefore_Dummy
+	.section .text.b6366_after_interviewbefore_dummy, "ax", %progbits
 
 	thumb_func_start InterviewBefore_NameRater
 InterviewBefore_NameRater:
@@ -18062,13 +18054,5 @@ _080F5FA8: .4byte gSpecialVar_0x8004
 _080F5FAC: .4byte 0x000027CD
 	thumb_func_end TVShowDone
 
-	thumb_func_start ResetTVShowState
-ResetTVShowState:
-	ldr r1, _080F5FB8
-	movs r0, #0
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_080F5FB8: .4byte sTVShowState
-	thumb_func_end ResetTVShowState
+	.section .text.b6366_after_resettvshowstate, "ax", %progbits
 

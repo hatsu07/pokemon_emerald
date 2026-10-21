@@ -5496,17 +5496,7 @@ _0800E338: .4byte gTasks
 _0800E33C: .4byte Task_PlayerExchange
 	thumb_func_end Task_ParentSearchForChildren
 
-	thumb_func_start Rfu_GetIndexOfNewestChild
-Rfu_GetIndexOfNewestChild:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0800E34C
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0800E34C: .4byte sPlayerBitsToNewChildIdx
-	thumb_func_end Rfu_GetIndexOfNewestChild
+	.section .text.b6366_after_rfu_getindexofnewestchild, "ax", %progbits
 
 	thumb_func_start SetLinkPlayerIdsFromSlots
 SetLinkPlayerIdsFromSlots:
@@ -12033,17 +12023,7 @@ _0801154C: .4byte sRfuLinkWork8
 _08011550: .4byte 0x0000099C
 	thumb_func_end RfuSetNormalDisconnectMode
 
-	thumb_func_start RfuSetStatus
-RfuSetStatus:
-	ldr r2, _08011560
-	adds r3, r2, #0
-	adds r3, #0xf1
-	strb r0, [r3]
-	strh r1, [r2, #0xa]
-	bx lr
-	.align 2, 0
-_08011560: .4byte sRfuLinkWork8
-	thumb_func_end RfuSetStatus
+	.section .text.b6366_after_rfusetstatus, "ax", %progbits
 
 	.section .text.b6359_after_rfugetstatus, "ax", %progbits
 
@@ -12066,17 +12046,7 @@ _08011586:
 	.align 2, 0
 	thumb_func_end RfuHasErrored
 
-	thumb_func_start Rfu_IsPlayerExchangeActive
-Rfu_IsPlayerExchangeActive:
-	ldr r0, _08011598
-	movs r1, #0x9a
-	lsls r1, r1, #4
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08011598: .4byte sRfuLinkWork8
-	thumb_func_end Rfu_IsPlayerExchangeActive
+	.section .text.b6366_after_rfu_isplayerexchangeactive, "ax", %progbits
 
 	.section .text.b6359_after_rfu_ismaster, "ax", %progbits
 

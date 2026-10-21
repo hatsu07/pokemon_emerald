@@ -1,3 +1,28 @@
+#if defined(B6366_POKEMON_JUMP_DISALLOWVINEUPDATES) || defined(B6366_POKEMON_JUMP_ALLOWVINEUPDATES) || defined(B6366_POKEMON_JUMP_CLEARUNREADFIELD) || defined(B6366_POKEMON_JUMP_UNPACKPRIZEDATA)
+typedef unsigned char B6366_u8;
+typedef signed char B6366_s8;
+typedef unsigned short B6366_u16;
+typedef signed short B6366_s16;
+typedef unsigned int B6366_u32;
+typedef signed int B6366_s32;
+
+#ifdef B6366_POKEMON_JUMP_DISALLOWVINEUPDATES
+extern B6366_u8 *sPokemonJump;
+void DisallowVineUpdates(void){sPokemonJump[0x46]=0;}
+#endif
+#ifdef B6366_POKEMON_JUMP_ALLOWVINEUPDATES
+extern B6366_u8 *sPokemonJump;
+void AllowVineUpdates(void){sPokemonJump[0x46]=1;}
+#endif
+#ifdef B6366_POKEMON_JUMP_CLEARUNREADFIELD
+extern B6366_u8 *sPokemonJump;
+void ClearUnreadField(void){sPokemonJump[0x44]=0;}
+#endif
+#ifdef B6366_POKEMON_JUMP_UNPACKPRIZEDATA
+
+void UnpackPrizeData(B6366_u32 packed,B6366_u16 *lo,B6366_u16 *hi){packed<<=16;*hi=(B6366_u16)(packed>>28);packed<<=4;*lo=(B6366_u16)(packed>>20);}
+#endif
+#else
 #if defined(B6363_POKEMON_JUMP_ISGAMEOVER) || defined(B6363_POKEMON_JUMP_INITPOKEJUMPGFX)
 typedef unsigned char B6363_u8;
 typedef signed char B6363_s8;
@@ -31,3 +56,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif
 
 #endif /* B6363 ROM-exact matching-C slices */
+
+#endif /* B6366 ROM-exact matching-C slices */

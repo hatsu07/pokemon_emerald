@@ -3277,29 +3277,9 @@ _0802BF4A:
 _0802BF50: .4byte sPokemonJump
 	thumb_func_end TryUpdateVineSwing
 
-	thumb_func_start DisallowVineUpdates
-DisallowVineUpdates:
-	ldr r0, _0802BF60
-	ldr r0, [r0]
-	adds r0, #0x46
-	movs r1, #0
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_0802BF60: .4byte sPokemonJump
-	thumb_func_end DisallowVineUpdates
+	.section .text.b6366_after_disallowvineupdates, "ax", %progbits
 
-	thumb_func_start AllowVineUpdates
-AllowVineUpdates:
-	ldr r0, _0802BF70
-	ldr r0, [r0]
-	adds r0, #0x46
-	movs r1, #1
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_0802BF70: .4byte sPokemonJump
-	thumb_func_end AllowVineUpdates
+	.section .text.b6366_after_allowvineupdates, "ax", %progbits
 
 	thumb_func_start HandleMonState
 HandleMonState:
@@ -3989,17 +3969,7 @@ _0802C466:
 _0802C470: .4byte sPokemonJump
 	thumb_func_end GetNumPlayersForBonus
 
-	thumb_func_start ClearUnreadField
-ClearUnreadField:
-	ldr r0, _0802C480
-	ldr r0, [r0]
-	adds r0, #0x44
-	movs r1, #0
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_0802C480: .4byte sPokemonJump
-	thumb_func_end ClearUnreadField
+	.section .text.b6366_after_clearunreadfield, "ax", %progbits
 
 
 	.section .text.pokemon_jump_after_getscorebonus, "ax", %progbits
@@ -4067,17 +4037,7 @@ GetPrizeData:
 _0802C4F8: .4byte 0x00000FFF
 	thumb_func_end GetPrizeData
 
-	thumb_func_start UnpackPrizeData
-UnpackPrizeData:
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x1c
-	strh r3, [r2]
-	lsls r0, r0, #4
-	lsrs r0, r0, #0x14
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-	thumb_func_end UnpackPrizeData
+	.section .text.b6366_after_unpackprizedata, "ax", %progbits
 
 	thumb_func_start GetPrizeItemId
 GetPrizeItemId:

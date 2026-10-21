@@ -40,6 +40,15 @@ add_agbcc_module(B6361_LINK_RFU_RFU_LMAN_SETLMANCALLBACK link_rfu_b6361_rfu_lman
 add_agbcc_module(B6363_LINK_RFU_READU16 link_rfu_b6363_readu16 NO_APPEND
     SOURCE link_rfu DEFINES B6363_LINK_RFU_READU16
     SYMBOL_SIZES "ReadU16=12")
+add_agbcc_module(B6366_LINK_RFU_RFU_GETINDEXOFNEWESTCHILD link_rfu_b6366_rfu_getindexofnewestchild NO_APPEND
+    SOURCE link_rfu DEFINES B6366_LINK_RFU_RFU_GETINDEXOFNEWESTCHILD
+    SYMBOL_SIZES "Rfu_GetIndexOfNewestChild=16")
+add_agbcc_module(B6366_LINK_RFU_RFUSETSTATUS link_rfu_b6366_rfusetstatus NO_APPEND
+    SOURCE link_rfu DEFINES B6366_LINK_RFU_RFUSETSTATUS
+    SYMBOL_SIZES "RfuSetStatus=16")
+add_agbcc_module(B6366_LINK_RFU_RFU_ISPLAYEREXCHANGEACTIVE link_rfu_b6366_rfu_isplayerexchangeactive NO_APPEND
+    SOURCE link_rfu DEFINES B6366_LINK_RFU_RFU_ISPLAYEREXCHANGEACTIVE
+    SYMBOL_SIZES "Rfu_IsPlayerExchangeActive=16")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -51,6 +60,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6361_after_rfu_lman_setlmancallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6082_link_rfu_after_debug_noops)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6366_rfu_getindexofnewestchild.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfu_getindexofnewestchild)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_stopunionroomlinkmanager.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_stopunionroomlinkmanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o\"(.text)\n"
@@ -61,8 +72,12 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_getlinkplayercount)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6366_rfusetstatus.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfusetstatus)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfugetstatus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfugetstatus)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6366_rfu_isplayerexchangeactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfu_isplayerexchangeactive)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_ismaster.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_ismaster)\n"
     "    \"${C_BUILD_DIR}/link_rfu_rfuvsync.o\"(.text)\n"
@@ -94,6 +109,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6359_rfu_ismaster.o"
         "${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o"
         "${C_BUILD_DIR}/link_rfu_b6363_readu16.o"
+        "${C_BUILD_DIR}/link_rfu_b6366_rfu_getindexofnewestchild.o"
+        "${C_BUILD_DIR}/link_rfu_b6366_rfusetstatus.o"
+        "${C_BUILD_DIR}/link_rfu_b6366_rfu_isplayerexchangeactive.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -110,4 +128,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6359_rfu_ismaster.o"
         "${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o"
         "${C_BUILD_DIR}/link_rfu_b6363_readu16.o"
+        "${C_BUILD_DIR}/link_rfu_b6366_rfu_getindexofnewestchild.o"
+        "${C_BUILD_DIR}/link_rfu_b6366_rfusetstatus.o"
+        "${C_BUILD_DIR}/link_rfu_b6366_rfu_isplayerexchangeactive.o"
     VERBATIM)

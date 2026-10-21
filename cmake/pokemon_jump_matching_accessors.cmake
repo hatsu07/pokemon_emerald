@@ -11,6 +11,18 @@ add_agbcc_module(B6363_POKEMON_JUMP_ISGAMEOVER pokemon_jump_b6363_isgameover NO_
 add_agbcc_module(B6363_POKEMON_JUMP_INITPOKEJUMPGFX pokemon_jump_b6363_initpokejumpgfx NO_APPEND
     SOURCE pokemon_jump DEFINES B6363_POKEMON_JUMP_INITPOKEJUMPGFX
     SYMBOL_SIZES "InitPokeJumpGfx=12")
+add_agbcc_module(B6366_POKEMON_JUMP_DISALLOWVINEUPDATES pokemon_jump_b6366_disallowvineupdates NO_APPEND
+    SOURCE pokemon_jump DEFINES B6366_POKEMON_JUMP_DISALLOWVINEUPDATES
+    SYMBOL_SIZES "DisallowVineUpdates=16")
+add_agbcc_module(B6366_POKEMON_JUMP_ALLOWVINEUPDATES pokemon_jump_b6366_allowvineupdates NO_APPEND
+    SOURCE pokemon_jump DEFINES B6366_POKEMON_JUMP_ALLOWVINEUPDATES
+    SYMBOL_SIZES "AllowVineUpdates=16")
+add_agbcc_module(B6366_POKEMON_JUMP_CLEARUNREADFIELD pokemon_jump_b6366_clearunreadfield NO_APPEND
+    SOURCE pokemon_jump DEFINES B6366_POKEMON_JUMP_CLEARUNREADFIELD
+    SYMBOL_SIZES "ClearUnreadField=16")
+add_agbcc_module(B6366_POKEMON_JUMP_UNPACKPRIZEDATA pokemon_jump_b6366_unpackprizedata NO_APPEND
+    SOURCE pokemon_jump DEFINES B6366_POKEMON_JUMP_UNPACKPRIZEDATA
+    SYMBOL_SIZES "UnpackPrizeData=16")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -18,8 +30,16 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_isgameover.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_isgameover)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6366_disallowvineupdates.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_disallowvineupdates)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6366_allowvineupdates.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_allowvineupdates)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6366_clearunreadfield.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_clearunreadfield)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_getscorebonus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.pokemon_jump_after_getscorebonus)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6366_unpackprizedata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_unpackprizedata)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.pokemon_jump_after_getpokejumpmultiplayerid)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_initpokejumpgfx.o\"(.text)\n"
@@ -38,6 +58,10 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_getpokejumprecords.o"
         "${C_BUILD_DIR}/pokemon_jump_b6363_isgameover.o"
         "${C_BUILD_DIR}/pokemon_jump_b6363_initpokejumpgfx.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6366_disallowvineupdates.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6366_allowvineupdates.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6366_clearunreadfield.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6366_unpackprizedata.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -45,4 +69,8 @@ add_custom_command(
         "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/pokemon_jump_b6363_isgameover.o"
         "${C_BUILD_DIR}/pokemon_jump_b6363_initpokejumpgfx.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6366_disallowvineupdates.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6366_allowvineupdates.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6366_clearunreadfield.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6366_unpackprizedata.o"
     VERBATIM)

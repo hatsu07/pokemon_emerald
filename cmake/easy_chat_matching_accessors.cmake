@@ -5,6 +5,18 @@ add_agbcc_module(B5762_EASY_CHAT_GETEASYCHATWORDBUFFER easy_chat_geteasychatword
     SOURCE easy_chat DEFINES B5762_EASY_CHAT_GETEASYCHATWORDBUFFER)
 add_agbcc_module(B5798_EASY_CHAT_GETEASYCHATBACKUPSTATE easy_chat_geteasychatbackupstate NO_APPEND
     SOURCE easy_chat DEFINES B5798_EASY_CHAT_GETEASYCHATBACKUPSTATE)
+add_agbcc_module(B6366_EASY_CHAT_GETTITLETEXT easy_chat_b6366_gettitletext NO_APPEND
+    SOURCE easy_chat DEFINES B6366_EASY_CHAT_GETTITLETEXT
+    SYMBOL_SIZES "GetTitleText=12")
+add_agbcc_module(B6366_EASY_CHAT_GETNUMROWS easy_chat_b6366_getnumrows NO_APPEND
+    SOURCE easy_chat DEFINES B6366_EASY_CHAT_GETNUMROWS
+    SYMBOL_SIZES "GetNumRows=12")
+add_agbcc_module(B6366_EASY_CHAT_GETNUMCOLUMNS easy_chat_b6366_getnumcolumns NO_APPEND
+    SOURCE easy_chat DEFINES B6366_EASY_CHAT_GETNUMCOLUMNS
+    SYMBOL_SIZES "GetNumColumns=12")
+add_agbcc_module(B6366_EASY_CHAT_GETMAINCURSORCOLUMN easy_chat_b6366_getmaincursorcolumn NO_APPEND
+    SOURCE easy_chat DEFINES B6366_EASY_CHAT_GETMAINCURSORCOLUMN
+    SYMBOL_SIZES "GetMainCursorColumn=12")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -14,8 +26,16 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatbackupstate)\n"
     "    \"${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatscreentype)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6366_gettitletext.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6366_after_gettitletext)\n"
     "    \"${C_BUILD_DIR}/easy_chat_geteasychatwordbuffer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatwordbuffer)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6366_getnumrows.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6366_after_getnumrows)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6366_getnumcolumns.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6366_after_getnumcolumns)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6366_getmaincursorcolumn.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6366_after_getmaincursorcolumn)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -26,9 +46,17 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatwordbuffer.o"
+        "${C_BUILD_DIR}/easy_chat_b6366_gettitletext.o"
+        "${C_BUILD_DIR}/easy_chat_b6366_getnumrows.o"
+        "${C_BUILD_DIR}/easy_chat_b6366_getnumcolumns.o"
+        "${C_BUILD_DIR}/easy_chat_b6366_getmaincursorcolumn.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatwordbuffer.o"
         "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/easy_chat_b6366_gettitletext.o"
+        "${C_BUILD_DIR}/easy_chat_b6366_getnumrows.o"
+        "${C_BUILD_DIR}/easy_chat_b6366_getnumcolumns.o"
+        "${C_BUILD_DIR}/easy_chat_b6366_getmaincursorcolumn.o"
     VERBATIM)

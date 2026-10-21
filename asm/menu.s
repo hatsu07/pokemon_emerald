@@ -1100,13 +1100,7 @@ Menu_LoadStdPalAt:
 _081976A8: .4byte gStandardMenuPalette
 	thumb_func_end Menu_LoadStdPalAt
 
-	thumb_func_start Menu_GetStdPal
-Menu_GetStdPal:
-	ldr r0, _081976B0
-	bx lr
-	.align 2, 0
-_081976B0: .4byte gStandardMenuPalette
-	thumb_func_end Menu_GetStdPal
+	.section .text.b6366_after_menu_getstdpal, "ax", %progbits
 
 	thumb_func_start Menu_GetStdPalColor
 Menu_GetStdPalColor:
@@ -3132,14 +3126,7 @@ _0819865E:
 	bx r1
 	thumb_func_end Menu_MoveCursorNoWrapAround
 
-	thumb_func_start Menu_GetCursorPos
-Menu_GetCursorPos:
-	ldr r0, _08198678
-	ldrb r0, [r0, #2]
-	bx lr
-	.align 2, 0
-_08198678: .4byte sMenuState
-	thumb_func_end Menu_GetCursorPos
+	.section .text.b6366_after_menu_getcursorpos, "ax", %progbits
 
 	thumb_func_start Menu_ProcessInput
 Menu_ProcessInput:

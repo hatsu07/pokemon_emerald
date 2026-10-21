@@ -4,11 +4,16 @@ add_agbcc_module(B5764_SPRITE_GETSPRITEPALETTETAGBYPALETTENUM sprite_getspritepa
 add_agbcc_module(B6359_SPRITE_SETSUBSPRITETABLES sprite_b6359_setsubspritetables NO_APPEND
     SOURCE sprite DEFINES B6359_SPRITE_SETSUBSPRITETABLES
     SYMBOL_SIZES "SetSubspriteTables=12")
+add_agbcc_module(B6366_SPRITE_SETSPRITEMATRIXANCHOR sprite_b6366_setspritematrixanchor NO_APPEND
+    SOURCE sprite DEFINES B6366_SPRITE_SETSPRITEMATRIXANCHOR
+    SYMBOL_SIZES "SetSpriteMatrixAnchor=16")
 set(B5764_SPRITE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/sprite_matching_partial.ld")
 file(WRITE "${B5764_SPRITE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/sprite.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/sprite_b6366_setspritematrixanchor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.b6366_after_setspritematrixanchor)\n"
     "    \"${C_BUILD_DIR}/sprite_getspritepalettetagbypalettenum.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.sprite_after_getspritepalettetagbypalettenum)\n"
     "    \"${C_BUILD_DIR}/sprite_b6359_setsubspritetables.o\"(.text)\n"
@@ -22,8 +27,10 @@ add_custom_command(
         "${ASM_BUILD_DIR}/sprite.o"
         "${C_BUILD_DIR}/sprite_getspritepalettetagbypalettenum.o"
         "${C_BUILD_DIR}/sprite_b6359_setsubspritetables.o"
+        "${C_BUILD_DIR}/sprite_b6366_setspritematrixanchor.o"
     DEPENDS "${ASM_BUILD_DIR}/sprite.o"
         "${C_BUILD_DIR}/sprite_getspritepalettetagbypalettenum.o"
         "${B5764_SPRITE_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/sprite_b6359_setsubspritetables.o"
+        "${C_BUILD_DIR}/sprite_b6366_setspritematrixanchor.o"
     VERBATIM)

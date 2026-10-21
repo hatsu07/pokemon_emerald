@@ -1,3 +1,24 @@
+#if defined(B6366_LINK_RFU_RFU_GETINDEXOFNEWESTCHILD) || defined(B6366_LINK_RFU_RFUSETSTATUS) || defined(B6366_LINK_RFU_RFU_ISPLAYEREXCHANGEACTIVE)
+typedef unsigned char B6366_u8;
+typedef signed char B6366_s8;
+typedef unsigned short B6366_u16;
+typedef signed short B6366_s16;
+typedef unsigned int B6366_u32;
+typedef signed int B6366_s32;
+
+#ifdef B6366_LINK_RFU_RFU_GETINDEXOFNEWESTCHILD
+extern B6366_u8 sPlayerBitsToNewChildIdx[];
+B6366_u8 Rfu_GetIndexOfNewestChild(B6366_u8 id){return sPlayerBitsToNewChildIdx[id];}
+#endif
+#ifdef B6366_LINK_RFU_RFUSETSTATUS
+extern B6366_u8 sRfuLinkWork8[];
+void RfuSetStatus(B6366_u8 status,B6366_u16 value){sRfuLinkWork8[0xf1]=status;*(B6366_u16 *)(sRfuLinkWork8+0xa)=value;}
+#endif
+#ifdef B6366_LINK_RFU_RFU_ISPLAYEREXCHANGEACTIVE
+extern B6366_u8 sRfuLinkWork8[];
+B6366_u8 Rfu_IsPlayerExchangeActive(void){return sRfuLinkWork8[0x9a0];}
+#endif
+#else
 #if defined(B6363_LINK_RFU_READU16)
 typedef unsigned char B6363_u8;
 typedef signed char B6363_s8;
@@ -88,3 +109,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6361 ROM-exact matching-C slices */
 
 #endif /* B6363 ROM-exact matching-C slices */
+
+#endif /* B6366 ROM-exact matching-C slices */

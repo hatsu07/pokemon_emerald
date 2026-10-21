@@ -1,3 +1,16 @@
+#if defined(B6366_POKEMON_FACILITYCLASSTOPICINDEX)
+typedef unsigned char B6366_u8;
+typedef signed char B6366_s8;
+typedef unsigned short B6366_u16;
+typedef signed short B6366_s16;
+typedef unsigned int B6366_u32;
+typedef signed int B6366_s32;
+
+#ifdef B6366_POKEMON_FACILITYCLASSTOPICINDEX
+extern B6366_u8 gFacilityClassToPicIndex[];
+B6366_u8 FacilityClassToPicIndex(B6366_u16 index){return gFacilityClassToPicIndex[index];}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner pokemon. */
 #if defined(B5768_POKEMON_GETNATUREFROMPERSONALITY) || defined(B5774_POKEMON_GETMONGENDER) || defined(B5905_POKEMON_COPYMON)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -18,3 +31,5 @@ u8 GetMonGender(void) { return GetBoxMonGender(); }
 void CopyMon(void *dest, void *src, u32 size) { CopyMonMemcpy(dest, src, size); }
 #endif
 #endif
+
+#endif /* B6366 ROM-exact matching-C slices */

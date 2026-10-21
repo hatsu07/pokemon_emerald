@@ -1,3 +1,20 @@
+#if defined(B6366_MENU_MENU_GETSTDPAL) || defined(B6366_MENU_MENU_GETCURSORPOS)
+typedef unsigned char B6366_u8;
+typedef signed char B6366_s8;
+typedef unsigned short B6366_u16;
+typedef signed short B6366_s16;
+typedef unsigned int B6366_u32;
+typedef signed int B6366_s32;
+
+#ifdef B6366_MENU_MENU_GETSTDPAL
+extern const B6366_u8 gStandardMenuPalette[];
+const B6366_u8 * Menu_GetStdPal(void){return gStandardMenuPalette;}
+#endif
+#ifdef B6366_MENU_MENU_GETCURSORPOS
+extern B6366_u8 sMenuState[];
+B6366_u8 Menu_GetCursorPos(void){return sMenuState[2];}
+#endif
+#else
 /* Menu window IDs: byte-exact matching C accessors. */
 /* Variables are EWRAM linker symbols retained by the JP layout. */
 #if defined(MENU_GET_START_MENU_WINDOW_ID) || defined(MENU_GET_MAP_NAME_POPUP_WINDOW_ID) || defined(MENU_SET_STANDARD_WINDOW_BORDER_STYLE) || defined(B5774_MENU_GETDIALOGFRAMEBASETILENUM) || defined(B5774_MENU_GETSTANDARDFRAMEBASETILENUM) || defined(B5885_MENU_FREEALLOVERWORLDWINDOWBUFFERS)
@@ -36,3 +53,5 @@ void FreeAllOverworldWindowBuffers(void) { FreeAllWindowBuffers(); }
 
 #endif
 #endif
+
+#endif /* B6366 ROM-exact matching-C slices */

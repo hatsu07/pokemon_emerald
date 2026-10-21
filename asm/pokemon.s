@@ -14973,17 +14973,7 @@ _0806EA72:
 	bx r1
 	thumb_func_end GetOpposingLinkMultiBattlerId
 
-	thumb_func_start FacilityClassToPicIndex
-FacilityClassToPicIndex:
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r1, _0806EA88
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0806EA88: .4byte gFacilityClassToPicIndex
-	thumb_func_end FacilityClassToPicIndex
+	.section .text.b6366_after_facilityclasstopicindex, "ax", %progbits
 
 	thumb_func_start PlayerGenderToFrontTrainerPicId
 PlayerGenderToFrontTrainerPicId:

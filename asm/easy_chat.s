@@ -3321,48 +3321,16 @@ _0811C284: .4byte sEasyChatScreenTemplates
 _0811C288: .4byte sEasyChatScreen
 	thumb_func_end GetEasyChatScreenFrameId
 
-	thumb_func_start GetTitleText
-GetTitleText:
-	ldr r0, _0811C294
-	ldr r0, [r0]
-	ldr r0, [r0, #0x34]
-	bx lr
-	.align 2, 0
-_0811C294: .4byte sEasyChatScreen
-	thumb_func_end GetTitleText
+	.section .text.b6366_after_gettitletext, "ax", %progbits
 
 
 	.section .text.easy_chat_after_geteasychatwordbuffer, "ax", %progbits
 
-	thumb_func_start GetNumRows
-GetNumRows:
-	ldr r0, _0811C2AC
-	ldr r0, [r0]
-	ldrb r0, [r0, #3]
-	bx lr
-	.align 2, 0
-_0811C2AC: .4byte sEasyChatScreen
-	thumb_func_end GetNumRows
+	.section .text.b6366_after_getnumrows, "ax", %progbits
 
-	thumb_func_start GetNumColumns
-GetNumColumns:
-	ldr r0, _0811C2B8
-	ldr r0, [r0]
-	ldrb r0, [r0, #2]
-	bx lr
-	.align 2, 0
-_0811C2B8: .4byte sEasyChatScreen
-	thumb_func_end GetNumColumns
+	.section .text.b6366_after_getnumcolumns, "ax", %progbits
 
-	thumb_func_start GetMainCursorColumn
-GetMainCursorColumn:
-	ldr r0, _0811C2C4
-	ldr r0, [r0]
-	ldrb r0, [r0, #5]
-	bx lr
-	.align 2, 0
-_0811C2C4: .4byte sEasyChatScreen
-	thumb_func_end GetMainCursorColumn
+	.section .text.b6366_after_getmaincursorcolumn, "ax", %progbits
 
 	thumb_func_start GetMainCursorRow
 GetMainCursorRow:

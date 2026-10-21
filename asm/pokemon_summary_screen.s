@@ -9577,14 +9577,7 @@ _081C408C: .4byte sMonSummaryScreen
 _081C4090: .4byte gPaletteFade
 	thumb_func_end SpriteCB_Pokemon
 
-	thumb_func_start SummaryScreen_SetAnimDelayTaskId
-SummaryScreen_SetAnimDelayTaskId:
-	ldr r1, _081C409C
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_081C409C: .4byte sAnimDelayTaskId
-	thumb_func_end SummaryScreen_SetAnimDelayTaskId
+	.section .text.b6366_after_summaryscreen_setanimdelaytaskid, "ax", %progbits
 
 	thumb_func_start SummaryScreen_DestroyAnimDelayTask
 SummaryScreen_DestroyAnimDelayTask:

@@ -2252,13 +2252,7 @@ _0801ED1C:
 _0801ED28: .4byte sWork
 	thumb_func_end GetNumOverflowCharsInMessage
 
-	thumb_func_start PrepareSendBuffer_Null
-PrepareSendBuffer_Null:
-	movs r1, #0
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-	thumb_func_end PrepareSendBuffer_Null
+	.section .text.b6366_after_preparesendbuffer_null, "ax", %progbits
 
 	thumb_func_start PrepareSendBuffer_Join
 PrepareSendBuffer_Join:

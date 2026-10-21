@@ -19,6 +19,12 @@ add_agbcc_module(B5774_MENU_GETSTANDARDFRAMEBASETILENUM menu_getstandardframebas
 )
 add_agbcc_module(B5885_MENU_FREEALLOVERWORLDWINDOWBUFFERS menu_freealloverworldwindowbuffers NO_APPEND
     SOURCE menu DEFINES B5885_MENU_FREEALLOVERWORLDWINDOWBUFFERS)
+add_agbcc_module(B6366_MENU_MENU_GETSTDPAL menu_b6366_menu_getstdpal NO_APPEND
+    SOURCE menu DEFINES B6366_MENU_MENU_GETSTDPAL
+    SYMBOL_SIZES "Menu_GetStdPal=8")
+add_agbcc_module(B6366_MENU_MENU_GETCURSORPOS menu_b6366_menu_getcursorpos NO_APPEND
+    SOURCE menu DEFINES B6366_MENU_MENU_GETCURSORPOS
+    SYMBOL_SIZES "Menu_GetCursorPos=12")
 set(MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/menu_matching_partial.ld")
 file(WRITE "${MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -28,6 +34,8 @@ file(WRITE "${MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_freealloverworldwindowbuffers)\n"
     "    \"${C_BUILD_DIR}/menu_setstandardwindowborderstyle.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_setstandardwindowborderstyle)\n"
+    "    \"${C_BUILD_DIR}/menu_b6366_menu_getstdpal.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/menu.o\"(.text.b6366_after_menu_getstdpal)\n"
     "    \"${C_BUILD_DIR}/menu_getstartmenuwindowid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_getstartmenuwindowid)\n"
     "    \"${C_BUILD_DIR}/menu_getdialogframebasetilenum.o\"(.text)\n"
@@ -36,6 +44,8 @@ file(WRITE "${MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_getstandardframebasetilenum)\n"
     "    \"${C_BUILD_DIR}/menu_getmapnamepopupwindowid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_getmapnamepopupwindowid)\n"
+    "    \"${C_BUILD_DIR}/menu_b6366_menu_getcursorpos.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/menu.o\"(.text.b6366_after_menu_getcursorpos)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -49,6 +59,8 @@ add_custom_command(
         "${C_BUILD_DIR}/menu_getstandardframebasetilenum.o"
         "${C_BUILD_DIR}/menu_getmapnamepopupwindowid.o"
         "${C_BUILD_DIR}/menu_freealloverworldwindowbuffers.o"
+        "${C_BUILD_DIR}/menu_b6366_menu_getstdpal.o"
+        "${C_BUILD_DIR}/menu_b6366_menu_getcursorpos.o"
     DEPENDS "${ASM_BUILD_DIR}/menu.o"
         "${C_BUILD_DIR}/menu_setstandardwindowborderstyle.o"
         "${C_BUILD_DIR}/menu_getstartmenuwindowid.o"
@@ -57,4 +69,6 @@ add_custom_command(
         "${C_BUILD_DIR}/menu_getmapnamepopupwindowid.o"
         "${C_BUILD_DIR}/menu_freealloverworldwindowbuffers.o"
         "${MENU_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/menu_b6366_menu_getstdpal.o"
+        "${C_BUILD_DIR}/menu_b6366_menu_getcursorpos.o"
     VERBATIM)

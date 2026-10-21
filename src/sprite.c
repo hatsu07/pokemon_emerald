@@ -1,3 +1,16 @@
+#if defined(B6366_SPRITE_SETSPRITEMATRIXANCHOR)
+typedef unsigned char B6366_u8;
+typedef signed char B6366_s8;
+typedef unsigned short B6366_u16;
+typedef signed short B6366_s16;
+typedef unsigned int B6366_u32;
+typedef signed int B6366_s32;
+
+#ifdef B6366_SPRITE_SETSPRITEMATRIXANCHOR
+
+void SetSpriteMatrixAnchor(void *sprite,B6366_u16 x,B6366_u16 y){B6366_u8 *p=(B6366_u8 *)sprite;*(B6366_u16 *)(p+0x3a)=x;*(B6366_u16 *)(p+0x3c)=y;p[0x3f]|=0x80;}
+#endif
+#else
 #if defined(B6359_SPRITE_SETSUBSPRITETABLES)
 typedef unsigned char B6359_u8;
 typedef signed char B6359_s8;
@@ -21,3 +34,5 @@ u16 GetSpritePaletteTagByPaletteNum(u8 index) { return sSpriteWork4[index]; }
 #endif
 
 #endif /* B6359 ROM-exact matching-C slices */
+
+#endif /* B6366 ROM-exact matching-C slices */

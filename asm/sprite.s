@@ -2826,17 +2826,7 @@ _08007B2A:
 	bx r1
 	thumb_func_end GetSpriteMatrixNum
 
-	thumb_func_start SetSpriteMatrixAnchor
-SetSpriteMatrixAnchor:
-	strh r1, [r0, #0x3a]
-	strh r2, [r0, #0x3c]
-	adds r0, #0x3f
-	ldrb r1, [r0]
-	movs r2, #0x80
-	orrs r1, r2
-	strb r1, [r0]
-	bx lr
-	thumb_func_end SetSpriteMatrixAnchor
+	.section .text.b6366_after_setspritematrixanchor, "ax", %progbits
 
 	thumb_func_start GetAnchorCoord
 GetAnchorCoord:

@@ -16,11 +16,16 @@ add_agbcc_module(B6363_UNION_ROOM_CHAT_GETTEXTENTRYCURSORPOSITION union_room_cha
 add_agbcc_module(B6363_UNION_ROOM_CHAT_RESETDISPLAYSTATEDATA union_room_chat_b6363_resetdisplaystatedata NO_APPEND
     SOURCE union_room_chat DEFINES B6363_UNION_ROOM_CHAT_RESETDISPLAYSTATEDATA
     SYMBOL_SIZES "ResetDisplayStateData=12")
+add_agbcc_module(B6366_UNION_ROOM_CHAT_PREPARESENDBUFFER_NULL union_room_chat_b6366_preparesendbuffer_null NO_APPEND
+    SOURCE union_room_chat DEFINES B6366_UNION_ROOM_CHAT_PREPARESENDBUFFER_NULL
+    SYMBOL_SIZES "PrepareSendBuffer_Null=8")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6366_after_preparesendbuffer_null)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getcurrentkeyboardpage)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o\"(.text)\n"
@@ -49,6 +54,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6363_getreceivedplayerindex.o"
         "${C_BUILD_DIR}/union_room_chat_b6363_gettextentrycursorposition.o"
         "${C_BUILD_DIR}/union_room_chat_b6363_resetdisplaystatedata.o"
+        "${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -58,4 +64,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6363_getreceivedplayerindex.o"
         "${C_BUILD_DIR}/union_room_chat_b6363_gettextentrycursorposition.o"
         "${C_BUILD_DIR}/union_room_chat_b6363_resetdisplaystatedata.o"
+        "${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o"
     VERBATIM)
