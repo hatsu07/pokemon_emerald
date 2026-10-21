@@ -1405,35 +1405,7 @@ _080ACAC6:
 	bx r1
 	thumb_func_end CreateSnowflakeSprite
 
-	thumb_func_start DestroySnowflakeSprite
-DestroySnowflakeSprite:
-	push {lr}
-	ldr r0, _080ACAE0
-	ldr r1, [r0]
-	ldr r0, _080ACAE4
-	adds r2, r1, r0
-	ldrb r0, [r2]
-	cmp r0, #0
-	bne _080ACAE8
-	movs r0, #0
-	b _080ACAFC
-	.align 2, 0
-_080ACAE0: .4byte gWeatherPtr
-_080ACAE4: .4byte 0x000006E4
-_080ACAE8:
-	subs r0, #1
-	strb r0, [r2]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x16
-	adds r1, #0x60
-	adds r1, r1, r0
-	ldr r0, [r1]
-	bl DestroySprite
-	movs r0, #1
-_080ACAFC:
-	pop {r1}
-	bx r1
-	thumb_func_end DestroySnowflakeSprite
+	.section .text.b6337_after_destroysnowflakesprite, "ax", %progbits
 
 	thumb_func_start InitSnowflakeSpriteMovement
 InitSnowflakeSpriteMovement:

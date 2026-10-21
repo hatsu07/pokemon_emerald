@@ -125,6 +125,9 @@ add_agbcc_module(B6329_FIELD_WEATHER_EFFECT_DROUGHT_INITVARS field_weather_effec
 add_agbcc_module(B6329_FIELD_WEATHER_EFFECT_SNOW_INITVARS field_weather_effect_b6329_snow_initvars NO_APPEND
     SOURCE field_weather_effect DEFINES B6329_FIELD_WEATHER_EFFECT_SNOW_INITVARS
     SYMBOL_SIZES "Snow_InitVars=80")
+add_agbcc_module(B6337_FIELD_WEATHER_EFFECT_DESTROYSNOWFLAKESPRITE field_weather_effect_b6337_destroysnowflakesprite NO_APPEND
+    SOURCE field_weather_effect DEFINES B6337_FIELD_WEATHER_EFFECT_DESTROYSNOWFLAKESPRITE
+    SYMBOL_SIZES "DestroySnowflakeSprite=52")
 set(B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_weather_effect_matching_partial.ld")
 file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -166,6 +169,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_snow_main)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6310_snow_finish.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6310_after_snow_finish)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6337_destroysnowflakesprite.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6337_after_destroysnowflakesprite)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6294_medrain_initall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6294_after_medrain_initall)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6294_heavyrain_initall.o\"(.text)\n"
@@ -275,6 +280,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6327_destroybubblesprites.o"
         "${C_BUILD_DIR}/field_weather_effect_b6329_drought_initvars.o"
         "${C_BUILD_DIR}/field_weather_effect_b6329_snow_initvars.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6337_destroysnowflakesprite.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
@@ -323,4 +329,5 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6327_destroybubblesprites.o"
         "${C_BUILD_DIR}/field_weather_effect_b6329_drought_initvars.o"
         "${C_BUILD_DIR}/field_weather_effect_b6329_snow_initvars.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6337_destroysnowflakesprite.o"
     VERBATIM)

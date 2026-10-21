@@ -1,3 +1,16 @@
+#if defined(B6337_FIELD_WEATHER_EFFECT_DESTROYSNOWFLAKESPRITE)
+typedef unsigned char B6337_u8;
+typedef signed char B6337_s8;
+typedef unsigned short B6337_u16;
+typedef signed short B6337_s16;
+typedef unsigned int B6337_u32;
+typedef signed int B6337_s32;
+
+#ifdef B6337_FIELD_WEATHER_EFFECT_DESTROYSNOWFLAKESPRITE
+extern B6337_u8 *gWeatherPtr;extern void DestroySprite(void *);
+int DestroySnowflakeSprite(void){B6337_u8 *w=gWeatherPtr;B6337_u8 *count=w+0x6e4;int n=*count;if(n!=0){n--;*count=n;{B6337_u32 offset=((B6337_u32)(B6337_u8)n<<2);w+=0x60;w+=offset;DestroySprite(*(void **)w);}return 1;}return 0;}
+#endif
+#else
 #if defined(B6329_FIELD_WEATHER_EFFECT_DROUGHT_INITVARS) || defined(B6329_FIELD_WEATHER_EFFECT_SNOW_INITVARS)
 typedef unsigned char B6329_u8;
 typedef signed char B6329_s8;
@@ -404,3 +417,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6327 ROM-exact matching-C slices */
 
 #endif /* B6329 ROM-exact matching-C slices */
+
+#endif /* B6337 ROM-exact matching-C slices */
