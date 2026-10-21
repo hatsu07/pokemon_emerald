@@ -1,3 +1,20 @@
+#if defined(B6389_NAMING_SCREEN_PAGESWAPANIMSTATE_INIT) || defined(B6389_NAMING_SCREEN_GETCURSORPOS)
+typedef unsigned char B6389_u8;
+typedef signed char B6389_s8;
+typedef unsigned short B6389_u16;
+typedef signed short B6389_s16;
+typedef unsigned int B6389_u32;
+typedef signed int B6389_s32;
+
+#ifdef B6389_NAMING_SCREEN_PAGESWAPANIMSTATE_INIT
+extern B6389_u8 *sNamingScreen;
+B6389_u8 PageSwapAnimState_Init(void *task){B6389_u8 *p=sNamingScreen;*(B6389_u16 *)(p+0x1e18)=0;*(B6389_u16 *)(p+0x1e1a)=0;*(B6389_u16 *)((B6389_u8 *)task+8)+=1;return 0;}
+#endif
+#ifdef B6389_NAMING_SCREEN_GETCURSORPOS
+extern B6389_u8 *sNamingScreen;extern B6389_u8 gSprites[];
+void GetCursorPos(B6389_u16 *x,B6389_u16 *y){B6389_u8 n=sNamingScreen[0x1e23];B6389_u8 *s=gSprites+68*n;*x=*(B6389_u16 *)(s+0x2e);*y=*(B6389_u16 *)(s+0x30);}
+#endif
+#else
 #if defined(B6386_NAMING_SCREEN_STARTBUTTONFLASH)
 typedef unsigned char B6386_u8;
 typedef signed char B6386_s8;
@@ -43,3 +60,5 @@ void DummyGenderIcon(void) { }
 #endif
 
 #endif /* B6386 ROM-exact matching-C slices */
+
+#endif /* B6389 ROM-exact matching-C slices */

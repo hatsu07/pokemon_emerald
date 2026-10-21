@@ -613,24 +613,7 @@ _081B01FC: .4byte gPaletteFade
 _081B0200: .4byte gPartyMenu
 	thumb_func_end PartyMenuExitTask
 
-	thumb_func_start reset_brm
-reset_brm:
-	ldr r0, _081B0218
-	movs r1, #0
-	str r1, [r0]
-	ldr r0, _081B021C
-	str r1, [r0]
-	ldr r0, _081B0220
-	str r1, [r0]
-	ldr r0, _081B0224
-	str r1, [r0]
-	bx lr
-	.align 2, 0
-_081B0218: .4byte sPartyMenuInternal
-_081B021C: .4byte sPartyBgTilemapBuffer
-_081B0220: .4byte sPartyMenuBoxes
-_081B0224: .4byte sPartyBgGfxTilemap
-	thumb_func_end reset_brm
+	.section .text.b6389_after_reset_brm, "ax", %progbits
 
 	thumb_func_start AllocPartyMenuBg
 AllocPartyMenuBg:

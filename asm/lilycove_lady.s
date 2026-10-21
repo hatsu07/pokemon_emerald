@@ -1176,24 +1176,7 @@ _0818DFAC: .4byte gStringVar1
 _0818DFB0: .4byte gStringVar2
 	thumb_func_end IsQuizAnswerCorrect
 
-	thumb_func_start BufferQuizPrizeItem
-BufferQuizPrizeItem:
-	ldr r1, _0818DFC8
-	ldr r0, _0818DFCC
-	ldr r0, [r0]
-	ldr r2, _0818DFD0
-	adds r0, r0, r2
-	str r0, [r1]
-	ldr r1, _0818DFD4
-	ldrh r0, [r0, #0x28]
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_0818DFC8: .4byte sQuizLadyPtr
-_0818DFCC: .4byte gSaveBlock1Ptr
-_0818DFD0: .4byte 0x00003B58
-_0818DFD4: .4byte gSpecialVar_0x8005
-	thumb_func_end BufferQuizPrizeItem
+	.section .text.b6389_after_bufferquizprizeitem, "ax", %progbits
 
 	thumb_func_start SetQuizLadyState_Complete
 SetQuizLadyState_Complete:

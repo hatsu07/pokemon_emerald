@@ -18,6 +18,9 @@ add_agbcc_module(B6371_TV_ALERTTVTHATPLAYERPLAYEDSLOTMACHINE tv_b6371_alerttvtha
 add_agbcc_module(B6386_TV_GETPLAYERIDASU32 tv_b6386_getplayeridasu32 NO_APPEND
     SOURCE tv DEFINES B6386_TV_GETPLAYERIDASU32
     SYMBOL_SIZES "GetPlayerIDAsU32=32")
+add_agbcc_module(B6389_TV_SETTVSHOWINACTIVE tv_b6389_settvshowinactive NO_APPEND
+    SOURCE tv DEFINES B6389_TV_SETTVSHOWINACTIVE
+    SYMBOL_SIZES "SetTvShowInactive=36")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -33,6 +36,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6366_after_interviewbefore_dummy)\n"
     "    \"${C_BUILD_DIR}/tv_b6386_getplayeridasu32.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6386_after_getplayeridasu32)\n"
+    "    \"${C_BUILD_DIR}/tv_b6389_settvshowinactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6389_after_settvshowinactive)\n"
     "    \"${C_BUILD_DIR}/tv_noop_dummied_b6085.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6085_tv_after_dummied)\n"
     "    \"${C_BUILD_DIR}/tv_b6366_resettvshowstate.o\"(.text)\n"
@@ -51,6 +56,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6366_resettvshowstate.o"
         "${C_BUILD_DIR}/tv_b6371_alerttvthatplayerplayedslotmachine.o"
         "${C_BUILD_DIR}/tv_b6386_getplayeridasu32.o"
+        "${C_BUILD_DIR}/tv_b6389_settvshowinactive.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -60,4 +66,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6366_resettvshowstate.o"
         "${C_BUILD_DIR}/tv_b6371_alerttvthatplayerplayedslotmachine.o"
         "${C_BUILD_DIR}/tv_b6386_getplayeridasu32.o"
+        "${C_BUILD_DIR}/tv_b6389_settvshowinactive.o"
     VERBATIM)

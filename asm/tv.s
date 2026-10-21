@@ -9549,25 +9549,7 @@ _080F15CE:
 	bx r0
 	thumb_func_end DeactivateShowsWithUnseenSpecies
 
-	thumb_func_start SetTvShowInactive
-SetTvShowInactive:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _080F15F8
-	ldr r2, [r1]
-	lsls r1, r0, #3
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r2, r2, r1
-	ldr r0, _080F15FC
-	adds r2, r2, r0
-	movs r0, #0
-	strb r0, [r2]
-	bx lr
-	.align 2, 0
-_080F15F8: .4byte gSaveBlock1Ptr
-_080F15FC: .4byte 0x000027CD
-	thumb_func_end SetTvShowInactive
+	.section .text.b6389_after_settvshowinactive, "ax", %progbits
 
 	thumb_func_start DeactivateShowIfNotSeenSpecies
 DeactivateShowIfNotSeenSpecies:

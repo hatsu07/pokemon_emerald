@@ -1,3 +1,20 @@
+#if defined(B6389_POKEMON_JUMP_POKEJUMPRANDOM) || defined(B6389_POKEMON_JUMP_GETMONINFOBYMULTIPLAYERID)
+typedef unsigned char B6389_u8;
+typedef signed char B6389_s8;
+typedef unsigned short B6389_u16;
+typedef signed short B6389_s16;
+typedef unsigned int B6389_u32;
+typedef signed int B6389_s32;
+
+#ifdef B6389_POKEMON_JUMP_POKEJUMPRANDOM
+extern B6389_u8 *sPokemonJump;
+B6389_u16 PokeJumpRandom(void){B6389_u32 *state=(B6389_u32 *)(sPokemonJump+0x24);*state=*state*0x41c64e6d+0x6073;return *state>>16;}
+#endif
+#ifdef B6389_POKEMON_JUMP_GETMONINFOBYMULTIPLAYERID
+extern B6389_u8 *sPokemonJump;
+void * GetMonInfoByMultiplayerId(B6389_u8 id){return sPokemonJump+0x82a8+12*(B6389_u8)id;}
+#endif
+#else
 #if defined(B6366_POKEMON_JUMP_DISALLOWVINEUPDATES) || defined(B6366_POKEMON_JUMP_ALLOWVINEUPDATES) || defined(B6366_POKEMON_JUMP_CLEARUNREADFIELD) || defined(B6366_POKEMON_JUMP_UNPACKPRIZEDATA)
 typedef unsigned char B6366_u8;
 typedef signed char B6366_s8;
@@ -58,3 +75,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* B6363 ROM-exact matching-C slices */
 
 #endif /* B6366 ROM-exact matching-C slices */
+
+#endif /* B6389 ROM-exact matching-C slices */

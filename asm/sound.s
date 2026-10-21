@@ -123,46 +123,14 @@ _080A27A0: .4byte sSoundWork1
 _080A27A4: .4byte sSoundWork3
 	thumb_func_end MapMusicMain
 
-	thumb_func_start ResetMapMusic
-ResetMapMusic:
-	ldr r0, _080A27BC
-	movs r1, #0
-	strh r1, [r0]
-	ldr r0, _080A27C0
-	strh r1, [r0]
-	ldr r0, _080A27C4
-	strb r1, [r0]
-	ldr r0, _080A27C8
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_080A27BC: .4byte sSoundWork1
-_080A27C0: .4byte sSoundWork2
-_080A27C4: .4byte sSoundWork3
-_080A27C8: .4byte sSoundWork4
-	thumb_func_end ResetMapMusic
+	.section .text.b6389_after_resetmapmusic, "ax", %progbits
 
 
 	.section .text.sound_after_getcurrentmapmusic, "ax", %progbits
 
 	.section .text.b6386_after_playnewmapmusic, "ax", %progbits
 
-	thumb_func_start StopMapMusic
-StopMapMusic:
-	ldr r0, _080A280C
-	movs r1, #0
-	strh r1, [r0]
-	ldr r0, _080A2810
-	strh r1, [r0]
-	ldr r1, _080A2814
-	movs r0, #1
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_080A280C: .4byte sSoundWork1
-_080A2810: .4byte sSoundWork2
-_080A2814: .4byte sSoundWork3
-	thumb_func_end StopMapMusic
+	.section .text.b6389_after_stopmapmusic, "ax", %progbits
 
 	thumb_func_start FadeOutMapMusic
 FadeOutMapMusic:

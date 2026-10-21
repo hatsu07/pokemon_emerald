@@ -1,3 +1,16 @@
+#if defined(B6389_DAYCARE_DEBUG_ADDDAYCARESTEPS)
+typedef unsigned char B6389_u8;
+typedef signed char B6389_s8;
+typedef unsigned short B6389_u16;
+typedef signed short B6389_s16;
+typedef unsigned int B6389_u32;
+typedef signed int B6389_s32;
+
+#ifdef B6389_DAYCARE_DEBUG_ADDDAYCARESTEPS
+extern B6389_u8 *gSaveBlock1Ptr;
+void Debug_AddDaycareSteps(B6389_u16 steps){B6389_u8 *p=gSaveBlock1Ptr;*(B6389_u32 *)(p+0x30b8)+=(B6389_u16)steps;*(B6389_u32 *)(p+0x3144)+=(B6389_u16)steps;}
+#endif
+#else
 #if defined(B6371_DAYCARE_REMOVEEGGFROMDAYCARE)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -42,3 +55,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6389 ROM-exact matching-C slices */

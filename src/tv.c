@@ -1,3 +1,16 @@
+#if defined(B6389_TV_SETTVSHOWINACTIVE)
+typedef unsigned char B6389_u8;
+typedef signed char B6389_s8;
+typedef unsigned short B6389_u16;
+typedef signed short B6389_s16;
+typedef unsigned int B6389_u32;
+typedef signed int B6389_s32;
+
+#ifdef B6389_TV_SETTVSHOWINACTIVE
+extern B6389_u8 *gSaveBlock1Ptr;
+void SetTvShowInactive(B6389_u8 index){B6389_u8 *p=gSaveBlock1Ptr;B6389_u32 i=(B6389_u8)index;p+=i*36;p[0x27cd]=0;}
+#endif
+#else
 #if defined(B6386_TV_GETPLAYERIDASU32)
 typedef unsigned char B6386_u8;
 typedef signed char B6386_s8;
@@ -55,3 +68,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6386 ROM-exact matching-C slices */
+
+#endif /* B6389 ROM-exact matching-C slices */

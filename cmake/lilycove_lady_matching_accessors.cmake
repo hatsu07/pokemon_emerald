@@ -7,6 +7,9 @@ add_agbcc_module(B5875_LILYCOVE_LADY_FIELDCALLBACK_FAVORLADYENABLESCRIPTCONTEXTS
     SOURCE lilycove_lady DEFINES B5875_LILYCOVE_LADY_FIELDCALLBACK_FAVORLADYENABLESCRIPTCONTEXTS)
 add_agbcc_module(B5875_LILYCOVE_LADY_FIELDCALLBACK_QUIZLADYENABLESCRIPTCONTEXTS lilycove_lady_fieldcallback_quizladyenablescriptcontexts NO_APPEND
     SOURCE lilycove_lady DEFINES B5875_LILYCOVE_LADY_FIELDCALLBACK_QUIZLADYENABLESCRIPTCONTEXTS)
+add_agbcc_module(B6389_LILYCOVE_LADY_BUFFERQUIZPRIZEITEM lilycove_lady_b6389_bufferquizprizeitem NO_APPEND
+    SOURCE lilycove_lady DEFINES B6389_LILYCOVE_LADY_BUFFERQUIZPRIZEITEM
+    SYMBOL_SIZES "BufferQuizPrizeItem=36")
 set(B5764_LILYCOVE_LADY_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/lilycove_lady_matching_partial.ld")
 file(WRITE "${B5764_LILYCOVE_LADY_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -18,6 +21,8 @@ file(WRITE "${B5764_LILYCOVE_LADY_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/lilycove_lady.o\"(.text.lilycove_lady_after_getfavorladyrequest)\n"
     "    \"${C_BUILD_DIR}/lilycove_lady_fieldcallback_favorladyenablescriptcontexts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/lilycove_lady.o\"(.text.lilycove_lady_after_fieldcallback_favorladyenablescriptcontexts)\n"
+    "    \"${C_BUILD_DIR}/lilycove_lady_b6389_bufferquizprizeitem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/lilycove_lady.o\"(.text.b6389_after_bufferquizprizeitem)\n"
     "    \"${C_BUILD_DIR}/lilycove_lady_fieldcallback_quizladyenablescriptcontexts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/lilycove_lady.o\"(.text.lilycove_lady_after_fieldcallback_quizladyenablescriptcontexts)\n"
     "  }\n"
@@ -31,10 +36,12 @@ add_custom_command(
         "${C_BUILD_DIR}/lilycove_lady_getfavorladyrequest.o"
         "${C_BUILD_DIR}/lilycove_lady_fieldcallback_favorladyenablescriptcontexts.o"
         "${C_BUILD_DIR}/lilycove_lady_fieldcallback_quizladyenablescriptcontexts.o"
+        "${C_BUILD_DIR}/lilycove_lady_b6389_bufferquizprizeitem.o"
     DEPENDS "${ASM_BUILD_DIR}/lilycove_lady.o"
         "${C_BUILD_DIR}/lilycove_lady_getlilycoveladyid.o"
         "${C_BUILD_DIR}/lilycove_lady_getfavorladyrequest.o"
         "${C_BUILD_DIR}/lilycove_lady_fieldcallback_favorladyenablescriptcontexts.o"
         "${C_BUILD_DIR}/lilycove_lady_fieldcallback_quizladyenablescriptcontexts.o"
         "${B5764_LILYCOVE_LADY_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/lilycove_lady_b6389_bufferquizprizeitem.o"
     VERBATIM)

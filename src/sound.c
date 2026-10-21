@@ -1,3 +1,20 @@
+#if defined(B6389_SOUND_RESETMAPMUSIC) || defined(B6389_SOUND_STOPMAPMUSIC)
+typedef unsigned char B6389_u8;
+typedef signed char B6389_s8;
+typedef unsigned short B6389_u16;
+typedef signed short B6389_s16;
+typedef unsigned int B6389_u32;
+typedef signed int B6389_s32;
+
+#ifdef B6389_SOUND_RESETMAPMUSIC
+extern B6389_u16 sSoundWork1;extern B6389_u16 sSoundWork2;extern B6389_u8 sSoundWork3;extern B6389_u8 sSoundWork4;
+void ResetMapMusic(void){sSoundWork1=0;sSoundWork2=0;sSoundWork3=0;sSoundWork4=0;}
+#endif
+#ifdef B6389_SOUND_STOPMAPMUSIC
+extern B6389_u16 sSoundWork1;extern B6389_u16 sSoundWork2;extern B6389_u8 sSoundWork3;
+void StopMapMusic(void){sSoundWork1=0;sSoundWork2=0;sSoundWork3=1;}
+#endif
+#else
 #if defined(B6386_SOUND_PLAYNEWMAPMUSIC)
 typedef unsigned char B6386_u8;
 typedef signed char B6386_s8;
@@ -21,3 +38,5 @@ u16 GetCurrentMapMusic(void) { return *( u16 *)((u8 *)sSoundWork1 + 0); }
 #endif
 
 #endif /* B6386 ROM-exact matching-C slices */
+
+#endif /* B6389 ROM-exact matching-C slices */

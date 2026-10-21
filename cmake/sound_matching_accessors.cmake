@@ -4,15 +4,25 @@ add_agbcc_module(B5764_SOUND_GETCURRENTMAPMUSIC sound_getcurrentmapmusic NO_APPE
 add_agbcc_module(B6386_SOUND_PLAYNEWMAPMUSIC sound_b6386_playnewmapmusic NO_APPEND
     SOURCE sound DEFINES B6386_SOUND_PLAYNEWMAPMUSIC
     SYMBOL_SIZES "PlayNewMapMusic=32")
+add_agbcc_module(B6389_SOUND_RESETMAPMUSIC sound_b6389_resetmapmusic NO_APPEND
+    SOURCE sound DEFINES B6389_SOUND_RESETMAPMUSIC
+    SYMBOL_SIZES "ResetMapMusic=36")
+add_agbcc_module(B6389_SOUND_STOPMAPMUSIC sound_b6389_stopmapmusic NO_APPEND
+    SOURCE sound DEFINES B6389_SOUND_STOPMAPMUSIC
+    SYMBOL_SIZES "StopMapMusic=32")
 set(B5764_SOUND_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/sound_matching_partial.ld")
 file(WRITE "${B5764_SOUND_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/sound.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/sound_b6389_resetmapmusic.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/sound.o\"(.text.b6389_after_resetmapmusic)\n"
     "    \"${C_BUILD_DIR}/sound_getcurrentmapmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/sound.o\"(.text.sound_after_getcurrentmapmusic)\n"
     "    \"${C_BUILD_DIR}/sound_b6386_playnewmapmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/sound.o\"(.text.b6386_after_playnewmapmusic)\n"
+    "    \"${C_BUILD_DIR}/sound_b6389_stopmapmusic.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/sound.o\"(.text.b6389_after_stopmapmusic)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -22,8 +32,12 @@ add_custom_command(
         "${ASM_BUILD_DIR}/sound.o"
         "${C_BUILD_DIR}/sound_getcurrentmapmusic.o"
         "${C_BUILD_DIR}/sound_b6386_playnewmapmusic.o"
+        "${C_BUILD_DIR}/sound_b6389_resetmapmusic.o"
+        "${C_BUILD_DIR}/sound_b6389_stopmapmusic.o"
     DEPENDS "${ASM_BUILD_DIR}/sound.o"
         "${C_BUILD_DIR}/sound_getcurrentmapmusic.o"
         "${B5764_SOUND_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/sound_b6386_playnewmapmusic.o"
+        "${C_BUILD_DIR}/sound_b6389_resetmapmusic.o"
+        "${C_BUILD_DIR}/sound_b6389_stopmapmusic.o"
     VERBATIM)

@@ -3033,23 +3033,7 @@ _0802BD84: .4byte sVineBaseSpeeds
 _0802BD88: .4byte sPokemonJump
 	thumb_func_end UpdateVineSpeed
 
-	thumb_func_start PokeJumpRandom
-PokeJumpRandom:
-	ldr r0, _0802BDA0
-	ldr r2, [r0]
-	ldr r1, [r2, #0x24]
-	ldr r0, _0802BDA4
-	muls r0, r1, r0
-	ldr r1, _0802BDA8
-	adds r0, r0, r1
-	str r0, [r2, #0x24]
-	lsrs r0, r0, #0x10
-	bx lr
-	.align 2, 0
-_0802BDA0: .4byte sPokemonJump
-_0802BDA4: .4byte 0x41C64E6D
-_0802BDA8: .4byte 0x6073
-	thumb_func_end PokeJumpRandom
+	.section .text.b6389_after_pokejumprandom, "ax", %progbits
 
 	thumb_func_start ResetVineAfterHit
 ResetVineAfterHit:
@@ -4139,23 +4123,7 @@ GetNumPokeJumpPlayers:
 
 	.section .text.pokemon_jump_after_getpokejumpmultiplayerid, "ax", %progbits
 
-	thumb_func_start GetMonInfoByMultiplayerId
-GetMonInfoByMultiplayerId:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0802C5D4
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	ldr r0, _0802C5D8
-	adds r1, r1, r0
-	ldr r0, [r2]
-	adds r0, r0, r1
-	bx lr
-	.align 2, 0
-_0802C5D4: .4byte sPokemonJump
-_0802C5D8: .4byte 0x000082A8
-	thumb_func_end GetMonInfoByMultiplayerId
+	.section .text.b6389_after_getmoninfobymultiplayerid, "ax", %progbits
 
 	thumb_func_start GetPokeJumpPlayerName
 GetPokeJumpPlayerName:

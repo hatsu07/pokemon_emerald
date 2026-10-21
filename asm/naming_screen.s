@@ -1250,27 +1250,7 @@ _080E2CC0: .4byte gTasks
 
 	.section .text.naming_screen_after_ispageswapanimnotinprogress, "ax", %progbits
 
-	thumb_func_start PageSwapAnimState_Init
-PageSwapAnimState_Init:
-	ldr r1, _080E2D00
-	ldr r1, [r1]
-	ldr r3, _080E2D04
-	adds r2, r1, r3
-	movs r3, #0
-	strh r3, [r2]
-	ldr r2, _080E2D08
-	adds r1, r1, r2
-	strh r3, [r1]
-	ldrh r1, [r0, #8]
-	adds r1, #1
-	strh r1, [r0, #8]
-	movs r0, #0
-	bx lr
-	.align 2, 0
-_080E2D00: .4byte sNamingScreen
-_080E2D04: .4byte 0x00001E18
-_080E2D08: .4byte 0x00001E1A
-	thumb_func_end PageSwapAnimState_Init
+	.section .text.b6389_after_pageswapanimstate_init, "ax", %progbits
 
 	thumb_func_start PageSwapAnimState_1
 PageSwapAnimState_1:
@@ -2034,28 +2014,7 @@ _080E32DC: .4byte 0x00001E23
 _080E32E0: .4byte gSprites
 	thumb_func_end NamingScreen_SetCursorPos
 
-	thumb_func_start GetCursorPos
-GetCursorPos:
-	ldr r2, _080E3304
-	ldr r2, [r2]
-	ldr r3, _080E3308
-	adds r2, r2, r3
-	ldrb r3, [r2]
-	lsls r2, r3, #4
-	adds r2, r2, r3
-	lsls r2, r2, #2
-	ldr r3, _080E330C
-	adds r2, r2, r3
-	ldrh r3, [r2, #0x2e]
-	strh r3, [r0]
-	ldrh r0, [r2, #0x30]
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_080E3304: .4byte sNamingScreen
-_080E3308: .4byte 0x00001E23
-_080E330C: .4byte gSprites
-	thumb_func_end GetCursorPos
+	.section .text.b6389_after_getcursorpos, "ax", %progbits
 
 	thumb_func_start NamingScreen_MoveCursorToOKButton
 NamingScreen_MoveCursorToOKButton:

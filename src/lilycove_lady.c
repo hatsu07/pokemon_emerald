@@ -1,3 +1,16 @@
+#if defined(B6389_LILYCOVE_LADY_BUFFERQUIZPRIZEITEM)
+typedef unsigned char B6389_u8;
+typedef signed char B6389_s8;
+typedef unsigned short B6389_u16;
+typedef signed short B6389_s16;
+typedef unsigned int B6389_u32;
+typedef signed int B6389_s32;
+
+#ifdef B6389_LILYCOVE_LADY_BUFFERQUIZPRIZEITEM
+extern B6389_u8 *gSaveBlock1Ptr;extern B6389_u8 *sQuizLadyPtr;extern B6389_u16 gSpecialVar_0x8005;
+void BufferQuizPrizeItem(void){sQuizLadyPtr=gSaveBlock1Ptr+0x3b58;gSpecialVar_0x8005=*(B6389_u16 *)(sQuizLadyPtr+0x28);}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner lilycove_lady. */
 #if defined(B5764_LILYCOVE_LADY_GETLILYCOVELADYID) || defined(B5764_LILYCOVE_LADY_GETFAVORLADYREQUEST) || defined(B5875_LILYCOVE_LADY_FIELDCALLBACK_FAVORLADYENABLESCRIPTCONTEXTS) || defined(B5875_LILYCOVE_LADY_FIELDCALLBACK_QUIZLADYENABLESCRIPTCONTEXTS)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -19,3 +32,5 @@ void FieldCallback_QuizLadyEnableScriptContexts(void) { EnableBothScriptContexts
 
 #endif
 #endif
+
+#endif /* B6389 ROM-exact matching-C slices */

@@ -3088,25 +3088,7 @@ _0811C13C:
 	bx r1
 	thumb_func_end GetFooterIndex
 
-	thumb_func_start GetSelectedWordIndex
-GetSelectedWordIndex:
-	ldr r0, _0811C15C
-	ldr r2, [r0]
-	movs r0, #0x11
-	ldrsb r0, [r2, r0]
-	ldrb r1, [r2, #0xe]
-	adds r0, r0, r1
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	movs r0, #0x10
-	ldrsb r0, [r2, r0]
-	adds r0, r0, r1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bx lr
-	.align 2, 0
-_0811C15C: .4byte sEasyChatScreen
-	thumb_func_end GetSelectedWordIndex
+	.section .text.b6389_after_getselectedwordindex, "ax", %progbits
 
 	thumb_func_start GetLastAlphabetColumn
 GetLastAlphabetColumn:
@@ -8956,32 +8938,7 @@ _0811EDDE:
 _0811EDF8: .4byte sScreenControl
 	thumb_func_end UpdateScrollIndicatorsVisibility
 
-	thumb_func_start HideScrollIndicators
-HideScrollIndicators:
-	ldr r3, _0811EE28
-	ldr r0, [r3]
-	movs r1, #0xbb
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	ldr r1, [r0]
-	adds r1, #0x3e
-	ldrb r0, [r1]
-	movs r2, #4
-	orrs r0, r2
-	strb r0, [r1]
-	ldr r0, [r3]
-	movs r1, #0xbc
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	ldr r1, [r0]
-	adds r1, #0x3e
-	ldrb r0, [r1]
-	orrs r0, r2
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0811EE28: .4byte sScreenControl
-	thumb_func_end HideScrollIndicators
+	.section .text.b6389_after_hidescrollindicators, "ax", %progbits
 
 	thumb_func_start SetScrollIndicatorXPos
 SetScrollIndicatorXPos:
@@ -9131,32 +9088,7 @@ _0811EF26:
 _0811EF40: .4byte sScreenControl
 	thumb_func_end UpdateStartSelectButtonsVisibility
 
-	thumb_func_start HideStartSelectButtons
-HideStartSelectButtons:
-	ldr r3, _0811EF70
-	ldr r0, [r3]
-	movs r1, #0xbd
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	ldr r1, [r0]
-	adds r1, #0x3e
-	ldrb r0, [r1]
-	movs r2, #4
-	orrs r0, r2
-	strb r0, [r1]
-	ldr r0, [r3]
-	movs r1, #0xbe
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	ldr r1, [r0]
-	adds r1, #0x3e
-	ldrb r0, [r1]
-	orrs r0, r2
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0811EF70: .4byte sScreenControl
-	thumb_func_end HideStartSelectButtons
+	.section .text.b6389_after_hidestartselectbuttons, "ax", %progbits
 
 	thumb_func_start TryAddInterviewObjectEvents
 TryAddInterviewObjectEvents:

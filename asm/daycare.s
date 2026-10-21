@@ -572,28 +572,7 @@ _0806F954: .4byte gSpecialVar_0x8004
 _0806F958: .4byte gSpecialVar_0x8005
 	thumb_func_end GetDaycareCost
 
-	thumb_func_start Debug_AddDaycareSteps
-Debug_AddDaycareSteps:
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r1, _0806F97C
-	ldr r2, [r1]
-	ldr r1, _0806F980
-	adds r3, r2, r1
-	ldr r1, [r3]
-	adds r1, r1, r0
-	str r1, [r3]
-	ldr r1, _0806F984
-	adds r2, r2, r1
-	ldr r1, [r2]
-	adds r1, r1, r0
-	str r1, [r2]
-	bx lr
-	.align 2, 0
-_0806F97C: .4byte gSaveBlock1Ptr
-_0806F980: .4byte 0x000030B8
-_0806F984: .4byte 0x3144
-	thumb_func_end Debug_AddDaycareSteps
+	.section .text.b6389_after_debug_adddaycaresteps, "ax", %progbits
 
 	thumb_func_start GetNumLevelsGainedFromDaycare
 GetNumLevelsGainedFromDaycare:

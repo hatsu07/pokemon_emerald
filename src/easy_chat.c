@@ -1,3 +1,24 @@
+#if defined(B6389_EASY_CHAT_GETSELECTEDWORDINDEX) || defined(B6389_EASY_CHAT_HIDESCROLLINDICATORS) || defined(B6389_EASY_CHAT_HIDESTARTSELECTBUTTONS)
+typedef unsigned char B6389_u8;
+typedef signed char B6389_s8;
+typedef unsigned short B6389_u16;
+typedef signed short B6389_s16;
+typedef unsigned int B6389_u32;
+typedef signed int B6389_s32;
+
+#ifdef B6389_EASY_CHAT_GETSELECTEDWORDINDEX
+extern B6389_u8 *sEasyChatScreen;
+B6389_u16 GetSelectedWordIndex(void){B6389_u8 *p=sEasyChatScreen;return (B6389_u16)((((B6389_s8)p[0x11])+p[0xe])*3+(B6389_s8)p[0x10]);}
+#endif
+#ifdef B6389_EASY_CHAT_HIDESCROLLINDICATORS
+extern B6389_u8 *sScreenControl;
+void HideScrollIndicators(void){B6389_u8 **p=(B6389_u8 **)(sScreenControl+0x2ec);(*p)[0x3e]|=4;p=(B6389_u8 **)(sScreenControl+0x2f0);(*p)[0x3e]|=4;}
+#endif
+#ifdef B6389_EASY_CHAT_HIDESTARTSELECTBUTTONS
+extern B6389_u8 *sScreenControl;
+void HideStartSelectButtons(void){B6389_u8 **p=(B6389_u8 **)(sScreenControl+0x2f4);(*p)[0x3e]|=4;p=(B6389_u8 **)(sScreenControl+0x2f8);(*p)[0x3e]|=4;}
+#endif
+#else
 #if defined(B6386_EASY_CHAT_GETWORDINDEXTOREPLACE) || defined(B6386_EASY_CHAT_GETSELECTEDGROUPINDEX) || defined(B6386_EASY_CHAT_ISMODEWINDOWANIMACTIVE)
 typedef unsigned char B6386_u8;
 typedef signed char B6386_s8;
@@ -93,3 +114,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6386 ROM-exact matching-C slices */
+
+#endif /* B6389 ROM-exact matching-C slices */

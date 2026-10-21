@@ -1,3 +1,16 @@
+#if defined(B6389_PARTY_MENU_RESET_BRM)
+typedef unsigned char B6389_u8;
+typedef signed char B6389_s8;
+typedef unsigned short B6389_u16;
+typedef signed short B6389_s16;
+typedef unsigned int B6389_u32;
+typedef signed int B6389_s32;
+
+#ifdef B6389_PARTY_MENU_RESET_BRM
+extern void *sPartyMenuInternal;extern void *sPartyBgTilemapBuffer;extern void *sPartyMenuBoxes;extern void *sPartyBgGfxTilemap;
+void reset_brm(void){sPartyMenuInternal=0;sPartyBgTilemapBuffer=0;sPartyMenuBoxes=0;sPartyBgGfxTilemap=0;}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner party_menu. */
 #if defined(B5760_PARTY_MENU_GETTUTORMOVE) || defined(B5762_PARTY_MENU_GETPARTYMISCGRAPHICSTILE) || defined(B5762_PARTY_MENU_GETCURSORSELECTIONMONID) || defined(B5762_PARTY_MENU_GETPARTYMENUTYPE) || defined(B5762_PARTY_MENU_GETPARTYMENUPALETTEFROMBUFFER)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -18,3 +31,5 @@ extern u8 *sPartyMenuInternal;
 u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x18 + (u8)x*2); }
 #endif
 #endif
+
+#endif /* B6389 ROM-exact matching-C slices */

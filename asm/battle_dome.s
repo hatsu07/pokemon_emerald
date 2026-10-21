@@ -12329,21 +12329,7 @@ _08194940: .4byte gBattle_BG1_X
 _08194944: .4byte gBattle_BG1_Y
 	thumb_func_end VblankCb1_BattleDome
 
-	thumb_func_start InitDomeFacilityTrainersAndMons
-InitDomeFacilityTrainersAndMons:
-	ldr r1, _08194958
-	ldr r0, _0819495C
-	str r0, [r1]
-	ldr r1, _08194960
-	ldr r0, _08194964
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_08194958: .4byte gFacilityTrainerMons
-_0819495C: .4byte gBattleFrontierMons
-_08194960: .4byte gFacilityTrainers
-_08194964: .4byte gBattleFrontierTrainers
-	thumb_func_end InitDomeFacilityTrainersAndMons
+	.section .text.b6389_after_initdomefacilitytrainersandmons, "ax", %progbits
 
 	thumb_func_start RestoreDomePlayerParty
 RestoreDomePlayerParty:
