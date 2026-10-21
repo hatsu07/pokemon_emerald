@@ -467,6 +467,15 @@ add_agbcc_module(B6312_OVERWORLD_OVERWORLD_ISRECVQUEUEATMAX overworld_b6312_over
 add_agbcc_module(B6312_OVERWORLD_OVERWORLD_SENDKEYSTOLINKISRUNNING overworld_b6312_overworld_sendkeystolinkisrunning NO_APPEND
     SOURCE overworld DEFINES B6312_OVERWORLD_OVERWORLD_SENDKEYSTOLINKISRUNNING
     SYMBOL_SIZES "Overworld_SendKeysToLinkIsRunning=56")
+add_agbcc_module(B6314_OVERWORLD_GETGAMESTAT overworld_b6314_getgamestat NO_APPEND
+    SOURCE overworld DEFINES B6314_OVERWORLD_GETGAMESTAT
+    SYMBOL_SIZES "GetGameStat=56")
+add_agbcc_module(B6314_OVERWORLD_OVERWORLD_SETEVENTOBJTEMPLATECOORDS overworld_b6314_overworld_seteventobjtemplatecoords NO_APPEND
+    SOURCE overworld DEFINES B6314_OVERWORLD_OVERWORLD_SETEVENTOBJTEMPLATECOORDS
+    SYMBOL_SIZES "Overworld_SetEventObjTemplateCoords=60")
+add_agbcc_module(B6314_OVERWORLD_GETMAPCONNECTION overworld_b6314_getmapconnection NO_APPEND
+    SOURCE overworld DEFINES B6314_OVERWORLD_GETMAPCONNECTION
+    SYMBOL_SIZES "GetMapConnection=56")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -486,10 +495,14 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6296_after_resetgamestats)\n"
     "    \"${C_BUILD_DIR}/overworld_b6306_incrementgamestat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6306_after_incrementgamestat)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6314_getgamestat.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6314_after_getgamestat)\n"
     "    \"${C_BUILD_DIR}/overworld_b6304_setgamestat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_setgamestat)\n"
     "    \"${C_BUILD_DIR}/overworld_b6298_applynewencryptionkeytogamestats.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_applynewencryptionkeytogamestats)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6314_overworld_seteventobjtemplatecoords.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6314_after_overworld_seteventobjtemplatecoords)\n"
     "    \"${C_BUILD_DIR}/overworld_b6304_overworld_seteventobjtemplatemovementtype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_overworld_seteventobjtemplatemovementtype)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08084308.o\"(.text)\n"
@@ -542,6 +555,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6306_after_setcontinuegamewarptoheallocation)\n"
     "    \"${C_BUILD_DIR}/overworld_b6288_setcontinuegamewarptodynamicwarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6288_after_setcontinuegamewarptodynamicwarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6314_getmapconnection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6314_after_getmapconnection)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_080849c0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_080849c0)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_080849e0.o\"(.text)\n"
@@ -914,6 +929,9 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6312_map_post_load_hook_exec.o"
         "${C_BUILD_DIR}/overworld_b6312_overworld_isrecvqueueatmax.o"
         "${C_BUILD_DIR}/overworld_b6312_overworld_sendkeystolinkisrunning.o"
+        "${C_BUILD_DIR}/overworld_b6314_getgamestat.o"
+        "${C_BUILD_DIR}/overworld_b6314_overworld_seteventobjtemplatecoords.o"
+        "${C_BUILD_DIR}/overworld_b6314_getmapconnection.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -1061,4 +1079,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6312_map_post_load_hook_exec.o"
         "${C_BUILD_DIR}/overworld_b6312_overworld_isrecvqueueatmax.o"
         "${C_BUILD_DIR}/overworld_b6312_overworld_sendkeystolinkisrunning.o"
+        "${C_BUILD_DIR}/overworld_b6314_getgamestat.o"
+        "${C_BUILD_DIR}/overworld_b6314_overworld_seteventobjtemplatecoords.o"
+        "${C_BUILD_DIR}/overworld_b6314_getmapconnection.o"
     VERBATIM)

@@ -45,37 +45,7 @@ _08083FE4: .4byte gSaveBlock1Ptr
 
 	.section .text.b6306_after_incrementgamestat, "ax", %progbits
 
-	thumb_func_start GetGameStat
-GetGameStat:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0x33
-	bhi _080841B0
-	ldr r0, _080841A4
-	ldr r2, [r0]
-	lsls r0, r1, #2
-	ldr r1, _080841A8
-	adds r2, r2, r1
-	adds r2, r2, r0
-	ldr r0, _080841AC
-	ldr r1, [r0]
-	adds r1, #0xac
-	ldr r0, [r2]
-	ldr r1, [r1]
-	eors r0, r1
-	b _080841B2
-	.align 2, 0
-_080841A4: .4byte gSaveBlock1Ptr
-_080841A8: .4byte 0x0000159C
-_080841AC: .4byte gSaveBlock2Ptr
-_080841B0:
-	movs r0, #0
-_080841B2:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetGameStat
+	.section .text.b6314_after_getgamestat, "ax", %progbits
 
 	.section .text.b6304_after_setgamestat, "ax", %progbits
 
@@ -145,41 +115,7 @@ _08084290: .4byte gMapHeader
 _08084294: .4byte gSaveBlock1Ptr
 	thumb_func_end LoadSaveblockEventObjScripts
 
-	thumb_func_start Overworld_SetEventObjTemplateCoords
-Overworld_SetEventObjTemplateCoords:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	lsls r1, r1, #0x10
-	lsrs r4, r1, #0x10
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	ldr r0, _080842C0
-	ldr r0, [r0]
-	movs r1, #0
-	movs r6, #0xc7
-	lsls r6, r6, #4
-	adds r3, r0, r6
-_080842B2:
-	ldrb r0, [r3]
-	cmp r0, r5
-	bne _080842C4
-	strh r4, [r3, #4]
-	strh r2, [r3, #6]
-	b _080842CC
-	.align 2, 0
-_080842C0: .4byte gSaveBlock1Ptr
-_080842C4:
-	adds r3, #0x18
-	adds r1, #1
-	cmp r1, #0x3f
-	ble _080842B2
-_080842CC:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Overworld_SetEventObjTemplateCoords
+	.section .text.b6314_after_overworld_seteventobjtemplatecoords, "ax", %progbits
 
 	.section .text.b6304_after_overworld_seteventobjtemplatemovementtype, "ax", %progbits
 
@@ -470,42 +406,7 @@ _08084738: .4byte gSaveBlock1Ptr
 
 	.section .text.b6288_after_setcontinuegamewarptodynamicwarp, "ax", %progbits
 
-	thumb_func_start GetMapConnection
-GetMapConnection:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _0808493C
-	ldr r0, [r0, #0xc]
-	ldr r3, [r0]
-	ldr r1, [r0, #4]
-	cmp r1, #0
-	bne _08084944
-	b _08084958
-	.align 2, 0
-_0808493C: .4byte gMapHeader
-_08084940:
-	adds r0, r1, #0
-	b _0808495A
-_08084944:
-	movs r2, #0
-	cmp r2, r3
-	bge _08084958
-_0808494A:
-	ldrb r0, [r1]
-	cmp r0, r4
-	beq _08084940
-	adds r2, #1
-	adds r1, #0xc
-	cmp r2, r3
-	blt _0808494A
-_08084958:
-	movs r0, #0
-_0808495A:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end GetMapConnection
+	.section .text.b6314_after_getmapconnection, "ax", %progbits
 
 	thumb_func_start SetDiveWarp
 SetDiveWarp:

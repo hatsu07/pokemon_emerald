@@ -1,3 +1,24 @@
+#if defined(B6314_OVERWORLD_GETGAMESTAT) || defined(B6314_OVERWORLD_OVERWORLD_SETEVENTOBJTEMPLATECOORDS) || defined(B6314_OVERWORLD_GETMAPCONNECTION)
+typedef unsigned char B6314_u8;
+typedef signed char B6314_s8;
+typedef unsigned short B6314_u16;
+typedef signed short B6314_s16;
+typedef unsigned int B6314_u32;
+typedef signed int B6314_s32;
+
+#ifdef B6314_OVERWORLD_GETGAMESTAT
+extern B6314_u8 *gSaveBlock1Ptr;extern B6314_u8 *gSaveBlock2Ptr;
+B6314_u32 GetGameStat(B6314_u8 id){B6314_u8 *save;B6314_u8 *stats;B6314_u32 off;if(id>51)return 0;save=gSaveBlock1Ptr;off=((B6314_u32)id<<2);stats=save+0x159c;return *(B6314_u32 *)(stats+off)^*(B6314_u32 *)(gSaveBlock2Ptr+0xac);}
+#endif
+#ifdef B6314_OVERWORLD_OVERWORLD_SETEVENTOBJTEMPLATECOORDS
+extern B6314_u8 *gSaveBlock1Ptr;
+void Overworld_SetEventObjTemplateCoords(B6314_u8 local,B6314_u16 x,B6314_u16 y){B6314_u8 *save=gSaveBlock1Ptr;B6314_u8 *p;int i=0;p=save+0xc70;for(;;){if(p[0]==local){*(B6314_u16 *)(p+4)=x;*(B6314_u16 *)(p+6)=y;break;}p+=24;++i;if(i>63)break;}}
+#endif
+#ifdef B6314_OVERWORLD_GETMAPCONNECTION
+typedef struct {B6314_u8 pad[12]; void *connections;} B6314MapHeader;extern B6314MapHeader gMapHeader;typedef struct {B6314_s32 count;B6314_u8 *list;} B6314Connections;
+void *GetMapConnection(B6314_u8 dir){B6314Connections *h=(B6314Connections *)gMapHeader.connections;B6314_s32 n=h->count;B6314_u8 *list=h->list;B6314_s32 i;if(list==0)return 0;for(i=0;i<n;++i,list+=12){if(list[0]==dir)return list;}return 0;}
+#endif
+#else
 #if defined(B6312_OVERWORLD_ISINFILTRATEDWEATHERINSTITUTE) || defined(B6312_OVERWORLD_ISINFLITRATEDSPACECENTER) || defined(B6312_OVERWORLD_MAP_POST_LOAD_HOOK_EXEC) || defined(B6312_OVERWORLD_OVERWORLD_ISRECVQUEUEATMAX) || defined(B6312_OVERWORLD_OVERWORLD_SENDKEYSTOLINKISRUNNING)
 typedef unsigned char B6312_u8;
 typedef signed char B6312_s8;
@@ -971,3 +992,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6310 ROM-exact matching-C slices */
 
 #endif /* B6312 ROM-exact matching-C slices */
+
+#endif /* B6314 ROM-exact matching-C slices */
