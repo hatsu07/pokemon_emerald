@@ -43,35 +43,7 @@ _08083FE4: .4byte gSaveBlock1Ptr
 
 	.section .text.b6296_after_resetgamestats, "ax", %progbits
 
-	thumb_func_start IncrementGameStat
-IncrementGameStat:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #0x33
-	bhi _08084174
-	adds r0, r4, #0
-	bl GetGameStat
-	adds r1, r0, #0
-	ldr r0, _08084168
-	cmp r1, r0
-	bhi _0808416C
-	adds r1, #1
-	b _0808416E
-	.align 2, 0
-_08084168: .4byte 0x00FFFFFE
-_0808416C:
-	ldr r1, _0808417C
-_0808416E:
-	adds r0, r4, #0
-	bl SetGameStat
-_08084174:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0808417C: .4byte 0x00FFFFFF
-	thumb_func_end IncrementGameStat
+	.section .text.b6306_after_incrementgamestat, "ax", %progbits
 
 	thumb_func_start GetGameStat
 GetGameStat:
@@ -443,74 +415,12 @@ _0808453C: .4byte gMapHeader
 
 	.section .text.overworld_after_setwarpdestinationtodynamicwarp, "ax", %progbits
 
-	thumb_func_start SetWarpDestinationToHealLocation
-SetWarpDestinationToHealLocation:
-	push {r4, lr}
-	sub sp, #4
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetHealLocation
-	adds r4, r0, #0
-	cmp r4, #0
-	beq _08084662
-	movs r0, #0
-	ldrsb r0, [r4, r0]
-	movs r1, #1
-	ldrsb r1, [r4, r1]
-	movs r2, #1
-	rsbs r2, r2, #0
-	movs r3, #2
-	ldrsb r3, [r4, r3]
-	ldrb r4, [r4, #4]
-	lsls r4, r4, #0x18
-	asrs r4, r4, #0x18
-	str r4, [sp]
-	bl SetWarpDestination
-_08084662:
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetWarpDestinationToHealLocation
+	.section .text.b6306_after_setwarpdestinationtoheallocation, "ax", %progbits
 
 
 	.section .text.overworld_after_setwarpdestinationtolastheallocation, "ax", %progbits
 
-	thumb_func_start SetLastHealLocationWarp
-SetLastHealLocationWarp:
-	push {r4, r5, lr}
-	sub sp, #8
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetHealLocation
-	adds r5, r0, #0
-	cmp r5, #0
-	beq _080846B8
-	ldr r0, _080846C0
-	ldr r0, [r0]
-	adds r0, #0x1c
-	movs r1, #0
-	ldrsb r1, [r5, r1]
-	movs r2, #1
-	ldrsb r2, [r5, r2]
-	movs r3, #1
-	rsbs r3, r3, #0
-	movs r4, #2
-	ldrsb r4, [r5, r4]
-	str r4, [sp]
-	movs r4, #4
-	ldrsb r4, [r5, r4]
-	str r4, [sp, #4]
-	bl SetWarpData
-_080846B8:
-	add sp, #8
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080846C0: .4byte gSaveBlock1Ptr
-	thumb_func_end SetLastHealLocationWarp
+	.section .text.b6306_after_setlastheallocationwarp, "ax", %progbits
 
 	thumb_func_start UpdateEscapeWarp
 UpdateEscapeWarp:
@@ -633,40 +543,7 @@ _08084872:
 
 	.section .text.b6300_after_setcontinuegamewarp, "ax", %progbits
 
-	thumb_func_start SetContinueGameWarpToHealLocation
-SetContinueGameWarpToHealLocation:
-	push {r4, r5, lr}
-	sub sp, #8
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetHealLocation
-	adds r5, r0, #0
-	cmp r5, #0
-	beq _08084908
-	ldr r0, _08084910
-	ldr r0, [r0]
-	adds r0, #0xc
-	movs r1, #0
-	ldrsb r1, [r5, r1]
-	movs r2, #1
-	ldrsb r2, [r5, r2]
-	movs r3, #1
-	rsbs r3, r3, #0
-	movs r4, #2
-	ldrsb r4, [r5, r4]
-	str r4, [sp]
-	movs r4, #4
-	ldrsb r4, [r5, r4]
-	str r4, [sp, #4]
-	bl SetWarpData
-_08084908:
-	add sp, #8
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084910: .4byte gSaveBlock1Ptr
-	thumb_func_end SetContinueGameWarpToHealLocation
+	.section .text.b6306_after_setcontinuegamewarptoheallocation, "ax", %progbits
 
 	.section .text.b6288_after_setcontinuegamewarptodynamicwarp, "ax", %progbits
 
@@ -2016,30 +1893,7 @@ _080854D8: .4byte sAmbientCrySpecies
 
 	.section .text.overworld_after_getlastusedwarpmaptype, "ax", %progbits
 
-	thumb_func_start IsMapTypeOutdoors
-IsMapTypeOutdoors:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #3
-	beq _08085552
-	cmp r0, #1
-	beq _08085552
-	cmp r0, #5
-	beq _08085552
-	cmp r0, #2
-	beq _08085552
-	cmp r0, #6
-	bne _08085556
-_08085552:
-	movs r0, #1
-	b _08085558
-_08085556:
-	movs r0, #0
-_08085558:
-	pop {r1}
-	bx r1
-	thumb_func_end IsMapTypeOutdoors
+	.section .text.b6306_after_ismaptypeoutdoors, "ax", %progbits
 
 	.section .text.b6304_after_overworld_maptypeallowsteleportandfly, "ax", %progbits
 
@@ -2201,29 +2055,7 @@ _08085762:
 
 	.section .text.overworld_after_resetsafarizoneflag, "ax", %progbits
 
-	thumb_func_start CB2_Overworld
-CB2_Overworld:
-	push {r4, lr}
-	ldr r0, _080857EC
-	ldrb r0, [r0, #7]
-	lsrs r0, r0, #7
-	adds r4, r0, #0
-	cmp r4, #0
-	beq _080857D8
-	movs r0, #0
-	bl SetVBlankCallback
-_080857D8:
-	bl OverworldBasic
-	cmp r4, #0
-	beq _080857E4
-	bl SetFieldVBlankCallback
-_080857E4:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080857EC: .4byte gPaletteFade
-	thumb_func_end CB2_Overworld
+	.section .text.b6306_after_cb2_overworld, "ax", %progbits
 
 
 	.section .text.overworld_after_setmaincallback1, "ax", %progbits
@@ -2547,28 +2379,7 @@ _08085AF8: .4byte FieldCB_ReturnToFieldCableLink
 
 	.section .text.overworld_after_cb2_returntofieldscript_b50, "ax", %progbits
 
-	thumb_func_start FieldCB_FadeTryShowMapPopup
-FieldCB_FadeTryShowMapPopup:
-	push {lr}
-	ldr r0, _08085B94
-	ldrb r1, [r0, #0x1a]
-	movs r0, #0xf8
-	ands r0, r1
-	cmp r0, #8
-	bne _08085B8A
-	bl SecretBaseMapPopupEnabled
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _08085B8A
-	bl ShowMapNamePopup
-_08085B8A:
-	bl FieldCB_WarpExitFadeFromBlack
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08085B94: .4byte gMapHeader
-	thumb_func_end FieldCB_FadeTryShowMapPopup
+	.section .text.b6306_after_fieldcb_fadetryshowmappopup, "ax", %progbits
 
 	thumb_func_start CB2_ContinueSavedGame
 CB2_ContinueSavedGame:
@@ -4986,36 +4797,7 @@ _080873E4:
 
 	.section .text.overworld_after_movementstatushandler_enterfreemode, "ax", %progbits
 
-	thumb_func_start MovementStatusHandler_TryAdvanceScript
-MovementStatusHandler_TryAdvanceScript:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	adds r4, r1, #0
-	adds r5, r4, #0
-	adds r5, #0x21
-	ldrb r0, [r5]
-	subs r0, #1
-	strb r0, [r5]
-	movs r0, #1
-	strb r0, [r6, #3]
-	ldrb r0, [r4, #0x19]
-	adds r1, #0xc
-	adds r2, r4, #0
-	adds r2, #0xe
-	bl MoveCoords
-	ldrb r0, [r5]
-	cmp r0, #0
-	bne _0808743C
-	adds r0, r4, #0
-	bl ShiftStillEventObjectCoords
-	movs r0, #2
-	strb r0, [r6, #3]
-_0808743C:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end MovementStatusHandler_TryAdvanceScript
+	.section .text.b6306_after_movementstatushandler_tryadvancescript, "ax", %progbits
 
 	thumb_func_start FlipVerticalAndClearForced
 FlipVerticalAndClearForced:

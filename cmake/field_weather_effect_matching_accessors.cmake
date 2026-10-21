@@ -92,6 +92,9 @@ add_agbcc_module(B6294_FIELD_WEATHER_EFFECT_SANDSTORM_INITALL field_weather_effe
 add_agbcc_module(B6296_FIELD_WEATHER_EFFECT_SETTHUNDERCOUNTER field_weather_effect_b6296_setthundercounter NO_APPEND
     SOURCE field_weather_effect DEFINES B6296_FIELD_WEATHER_EFFECT_SETTHUNDERCOUNTER
     SYMBOL_SIZES "SetThunderCounter=60")
+add_agbcc_module(B6306_FIELD_WEATHER_EFFECT_CLOUDS_FINISH field_weather_effect_b6306_clouds_finish NO_APPEND
+    SOURCE field_weather_effect DEFINES B6306_FIELD_WEATHER_EFFECT_CLOUDS_FINISH
+    SYMBOL_SIZES "Clouds_Finish=72")
 set(B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_weather_effect_matching_partial.ld")
 file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -99,6 +102,8 @@ file(WRITE "${B5768_FIELD_WEATHER_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/field_weather_clouds_initall_b6098.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6098_weather_after_clouds_initall)\n"
+    "    \"${C_BUILD_DIR}/field_weather_effect_b6306_clouds_finish.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6306_after_clouds_finish)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_b6290_sunny_initvars.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_weather_effect.o\"(.text.b6290_after_sunny_initvars)\n"
     "    \"${C_BUILD_DIR}/field_weather_effect_sunny_initall.o\"(.text)\n"
@@ -209,6 +214,7 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6294_fog2_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_b6294_sandstorm_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_b6296_setthundercounter.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6306_clouds_finish.o"
     DEPENDS "${ASM_BUILD_DIR}/field_weather_effect.o"
         "${C_BUILD_DIR}/field_weather_effect_shade_main_b6070.o"
         "${C_BUILD_DIR}/field_weather_effect_getsav1weather.o"
@@ -246,4 +252,5 @@ add_custom_command(
         "${C_BUILD_DIR}/field_weather_effect_b6294_fog2_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_b6294_sandstorm_initall.o"
         "${C_BUILD_DIR}/field_weather_effect_b6296_setthundercounter.o"
+        "${C_BUILD_DIR}/field_weather_effect_b6306_clouds_finish.o"
     VERBATIM)

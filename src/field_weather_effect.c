@@ -1,3 +1,17 @@
+#if defined(B6306_FIELD_WEATHER_EFFECT_CLOUDS_FINISH)
+typedef unsigned char B6306_u8;
+typedef signed char B6306_s8;
+typedef unsigned short B6306_u16;
+typedef signed short B6306_s16;
+typedef unsigned int B6306_u32;
+typedef signed int B6306_s32;
+
+#ifdef B6306_FIELD_WEATHER_EFFECT_CLOUDS_FINISH
+extern B6306_u8 *gWeatherPtr;
+extern void Weather_SetTargetBlendCoeffs(int,int,int);extern B6306_u8 Weather_UpdateBlend(void);extern void DestroyCloudSprites(void);
+int Clouds_Finish(void){B6306_u8 *w=gWeatherPtr;B6306_u16 *state=(B6306_u16 *)(w+0x6ce);switch(*state){case 0:Weather_SetTargetBlendCoeffs(0,16,1);break;case 1:if(!Weather_UpdateBlend())return 1;DestroyCloudSprites();break;default:return 0;}(*state)++;return 1;}
+#endif
+#else
 #if defined(B6296_FIELD_WEATHER_EFFECT_SETTHUNDERCOUNTER)
 typedef unsigned char B6296_u8;
 typedef signed char B6296_s8;
@@ -269,3 +283,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6294 ROM-exact matching-C slices */
 
 #endif /* B6296 ROM-exact matching-C slices */
+
+#endif /* B6306 ROM-exact matching-C slices */

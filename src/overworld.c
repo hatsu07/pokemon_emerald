@@ -1,3 +1,43 @@
+#if defined(B6306_OVERWORLD_INCREMENTGAMESTAT) || defined(B6306_OVERWORLD_SETWARPDESTINATIONTOHEALLOCATION) || defined(B6306_OVERWORLD_SETLASTHEALLOCATIONWARP) || defined(B6306_OVERWORLD_SETCONTINUEGAMEWARPTOHEALLOCATION) || defined(B6306_OVERWORLD_ISMAPTYPEOUTDOORS) || defined(B6306_OVERWORLD_CB2_OVERWORLD) || defined(B6306_OVERWORLD_FIELDCB_FADETRYSHOWMAPPOPUP) || defined(B6306_OVERWORLD_MOVEMENTSTATUSHANDLER_TRYADVANCESCRIPT)
+typedef unsigned char B6306_u8;
+typedef signed char B6306_s8;
+typedef unsigned short B6306_u16;
+typedef signed short B6306_s16;
+typedef unsigned int B6306_u32;
+typedef signed int B6306_s32;
+
+#ifdef B6306_OVERWORLD_INCREMENTGAMESTAT
+extern B6306_u32 GetGameStat(B6306_u8);extern void SetGameStat(B6306_u8,B6306_u32);
+void IncrementGameStat(B6306_u8 stat){B6306_u32 count;if(stat>51)return;count=GetGameStat(stat);if(count<=0xfffffe)count++;else count=0xffffff;SetGameStat(stat,count);}
+#endif
+#ifdef B6306_OVERWORLD_SETWARPDESTINATIONTOHEALLOCATION
+extern const B6306_s8 *GetHealLocation(B6306_u8);extern void SetWarpDestination(B6306_s8,B6306_s8,B6306_s8,B6306_s8,B6306_s8);
+void SetWarpDestinationToHealLocation(B6306_u8 index){const B6306_s8 *h=GetHealLocation(index);if(h)SetWarpDestination(h[0],h[1],-1,h[2],h[4]);}
+#endif
+#ifdef B6306_OVERWORLD_SETLASTHEALLOCATIONWARP
+extern const B6306_s8 *GetHealLocation(B6306_u8);extern B6306_u8 *gSaveBlock1Ptr;extern void SetWarpData(void *,B6306_s8,B6306_s8,B6306_s8,B6306_s8,B6306_s8);
+void SetLastHealLocationWarp(B6306_u8 index){const B6306_s8 *h=GetHealLocation(index);if(h){B6306_u8 *w=gSaveBlock1Ptr+28;SetWarpData(w,h[0],h[1],-1,h[2],h[4]);}}
+#endif
+#ifdef B6306_OVERWORLD_SETCONTINUEGAMEWARPTOHEALLOCATION
+extern const B6306_s8 *GetHealLocation(B6306_u8);extern B6306_u8 *gSaveBlock1Ptr;extern void SetWarpData(void *,B6306_s8,B6306_s8,B6306_s8,B6306_s8,B6306_s8);
+void SetContinueGameWarpToHealLocation(B6306_u8 index){const B6306_s8 *h=GetHealLocation(index);if(h){B6306_u8 *w=gSaveBlock1Ptr+12;SetWarpData(w,h[0],h[1],-1,h[2],h[4]);}}
+#endif
+#ifdef B6306_OVERWORLD_ISMAPTYPEOUTDOORS
+int IsMapTypeOutdoors(B6306_u8 type){if(type==3||type==1||type==5||type==2||type==6)return 1;return 0;}
+#endif
+#ifdef B6306_OVERWORLD_CB2_OVERWORLD
+extern B6306_u8 gPaletteFade[];extern void SetVBlankCallback(void *);extern void OverworldBasic(void);extern void SetFieldVBlankCallback(void);
+void CB2_Overworld(void){B6306_u8 flag=gPaletteFade[7]>>7;if(flag)SetVBlankCallback((void *)0);OverworldBasic();if(flag)SetFieldVBlankCallback();}
+#endif
+#ifdef B6306_OVERWORLD_FIELDCB_FADETRYSHOWMAPPOPUP
+extern B6306_u8 gMapHeader[];extern B6306_u8 SecretBaseMapPopupEnabled(void);extern void ShowMapNamePopup(void);extern void FieldCB_WarpExitFadeFromBlack(void);
+void FieldCB_FadeTryShowMapPopup(void){if((gMapHeader[0x1a]&0xf8)==8&&SecretBaseMapPopupEnabled()==1)ShowMapNamePopup();FieldCB_WarpExitFadeFromBlack();}
+#endif
+#ifdef B6306_OVERWORLD_MOVEMENTSTATUSHANDLER_TRYADVANCESCRIPT
+extern void MoveCoords(B6306_u8,B6306_s16 *,B6306_s16 *);extern void ShiftStillEventObjectCoords(void *);
+void MovementStatusHandler_TryAdvanceScript(B6306_u8 *state,B6306_u8 *obj){obj[0x21]--;state[3]=1;MoveCoords(obj[0x19],(B6306_s16 *)(obj+0xc),(B6306_s16 *)(obj+0xe));if(obj[0x21]==0){ShiftStillEventObjectCoords(obj);state[3]=2;}}
+#endif
+#else
 #if defined(B6304_OVERWORLD_SETGAMESTAT) || defined(B6304_OVERWORLD_OVERWORLD_SETEVENTOBJTEMPLATEMOVEMENTTYPE) || defined(B6304_OVERWORLD_OVERWORLD_CHANGEMUSICTO) || defined(B6304_OVERWORLD_OVERWORLD_MAPTYPEALLOWSTELEPORTANDFLY) || defined(B6304_OVERWORLD_AREALLPLAYERSINTRADINGSTATE) || defined(B6304_OVERWORLD_ISANYPLAYERINTRADINGSTATE) || defined(B6304_OVERWORLD_INITLINKPLAYEREVENTOBJECTPOS)
 typedef unsigned char B6304_u8;
 typedef signed char B6304_s8;
@@ -850,3 +890,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6302 ROM-exact matching-C slices */
 
 #endif /* B6304 ROM-exact matching-C slices */
+
+#endif /* B6306 ROM-exact matching-C slices */

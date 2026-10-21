@@ -96,46 +96,7 @@ _080ABE04:
 _080ABE0C: .4byte 0x000006D2
 	thumb_func_end Clouds_Main
 
-	thumb_func_start Clouds_Finish
-Clouds_Finish:
-	push {r4, lr}
-	ldr r0, _080ABE28
-	ldr r0, [r0]
-	ldr r1, _080ABE2C
-	adds r4, r0, r1
-	ldrh r0, [r4]
-	cmp r0, #0
-	beq _080ABE30
-	cmp r0, #1
-	beq _080ABE3C
-	movs r0, #0
-	b _080ABE52
-	.align 2, 0
-_080ABE28: .4byte gWeatherPtr
-_080ABE2C: .4byte 0x000006CE
-_080ABE30:
-	movs r0, #0
-	movs r1, #0x10
-	movs r2, #1
-	bl Weather_SetTargetBlendCoeffs
-	b _080ABE4A
-_080ABE3C:
-	bl Weather_UpdateBlend
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _080ABE50
-	bl DestroyCloudSprites
-_080ABE4A:
-	ldrh r0, [r4]
-	adds r0, #1
-	strh r0, [r4]
-_080ABE50:
-	movs r0, #1
-_080ABE52:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end Clouds_Finish
+	.section .text.b6306_after_clouds_finish, "ax", %progbits
 
 	.section .text.b6290_after_sunny_initvars, "ax", %progbits
 

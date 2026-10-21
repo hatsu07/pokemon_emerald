@@ -407,6 +407,30 @@ add_agbcc_module(B6304_OVERWORLD_ISANYPLAYERINTRADINGSTATE overworld_b6304_isany
 add_agbcc_module(B6304_OVERWORLD_INITLINKPLAYEREVENTOBJECTPOS overworld_b6304_initlinkplayereventobjectpos NO_APPEND
     SOURCE overworld DEFINES B6304_OVERWORLD_INITLINKPLAYEREVENTOBJECTPOS
     SYMBOL_SIZES "InitLinkPlayerEventObjectPos=64")
+add_agbcc_module(B6306_OVERWORLD_INCREMENTGAMESTAT overworld_b6306_incrementgamestat NO_APPEND
+    SOURCE overworld DEFINES B6306_OVERWORLD_INCREMENTGAMESTAT
+    SYMBOL_SIZES "IncrementGameStat=52")
+add_agbcc_module(B6306_OVERWORLD_SETWARPDESTINATIONTOHEALLOCATION overworld_b6306_setwarpdestinationtoheallocation NO_APPEND
+    SOURCE overworld DEFINES B6306_OVERWORLD_SETWARPDESTINATIONTOHEALLOCATION
+    SYMBOL_SIZES "SetWarpDestinationToHealLocation=56")
+add_agbcc_module(B6306_OVERWORLD_SETLASTHEALLOCATIONWARP overworld_b6306_setlastheallocationwarp NO_APPEND
+    SOURCE overworld DEFINES B6306_OVERWORLD_SETLASTHEALLOCATIONWARP
+    SYMBOL_SIZES "SetLastHealLocationWarp=64")
+add_agbcc_module(B6306_OVERWORLD_SETCONTINUEGAMEWARPTOHEALLOCATION overworld_b6306_setcontinuegamewarptoheallocation NO_APPEND
+    SOURCE overworld DEFINES B6306_OVERWORLD_SETCONTINUEGAMEWARPTOHEALLOCATION
+    SYMBOL_SIZES "SetContinueGameWarpToHealLocation=64")
+add_agbcc_module(B6306_OVERWORLD_ISMAPTYPEOUTDOORS overworld_b6306_ismaptypeoutdoors NO_APPEND
+    SOURCE overworld DEFINES B6306_OVERWORLD_ISMAPTYPEOUTDOORS
+    SYMBOL_SIZES "IsMapTypeOutdoors=36")
+add_agbcc_module(B6306_OVERWORLD_CB2_OVERWORLD overworld_b6306_cb2_overworld NO_APPEND
+    SOURCE overworld DEFINES B6306_OVERWORLD_CB2_OVERWORLD
+    SYMBOL_SIZES "CB2_Overworld=44")
+add_agbcc_module(B6306_OVERWORLD_FIELDCB_FADETRYSHOWMAPPOPUP overworld_b6306_fieldcb_fadetryshowmappopup NO_APPEND
+    SOURCE overworld DEFINES B6306_OVERWORLD_FIELDCB_FADETRYSHOWMAPPOPUP
+    SYMBOL_SIZES "FieldCB_FadeTryShowMapPopup=44")
+add_agbcc_module(B6306_OVERWORLD_MOVEMENTSTATUSHANDLER_TRYADVANCESCRIPT overworld_b6306_movementstatushandler_tryadvancescript NO_APPEND
+    SOURCE overworld DEFINES B6306_OVERWORLD_MOVEMENTSTATUSHANDLER_TRYADVANCESCRIPT
+    SYMBOL_SIZES "MovementStatusHandler_TryAdvanceScript=56")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -424,6 +448,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084110)\n"
     "    \"${C_BUILD_DIR}/overworld_b6296_resetgamestats.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6296_after_resetgamestats)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6306_incrementgamestat.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6306_after_incrementgamestat)\n"
     "    \"${C_BUILD_DIR}/overworld_b6304_setgamestat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_setgamestat)\n"
     "    \"${C_BUILD_DIR}/overworld_b6298_applynewencryptionkeytogamestats.o\"(.text)\n"
@@ -452,8 +478,12 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_setdynamicwarpwithcoords)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtodynamicwarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6306_setwarpdestinationtoheallocation.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6306_after_setwarpdestinationtoheallocation)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtolastheallocation)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6306_setlastheallocationwarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6306_after_setlastheallocationwarp)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_setescapewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_setescapewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtoescapewarp.o\"(.text)\n"
@@ -468,6 +498,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtocontinuegamewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_setcontinuegamewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_setcontinuegamewarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6306_setcontinuegamewarptoheallocation.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6306_after_setcontinuegamewarptoheallocation)\n"
     "    \"${C_BUILD_DIR}/overworld_b6288_setcontinuegamewarptodynamicwarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6288_after_setcontinuegamewarptodynamicwarp)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_080849c0.o\"(.text)\n"
@@ -512,6 +544,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getcurrentmaptype)\n"
     "    \"${C_BUILD_DIR}/overworld_getlastusedwarpmaptype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_getlastusedwarpmaptype)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6306_ismaptypeoutdoors.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6306_after_ismaptypeoutdoors)\n"
     "    \"${C_BUILD_DIR}/overworld_b6304_overworld_maptypeallowsteleportandfly.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6304_after_overworld_maptypeallowsteleportandfly)\n"
     "    \"${C_BUILD_DIR}/overworld_b6292_ismaptypeindoors.o\"(.text)\n"
@@ -532,6 +566,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworldbasic)\n"
     "    \"${C_BUILD_DIR}/overworld_resetsafarizoneflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_resetsafarizoneflag)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6306_cb2_overworld.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6306_after_cb2_overworld)\n"
     "    \"${C_BUILD_DIR}/overworld_setmaincallback1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setmaincallback1)\n"
     "    \"${C_BUILD_DIR}/overworld_setunusedcallback.o\"(.text)\n"
@@ -548,6 +584,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cb2_returntofieldcontinuescriptplaymapmusic)\n"
     "    \"${C_BUILD_DIR}/overworld_cb2_returntofieldscript_b50.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_cb2_returntofieldscript_b50)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6306_fieldcb_fadetryshowmappopup.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6306_after_fieldcb_fadetryshowmappopup)\n"
     "    \"${C_BUILD_DIR}/overworld_setfieldvblankcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setfieldvblankcallback)\n"
     "    \"${C_BUILD_DIR}/overworld_vblankcb_field.o\"(.text)\n"
@@ -662,6 +700,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6286_after_facinghandler_forcedfacingchange)\n"
     "    \"${C_BUILD_DIR}/overworld_movementstatushandler_enterfreemode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_movementstatushandler_enterfreemode)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6306_movementstatushandler_tryadvancescript.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6306_after_movementstatushandler_tryadvancescript)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -794,6 +834,14 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6304_areallplayersintradingstate.o"
         "${C_BUILD_DIR}/overworld_b6304_isanyplayerintradingstate.o"
         "${C_BUILD_DIR}/overworld_b6304_initlinkplayereventobjectpos.o"
+        "${C_BUILD_DIR}/overworld_b6306_incrementgamestat.o"
+        "${C_BUILD_DIR}/overworld_b6306_setwarpdestinationtoheallocation.o"
+        "${C_BUILD_DIR}/overworld_b6306_setlastheallocationwarp.o"
+        "${C_BUILD_DIR}/overworld_b6306_setcontinuegamewarptoheallocation.o"
+        "${C_BUILD_DIR}/overworld_b6306_ismaptypeoutdoors.o"
+        "${C_BUILD_DIR}/overworld_b6306_cb2_overworld.o"
+        "${C_BUILD_DIR}/overworld_b6306_fieldcb_fadetryshowmappopup.o"
+        "${C_BUILD_DIR}/overworld_b6306_movementstatushandler_tryadvancescript.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -921,4 +969,12 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6304_areallplayersintradingstate.o"
         "${C_BUILD_DIR}/overworld_b6304_isanyplayerintradingstate.o"
         "${C_BUILD_DIR}/overworld_b6304_initlinkplayereventobjectpos.o"
+        "${C_BUILD_DIR}/overworld_b6306_incrementgamestat.o"
+        "${C_BUILD_DIR}/overworld_b6306_setwarpdestinationtoheallocation.o"
+        "${C_BUILD_DIR}/overworld_b6306_setlastheallocationwarp.o"
+        "${C_BUILD_DIR}/overworld_b6306_setcontinuegamewarptoheallocation.o"
+        "${C_BUILD_DIR}/overworld_b6306_ismaptypeoutdoors.o"
+        "${C_BUILD_DIR}/overworld_b6306_cb2_overworld.o"
+        "${C_BUILD_DIR}/overworld_b6306_fieldcb_fadetryshowmappopup.o"
+        "${C_BUILD_DIR}/overworld_b6306_movementstatushandler_tryadvancescript.o"
     VERBATIM)
