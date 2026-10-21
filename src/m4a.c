@@ -1,3 +1,18 @@
+#if defined(B6383_M4A_PLY_XIECV) || defined(B6383_M4A_PLY_XIECL)
+typedef unsigned char B6383_u8;
+typedef signed char B6383_s8;
+typedef unsigned short B6383_u16;
+typedef signed short B6383_s16;
+typedef unsigned int B6383_u32;
+typedef signed int B6383_s32;
+
+#ifdef B6383_M4A_PLY_XIECV
+void ply_xiecv(void *unused,B6383_u8 *track){B6383_u8 *stream=*(B6383_u8 **)(track+0x40);track[30]=*stream;*(B6383_u8 **)(track+0x40)=stream+1;}
+#endif
+#ifdef B6383_M4A_PLY_XIECL
+void ply_xiecl(void *unused,B6383_u8 *track){B6383_u8 *stream=*(B6383_u8 **)(track+0x40);track[31]=*stream;*(B6383_u8 **)(track+0x40)=stream+1;}
+#endif
+#else
 #if defined(B6378_M4A_SETPOKEMONCRYLENGTH) || defined(B6378_M4A_SETPOKEMONCRYRELEASE)
 typedef unsigned char B6378_u8;
 typedef signed char B6378_s8;
@@ -34,3 +49,5 @@ void SetPokemonCryPanpot(s8 x) { sM4aWork12[0x28]=((s8)x+0x40)&0x7f; }
 #endif
 
 #endif /* B6378 ROM-exact matching-C slices */
+
+#endif /* B6383 ROM-exact matching-C slices */

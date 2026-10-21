@@ -4912,25 +4912,9 @@ ply_xrele:
 	.align 2, 0
 	thumb_func_end ply_xrele
 
-	thumb_func_start ply_xiecv
-ply_xiecv:
-	ldr r0, [r1, #0x40]
-	ldrb r2, [r0]
-	strb r2, [r1, #0x1e]
-	adds r0, #1
-	str r0, [r1, #0x40]
-	bx lr
-	thumb_func_end ply_xiecv
+	.section .text.b6383_after_ply_xiecv, "ax", %progbits
 
-	thumb_func_start ply_xiecl
-ply_xiecl:
-	ldr r0, [r1, #0x40]
-	ldrb r2, [r0]
-	strb r2, [r1, #0x1f]
-	adds r0, #1
-	str r0, [r1, #0x40]
-	bx lr
-	thumb_func_end ply_xiecl
+	.section .text.b6383_after_ply_xiecl, "ax", %progbits
 
 	thumb_func_start ply_xleng
 ply_xleng:
