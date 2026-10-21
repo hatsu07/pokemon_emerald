@@ -1,3 +1,16 @@
+#if defined(B6411_BATTLE_MAIN_BEGINBATTLEINTRO)
+typedef unsigned char B6411_u8;
+typedef signed char B6411_s8;
+typedef unsigned short B6411_u16;
+typedef signed short B6411_s16;
+typedef unsigned int B6411_u32;
+typedef signed int B6411_s32;
+
+#ifdef B6411_BATTLE_MAIN_BEGINBATTLEINTRO
+extern void BattleStartClearSetData(void);extern B6411_u8 gBattleCommunication[];extern void (*sRuntimeWork2)(void);extern void BattleIntroGetMonsData(void);
+void BeginBattleIntro(void){BattleStartClearSetData();gBattleCommunication[1]=0;sRuntimeWork2=BattleIntroGetMonsData;}
+#endif
+#else
 #if defined(B6400_BATTLE_MAIN_ANIMSETCENTERTOCORNERVECX)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -94,3 +107,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* B6397 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6411 ROM-exact matching-C slices */

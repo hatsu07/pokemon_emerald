@@ -1,3 +1,20 @@
+#if defined(B6411_DECORATION_ISDECORATIONINDEXINSECRETBASE) || defined(B6411_DECORATION_ISDECORATIONINDEXINPLAYERSROOM)
+typedef unsigned char B6411_u8;
+typedef signed char B6411_s8;
+typedef unsigned short B6411_u16;
+typedef signed short B6411_s16;
+typedef unsigned int B6411_u32;
+typedef signed int B6411_s32;
+
+#ifdef B6411_DECORATION_ISDECORATIONINDEXINSECRETBASE
+extern B6411_u8 sSecretBaseItemsIndicesBuffer[];
+B6411_u8 IsDecorationIndexInSecretBase(B6411_u8 index){B6411_u8 i;for(i=0;i<16;i++){if(sSecretBaseItemsIndicesBuffer[i]==index)return 1;}return 0;}
+#endif
+#ifdef B6411_DECORATION_ISDECORATIONINDEXINPLAYERSROOM
+extern B6411_u8 sPlayerRoomItemsIndicesBuffer[];
+B6411_u8 IsDecorationIndexInPlayersRoom(B6411_u8 index){B6411_u8 i;for(i=0;i<12;i++){if(sPlayerRoomItemsIndicesBuffer[i]==index)return 1;}return 0;}
+#endif
+#else
 #if defined(B6386_DECORATION_CLEARDECORATIONCONTEXTINDEX)
 typedef unsigned char B6386_u8;
 typedef signed char B6386_s8;
@@ -21,3 +38,5 @@ u16 GetMetatile(u16 index) { u16 *p=*(u16 **)((u8 *)gTilesetPointer_SecretBaseRe
 #endif
 
 #endif /* B6386 ROM-exact matching-C slices */
+
+#endif /* B6411 ROM-exact matching-C slices */

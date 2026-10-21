@@ -1,3 +1,16 @@
+#if defined(B6411_SPRITE_INDEXOFSPRITETILETAG)
+typedef unsigned char B6411_u8;
+typedef signed char B6411_s8;
+typedef unsigned short B6411_u16;
+typedef signed short B6411_s16;
+typedef unsigned int B6411_u32;
+typedef signed int B6411_s32;
+
+#ifdef B6411_SPRITE_INDEXOFSPRITETILETAG
+extern B6411_u16 sSpriteWork1[];
+B6411_u8 IndexOfSpriteTileTag(B6411_u16 tag){B6411_u8 i;for(i=0;i<64;i++){if(sSpriteWork1[i]==tag)return i;}return 0xff;}
+#endif
+#else
 #if defined(B6400_SPRITE_RESETOAMMATRICES)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -96,3 +109,5 @@ u16 GetSpritePaletteTagByPaletteNum(u8 index) { return sSpriteWork4[index]; }
 #endif /* B6397 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6411 ROM-exact matching-C slices */

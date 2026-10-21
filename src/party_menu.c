@@ -1,3 +1,28 @@
+#if defined(B6411_PARTY_MENU_DRAWEMPTYSLOT) || defined(B6411_PARTY_MENU_PARTYMENUDISPLAYYESNOMENU) || defined(B6411_PARTY_MENU_HASPARTYSLOTALREADYBEENSELECTED) || defined(B6411_PARTY_MENU_CHOOSEMONFORTRADINGBOARD)
+typedef unsigned char B6411_u8;
+typedef signed char B6411_s8;
+typedef unsigned short B6411_u16;
+typedef signed short B6411_s16;
+typedef unsigned int B6411_u32;
+typedef signed int B6411_s32;
+
+#ifdef B6411_PARTY_MENU_DRAWEMPTYSLOT
+extern B6411_u8 sSlotTilemap_WideEmpty[];extern void BlitBitmapToPartyWindow(B6411_u8,const void *,B6411_u8,B6411_u8,B6411_u8,B6411_u8,B6411_u8);
+void DrawEmptySlot(B6411_u8 slot){BlitBitmapToPartyWindow(slot,sSlotTilemap_WideEmpty,18,0,0,18,3);}
+#endif
+#ifdef B6411_PARTY_MENU_PARTYMENUDISPLAYYESNOMENU
+extern B6411_u8 gPartyMenuYesNoWindowTemplate[];extern void CreateYesNoMenu(const void *,B6411_u8,B6411_u8,B6411_u8,B6411_u16,B6411_u8,B6411_u8);
+void PartyMenuDisplayYesNoMenu(void){CreateYesNoMenu(gPartyMenuYesNoWindowTemplate,1,2,2,79,13,0);}
+#endif
+#ifdef B6411_PARTY_MENU_HASPARTYSLOTALREADYBEENSELECTED
+extern B6411_u8 gSelectedOrderFromParty[];
+B6411_u8 HasPartySlotAlreadyBeenSelected(B6411_u8 index){B6411_u8 i;for(i=0;i<4;i++){if(gSelectedOrderFromParty[i]==index)return 1;}return 0;}
+#endif
+#ifdef B6411_PARTY_MENU_CHOOSEMONFORTRADINGBOARD
+extern void Task_HandleChooseMonInput(B6411_u8);extern void InitPartyMenu(B6411_u8,B6411_u8,B6411_u8,B6411_u8,B6411_u8,void (*)(B6411_u8),void (*)(void));
+void ChooseMonForTradingBoard(B6411_u8 mode,void (*callback)(void)){InitPartyMenu(mode,0,0,0,0,Task_HandleChooseMonInput,callback);}
+#endif
+#else
 #if defined(B6403_PARTY_MENU_CREATESMALLPOKEBALLBUTTONSPRITE) || defined(B6403_PARTY_MENU_PARTYMENUSTARTSPRITEANIM)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -67,3 +92,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* B6400 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6411 ROM-exact matching-C slices */

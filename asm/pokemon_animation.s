@@ -431,26 +431,7 @@ _0817F5FE:
 	.align 2, 0
 	thumb_func_end InitAnimData
 
-	thumb_func_start AddNewAnim
-AddNewAnim:
-	push {r4, lr}
-	ldr r4, _0817F624
-	ldrb r1, [r4]
-	adds r2, r1, #1
-	adds r0, r2, #0
-	asrs r0, r0, #2
-	lsls r0, r0, #2
-	subs r0, r2, r0
-	strb r0, [r4]
-	ldrb r0, [r4]
-	bl InitAnimData
-	ldrb r0, [r4]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0817F624: .4byte sPokemonAnimationWork2
-	thumb_func_end AddNewAnim
+	.section .text.b6411_after_addnewanim, "ax", %progbits
 
 	thumb_func_start ResetSpriteAfterAnim
 ResetSpriteAfterAnim:

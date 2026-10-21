@@ -3893,34 +3893,7 @@ _0800835A:
 _08008360: .4byte 0x0000FFFF
 	thumb_func_end GetSpriteTileStartByTag
 
-	thumb_func_start IndexOfSpriteTileTag
-IndexOfSpriteTileTag:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	movs r1, #0
-	ldr r3, _0800837C
-_0800836E:
-	lsls r0, r1, #1
-	adds r0, r0, r3
-	ldrh r0, [r0]
-	cmp r0, r2
-	bne _08008380
-	adds r0, r1, #0
-	b _0800838C
-	.align 2, 0
-_0800837C: .4byte sSpriteWork1
-_08008380:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0x3f
-	bls _0800836E
-	movs r0, #0xff
-_0800838C:
-	pop {r1}
-	bx r1
-	thumb_func_end IndexOfSpriteTileTag
+	.section .text.b6411_after_indexofspritetiletag, "ax", %progbits
 
 	thumb_func_start GetSpriteTileTagByTileStart
 GetSpriteTileTagByTileStart:

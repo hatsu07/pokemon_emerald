@@ -4944,28 +4944,7 @@ _081B23B0:
 _081B23B8: .4byte gPartyMenuSlotTilemapWideNoHP
 	thumb_func_end BlitBitmapToPartyWindow_Default2
 
-	thumb_func_start DrawEmptySlot
-DrawEmptySlot:
-	push {lr}
-	sub sp, #0xc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _081B23E0
-	movs r2, #0
-	str r2, [sp]
-	movs r2, #0x12
-	str r2, [sp, #4]
-	movs r2, #3
-	str r2, [sp, #8]
-	movs r2, #0x12
-	movs r3, #0
-	bl BlitBitmapToPartyWindow
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B23E0: .4byte sSlotTilemap_WideEmpty
-	thumb_func_end DrawEmptySlot
+	.section .text.b6411_after_drawemptyslot, "ax", %progbits
 
 	thumb_func_start UpdateSelectedPartyBox
 UpdateSelectedPartyBox:
@@ -6444,27 +6423,7 @@ PartyMenuPrintMessage:
 _081B2FD8: .4byte gTextFlags
 	thumb_func_end PartyMenuPrintMessage
 
-	thumb_func_start PartyMenuDisplayYesNoMenu
-PartyMenuDisplayYesNoMenu:
-	push {lr}
-	sub sp, #0xc
-	ldr r0, _081B3000
-	movs r1, #0x4f
-	str r1, [sp]
-	movs r1, #0xd
-	str r1, [sp, #4]
-	movs r1, #0
-	str r1, [sp, #8]
-	movs r1, #1
-	movs r2, #2
-	movs r3, #2
-	bl CreateYesNoMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B3000: .4byte gPartyMenuYesNoWindowTemplate
-	thumb_func_end PartyMenuDisplayYesNoMenu
+	.section .text.b6411_after_partymenudisplayyesnomenu, "ax", %progbits
 
 	thumb_func_start CreateLevelUpStatsWindow
 CreateLevelUpStatsWindow:
@@ -16845,33 +16804,7 @@ _081B8408: .4byte gSelectedOrderFromParty
 _081B840C: .4byte gPlayerParty
 	thumb_func_end CheckBattleEntriesAndGetMessage
 
-	thumb_func_start HasPartySlotAlreadyBeenSelected
-HasPartySlotAlreadyBeenSelected:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	movs r1, #0
-	ldr r3, _081B8428
-_081B841A:
-	adds r0, r1, r3
-	ldrb r0, [r0]
-	cmp r0, r2
-	bne _081B842C
-	movs r0, #1
-	b _081B8438
-	.align 2, 0
-_081B8428: .4byte gSelectedOrderFromParty
-_081B842C:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #3
-	bls _081B841A
-	movs r0, #0
-_081B8438:
-	pop {r1}
-	bx r1
-	thumb_func_end HasPartySlotAlreadyBeenSelected
+	.section .text.b6411_after_haspartyslotalreadybeenselected, "ax", %progbits
 
 	thumb_func_start Task_ValidateChosenHalfParty
 Task_ValidateChosenHalfParty:
@@ -17074,27 +17007,7 @@ _081B859A:
 _081B85A0: .4byte gText_CancelChallenge
 	thumb_func_end GetFacilityCancelString
 
-	thumb_func_start ChooseMonForTradingBoard
-ChooseMonForTradingBoard:
-	push {lr}
-	sub sp, #0xc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r2, #0
-	str r2, [sp]
-	ldr r2, _081B85C8
-	str r2, [sp, #4]
-	str r1, [sp, #8]
-	movs r1, #0
-	movs r2, #0
-	movs r3, #0
-	bl InitPartyMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B85C8: .4byte Task_HandleChooseMonInput
-	thumb_func_end ChooseMonForTradingBoard
+	.section .text.b6411_after_choosemonfortradingboard, "ax", %progbits
 
 	thumb_func_start ChooseMonForMoveTutor
 ChooseMonForMoveTutor:

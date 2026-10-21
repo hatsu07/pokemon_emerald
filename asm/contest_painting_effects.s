@@ -2788,35 +2788,7 @@ _0812632E:
 _08126354: .4byte sTaskWork22
 	thumb_func_end SetPresetPalette_GrayscaleSmall
 
-	thumb_func_start SetPresetPalette_Grayscale
-SetPresetPalette_Grayscale:
-	push {r4, lr}
-	ldr r2, _08126388
-	ldr r1, [r2]
-	movs r0, #0
-	strh r0, [r1]
-	movs r3, #0
-	adds r4, r2, #0
-_08126366:
-	ldr r0, [r4]
-	lsls r2, r3, #1
-	adds r2, r2, r0
-	lsls r0, r3, #0xa
-	lsls r1, r3, #5
-	orrs r0, r1
-	orrs r0, r3
-	strh r0, [r2, #2]
-	adds r0, r3, #1
-	lsls r0, r0, #0x18
-	lsrs r3, r0, #0x18
-	cmp r3, #0x1f
-	bls _08126366
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08126388: .4byte sTaskWork22
-	thumb_func_end SetPresetPalette_Grayscale
+	.section .text.b6411_after_setpresetpalette_grayscale, "ax", %progbits
 
 	thumb_func_start QuantizePalette_Standard
 QuantizePalette_Standard:

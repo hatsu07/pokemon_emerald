@@ -2391,29 +2391,7 @@ _0800A1DA:
 _0800A1E0: .4byte sLinkWork21
 	thumb_func_end ResetBlockReceivedFlag
 
-	thumb_func_start CheckShouldAdvanceLinkState
-CheckShouldAdvanceLinkState:
-	push {lr}
-	ldr r0, _0800A204
-	ldr r1, [r0]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	beq _0800A200
-	movs r0, #0x1c
-	ands r1, r0
-	cmp r1, #4
-	bls _0800A200
-	ldr r1, _0800A208
-	movs r0, #1
-	strb r0, [r1]
-_0800A200:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A204: .4byte sLinkWork26
-_0800A208: .4byte sLinkWork40
-	thumb_func_end CheckShouldAdvanceLinkState
+	.section .text.b6411_after_checkshouldadvancelinkstate, "ax", %progbits
 
 	.section .text.b6397_after_linktestcalcblockchecksum, "ax", %progbits
 

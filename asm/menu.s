@@ -3,23 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start InitStandardTextBoxWindows
-InitStandardTextBoxWindows:
-	push {lr}
-	ldr r0, _08196DDC
-	bl InitWindows
-	ldr r0, _08196DE0
-	movs r1, #0xff
-	strb r1, [r0]
-	ldr r0, _08196DE4
-	strb r1, [r0]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08196DDC: .4byte sMenuStandardTextBoxWindowTemplates
-_08196DE0: .4byte sStartMenuWindowId
-_08196DE4: .4byte sMapNamePopupWindowId
-	thumb_func_end InitStandardTextBoxWindows
+	.section .text.b6411_after_initstandardtextboxwindows, "ax", %progbits
 
     .section .text.menu_after_freealloverworldwindowbuffers, "ax", %progbits
 	thumb_func_start InitTextBoxGfxAndPrinters
@@ -1155,28 +1139,7 @@ DisplayItemMessageOnField:
 	.align 2, 0
 	thumb_func_end DisplayItemMessageOnField
 
-	thumb_func_start DisplayYesNoMenuDefaultYes
-DisplayYesNoMenuDefaultYes:
-	push {lr}
-	sub sp, #0xc
-	ldr r0, _08197738
-	movs r1, #0x85
-	lsls r1, r1, #2
-	str r1, [sp]
-	movs r1, #0xe
-	str r1, [sp, #4]
-	movs r1, #0
-	str r1, [sp, #8]
-	movs r1, #1
-	movs r2, #0
-	movs r3, #2
-	bl CreateYesNoMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08197738: .4byte sMenuYesNoWindowTemplate
-	thumb_func_end DisplayYesNoMenuDefaultYes
+	.section .text.b6411_after_displayyesnomenudefaultyes, "ax", %progbits
 
 	thumb_func_start DisplayYesNoMenuWithDefault
 DisplayYesNoMenuWithDefault:

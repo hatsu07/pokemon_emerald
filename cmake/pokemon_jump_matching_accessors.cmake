@@ -38,11 +38,16 @@ add_agbcc_module(B6403_POKEMON_JUMP_SENDPACKET_MONINFO pokemon_jump_b6403_sendpa
 add_agbcc_module(B6406_POKEMON_JUMP_SETUPRESETVINEGFX pokemon_jump_b6406_setupresetvinegfx NO_APPEND
     SOURCE pokemon_jump DEFINES B6406_POKEMON_JUMP_SETUPRESETVINEGFX
     SYMBOL_SIZES "SetUpResetVineGfx=36")
+add_agbcc_module(B6411_POKEMON_JUMP_GETPOKEMONJUMPSPECIESIDX pokemon_jump_b6411_getpokemonjumpspeciesidx NO_APPEND
+    SOURCE pokemon_jump DEFINES B6411_POKEMON_JUMP_GETPOKEMONJUMPSPECIESIDX
+    SYMBOL_SIZES "GetPokemonJumpSpeciesIdx=44")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6411_getpokemonjumpspeciesidx.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6411_after_getpokemonjumpspeciesidx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6389_pokejumprandom.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6389_after_pokejumprandom)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_isgameover.o\"(.text)\n"
@@ -92,6 +97,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6400_addjumpscore.o"
         "${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o"
         "${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6411_getpokemonjumpspeciesidx.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -108,4 +114,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6400_addjumpscore.o"
         "${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o"
         "${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6411_getpokemonjumpspeciesidx.o"
     VERBATIM)

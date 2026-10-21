@@ -1774,61 +1774,9 @@ RemoveDecorationItemsOtherWindows:
 	.align 2, 0
 	thumb_func_end RemoveDecorationItemsOtherWindows
 
-	thumb_func_start IsDecorationIndexInSecretBase
-IsDecorationIndexInSecretBase:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	movs r1, #0
-	ldr r3, _08127784
-_08127776:
-	adds r0, r1, r3
-	ldrb r0, [r0]
-	cmp r0, r2
-	bne _08127788
-	movs r0, #1
-	b _08127794
-	.align 2, 0
-_08127784: .4byte sSecretBaseItemsIndicesBuffer
-_08127788:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0xf
-	bls _08127776
-	movs r0, #0
-_08127794:
-	pop {r1}
-	bx r1
-	thumb_func_end IsDecorationIndexInSecretBase
+	.section .text.b6411_after_isdecorationindexinsecretbase, "ax", %progbits
 
-	thumb_func_start IsDecorationIndexInPlayersRoom
-IsDecorationIndexInPlayersRoom:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	movs r1, #0
-	ldr r3, _081277B0
-_081277A2:
-	adds r0, r1, r3
-	ldrb r0, [r0]
-	cmp r0, r2
-	bne _081277B4
-	movs r0, #1
-	b _081277C0
-	.align 2, 0
-_081277B0: .4byte sPlayerRoomItemsIndicesBuffer
-_081277B4:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0xb
-	bls _081277A2
-	movs r0, #0
-_081277C0:
-	pop {r1}
-	bx r1
-	thumb_func_end IsDecorationIndexInPlayersRoom
+	.section .text.b6411_after_isdecorationindexinplayersroom, "ax", %progbits
 
 	thumb_func_start IdentifyOwnedDecorationsCurrentlyInUseInternal
 IdentifyOwnedDecorationsCurrentlyInUseInternal:

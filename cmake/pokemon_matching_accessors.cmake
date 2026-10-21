@@ -35,6 +35,12 @@ add_agbcc_module(B6400_POKEMON_SPECIESTONATIONALPOKEDEXNUM pokemon_b6400_species
 add_agbcc_module(B6403_POKEMON_EXECUTETABLEBASEDITEMEFFECT pokemon_b6403_executetablebaseditemeffect NO_APPEND
     SOURCE pokemon DEFINES B6403_POKEMON_EXECUTETABLEBASEDITEMEFFECT
     SYMBOL_SIZES "ExecuteTableBasedItemEffect=36")
+add_agbcc_module(B6411_POKEMON_GETMONFLAVORRELATION pokemon_b6411_getmonflavorrelation NO_APPEND
+    SOURCE pokemon DEFINES B6411_POKEMON_GETMONFLAVORRELATION
+    SYMBOL_SIZES "GetMonFlavorRelation=40")
+add_agbcc_module(B6411_POKEMON_GETFLAVORRELATIONBYPERSONALITY pokemon_b6411_getflavorrelationbypersonality NO_APPEND
+    SOURCE pokemon DEFINES B6411_POKEMON_GETFLAVORRELATIONBYPERSONALITY
+    SYMBOL_SIZES "GetFlavorRelationByPersonality=40")
 set(B5768_POKEMON_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_matching_partial.ld")
 file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -58,6 +64,10 @@ file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6400_after_speciestohoennpokedexnum)\n"
     "    \"${C_BUILD_DIR}/pokemon_b6400_speciestonationalpokedexnum.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6400_after_speciestonationalpokedexnum)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6411_getmonflavorrelation.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6411_after_getmonflavorrelation)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6411_getflavorrelationbypersonality.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6411_after_getflavorrelationbypersonality)\n"
     "    \"${C_BUILD_DIR}/pokemon_b6366_facilityclasstopicindex.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6366_after_facilityclasstopicindex)\n"
     "    \"${C_BUILD_DIR}/pokemon_b6397_gettrainernamefromid.o\"(.text)\n"
@@ -80,6 +90,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_b6400_speciestohoennpokedexnum.o"
         "${C_BUILD_DIR}/pokemon_b6400_speciestonationalpokedexnum.o"
         "${C_BUILD_DIR}/pokemon_b6403_executetablebaseditemeffect.o"
+        "${C_BUILD_DIR}/pokemon_b6411_getmonflavorrelation.o"
+        "${C_BUILD_DIR}/pokemon_b6411_getflavorrelationbypersonality.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon.o"
         "${C_BUILD_DIR}/pokemon_getmongender.o"
         "${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o"
@@ -93,4 +105,6 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_b6400_speciestohoennpokedexnum.o"
         "${C_BUILD_DIR}/pokemon_b6400_speciestonationalpokedexnum.o"
         "${C_BUILD_DIR}/pokemon_b6403_executetablebaseditemeffect.o"
+        "${C_BUILD_DIR}/pokemon_b6411_getmonflavorrelation.o"
+        "${C_BUILD_DIR}/pokemon_b6411_getflavorrelationbypersonality.o"
     VERBATIM)

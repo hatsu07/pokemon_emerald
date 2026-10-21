@@ -46,6 +46,9 @@ add_agbcc_module(B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_69 pokemon_animation_b6
 add_agbcc_module(B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_6A pokemon_animation_b6406_pokemonanimfunc_6a NO_APPEND
     SOURCE pokemon_animation DEFINES B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_6A
     SYMBOL_SIZES "pokemonanimfunc_6A=32")
+add_agbcc_module(B6411_POKEMON_ANIMATION_ADDNEWANIM pokemon_animation_b6411_addnewanim NO_APPEND
+    SOURCE pokemon_animation DEFINES B6411_POKEMON_ANIMATION_ADDNEWANIM
+    SYMBOL_SIZES "AddNewAnim=36")
 set(B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_animation_matching_partial.ld")
 file(WRITE "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -57,6 +60,8 @@ file(WRITE "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6386_after_startmonsummaryanimation)\n"
     "    \"${C_BUILD_DIR}/pokemon_animation_setspritecb_monanimdummy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.pokemon_animation_after_setspritecb_monanimdummy)\n"
+    "    \"${C_BUILD_DIR}/pokemon_animation_b6411_addnewanim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6411_after_addnewanim)\n"
     "    \"${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_0f.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6400_after_pokemonanimfunc_0f)\n"
     "    \"${C_BUILD_DIR}/pokemon_animation_b6397_rotateupslamdown_1.o\"(.text)\n"
@@ -106,6 +111,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_68.o"
         "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_69.o"
         "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_6a.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6411_addnewanim.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_animation.o"
         "${C_BUILD_DIR}/pokemon_animation_setspritecb_monanimdummy.o"
         "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
@@ -124,4 +130,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_68.o"
         "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_69.o"
         "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_6a.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6411_addnewanim.o"
     VERBATIM)

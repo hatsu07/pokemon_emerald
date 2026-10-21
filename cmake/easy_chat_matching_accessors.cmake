@@ -59,11 +59,21 @@ add_agbcc_module(B6406_EASY_CHAT_DESTROYRECTANGLECURSORSPRITES easy_chat_b6406_d
 add_agbcc_module(B6406_EASY_CHAT_HIDEMODEWINDOW easy_chat_b6406_hidemodewindow NO_APPEND
     SOURCE easy_chat DEFINES B6406_EASY_CHAT_HIDEMODEWINDOW
     SYMBOL_SIZES "HideModeWindow=36")
+add_agbcc_module(B6411_EASY_CHAT_DOQUIZANSWEREASYCHATSCREEN easy_chat_b6411_doquizanswereasychatscreen NO_APPEND
+    SOURCE easy_chat DEFINES B6411_EASY_CHAT_DOQUIZANSWEREASYCHATSCREEN
+    SYMBOL_SIZES "DoQuizAnswerEasyChatScreen=36")
+add_agbcc_module(B6411_EASY_CHAT_DOQUIZQUESTIONEASYCHATSCREEN easy_chat_b6411_doquizquestioneasychatscreen NO_APPEND
+    SOURCE easy_chat DEFINES B6411_EASY_CHAT_DOQUIZQUESTIONEASYCHATSCREEN
+    SYMBOL_SIZES "DoQuizQuestionEasyChatScreen=36")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6411_doquizanswereasychatscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6411_after_doquizanswereasychatscreen)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6411_doquizquestioneasychatscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6411_after_doquizquestioneasychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatbackupstate)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o\"(.text)\n"
@@ -134,6 +144,8 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o"
         "${C_BUILD_DIR}/easy_chat_b6406_destroyrectanglecursorsprites.o"
         "${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o"
+        "${C_BUILD_DIR}/easy_chat_b6411_doquizanswereasychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6411_doquizquestioneasychatscreen.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -157,4 +169,6 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o"
         "${C_BUILD_DIR}/easy_chat_b6406_destroyrectanglecursorsprites.o"
         "${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o"
+        "${C_BUILD_DIR}/easy_chat_b6411_doquizanswereasychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6411_doquizquestioneasychatscreen.o"
     VERBATIM)

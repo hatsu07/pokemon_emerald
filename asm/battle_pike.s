@@ -3211,29 +3211,5 @@ _081A8686:
 	bx r1
 	thumb_func_end CanEncounterWildMon
 
-	thumb_func_start SpeciesToPikeMonId
-SpeciesToPikeMonId:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	ldr r0, _081A869C
-	cmp r2, r0
-	bne _081A86A0
-	movs r1, #0
-	b _081A86AA
-	.align 2, 0
-_081A869C: .4byte 0x0000017B
-_081A86A0:
-	ldr r0, _081A86B0
-	movs r1, #2
-	cmp r2, r0
-	bne _081A86AA
-	movs r1, #1
-_081A86AA:
-	adds r0, r1, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A86B0: .4byte 0x149
-	thumb_func_end SpeciesToPikeMonId
+	.section .text.b6411_after_speciestopikemonid, "ax", %progbits
 

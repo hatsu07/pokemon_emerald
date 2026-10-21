@@ -6449,23 +6449,7 @@ _08039ADC: .4byte SpriteCB_TrainerThrowObject_Main
 	.section .text.b6074_main_after_4, "ax", %progbits
 	.align 2, 0
 
-	thumb_func_start BeginBattleIntro
-BeginBattleIntro:
-	push {lr}
-	bl BattleStartClearSetData
-	ldr r1, _08039B28
-	movs r0, #0
-	strb r0, [r1, #1]
-	ldr r1, _08039B2C
-	ldr r0, _08039B30
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08039B28: .4byte gBattleCommunication
-_08039B2C: .4byte sRuntimeWork2
-_08039B30: .4byte BattleIntroGetMonsData
-	thumb_func_end BeginBattleIntro
+	.section .text.b6411_after_beginbattleintro, "ax", %progbits
 
 	thumb_func_start BattleMainCB1
 BattleMainCB1:

@@ -2539,32 +2539,7 @@ _0800CD1C: .4byte sRfuLinkWork5
 _0800CD20: .4byte sRfuStatusBufferB
 	thumb_func_end rfu_LMAN_CHILD_checkSendChildName2
 
-	thumb_func_start rfu_LMAN_CHILD_linkRecoveryProcess
-rfu_LMAN_CHILD_linkRecoveryProcess:
-	push {lr}
-	ldr r1, _0800CD4C
-	ldrb r0, [r1, #6]
-	cmp r0, #0
-	bne _0800CD48
-	ldrb r0, [r1, #0xa]
-	cmp r0, #1
-	bne _0800CD48
-	ldrb r0, [r1, #4]
-	strb r0, [r1, #0x11]
-	ldrb r0, [r1, #5]
-	strb r0, [r1, #0x12]
-	movs r0, #0x10
-	strb r0, [r1, #4]
-	movs r0, #0x11
-	strb r0, [r1, #5]
-	movs r0, #2
-	strb r0, [r1, #0xa]
-_0800CD48:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800CD4C: .4byte sRfuLinkWork5
-	thumb_func_end rfu_LMAN_CHILD_linkRecoveryProcess
+	.section .text.b6411_after_rfu_lman_child_linkrecoveryprocess, "ax", %progbits
 
 	thumb_func_start rfu_LMAN_CHILD_checkEnableParentCandidate
 rfu_LMAN_CHILD_checkEnableParentCandidate:

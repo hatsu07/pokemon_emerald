@@ -1,3 +1,22 @@
+#if defined(B6411_TV_GETFIRSTEMPTYPOKENEWSSLOT) || defined(B6411_TV_FINDEMPTYTVSLOTWITHINFIRSTFIVESHOWSOFARRAY) || defined(B6411_TV_TV_BERNOULLITRIAL)
+typedef unsigned char B6411_u8;
+typedef signed char B6411_s8;
+typedef unsigned short B6411_u16;
+typedef signed short B6411_s16;
+typedef unsigned int B6411_u32;
+typedef signed int B6411_s32;
+
+#ifdef B6411_TV_GETFIRSTEMPTYPOKENEWSSLOT
+B6411_s8 GetFirstEmptyPokeNewsSlot(void *list){B6411_u8 *p=(B6411_u8 *)list;B6411_s8 i=0;while(i<16){if(p[(B6411_u32)i*4]==0)return i;i=(B6411_s8)(i+1);}return -1;}
+#endif
+#ifdef B6411_TV_FINDEMPTYTVSLOTWITHINFIRSTFIVESHOWSOFARRAY
+B6411_s8 FindEmptyTVSlotWithinFirstFiveShowsOfArray(void *list){B6411_u8 *p=(B6411_u8 *)list;B6411_u8 i;for(i=0;i<5;i++){if(p[i*36]==0)return (B6411_s8)i;}return -1;}
+#endif
+#ifdef B6411_TV_TV_BERNOULLITRIAL
+extern B6411_u16 Random(void);
+B6411_u8 TV_BernoulliTrial(B6411_u16 probability){B6411_u16 rnd=Random();if(rnd<=probability)return 0;return 1;}
+#endif
+#else
 #if defined(B6406_TV_TV_STORE_ID_3X)
 typedef unsigned char B6406_u8;
 typedef signed char B6406_s8;
@@ -85,3 +104,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* B6389 ROM-exact matching-C slices */
 
 #endif /* B6406 ROM-exact matching-C slices */
+
+#endif /* B6411 ROM-exact matching-C slices */

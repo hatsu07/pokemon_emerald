@@ -5813,34 +5813,7 @@ _080EF92C: .4byte 0x00002B52
 _080EF930: .4byte 0x00002B51
 	thumb_func_end TryPutRandomPokeNewsOnAir
 
-	thumb_func_start GetFirstEmptyPokeNewsSlot
-GetFirstEmptyPokeNewsSlot:
-	push {lr}
-	adds r2, r0, #0
-	movs r1, #0
-_080EF93A:
-	lsls r0, r1, #0x18
-	asrs r1, r0, #0x18
-	lsls r0, r1, #2
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080EF94C
-	adds r0, r1, #0
-	b _080EF95C
-_080EF94C:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	asrs r0, r0, #0x18
-	cmp r0, #0xf
-	ble _080EF93A
-	movs r0, #1
-	rsbs r0, r0, #0
-_080EF95C:
-	pop {r1}
-	bx r1
-	thumb_func_end GetFirstEmptyPokeNewsSlot
+	.section .text.b6411_after_getfirstemptypokenewsslot, "ax", %progbits
 
 	thumb_func_start ClearPokemonNews
 ClearPokemonNews:
@@ -7479,34 +7452,7 @@ _080F05C0:
 _080F05C8: .4byte gSpecialVar_Result
 	thumb_func_end Script_FindFirstEmptyNormalTVShowSlot
 
-	thumb_func_start FindEmptyTVSlotWithinFirstFiveShowsOfArray
-FindEmptyTVSlotWithinFirstFiveShowsOfArray:
-	push {lr}
-	adds r2, r0, #0
-	movs r1, #0
-_080F05D2:
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080F05E6
-	lsls r0, r1, #0x18
-	asrs r0, r0, #0x18
-	b _080F05F4
-_080F05E6:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #4
-	bls _080F05D2
-	movs r0, #1
-	rsbs r0, r0, #0
-_080F05F4:
-	pop {r1}
-	bx r1
-	thumb_func_end FindEmptyTVSlotWithinFirstFiveShowsOfArray
+	.section .text.b6411_after_findemptytvslotwithinfirstfiveshowsofarray, "ax", %progbits
 
 	thumb_func_start FindEmptyTVSlotBeyondFirstFiveShowsOfArray
 FindEmptyTVSlotBeyondFirstFiveShowsOfArray:
@@ -7539,26 +7485,7 @@ _080F0624:
 	bx r1
 	thumb_func_end FindEmptyTVSlotBeyondFirstFiveShowsOfArray
 
-	thumb_func_start TV_BernoulliTrial
-TV_BernoulliTrial:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	bl Random
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, r4
-	bls _080F0640
-	movs r0, #1
-	b _080F0642
-_080F0640:
-	movs r0, #0
-_080F0642:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end TV_BernoulliTrial
+	.section .text.b6411_after_tv_bernoullitrial, "ax", %progbits
 
 	thumb_func_start TV_FanClubLetter_RandomWordToStringVar3
 TV_FanClubLetter_RandomWordToStringVar3:

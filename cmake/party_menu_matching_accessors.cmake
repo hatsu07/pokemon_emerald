@@ -21,6 +21,18 @@ add_agbcc_module(B6403_PARTY_MENU_CREATESMALLPOKEBALLBUTTONSPRITE party_menu_b64
 add_agbcc_module(B6403_PARTY_MENU_PARTYMENUSTARTSPRITEANIM party_menu_b6403_partymenustartspriteanim NO_APPEND
     SOURCE party_menu DEFINES B6403_PARTY_MENU_PARTYMENUSTARTSPRITEANIM
     SYMBOL_SIZES "PartyMenuStartSpriteAnim=36")
+add_agbcc_module(B6411_PARTY_MENU_DRAWEMPTYSLOT party_menu_b6411_drawemptyslot NO_APPEND
+    SOURCE party_menu DEFINES B6411_PARTY_MENU_DRAWEMPTYSLOT
+    SYMBOL_SIZES "DrawEmptySlot=40")
+add_agbcc_module(B6411_PARTY_MENU_PARTYMENUDISPLAYYESNOMENU party_menu_b6411_partymenudisplayyesnomenu NO_APPEND
+    SOURCE party_menu DEFINES B6411_PARTY_MENU_PARTYMENUDISPLAYYESNOMENU
+    SYMBOL_SIZES "PartyMenuDisplayYesNoMenu=40")
+add_agbcc_module(B6411_PARTY_MENU_HASPARTYSLOTALREADYBEENSELECTED party_menu_b6411_haspartyslotalreadybeenselected NO_APPEND
+    SOURCE party_menu DEFINES B6411_PARTY_MENU_HASPARTYSLOTALREADYBEENSELECTED
+    SYMBOL_SIZES "HasPartySlotAlreadyBeenSelected=44")
+add_agbcc_module(B6411_PARTY_MENU_CHOOSEMONFORTRADINGBOARD party_menu_b6411_choosemonfortradingboard NO_APPEND
+    SOURCE party_menu DEFINES B6411_PARTY_MENU_CHOOSEMONFORTRADINGBOARD
+    SYMBOL_SIZES "ChooseMonForTradingBoard=40")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -40,10 +52,18 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_gettutormove)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymenupalettefrombuffer)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6411_drawemptyslot.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_drawemptyslot)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_createsmallpokeballbuttonsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_partymenustartspriteanim)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_haspartyslotalreadybeenselected)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_choosemonfortradingboard)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -60,6 +80,10 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6400_getcurrentpartyslotptr.o"
         "${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o"
         "${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o"
+        "${C_BUILD_DIR}/party_menu_b6411_drawemptyslot.o"
+        "${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o"
+        "${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o"
+        "${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -71,4 +95,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6400_getcurrentpartyslotptr.o"
         "${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o"
         "${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o"
+        "${C_BUILD_DIR}/party_menu_b6411_drawemptyslot.o"
+        "${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o"
+        "${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o"
+        "${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o"
     VERBATIM)

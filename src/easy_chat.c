@@ -1,3 +1,20 @@
+#if defined(B6411_EASY_CHAT_DOQUIZANSWEREASYCHATSCREEN) || defined(B6411_EASY_CHAT_DOQUIZQUESTIONEASYCHATSCREEN)
+typedef unsigned char B6411_u8;
+typedef signed char B6411_s8;
+typedef unsigned short B6411_u16;
+typedef signed short B6411_s16;
+typedef unsigned int B6411_u32;
+typedef signed int B6411_s32;
+
+#ifdef B6411_EASY_CHAT_DOQUIZANSWEREASYCHATSCREEN
+extern B6411_u8 *gSaveBlock1Ptr;extern void CB2_ReturnToFieldContinueScript(void);extern void DoEasyChatScreen(B6411_u8,void *,void (*)(void),B6411_u8);
+void DoQuizAnswerEasyChatScreen(void){DoEasyChatScreen(15,gSaveBlock1Ptr+0x3b6e,CB2_ReturnToFieldContinueScript,3);}
+#endif
+#ifdef B6411_EASY_CHAT_DOQUIZQUESTIONEASYCHATSCREEN
+extern B6411_u8 *gSaveBlock1Ptr;extern void CB2_ReturnToFieldContinueScript(void);extern void DoEasyChatScreen(B6411_u8,void *,void (*)(void),B6411_u8);
+void DoQuizQuestionEasyChatScreen(void){DoEasyChatScreen(16,gSaveBlock1Ptr+0x3b5a,CB2_ReturnToFieldContinueScript,3);}
+#endif
+#else
 #if defined(B6406_EASY_CHAT_DESTROYRECTANGLECURSORSPRITES) || defined(B6406_EASY_CHAT_HIDEMODEWINDOW)
 typedef unsigned char B6406_u8;
 typedef signed char B6406_s8;
@@ -150,3 +167,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* B6400 ROM-exact matching-C slices */
 
 #endif /* B6406 ROM-exact matching-C slices */
+
+#endif /* B6411 ROM-exact matching-C slices */

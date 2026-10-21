@@ -1,3 +1,23 @@
+#if defined(B6411_TRADE_ISWIRELESSTRADE) || defined(B6411_TRADE_CB2_STARTCREATETRADEMENU) || defined(B6411_TRADE_ISDEOXYSORMEWUNTRADABLE)
+typedef unsigned char B6411_u8;
+typedef signed char B6411_s8;
+typedef unsigned short B6411_u16;
+typedef signed short B6411_s16;
+typedef unsigned int B6411_u32;
+typedef signed int B6411_s32;
+
+#ifdef B6411_TRADE_ISWIRELESSTRADE
+extern B6411_u8 gWirelessCommType;extern B6411_u8 sUnionRoomMainState;
+B6411_u8 IsWirelessTrade(void){if(!gWirelessCommType)return 0;if(sUnionRoomMainState!=29)return 0;return 1;}
+#endif
+#ifdef B6411_TRADE_CB2_STARTCREATETRADEMENU
+extern void CB2_CreateTradeMenu(void);extern void SetMainCallback2(void (*)(void));extern B6411_u8 gMain[];extern B6411_u8 gEnemyPartyCount;
+void CB2_StartCreateTradeMenu(void){SetMainCallback2(CB2_CreateTradeMenu);*(B6411_u32 *)gMain=0;gEnemyPartyCount=0;}
+#endif
+#ifdef B6411_TRADE_ISDEOXYSORMEWUNTRADABLE
+B6411_u8 IsDeoxysOrMewUntradable(B6411_u16 species,B6411_u8 hasFlag){if((species==0x19a||species==0x97)&&hasFlag==0)return 1;return 0;}
+#endif
+#else
 #if defined(B6403_TRADE_SETLINKDATA)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -49,3 +69,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* B6397 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6411 ROM-exact matching-C slices */

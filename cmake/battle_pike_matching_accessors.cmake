@@ -14,6 +14,9 @@ add_agbcc_module(B5800_BATTLE_PIKE_GETROOMINFLICTEDSTATUSMON battle_pike_getroom
     SOURCE battle_pike DEFINES B5800_BATTLE_PIKE_GETROOMINFLICTEDSTATUSMON)
 add_agbcc_module(B5800_BATTLE_PIKE_SETROOMTYPE battle_pike_setroomtype NO_APPEND
     SOURCE battle_pike DEFINES B5800_BATTLE_PIKE_SETROOMTYPE)
+add_agbcc_module(B6411_BATTLE_PIKE_SPECIESTOPIKEMONID battle_pike_b6411_speciestopikemonid NO_APPEND
+    SOURCE battle_pike DEFINES B6411_BATTLE_PIKE_SPECIESTOPIKEMONID
+    SYMBOL_SIZES "SpeciesToPikeMonId=40")
 set(B5760_BATTLE_PIKE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pike_matching_partial.ld")
 file(WRITE "${B5760_BATTLE_PIKE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -33,6 +36,8 @@ file(WRITE "${B5760_BATTLE_PIKE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pike.o\"(.text.battle_pike_after_getroominflictedstatusmon)\n"
     "    \"${C_BUILD_DIR}/battle_pike_getinwildmonroom.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pike.o\"(.text.battle_pike_after_getinwildmonroom)\n"
+    "    \"${C_BUILD_DIR}/battle_pike_b6411_speciestopikemonid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pike.o\"(.text.b6411_after_speciestopikemonid)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -47,6 +52,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pike_clearinwildmonroom.o"
         "${C_BUILD_DIR}/battle_pike_getroominflictedstatusmon.o"
         "${C_BUILD_DIR}/battle_pike_setroomtype.o"
+        "${C_BUILD_DIR}/battle_pike_b6411_speciestopikemonid.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pike.o"
         "${C_BUILD_DIR}/battle_pike_noops_b6065.o"
         "${C_BUILD_DIR}/battle_pike_getroomtype.o"
@@ -56,4 +62,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pike_getroominflictedstatusmon.o"
         "${C_BUILD_DIR}/battle_pike_setroomtype.o"
         "${B5760_BATTLE_PIKE_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/battle_pike_b6411_speciestopikemonid.o"
     VERBATIM)

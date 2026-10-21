@@ -41,6 +41,9 @@ add_agbcc_module(B6389_NAMING_SCREEN_GETCURSORPOS naming_screen_b6389_getcursorp
 add_agbcc_module(B6392_NAMING_SCREEN_STARTPAGESWAPBUTTONANIM naming_screen_b6392_startpageswapbuttonanim NO_APPEND
     SOURCE naming_screen DEFINES B6392_NAMING_SCREEN_STARTPAGESWAPBUTTONANIM
     SYMBOL_SIZES "StartPageSwapButtonAnim=52")
+add_agbcc_module(B6411_NAMING_SCREEN_ADDTEXTCHARACTER naming_screen_b6411_addtextcharacter NO_APPEND
+    SOURCE naming_screen DEFINES B6411_NAMING_SCREEN_ADDTEXTCHARACTER
+    SYMBOL_SIZES "AddTextCharacter=40")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -64,6 +67,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_inputstate2)\n"
     "    \"${C_BUILD_DIR}/naming_screen_dummygendericon_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_dummygendericon)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6411_addtextcharacter.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6411_after_addtextcharacter)\n"
     "    \"${C_BUILD_DIR}/naming_screen_setcursorpos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.naming_screen_after_setcursorpos)\n"
     "  }\n"
@@ -83,6 +88,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6389_pageswapanimstate_init.o"
         "${C_BUILD_DIR}/naming_screen_b6389_getcursorpos.o"
         "${C_BUILD_DIR}/naming_screen_b6392_startpageswapbuttonanim.o"
+        "${C_BUILD_DIR}/naming_screen_b6411_addtextcharacter.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -95,4 +101,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6389_pageswapanimstate_init.o"
         "${C_BUILD_DIR}/naming_screen_b6389_getcursorpos.o"
         "${C_BUILD_DIR}/naming_screen_b6392_startpageswapbuttonanim.o"
+        "${C_BUILD_DIR}/naming_screen_b6411_addtextcharacter.o"
     VERBATIM)

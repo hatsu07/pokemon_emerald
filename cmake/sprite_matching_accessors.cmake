@@ -19,6 +19,9 @@ add_agbcc_module(B6397_SPRITE_SETOAMMATRIX sprite_b6397_setoammatrix NO_APPEND
 add_agbcc_module(B6400_SPRITE_RESETOAMMATRICES sprite_b6400_resetoammatrices NO_APPEND
     SOURCE sprite DEFINES B6400_SPRITE_RESETOAMMATRICES
     SYMBOL_SIZES "ResetOamMatrices=44")
+add_agbcc_module(B6411_SPRITE_INDEXOFSPRITETILETAG sprite_b6411_indexofspritetiletag NO_APPEND
+    SOURCE sprite DEFINES B6411_SPRITE_INDEXOFSPRITETILETAG
+    SYMBOL_SIZES "IndexOfSpriteTileTag=44")
 set(B5764_SPRITE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/sprite_matching_partial.ld")
 file(WRITE "${B5764_SPRITE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -34,6 +37,8 @@ file(WRITE "${B5764_SPRITE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.b6366_after_setspritematrixanchor)\n"
     "    \"${C_BUILD_DIR}/sprite_b6386_affineanimstaterestartanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.b6386_after_affineanimstaterestartanim)\n"
+    "    \"${C_BUILD_DIR}/sprite_b6411_indexofspritetiletag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.b6411_after_indexofspritetiletag)\n"
     "    \"${C_BUILD_DIR}/sprite_getspritepalettetagbypalettenum.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.sprite_after_getspritepalettetagbypalettenum)\n"
     "    \"${C_BUILD_DIR}/sprite_b6359_setsubspritetables.o\"(.text)\n"
@@ -52,6 +57,7 @@ add_custom_command(
         "${C_BUILD_DIR}/sprite_b6386_affineanimstaterestartanim.o"
         "${C_BUILD_DIR}/sprite_b6397_setoammatrix.o"
         "${C_BUILD_DIR}/sprite_b6400_resetoammatrices.o"
+        "${C_BUILD_DIR}/sprite_b6411_indexofspritetiletag.o"
     DEPENDS "${ASM_BUILD_DIR}/sprite.o"
         "${C_BUILD_DIR}/sprite_getspritepalettetagbypalettenum.o"
         "${B5764_SPRITE_PARTIAL_SCRIPT}"
@@ -61,4 +67,5 @@ add_custom_command(
         "${C_BUILD_DIR}/sprite_b6386_affineanimstaterestartanim.o"
         "${C_BUILD_DIR}/sprite_b6397_setoammatrix.o"
         "${C_BUILD_DIR}/sprite_b6400_resetoammatrices.o"
+        "${C_BUILD_DIR}/sprite_b6411_indexofspritetiletag.o"
     VERBATIM)

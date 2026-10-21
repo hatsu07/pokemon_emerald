@@ -1,3 +1,16 @@
+#if defined(B6411_LINK_CHECKSHOULDADVANCELINKSTATE)
+typedef unsigned char B6411_u8;
+typedef signed char B6411_s8;
+typedef unsigned short B6411_u16;
+typedef signed short B6411_s16;
+typedef unsigned int B6411_u32;
+typedef signed int B6411_s32;
+
+#ifdef B6411_LINK_CHECKSHOULDADVANCELINKSTATE
+extern B6411_u32 sLinkWork26;extern B6411_u8 sLinkWork40;
+void CheckShouldAdvanceLinkState(void){B6411_u32 value=sLinkWork26;if((value&0x20)!=0&&(value&0x1c)>4)sLinkWork40=1;}
+#endif
+#else
 #if defined(B6408_LINK_ISSIOMULTIMASTER)
 typedef unsigned char B6408_u8;
 typedef signed char B6408_s8;
@@ -135,3 +148,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* B6400 ROM-exact matching-C slices */
 
 #endif /* B6408 ROM-exact matching-C slices */
+
+#endif /* B6411 ROM-exact matching-C slices */

@@ -1,3 +1,16 @@
+#if defined(B6411_NAMING_SCREEN_ADDTEXTCHARACTER)
+typedef unsigned char B6411_u8;
+typedef signed char B6411_s8;
+typedef unsigned short B6411_u16;
+typedef signed short B6411_s16;
+typedef unsigned int B6411_u32;
+typedef signed int B6411_s32;
+
+#ifdef B6411_NAMING_SCREEN_ADDTEXTCHARACTER
+extern B6411_u8 *sNamingScreen;extern B6411_u8 GetTextCaretPosition(void);
+void AddTextCharacter(B6411_u8 ch){B6411_u8 value=(B6411_u8)ch;B6411_u8 index=GetTextCaretPosition();B6411_u8 *p=sNamingScreen+0x1800;p[index]=value;}
+#endif
+#else
 #if defined(B6392_NAMING_SCREEN_STARTPAGESWAPBUTTONANIM)
 typedef unsigned char B6392_u8;
 typedef signed char B6392_s8;
@@ -77,3 +90,5 @@ void DummyGenderIcon(void) { }
 #endif /* B6389 ROM-exact matching-C slices */
 
 #endif /* B6392 ROM-exact matching-C slices */
+
+#endif /* B6411 ROM-exact matching-C slices */

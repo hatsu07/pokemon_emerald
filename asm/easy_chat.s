@@ -828,43 +828,9 @@ EnterQuizLadyScreen:
 _0811B118: .4byte sQuizLadyEasyChatScreens
 	thumb_func_end EnterQuizLadyScreen
 
-	thumb_func_start DoQuizAnswerEasyChatScreen
-DoQuizAnswerEasyChatScreen:
-	push {lr}
-	ldr r0, _0811B134
-	ldr r1, [r0]
-	ldr r0, _0811B138
-	adds r1, r1, r0
-	ldr r2, _0811B13C
-	movs r0, #0xf
-	movs r3, #3
-	bl DoEasyChatScreen
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811B134: .4byte gSaveBlock1Ptr
-_0811B138: .4byte 0x00003B6E
-_0811B13C: .4byte CB2_ReturnToFieldContinueScript
-	thumb_func_end DoQuizAnswerEasyChatScreen
+	.section .text.b6411_after_doquizanswereasychatscreen, "ax", %progbits
 
-	thumb_func_start DoQuizQuestionEasyChatScreen
-DoQuizQuestionEasyChatScreen:
-	push {lr}
-	ldr r0, _0811B158
-	ldr r1, [r0]
-	ldr r0, _0811B15C
-	adds r1, r1, r0
-	ldr r2, _0811B160
-	movs r0, #0x10
-	movs r3, #3
-	bl DoEasyChatScreen
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811B158: .4byte gSaveBlock1Ptr
-_0811B15C: .4byte 0x00003B5A
-_0811B160: .4byte CB2_ReturnToFieldContinueScript
-	thumb_func_end DoQuizQuestionEasyChatScreen
+	.section .text.b6411_after_doquizquestioneasychatscreen, "ax", %progbits
 
 	thumb_func_start DoQuizSetAnswerEasyChatScreen
 DoQuizSetAnswerEasyChatScreen:

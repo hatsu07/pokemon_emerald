@@ -141,29 +141,7 @@ _08076C60:
 	.align 2, 0
 	thumb_func_end TradeResetReceivedFlag
 
-	thumb_func_start IsWirelessTrade
-IsWirelessTrade:
-	push {lr}
-	ldr r0, _08076C80
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _08076C88
-	ldr r0, _08076C84
-	ldrb r0, [r0]
-	cmp r0, #0x1d
-	bne _08076C88
-	movs r0, #1
-	b _08076C8A
-	.align 2, 0
-_08076C80: .4byte gWirelessCommType
-_08076C84: .4byte sUnionRoomMainState
-_08076C88:
-	movs r0, #0
-_08076C8A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsWirelessTrade
+	.section .text.b6411_after_iswirelesstrade, "ax", %progbits
 
 
 	.section .text.trade_after_settradelinkstandbycallback, "ax", %progbits
@@ -294,23 +272,7 @@ _08076DAC: .4byte sTradeMenu
 _08076DB0: .4byte sTradeWindowTemplates
 	thumb_func_end InitTradeMenu
 
-	thumb_func_start CB2_StartCreateTradeMenu
-CB2_StartCreateTradeMenu:
-	push {lr}
-	ldr r0, _08076DCC
-	bl SetMainCallback2
-	ldr r0, _08076DD0
-	movs r1, #0
-	str r1, [r0]
-	ldr r0, _08076DD4
-	strb r1, [r0]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08076DCC: .4byte CB2_CreateTradeMenu
-_08076DD0: .4byte gMain
-_08076DD4: .4byte gEnemyPartyCount
-	thumb_func_end CB2_StartCreateTradeMenu
+	.section .text.b6411_after_cb2_startcreatetrademenu, "ax", %progbits
 
 	thumb_func_start CB2_CreateTradeMenu
 CB2_CreateTradeMenu:
@@ -6765,30 +6727,7 @@ _0807A226:
 	bx r1
 	thumb_func_end GetGameProgressForLinkTrade
 
-	thumb_func_start IsDeoxysOrMewUntradable
-IsDeoxysOrMewUntradable:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r0, #0xcd
-	lsls r0, r0, #1
-	cmp r2, r0
-	beq _0807A242
-	cmp r2, #0x97
-	bne _0807A24A
-_0807A242:
-	cmp r1, #0
-	bne _0807A24A
-	movs r0, #1
-	b _0807A24C
-_0807A24A:
-	movs r0, #0
-_0807A24C:
-	pop {r1}
-	bx r1
-	thumb_func_end IsDeoxysOrMewUntradable
+	.section .text.b6411_after_isdeoxysormewuntradable, "ax", %progbits
 
 	thumb_func_start GetUnionRoomTradeMessageId
 GetUnionRoomTradeMessageId:

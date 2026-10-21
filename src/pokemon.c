@@ -1,3 +1,20 @@
+#if defined(B6411_POKEMON_GETMONFLAVORRELATION) || defined(B6411_POKEMON_GETFLAVORRELATIONBYPERSONALITY)
+typedef unsigned char B6411_u8;
+typedef signed char B6411_s8;
+typedef unsigned short B6411_u16;
+typedef signed short B6411_s16;
+typedef unsigned int B6411_u32;
+typedef signed int B6411_s32;
+
+#ifdef B6411_POKEMON_GETMONFLAVORRELATION
+extern B6411_u8 GetNature(void *mon);extern B6411_s8 gPokeblockFlavorCompatibilityTable[];
+B6411_s8 GetMonFlavorRelation(void *mon,B6411_u8 flavor){B6411_u8 nature=GetNature(mon);return gPokeblockFlavorCompatibilityTable[5*nature+flavor];}
+#endif
+#ifdef B6411_POKEMON_GETFLAVORRELATIONBYPERSONALITY
+extern B6411_u8 GetNatureFromPersonality(B6411_u32 personality);extern B6411_s8 gPokeblockFlavorCompatibilityTable[];
+B6411_s8 GetFlavorRelationByPersonality(B6411_u32 personality,B6411_u8 flavor){B6411_u8 nature=GetNatureFromPersonality(personality);return gPokeblockFlavorCompatibilityTable[5*nature+flavor];}
+#endif
+#else
 #if defined(B6403_POKEMON_EXECUTETABLEBASEDITEMEFFECT)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -92,3 +109,5 @@ void CopyMon(void *dest, void *src, u32 size) { CopyMonMemcpy(dest, src, size); 
 #endif /* B6400 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6411 ROM-exact matching-C slices */

@@ -48,6 +48,9 @@ add_agbcc_module(B6400_LINK_LINKCB_BLOCKSENDBEGIN link_b6400_linkcb_blocksendbeg
 add_agbcc_module(B6408_LINK_ISSIOMULTIMASTER link_b6408_issiomultimaster NO_APPEND
     SOURCE link DEFINES B6408_LINK_ISSIOMULTIMASTER
     SYMBOL_SIZES "IsSioMultiMaster=40")
+add_agbcc_module(B6411_LINK_CHECKSHOULDADVANCELINKSTATE link_b6411_checkshouldadvancelinkstate NO_APPEND
+    SOURCE link DEFINES B6411_LINK_CHECKSHOULDADVANCELINKSTATE
+    SYMBOL_SIZES "CheckShouldAdvanceLinkState=40")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -65,6 +68,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6359_after_linkcb_blocksendend)\n"
     "    \"${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getberryblenderkeysendattempts)\n"
+    "    \"${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6411_after_checkshouldadvancelinkstate)\n"
     "    \"${C_BUILD_DIR}/link_b6397_linktestcalcblockchecksum.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6397_after_linktestcalcblockchecksum)\n"
     "    \"${C_BUILD_DIR}/link_setlinkdebugvalues.o\"(.text)\n"
@@ -123,6 +128,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6397_linktestcalcblockchecksum.o"
         "${C_BUILD_DIR}/link_b6400_linkcb_blocksendbegin.o"
         "${C_BUILD_DIR}/link_b6408_issiomultimaster.o"
+        "${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -146,4 +152,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6397_linktestcalcblockchecksum.o"
         "${C_BUILD_DIR}/link_b6400_linkcb_blocksendbegin.o"
         "${C_BUILD_DIR}/link_b6408_issiomultimaster.o"
+        "${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o"
     VERBATIM)

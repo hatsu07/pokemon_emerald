@@ -1,3 +1,15 @@
+#if defined(B6411_BATTLE_PIKE_SPECIESTOPIKEMONID)
+typedef unsigned char B6411_u8;
+typedef signed char B6411_s8;
+typedef unsigned short B6411_u16;
+typedef signed short B6411_s16;
+typedef unsigned int B6411_u32;
+typedef signed int B6411_s32;
+
+#ifdef B6411_BATTLE_PIKE_SPECIESTOPIKEMONID
+B6411_u8 SpeciesToPikeMonId(B6411_u16 species){B6411_u8 result;if(species==379)result=0;else if(species==329)result=1;else result=2;return result;}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner battle_pike. */
 #if defined(B5760_BATTLE_PIKE_SETINWILDMONROOM) || defined(B5760_BATTLE_PIKE_GETINWILDMONROOM) || defined(B5762_BATTLE_PIKE_GETROOMTYPE) || defined(B5800_BATTLE_PIKE_CLEARINWILDMONROOM) || defined(B5800_BATTLE_PIKE_GETROOMINFLICTEDSTATUSMON) || defined(B5800_BATTLE_PIKE_SETROOMTYPE)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -27,3 +39,5 @@ void SetRoomType(void) { sBattlePikeWork1 = GetNextRoomType(); }
 
 #endif
 #endif
+
+#endif /* B6411 ROM-exact matching-C slices */

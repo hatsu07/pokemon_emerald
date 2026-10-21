@@ -13841,49 +13841,9 @@ IsMonSpriteNotFlipped:
 _0806E2E0: .4byte gSpeciesInfo
 	thumb_func_end IsMonSpriteNotFlipped
 
-	thumb_func_start GetMonFlavorRelation
-GetMonFlavorRelation:
-	push {r4, lr}
-	lsls r4, r1, #0x18
-	lsrs r4, r4, #0x18
-	bl GetNature
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0806E308
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	adds r1, r1, r4
-	adds r1, r1, r2
-	movs r0, #0
-	ldrsb r0, [r1, r0]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0806E308: .4byte gPokeblockFlavorCompatibilityTable
-	thumb_func_end GetMonFlavorRelation
+	.section .text.b6411_after_getmonflavorrelation, "ax", %progbits
 
-	thumb_func_start GetFlavorRelationByPersonality
-GetFlavorRelationByPersonality:
-	push {r4, lr}
-	lsls r4, r1, #0x18
-	lsrs r4, r4, #0x18
-	bl GetNatureFromPersonality
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _0806E330
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	adds r1, r1, r4
-	adds r1, r1, r2
-	movs r0, #0
-	ldrsb r0, [r1, r0]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0806E330: .4byte gPokeblockFlavorCompatibilityTable
-	thumb_func_end GetFlavorRelationByPersonality
+	.section .text.b6411_after_getflavorrelationbypersonality, "ax", %progbits
 
 	thumb_func_start IsTradedMon
 IsTradedMon:

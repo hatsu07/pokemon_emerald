@@ -3911,28 +3911,7 @@ _080E4182:
 	bx r1
 	thumb_func_end TryAddHandakutenToLastCharacter
 
-	thumb_func_start AddTextCharacter
-AddTextCharacter:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	bl GetTextCaretPosition
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _080E41AC
-	ldr r1, [r1]
-	movs r2, #0xc0
-	lsls r2, r2, #5
-	adds r1, r1, r2
-	adds r1, r1, r0
-	strb r4, [r1]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E41AC: .4byte sNamingScreen
-	thumb_func_end AddTextCharacter
+	.section .text.b6411_after_addtextcharacter, "ax", %progbits
 
 	thumb_func_start CanAddDakuten
 CanAddDakuten:

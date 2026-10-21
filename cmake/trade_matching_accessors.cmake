@@ -20,17 +20,32 @@ add_agbcc_module(B6397_TRADE_TRADE_MEMCPY trade_b6397_trade_memcpy NO_APPEND
 add_agbcc_module(B6403_TRADE_SETLINKDATA trade_b6403_setlinkdata NO_APPEND
     SOURCE trade DEFINES B6403_TRADE_SETLINKDATA
     SYMBOL_SIZES "SetLinkData=36")
+add_agbcc_module(B6411_TRADE_ISWIRELESSTRADE trade_b6411_iswirelesstrade NO_APPEND
+    SOURCE trade DEFINES B6411_TRADE_ISWIRELESSTRADE
+    SYMBOL_SIZES "IsWirelessTrade=40")
+add_agbcc_module(B6411_TRADE_CB2_STARTCREATETRADEMENU trade_b6411_cb2_startcreatetrademenu NO_APPEND
+    SOURCE trade DEFINES B6411_TRADE_CB2_STARTCREATETRADEMENU
+    SYMBOL_SIZES "CB2_StartCreateTradeMenu=36")
+add_agbcc_module(B6411_TRADE_ISDEOXYSORMEWUNTRADABLE trade_b6411_isdeoxysormewuntradable NO_APPEND
+    SOURCE trade DEFINES B6411_TRADE_ISDEOXYSORMEWUNTRADABLE
+    SYMBOL_SIZES "IsDeoxysOrMewUntradable=36")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/trade_b6411_iswirelesstrade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6411_after_iswirelesstrade)\n"
     "    \"${C_BUILD_DIR}/trade_settradelinkstandbycallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_settradelinkstandbycallback)\n"
+    "    \"${C_BUILD_DIR}/trade_b6411_cb2_startcreatetrademenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6411_after_cb2_startcreatetrademenu)\n"
     "    \"${C_BUILD_DIR}/trade_b6397_trade_memcpy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6397_after_trade_memcpy)\n"
     "    \"${C_BUILD_DIR}/trade_b6403_setlinkdata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6403_after_setlinkdata)\n"
+    "    \"${C_BUILD_DIR}/trade_b6411_isdeoxysormewuntradable.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6411_after_isdeoxysormewuntradable)\n"
     "    \"${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
     "    \"${C_BUILD_DIR}/trade_loadtradeanimgfx.o\"(.text)\n"
@@ -47,6 +62,9 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_loadtradeanimgfx.o"
         "${C_BUILD_DIR}/trade_b6397_trade_memcpy.o"
         "${C_BUILD_DIR}/trade_b6403_setlinkdata.o"
+        "${C_BUILD_DIR}/trade_b6411_iswirelesstrade.o"
+        "${C_BUILD_DIR}/trade_b6411_cb2_startcreatetrademenu.o"
+        "${C_BUILD_DIR}/trade_b6411_isdeoxysormewuntradable.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -54,4 +72,7 @@ add_custom_command(
         "${B5774_TRADE_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/trade_b6397_trade_memcpy.o"
         "${C_BUILD_DIR}/trade_b6403_setlinkdata.o"
+        "${C_BUILD_DIR}/trade_b6411_iswirelesstrade.o"
+        "${C_BUILD_DIR}/trade_b6411_cb2_startcreatetrademenu.o"
+        "${C_BUILD_DIR}/trade_b6411_isdeoxysormewuntradable.o"
     VERBATIM)
