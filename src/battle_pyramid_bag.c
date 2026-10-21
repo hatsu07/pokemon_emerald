@@ -1,3 +1,16 @@
+#if defined(B6406_BATTLE_PYRAMID_BAG_SETSWAPLINEINVISIBILITY)
+typedef unsigned char B6406_u8;
+typedef signed char B6406_s8;
+typedef unsigned short B6406_u16;
+typedef signed short B6406_s16;
+typedef unsigned int B6406_u32;
+typedef signed int B6406_s32;
+
+#ifdef B6406_BATTLE_PYRAMID_BAG_SETSWAPLINEINVISIBILITY
+extern B6406_u8 *gPyramidBagMenu;extern void SetSwapLineSpritesInvisibility(void *,B6406_u8,B6406_u8);
+void SetSwapLineInvisibility(B6406_u8 id){SetSwapLineSpritesInvisibility(gPyramidBagMenu+0x807,8,id);}
+#endif
+#else
 #if defined(B6371_BATTLE_PYRAMID_BAG_INITBATTLEPYRAMIDBAGCURSORPOSITION)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -21,3 +34,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6406 ROM-exact matching-C slices */

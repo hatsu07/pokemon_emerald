@@ -13,6 +13,18 @@ add_agbcc_module(B6403_ITEM_MENU_QUIZLADYOPENBAGMENU item_menu_b6403_quizladyope
 add_agbcc_module(B6403_ITEM_MENU_ITEMMENU_CHECKTAG item_menu_b6403_itemmenu_checktag NO_APPEND
     SOURCE item_menu DEFINES B6403_ITEM_MENU_ITEMMENU_CHECKTAG
     SYMBOL_SIZES "ItemMenu_CheckTag=32")
+add_agbcc_module(B6406_ITEM_MENU_CANSWAPITEMS item_menu_b6406_canswapitems NO_APPEND
+    SOURCE item_menu DEFINES B6406_ITEM_MENU_CANSWAPITEMS
+    SYMBOL_SIZES "CanSwapItems=40")
+add_agbcc_module(B6406_ITEM_MENU_BAG_MENU_LEAVE_MAYBE_3 item_menu_b6406_bag_menu_leave_maybe_3 NO_APPEND
+    SOURCE item_menu DEFINES B6406_ITEM_MENU_BAG_MENU_LEAVE_MAYBE_3
+    SYMBOL_SIZES "bag_menu_leave_maybe_3=32")
+add_agbcc_module(B6406_ITEM_MENU_CB2_FAVORLADYEXITBAGMENU item_menu_b6406_cb2_favorladyexitbagmenu NO_APPEND
+    SOURCE item_menu DEFINES B6406_ITEM_MENU_CB2_FAVORLADYEXITBAGMENU
+    SYMBOL_SIZES "CB2_FavorLadyExitBagMenu=32")
+add_agbcc_module(B6406_ITEM_MENU_CB2_QUIZLADYEXITBAGMENU item_menu_b6406_cb2_quizladyexitbagmenu NO_APPEND
+    SOURCE item_menu DEFINES B6406_ITEM_MENU_CB2_QUIZLADYEXITBAGMENU
+    SYMBOL_SIZES "CB2_QuizLadyExitBagMenu=32")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -24,8 +36,16 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_quizladyopenbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_setpocketlistpositions.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.item_menu_after_setpocketlistpositions)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6406_canswapitems.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_canswapitems)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_itemmenu_checktag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_itemmenu_checktag)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6406_bag_menu_leave_maybe_3.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_bag_menu_leave_maybe_3)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6406_cb2_favorladyexitbagmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_cb2_favorladyexitbagmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_cb2_quizladyexitbagmenu)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -37,10 +57,18 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6403_favorladyopenbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6403_quizladyopenbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6403_itemmenu_checktag.o"
+        "${C_BUILD_DIR}/item_menu_b6406_canswapitems.o"
+        "${C_BUILD_DIR}/item_menu_b6406_bag_menu_leave_maybe_3.o"
+        "${C_BUILD_DIR}/item_menu_b6406_cb2_favorladyexitbagmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/item_menu_b6403_favorladyopenbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6403_quizladyopenbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6403_itemmenu_checktag.o"
+        "${C_BUILD_DIR}/item_menu_b6406_canswapitems.o"
+        "${C_BUILD_DIR}/item_menu_b6406_bag_menu_leave_maybe_3.o"
+        "${C_BUILD_DIR}/item_menu_b6406_cb2_favorladyexitbagmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o"
     VERBATIM)

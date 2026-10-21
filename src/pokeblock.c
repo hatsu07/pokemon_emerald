@@ -1,3 +1,16 @@
+#if defined(B6406_POKEBLOCK_POKEBLOCKACTION_USEONFIELD)
+typedef unsigned char B6406_u8;
+typedef signed char B6406_s8;
+typedef unsigned short B6406_u16;
+typedef signed short B6406_s16;
+typedef unsigned int B6406_u32;
+typedef signed int B6406_s32;
+
+#ifdef B6406_POKEBLOCK_POKEBLOCKACTION_USEONFIELD
+extern B6406_u8 *sPokeblockMenu;extern void UsePokeblockOnField(void);extern void FadePaletteAndSetTaskToClosePokeblockCase(B6406_u8);
+void PokeblockAction_UseOnField(B6406_u8 taskId){*(void (**)(void))(sPokeblockMenu+0x800)=UsePokeblockOnField;FadePaletteAndSetTaskToClosePokeblockCase(taskId);}
+#endif
+#else
 #if defined(B6371_POKEBLOCK_RESETPOKEBLOCKSCROLLPOSITIONS)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -21,3 +34,5 @@ u8 GetPokeblocksFeel(u8 *p) { u8 feel=(u8)GetPokeblockData((void *)p,6); if (fee
 #endif
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6406 ROM-exact matching-C slices */

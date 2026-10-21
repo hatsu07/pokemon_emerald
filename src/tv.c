@@ -1,3 +1,16 @@
+#if defined(B6406_TV_TV_STORE_ID_3X)
+typedef unsigned char B6406_u8;
+typedef signed char B6406_s8;
+typedef unsigned short B6406_u16;
+typedef signed short B6406_s16;
+typedef unsigned int B6406_u32;
+typedef signed int B6406_s32;
+
+#ifdef B6406_TV_TV_STORE_ID_3X
+extern B6406_u32 GetPlayerIDAsU32(void);
+void tv_store_id_3x(void *dst){B6406_u8 *p=(B6406_u8 *)dst;B6406_u32 id=GetPlayerIDAsU32();p[30]=(B6406_u8)id;p[31]=(B6406_u8)(id>>8);p[32]=(B6406_u8)id;p[33]=(B6406_u8)(id>>8);p[34]=(B6406_u8)id;p[35]=(B6406_u8)(id>>8);}
+#endif
+#else
 #if defined(B6389_TV_SETTVSHOWINACTIVE)
 typedef unsigned char B6389_u8;
 typedef signed char B6389_s8;
@@ -70,3 +83,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* B6386 ROM-exact matching-C slices */
 
 #endif /* B6389 ROM-exact matching-C slices */
+
+#endif /* B6406 ROM-exact matching-C slices */

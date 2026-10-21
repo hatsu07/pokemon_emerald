@@ -53,6 +53,12 @@ add_agbcc_module(B6389_EASY_CHAT_HIDESTARTSELECTBUTTONS easy_chat_b6389_hidestar
 add_agbcc_module(B6400_EASY_CHAT_STARTSWITCHKEYBOARDMODE easy_chat_b6400_startswitchkeyboardmode NO_APPEND
     SOURCE easy_chat DEFINES B6400_EASY_CHAT_STARTSWITCHKEYBOARDMODE
     SYMBOL_SIZES "StartSwitchKeyboardMode=44")
+add_agbcc_module(B6406_EASY_CHAT_DESTROYRECTANGLECURSORSPRITES easy_chat_b6406_destroyrectanglecursorsprites NO_APPEND
+    SOURCE easy_chat DEFINES B6406_EASY_CHAT_DESTROYRECTANGLECURSORSPRITES
+    SYMBOL_SIZES "DestroyRectangleCursorSprites=36")
+add_agbcc_module(B6406_EASY_CHAT_HIDEMODEWINDOW easy_chat_b6406_hidemodewindow NO_APPEND
+    SOURCE easy_chat DEFINES B6406_EASY_CHAT_HIDEMODEWINDOW
+    SYMBOL_SIZES "HideModeWindow=36")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -90,6 +96,10 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectscrolloffset)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getwordselectlastrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectlastrow)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6406_destroyrectanglecursorsprites.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6406_after_destroyrectanglecursorsprites)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6406_after_hidemodewindow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6386_ismodewindowanimactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6386_after_ismodewindowanimactive)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6389_hidescrollindicators.o\"(.text)\n"
@@ -122,6 +132,8 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6389_hidescrollindicators.o"
         "${C_BUILD_DIR}/easy_chat_b6389_hidestartselectbuttons.o"
         "${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o"
+        "${C_BUILD_DIR}/easy_chat_b6406_destroyrectanglecursorsprites.o"
+        "${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -143,4 +155,6 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6389_hidescrollindicators.o"
         "${C_BUILD_DIR}/easy_chat_b6389_hidestartselectbuttons.o"
         "${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o"
+        "${C_BUILD_DIR}/easy_chat_b6406_destroyrectanglecursorsprites.o"
+        "${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o"
     VERBATIM)

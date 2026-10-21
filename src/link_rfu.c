@@ -1,3 +1,16 @@
+#if defined(B6406_LINK_RFU_ISLINKRFUTASKFINISHED)
+typedef unsigned char B6406_u8;
+typedef signed char B6406_s8;
+typedef unsigned short B6406_u16;
+typedef signed short B6406_s16;
+typedef unsigned int B6406_u32;
+typedef signed int B6406_s32;
+
+#ifdef B6406_LINK_RFU_ISLINKRFUTASKFINISHED
+extern B6406_u8 sRfuLinkWork8[];
+B6406_u8 IsLinkRfuTaskFinished(void){if(sRfuLinkWork8[0xf1]==2)return 0;return *(B6406_u32 *)sRfuLinkWork8==0;}
+#endif
+#else
 #if defined(B6403_LINK_RFU_RFU_STOPPARTNERSEARCH) || defined(B6403_LINK_RFU_DISCONNECTNEWCHILD)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -206,3 +219,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6400 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6406 ROM-exact matching-C slices */

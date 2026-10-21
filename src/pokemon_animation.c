@@ -1,3 +1,28 @@
+#if defined(B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_63) || defined(B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_68) || defined(B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_69) || defined(B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_6A)
+typedef unsigned char B6406_u8;
+typedef signed char B6406_s8;
+typedef unsigned short B6406_u16;
+typedef signed short B6406_s16;
+typedef unsigned int B6406_u32;
+typedef signed int B6406_s32;
+
+#ifdef B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_63
+extern void VerticalShakeLowTwice(void *);
+void pokemonanimfunc_63(void *sprite){B6406_u8 *p=(B6406_u8 *)sprite;*(B6406_u16 *)(p+46)=56;*(B6406_u16 *)(p+60)=9;VerticalShakeLowTwice(sprite);*(void (**)(void *))(p+0x1c)=VerticalShakeLowTwice;}
+#endif
+#ifdef B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_68
+extern void TriangleDown(void *);
+void pokemonanimfunc_68(void *sprite){B6406_u8 *p=(B6406_u8 *)sprite;*(B6406_u16 *)(p+56)=1;*(B6406_u16 *)(p+58)=1;TriangleDown(sprite);*(void (**)(void *))(p+0x1c)=TriangleDown;}
+#endif
+#ifdef B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_69
+extern void TriangleDown(void *);
+void pokemonanimfunc_69(void *sprite){B6406_u8 *p=(B6406_u8 *)sprite;*(B6406_u16 *)(p+56)=2;*(B6406_u16 *)(p+58)=1;TriangleDown(sprite);*(void (**)(void *))(p+0x1c)=TriangleDown;}
+#endif
+#ifdef B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_6A
+extern void TriangleDown(void *);
+void pokemonanimfunc_6A(void *sprite){B6406_u8 *p=(B6406_u8 *)sprite;*(B6406_u16 *)(p+56)=2;*(B6406_u16 *)(p+58)=2;TriangleDown(sprite);*(void (**)(void *))(p+0x1c)=TriangleDown;}
+#endif
+#else
 #if defined(B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_5C) || defined(B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_5D) || defined(B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_61) || defined(B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_62)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -94,3 +119,5 @@ void SetSpriteCB_MonAnimDummy(void * obj) { *(u32 *)((u8 *)obj+0x1c)=(u32)MonAni
 #endif /* B6400 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6406 ROM-exact matching-C slices */

@@ -6014,26 +6014,7 @@ _0802D452:
 	bx r0
 	thumb_func_end DoPokeJumpCountdown
 
-	thumb_func_start SetUpResetVineGfx
-SetUpResetVineGfx:
-	push {lr}
-	ldr r1, _0802D478
-	ldr r0, [r1]
-	movs r2, #0
-	strb r2, [r0, #0xa]
-	ldr r0, [r1]
-	strb r2, [r0, #0xb]
-	ldr r2, [r1]
-	movs r0, #6
-	strb r0, [r2, #0xc]
-	ldr r0, [r1]
-	ldrb r0, [r0, #0xc]
-	bl UpdateVineSwing
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802D478: .4byte sPokemonJumpGfx
-	thumb_func_end SetUpResetVineGfx
+	.section .text.b6406_after_setupresetvinegfx, "ax", %progbits
 
 	thumb_func_start ResetVineGfx
 ResetVineGfx:

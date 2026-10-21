@@ -1432,28 +1432,7 @@ _080ED574: .4byte gSaveBlock2Ptr
 _080ED578: .4byte gGameLanguage
 	thumb_func_end PutPokemonTodayFailedOnTheAir
 
-	thumb_func_start tv_store_id_3x
-tv_store_id_3x:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl GetPlayerIDAsU32
-	strb r0, [r4, #0x1e]
-	lsrs r2, r0, #8
-	strb r2, [r4, #0x1f]
-	adds r1, r4, #0
-	adds r1, #0x20
-	strb r0, [r1]
-	adds r1, #1
-	strb r2, [r1]
-	adds r1, #1
-	strb r0, [r1]
-	adds r0, r4, #0
-	adds r0, #0x23
-	strb r2, [r0]
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end tv_store_id_3x
+	.section .text.b6406_after_tv_store_id_3x, "ax", %progbits
 
 	thumb_func_start tv_store_id_2x
 tv_store_id_2x:

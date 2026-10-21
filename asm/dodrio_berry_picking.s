@@ -7986,30 +7986,7 @@ _080283B0: .4byte gSprites
 _080283B4: .4byte sDodrioSpriteIds
 	thumb_func_end SetDodrioInvisibility
 
-	thumb_func_start SetAllDodrioInvisibility
-SetAllDodrioInvisibility:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsrs r6, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r5, r1, #0x18
-	movs r4, #0
-	cmp r4, r5
-	bhs _080283DA
-_080283C8:
-	adds r0, r6, #0
-	adds r1, r4, #0
-	bl SetDodrioInvisibility
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, r5
-	blo _080283C8
-_080283DA:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	thumb_func_end SetAllDodrioInvisibility
+	.section .text.b6406_after_setalldodrioinvisibility, "ax", %progbits
 
 	thumb_func_start SetDodrioAnim
 SetDodrioAnim:

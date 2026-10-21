@@ -2268,25 +2268,7 @@ _08136AB8: .4byte sPokeblockMenu
 _08136ABC: .4byte 0x804
 	thumb_func_end Task_HandlePokeblockActionsInput
 
-	thumb_func_start PokeblockAction_UseOnField
-PokeblockAction_UseOnField:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _08136ADC
-	ldr r1, [r1]
-	movs r2, #0x80
-	lsls r2, r2, #4
-	adds r1, r1, r2
-	ldr r2, _08136AE0
-	str r2, [r1]
-	bl FadePaletteAndSetTaskToClosePokeblockCase
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08136ADC: .4byte sPokeblockMenu
-_08136AE0: .4byte UsePokeblockOnField
-	thumb_func_end PokeblockAction_UseOnField
+	.section .text.b6406_after_pokeblockaction_useonfield, "ax", %progbits
 
 	thumb_func_start UsePokeblockOnField
 UsePokeblockOnField:

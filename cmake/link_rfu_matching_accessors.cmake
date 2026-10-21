@@ -79,6 +79,9 @@ add_agbcc_module(B6403_LINK_RFU_RFU_STOPPARTNERSEARCH link_rfu_b6403_rfu_stoppar
 add_agbcc_module(B6403_LINK_RFU_DISCONNECTNEWCHILD link_rfu_b6403_disconnectnewchild NO_APPEND
     SOURCE link_rfu DEFINES B6403_LINK_RFU_DISCONNECTNEWCHILD
     SYMBOL_SIZES "DisconnectNewChild=32")
+add_agbcc_module(B6406_LINK_RFU_ISLINKRFUTASKFINISHED link_rfu_b6406_islinkrfutaskfinished NO_APPEND
+    SOURCE link_rfu DEFINES B6406_LINK_RFU_ISLINKRFUTASKFINISHED
+    SYMBOL_SIZES "IsLinkRfuTaskFinished=40")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -110,6 +113,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6400_after_rfu_get_multiplayer_id)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_getlinkplayercount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_getlinkplayercount)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6406_islinkrfutaskfinished.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6406_after_islinkrfutaskfinished)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o\"(.text)\n"
@@ -172,6 +177,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6400_rfu_get_multiplayer_id.o"
         "${C_BUILD_DIR}/link_rfu_b6403_rfu_stoppartnersearch.o"
         "${C_BUILD_DIR}/link_rfu_b6403_disconnectnewchild.o"
+        "${C_BUILD_DIR}/link_rfu_b6406_islinkrfutaskfinished.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -201,4 +207,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6400_rfu_get_multiplayer_id.o"
         "${C_BUILD_DIR}/link_rfu_b6403_rfu_stoppartnersearch.o"
         "${C_BUILD_DIR}/link_rfu_b6403_disconnectnewchild.o"
+        "${C_BUILD_DIR}/link_rfu_b6406_islinkrfutaskfinished.o"
     VERBATIM)

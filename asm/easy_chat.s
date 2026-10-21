@@ -8121,26 +8121,7 @@ _0811E80C: .4byte sScreenControl
 _0811E810: .4byte gSprites
 	thumb_func_end CreateRectangleCursorSprites
 
-	thumb_func_start DestroyRectangleCursorSprites
-DestroyRectangleCursorSprites:
-	push {r4, r5, lr}
-	ldr r5, _0811E834
-	ldr r0, [r5]
-	movs r4, #0xb7
-	lsls r4, r4, #2
-	adds r0, r0, r4
-	ldr r0, [r0]
-	bl DestroySprite
-	ldr r0, [r5]
-	adds r0, r0, r4
-	movs r1, #0
-	str r1, [r0]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811E834: .4byte sScreenControl
-	thumb_func_end DestroyRectangleCursorSprites
+	.section .text.b6406_after_destroyrectanglecursorsprites, "ax", %progbits
 
 	thumb_func_start UpdateRectangleCursorPos
 UpdateRectangleCursorPos:
@@ -8648,25 +8629,7 @@ _0811EBF2:
 	bx r1
 	thumb_func_end ShowSideWindow
 
-	thumb_func_start HideModeWindow
-HideModeWindow:
-	push {lr}
-	ldr r2, _0811EC18
-	ldr r1, [r2]
-	movs r0, #0
-	strb r0, [r1, #9]
-	ldr r0, [r2]
-	movs r1, #0xba
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	movs r1, #3
-	bl StartSpriteAnim
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811EC18: .4byte sScreenControl
-	thumb_func_end HideModeWindow
+	.section .text.b6406_after_hidemodewindow, "ax", %progbits
 
 	thumb_func_start DestroySideWindowSprites
 DestroySideWindowSprites:

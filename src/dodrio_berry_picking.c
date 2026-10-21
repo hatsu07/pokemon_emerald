@@ -1,3 +1,16 @@
+#if defined(B6406_DODRIO_BERRY_PICKING_SETALLDODRIOINVISIBILITY)
+typedef unsigned char B6406_u8;
+typedef signed char B6406_s8;
+typedef unsigned short B6406_u16;
+typedef signed short B6406_s16;
+typedef unsigned int B6406_u32;
+typedef signed int B6406_s32;
+
+#ifdef B6406_DODRIO_BERRY_PICKING_SETALLDODRIOINVISIBILITY
+extern void SetDodrioInvisibility(B6406_u8,B6406_u8);
+void SetAllDodrioInvisibility(B6406_u8 id,B6406_u8 count){B6406_u8 i;for(i=0;i<count;i++){SetDodrioInvisibility(id,i);}}
+#endif
+#else
 #if defined(B6403_DODRIO_BERRY_PICKING_SENDPACKET_READYTOEND)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -62,3 +75,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* B6397 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6406 ROM-exact matching-C slices */

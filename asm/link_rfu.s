@@ -9140,31 +9140,7 @@ _0800FFAC:
 
 	.section .text.b6359_after_rfu_getlinkplayercount, "ax", %progbits
 
-	thumb_func_start IsLinkRfuTaskFinished
-IsLinkRfuTaskFinished:
-	push {lr}
-	ldr r2, _08010014
-	adds r0, r2, #0
-	adds r0, #0xf1
-	ldrb r0, [r0]
-	cmp r0, #2
-	bne _08010018
-	movs r0, #0
-	b _08010024
-	.align 2, 0
-_08010014: .4byte sRfuLinkWork8
-_08010018:
-	movs r1, #0
-	ldr r0, [r2]
-	cmp r0, #0
-	bne _08010022
-	movs r1, #1
-_08010022:
-	adds r0, r1, #0
-_08010024:
-	pop {r1}
-	bx r1
-	thumb_func_end IsLinkRfuTaskFinished
+	.section .text.b6406_after_islinkrfutaskfinished, "ax", %progbits
 
 	thumb_func_start CallRfuFunc
 CallRfuFunc:

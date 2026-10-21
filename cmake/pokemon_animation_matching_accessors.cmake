@@ -34,6 +34,18 @@ add_agbcc_module(B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_61 pokemon_animation_b6
 add_agbcc_module(B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_62 pokemon_animation_b6403_pokemonanimfunc_62 NO_APPEND
     SOURCE pokemon_animation DEFINES B6403_POKEMON_ANIMATION_POKEMONANIMFUNC_62
     SYMBOL_SIZES "pokemonanimfunc_62=32")
+add_agbcc_module(B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_63 pokemon_animation_b6406_pokemonanimfunc_63 NO_APPEND
+    SOURCE pokemon_animation DEFINES B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_63
+    SYMBOL_SIZES "pokemonanimfunc_63=32")
+add_agbcc_module(B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_68 pokemon_animation_b6406_pokemonanimfunc_68 NO_APPEND
+    SOURCE pokemon_animation DEFINES B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_68
+    SYMBOL_SIZES "pokemonanimfunc_68=32")
+add_agbcc_module(B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_69 pokemon_animation_b6406_pokemonanimfunc_69 NO_APPEND
+    SOURCE pokemon_animation DEFINES B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_69
+    SYMBOL_SIZES "pokemonanimfunc_69=32")
+add_agbcc_module(B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_6A pokemon_animation_b6406_pokemonanimfunc_6a NO_APPEND
+    SOURCE pokemon_animation DEFINES B6406_POKEMON_ANIMATION_POKEMONANIMFUNC_6A
+    SYMBOL_SIZES "pokemonanimfunc_6A=32")
 set(B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_animation_matching_partial.ld")
 file(WRITE "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -63,6 +75,14 @@ file(WRITE "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6403_after_pokemonanimfunc_61)\n"
     "    \"${C_BUILD_DIR}/pokemon_animation_b6403_pokemonanimfunc_62.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6403_after_pokemonanimfunc_62)\n"
+    "    \"${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_63.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6406_after_pokemonanimfunc_63)\n"
+    "    \"${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_68.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6406_after_pokemonanimfunc_68)\n"
+    "    \"${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_69.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6406_after_pokemonanimfunc_69)\n"
+    "    \"${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_6a.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6406_after_pokemonanimfunc_6a)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -82,6 +102,10 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_animation_b6403_pokemonanimfunc_5d.o"
         "${C_BUILD_DIR}/pokemon_animation_b6403_pokemonanimfunc_61.o"
         "${C_BUILD_DIR}/pokemon_animation_b6403_pokemonanimfunc_62.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_63.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_68.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_69.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_6a.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_animation.o"
         "${C_BUILD_DIR}/pokemon_animation_setspritecb_monanimdummy.o"
         "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
@@ -96,4 +120,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_animation_b6403_pokemonanimfunc_5d.o"
         "${C_BUILD_DIR}/pokemon_animation_b6403_pokemonanimfunc_61.o"
         "${C_BUILD_DIR}/pokemon_animation_b6403_pokemonanimfunc_62.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_63.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_68.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_69.o"
+        "${C_BUILD_DIR}/pokemon_animation_b6406_pokemonanimfunc_6a.o"
     VERBATIM)

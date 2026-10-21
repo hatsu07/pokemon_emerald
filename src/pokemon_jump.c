@@ -1,3 +1,16 @@
+#if defined(B6406_POKEMON_JUMP_SETUPRESETVINEGFX)
+typedef unsigned char B6406_u8;
+typedef signed char B6406_s8;
+typedef unsigned short B6406_u16;
+typedef signed short B6406_s16;
+typedef unsigned int B6406_u32;
+typedef signed int B6406_s32;
+
+#ifdef B6406_POKEMON_JUMP_SETUPRESETVINEGFX
+extern B6406_u8 *sPokemonJumpGfx;extern void UpdateVineSwing(B6406_u8);
+void SetUpResetVineGfx(void){sPokemonJumpGfx[10]=0;sPokemonJumpGfx[11]=0;sPokemonJumpGfx[12]=6;UpdateVineSwing(sPokemonJumpGfx[12]);}
+#endif
+#else
 #if defined(B6403_POKEMON_JUMP_SENDPACKET_MONINFO)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -107,3 +120,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* B6400 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6406 ROM-exact matching-C slices */

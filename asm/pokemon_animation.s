@@ -8854,24 +8854,7 @@ _081835DA:
 
 	.section .text.b6403_after_pokemonanimfunc_62, "ax", %progbits
 
-	thumb_func_start pokemonanimfunc_63
-pokemonanimfunc_63:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #0x38
-	strh r0, [r4, #0x2e]
-	movs r0, #9
-	strh r0, [r4, #0x3c]
-	adds r0, r4, #0
-	bl VerticalShakeLowTwice
-	ldr r0, _08183644
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08183644: .4byte VerticalShakeLowTwice
-	thumb_func_end pokemonanimfunc_63
+	.section .text.b6406_after_pokemonanimfunc_63, "ax", %progbits
 
 	thumb_func_start pokemonanimfunc_64
 pokemonanimfunc_64:
@@ -9470,60 +9453,11 @@ _08183AB2:
 	bx r0
 	thumb_func_end TriangleDown
 
-	thumb_func_start pokemonanimfunc_68
-pokemonanimfunc_68:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #1
-	strh r0, [r4, #0x38]
-	strh r0, [r4, #0x3a]
-	adds r0, r4, #0
-	bl TriangleDown
-	ldr r0, _08183AD4
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08183AD4: .4byte TriangleDown
-	thumb_func_end pokemonanimfunc_68
+	.section .text.b6406_after_pokemonanimfunc_68, "ax", %progbits
 
-	thumb_func_start pokemonanimfunc_69
-pokemonanimfunc_69:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #2
-	strh r0, [r4, #0x38]
-	movs r0, #1
-	strh r0, [r4, #0x3a]
-	adds r0, r4, #0
-	bl TriangleDown
-	ldr r0, _08183AF4
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08183AF4: .4byte TriangleDown
-	thumb_func_end pokemonanimfunc_69
+	.section .text.b6406_after_pokemonanimfunc_69, "ax", %progbits
 
-	thumb_func_start pokemonanimfunc_6A
-pokemonanimfunc_6A:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #2
-	strh r0, [r4, #0x38]
-	strh r0, [r4, #0x3a]
-	adds r0, r4, #0
-	bl TriangleDown
-	ldr r0, _08183B14
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08183B14: .4byte TriangleDown
-	thumb_func_end pokemonanimfunc_6A
+	.section .text.b6406_after_pokemonanimfunc_6a, "ax", %progbits
 
 	thumb_func_start Grow
 Grow:

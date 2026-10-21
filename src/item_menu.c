@@ -1,3 +1,28 @@
+#if defined(B6406_ITEM_MENU_CANSWAPITEMS) || defined(B6406_ITEM_MENU_BAG_MENU_LEAVE_MAYBE_3) || defined(B6406_ITEM_MENU_CB2_FAVORLADYEXITBAGMENU) || defined(B6406_ITEM_MENU_CB2_QUIZLADYEXITBAGMENU)
+typedef unsigned char B6406_u8;
+typedef signed char B6406_s8;
+typedef unsigned short B6406_u16;
+typedef signed short B6406_s16;
+typedef unsigned int B6406_u32;
+typedef signed int B6406_s32;
+
+#ifdef B6406_ITEM_MENU_CANSWAPITEMS
+extern B6406_u8 gBagPosition[];
+B6406_u8 CanSwapItems(void){if(gBagPosition[4]>1)return 0;if((B6406_u8)(gBagPosition[5]-2)<=1)return 0;return 1;}
+#endif
+#ifdef B6406_ITEM_MENU_BAG_MENU_LEAVE_MAYBE_3
+extern void (*gFieldCallback)(void);extern void Apprentice_EnableBothScriptContexts(void);extern void CB2_ReturnToField(void);extern void SetMainCallback2(void (*)(void));
+void bag_menu_leave_maybe_3(void){gFieldCallback=Apprentice_EnableBothScriptContexts;SetMainCallback2(CB2_ReturnToField);}
+#endif
+#ifdef B6406_ITEM_MENU_CB2_FAVORLADYEXITBAGMENU
+extern void (*gFieldCallback)(void);extern void FieldCallback_FavorLadyEnableScriptContexts(void);extern void CB2_ReturnToField(void);extern void SetMainCallback2(void (*)(void));
+void CB2_FavorLadyExitBagMenu(void){gFieldCallback=FieldCallback_FavorLadyEnableScriptContexts;SetMainCallback2(CB2_ReturnToField);}
+#endif
+#ifdef B6406_ITEM_MENU_CB2_QUIZLADYEXITBAGMENU
+extern void (*gFieldCallback)(void);extern void FieldCallback_QuizLadyEnableScriptContexts(void);extern void CB2_ReturnToField(void);extern void SetMainCallback2(void (*)(void));
+void CB2_QuizLadyExitBagMenu(void){gFieldCallback=FieldCallback_QuizLadyEnableScriptContexts;SetMainCallback2(CB2_ReturnToField);}
+#endif
+#else
 #if defined(B6403_ITEM_MENU_FAVORLADYOPENBAGMENU) || defined(B6403_ITEM_MENU_QUIZLADYOPENBAGMENU) || defined(B6403_ITEM_MENU_ITEMMENU_CHECKTAG)
 typedef unsigned char B6403_u8;
 typedef signed char B6403_s8;
@@ -32,3 +57,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+#endif /* B6406 ROM-exact matching-C slices */

@@ -208,21 +208,7 @@ _080DF18C: .4byte CB2_GoToSellMenu
 _080DF190: .4byte Task_GoToBuyOrSellMenu
 	thumb_func_end Task_HandleShopMenuSell
 
-	thumb_func_start CB2_ExitSellMenu
-CB2_ExitSellMenu:
-	push {lr}
-	ldr r0, _080DF1A8
-	ldr r1, _080DF1AC
-	str r1, [r0]
-	ldr r0, _080DF1B0
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080DF1A8: .4byte gFieldCallback
-_080DF1AC: .4byte MapPostLoadHook_ReturnToShopMenu
-_080DF1B0: .4byte CB2_ReturnToField
-	thumb_func_end CB2_ExitSellMenu
+	.section .text.b6406_after_cb2_exitsellmenu, "ax", %progbits
 
 	thumb_func_start Task_HandleShopMenuQuit
 Task_HandleShopMenuQuit:

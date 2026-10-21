@@ -2891,30 +2891,7 @@ _081AC072:
 _081AC080: .4byte 0x0000102B
 	thumb_func_end BagMenu_DrawPocketIndicatorSquare
 
-	thumb_func_start CanSwapItems
-CanSwapItems:
-	push {lr}
-	ldr r1, _081AC0A0
-	ldrb r0, [r1, #4]
-	cmp r0, #1
-	bhi _081AC0A4
-	ldrb r0, [r1, #5]
-	subs r0, #2
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bls _081AC0A4
-	movs r0, #1
-	b _081AC0A6
-	.align 2, 0
-_081AC0A0: .4byte gBagPosition
-_081AC0A4:
-	movs r0, #0
-_081AC0A6:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end CanSwapItems
+	.section .text.b6406_after_canswapitems, "ax", %progbits
 
 	thumb_func_start BagMenu_SwapItems
 BagMenu_SwapItems:
@@ -6226,21 +6203,7 @@ _081ADC70: .4byte gSpecialVar_ItemId
 _081ADC74: .4byte gSpecialVar_Result
 	thumb_func_end ItemMenu_Show
 
-	thumb_func_start bag_menu_leave_maybe_3
-bag_menu_leave_maybe_3:
-	push {lr}
-	ldr r0, _081ADC8C
-	ldr r1, _081ADC90
-	str r1, [r0]
-	ldr r0, _081ADC94
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ADC8C: .4byte gFieldCallback
-_081ADC90: .4byte Apprentice_EnableBothScriptContexts
-_081ADC94: .4byte CB2_ReturnToField
-	thumb_func_end bag_menu_leave_maybe_3
+	.section .text.b6406_after_bag_menu_leave_maybe_3, "ax", %progbits
 
 	thumb_func_start ItemMenu_GiveFavorLady
 ItemMenu_GiveFavorLady:
@@ -6266,21 +6229,7 @@ _081ADCC0: .4byte gSpecialVar_ItemId
 _081ADCC4: .4byte gSpecialVar_Result
 	thumb_func_end ItemMenu_GiveFavorLady
 
-	thumb_func_start CB2_FavorLadyExitBagMenu
-CB2_FavorLadyExitBagMenu:
-	push {lr}
-	ldr r0, _081ADCDC
-	ldr r1, _081ADCE0
-	str r1, [r0]
-	ldr r0, _081ADCE4
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ADCDC: .4byte gFieldCallback
-_081ADCE0: .4byte FieldCallback_FavorLadyEnableScriptContexts
-_081ADCE4: .4byte CB2_ReturnToField
-	thumb_func_end CB2_FavorLadyExitBagMenu
+	.section .text.b6406_after_cb2_favorladyexitbagmenu, "ax", %progbits
 
 	thumb_func_start ItemMenu_ConfirmQuizLady
 ItemMenu_ConfirmQuizLady:
@@ -6301,21 +6250,7 @@ ItemMenu_ConfirmQuizLady:
 _081ADD08: .4byte gSpecialVar_Result
 	thumb_func_end ItemMenu_ConfirmQuizLady
 
-	thumb_func_start CB2_QuizLadyExitBagMenu
-CB2_QuizLadyExitBagMenu:
-	push {lr}
-	ldr r0, _081ADD20
-	ldr r1, _081ADD24
-	str r1, [r0]
-	ldr r0, _081ADD28
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ADD20: .4byte gFieldCallback
-_081ADD24: .4byte FieldCallback_QuizLadyEnableScriptContexts
-_081ADD28: .4byte CB2_ReturnToField
-	thumb_func_end CB2_QuizLadyExitBagMenu
+	.section .text.b6406_after_cb2_quizladyexitbagmenu, "ax", %progbits
 
 	thumb_func_start SetupBagMenu_Textboxes
 SetupBagMenu_Textboxes:

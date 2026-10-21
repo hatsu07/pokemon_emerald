@@ -4053,24 +4053,7 @@ _081C67E0: .4byte gPyramidBagMenu
 _081C67E4: .4byte 0x807
 	thumb_func_end CreateSwapLine
 
-	thumb_func_start SetSwapLineInvisibility
-SetSwapLineInvisibility:
-	push {lr}
-	adds r2, r0, #0
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	ldr r0, _081C6804
-	ldr r0, [r0]
-	ldr r1, _081C6808
-	adds r0, r0, r1
-	movs r1, #8
-	bl SetSwapLineSpritesInvisibility
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C6804: .4byte gPyramidBagMenu
-_081C6808: .4byte 0x807
-	thumb_func_end SetSwapLineInvisibility
+	.section .text.b6406_after_setswaplineinvisibility, "ax", %progbits
 
 	thumb_func_start UpdateSwapLinePos
 UpdateSwapLinePos:

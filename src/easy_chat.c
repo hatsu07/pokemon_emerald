@@ -1,3 +1,20 @@
+#if defined(B6406_EASY_CHAT_DESTROYRECTANGLECURSORSPRITES) || defined(B6406_EASY_CHAT_HIDEMODEWINDOW)
+typedef unsigned char B6406_u8;
+typedef signed char B6406_s8;
+typedef unsigned short B6406_u16;
+typedef signed short B6406_s16;
+typedef unsigned int B6406_u32;
+typedef signed int B6406_s32;
+
+#ifdef B6406_EASY_CHAT_DESTROYRECTANGLECURSORSPRITES
+extern B6406_u8 *sScreenControl;extern void DestroySprite(void *);
+void DestroyRectangleCursorSprites(void){DestroySprite(*(void **)(sScreenControl+0x2dc));*(B6406_u32 *)(sScreenControl+0x2dc)=0;}
+#endif
+#ifdef B6406_EASY_CHAT_HIDEMODEWINDOW
+extern B6406_u8 *sScreenControl;extern void StartSpriteAnim(void *,B6406_u8);
+void HideModeWindow(void){sScreenControl[9]=0;StartSpriteAnim(*(void **)(sScreenControl+0x2e8),3);}
+#endif
+#else
 #if defined(B6400_EASY_CHAT_STARTSWITCHKEYBOARDMODE)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -131,3 +148,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* B6389 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+#endif /* B6406 ROM-exact matching-C slices */
