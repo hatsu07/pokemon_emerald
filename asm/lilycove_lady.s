@@ -818,31 +818,7 @@ _0818DD08: .4byte gGameLanguage
 _0818DD0C: .4byte 0x0000FFFF
 	thumb_func_end SetLilycoveQuizLady
 
-	thumb_func_start ResetQuizLadyForRecordMix
-ResetQuizLadyForRecordMix:
-	ldr r2, _0818DD34
-	ldr r0, _0818DD38
-	ldr r0, [r0]
-	ldr r1, _0818DD3C
-	adds r0, r0, r1
-	str r0, [r2]
-	movs r1, #0
-	strb r1, [r0]
-	ldr r0, [r2]
-	strb r1, [r0, #1]
-	ldr r0, [r2]
-	adds r0, #0x2a
-	strb r1, [r0]
-	ldr r1, [r2]
-	ldr r0, _0818DD40
-	strh r0, [r1, #0x16]
-	bx lr
-	.align 2, 0
-_0818DD34: .4byte sQuizLadyPtr
-_0818DD38: .4byte gSaveBlock1Ptr
-_0818DD3C: .4byte 0x00003B58
-_0818DD40: .4byte 0x0000FFFF
-	thumb_func_end ResetQuizLadyForRecordMix
+	.section .text.b6394_after_resetquizladyforrecordmix, "ax", %progbits
 
 	thumb_func_start GetQuizLadyState
 GetQuizLadyState:
@@ -1212,23 +1188,7 @@ _0818E010: .4byte gSaveBlock1Ptr
 _0818E014: .4byte 0x00003B58
 	thumb_func_end SetQuizLadyState_GivePrize
 
-	thumb_func_start ClearQuizLadyPlayerAnswer
-ClearQuizLadyPlayerAnswer:
-	ldr r1, _0818E02C
-	ldr r0, _0818E030
-	ldr r0, [r0]
-	ldr r2, _0818E034
-	adds r0, r0, r2
-	str r0, [r1]
-	ldr r1, _0818E038
-	strh r1, [r0, #0x16]
-	bx lr
-	.align 2, 0
-_0818E02C: .4byte sQuizLadyPtr
-_0818E030: .4byte gSaveBlock1Ptr
-_0818E034: .4byte 0x00003B58
-_0818E038: .4byte 0x0000FFFF
-	thumb_func_end ClearQuizLadyPlayerAnswer
+	.section .text.b6394_after_clearquizladyplayeranswer, "ax", %progbits
 
 	thumb_func_start Script_QuizLadyOpenBagMenu
 Script_QuizLadyOpenBagMenu:

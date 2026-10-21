@@ -16,6 +16,12 @@ add_agbcc_module(B6392_LILYCOVE_LADY_QUIZLADYSETWAITINGFORCHALLENGER lilycove_la
 add_agbcc_module(B6392_LILYCOVE_LADY_LILYCOVELADYGETCONTESTLADYMONSPECIES lilycove_lady_b6392_lilycoveladygetcontestladymonspecies NO_APPEND
     SOURCE lilycove_lady DEFINES B6392_LILYCOVE_LADY_LILYCOVELADYGETCONTESTLADYMONSPECIES
     SYMBOL_SIZES "LilycoveLadyGetContestLadyMonSpecies=48")
+add_agbcc_module(B6394_LILYCOVE_LADY_RESETQUIZLADYFORRECORDMIX lilycove_lady_b6394_resetquizladyforrecordmix NO_APPEND
+    SOURCE lilycove_lady DEFINES B6394_LILYCOVE_LADY_RESETQUIZLADYFORRECORDMIX
+    SYMBOL_SIZES "ResetQuizLadyForRecordMix=52")
+add_agbcc_module(B6394_LILYCOVE_LADY_CLEARQUIZLADYPLAYERANSWER lilycove_lady_b6394_clearquizladyplayeranswer NO_APPEND
+    SOURCE lilycove_lady DEFINES B6394_LILYCOVE_LADY_CLEARQUIZLADYPLAYERANSWER
+    SYMBOL_SIZES "ClearQuizLadyPlayerAnswer=36")
 set(B5764_LILYCOVE_LADY_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/lilycove_lady_matching_partial.ld")
 file(WRITE "${B5764_LILYCOVE_LADY_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -27,8 +33,12 @@ file(WRITE "${B5764_LILYCOVE_LADY_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/lilycove_lady.o\"(.text.lilycove_lady_after_getfavorladyrequest)\n"
     "    \"${C_BUILD_DIR}/lilycove_lady_fieldcallback_favorladyenablescriptcontexts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/lilycove_lady.o\"(.text.lilycove_lady_after_fieldcallback_favorladyenablescriptcontexts)\n"
+    "    \"${C_BUILD_DIR}/lilycove_lady_b6394_resetquizladyforrecordmix.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/lilycove_lady.o\"(.text.b6394_after_resetquizladyforrecordmix)\n"
     "    \"${C_BUILD_DIR}/lilycove_lady_b6389_bufferquizprizeitem.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/lilycove_lady.o\"(.text.b6389_after_bufferquizprizeitem)\n"
+    "    \"${C_BUILD_DIR}/lilycove_lady_b6394_clearquizladyplayeranswer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/lilycove_lady.o\"(.text.b6394_after_clearquizladyplayeranswer)\n"
     "    \"${C_BUILD_DIR}/lilycove_lady_b6392_quizladysetwaitingforchallenger.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/lilycove_lady.o\"(.text.b6392_after_quizladysetwaitingforchallenger)\n"
     "    \"${C_BUILD_DIR}/lilycove_lady_fieldcallback_quizladyenablescriptcontexts.o\"(.text)\n"
@@ -49,6 +59,8 @@ add_custom_command(
         "${C_BUILD_DIR}/lilycove_lady_b6389_bufferquizprizeitem.o"
         "${C_BUILD_DIR}/lilycove_lady_b6392_quizladysetwaitingforchallenger.o"
         "${C_BUILD_DIR}/lilycove_lady_b6392_lilycoveladygetcontestladymonspecies.o"
+        "${C_BUILD_DIR}/lilycove_lady_b6394_resetquizladyforrecordmix.o"
+        "${C_BUILD_DIR}/lilycove_lady_b6394_clearquizladyplayeranswer.o"
     DEPENDS "${ASM_BUILD_DIR}/lilycove_lady.o"
         "${C_BUILD_DIR}/lilycove_lady_getlilycoveladyid.o"
         "${C_BUILD_DIR}/lilycove_lady_getfavorladyrequest.o"
@@ -58,4 +70,6 @@ add_custom_command(
         "${C_BUILD_DIR}/lilycove_lady_b6389_bufferquizprizeitem.o"
         "${C_BUILD_DIR}/lilycove_lady_b6392_quizladysetwaitingforchallenger.o"
         "${C_BUILD_DIR}/lilycove_lady_b6392_lilycoveladygetcontestladymonspecies.o"
+        "${C_BUILD_DIR}/lilycove_lady_b6394_resetquizladyforrecordmix.o"
+        "${C_BUILD_DIR}/lilycove_lady_b6394_clearquizladyplayeranswer.o"
     VERBATIM)

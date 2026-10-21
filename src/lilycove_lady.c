@@ -1,3 +1,20 @@
+#if defined(B6394_LILYCOVE_LADY_RESETQUIZLADYFORRECORDMIX) || defined(B6394_LILYCOVE_LADY_CLEARQUIZLADYPLAYERANSWER)
+typedef unsigned char B6394_u8;
+typedef signed char B6394_s8;
+typedef unsigned short B6394_u16;
+typedef signed short B6394_s16;
+typedef unsigned int B6394_u32;
+typedef signed int B6394_s32;
+
+#ifdef B6394_LILYCOVE_LADY_RESETQUIZLADYFORRECORDMIX
+typedef struct {B6394_u8 pre[22];B6394_u16 answer;} B6394_Quiz;extern B6394_u8 *gSaveBlock1Ptr;extern B6394_u8 *sQuizLadyPtr;
+void ResetQuizLadyForRecordMix(void){sQuizLadyPtr=gSaveBlock1Ptr+0x3b58;sQuizLadyPtr[0]=0;sQuizLadyPtr[1]=0;sQuizLadyPtr[42]=0;((B6394_Quiz *)sQuizLadyPtr)->answer=0xffff;}
+#endif
+#ifdef B6394_LILYCOVE_LADY_CLEARQUIZLADYPLAYERANSWER
+typedef struct{B6394_u8 buf[22];B6394_u16 answer;} B6394_Quiz;extern B6394_u8 *gSaveBlock1Ptr;extern B6394_u8 *sQuizLadyPtr;
+void ClearQuizLadyPlayerAnswer(void){sQuizLadyPtr=gSaveBlock1Ptr+0x3b58;((B6394_Quiz *)sQuizLadyPtr)->answer=0xffff;}
+#endif
+#else
 #if defined(B6392_LILYCOVE_LADY_QUIZLADYSETWAITINGFORCHALLENGER) || defined(B6392_LILYCOVE_LADY_LILYCOVELADYGETCONTESTLADYMONSPECIES)
 typedef unsigned char B6392_u8;
 typedef signed char B6392_s8;
@@ -53,3 +70,5 @@ void FieldCallback_QuizLadyEnableScriptContexts(void) { EnableBothScriptContexts
 #endif /* B6389 ROM-exact matching-C slices */
 
 #endif /* B6392 ROM-exact matching-C slices */
+
+#endif /* B6394 ROM-exact matching-C slices */
