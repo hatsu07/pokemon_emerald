@@ -1,3 +1,16 @@
+#if defined(B6371_TV_ALERTTVTHATPLAYERPLAYEDSLOTMACHINE)
+typedef unsigned char B6371_u8;
+typedef signed char B6371_s8;
+typedef unsigned short B6371_u16;
+typedef signed short B6371_s16;
+typedef unsigned int B6371_u32;
+typedef signed int B6371_s32;
+
+#ifdef B6371_TV_ALERTTVTHATPLAYERPLAYEDSLOTMACHINE
+extern B6371_u8 sFindThatGamerWhichGame;extern B6371_u16 sFindThatGamerCoinsSpent;
+void AlertTVThatPlayerPlayedSlotMachine(B6371_u16 coins){sFindThatGamerWhichGame=0;sFindThatGamerCoinsSpent=coins;}
+#endif
+#else
 #if defined(B6366_TV_INTERVIEWBEFORE_DUMMY) || defined(B6366_TV_RESETTVSHOWSTATE)
 typedef unsigned char B6366_u8;
 typedef signed char B6366_s8;
@@ -25,3 +38,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif
 
 #endif /* B6366 ROM-exact matching-C slices */
+
+#endif /* B6371 ROM-exact matching-C slices */

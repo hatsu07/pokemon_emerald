@@ -760,25 +760,9 @@ _08120BC8: .4byte Task_BardSong
 _08120BCC: .4byte gTasks
 	thumb_func_end StartBardSong
 
-	thumb_func_start EnableTextPrinters
-EnableTextPrinters:
-	ldr r1, _08120BD8
-	movs r0, #0
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_08120BD8: .4byte sTextWork6
-	thumb_func_end EnableTextPrinters
+	.section .text.b6371_after_enabletextprinters, "ax", %progbits
 
-	thumb_func_start BardSong_TextSubPrinter
-BardSong_TextSubPrinter:
-	ldr r1, _08120BE4
-	movs r0, #1
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_08120BE4: .4byte sTextWork6
-	thumb_func_end BardSong_TextSubPrinter
+	.section .text.b6371_after_bardsong_textsubprinter, "ax", %progbits
 
 	thumb_func_start ScrSpecial_StorytellerDisplayStory
 ScrSpecial_StorytellerDisplayStory:

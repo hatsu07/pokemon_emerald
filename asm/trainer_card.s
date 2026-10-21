@@ -4568,19 +4568,7 @@ _080C4230: .4byte sTrainerCardData
 _080C4234: .4byte 0x515
 	thumb_func_end BlinkTimeColon
 
-	thumb_func_start GetTrainerCardStars
-GetTrainerCardStars:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080C4248
-	movs r1, #0x64
-	muls r0, r1, r0
-	adds r0, r0, r2
-	ldrb r0, [r0, #1]
-	bx lr
-	.align 2, 0
-_080C4248: .4byte gTrainerCards
-	thumb_func_end GetTrainerCardStars
+	.section .text.b6371_after_gettrainercardstars, "ax", %progbits
 
 	thumb_func_start FlipTrainerCard
 FlipTrainerCard:

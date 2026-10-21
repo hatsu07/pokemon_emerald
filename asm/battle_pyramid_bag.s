@@ -3,16 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start InitBattlePyramidBagCursorPosition
-InitBattlePyramidBagCursorPosition:
-	ldr r1, _081C4700
-	movs r0, #0
-	strh r0, [r1, #6]
-	strh r0, [r1, #8]
-	bx lr
-	.align 2, 0
-_081C4700: .4byte gPyramidBagMenuState
-	thumb_func_end InitBattlePyramidBagCursorPosition
+	.section .text.b6371_after_initbattlepyramidbagcursorposition, "ax", %progbits
 
 	thumb_func_start CB2_PyramidBagMenuFromStartMenu
 CB2_PyramidBagMenuFromStartMenu:

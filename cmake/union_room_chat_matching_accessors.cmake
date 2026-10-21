@@ -22,6 +22,9 @@ add_agbcc_module(B6366_UNION_ROOM_CHAT_PREPARESENDBUFFER_NULL union_room_chat_b6
 add_agbcc_module(B6368_UNION_ROOM_CHAT_SETCHATFUNCTION union_room_chat_b6368_setchatfunction NO_APPEND
     SOURCE union_room_chat DEFINES B6368_UNION_ROOM_CHAT_SETCHATFUNCTION
     SYMBOL_SIZES "SetChatFunction=16")
+add_agbcc_module(B6371_UNION_ROOM_CHAT_GETCURRENTKEYBOARDCOLANDROW union_room_chat_b6371_getcurrentkeyboardcolandrow NO_APPEND
+    SOURCE union_room_chat DEFINES B6371_UNION_ROOM_CHAT_GETCURRENTKEYBOARDCOLANDROW
+    SYMBOL_SIZES "GetCurrentKeyboardColAndRow=20")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -33,6 +36,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6366_after_preparesendbuffer_null)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getcurrentkeyboardpage)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6371_getcurrentkeyboardcolandrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6371_after_getcurrentkeyboardcolandrow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getmessageentrybuffer)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getlastreceivedmessage.o\"(.text)\n"
@@ -61,6 +66,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6363_resetdisplaystatedata.o"
         "${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o"
         "${C_BUILD_DIR}/union_room_chat_b6368_setchatfunction.o"
+        "${C_BUILD_DIR}/union_room_chat_b6371_getcurrentkeyboardcolandrow.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -72,4 +78,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6363_resetdisplaystatedata.o"
         "${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o"
         "${C_BUILD_DIR}/union_room_chat_b6368_setchatfunction.o"
+        "${C_BUILD_DIR}/union_room_chat_b6371_getcurrentkeyboardcolandrow.o"
     VERBATIM)

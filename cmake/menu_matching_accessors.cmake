@@ -25,6 +25,9 @@ add_agbcc_module(B6366_MENU_MENU_GETSTDPAL menu_b6366_menu_getstdpal NO_APPEND
 add_agbcc_module(B6366_MENU_MENU_GETCURSORPOS menu_b6366_menu_getcursorpos NO_APPEND
     SOURCE menu DEFINES B6366_MENU_MENU_GETCURSORPOS
     SYMBOL_SIZES "Menu_GetCursorPos=12")
+add_agbcc_module(B6371_MENU_SCHEDULEBGCOPYTILEMAPTOVRAM menu_b6371_schedulebgcopytilemaptovram NO_APPEND
+    SOURCE menu DEFINES B6371_MENU_SCHEDULEBGCOPYTILEMAPTOVRAM
+    SYMBOL_SIZES "ScheduleBgCopyTilemapToVram=20")
 set(MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/menu_matching_partial.ld")
 file(WRITE "${MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -46,6 +49,8 @@ file(WRITE "${MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.menu_after_getmapnamepopupwindowid)\n"
     "    \"${C_BUILD_DIR}/menu_b6366_menu_getcursorpos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/menu.o\"(.text.b6366_after_menu_getcursorpos)\n"
+    "    \"${C_BUILD_DIR}/menu_b6371_schedulebgcopytilemaptovram.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/menu.o\"(.text.b6371_after_schedulebgcopytilemaptovram)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -61,6 +66,7 @@ add_custom_command(
         "${C_BUILD_DIR}/menu_freealloverworldwindowbuffers.o"
         "${C_BUILD_DIR}/menu_b6366_menu_getstdpal.o"
         "${C_BUILD_DIR}/menu_b6366_menu_getcursorpos.o"
+        "${C_BUILD_DIR}/menu_b6371_schedulebgcopytilemaptovram.o"
     DEPENDS "${ASM_BUILD_DIR}/menu.o"
         "${C_BUILD_DIR}/menu_setstandardwindowborderstyle.o"
         "${C_BUILD_DIR}/menu_getstartmenuwindowid.o"
@@ -71,4 +77,5 @@ add_custom_command(
         "${MENU_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/menu_b6366_menu_getstdpal.o"
         "${C_BUILD_DIR}/menu_b6366_menu_getcursorpos.o"
+        "${C_BUILD_DIR}/menu_b6371_schedulebgcopytilemaptovram.o"
     VERBATIM)

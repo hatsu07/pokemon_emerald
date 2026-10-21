@@ -709,16 +709,7 @@ _081A9182:
 _081A9188: .4byte 0x00007FFF
 	thumb_func_end HidePyramidItem
 
-	thumb_func_start InitPyramidFacilityTrainers
-InitPyramidFacilityTrainers:
-	ldr r1, _081A9194
-	ldr r0, _081A9198
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_081A9194: .4byte gFacilityTrainers
-_081A9198: .4byte gBattleFrontierTrainers
-	thumb_func_end InitPyramidFacilityTrainers
+	.section .text.b6371_after_initpyramidfacilitytrainers, "ax", %progbits
 
 	thumb_func_start ShowPostBattleHintText
 ShowPostBattleHintText:

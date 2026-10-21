@@ -8099,19 +8099,7 @@ _0800F7A2:
 	bx r1
 	thumb_func_end AreAllPlayersFinishedReceiving
 
-	thumb_func_start ResetSendDataManager
-ResetSendDataManager:
-	movs r2, #0
-	movs r1, #0
-	strh r1, [r0]
-	strh r1, [r0, #2]
-	str r1, [r0, #4]
-	str r1, [r0, #8]
-	strb r2, [r0, #0x10]
-	strb r2, [r0, #0x11]
-	strb r2, [r0, #0x12]
-	bx lr
-	thumb_func_end ResetSendDataManager
+	.section .text.b6371_after_resetsenddatamanager, "ax", %progbits
 
 	thumb_func_start Rfu_GetBlockReceivedStatus
 Rfu_GetBlockReceivedStatus:
@@ -10917,16 +10905,7 @@ _08010CE4: .4byte sRfuLinkWork5
 _08010CE8: .4byte sRfuLinkWork8
 	thumb_func_end DisconnectNewChild
 
-	thumb_func_start StartDisconnectNewChild
-StartDisconnectNewChild:
-	ldr r1, _08010CF4
-	ldr r0, _08010CF8
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_08010CF4: .4byte sRfuLinkWork8
-_08010CF8: .4byte DisconnectNewChild
-	thumb_func_end StartDisconnectNewChild
+	.section .text.b6371_after_startdisconnectnewchild, "ax", %progbits
 
 	thumb_func_start LinkManagerCB_Parent
 LinkManagerCB_Parent:
@@ -12000,18 +11979,7 @@ _08011538: .4byte sRfuLinkWork8
 _0801153C: .4byte 0x993
 	thumb_func_end LinkManagerCB_UnionRoom
 
-	thumb_func_start RfuSetNormalDisconnectMode
-RfuSetNormalDisconnectMode:
-	ldr r0, _0801154C
-	ldr r1, _08011550
-	adds r0, r0, r1
-	movs r1, #2
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_0801154C: .4byte sRfuLinkWork8
-_08011550: .4byte 0x0000099C
-	thumb_func_end RfuSetNormalDisconnectMode
+	.section .text.b6371_after_rfusetnormaldisconnectmode, "ax", %progbits
 
 	.section .text.b6366_after_rfusetstatus, "ax", %progbits
 
@@ -13290,14 +13258,4 @@ _08011FA8: .4byte sASCII_8Spaces
 
 	.section .text.link_rfu_after_getrfusendqueuelength, "ax", %progbits
 
-	thumb_func_start GetRfuRecvQueueLength
-GetRfuRecvQueueLength:
-	ldr r0, _08011FCC
-	ldr r1, _08011FD0
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08011FCC: .4byte sRfuLinkWork8
-_08011FD0: .4byte 0x0000069E
-	thumb_func_end GetRfuRecvQueueLength
+	.section .text.b6371_after_getrfurecvqueuelength, "ax", %progbits

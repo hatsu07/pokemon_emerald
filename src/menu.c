@@ -1,3 +1,16 @@
+#if defined(B6371_MENU_SCHEDULEBGCOPYTILEMAPTOVRAM)
+typedef unsigned char B6371_u8;
+typedef signed char B6371_s8;
+typedef unsigned short B6371_u16;
+typedef signed short B6371_s16;
+typedef unsigned int B6371_u32;
+typedef signed int B6371_s32;
+
+#ifdef B6371_MENU_SCHEDULEBGCOPYTILEMAPTOVRAM
+extern B6371_u8 sScheduledBgCopiesToVram[];
+void ScheduleBgCopyTilemapToVram(B6371_u8 bg){sScheduledBgCopiesToVram[(B6371_u8)bg]=1;}
+#endif
+#else
 #if defined(B6366_MENU_MENU_GETSTDPAL) || defined(B6366_MENU_MENU_GETCURSORPOS)
 typedef unsigned char B6366_u8;
 typedef signed char B6366_s8;
@@ -55,3 +68,5 @@ void FreeAllOverworldWindowBuffers(void) { FreeAllWindowBuffers(); }
 #endif
 
 #endif /* B6366 ROM-exact matching-C slices */
+
+#endif /* B6371 ROM-exact matching-C slices */

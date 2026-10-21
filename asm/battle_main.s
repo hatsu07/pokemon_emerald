@@ -3384,16 +3384,7 @@ _080381FC: .4byte gMPlayInfo_SE2
 _08038200: .4byte gMain
 	thumb_func_end CB2_QuitRecordedBattle
 
-	thumb_func_start SpriteCB_UnusedBattleInit
-SpriteCB_UnusedBattleInit:
-	movs r1, #0
-	strh r1, [r0, #0x2e]
-	ldr r1, _08038210
-	str r1, [r0, #0x1c]
-	bx lr
-	.align 2, 0
-_08038210: .4byte SpriteCB_UnusedBattleInit_Main
-	thumb_func_end SpriteCB_UnusedBattleInit
+	.section .text.b6371_after_spritecb_unusedbattleinit, "ax", %progbits
 
 	thumb_func_start SpriteCB_UnusedBattleInit_Main
 SpriteCB_UnusedBattleInit_Main:
@@ -5690,18 +5681,7 @@ _080394F8: .4byte gPaletteFade
 	.section .text.b6074_main_after_2, "ax", %progbits
 	.align 2, 0
 
-	thumb_func_start SpriteCB_InitFlicker
-SpriteCB_InitFlicker:
-	movs r1, #6
-	strh r1, [r0, #0x34]
-	movs r1, #1
-	strh r1, [r0, #0x36]
-	ldr r1, _08039510
-	str r1, [r0, #0x1c]
-	bx lr
-	.align 2, 0
-_08039510: .4byte SpriteCB_Flicker
-	thumb_func_end SpriteCB_InitFlicker
+	.section .text.b6371_after_spritecb_initflicker, "ax", %progbits
 
 	thumb_func_start SpriteCB_Flicker
 SpriteCB_Flicker:

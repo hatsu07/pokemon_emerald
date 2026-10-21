@@ -2094,21 +2094,7 @@ _080075D2:
 	bx r0
 	thumb_func_end AnimCmd_frame
 
-	thumb_func_start AnimCmd_end
-AnimCmd_end:
-	adds r2, r0, #0
-	adds r2, #0x2b
-	ldrb r1, [r2]
-	subs r1, #1
-	strb r1, [r2]
-	adds r0, #0x3f
-	ldrb r1, [r0]
-	movs r2, #0x10
-	orrs r1, r2
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-	thumb_func_end AnimCmd_end
+	.section .text.b6371_after_animcmd_end, "ax", %progbits
 
 	thumb_func_start AnimCmd_jump
 AnimCmd_jump:

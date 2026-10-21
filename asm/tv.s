@@ -3887,18 +3887,7 @@ _080EE988: .4byte gSaveBlock2Ptr
 _080EE98C: .4byte gGameLanguage
 	thumb_func_end AlertTVOfNewCoinTotal
 
-	thumb_func_start AlertTVThatPlayerPlayedSlotMachine
-AlertTVThatPlayerPlayedSlotMachine:
-	ldr r2, _080EE99C
-	movs r1, #0
-	strb r1, [r2]
-	ldr r1, _080EE9A0
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_080EE99C: .4byte sFindThatGamerWhichGame
-_080EE9A0: .4byte sFindThatGamerCoinsSpent
-	thumb_func_end AlertTVThatPlayerPlayedSlotMachine
+	.section .text.b6371_after_alerttvthatplayerplayedslotmachine, "ax", %progbits
 
 	thumb_func_start AlertTVThatPlayerPlayedRoulette
 AlertTVThatPlayerPlayedRoulette:

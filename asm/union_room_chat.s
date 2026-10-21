@@ -2446,18 +2446,7 @@ _0801EEAA:
 
 	.section .text.union_room_chat_after_getcurrentkeyboardpage, "ax", %progbits
 
-	thumb_func_start GetCurrentKeyboardColAndRow
-GetCurrentKeyboardColAndRow:
-	ldr r2, _0801EECC
-	ldr r3, [r2]
-	ldrb r2, [r3, #0x11]
-	strb r2, [r0]
-	ldrb r0, [r3, #0x12]
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0801EECC: .4byte sWork
-	thumb_func_end GetCurrentKeyboardColAndRow
+	.section .text.b6371_after_getcurrentkeyboardcolandrow, "ax", %progbits
 
 
 	.section .text.union_room_chat_after_getmessageentrybuffer, "ax", %progbits

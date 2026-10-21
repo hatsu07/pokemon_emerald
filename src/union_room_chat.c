@@ -1,3 +1,16 @@
+#if defined(B6371_UNION_ROOM_CHAT_GETCURRENTKEYBOARDCOLANDROW)
+typedef unsigned char B6371_u8;
+typedef signed char B6371_s8;
+typedef unsigned short B6371_u16;
+typedef signed short B6371_s16;
+typedef unsigned int B6371_u32;
+typedef signed int B6371_s32;
+
+#ifdef B6371_UNION_ROOM_CHAT_GETCURRENTKEYBOARDCOLANDROW
+extern B6371_u8 *sWork;
+void GetCurrentKeyboardColAndRow(B6371_u8 *col,B6371_u8 *row){B6371_u8 *w=sWork;*col=w[0x11];*row=w[0x12];}
+#endif
+#else
 #if defined(B6368_UNION_ROOM_CHAT_SETCHATFUNCTION)
 typedef unsigned char B6368_u8;
 typedef signed char B6368_s8;
@@ -68,3 +81,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* B6366 ROM-exact matching-C slices */
 
 #endif /* B6368 ROM-exact matching-C slices */
+
+#endif /* B6371 ROM-exact matching-C slices */

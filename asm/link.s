@@ -1962,18 +1962,7 @@ _08009E86:
 _08009EA0: .4byte gLinkPlayers
 	thumb_func_end ResetLinkPlayers
 
-	thumb_func_start ResetBlockSend
-ResetBlockSend:
-	ldr r1, _08009EB4
-	movs r0, #0
-	strb r0, [r1, #8]
-	strh r0, [r1]
-	strh r0, [r1, #2]
-	str r0, [r1, #4]
-	bx lr
-	.align 2, 0
-_08009EB4: .4byte sLinkWork1
-	thumb_func_end ResetBlockSend
+	.section .text.b6371_after_resetblocksend, "ax", %progbits
 
 	thumb_func_start InitBlockSend
 InitBlockSend:
@@ -3139,18 +3128,7 @@ _0800A754: .4byte sLinkWork18
 _0800A758: .4byte CB2_LinkError
 	thumb_func_end CheckLinkPlayersMatchSaved
 
-	thumb_func_start ResetLinkPlayerCount
-ResetLinkPlayerCount:
-	ldr r0, _0800A768
-	movs r1, #0
-	strb r1, [r0]
-	ldr r0, _0800A76C
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_0800A768: .4byte sLinkWork34
-_0800A76C: .4byte sLinkWork36
-	thumb_func_end ResetLinkPlayerCount
+	.section .text.b6371_after_resetlinkplayercount, "ax", %progbits
 
 
 	.section .text.link_after_getlinkplayercount_2, "ax", %progbits

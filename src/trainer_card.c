@@ -1,3 +1,16 @@
+#if defined(B6371_TRAINER_CARD_GETTRAINERCARDSTARS)
+typedef unsigned char B6371_u8;
+typedef signed char B6371_s8;
+typedef unsigned short B6371_u16;
+typedef signed short B6371_s16;
+typedef unsigned int B6371_u32;
+typedef signed int B6371_s32;
+
+#ifdef B6371_TRAINER_CARD_GETTRAINERCARDSTARS
+typedef struct{B6371_u8 unused;B6371_u8 stars;B6371_u8 rest[98];} TrainerCardShort;extern TrainerCardShort gTrainerCards[];
+B6371_u8 GetTrainerCardStars(B6371_u8 id){return gTrainerCards[(B6371_u8)id].stars;}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner trainer_card. */
 #if defined(B5768_TRAINER_CARD_SETTRAINERCARDCB2)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -7,3 +20,5 @@ extern void SetMainCallback2(void (*)(void));
 void SetTrainerCardCb2(void) { SetMainCallback2(CB2_TrainerCard); }
 #endif
 #endif
+
+#endif /* B6371 ROM-exact matching-C slices */

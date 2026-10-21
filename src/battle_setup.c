@@ -1,3 +1,16 @@
+#if defined(B6371_BATTLE_SETUP_TRAINERBATTLELOADARG32)
+typedef unsigned char B6371_u8;
+typedef signed char B6371_s8;
+typedef unsigned short B6371_u16;
+typedef signed short B6371_s16;
+typedef unsigned int B6371_u32;
+typedef signed int B6371_s32;
+
+#ifdef B6371_BATTLE_SETUP_TRAINERBATTLELOADARG32
+
+B6371_u32 TrainerBattleLoadArg32(const void *data){B6371_u8 *p=(B6371_u8 *)data;return (B6371_u32)p[0]|((B6371_u32)p[1]<<8)|((B6371_u32)p[2]<<16)|((B6371_u32)p[3]<<24);}
+#endif
+#else
 #if defined(B6363_BATTLE_SETUP_TRAINERBATTLELOADARG16)
 typedef unsigned char B6363_u8;
 typedef signed char B6363_s8;
@@ -73,3 +86,5 @@ void BattleSetup_StartBattlePikeWildBattle(void) { DoBattlePikeWildBattle(); }
 #endif
 
 #endif /* B6363 ROM-exact matching-C slices */
+
+#endif /* B6371 ROM-exact matching-C slices */

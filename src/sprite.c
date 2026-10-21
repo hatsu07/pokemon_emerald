@@ -1,3 +1,16 @@
+#if defined(B6371_SPRITE_ANIMCMD_END)
+typedef unsigned char B6371_u8;
+typedef signed char B6371_s8;
+typedef unsigned short B6371_u16;
+typedef signed short B6371_s16;
+typedef unsigned int B6371_u32;
+typedef signed int B6371_s32;
+
+#ifdef B6371_SPRITE_ANIMCMD_END
+
+void AnimCmd_end(void *sprite){B6371_u8 *p=(B6371_u8 *)sprite;p[0x2b]--;p[0x3f]|=0x10;}
+#endif
+#else
 #if defined(B6366_SPRITE_SETSPRITEMATRIXANCHOR)
 typedef unsigned char B6366_u8;
 typedef signed char B6366_s8;
@@ -36,3 +49,5 @@ u16 GetSpritePaletteTagByPaletteNum(u8 index) { return sSpriteWork4[index]; }
 #endif /* B6359 ROM-exact matching-C slices */
 
 #endif /* B6366 ROM-exact matching-C slices */
+
+#endif /* B6371 ROM-exact matching-C slices */

@@ -1,3 +1,20 @@
+#if defined(B6371_LINK_RESETBLOCKSEND) || defined(B6371_LINK_RESETLINKPLAYERCOUNT)
+typedef unsigned char B6371_u8;
+typedef signed char B6371_s8;
+typedef unsigned short B6371_u16;
+typedef signed short B6371_s16;
+typedef unsigned int B6371_u32;
+typedef signed int B6371_s32;
+
+#ifdef B6371_LINK_RESETBLOCKSEND
+extern B6371_u8 sLinkWork1[];
+void ResetBlockSend(void){sLinkWork1[8]=0;*(B6371_u16 *)(sLinkWork1)=0;*(B6371_u16 *)(sLinkWork1+2)=0;*(B6371_u32 *)(sLinkWork1+4)=0;}
+#endif
+#ifdef B6371_LINK_RESETLINKPLAYERCOUNT
+extern B6371_u8 sLinkWork34;extern B6371_u8 sLinkWork36;
+void ResetLinkPlayerCount(void){sLinkWork34=0;sLinkWork36=0;}
+#endif
+#else
 #if defined(B6359_LINK_LINKCB_BLOCKSENDEND)
 typedef unsigned char B6359_u8;
 typedef signed char B6359_s8;
@@ -72,3 +89,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif
 
 #endif /* B6359 ROM-exact matching-C slices */
+
+#endif /* B6371 ROM-exact matching-C slices */

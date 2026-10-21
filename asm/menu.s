@@ -5246,18 +5246,7 @@ clear_scheduled_bg_copies_to_vram:
 _08199650: .4byte sScheduledBgCopiesToVram
 	thumb_func_end clear_scheduled_bg_copies_to_vram
 
-	thumb_func_start ScheduleBgCopyTilemapToVram
-ScheduleBgCopyTilemapToVram:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _08199664
-	adds r0, r0, r1
-	movs r1, #1
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_08199664: .4byte sScheduledBgCopiesToVram
-	thumb_func_end ScheduleBgCopyTilemapToVram
+	.section .text.b6371_after_schedulebgcopytilemaptovram, "ax", %progbits
 
 	thumb_func_start do_scheduled_bg_tilemap_copies_to_vram
 do_scheduled_bg_tilemap_copies_to_vram:

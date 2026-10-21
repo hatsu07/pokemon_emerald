@@ -172,18 +172,7 @@ _08166170: .4byte sMenu
 _08166174: .4byte 0x00007C58
 	thumb_func_end VBlankCB_UsePokeblockMenu
 
-	thumb_func_start SetUsePokeblockCallback
-SetUsePokeblockCallback:
-	ldr r1, _08166188
-	ldr r1, [r1]
-	str r0, [r1]
-	adds r1, #0x50
-	movs r0, #0
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_08166188: .4byte sInfo
-	thumb_func_end SetUsePokeblockCallback
+	.section .text.b6371_after_setusepokeblockcallback, "ax", %progbits
 
 	thumb_func_start LoadUsePokeblockMenu
 LoadUsePokeblockMenu:

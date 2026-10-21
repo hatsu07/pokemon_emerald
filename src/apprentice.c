@@ -1,3 +1,20 @@
+#if defined(B6371_APPRENTICE_APPRENTICEGETSHOULDCHECKGONE) || defined(B6371_APPRENTICE_APPRENTICEGETSHOULDLEAVE)
+typedef unsigned char B6371_u8;
+typedef signed char B6371_s8;
+typedef unsigned short B6371_u16;
+typedef signed short B6371_s16;
+typedef unsigned int B6371_u32;
+typedef signed int B6371_s32;
+
+#ifdef B6371_APPRENTICE_APPRENTICEGETSHOULDCHECKGONE
+extern B6371_u16 gSpecialVar_0x8004;
+void ApprenticeGetShouldCheckGone(void){gSpecialVar_0x8004=1;}
+#endif
+#ifdef B6371_APPRENTICE_APPRENTICEGETSHOULDLEAVE
+extern B6371_u16 gSpecialVar_0x8004;
+void ApprenticeGetShouldLeave(void){gSpecialVar_0x8004=1;}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner apprentice. */
 #if defined(B5768_APPRENTICE_ISPLAYERSAPPRENTICEACTIVE) || defined(B5875_APPRENTICE_APPRENTICE_ENABLEBOTHSCRIPTCONTEXTS)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -11,3 +28,5 @@ void Apprentice_EnableBothScriptContexts(void) { EnableBothScriptContexts(); }
 
 #endif
 #endif
+
+#endif /* B6371 ROM-exact matching-C slices */

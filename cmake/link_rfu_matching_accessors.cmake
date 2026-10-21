@@ -52,6 +52,18 @@ add_agbcc_module(B6366_LINK_RFU_RFU_ISPLAYEREXCHANGEACTIVE link_rfu_b6366_rfu_is
 add_agbcc_module(B6368_LINK_RFU_RESETERRORSTATE link_rfu_b6368_reseterrorstate NO_APPEND
     SOURCE link_rfu DEFINES B6368_LINK_RFU_RESETERRORSTATE
     SYMBOL_SIZES "ResetErrorState=16")
+add_agbcc_module(B6371_LINK_RFU_RESETSENDDATAMANAGER link_rfu_b6371_resetsenddatamanager NO_APPEND
+    SOURCE link_rfu DEFINES B6371_LINK_RFU_RESETSENDDATAMANAGER
+    SYMBOL_SIZES "ResetSendDataManager=20")
+add_agbcc_module(B6371_LINK_RFU_STARTDISCONNECTNEWCHILD link_rfu_b6371_startdisconnectnewchild NO_APPEND
+    SOURCE link_rfu DEFINES B6371_LINK_RFU_STARTDISCONNECTNEWCHILD
+    SYMBOL_SIZES "StartDisconnectNewChild=16")
+add_agbcc_module(B6371_LINK_RFU_RFUSETNORMALDISCONNECTMODE link_rfu_b6371_rfusetnormaldisconnectmode NO_APPEND
+    SOURCE link_rfu DEFINES B6371_LINK_RFU_RFUSETNORMALDISCONNECTMODE
+    SYMBOL_SIZES "RfuSetNormalDisconnectMode=20")
+add_agbcc_module(B6371_LINK_RFU_GETRFURECVQUEUELENGTH link_rfu_b6371_getrfurecvqueuelength NO_APPEND
+    SOURCE link_rfu DEFINES B6371_LINK_RFU_GETRFURECVQUEUELENGTH
+    SYMBOL_SIZES "GetRfuRecvQueueLength=20")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -71,12 +83,18 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_gethostrfugamedata)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_set_zero.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_set_zero)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6371_resetsenddatamanager.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_resetsenddatamanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_getlinkplayercount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_getlinkplayercount)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6368_after_reseterrorstate)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6371_startdisconnectnewchild.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_startdisconnectnewchild)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6371_rfusetnormaldisconnectmode.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_rfusetnormaldisconnectmode)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6366_rfusetstatus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfusetstatus)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfugetstatus.o\"(.text)\n"
@@ -93,6 +111,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6363_after_readu16)\n"
     "    \"${C_BUILD_DIR}/link_rfu_getrfusendqueuelength.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_getrfusendqueuelength)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6371_getrfurecvqueuelength.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_getrfurecvqueuelength)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -118,6 +138,10 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6366_rfusetstatus.o"
         "${C_BUILD_DIR}/link_rfu_b6366_rfu_isplayerexchangeactive.o"
         "${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o"
+        "${C_BUILD_DIR}/link_rfu_b6371_resetsenddatamanager.o"
+        "${C_BUILD_DIR}/link_rfu_b6371_startdisconnectnewchild.o"
+        "${C_BUILD_DIR}/link_rfu_b6371_rfusetnormaldisconnectmode.o"
+        "${C_BUILD_DIR}/link_rfu_b6371_getrfurecvqueuelength.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -138,4 +162,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6366_rfusetstatus.o"
         "${C_BUILD_DIR}/link_rfu_b6366_rfu_isplayerexchangeactive.o"
         "${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o"
+        "${C_BUILD_DIR}/link_rfu_b6371_resetsenddatamanager.o"
+        "${C_BUILD_DIR}/link_rfu_b6371_startdisconnectnewchild.o"
+        "${C_BUILD_DIR}/link_rfu_b6371_rfusetnormaldisconnectmode.o"
+        "${C_BUILD_DIR}/link_rfu_b6371_getrfurecvqueuelength.o"
     VERBATIM)

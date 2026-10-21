@@ -3795,25 +3795,9 @@ _081A153C: .4byte gTowerFemaleTrainerGfxIds
 _081A1540: .4byte 0x4010
 	thumb_func_end Script_SetPlayerApprenticeTrainerGfxId
 
-	thumb_func_start ApprenticeGetShouldCheckGone
-ApprenticeGetShouldCheckGone:
-	ldr r1, _081A154C
-	movs r0, #1
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_081A154C: .4byte gSpecialVar_0x8004
-	thumb_func_end ApprenticeGetShouldCheckGone
+	.section .text.b6371_after_apprenticegetshouldcheckgone, "ax", %progbits
 
-	thumb_func_start ApprenticeGetShouldLeave
-ApprenticeGetShouldLeave:
-	ldr r1, _081A1558
-	movs r0, #1
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_081A1558: .4byte gSpecialVar_0x8004
-	thumb_func_end ApprenticeGetShouldLeave
+	.section .text.b6371_after_apprenticegetshouldleave, "ax", %progbits
 
 	thumb_func_start Task_SwitchToFollowupFuncAfterButtonPress
 Task_SwitchToFollowupFuncAfterButtonPress:

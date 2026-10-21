@@ -1252,16 +1252,7 @@ _08136286:
 	bx r0
 	thumb_func_end SwapPokeblockMenuItems
 
-	thumb_func_start ResetPokeblockScrollPositions
-ResetPokeblockScrollPositions:
-	ldr r1, _08136298
-	movs r0, #0
-	strh r0, [r1, #4]
-	strh r0, [r1, #6]
-	bx lr
-	.align 2, 0
-_08136298: .4byte sSavedPokeblockData
-	thumb_func_end ResetPokeblockScrollPositions
+	.section .text.b6371_after_resetpokeblockscrollpositions, "ax", %progbits
 
 	thumb_func_start SetMenuItemsCountAndMaxShowed
 SetMenuItemsCountAndMaxShowed:

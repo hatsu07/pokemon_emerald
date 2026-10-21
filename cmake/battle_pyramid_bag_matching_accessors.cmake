@@ -1,11 +1,16 @@
 # Batch5793 original-position matching C composite for battle_pyramid_bag
 add_agbcc_module(B5793_BATTLE_PYRAMID_BAG_GETMENUACTIONWINDOWID battle_pyramid_bag_getmenuactionwindowid NO_APPEND
     SOURCE battle_pyramid_bag DEFINES B5793_BATTLE_PYRAMID_BAG_GETMENUACTIONWINDOWID)
+add_agbcc_module(B6371_BATTLE_PYRAMID_BAG_INITBATTLEPYRAMIDBAGCURSORPOSITION battle_pyramid_bag_b6371_initbattlepyramidbagcursorposition NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6371_BATTLE_PYRAMID_BAG_INITBATTLEPYRAMIDBAGCURSORPOSITION
+    SYMBOL_SIZES "InitBattlePyramidBagCursorPosition=16")
 set(B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pyramid_bag_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6371_initbattlepyramidbagcursorposition.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6371_after_initbattlepyramidbagcursorposition)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.battle_pyramid_bag_after_getmenuactionwindowid)\n"
     "  }\n"
@@ -16,7 +21,9 @@ add_custom_command(
         -o "${ASM_BUILD_DIR}/battle_pyramid_bag_matching.o"
         "${ASM_BUILD_DIR}/battle_pyramid_bag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6371_initbattlepyramidbagcursorposition.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pyramid_bag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
         "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6371_initbattlepyramidbagcursorposition.o"
     VERBATIM)

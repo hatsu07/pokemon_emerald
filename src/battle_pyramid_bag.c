@@ -1,3 +1,16 @@
+#if defined(B6371_BATTLE_PYRAMID_BAG_INITBATTLEPYRAMIDBAGCURSORPOSITION)
+typedef unsigned char B6371_u8;
+typedef signed char B6371_s8;
+typedef unsigned short B6371_u16;
+typedef signed short B6371_s16;
+typedef unsigned int B6371_u32;
+typedef signed int B6371_s32;
+
+#ifdef B6371_BATTLE_PYRAMID_BAG_INITBATTLEPYRAMIDBAGCURSORPOSITION
+extern B6371_u16 gPyramidBagMenuState[];
+void InitBattlePyramidBagCursorPosition(void){gPyramidBagMenuState[3]=0;gPyramidBagMenuState[4]=0;}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner battle_pyramid_bag. */
 #if defined(B5793_BATTLE_PYRAMID_BAG_GETMENUACTIONWINDOWID)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -6,3 +19,5 @@ extern u8 *gPyramidBagMenu;
 u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x80f; return menu[(u8)index]; }
 #endif
 #endif
+
+#endif /* B6371 ROM-exact matching-C slices */

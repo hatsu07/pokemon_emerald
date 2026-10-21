@@ -17,6 +17,21 @@ add_agbcc_module(B6366_EASY_CHAT_GETNUMCOLUMNS easy_chat_b6366_getnumcolumns NO_
 add_agbcc_module(B6366_EASY_CHAT_GETMAINCURSORCOLUMN easy_chat_b6366_getmaincursorcolumn NO_APPEND
     SOURCE easy_chat DEFINES B6366_EASY_CHAT_GETMAINCURSORCOLUMN
     SYMBOL_SIZES "GetMainCursorColumn=12")
+add_agbcc_module(B6371_EASY_CHAT_GETMAINCURSORROW easy_chat_b6371_getmaincursorrow NO_APPEND
+    SOURCE easy_chat DEFINES B6371_EASY_CHAT_GETMAINCURSORROW
+    SYMBOL_SIZES "GetMainCursorRow=12")
+add_agbcc_module(B6371_EASY_CHAT_GETINALPHABETMODE easy_chat_b6371_getinalphabetmode NO_APPEND
+    SOURCE easy_chat DEFINES B6371_EASY_CHAT_GETINALPHABETMODE
+    SYMBOL_SIZES "GetInAlphabetMode=12")
+add_agbcc_module(B6371_EASY_CHAT_GETKEYBOARDSCROLLOFFSET easy_chat_b6371_getkeyboardscrolloffset NO_APPEND
+    SOURCE easy_chat DEFINES B6371_EASY_CHAT_GETKEYBOARDSCROLLOFFSET
+    SYMBOL_SIZES "GetKeyboardScrollOffset=12")
+add_agbcc_module(B6371_EASY_CHAT_GETWORDSELECTSCROLLOFFSET easy_chat_b6371_getwordselectscrolloffset NO_APPEND
+    SOURCE easy_chat DEFINES B6371_EASY_CHAT_GETWORDSELECTSCROLLOFFSET
+    SYMBOL_SIZES "GetWordSelectScrollOffset=12")
+add_agbcc_module(B6371_EASY_CHAT_GETWORDSELECTLASTROW easy_chat_b6371_getwordselectlastrow NO_APPEND
+    SOURCE easy_chat DEFINES B6371_EASY_CHAT_GETWORDSELECTLASTROW
+    SYMBOL_SIZES "GetWordSelectLastRow=12")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -36,6 +51,16 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6366_after_getnumcolumns)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6366_getmaincursorcolumn.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6366_after_getmaincursorcolumn)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6371_getmaincursorrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getmaincursorrow)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6371_getinalphabetmode.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getinalphabetmode)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6371_getkeyboardscrolloffset.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getkeyboardscrolloffset)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6371_getwordselectscrolloffset.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectscrolloffset)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6371_getwordselectlastrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectlastrow)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -50,6 +75,11 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6366_getnumrows.o"
         "${C_BUILD_DIR}/easy_chat_b6366_getnumcolumns.o"
         "${C_BUILD_DIR}/easy_chat_b6366_getmaincursorcolumn.o"
+        "${C_BUILD_DIR}/easy_chat_b6371_getmaincursorrow.o"
+        "${C_BUILD_DIR}/easy_chat_b6371_getinalphabetmode.o"
+        "${C_BUILD_DIR}/easy_chat_b6371_getkeyboardscrolloffset.o"
+        "${C_BUILD_DIR}/easy_chat_b6371_getwordselectscrolloffset.o"
+        "${C_BUILD_DIR}/easy_chat_b6371_getwordselectlastrow.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -59,4 +89,9 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6366_getnumrows.o"
         "${C_BUILD_DIR}/easy_chat_b6366_getnumcolumns.o"
         "${C_BUILD_DIR}/easy_chat_b6366_getmaincursorcolumn.o"
+        "${C_BUILD_DIR}/easy_chat_b6371_getmaincursorrow.o"
+        "${C_BUILD_DIR}/easy_chat_b6371_getinalphabetmode.o"
+        "${C_BUILD_DIR}/easy_chat_b6371_getkeyboardscrolloffset.o"
+        "${C_BUILD_DIR}/easy_chat_b6371_getwordselectscrolloffset.o"
+        "${C_BUILD_DIR}/easy_chat_b6371_getwordselectlastrow.o"
     VERBATIM)

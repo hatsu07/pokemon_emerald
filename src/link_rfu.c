@@ -1,3 +1,28 @@
+#if defined(B6371_LINK_RFU_RESETSENDDATAMANAGER) || defined(B6371_LINK_RFU_STARTDISCONNECTNEWCHILD) || defined(B6371_LINK_RFU_RFUSETNORMALDISCONNECTMODE) || defined(B6371_LINK_RFU_GETRFURECVQUEUELENGTH)
+typedef unsigned char B6371_u8;
+typedef signed char B6371_s8;
+typedef unsigned short B6371_u16;
+typedef signed short B6371_s16;
+typedef unsigned int B6371_u32;
+typedef signed int B6371_s32;
+
+#ifdef B6371_LINK_RFU_RESETSENDDATAMANAGER
+typedef struct{B6371_u16 a;B6371_u16 b;B6371_u32 c;B6371_u32 d;B6371_u8 pad[4];B6371_u8 e;B6371_u8 f;B6371_u8 g;} SendDataShort;
+void ResetSendDataManager(void *work){SendDataShort *p=(SendDataShort *)work;p->a=0;p->b=0;p->c=0;p->d=0;p->e=0;p->f=0;p->g=0;}
+#endif
+#ifdef B6371_LINK_RFU_STARTDISCONNECTNEWCHILD
+extern void DisconnectNewChild(void);extern void (*sRfuLinkWork8)(void);
+void StartDisconnectNewChild(void){sRfuLinkWork8=DisconnectNewChild;}
+#endif
+#ifdef B6371_LINK_RFU_RFUSETNORMALDISCONNECTMODE
+extern B6371_u8 sRfuLinkWork8[];
+void RfuSetNormalDisconnectMode(void){sRfuLinkWork8[0x99c]=2;}
+#endif
+#ifdef B6371_LINK_RFU_GETRFURECVQUEUELENGTH
+extern B6371_u8 sRfuLinkWork8[];
+B6371_u8 GetRfuRecvQueueLength(void){return sRfuLinkWork8[0x69e];}
+#endif
+#else
 #if defined(B6368_LINK_RFU_RESETERRORSTATE)
 typedef unsigned char B6368_u8;
 typedef signed char B6368_s8;
@@ -126,3 +151,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6366 ROM-exact matching-C slices */
 
 #endif /* B6368 ROM-exact matching-C slices */
+
+#endif /* B6371 ROM-exact matching-C slices */

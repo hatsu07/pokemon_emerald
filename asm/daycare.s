@@ -1642,21 +1642,7 @@ _08070154:
 _08070164: .4byte sHatchedEggFinalMoves
 	thumb_func_end BuildEggMoveset
 
-	thumb_func_start RemoveEggFromDayCare
-RemoveEggFromDayCare:
-	adds r2, r0, #0
-	movs r1, #0x8c
-	lsls r1, r1, #1
-	adds r0, r2, r1
-	movs r1, #0
-	str r1, [r0]
-	movs r3, #0x8e
-	lsls r3, r3, #1
-	adds r0, r2, r3
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-	thumb_func_end RemoveEggFromDayCare
+	.section .text.b6371_after_removeeggfromdaycare, "ax", %progbits
 
 	thumb_func_start RejectEggFromDayCare
 RejectEggFromDayCare:

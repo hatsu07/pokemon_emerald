@@ -1527,21 +1527,7 @@ _080B0B36:
 	.align 2, 0
 	thumb_func_end TryUpdateGymLeaderRematchFromTrainer
 
-	thumb_func_start TrainerBattleLoadArg32
-TrainerBattleLoadArg32:
-	adds r2, r0, #0
-	ldrb r0, [r2]
-	ldrb r1, [r2, #1]
-	lsls r1, r1, #8
-	orrs r0, r1
-	ldrb r1, [r2, #2]
-	lsls r1, r1, #0x10
-	orrs r0, r1
-	ldrb r1, [r2, #3]
-	lsls r1, r1, #0x18
-	orrs r0, r1
-	bx lr
-	thumb_func_end TrainerBattleLoadArg32
+	.section .text.b6371_after_trainerbattleloadarg32, "ax", %progbits
 
 	.section .text.b6363_after_trainerbattleloadarg16, "ax", %progbits
 

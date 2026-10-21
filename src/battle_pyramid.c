@@ -1,3 +1,16 @@
+#if defined(B6371_BATTLE_PYRAMID_INITPYRAMIDFACILITYTRAINERS)
+typedef unsigned char B6371_u8;
+typedef signed char B6371_s8;
+typedef unsigned short B6371_u16;
+typedef signed short B6371_s16;
+typedef unsigned int B6371_u32;
+typedef signed int B6371_s32;
+
+#ifdef B6371_BATTLE_PYRAMID_INITPYRAMIDFACILITYTRAINERS
+extern B6371_u8 gBattleFrontierTrainers[];extern B6371_u8 *gFacilityTrainers;
+void InitPyramidFacilityTrainers(void){gFacilityTrainers=gBattleFrontierTrainers;}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner battle_pyramid. */
 #if defined(B5771_BATTLE_PYRAMID_GETINBATTLEPYRAMID) || defined(B5771_BATTLE_PYRAMID_SETPYRAMIDFLOORPALETTE) || defined(B5785_BATTLE_PYRAMID_GETPYRAMIDRUNMULTIPLIER)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -15,3 +28,5 @@ extern u8 sPyramidFloorTemplates[];
 u8 GetPyramidRunMultiplier(void) { u8 idx=GetPyramidFloorTemplateId(); u8 *base=(u8 *)sPyramidFloorTemplates; return *(base+((u16)idx<<4)+4); }
 #endif
 #endif
+
+#endif /* B6371 ROM-exact matching-C slices */

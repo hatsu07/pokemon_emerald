@@ -1,6 +1,9 @@
 # Batch5768 original-position matching C composite for trainer_card
 add_agbcc_module(B5768_TRAINER_CARD_SETTRAINERCARDCB2 trainer_card_settrainercardcb2 NO_APPEND
     SOURCE trainer_card DEFINES B5768_TRAINER_CARD_SETTRAINERCARDCB2)
+add_agbcc_module(B6371_TRAINER_CARD_GETTRAINERCARDSTARS trainer_card_b6371_gettrainercardstars NO_APPEND
+    SOURCE trainer_card DEFINES B6371_TRAINER_CARD_GETTRAINERCARDSTARS
+    SYMBOL_SIZES "GetTrainerCardStars=20")
 set(B5768_TRAINER_CARD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trainer_card_matching_partial.ld")
 file(WRITE "${B5768_TRAINER_CARD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -8,6 +11,8 @@ file(WRITE "${B5768_TRAINER_CARD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trainer_card.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/trainer_card_settrainercardcb2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trainer_card.o\"(.text.trainer_card_after_settrainercardcb2)\n"
+    "    \"${C_BUILD_DIR}/trainer_card_b6371_gettrainercardstars.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trainer_card.o\"(.text.b6371_after_gettrainercardstars)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -16,7 +21,9 @@ add_custom_command(
         -o "${ASM_BUILD_DIR}/trainer_card_matching.o"
         "${ASM_BUILD_DIR}/trainer_card.o"
         "${C_BUILD_DIR}/trainer_card_settrainercardcb2.o"
+        "${C_BUILD_DIR}/trainer_card_b6371_gettrainercardstars.o"
     DEPENDS "${ASM_BUILD_DIR}/trainer_card.o"
         "${C_BUILD_DIR}/trainer_card_settrainercardcb2.o"
         "${B5768_TRAINER_CARD_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/trainer_card_b6371_gettrainercardstars.o"
     VERBATIM)

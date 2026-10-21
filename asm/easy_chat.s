@@ -3332,15 +3332,7 @@ _0811C288: .4byte sEasyChatScreen
 
 	.section .text.b6366_after_getmaincursorcolumn, "ax", %progbits
 
-	thumb_func_start GetMainCursorRow
-GetMainCursorRow:
-	ldr r0, _0811C2D0
-	ldr r0, [r0]
-	ldrb r0, [r0, #6]
-	bx lr
-	.align 2, 0
-_0811C2D0: .4byte sEasyChatScreen
-	thumb_func_end GetMainCursorRow
+	.section .text.b6371_after_getmaincursorrow, "ax", %progbits
 
 	thumb_func_start GetEasyChatInstructionsText
 GetEasyChatInstructionsText:
@@ -3470,25 +3462,9 @@ GetKeyboardCursorColAndRow:
 _0811C3B0: .4byte sEasyChatScreen
 	thumb_func_end GetKeyboardCursorColAndRow
 
-	thumb_func_start GetInAlphabetMode
-GetInAlphabetMode:
-	ldr r0, _0811C3BC
-	ldr r0, [r0]
-	ldrb r0, [r0, #9]
-	bx lr
-	.align 2, 0
-_0811C3BC: .4byte sEasyChatScreen
-	thumb_func_end GetInAlphabetMode
+	.section .text.b6371_after_getinalphabetmode, "ax", %progbits
 
-	thumb_func_start GetKeyboardScrollOffset
-GetKeyboardScrollOffset:
-	ldr r0, _0811C3C8
-	ldr r0, [r0]
-	ldrb r0, [r0, #0xc]
-	bx lr
-	.align 2, 0
-_0811C3C8: .4byte sEasyChatScreen
-	thumb_func_end GetKeyboardScrollOffset
+	.section .text.b6371_after_getkeyboardscrolloffset, "ax", %progbits
 
 	thumb_func_start GetWordSelectColAndRow
 GetWordSelectColAndRow:
@@ -3503,25 +3479,9 @@ GetWordSelectColAndRow:
 _0811C3DC: .4byte sEasyChatScreen
 	thumb_func_end GetWordSelectColAndRow
 
-	thumb_func_start GetWordSelectScrollOffset
-GetWordSelectScrollOffset:
-	ldr r0, _0811C3E8
-	ldr r0, [r0]
-	ldrb r0, [r0, #0xe]
-	bx lr
-	.align 2, 0
-_0811C3E8: .4byte sEasyChatScreen
-	thumb_func_end GetWordSelectScrollOffset
+	.section .text.b6371_after_getwordselectscrolloffset, "ax", %progbits
 
-	thumb_func_start GetWordSelectLastRow
-GetWordSelectLastRow:
-	ldr r0, _0811C3F4
-	ldr r0, [r0]
-	ldrb r0, [r0, #0xf]
-	bx lr
-	.align 2, 0
-_0811C3F4: .4byte sEasyChatScreen
-	thumb_func_end GetWordSelectLastRow
+	.section .text.b6371_after_getwordselectlastrow, "ax", %progbits
 
 	thumb_func_start UnusedDummy
 UnusedDummy:
