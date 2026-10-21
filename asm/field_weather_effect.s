@@ -1351,59 +1351,7 @@ _080ACA58: .4byte 0x000006E4
 _080ACA5C: .4byte 0x000006E5
 	thumb_func_end UpdateVisibleSnowflakeSprites
 
-	thumb_func_start CreateSnowflakeSprite
-CreateSnowflakeSprite:
-	push {r4, r5, r6, lr}
-	ldr r0, _080ACAB4
-	movs r1, #0
-	movs r2, #0
-	movs r3, #0x4e
-	bl CreateSpriteAtEnd
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0x40
-	beq _080ACAC4
-	ldr r0, _080ACAB8
-	lsls r4, r1, #4
-	adds r4, r4, r1
-	lsls r4, r4, #2
-	adds r4, r4, r0
-	ldr r0, _080ACABC
-	ldr r5, [r0]
-	ldr r0, _080ACAC0
-	adds r6, r5, r0
-	ldrb r0, [r6]
-	strh r0, [r4, #0x36]
-	adds r0, r4, #0
-	bl InitSnowflakeSpriteMovement
-	adds r2, r4, #0
-	adds r2, #0x3e
-	ldrb r0, [r2]
-	movs r1, #2
-	orrs r0, r1
-	strb r0, [r2]
-	ldrb r0, [r6]
-	adds r1, r0, #1
-	strb r1, [r6]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x16
-	adds r5, #0x60
-	adds r5, r5, r0
-	str r4, [r5]
-	movs r0, #1
-	b _080ACAC6
-	.align 2, 0
-_080ACAB4: .4byte sFieldWeatherSnowflakeSpriteTemplate
-_080ACAB8: .4byte gSprites
-_080ACABC: .4byte gWeatherPtr
-_080ACAC0: .4byte 0x000006E4
-_080ACAC4:
-	movs r0, #0
-_080ACAC6:
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	thumb_func_end CreateSnowflakeSprite
+	.section .text.b6346_after_createsnowflakesprite, "ax", %progbits
 
 	.section .text.b6337_after_destroysnowflakesprite, "ax", %progbits
 
