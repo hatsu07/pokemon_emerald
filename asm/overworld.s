@@ -3789,34 +3789,7 @@ _08086F92:
 
 	.section .text.b6300_after_issendingkeysovercable, "ax", %progbits
 
-	thumb_func_start GetLinkSendQueueLength
-GetLinkSendQueueLength:
-	push {lr}
-	ldr r0, _08087008
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _08087014
-	ldr r0, _0808700C
-	ldr r1, _08087010
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	b _0808701C
-	.align 2, 0
-_08087008: .4byte gWirelessCommType
-_0808700C: .4byte sLinkWork44
-_08087010: .4byte 0x339
-_08087014:
-	ldr r0, _08087020
-	ldr r1, _08087024
-	adds r0, r0, r1
-	ldrb r0, [r0]
-_0808701C:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08087020: .4byte sRfuLinkWork8
-_08087024: .4byte 0x000008D2
-	thumb_func_end GetLinkSendQueueLength
+	.section .text.b6342_after_getlinksendqueuelength, "ax", %progbits
 
 	.section .text.overworld_after_zerolinkplayereventobject, "ax", %progbits
 

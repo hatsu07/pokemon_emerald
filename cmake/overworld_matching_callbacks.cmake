@@ -500,6 +500,9 @@ add_agbcc_module(B6332_OVERWORLD_DESTROYLINKPLAYEROBJECT overworld_b6332_destroy
 add_agbcc_module(B6335_OVERWORLD_SETPLAYERFACINGDIRECTION overworld_b6335_setplayerfacingdirection NO_APPEND
     SOURCE overworld DEFINES B6335_OVERWORLD_SETPLAYERFACINGDIRECTION
     SYMBOL_SIZES "SetPlayerFacingDirection=108")
+add_agbcc_module(B6342_OVERWORLD_GETLINKSENDQUEUELENGTH overworld_b6342_getlinksendqueuelength NO_APPEND
+    SOURCE overworld DEFINES B6342_OVERWORLD_GETLINKSENDQUEUELENGTH
+    SYMBOL_SIZES "GetLinkSendQueueLength=52")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -777,6 +780,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6312_after_overworld_sendkeystolinkisrunning)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_issendingkeysovercable.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_issendingkeysovercable)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6342_getlinksendqueuelength.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6342_after_getlinksendqueuelength)\n"
     "    \"${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zerolinkplayereventobject)\n"
     "    \"${C_BUILD_DIR}/overworld_clearlinkplayereventobjects.o\"(.text)\n"
@@ -980,6 +985,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6321_loadeventobjtemplatesfromheader.o"
         "${C_BUILD_DIR}/overworld_b6332_destroylinkplayerobject.o"
         "${C_BUILD_DIR}/overworld_b6335_setplayerfacingdirection.o"
+        "${C_BUILD_DIR}/overworld_b6342_getlinksendqueuelength.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -1138,4 +1144,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6321_loadeventobjtemplatesfromheader.o"
         "${C_BUILD_DIR}/overworld_b6332_destroylinkplayerobject.o"
         "${C_BUILD_DIR}/overworld_b6335_setplayerfacingdirection.o"
+        "${C_BUILD_DIR}/overworld_b6342_getlinksendqueuelength.o"
     VERBATIM)

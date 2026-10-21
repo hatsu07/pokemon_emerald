@@ -1,3 +1,16 @@
+#if defined(B6342_OVERWORLD_GETLINKSENDQUEUELENGTH)
+typedef unsigned char B6342_u8;
+typedef signed char B6342_s8;
+typedef unsigned short B6342_u16;
+typedef signed short B6342_s16;
+typedef unsigned int B6342_u32;
+typedef signed int B6342_s32;
+
+#ifdef B6342_OVERWORLD_GETLINKSENDQUEUELENGTH
+extern B6342_u8 gWirelessCommType;extern B6342_u8 sLinkWork44[];extern B6342_u8 sRfuLinkWork8[];
+B6342_u32 GetLinkSendQueueLength(void){B6342_u32 result;if(gWirelessCommType==0){B6342_u8 *ptr=sLinkWork44;B6342_u32 off=0x339;result=ptr[off];}else{volatile B6342_u8 *ptr=sRfuLinkWork8;B6342_u32 off=0x8d2;result=ptr[off];}return result;}
+#endif
+#else
 #if defined(B6335_OVERWORLD_SETPLAYERFACINGDIRECTION)
 typedef unsigned char B6335_u8;
 typedef signed char B6335_s8;
@@ -1081,3 +1094,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6332 ROM-exact matching-C slices */
 
 #endif /* B6335 ROM-exact matching-C slices */
+
+#endif /* B6342 ROM-exact matching-C slices */
