@@ -4432,56 +4432,7 @@ _080AE4C4: .4byte gWeatherPtr
 _080AE4C8: .4byte 0x0000072C
 	thumb_func_end CreateBubbleSprite
 
-	thumb_func_start DestroyBubbleSprites
-DestroyBubbleSprites:
-	push {r4, r5, lr}
-	ldr r0, _080AE51C
-	ldr r0, [r0]
-	ldr r1, _080AE520
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	cmp r0, #0
-	beq _080AE516
-	movs r4, #0
-	ldr r5, _080AE524
-_080AE4E0:
-	lsls r0, r4, #4
-	adds r0, r0, r4
-	lsls r2, r0, #2
-	adds r0, r5, #0
-	adds r0, #0x14
-	adds r0, r2, r0
-	ldr r1, [r0]
-	ldr r0, _080AE528
-	cmp r1, r0
-	bne _080AE4FA
-	adds r0, r2, r5
-	bl DestroySprite
-_080AE4FA:
-	adds r0, r4, #1
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	cmp r4, #0x3f
-	bls _080AE4E0
-	ldr r0, _080AE52C
-	bl FreeSpriteTilesByTag
-	ldr r0, _080AE51C
-	ldr r0, [r0]
-	ldr r1, _080AE520
-	adds r0, r0, r1
-	movs r1, #0
-	strh r1, [r0]
-_080AE516:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AE51C: .4byte gWeatherPtr
-_080AE520: .4byte 0x0000072C
-_080AE524: .4byte gSprites
-_080AE528: .4byte sFieldWeatherBubbleSpriteTemplate
-_080AE52C: .4byte 0x1205
-	thumb_func_end DestroyBubbleSprites
+	.section .text.b6327_after_destroybubblesprites, "ax", %progbits
 
 	.section .text.b6323_after_updatebubblesprite, "ax", %progbits
 

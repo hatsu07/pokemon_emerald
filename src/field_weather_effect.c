@@ -1,3 +1,16 @@
+#if defined(B6327_FIELD_WEATHER_EFFECT_DESTROYBUBBLESPRITES)
+typedef unsigned char B6327_u8;
+typedef signed char B6327_s8;
+typedef unsigned short B6327_u16;
+typedef signed short B6327_s16;
+typedef unsigned int B6327_u32;
+typedef signed int B6327_s32;
+
+#ifdef B6327_FIELD_WEATHER_EFFECT_DESTROYBUBBLESPRITES
+extern B6327_u8 *gWeatherPtr;extern B6327_u8 gSprites[][68];extern B6327_u8 sFieldWeatherBubbleSpriteTemplate[];extern void DestroySprite(void *);extern void FreeSpriteTilesByTag(B6327_u16);
+void DestroyBubbleSprites(void){if(*(B6327_u16 *)(gWeatherPtr+0x72c)){B6327_u16 i=0;B6327_u8 *all=(B6327_u8 *)gSprites;do{B6327_u32 off=((i<<4)+i)<<2;B6327_u32 base=(B6327_u32)(all+20);B6327_u8 *field=(B6327_u8 *)(off+base);if(*(void **)field==sFieldWeatherBubbleSpriteTemplate)DestroySprite((void *)(off+(B6327_u32)all));i=(B6327_u16)(i+1);}while(i<=63);FreeSpriteTilesByTag(0x1205);*(B6327_u16 *)(gWeatherPtr+0x72c)=0;}}
+#endif
+#else
 #if defined(B6323_FIELD_WEATHER_EFFECT_UPDATEBUBBLESPRITE)
 typedef unsigned char B6323_u8;
 typedef signed char B6323_s8;
@@ -369,3 +382,5 @@ __asm__(".size Bubbles_InitAll, 48");
 #endif /* B6321 ROM-exact matching-C slices */
 
 #endif /* B6323 ROM-exact matching-C slices */
+
+#endif /* B6327 ROM-exact matching-C slices */
