@@ -38,6 +38,9 @@ add_agbcc_module(B6389_NAMING_SCREEN_PAGESWAPANIMSTATE_INIT naming_screen_b6389_
 add_agbcc_module(B6389_NAMING_SCREEN_GETCURSORPOS naming_screen_b6389_getcursorpos NO_APPEND
     SOURCE naming_screen DEFINES B6389_NAMING_SCREEN_GETCURSORPOS
     SYMBOL_SIZES "GetCursorPos=44")
+add_agbcc_module(B6392_NAMING_SCREEN_STARTPAGESWAPBUTTONANIM naming_screen_b6392_startpageswapbuttonanim NO_APPEND
+    SOURCE naming_screen DEFINES B6392_NAMING_SCREEN_STARTPAGESWAPBUTTONANIM
+    SYMBOL_SIZES "StartPageSwapButtonAnim=52")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -51,6 +54,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6386_after_startbuttonflash)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6389_getcursorpos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6389_after_getcursorpos)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6392_startpageswapbuttonanim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6392_after_startpageswapbuttonanim)\n"
     "    \"${C_BUILD_DIR}/naming_screen_pageswapspriteidle_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_pageswapspriteidle)\n"
     "    \"${C_BUILD_DIR}/naming_screen_taskdummy2_b6100.o\"(.text)\n"
@@ -77,6 +82,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6386_startbuttonflash.o"
         "${C_BUILD_DIR}/naming_screen_b6389_pageswapanimstate_init.o"
         "${C_BUILD_DIR}/naming_screen_b6389_getcursorpos.o"
+        "${C_BUILD_DIR}/naming_screen_b6392_startpageswapbuttonanim.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -88,4 +94,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6386_startbuttonflash.o"
         "${C_BUILD_DIR}/naming_screen_b6389_pageswapanimstate_init.o"
         "${C_BUILD_DIR}/naming_screen_b6389_getcursorpos.o"
+        "${C_BUILD_DIR}/naming_screen_b6392_startpageswapbuttonanim.o"
     VERBATIM)

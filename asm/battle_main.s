@@ -14044,44 +14044,7 @@ _0803D8BC: .4byte sRuntimeWork2
 _0803D8C0: .4byte HandleEndTurn_FinishBattle
 	thumb_func_end HandleEndTurn_RanFromBattle
 
-	thumb_func_start HandleEndTurn_MonFled
-HandleEndTurn_MonFled:
-	ldr r1, _0803D8F8
-	movs r0, #0
-	strb r0, [r1]
-	ldr r1, _0803D8FC
-	movs r0, #0xfd
-	strb r0, [r1]
-	movs r0, #7
-	strb r0, [r1, #1]
-	ldr r2, _0803D900
-	ldrb r0, [r2]
-	strb r0, [r1, #2]
-	ldr r3, _0803D904
-	ldrb r0, [r2]
-	lsls r0, r0, #1
-	adds r0, r0, r3
-	ldrh r0, [r0]
-	strb r0, [r1, #3]
-	movs r0, #0xff
-	strb r0, [r1, #4]
-	ldr r1, _0803D908
-	ldr r0, _0803D90C
-	str r0, [r1]
-	ldr r1, _0803D910
-	ldr r0, _0803D914
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_0803D8F8: .4byte gCurrentActionFuncId
-_0803D8FC: .4byte gBattleTextBuff1
-_0803D900: .4byte gBattlerAttacker
-_0803D904: .4byte gBattlerPartyIndexes
-_0803D908: .4byte gBattlescriptCurrInstr
-_0803D90C: .4byte BattleScript_WildMonFled
-_0803D910: .4byte sRuntimeWork2
-_0803D914: .4byte HandleEndTurn_FinishBattle
-	thumb_func_end HandleEndTurn_MonFled
+	.section .text.b6392_after_handleendturn_monfled, "ax", %progbits
 
 	thumb_func_start HandleEndTurn_FinishBattle
 HandleEndTurn_FinishBattle:
@@ -16337,80 +16300,9 @@ _0803EBE0: .4byte gBattlersCount
 _0803EBE4: .4byte gBattleOutcome
 	thumb_func_end HandleAction_Run
 
-	thumb_func_start HandleAction_WatchesCarefully
-HandleAction_WatchesCarefully:
-	ldr r2, _0803EC10
-	ldr r1, _0803EC14
-	ldr r0, _0803EC18
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	strb r0, [r2]
-	ldr r0, _0803EC1C
-	movs r1, #0
-	strh r1, [r0]
-	ldr r0, _0803EC20
-	strh r1, [r0]
-	ldr r1, _0803EC24
-	ldr r0, _0803EC28
-	ldr r0, [r0]
-	str r0, [r1]
-	ldr r1, _0803EC2C
-	movs r0, #0xa
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0803EC10: .4byte gBattlerAttacker
-_0803EC14: .4byte gBattlerByTurnOrder
-_0803EC18: .4byte gCurrentTurnActionNumber
-_0803EC1C: .4byte gBattle_BG0_X
-_0803EC20: .4byte gBattle_BG0_Y
-_0803EC24: .4byte gBattlescriptCurrInstr
-_0803EC28: .4byte gBattlescriptsForSafariActions
-_0803EC2C: .4byte gCurrentActionFuncId
-	thumb_func_end HandleAction_WatchesCarefully
+	.section .text.b6392_after_handleaction_watchescarefully, "ax", %progbits
 
-	thumb_func_start HandleAction_SafariZoneBallThrow
-HandleAction_SafariZoneBallThrow:
-	ldr r2, _0803EC68
-	ldr r1, _0803EC6C
-	ldr r0, _0803EC70
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	strb r0, [r2]
-	ldr r0, _0803EC74
-	movs r1, #0
-	strh r1, [r0]
-	ldr r0, _0803EC78
-	strh r1, [r0]
-	ldr r1, _0803EC7C
-	ldrb r0, [r1]
-	subs r0, #1
-	strb r0, [r1]
-	ldr r1, _0803EC80
-	movs r0, #5
-	strh r0, [r1]
-	ldr r1, _0803EC84
-	ldr r0, _0803EC88
-	ldr r0, [r0, #0x14]
-	str r0, [r1]
-	ldr r1, _0803EC8C
-	movs r0, #0xa
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0803EC68: .4byte gBattlerAttacker
-_0803EC6C: .4byte gBattlerByTurnOrder
-_0803EC70: .4byte gCurrentTurnActionNumber
-_0803EC74: .4byte gBattle_BG0_X
-_0803EC78: .4byte gBattle_BG0_Y
-_0803EC7C: .4byte gNumSafariBalls
-_0803EC80: .4byte gLastUsedItem
-_0803EC84: .4byte gBattlescriptCurrInstr
-_0803EC88: .4byte gBattlescriptsForBallThrow
-_0803EC8C: .4byte gCurrentActionFuncId
-	thumb_func_end HandleAction_SafariZoneBallThrow
+	.section .text.b6392_after_handleaction_safarizoneballthrow, "ax", %progbits
 
 	thumb_func_start HandleAction_ThrowPokeblock
 HandleAction_ThrowPokeblock:
@@ -16641,58 +16533,7 @@ _0803EE64: .4byte gBattlersCount
 _0803EE68: .4byte gBattleOutcome
 	thumb_func_end HandleAction_SafariZoneRun
 
-	thumb_func_start HandleAction_WallyBallThrow
-HandleAction_WallyBallThrow:
-	ldr r3, _0803EEB8
-	ldr r1, _0803EEBC
-	ldr r0, _0803EEC0
-	ldrb r0, [r0]
-	adds r0, r0, r1
-	ldrb r2, [r0]
-	strb r2, [r3]
-	ldr r0, _0803EEC4
-	movs r1, #0
-	strh r1, [r0]
-	ldr r0, _0803EEC8
-	strh r1, [r0]
-	ldr r1, _0803EECC
-	movs r0, #0xfd
-	strb r0, [r1]
-	movs r0, #7
-	strb r0, [r1, #1]
-	strb r2, [r1, #2]
-	ldr r2, _0803EED0
-	ldrb r0, [r3]
-	lsls r0, r0, #1
-	adds r0, r0, r2
-	ldrh r0, [r0]
-	strb r0, [r1, #3]
-	movs r0, #0xff
-	strb r0, [r1, #4]
-	ldr r1, _0803EED4
-	ldr r0, _0803EED8
-	ldr r0, [r0, #0xc]
-	str r0, [r1]
-	ldr r1, _0803EEDC
-	movs r0, #0xa
-	strb r0, [r1]
-	ldr r1, _0803EEE0
-	movs r0, #0xc
-	strb r0, [r1, #1]
-	bx lr
-	.align 2, 0
-_0803EEB8: .4byte gBattlerAttacker
-_0803EEBC: .4byte gBattlerByTurnOrder
-_0803EEC0: .4byte gCurrentTurnActionNumber
-_0803EEC4: .4byte gBattle_BG0_X
-_0803EEC8: .4byte gBattle_BG0_Y
-_0803EECC: .4byte gBattleTextBuff1
-_0803EED0: .4byte gBattlerPartyIndexes
-_0803EED4: .4byte gBattlescriptCurrInstr
-_0803EED8: .4byte gBattlescriptsForSafariActions
-_0803EEDC: .4byte gCurrentActionFuncId
-_0803EEE0: .4byte gActionsByTurnOrder
-	thumb_func_end HandleAction_WallyBallThrow
+	.section .text.b6392_after_handleaction_wallyballthrow, "ax", %progbits
 
 	thumb_func_start HandleAction_TryFinish
 HandleAction_TryFinish:
@@ -16717,31 +16558,7 @@ _0803EF04: .4byte gBattleStruct
 _0803EF08: .4byte gCurrentActionFuncId
 	thumb_func_end HandleAction_TryFinish
 
-	thumb_func_start HandleAction_NothingIsFainted
-HandleAction_NothingIsFainted:
-	ldr r1, _0803EF2C
-	ldrb r0, [r1]
-	adds r0, #1
-	strb r0, [r1]
-	ldr r3, _0803EF30
-	ldr r2, _0803EF34
-	ldrb r0, [r1]
-	adds r0, r0, r2
-	ldrb r0, [r0]
-	strb r0, [r3]
-	ldr r2, _0803EF38
-	ldr r0, [r2]
-	ldr r1, _0803EF3C
-	ands r0, r1
-	str r0, [r2]
-	bx lr
-	.align 2, 0
-_0803EF2C: .4byte gCurrentTurnActionNumber
-_0803EF30: .4byte gCurrentActionFuncId
-_0803EF34: .4byte gActionsByTurnOrder
-_0803EF38: .4byte gHitMarker
-_0803EF3C: .4byte 0xF1E892AF
-	thumb_func_end HandleAction_NothingIsFainted
+	.section .text.b6392_after_handleaction_nothingisfainted, "ax", %progbits
 
 	thumb_func_start HandleAction_ActionFinished
 HandleAction_ActionFinished:

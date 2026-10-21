@@ -1394,25 +1394,7 @@ _0818E164: .4byte gSaveBlock2Ptr
 _0818E168: .4byte gGameLanguage
 	thumb_func_end QuizLadyRecordCustomQuizData
 
-	thumb_func_start QuizLadySetWaitingForChallenger
-QuizLadySetWaitingForChallenger:
-	ldr r2, _0818E184
-	ldr r0, _0818E188
-	ldr r0, [r0]
-	ldr r3, _0818E18C
-	adds r1, r0, r3
-	str r1, [r2]
-	ldr r1, _0818E190
-	adds r0, r0, r1
-	movs r1, #1
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_0818E184: .4byte sQuizLadyPtr
-_0818E188: .4byte gSaveBlock1Ptr
-_0818E18C: .4byte 0x00003B58
-_0818E190: .4byte 0x00003B82
-	thumb_func_end QuizLadySetWaitingForChallenger
+	.section .text.b6392_after_quizladysetwaitingforchallenger, "ax", %progbits
 
 	thumb_func_start BufferQuizCorrectAnswer
 BufferQuizCorrectAnswer:
@@ -1966,29 +1948,7 @@ _0818E5B4: .4byte gSaveBlock1Ptr
 _0818E5B8: .4byte 0x00003B58
 	thumb_func_end LilycoveLadySetContestLadyGivenPokeblock
 
-	thumb_func_start LilycoveLadyGetContestLadyMonSpecies
-LilycoveLadyGetContestLadyMonSpecies:
-	ldr r1, _0818E5D8
-	ldr r0, _0818E5DC
-	ldr r0, [r0]
-	ldr r2, _0818E5E0
-	adds r0, r0, r2
-	str r0, [r1]
-	ldr r2, _0818E5E4
-	ldr r1, _0818E5E8
-	ldrb r0, [r0, #0xd]
-	lsls r0, r0, #1
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	strh r0, [r2]
-	bx lr
-	.align 2, 0
-_0818E5D8: .4byte sContestLadyPtr
-_0818E5DC: .4byte gSaveBlock1Ptr
-_0818E5E0: .4byte 0x00003B58
-_0818E5E4: .4byte gSpecialVar_0x8005
-_0818E5E8: .4byte gContestLadyMonSpecies
-	thumb_func_end LilycoveLadyGetContestLadyMonSpecies
+	.section .text.b6392_after_lilycoveladygetcontestladymonspecies, "ax", %progbits
 
 	thumb_func_start LilycoveLadyGetContestLadyCategory
 LilycoveLadyGetContestLadyCategory:

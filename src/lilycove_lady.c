@@ -1,3 +1,20 @@
+#if defined(B6392_LILYCOVE_LADY_QUIZLADYSETWAITINGFORCHALLENGER) || defined(B6392_LILYCOVE_LADY_LILYCOVELADYGETCONTESTLADYMONSPECIES)
+typedef unsigned char B6392_u8;
+typedef signed char B6392_s8;
+typedef unsigned short B6392_u16;
+typedef signed short B6392_s16;
+typedef unsigned int B6392_u32;
+typedef signed int B6392_s32;
+
+#ifdef B6392_LILYCOVE_LADY_QUIZLADYSETWAITINGFORCHALLENGER
+extern B6392_u8 *gSaveBlock1Ptr;extern B6392_u8 *sQuizLadyPtr;
+void QuizLadySetWaitingForChallenger(void){sQuizLadyPtr=gSaveBlock1Ptr+0x3b58;gSaveBlock1Ptr[0x3b82]=1;}
+#endif
+#ifdef B6392_LILYCOVE_LADY_LILYCOVELADYGETCONTESTLADYMONSPECIES
+extern B6392_u8 *gSaveBlock1Ptr;extern B6392_u8 *sContestLadyPtr;extern B6392_u16 gSpecialVar_0x8005;extern B6392_u16 gContestLadyMonSpecies[];
+void LilycoveLadyGetContestLadyMonSpecies(void){sContestLadyPtr=gSaveBlock1Ptr+0x3b58;gSpecialVar_0x8005=gContestLadyMonSpecies[sContestLadyPtr[13]];}
+#endif
+#else
 #if defined(B6389_LILYCOVE_LADY_BUFFERQUIZPRIZEITEM)
 typedef unsigned char B6389_u8;
 typedef signed char B6389_s8;
@@ -34,3 +51,5 @@ void FieldCallback_QuizLadyEnableScriptContexts(void) { EnableBothScriptContexts
 #endif
 
 #endif /* B6389 ROM-exact matching-C slices */
+
+#endif /* B6392 ROM-exact matching-C slices */

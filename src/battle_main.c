@@ -1,3 +1,32 @@
+#if defined(B6392_BATTLE_MAIN_HANDLEENDTURN_MONFLED) || defined(B6392_BATTLE_MAIN_HANDLEACTION_WATCHESCAREFULLY) || defined(B6392_BATTLE_MAIN_HANDLEACTION_SAFARIZONEBALLTHROW) || defined(B6392_BATTLE_MAIN_HANDLEACTION_WALLYBALLTHROW) || defined(B6392_BATTLE_MAIN_HANDLEACTION_NOTHINGISFAINTED)
+typedef unsigned char B6392_u8;
+typedef signed char B6392_s8;
+typedef unsigned short B6392_u16;
+typedef signed short B6392_s16;
+typedef unsigned int B6392_u32;
+typedef signed int B6392_s32;
+
+#ifdef B6392_BATTLE_MAIN_HANDLEENDTURN_MONFLED
+extern B6392_u8 gCurrentActionFuncId;extern B6392_u8 gBattleTextBuff1[];extern B6392_u8 gBattlerAttacker;extern B6392_u16 gBattlerPartyIndexes[];extern B6392_u8 *gBattlescriptCurrInstr;extern B6392_u8 BattleScript_WildMonFled[];extern void (*sRuntimeWork2)(void);extern void HandleEndTurn_FinishBattle(void);
+void HandleEndTurn_MonFled(void){gCurrentActionFuncId=0;gBattleTextBuff1[0]=0xfd;gBattleTextBuff1[1]=7;gBattleTextBuff1[2]=gBattlerAttacker;gBattleTextBuff1[3]=gBattlerPartyIndexes[gBattlerAttacker];gBattleTextBuff1[4]=0xff;gBattlescriptCurrInstr=BattleScript_WildMonFled;sRuntimeWork2=HandleEndTurn_FinishBattle;}
+#endif
+#ifdef B6392_BATTLE_MAIN_HANDLEACTION_WATCHESCAREFULLY
+extern B6392_u8 gBattlerAttacker;extern B6392_u8 gBattlerByTurnOrder[];extern B6392_u8 gCurrentTurnActionNumber;extern B6392_u16 gBattle_BG0_X;extern B6392_u16 gBattle_BG0_Y;extern B6392_u8 gCurrentActionFuncId;extern B6392_u8 *gBattlescriptCurrInstr;extern B6392_u8 *gBattlescriptsForSafariActions[];
+void HandleAction_WatchesCarefully(void){gBattlerAttacker=gBattlerByTurnOrder[gCurrentTurnActionNumber];gBattle_BG0_X=0;gBattle_BG0_Y=0;gBattlescriptCurrInstr=gBattlescriptsForSafariActions[0];gCurrentActionFuncId=10;}
+#endif
+#ifdef B6392_BATTLE_MAIN_HANDLEACTION_SAFARIZONEBALLTHROW
+extern B6392_u8 gBattlerAttacker;extern B6392_u8 gBattlerByTurnOrder[];extern B6392_u8 gCurrentTurnActionNumber;extern B6392_u16 gBattle_BG0_X;extern B6392_u16 gBattle_BG0_Y;extern B6392_u8 gCurrentActionFuncId;extern B6392_u8 *gBattlescriptCurrInstr;extern B6392_u8 gNumSafariBalls;extern B6392_u16 gLastUsedItem;extern B6392_u8 *gBattlescriptsForBallThrow[];
+void HandleAction_SafariZoneBallThrow(void){gBattlerAttacker=gBattlerByTurnOrder[gCurrentTurnActionNumber];gBattle_BG0_X=0;gBattle_BG0_Y=0;gNumSafariBalls--;gLastUsedItem=5;gBattlescriptCurrInstr=gBattlescriptsForBallThrow[5];gCurrentActionFuncId=10;}
+#endif
+#ifdef B6392_BATTLE_MAIN_HANDLEACTION_WALLYBALLTHROW
+extern B6392_u8 gBattlerAttacker;extern B6392_u8 gBattlerByTurnOrder[];extern B6392_u8 gCurrentTurnActionNumber;extern B6392_u16 gBattle_BG0_X;extern B6392_u16 gBattle_BG0_Y;extern B6392_u8 gCurrentActionFuncId;extern B6392_u8 *gBattlescriptCurrInstr;extern B6392_u8 gBattleTextBuff1[];extern B6392_u16 gBattlerPartyIndexes[];extern B6392_u8 *gBattlescriptsForSafariActions[];extern B6392_u8 gActionsByTurnOrder[];
+void HandleAction_WallyBallThrow(void){gBattlerAttacker=gBattlerByTurnOrder[gCurrentTurnActionNumber];gBattle_BG0_X=0;gBattle_BG0_Y=0;gBattleTextBuff1[0]=0xfd;gBattleTextBuff1[1]=7;gBattleTextBuff1[2]=gBattlerAttacker;gBattleTextBuff1[3]=gBattlerPartyIndexes[gBattlerAttacker];gBattleTextBuff1[4]=0xff;gBattlescriptCurrInstr=gBattlescriptsForSafariActions[3];gCurrentActionFuncId=10;gActionsByTurnOrder[1]=12;}
+#endif
+#ifdef B6392_BATTLE_MAIN_HANDLEACTION_NOTHINGISFAINTED
+extern B6392_u8 gCurrentTurnActionNumber;extern B6392_u8 gCurrentActionFuncId;extern B6392_u8 gActionsByTurnOrder[];extern B6392_u32 gHitMarker;
+void HandleAction_NothingIsFainted(void){gCurrentTurnActionNumber++;gCurrentActionFuncId=gActionsByTurnOrder[gCurrentTurnActionNumber];gHitMarker&=0xf1e892af;}
+#endif
+#else
 #if defined(B6371_BATTLE_MAIN_SPRITECB_UNUSEDBATTLEINIT) || defined(B6371_BATTLE_MAIN_SPRITECB_INITFLICKER)
 typedef unsigned char B6371_u8;
 typedef signed char B6371_s8;
@@ -29,3 +58,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif
 
 #endif /* B6371 ROM-exact matching-C slices */
+
+#endif /* B6392 ROM-exact matching-C slices */

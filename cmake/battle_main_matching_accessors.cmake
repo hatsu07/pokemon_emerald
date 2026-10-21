@@ -18,6 +18,21 @@ add_agbcc_module(B6371_BATTLE_MAIN_SPRITECB_UNUSEDBATTLEINIT battle_main_b6371_s
 add_agbcc_module(B6371_BATTLE_MAIN_SPRITECB_INITFLICKER battle_main_b6371_spritecb_initflicker NO_APPEND
     SOURCE battle_main DEFINES B6371_BATTLE_MAIN_SPRITECB_INITFLICKER
     SYMBOL_SIZES "SpriteCB_InitFlicker=20")
+add_agbcc_module(B6392_BATTLE_MAIN_HANDLEENDTURN_MONFLED battle_main_b6392_handleendturn_monfled NO_APPEND
+    SOURCE battle_main DEFINES B6392_BATTLE_MAIN_HANDLEENDTURN_MONFLED
+    SYMBOL_SIZES "HandleEndTurn_MonFled=84")
+add_agbcc_module(B6392_BATTLE_MAIN_HANDLEACTION_WATCHESCAREFULLY battle_main_b6392_handleaction_watchescarefully NO_APPEND
+    SOURCE battle_main DEFINES B6392_BATTLE_MAIN_HANDLEACTION_WATCHESCAREFULLY
+    SYMBOL_SIZES "HandleAction_WatchesCarefully=72")
+add_agbcc_module(B6392_BATTLE_MAIN_HANDLEACTION_SAFARIZONEBALLTHROW battle_main_b6392_handleaction_safarizoneballthrow NO_APPEND
+    SOURCE battle_main DEFINES B6392_BATTLE_MAIN_HANDLEACTION_SAFARIZONEBALLTHROW
+    SYMBOL_SIZES "HandleAction_SafariZoneBallThrow=96")
+add_agbcc_module(B6392_BATTLE_MAIN_HANDLEACTION_WALLYBALLTHROW battle_main_b6392_handleaction_wallyballthrow NO_APPEND
+    SOURCE battle_main DEFINES B6392_BATTLE_MAIN_HANDLEACTION_WALLYBALLTHROW
+    SYMBOL_SIZES "HandleAction_WallyBallThrow=120")
+add_agbcc_module(B6392_BATTLE_MAIN_HANDLEACTION_NOTHINGISFAINTED battle_main_b6392_handleaction_nothingisfainted NO_APPEND
+    SOURCE battle_main DEFINES B6392_BATTLE_MAIN_HANDLEACTION_NOTHINGISFAINTED
+    SYMBOL_SIZES "HandleAction_NothingIsFainted=52")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -39,6 +54,16 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6074_main_after_3)\n"
     "    \"${C_BUILD_DIR}/battle_main_noop_4_b6074.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6074_main_after_4)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6392_handleendturn_monfled.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleendturn_monfled)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_watchescarefully.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_watchescarefully)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_safarizoneballthrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_safarizoneballthrow)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_wallyballthrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_wallyballthrow)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_nothingisfainted.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_nothingisfainted)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -54,6 +79,11 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_spritecb_battlespritestartslideleft.o"
         "${C_BUILD_DIR}/battle_main_b6371_spritecb_unusedbattleinit.o"
         "${C_BUILD_DIR}/battle_main_b6371_spritecb_initflicker.o"
+        "${C_BUILD_DIR}/battle_main_b6392_handleendturn_monfled.o"
+        "${C_BUILD_DIR}/battle_main_b6392_handleaction_watchescarefully.o"
+        "${C_BUILD_DIR}/battle_main_b6392_handleaction_safarizoneballthrow.o"
+        "${C_BUILD_DIR}/battle_main_b6392_handleaction_wallyballthrow.o"
+        "${C_BUILD_DIR}/battle_main_b6392_handleaction_nothingisfainted.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -64,4 +94,9 @@ add_custom_command(
         "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/battle_main_b6371_spritecb_unusedbattleinit.o"
         "${C_BUILD_DIR}/battle_main_b6371_spritecb_initflicker.o"
+        "${C_BUILD_DIR}/battle_main_b6392_handleendturn_monfled.o"
+        "${C_BUILD_DIR}/battle_main_b6392_handleaction_watchescarefully.o"
+        "${C_BUILD_DIR}/battle_main_b6392_handleaction_safarizoneballthrow.o"
+        "${C_BUILD_DIR}/battle_main_b6392_handleaction_wallyballthrow.o"
+        "${C_BUILD_DIR}/battle_main_b6392_handleaction_nothingisfainted.o"
     VERBATIM)

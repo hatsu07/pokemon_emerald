@@ -2274,31 +2274,7 @@ _080E3508: .4byte sSubspriteTable_PageSwapText
 _080E350C: .4byte sSpriteTemplate_PageSwapButton
 	thumb_func_end CreatePageSwitcherSprites
 
-	thumb_func_start StartPageSwapButtonAnim
-StartPageSwapButtonAnim:
-	ldr r0, _080E3534
-	ldr r2, [r0]
-	ldr r1, _080E3538
-	adds r0, r2, r1
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _080E353C
-	adds r0, r0, r1
-	movs r1, #2
-	strh r1, [r0, #0x2e]
-	ldr r1, _080E3540
-	adds r2, r2, r1
-	ldrb r1, [r2]
-	strh r1, [r0, #0x30]
-	bx lr
-	.align 2, 0
-_080E3534: .4byte sNamingScreen
-_080E3538: .4byte 0x00001E24
-_080E353C: .4byte gSprites
-_080E3540: .4byte 0x00001E22
-	thumb_func_end StartPageSwapButtonAnim
+	.section .text.b6392_after_startpageswapbuttonanim, "ax", %progbits
 
 	thumb_func_start SpriteCB_PageSwap
 SpriteCB_PageSwap:
