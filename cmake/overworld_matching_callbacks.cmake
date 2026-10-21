@@ -335,6 +335,45 @@ add_agbcc_module(B6298_OVERWORLD_OVERWORLD_SETFLASHLEVEL overworld_b6298_overwor
 add_agbcc_module(B6298_OVERWORLD_CHECKRFUKEEPALIVETIMER overworld_b6298_checkrfukeepalivetimer NO_APPEND
     SOURCE overworld DEFINES B6298_OVERWORLD_CHECKRFUKEEPALIVETIMER
     SYMBOL_SIZES "CheckRfuKeepAliveTimer=44")
+add_agbcc_module(B6300_OVERWORLD_SETESCAPEWARP overworld_b6300_setescapewarp NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_SETESCAPEWARP
+    SYMBOL_SIZES "SetEscapeWarp=64")
+add_agbcc_module(B6300_OVERWORLD_SETCONTINUEGAMEWARP overworld_b6300_setcontinuegamewarp NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_SETCONTINUEGAMEWARP
+    SYMBOL_SIZES "SetContinueGameWarp=64")
+add_agbcc_module(B6300_OVERWORLD_OVERWORLD_ISBIKINGALLOWED overworld_b6300_overworld_isbikingallowed NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_OVERWORLD_ISBIKINGALLOWED
+    SYMBOL_SIZES "Overworld_IsBikingAllowed=32")
+add_agbcc_module(B6300_OVERWORLD_GETMAPMUSICFADEOUTSPEED overworld_b6300_getmapmusicfadeoutspeed NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_GETMAPMUSICFADEOUTSPEED
+    SYMBOL_SIZES "GetMapMusicFadeoutSpeed=32")
+add_agbcc_module(B6300_OVERWORLD_CB2_RETURNTOFIELDLOCAL overworld_b6300_cb2_returntofieldlocal NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_CB2_RETURNTOFIELDLOCAL
+    SYMBOL_SIZES "CB2_ReturnToFieldLocal=36")
+add_agbcc_module(B6300_OVERWORLD_INITOBJECTEVENTSLINK overworld_b6300_initobjecteventslink NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_INITOBJECTEVENTSLINK
+    SYMBOL_SIZES "InitObjectEventsLink=40")
+add_agbcc_module(B6300_OVERWORLD_OFFSETCAMERAFOCUSBYLINKPLAYERID overworld_b6300_offsetcamerafocusbylinkplayerid NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_OFFSETCAMERAFOCUSBYLINKPLAYERID
+    SYMBOL_SIZES "OffsetCameraFocusByLinkPlayerId=48")
+add_agbcc_module(B6300_OVERWORLD_CREATELINKPLAYERSPRITES overworld_b6300_createlinkplayersprites NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_CREATELINKPLAYERSPRITES
+    SYMBOL_SIZES "CreateLinkPlayerSprites=60")
+add_agbcc_module(B6300_OVERWORLD_ISSENDINGKEYSOVERCABLE overworld_b6300_issendingkeysovercable NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_ISSENDINGKEYSOVERCABLE
+    SYMBOL_SIZES "IsSendingKeysOverCable=36")
+add_agbcc_module(B6300_OVERWORLD_GETSPRITEFORLINKEDPLAYER overworld_b6300_getspriteforlinkedplayer NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_GETSPRITEFORLINKEDPLAYER
+    SYMBOL_SIZES "GetSpriteForLinkedPlayer=32")
+add_agbcc_module(B6300_OVERWORLD_GETLINKPLAYERFACINGDIRECTION overworld_b6300_getlinkplayerfacingdirection NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_GETLINKPLAYERFACINGDIRECTION
+    SYMBOL_SIZES "GetLinkPlayerFacingDirection=32")
+add_agbcc_module(B6300_OVERWORLD_GETLINKPLAYERELEVATION overworld_b6300_getlinkplayerelevation NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_GETLINKPLAYERELEVATION
+    SYMBOL_SIZES "GetLinkPlayerElevation=36")
+add_agbcc_module(B6300_OVERWORLD_GETLINKPLAYEROBJECTSTEPTIMER overworld_b6300_getlinkplayerobjectsteptimer NO_APPEND
+    SOURCE overworld DEFINES B6300_OVERWORLD_GETLINKPLAYEROBJECTSTEPTIMER
+    SYMBOL_SIZES "GetLinkPlayerObjectStepTimer=40")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -378,6 +417,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtodynamicwarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtolastheallocation)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_setescapewarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_setescapewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtoescapewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtoescapewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_b6298_setfixeddivewarp.o\"(.text)\n"
@@ -388,6 +429,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_setfixedholewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_setwarpdestinationtocontinuegamewarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setwarpdestinationtocontinuegamewarp)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_setcontinuegamewarp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_setcontinuegamewarp)\n"
     "    \"${C_BUILD_DIR}/overworld_b6288_setcontinuegamewarptodynamicwarp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6288_after_setcontinuegamewarptodynamicwarp)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_080849c0.o\"(.text)\n"
@@ -398,6 +441,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08084bd0)\n"
     "    \"${C_BUILD_DIR}/overworld_b6294_getcenterscreenmetatilebehavior.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_getcenterscreenmetatilebehavior)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_overworld_isbikingallowed.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_overworld_isbikingallowed)\n"
     "    \"${C_BUILD_DIR}/overworld_b6298_overworld_setflashlevel.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6298_after_overworld_setflashlevel)\n"
     "    \"${C_BUILD_DIR}/overworld_b6283_overworld_getflashlevel.o\"(.text)\n"
@@ -414,6 +459,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworld_setsavedmusic)\n"
     "    \"${C_BUILD_DIR}/overworld_clearsavedmusic.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_overworld_clearsavedmusic)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_getmapmusicfadeoutspeed.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_getmapmusicfadeoutspeed)\n"
     "    \"${C_BUILD_DIR}/overworld_bgmusicstopped.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bgmusicstopped)\n"
     "    \"${C_BUILD_DIR}/overworld_fadeoutmapmusic.o\"(.text)\n"
@@ -450,6 +497,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setunusedcallback)\n"
     "    \"${C_BUILD_DIR}/overworld_b6294_cb2_returntofieldcableclub.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_cb2_returntofieldcableclub)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_cb2_returntofieldlocal.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_cb2_returntofieldlocal)\n"
     "    \"${C_BUILD_DIR}/overworld_bulk_08085afc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_bulk_08085afc)\n"
     "    \"${C_BUILD_DIR}/overworld_cb2_returntofieldcontinuescript.o\"(.text)\n"
@@ -468,12 +517,18 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub0808612c)\n"
     "    \"${C_BUILD_DIR}/overworld_sub080861c4.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub080861c4)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_initobjecteventslink.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_initobjecteventslink)\n"
     "    \"${C_BUILD_DIR}/overworld_sub080863cc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub080863cc)\n"
     "    \"${C_BUILD_DIR}/overworld_setcameratotrackguestplayer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setcameratotrackguestplayer)\n"
     "    \"${C_BUILD_DIR}/overworld_setcameratotrackguestplayer_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setcameratotrackguestplayer_2)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_offsetcamerafocusbylinkplayerid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_offsetcamerafocusbylinkplayerid)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_createlinkplayersprites.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_createlinkplayersprites)\n"
     "    \"${C_BUILD_DIR}/overworld_resetallmultiplayerstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_resetallmultiplayerstate)\n"
     "    \"${C_BUILD_DIR}/overworld_clearallplayerkeys.o\"(.text)\n"
@@ -522,14 +577,24 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_sub08086ecc)\n"
     "    \"${C_BUILD_DIR}/overworld_runterminatelinkscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_runterminatelinkscript)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_issendingkeysovercable.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_issendingkeysovercable)\n"
     "    \"${C_BUILD_DIR}/overworld_zerolinkplayereventobject.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zerolinkplayereventobject)\n"
     "    \"${C_BUILD_DIR}/overworld_clearlinkplayereventobjects.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_clearlinkplayereventobjects)\n"
     "    \"${C_BUILD_DIR}/overworld_zeroeventobject.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_zeroeventobject)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_getspriteforlinkedplayer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_getspriteforlinkedplayer)\n"
     "    \"${C_BUILD_DIR}/overworld_b6292_getlinkplayercoords.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6292_after_getlinkplayercoords)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_getlinkplayerfacingdirection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_getlinkplayerfacingdirection)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_getlinkplayerelevation.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_getlinkplayerelevation)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6300_getlinkplayerobjectsteptimer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_getlinkplayerobjectsteptimer)\n"
     "    \"${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6296_after_movementeventmodecb_normal)\n"
     "    \"${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o\"(.text)\n"
@@ -650,6 +715,19 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6298_setfixedholewarp.o"
         "${C_BUILD_DIR}/overworld_b6298_overworld_setflashlevel.o"
         "${C_BUILD_DIR}/overworld_b6298_checkrfukeepalivetimer.o"
+        "${C_BUILD_DIR}/overworld_b6300_setescapewarp.o"
+        "${C_BUILD_DIR}/overworld_b6300_setcontinuegamewarp.o"
+        "${C_BUILD_DIR}/overworld_b6300_overworld_isbikingallowed.o"
+        "${C_BUILD_DIR}/overworld_b6300_getmapmusicfadeoutspeed.o"
+        "${C_BUILD_DIR}/overworld_b6300_cb2_returntofieldlocal.o"
+        "${C_BUILD_DIR}/overworld_b6300_initobjecteventslink.o"
+        "${C_BUILD_DIR}/overworld_b6300_offsetcamerafocusbylinkplayerid.o"
+        "${C_BUILD_DIR}/overworld_b6300_createlinkplayersprites.o"
+        "${C_BUILD_DIR}/overworld_b6300_issendingkeysovercable.o"
+        "${C_BUILD_DIR}/overworld_b6300_getspriteforlinkedplayer.o"
+        "${C_BUILD_DIR}/overworld_b6300_getlinkplayerfacingdirection.o"
+        "${C_BUILD_DIR}/overworld_b6300_getlinkplayerelevation.o"
+        "${C_BUILD_DIR}/overworld_b6300_getlinkplayerobjectsteptimer.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -753,4 +831,17 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6298_setfixedholewarp.o"
         "${C_BUILD_DIR}/overworld_b6298_overworld_setflashlevel.o"
         "${C_BUILD_DIR}/overworld_b6298_checkrfukeepalivetimer.o"
+        "${C_BUILD_DIR}/overworld_b6300_setescapewarp.o"
+        "${C_BUILD_DIR}/overworld_b6300_setcontinuegamewarp.o"
+        "${C_BUILD_DIR}/overworld_b6300_overworld_isbikingallowed.o"
+        "${C_BUILD_DIR}/overworld_b6300_getmapmusicfadeoutspeed.o"
+        "${C_BUILD_DIR}/overworld_b6300_cb2_returntofieldlocal.o"
+        "${C_BUILD_DIR}/overworld_b6300_initobjecteventslink.o"
+        "${C_BUILD_DIR}/overworld_b6300_offsetcamerafocusbylinkplayerid.o"
+        "${C_BUILD_DIR}/overworld_b6300_createlinkplayersprites.o"
+        "${C_BUILD_DIR}/overworld_b6300_issendingkeysovercable.o"
+        "${C_BUILD_DIR}/overworld_b6300_getspriteforlinkedplayer.o"
+        "${C_BUILD_DIR}/overworld_b6300_getlinkplayerfacingdirection.o"
+        "${C_BUILD_DIR}/overworld_b6300_getlinkplayerelevation.o"
+        "${C_BUILD_DIR}/overworld_b6300_getlinkplayerobjectsteptimer.o"
     VERBATIM)

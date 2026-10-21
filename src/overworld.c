@@ -1,3 +1,64 @@
+#if defined(B6300_OVERWORLD_SETESCAPEWARP) || defined(B6300_OVERWORLD_SETCONTINUEGAMEWARP) || defined(B6300_OVERWORLD_OVERWORLD_ISBIKINGALLOWED) || defined(B6300_OVERWORLD_GETMAPMUSICFADEOUTSPEED) || defined(B6300_OVERWORLD_CB2_RETURNTOFIELDLOCAL) || defined(B6300_OVERWORLD_INITOBJECTEVENTSLINK) || defined(B6300_OVERWORLD_OFFSETCAMERAFOCUSBYLINKPLAYERID) || defined(B6300_OVERWORLD_CREATELINKPLAYERSPRITES) || defined(B6300_OVERWORLD_ISSENDINGKEYSOVERCABLE) || defined(B6300_OVERWORLD_GETSPRITEFORLINKEDPLAYER) || defined(B6300_OVERWORLD_GETLINKPLAYERFACINGDIRECTION) || defined(B6300_OVERWORLD_GETLINKPLAYERELEVATION) || defined(B6300_OVERWORLD_GETLINKPLAYEROBJECTSTEPTIMER)
+typedef unsigned char B6300_u8;
+typedef signed char B6300_s8;
+typedef unsigned short B6300_u16;
+typedef signed short B6300_s16;
+typedef unsigned int B6300_u32;
+typedef signed int B6300_s32;
+
+#ifdef B6300_OVERWORLD_SETESCAPEWARP
+extern B6300_u8 *gSaveBlock1Ptr;extern void SetWarpData(void *,int,int,int,int,int);
+void SetEscapeWarp(int a,int b,int c,int x,int y){SetWarpData(gSaveBlock1Ptr+36,(B6300_s8)a,(B6300_s8)b,(B6300_s8)c,(B6300_s8)x,(B6300_s8)y);}
+#endif
+#ifdef B6300_OVERWORLD_SETCONTINUEGAMEWARP
+extern B6300_u8 *gSaveBlock1Ptr;extern void SetWarpData(void *,int,int,int,int,int);
+void SetContinueGameWarp(int a,int b,int c,int x,int y){SetWarpData(gSaveBlock1Ptr+12,(B6300_s8)a,(B6300_s8)b,(B6300_s8)c,(B6300_s8)x,(B6300_s8)y);}
+#endif
+#ifdef B6300_OVERWORLD_OVERWORLD_ISBIKINGALLOWED
+extern B6300_u8 gMapHeader[];
+B6300_u8 Overworld_IsBikingAllowed(void){if((gMapHeader[26]&1)==0){return 0;}return 1;}
+#endif
+#ifdef B6300_OVERWORLD_GETMAPMUSICFADEOUTSPEED
+extern B6300_u8 *GetDestinationWarpMapHeader(void);extern B6300_u8 IsMapTypeIndoors(B6300_u8);
+int GetMapMusicFadeoutSpeed(void){B6300_u8 mapType=GetDestinationWarpMapHeader()[23];if(IsMapTypeIndoors(mapType)==1)return 2;return 4;}
+#endif
+#ifdef B6300_OVERWORLD_CB2_RETURNTOFIELDLOCAL
+extern B6300_u8 sMainRuntimeWork7[];extern int ReturnToFieldLocal(void *);extern void SetFieldVBlankCallback(void);extern void SetMainCallback2(void (*)(void));extern void CB2_Overworld(void);
+void CB2_ReturnToFieldLocal(void){if(ReturnToFieldLocal(sMainRuntimeWork7)){SetFieldVBlankCallback();SetMainCallback2(CB2_Overworld);}}
+#endif
+#ifdef B6300_OVERWORLD_INITOBJECTEVENTSLINK
+extern B6300_u16 gTotalCameraPixelOffsetX,gTotalCameraPixelOffsetY;extern void ResetEventObjects(void);extern void TrySpawnEventObjects(int,int);extern void TryRunOnWarpIntoMapScript(void);
+void InitObjectEventsLink(void){gTotalCameraPixelOffsetX=0;gTotalCameraPixelOffsetY=0;ResetEventObjects();TrySpawnEventObjects(0,0);TryRunOnWarpIntoMapScript();}
+#endif
+#ifdef B6300_OVERWORLD_OFFSETCAMERAFOCUSBYLINKPLAYERID
+extern B6300_u8 sRuntimeWork17;extern void GetCameraFocusCoords(B6300_u16 *,B6300_u16 *);extern void SetCameraFocusCoords(B6300_u16,B6300_u16);
+void OffsetCameraFocusByLinkPlayerId(void){B6300_u16 x,y;GetCameraFocusCoords(&x,&y);SetCameraFocusCoords((B6300_u16)(x+sRuntimeWork17),y);}
+#endif
+#ifdef B6300_OVERWORLD_CREATELINKPLAYERSPRITES
+extern B6300_u8 sRuntimeWork18;extern B6300_u8 gLinkPlayers[][28];extern void CreateLinkPlayerSprite(B6300_u8,B6300_u8);
+void CreateLinkPlayerSprites(void){B6300_u16 i;for(i=0;i<sRuntimeWork18;i++){CreateLinkPlayerSprite((B6300_u8)i,gLinkPlayers[i][0]);}}
+#endif
+#ifdef B6300_OVERWORLD_ISSENDINGKEYSOVERCABLE
+extern B6300_u8 gWirelessCommType;extern int IsSendingKeysToLink(void);
+int IsSendingKeysOverCable(void){if(gWirelessCommType==0 && IsSendingKeysToLink()!=0)return 1;return 0;}
+#endif
+#ifdef B6300_OVERWORLD_GETSPRITEFORLINKEDPLAYER
+extern B6300_u8 gLinkPlayerObjectEvents[][4];extern B6300_u8 gObjectEvents[][36];
+int GetSpriteForLinkedPlayer(B6300_u8 index){B6300_u8 *base=(B6300_u8 *)gLinkPlayerObjectEvents;B6300_u8 obj=base[(index<<2)+2];B6300_u8 *p=gObjectEvents[obj];return p[4];}
+#endif
+#ifdef B6300_OVERWORLD_GETLINKPLAYERFACINGDIRECTION
+extern B6300_u8 gLinkPlayerObjectEvents[][4];extern B6300_u8 gObjectEvents[][36];
+int GetLinkPlayerFacingDirection(B6300_u8 index){B6300_u8 *base=(B6300_u8 *)gLinkPlayerObjectEvents;B6300_u8 obj=base[(index<<2)+2];B6300_u8 *p=gObjectEvents[obj];return p[25];}
+#endif
+#ifdef B6300_OVERWORLD_GETLINKPLAYERELEVATION
+extern B6300_u8 gLinkPlayerObjectEvents[][4];extern B6300_u8 gObjectEvents[][36];
+int GetLinkPlayerElevation(B6300_u8 index){B6300_u8 *base=(B6300_u8 *)gLinkPlayerObjectEvents;B6300_u8 obj=base[(index<<2)+2];B6300_u8 *p=gObjectEvents[obj];return ((B6300_u32)p[11]<<28)>>28;}
+#endif
+#ifdef B6300_OVERWORLD_GETLINKPLAYEROBJECTSTEPTIMER
+extern B6300_u8 gLinkPlayerObjectEvents[][4];extern B6300_u8 gObjectEvents[][36];
+int GetLinkPlayerObjectStepTimer(B6300_u8 index){B6300_u8 *base=(B6300_u8 *)gLinkPlayerObjectEvents;B6300_u8 obj=base[(index<<2)+2];B6300_u8 *p=gObjectEvents[obj];return 16-(B6300_s8)p[33];}
+#endif
+#else
 #if defined(B6298_OVERWORLD_APPLYNEWENCRYPTIONKEYTOGAMESTATS) || defined(B6298_OVERWORLD_GETMAPLAYOUT) || defined(B6298_OVERWORLD_SETWARPDESTINATION) || defined(B6298_OVERWORLD_SETDYNAMICWARP) || defined(B6298_OVERWORLD_SETDYNAMICWARPWITHCOORDS) || defined(B6298_OVERWORLD_SETFIXEDDIVEWARP) || defined(B6298_OVERWORLD_SETFIXEDHOLEWARP) || defined(B6298_OVERWORLD_OVERWORLD_SETFLASHLEVEL) || defined(B6298_OVERWORLD_CHECKRFUKEEPALIVETIMER)
 typedef unsigned char B6298_u8;
 typedef signed char B6298_s8;
@@ -722,3 +783,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6296 ROM-exact matching-C slices */
 
 #endif /* B6298 ROM-exact matching-C slices */
+
+#endif /* B6300 ROM-exact matching-C slices */

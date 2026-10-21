@@ -629,40 +629,7 @@ _08084734: .4byte sWarpDestination
 _08084738: .4byte gSaveBlock1Ptr
 	thumb_func_end UpdateEscapeWarp
 
-	thumb_func_start SetEscapeWarp
-SetEscapeWarp:
-	push {r4, r5, r6, lr}
-	sub sp, #8
-	adds r4, r0, #0
-	adds r5, r1, #0
-	adds r6, r2, #0
-	ldr r1, [sp, #0x18]
-	ldr r0, _08084778
-	ldr r0, [r0]
-	adds r0, #0x24
-	lsls r4, r4, #0x18
-	asrs r4, r4, #0x18
-	lsls r5, r5, #0x18
-	asrs r5, r5, #0x18
-	lsls r6, r6, #0x18
-	asrs r6, r6, #0x18
-	lsls r3, r3, #0x18
-	asrs r3, r3, #0x18
-	str r3, [sp]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	str r1, [sp, #4]
-	adds r1, r4, #0
-	adds r2, r5, #0
-	adds r3, r6, #0
-	bl SetWarpData
-	add sp, #8
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08084778: .4byte gSaveBlock1Ptr
-	thumb_func_end SetEscapeWarp
+	.section .text.b6300_after_setescapewarp, "ax", %progbits
 
 
 	.section .text.overworld_after_setwarpdestinationtoescapewarp, "ax", %progbits
@@ -722,40 +689,7 @@ _08084872:
 
 	.section .text.overworld_after_setwarpdestinationtocontinuegamewarp, "ax", %progbits
 
-	thumb_func_start SetContinueGameWarp
-SetContinueGameWarp:
-	push {r4, r5, r6, lr}
-	sub sp, #8
-	adds r4, r0, #0
-	adds r5, r1, #0
-	adds r6, r2, #0
-	ldr r1, [sp, #0x18]
-	ldr r0, _080848D0
-	ldr r0, [r0]
-	adds r0, #0xc
-	lsls r4, r4, #0x18
-	asrs r4, r4, #0x18
-	lsls r5, r5, #0x18
-	asrs r5, r5, #0x18
-	lsls r6, r6, #0x18
-	asrs r6, r6, #0x18
-	lsls r3, r3, #0x18
-	asrs r3, r3, #0x18
-	str r3, [sp]
-	lsls r1, r1, #0x18
-	asrs r1, r1, #0x18
-	str r1, [sp, #4]
-	adds r1, r4, #0
-	adds r2, r5, #0
-	adds r3, r6, #0
-	bl SetWarpData
-	add sp, #8
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080848D0: .4byte gSaveBlock1Ptr
-	thumb_func_end SetContinueGameWarp
+	.section .text.b6300_after_setcontinuegamewarp, "ax", %progbits
 
 	thumb_func_start SetContinueGameWarpToHealLocation
 SetContinueGameWarpToHealLocation:
@@ -1331,26 +1265,7 @@ _08084DB0:
 
 	.section .text.b6294_after_getcenterscreenmetatilebehavior, "ax", %progbits
 
-	thumb_func_start Overworld_IsBikingAllowed
-Overworld_IsBikingAllowed:
-	push {lr}
-	ldr r0, _08084DF0
-	ldrb r1, [r0, #0x1a]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _08084DF4
-	movs r0, #1
-	b _08084DF6
-	.align 2, 0
-_08084DF0: .4byte gMapHeader
-_08084DF4:
-	movs r0, #0
-_08084DF6:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Overworld_IsBikingAllowed
+	.section .text.b6300_after_overworld_isbikingallowed, "ax", %progbits
 
 	thumb_func_start SetDefaultFlashLevel
 SetDefaultFlashLevel:
@@ -1882,25 +1797,7 @@ _0808524C:
 _08085254: .4byte 0x000001BB
 	thumb_func_end Overworld_ChangeMusicTo
 
-	thumb_func_start GetMapMusicFadeoutSpeed
-GetMapMusicFadeoutSpeed:
-	push {lr}
-	bl GetDestinationWarpMapHeader
-	ldrb r0, [r0, #0x17]
-	bl IsMapTypeIndoors
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _08085270
-	movs r0, #4
-	b _08085272
-_08085270:
-	movs r0, #2
-_08085272:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetMapMusicFadeoutSpeed
+	.section .text.b6300_after_getmapmusicfadeoutspeed, "ax", %progbits
 
 	thumb_func_start TryFadeOutOldMapMusic
 TryFadeOutOldMapMusic:
@@ -2686,23 +2583,7 @@ _08085A52:
 _08085A58: .4byte CB2_ReturnToFieldLocal
 	thumb_func_end CB2_ReturnToField
 
-	thumb_func_start CB2_ReturnToFieldLocal
-CB2_ReturnToFieldLocal:
-	push {lr}
-	ldr r0, _08085A78
-	bl ReturnToFieldLocal
-	cmp r0, #0
-	beq _08085A72
-	bl SetFieldVBlankCallback
-	ldr r0, _08085A7C
-	bl SetMainCallback2
-_08085A72:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08085A78: .4byte sMainRuntimeWork7
-_08085A7C: .4byte CB2_Overworld
-	thumb_func_end CB2_ReturnToFieldLocal
+	.section .text.b6300_after_cb2_returntofieldlocal, "ax", %progbits
 
 	thumb_func_start CB2_ReturnToFieldLink
 CB2_ReturnToFieldLink:
@@ -3610,25 +3491,7 @@ _08086332:
 	bx r0
 	thumb_func_end ResumeMap
 
-	thumb_func_start InitObjectEventsLink
-InitObjectEventsLink:
-	push {lr}
-	ldr r0, _08086360
-	movs r1, #0
-	strh r1, [r0]
-	ldr r0, _08086364
-	strh r1, [r0]
-	bl ResetEventObjects
-	movs r0, #0
-	movs r1, #0
-	bl TrySpawnEventObjects
-	bl TryRunOnWarpIntoMapScript
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08086360: .4byte gTotalCameraPixelOffsetX
-_08086364: .4byte gTotalCameraPixelOffsetY
-	thumb_func_end InitObjectEventsLink
+	.section .text.b6300_after_initobjecteventslink, "ax", %progbits
 
 	thumb_func_start mli4_mapscripts_and_other
 mli4_mapscripts_and_other:
@@ -3703,31 +3566,7 @@ _0808640C: .4byte gPlayerAvatar
 
 	.section .text.overworld_after_setcameratotrackguestplayer_2, "ax", %progbits
 
-	thumb_func_start OffsetCameraFocusByLinkPlayerId
-OffsetCameraFocusByLinkPlayerId:
-	push {r4, lr}
-	sub sp, #4
-	mov r4, sp
-	adds r4, #2
-	mov r0, sp
-	adds r1, r4, #0
-	bl GetCameraFocusCoords
-	mov r2, sp
-	ldr r0, _08086474
-	ldrb r1, [r0]
-	ldrh r0, [r2]
-	adds r0, r0, r1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldrh r1, [r4]
-	bl SetCameraFocusCoords
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08086474: .4byte sRuntimeWork17
-	thumb_func_end OffsetCameraFocusByLinkPlayerId
+	.section .text.b6300_after_offsetcamerafocusbylinkplayerid, "ax", %progbits
 
 	thumb_func_start SpawnLinkPlayers
 SpawnLinkPlayers:
@@ -3796,39 +3635,7 @@ _080864F8: .4byte sRuntimeWork18
 _080864FC: .4byte gLinkPlayers
 	thumb_func_end SpawnLinkPlayers
 
-	thumb_func_start CreateLinkPlayerSprites
-CreateLinkPlayerSprites:
-	push {r4, r5, lr}
-	movs r4, #0
-	ldr r0, _08086534
-	ldrb r0, [r0]
-	cmp r4, r0
-	bhs _0808652E
-	ldr r5, _08086538
-_0808650E:
-	lsls r0, r4, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r4, #3
-	subs r1, r1, r4
-	lsls r1, r1, #2
-	adds r1, r1, r5
-	ldrb r1, [r1]
-	bl CreateLinkPlayerSprite
-	adds r0, r4, #1
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	ldr r0, _08086534
-	ldrb r0, [r0]
-	cmp r4, r0
-	blo _0808650E
-_0808652E:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08086534: .4byte sRuntimeWork18
-_08086538: .4byte gLinkPlayers
-	thumb_func_end CreateLinkPlayerSprites
+	.section .text.b6300_after_createlinkplayersprites, "ax", %progbits
 
 	thumb_func_start CB1_UpdateLinkState
 CB1_UpdateLinkState:
@@ -5050,27 +4857,7 @@ _08086FCA:
 	.align 2, 0
 	thumb_func_end Overworld_SendKeysToLinkIsRunning
 
-	thumb_func_start IsSendingKeysOverCable
-IsSendingKeysOverCable:
-	push {lr}
-	ldr r0, _08086FE8
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _08086FEC
-	bl IsSendingKeysToLink
-	cmp r0, #0
-	beq _08086FEC
-	movs r0, #1
-	b _08086FEE
-	.align 2, 0
-_08086FE8: .4byte gWirelessCommType
-_08086FEC:
-	movs r0, #0
-_08086FEE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsSendingKeysOverCable
+	.section .text.b6300_after_issendingkeysovercable, "ax", %progbits
 
 	thumb_func_start GetLinkSendQueueLength
 GetLinkSendQueueLength:
@@ -5292,89 +5079,15 @@ _080871B4: .4byte gObjectEvents
 _080871B8: .4byte gSprites
 	thumb_func_end DestroyLinkPlayerObject
 
-	thumb_func_start GetSpriteForLinkedPlayer
-GetSpriteForLinkedPlayer:
-	lsls r0, r0, #0x18
-	ldr r1, _080871D4
-	lsrs r0, r0, #0x16
-	adds r0, r0, r1
-	ldrb r1, [r0, #2]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _080871D8
-	adds r0, r0, r1
-	ldrb r0, [r0, #4]
-	bx lr
-	.align 2, 0
-_080871D4: .4byte gLinkPlayerObjectEvents
-_080871D8: .4byte gObjectEvents
-	thumb_func_end GetSpriteForLinkedPlayer
+	.section .text.b6300_after_getspriteforlinkedplayer, "ax", %progbits
 
 	.section .text.b6292_after_getlinkplayercoords, "ax", %progbits
 
-	thumb_func_start GetLinkPlayerFacingDirection
-GetLinkPlayerFacingDirection:
-	lsls r0, r0, #0x18
-	ldr r1, _0808721C
-	lsrs r0, r0, #0x16
-	adds r0, r0, r1
-	ldrb r1, [r0, #2]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _08087220
-	adds r0, r0, r1
-	ldrb r0, [r0, #0x19]
-	bx lr
-	.align 2, 0
-_0808721C: .4byte gLinkPlayerObjectEvents
-_08087220: .4byte gObjectEvents
-	thumb_func_end GetLinkPlayerFacingDirection
+	.section .text.b6300_after_getlinkplayerfacingdirection, "ax", %progbits
 
-	thumb_func_start GetLinkPlayerElevation
-GetLinkPlayerElevation:
-	lsls r0, r0, #0x18
-	ldr r1, _08087240
-	lsrs r0, r0, #0x16
-	adds r0, r0, r1
-	ldrb r1, [r0, #2]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _08087244
-	adds r0, r0, r1
-	ldrb r0, [r0, #0xb]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	bx lr
-	.align 2, 0
-_08087240: .4byte gLinkPlayerObjectEvents
-_08087244: .4byte gObjectEvents
-	thumb_func_end GetLinkPlayerElevation
+	.section .text.b6300_after_getlinkplayerelevation, "ax", %progbits
 
-	thumb_func_start GetLinkPlayerObjectStepTimer
-GetLinkPlayerObjectStepTimer:
-	lsls r0, r0, #0x18
-	ldr r1, _08087268
-	lsrs r0, r0, #0x16
-	adds r0, r0, r1
-	ldrb r1, [r0, #2]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0808726C
-	adds r0, r0, r1
-	adds r0, #0x21
-	movs r1, #0
-	ldrsb r1, [r0, r1]
-	movs r0, #0x10
-	subs r0, r0, r1
-	bx lr
-	.align 2, 0
-_08087268: .4byte gLinkPlayerObjectEvents
-_0808726C: .4byte gObjectEvents
-	thumb_func_end GetLinkPlayerObjectStepTimer
+	.section .text.b6300_after_getlinkplayerobjectsteptimer, "ax", %progbits
 
 	thumb_func_start GetLinkPlayerIdAt
 GetLinkPlayerIdAt:
