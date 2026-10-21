@@ -1,3 +1,16 @@
+#if defined(B6335_OVERWORLD_SETPLAYERFACINGDIRECTION)
+typedef unsigned char B6335_u8;
+typedef signed char B6335_s8;
+typedef unsigned short B6335_u16;
+typedef signed short B6335_s16;
+typedef unsigned int B6335_u32;
+typedef signed int B6335_s32;
+
+#ifdef B6335_OVERWORLD_SETPLAYERFACINGDIRECTION
+extern B6335_u8 gLinkPlayerObjectEvents[][4];extern B6335_u8 gObjectEvents[][36];extern B6335_u8 (*sLinkPlayerMovementModes[])(B6335_u8 *,B6335_u8 *,B6335_u8);extern void (*sMovementStatusHandler[])(B6335_u8 *,B6335_u8 *);
+void SetPlayerFacingDirection(B6335_u8 index,B6335_u8 facing){B6335_u8 *link=gLinkPlayerObjectEvents[index];B6335_u8 *obj=gObjectEvents[link[2]];void (**handlers)(B6335_u8 *,B6335_u8 *);if(link[0]){if(facing>10){obj[0]|=4;}else{B6335_u8 n;handlers=sMovementStatusHandler;n=sLinkPlayerMovementModes[link[3]](link,obj,facing);handlers[n](link,obj);}}}
+#endif
+#else
 #if defined(B6332_OVERWORLD_DESTROYLINKPLAYEROBJECT)
 typedef unsigned char B6332_u8;
 typedef signed char B6332_s8;
@@ -1066,3 +1079,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6321 ROM-exact matching-C slices */
 
 #endif /* B6332 ROM-exact matching-C slices */
+
+#endif /* B6335 ROM-exact matching-C slices */

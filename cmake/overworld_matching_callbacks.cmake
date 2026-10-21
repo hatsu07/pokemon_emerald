@@ -497,6 +497,9 @@ add_agbcc_module(B6321_OVERWORLD_LOADEVENTOBJTEMPLATESFROMHEADER overworld_b6321
 add_agbcc_module(B6332_OVERWORLD_DESTROYLINKPLAYEROBJECT overworld_b6332_destroylinkplayerobject NO_APPEND
     SOURCE overworld DEFINES B6332_OVERWORLD_DESTROYLINKPLAYEROBJECT
     SYMBOL_SIZES "DestroyLinkPlayerObject=76")
+add_agbcc_module(B6335_OVERWORLD_SETPLAYERFACINGDIRECTION overworld_b6335_setplayerfacingdirection NO_APPEND
+    SOURCE overworld DEFINES B6335_OVERWORLD_SETPLAYERFACINGDIRECTION
+    SYMBOL_SIZES "SetPlayerFacingDirection=108")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -796,6 +799,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_getlinkplayerelevation)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_getlinkplayerobjectsteptimer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6300_after_getlinkplayerobjectsteptimer)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6335_setplayerfacingdirection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6335_after_setplayerfacingdirection)\n"
     "    \"${C_BUILD_DIR}/overworld_b6296_movementeventmodecb_normal.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6296_after_movementeventmodecb_normal)\n"
     "    \"${C_BUILD_DIR}/overworld_movementeventmodecb_ignored.o\"(.text)\n"
@@ -974,6 +979,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6318_keyintercb_ready.o"
         "${C_BUILD_DIR}/overworld_b6321_loadeventobjtemplatesfromheader.o"
         "${C_BUILD_DIR}/overworld_b6332_destroylinkplayerobject.o"
+        "${C_BUILD_DIR}/overworld_b6335_setplayerfacingdirection.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -1131,4 +1137,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6318_keyintercb_ready.o"
         "${C_BUILD_DIR}/overworld_b6321_loadeventobjtemplatesfromheader.o"
         "${C_BUILD_DIR}/overworld_b6332_destroylinkplayerobject.o"
+        "${C_BUILD_DIR}/overworld_b6335_setplayerfacingdirection.o"
     VERBATIM)

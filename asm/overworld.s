@@ -3979,60 +3979,7 @@ _080872C8:
 	.align 2, 0
 	thumb_func_end GetLinkPlayerIdAt
 
-	thumb_func_start SetPlayerFacingDirection
-SetPlayerFacingDirection:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r3, r1, #0x18
-	adds r2, r3, #0
-	lsrs r0, r0, #0x16
-	ldr r1, _08087300
-	adds r5, r0, r1
-	ldrb r1, [r5, #2]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _08087304
-	adds r6, r0, r1
-	ldrb r0, [r5]
-	cmp r0, #0
-	beq _0808732C
-	cmp r3, #0xa
-	bls _08087308
-	ldrb r0, [r6]
-	movs r1, #4
-	orrs r0, r1
-	strb r0, [r6]
-	b _0808732C
-	.align 2, 0
-_08087300: .4byte gLinkPlayerObjectEvents
-_08087304: .4byte gObjectEvents
-_08087308:
-	ldr r4, _08087334
-	ldr r1, _08087338
-	ldrb r0, [r5, #3]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r3, [r0]
-	adds r0, r5, #0
-	adds r1, r6, #0
-	bl _call_via_r3
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x16
-	adds r0, r0, r4
-	ldr r2, [r0]
-	adds r0, r5, #0
-	adds r1, r6, #0
-	bl _call_via_r2
-_0808732C:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08087334: .4byte sMovementStatusHandler
-_08087338: .4byte sLinkPlayerMovementModes
-	thumb_func_end SetPlayerFacingDirection
+	.section .text.b6335_after_setplayerfacingdirection, "ax", %progbits
 
 	.section .text.b6296_after_movementeventmodecb_normal, "ax", %progbits
 
