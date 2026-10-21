@@ -4483,59 +4483,7 @@ _080AE528: .4byte sFieldWeatherBubbleSpriteTemplate
 _080AE52C: .4byte 0x1205
 	thumb_func_end DestroyBubbleSprites
 
-	thumb_func_start UpdateBubbleSprite
-UpdateBubbleSprite:
-	push {lr}
-	adds r1, r0, #0
-	ldrh r0, [r1, #0x2e]
-	movs r2, #0
-	adds r0, #2
-	strh r0, [r1, #0x2e]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #8
-	ble _080AE570
-	strh r2, [r1, #0x2e]
-	movs r3, #0x30
-	ldrsh r0, [r1, r3]
-	cmp r0, #0
-	bne _080AE562
-	ldrh r0, [r1, #0x24]
-	adds r0, #1
-	strh r0, [r1, #0x24]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #4
-	ble _080AE570
-	movs r0, #1
-	strh r0, [r1, #0x30]
-	b _080AE570
-_080AE562:
-	ldrh r0, [r1, #0x24]
-	subs r0, #1
-	strh r0, [r1, #0x24]
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bgt _080AE570
-	strh r2, [r1, #0x30]
-_080AE570:
-	ldrh r0, [r1, #0x22]
-	subs r0, #3
-	strh r0, [r1, #0x22]
-	ldrh r0, [r1, #0x32]
-	adds r0, #1
-	strh r0, [r1, #0x32]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0x77
-	ble _080AE58A
-	adds r0, r1, #0
-	bl DestroySprite
-_080AE58A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end UpdateBubbleSprite
+	.section .text.b6323_after_updatebubblesprite, "ax", %progbits
 
 	.section .text.b6283_after_unusedsetcurrentalternatingweather, "ax", %progbits
 
