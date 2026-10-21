@@ -503,6 +503,9 @@ add_agbcc_module(B6335_OVERWORLD_SETPLAYERFACINGDIRECTION overworld_b6335_setpla
 add_agbcc_module(B6342_OVERWORLD_GETLINKSENDQUEUELENGTH overworld_b6342_getlinksendqueuelength NO_APPEND
     SOURCE overworld DEFINES B6342_OVERWORLD_GETLINKSENDQUEUELENGTH
     SYMBOL_SIZES "GetLinkSendQueueLength=52")
+add_agbcc_module(B6358_OVERWORLD_CB2_LOADMAP2 overworld_b6358_cb2_loadmap2 NO_APPEND
+    SOURCE overworld DEFINES B6358_OVERWORLD_CB2_LOADMAP2
+    SYMBOL_SIZES "CB2_LoadMap2=40")
 set(OVERWORLD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/overworld_matching_partial.ld")
 file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -674,6 +677,8 @@ file(WRITE "${OVERWORLD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.overworld_after_setunusedcallback)\n"
     "    \"${C_BUILD_DIR}/overworld_b6312_map_post_load_hook_exec.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6312_after_map_post_load_hook_exec)\n"
+    "    \"${C_BUILD_DIR}/overworld_b6358_cb2_loadmap2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6358_after_cb2_loadmap2)\n"
     "    \"${C_BUILD_DIR}/overworld_b6294_cb2_returntofieldcableclub.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/overworld.o\"(.text.b6294_after_cb2_returntofieldcableclub)\n"
     "    \"${C_BUILD_DIR}/overworld_b6300_cb2_returntofieldlocal.o\"(.text)\n"
@@ -986,6 +991,7 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6332_destroylinkplayerobject.o"
         "${C_BUILD_DIR}/overworld_b6335_setplayerfacingdirection.o"
         "${C_BUILD_DIR}/overworld_b6342_getlinksendqueuelength.o"
+        "${C_BUILD_DIR}/overworld_b6358_cb2_loadmap2.o"
     DEPENDS "${ASM_BUILD_DIR}/overworld.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtodynamicwarp.o"
         "${C_BUILD_DIR}/overworld_setwarpdestinationtolastheallocation.o"
@@ -1145,4 +1151,5 @@ add_custom_command(
         "${C_BUILD_DIR}/overworld_b6332_destroylinkplayerobject.o"
         "${C_BUILD_DIR}/overworld_b6335_setplayerfacingdirection.o"
         "${C_BUILD_DIR}/overworld_b6342_getlinksendqueuelength.o"
+        "${C_BUILD_DIR}/overworld_b6358_cb2_loadmap2.o"
     VERBATIM)

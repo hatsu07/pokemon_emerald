@@ -1685,23 +1685,7 @@ _0808595C: .4byte gMain
 _08085960: .4byte CB2_LoadMap2
 	thumb_func_end CB2_LoadMap
 
-	thumb_func_start CB2_LoadMap2
-CB2_LoadMap2:
-	push {lr}
-	ldr r0, _08085980
-	bl do_load_map_stuff_loop
-	bl SetFieldVBlankCallback
-	ldr r0, _08085984
-	bl SetMainCallback1
-	ldr r0, _08085988
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08085980: .4byte sMainRuntimeWork7
-_08085984: .4byte CB1_Overworld
-_08085988: .4byte CB2_Overworld
-	thumb_func_end CB2_LoadMap2
+	.section .text.b6358_after_cb2_loadmap2, "ax", %progbits
 
 	thumb_func_start CB2_ReturnToFieldContestHall
 CB2_ReturnToFieldContestHall:

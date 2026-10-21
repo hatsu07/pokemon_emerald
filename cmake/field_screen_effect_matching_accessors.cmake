@@ -103,6 +103,27 @@ add_agbcc_module(B6296_FIELD_SCREEN_EFFECT_STARTUPDATEFLASHLEVELEFFECT field_scr
 add_agbcc_module(B6296_FIELD_SCREEN_EFFECT_STARTUPDATEORBFLASHEFFECT field_screen_effect_b6296_startupdateorbflasheffect NO_APPEND
     SOURCE field_screen_effect DEFINES B6296_FIELD_SCREEN_EFFECT_STARTUPDATEORBFLASHEFFECT
     SYMBOL_SIZES "StartUpdateOrbFlashEffect=96")
+add_agbcc_module(B6358_FIELD_SCREEN_EFFECT_FIELDCB_CONTINUESCRIPTUNIONROOM field_screen_effect_b6358_fieldcb_continuescriptunionroom NO_APPEND
+    SOURCE field_screen_effect DEFINES B6358_FIELD_SCREEN_EFFECT_FIELDCB_CONTINUESCRIPTUNIONROOM
+    SYMBOL_SIZES "FieldCB_ContinueScriptUnionRoom=32")
+add_agbcc_module(B6358_FIELD_SCREEN_EFFECT_FIELDCALLBACK_RETURNTOEVENTSCRIPT2 field_screen_effect_b6358_fieldcallback_returntoeventscript2 NO_APPEND
+    SOURCE field_screen_effect DEFINES B6358_FIELD_SCREEN_EFFECT_FIELDCALLBACK_RETURNTOEVENTSCRIPT2
+    SYMBOL_SIZES "FieldCallback_ReturnToEventScript2=32")
+add_agbcc_module(B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDCABLELINK field_screen_effect_b6358_fieldcb_returntofieldcablelink NO_APPEND
+    SOURCE field_screen_effect DEFINES B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDCABLELINK
+    SYMBOL_SIZES "FieldCB_ReturnToFieldCableLink=32")
+add_agbcc_module(B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDWIRELESSLINK field_screen_effect_b6358_fieldcb_returntofieldwirelesslink NO_APPEND
+    SOURCE field_screen_effect DEFINES B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDWIRELESSLINK
+    SYMBOL_SIZES "FieldCB_ReturnToFieldWirelessLink=32")
+add_agbcc_module(B6358_FIELD_SCREEN_EFFECT_MAPLDR_DEFAULT field_screen_effect_b6358_mapldr_default NO_APPEND
+    SOURCE field_screen_effect DEFINES B6358_FIELD_SCREEN_EFFECT_MAPLDR_DEFAULT
+    SYMBOL_SIZES "mapldr_default=24")
+add_agbcc_module(B6358_FIELD_SCREEN_EFFECT_FIELDCB_WARPEXITFADEFROMWHITE field_screen_effect_b6358_fieldcb_warpexitfadefromwhite NO_APPEND
+    SOURCE field_screen_effect DEFINES B6358_FIELD_SCREEN_EFFECT_FIELDCB_WARPEXITFADEFROMWHITE
+    SYMBOL_SIZES "FieldCB_WarpExitFadeFromWhite=24")
+add_agbcc_module(B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDNOSCRIPTCHECKMUSIC field_screen_effect_b6358_fieldcb_returntofieldnoscriptcheckmusic NO_APPEND
+    SOURCE field_screen_effect DEFINES B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDNOSCRIPTCHECKMUSIC
+    SYMBOL_SIZES "FieldCB_ReturnToFieldNoScriptCheckMusic=32")
 set(B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/field_screen_effect_matching_partial.ld")
 file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -120,10 +141,22 @@ file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.field_screen_effect_after_setplayervisibility)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6292_task0a_nop_for_a_while.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6292_after_task0a_nop_for_a_while)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_continuescriptunionroom.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6358_after_fieldcb_continuescriptunionroom)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6294_task0a_asap_script_env_2_enable_and_set_ctx_running.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_task0a_asap_script_env_2_enable_and_set_ctx_running)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6358_fieldcallback_returntoeventscript2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6358_after_fieldcallback_returntoeventscript2)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6294_fieldcb_continuescript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_fieldcb_continuescript)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_returntofieldcablelink.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6358_after_fieldcb_returntofieldcablelink)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_returntofieldwirelesslink.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6358_after_fieldcb_returntofieldwirelesslink)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6358_mapldr_default.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6358_after_mapldr_default)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_warpexitfadefromwhite.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6358_after_fieldcb_warpexitfadefromwhite)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6294_task_waitforfadeshowstartmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_task_waitforfadeshowstartmenu)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6294_returntofieldopenstartmenu.o\"(.text)\n"
@@ -132,6 +165,8 @@ file(WRITE "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6286_after_fieldcb_returntofieldopenstartmenu)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6294_fieldcb_returntofieldnoscript.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6294_after_fieldcb_returntofieldnoscript)\n"
+    "    \"${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_returntofieldnoscriptcheckmusic.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6358_after_fieldcb_returntofieldnoscriptcheckmusic)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6283_palettefadeactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/field_screen_effect.o\"(.text.b6283_after_palettefadeactive)\n"
     "    \"${C_BUILD_DIR}/field_screen_effect_b6292_waitforweatherfadein.o\"(.text)\n"
@@ -217,6 +252,13 @@ add_custom_command(
         "${C_BUILD_DIR}/field_screen_effect_b6296_setflash2scanlineeffectwindowboundary.o"
         "${C_BUILD_DIR}/field_screen_effect_b6296_startupdateflashleveleffect.o"
         "${C_BUILD_DIR}/field_screen_effect_b6296_startupdateorbflasheffect.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_continuescriptunionroom.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcallback_returntoeventscript2.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_returntofieldcablelink.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_returntofieldwirelesslink.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_mapldr_default.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_warpexitfadefromwhite.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_returntofieldnoscriptcheckmusic.o"
     DEPENDS "${ASM_BUILD_DIR}/field_screen_effect.o"
         "${C_BUILD_DIR}/field_screen_effect_setplayervisibility.o"
         "${B5793_FIELD_SCREEN_EFFECT_PARTIAL_SCRIPT}"
@@ -253,4 +295,11 @@ add_custom_command(
         "${C_BUILD_DIR}/field_screen_effect_b6296_setflash2scanlineeffectwindowboundary.o"
         "${C_BUILD_DIR}/field_screen_effect_b6296_startupdateflashleveleffect.o"
         "${C_BUILD_DIR}/field_screen_effect_b6296_startupdateorbflasheffect.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_continuescriptunionroom.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcallback_returntoeventscript2.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_returntofieldcablelink.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_returntofieldwirelesslink.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_mapldr_default.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_warpexitfadefromwhite.o"
+        "${C_BUILD_DIR}/field_screen_effect_b6358_fieldcb_returntofieldnoscriptcheckmusic.o"
     VERBATIM)

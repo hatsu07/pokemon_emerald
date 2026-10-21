@@ -1,3 +1,16 @@
+#if defined(B6358_OVERWORLD_CB2_LOADMAP2)
+typedef unsigned char B6358_u8;
+typedef signed char B6358_s8;
+typedef unsigned short B6358_u16;
+typedef signed short B6358_s16;
+typedef unsigned int B6358_u32;
+typedef signed int B6358_s32;
+
+#ifdef B6358_OVERWORLD_CB2_LOADMAP2
+extern B6358_u8 sMainRuntimeWork7[];extern void do_load_map_stuff_loop(void *);extern void SetFieldVBlankCallback(void);extern void SetMainCallback1(void (*)(void));extern void SetMainCallback2(void (*)(void));extern void CB1_Overworld(void);extern void CB2_Overworld(void);
+void CB2_LoadMap2(void){do_load_map_stuff_loop(sMainRuntimeWork7);SetFieldVBlankCallback();SetMainCallback1(CB1_Overworld);SetMainCallback2(CB2_Overworld);}
+#endif
+#else
 #if defined(B6342_OVERWORLD_GETLINKSENDQUEUELENGTH)
 typedef unsigned char B6342_u8;
 typedef signed char B6342_s8;
@@ -1096,3 +1109,5 @@ u8 SetDiveWarpDive(u16 x, u16 y) { return (u8)SetDiveWarp(5, x, y); }
 #endif /* B6335 ROM-exact matching-C slices */
 
 #endif /* B6342 ROM-exact matching-C slices */
+
+#endif /* B6358 ROM-exact matching-C slices */

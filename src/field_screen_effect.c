@@ -1,3 +1,40 @@
+#if defined(B6358_FIELD_SCREEN_EFFECT_FIELDCB_CONTINUESCRIPTUNIONROOM) || defined(B6358_FIELD_SCREEN_EFFECT_FIELDCALLBACK_RETURNTOEVENTSCRIPT2) || defined(B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDCABLELINK) || defined(B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDWIRELESSLINK) || defined(B6358_FIELD_SCREEN_EFFECT_MAPLDR_DEFAULT) || defined(B6358_FIELD_SCREEN_EFFECT_FIELDCB_WARPEXITFADEFROMWHITE) || defined(B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDNOSCRIPTCHECKMUSIC)
+typedef unsigned char B6358_u8;
+typedef signed char B6358_s8;
+typedef unsigned short B6358_u16;
+typedef signed short B6358_s16;
+typedef unsigned int B6358_u32;
+typedef signed int B6358_s32;
+
+#ifdef B6358_FIELD_SCREEN_EFFECT_FIELDCB_CONTINUESCRIPTUNIONROOM
+extern void ScriptContext2_Enable(void);extern void Overworld_PlaySpecialMapMusic(void);extern void pal_fill_black(void);extern void palette_bg_faded_fill_black(void);extern B6358_u8 CreateTask(void (*)(B6358_u8),B6358_u8);extern void task0A_nop_for_a_while(B6358_u8);
+void FieldCB_ContinueScriptUnionRoom(void){ScriptContext2_Enable();Overworld_PlaySpecialMapMusic();pal_fill_black();CreateTask(task0A_nop_for_a_while,10);}
+#endif
+#ifdef B6358_FIELD_SCREEN_EFFECT_FIELDCALLBACK_RETURNTOEVENTSCRIPT2
+extern void ScriptContext2_Enable(void);extern void Overworld_PlaySpecialMapMusic(void);extern void pal_fill_black(void);extern void palette_bg_faded_fill_black(void);extern B6358_u8 CreateTask(void (*)(B6358_u8),B6358_u8);extern void task0A_asap_script_env_2_enable_and_set_ctx_running(B6358_u8);
+void FieldCallback_ReturnToEventScript2(void){ScriptContext2_Enable();Overworld_PlaySpecialMapMusic();pal_fill_black();CreateTask(task0A_asap_script_env_2_enable_and_set_ctx_running,10);}
+#endif
+#ifdef B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDCABLELINK
+extern void ScriptContext2_Enable(void);extern void Overworld_PlaySpecialMapMusic(void);extern void pal_fill_black(void);extern void palette_bg_faded_fill_black(void);extern B6358_u8 CreateTask(void (*)(B6358_u8),B6358_u8);extern void Task_ReturnToFieldCableLink(B6358_u8);
+void FieldCB_ReturnToFieldCableLink(void){ScriptContext2_Enable();Overworld_PlaySpecialMapMusic();palette_bg_faded_fill_black();CreateTask(Task_ReturnToFieldCableLink,10);}
+#endif
+#ifdef B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDWIRELESSLINK
+extern void ScriptContext2_Enable(void);extern void Overworld_PlaySpecialMapMusic(void);extern void pal_fill_black(void);extern void palette_bg_faded_fill_black(void);extern B6358_u8 CreateTask(void (*)(B6358_u8),B6358_u8);extern void Task_ReturnToFieldWirelessLink(B6358_u8);
+void FieldCB_ReturnToFieldWirelessLink(void){ScriptContext2_Enable();Overworld_PlaySpecialMapMusic();palette_bg_faded_fill_black();CreateTask(Task_ReturnToFieldWirelessLink,10);}
+#endif
+#ifdef B6358_FIELD_SCREEN_EFFECT_MAPLDR_DEFAULT
+extern void Overworld_PlaySpecialMapMusic(void);extern void pal_fill_for_maplights(void);extern void SetUpWarpExitTask(void);extern void ScriptContext2_Enable(void);
+void mapldr_default(void){Overworld_PlaySpecialMapMusic();pal_fill_for_maplights();SetUpWarpExitTask();ScriptContext2_Enable();}
+#endif
+#ifdef B6358_FIELD_SCREEN_EFFECT_FIELDCB_WARPEXITFADEFROMWHITE
+extern void Overworld_PlaySpecialMapMusic(void);extern void FadeInFromWhite(void);extern void SetUpWarpExitTask(void);extern void ScriptContext2_Enable(void);
+void FieldCB_WarpExitFadeFromWhite(void){Overworld_PlaySpecialMapMusic();FadeInFromWhite();SetUpWarpExitTask();ScriptContext2_Enable();}
+#endif
+#ifdef B6358_FIELD_SCREEN_EFFECT_FIELDCB_RETURNTOFIELDNOSCRIPTCHECKMUSIC
+extern void ScriptContext2_Enable(void);extern void Overworld_PlaySpecialMapMusic(void);extern void pal_fill_black(void);extern void palette_bg_faded_fill_black(void);extern B6358_u8 CreateTask(void (*)(B6358_u8),B6358_u8);extern void Task_ReturnToFieldNoScript(B6358_u8);
+void FieldCB_ReturnToFieldNoScriptCheckMusic(void){ScriptContext2_Enable();Overworld_PlaySpecialMapMusic();pal_fill_black();CreateTask(Task_ReturnToFieldNoScript,10);}
+#endif
+#else
 #if defined(B6296_FIELD_SCREEN_EFFECT_SETFLASH2SCANLINEEFFECTWINDOWBOUNDARY) || defined(B6296_FIELD_SCREEN_EFFECT_STARTUPDATEFLASHLEVELEFFECT) || defined(B6296_FIELD_SCREEN_EFFECT_STARTUPDATEORBFLASHEFFECT)
 typedef unsigned char B6296_u8;
 typedef signed char B6296_s8;
@@ -232,3 +269,5 @@ void SetPlayerVisibility(u8 visible) { SetPlayerInvisibility(!visible); }
 #endif /* B6294 ROM-exact matching-C slices */
 
 #endif /* B6296 ROM-exact matching-C slices */
+
+#endif /* B6358 ROM-exact matching-C slices */

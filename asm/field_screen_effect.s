@@ -88,37 +88,11 @@ _080AE9E8:
 
 	.section .text.b6292_after_task0a_nop_for_a_while, "ax", %progbits
 
-	thumb_func_start FieldCB_ContinueScriptUnionRoom
-FieldCB_ContinueScriptUnionRoom:
-	push {lr}
-	bl ScriptContext2_Enable
-	bl Overworld_PlaySpecialMapMusic
-	bl pal_fill_black
-	ldr r0, _080AEA40
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AEA40: .4byte task0A_nop_for_a_while
-	thumb_func_end FieldCB_ContinueScriptUnionRoom
+	.section .text.b6358_after_fieldcb_continuescriptunionroom, "ax", %progbits
 
 	.section .text.b6294_after_task0a_asap_script_env_2_enable_and_set_ctx_running, "ax", %progbits
 
-	thumb_func_start FieldCallback_ReturnToEventScript2
-FieldCallback_ReturnToEventScript2:
-	push {lr}
-	bl ScriptContext2_Enable
-	bl Overworld_PlaySpecialMapMusic
-	bl pal_fill_black
-	ldr r0, _080AEA80
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AEA80: .4byte task0A_asap_script_env_2_enable_and_set_ctx_running
-	thumb_func_end FieldCallback_ReturnToEventScript2
+	.section .text.b6358_after_fieldcallback_returntoeventscript2, "ax", %progbits
 
 	.section .text.b6294_after_fieldcb_continuescript, "ax", %progbits
 
@@ -182,20 +156,7 @@ _080AEB0A:
 	bx r0
 	thumb_func_end Task_ReturnToFieldCableLink
 
-	thumb_func_start FieldCB_ReturnToFieldCableLink
-FieldCB_ReturnToFieldCableLink:
-	push {lr}
-	bl ScriptContext2_Enable
-	bl Overworld_PlaySpecialMapMusic
-	bl palette_bg_faded_fill_black
-	ldr r0, _080AEB2C
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AEB2C: .4byte Task_ReturnToFieldCableLink
-	thumb_func_end FieldCB_ReturnToFieldCableLink
+	.section .text.b6358_after_fieldcb_returntofieldcablelink, "ax", %progbits
 
 	thumb_func_start Task_ReturnToFieldWirelessLink
 Task_ReturnToFieldWirelessLink:
@@ -314,20 +275,7 @@ _080AEC08:
 	.align 2, 0
 	thumb_func_end Task_ReturnToFieldRecordMixing
 
-	thumb_func_start FieldCB_ReturnToFieldWirelessLink
-FieldCB_ReturnToFieldWirelessLink:
-	push {lr}
-	bl ScriptContext2_Enable
-	bl Overworld_PlaySpecialMapMusic
-	bl palette_bg_faded_fill_black
-	ldr r0, _080AEC2C
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AEC2C: .4byte Task_ReturnToFieldWirelessLink
-	thumb_func_end FieldCB_ReturnToFieldWirelessLink
+	.section .text.b6358_after_fieldcb_returntofieldwirelesslink, "ax", %progbits
 
 	thumb_func_start SetUpWarpExitTask
 SetUpWarpExitTask:
@@ -378,29 +326,9 @@ _080AEC8C: .4byte Task_ExitNonDoor
 _080AEC90: .4byte Task_ExitNonAnimDoor
 	thumb_func_end SetUpWarpExitTask
 
-	thumb_func_start mapldr_default
-mapldr_default:
-	push {lr}
-	bl Overworld_PlaySpecialMapMusic
-	bl pal_fill_for_maplights
-	bl SetUpWarpExitTask
-	bl ScriptContext2_Enable
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end mapldr_default
+	.section .text.b6358_after_mapldr_default, "ax", %progbits
 
-	thumb_func_start FieldCB_WarpExitFadeFromWhite
-FieldCB_WarpExitFadeFromWhite:
-	push {lr}
-	bl Overworld_PlaySpecialMapMusic
-	bl FadeInFromWhite
-	bl SetUpWarpExitTask
-	bl ScriptContext2_Enable
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end FieldCB_WarpExitFadeFromWhite
+	.section .text.b6358_after_fieldcb_warpexitfadefromwhite, "ax", %progbits
 
 	thumb_func_start FieldCB_WarpExitFadeFromBlack
 FieldCB_WarpExitFadeFromBlack:
@@ -743,20 +671,7 @@ _080AEFC8:
 
 	.section .text.b6294_after_fieldcb_returntofieldnoscript, "ax", %progbits
 
-	thumb_func_start FieldCB_ReturnToFieldNoScriptCheckMusic
-FieldCB_ReturnToFieldNoScriptCheckMusic:
-	push {lr}
-	bl ScriptContext2_Enable
-	bl Overworld_PlaySpecialMapMusic
-	bl pal_fill_black
-	ldr r0, _080AF008
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080AF008: .4byte Task_ReturnToFieldNoScript
-	thumb_func_end FieldCB_ReturnToFieldNoScriptCheckMusic
+	.section .text.b6358_after_fieldcb_returntofieldnoscriptcheckmusic, "ax", %progbits
 
 	.section .text.b6283_after_palettefadeactive, "ax", %progbits
 
