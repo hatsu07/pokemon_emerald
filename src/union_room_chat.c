@@ -1,3 +1,24 @@
+#if defined(B6363_UNION_ROOM_CHAT_GETRECEIVEDPLAYERINDEX) || defined(B6363_UNION_ROOM_CHAT_GETTEXTENTRYCURSORPOSITION) || defined(B6363_UNION_ROOM_CHAT_RESETDISPLAYSTATEDATA)
+typedef unsigned char B6363_u8;
+typedef signed char B6363_s8;
+typedef unsigned short B6363_u16;
+typedef signed short B6363_s16;
+typedef unsigned int B6363_u32;
+typedef signed int B6363_s32;
+
+#ifdef B6363_UNION_ROOM_CHAT_GETRECEIVEDPLAYERINDEX
+extern B6363_u8 *sWork;
+B6363_u8 GetReceivedPlayerIndex(void){return sWork[22];}
+#endif
+#ifdef B6363_UNION_ROOM_CHAT_GETTEXTENTRYCURSORPOSITION
+extern B6363_u8 *sWork;
+B6363_u8 GetTextEntryCursorPosition(void){return sWork[21];}
+#endif
+#ifdef B6363_UNION_ROOM_CHAT_RESETDISPLAYSTATEDATA
+
+void ResetDisplayStateData(void *data){B6363_u16 zero=0;B6363_u16 full=255;B6363_u16 *p=(B6363_u16 *)data;p[12]=full;p[15]=full;p[13]=zero;}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner union_room_chat. */
 #if defined(B5762_UNION_ROOM_CHAT_GETMESSAGEENTRYBUFFER) || defined(B5762_UNION_ROOM_CHAT_GETLASTRECEIVEDMESSAGE) || defined(B5762_UNION_ROOM_CHAT_GETRECEIVEDPLAYERNAME) || defined(B5798_UNION_ROOM_CHAT_GETCURRENTKEYBOARDPAGE)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -15,3 +36,5 @@ extern u8 * sWork;
 u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif
 #endif
+
+#endif /* B6363 ROM-exact matching-C slices */

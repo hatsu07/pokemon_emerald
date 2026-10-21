@@ -12320,15 +12320,7 @@ _080117BC: .4byte sRfuReqConfigTemplate
 _080117C0: .4byte Task_UnionRoomListen
 	thumb_func_end InitializeRfuLinkManager_EnterUnionRoom
 
-	thumb_func_start ReadU16
-ReadU16:
-	ldrb r1, [r0, #1]
-	lsls r1, r1, #8
-	ldrb r0, [r0]
-	orrs r0, r1
-	bx lr
-	.align 2, 0
-	thumb_func_end ReadU16
+	.section .text.b6363_after_readu16, "ax", %progbits
 
 	thumb_func_start GetPartnerIndexByNameAndTrainerID
 GetPartnerIndexByNameAndTrainerID:

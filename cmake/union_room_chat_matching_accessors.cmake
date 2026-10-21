@@ -7,6 +7,15 @@ add_agbcc_module(B5762_UNION_ROOM_CHAT_GETRECEIVEDPLAYERNAME union_room_chat_get
     SOURCE union_room_chat DEFINES B5762_UNION_ROOM_CHAT_GETRECEIVEDPLAYERNAME)
 add_agbcc_module(B5798_UNION_ROOM_CHAT_GETCURRENTKEYBOARDPAGE union_room_chat_getcurrentkeyboardpage NO_APPEND
     SOURCE union_room_chat DEFINES B5798_UNION_ROOM_CHAT_GETCURRENTKEYBOARDPAGE)
+add_agbcc_module(B6363_UNION_ROOM_CHAT_GETRECEIVEDPLAYERINDEX union_room_chat_b6363_getreceivedplayerindex NO_APPEND
+    SOURCE union_room_chat DEFINES B6363_UNION_ROOM_CHAT_GETRECEIVEDPLAYERINDEX
+    SYMBOL_SIZES "GetReceivedPlayerIndex=12")
+add_agbcc_module(B6363_UNION_ROOM_CHAT_GETTEXTENTRYCURSORPOSITION union_room_chat_b6363_gettextentrycursorposition NO_APPEND
+    SOURCE union_room_chat DEFINES B6363_UNION_ROOM_CHAT_GETTEXTENTRYCURSORPOSITION
+    SYMBOL_SIZES "GetTextEntryCursorPosition=12")
+add_agbcc_module(B6363_UNION_ROOM_CHAT_RESETDISPLAYSTATEDATA union_room_chat_b6363_resetdisplaystatedata NO_APPEND
+    SOURCE union_room_chat DEFINES B6363_UNION_ROOM_CHAT_RESETDISPLAYSTATEDATA
+    SYMBOL_SIZES "ResetDisplayStateData=12")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -18,8 +27,14 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getmessageentrybuffer)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getlastreceivedmessage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getlastreceivedmessage)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6363_getreceivedplayerindex.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6363_after_getreceivedplayerindex)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6363_gettextentrycursorposition.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6363_after_gettextentrycursorposition)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getreceivedplayername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getreceivedplayername)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6363_resetdisplaystatedata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6363_after_resetdisplaystatedata)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -31,10 +46,16 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
         "${C_BUILD_DIR}/union_room_chat_getlastreceivedmessage.o"
         "${C_BUILD_DIR}/union_room_chat_getreceivedplayername.o"
+        "${C_BUILD_DIR}/union_room_chat_b6363_getreceivedplayerindex.o"
+        "${C_BUILD_DIR}/union_room_chat_b6363_gettextentrycursorposition.o"
+        "${C_BUILD_DIR}/union_room_chat_b6363_resetdisplaystatedata.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
         "${C_BUILD_DIR}/union_room_chat_getlastreceivedmessage.o"
         "${C_BUILD_DIR}/union_room_chat_getreceivedplayername.o"
         "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/union_room_chat_b6363_getreceivedplayerindex.o"
+        "${C_BUILD_DIR}/union_room_chat_b6363_gettextentrycursorposition.o"
+        "${C_BUILD_DIR}/union_room_chat_b6363_resetdisplaystatedata.o"
     VERBATIM)

@@ -2583,25 +2583,9 @@ _0801EF7C: .4byte sWork
 
 	.section .text.union_room_chat_after_getlastreceivedmessage, "ax", %progbits
 
-	thumb_func_start GetReceivedPlayerIndex
-GetReceivedPlayerIndex:
-	ldr r0, _0801EF94
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x16]
-	bx lr
-	.align 2, 0
-_0801EF94: .4byte sWork
-	thumb_func_end GetReceivedPlayerIndex
+	.section .text.b6363_after_getreceivedplayerindex, "ax", %progbits
 
-	thumb_func_start GetTextEntryCursorPosition
-GetTextEntryCursorPosition:
-	ldr r0, _0801EFA0
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x15]
-	bx lr
-	.align 2, 0
-_0801EFA0: .4byte sWork
-	thumb_func_end GetTextEntryCursorPosition
+	.section .text.b6363_after_gettextentrycursorposition, "ax", %progbits
 
 	thumb_func_start GetLastCharKeyboardPage
 GetLastCharKeyboardPage:
@@ -3074,15 +3058,7 @@ _0801F37C: .4byte sDisplayWork
 _0801F380: .4byte gScanlineEffect
 	thumb_func_end FreeDisplay
 
-	thumb_func_start ResetDisplayStateData
-ResetDisplayStateData:
-	movs r2, #0
-	movs r1, #0xff
-	strh r1, [r0, #0x18]
-	strh r1, [r0, #0x1e]
-	strh r2, [r0, #0x1a]
-	bx lr
-	thumb_func_end ResetDisplayStateData
+	.section .text.b6363_after_resetdisplaystatedata, "ax", %progbits
 
 	thumb_func_start ResetDisplaySubtasks
 ResetDisplaySubtasks:

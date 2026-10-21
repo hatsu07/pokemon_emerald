@@ -28,6 +28,9 @@ add_agbcc_module(B5804_BATTLE_SETUP_GETLASTBEATENREMATCHTRAINERID battle_setup_g
     SOURCE battle_setup DEFINES B5804_BATTLE_SETUP_GETLASTBEATENREMATCHTRAINERID)
 add_agbcc_module(B5881_BATTLE_SETUP_BATTLESETUP_STARTBATTLEPIKEWILDBATTLE battle_setup_battlesetup_startbattlepikewildbattle NO_APPEND
     SOURCE battle_setup DEFINES B5881_BATTLE_SETUP_BATTLESETUP_STARTBATTLEPIKEWILDBATTLE)
+add_agbcc_module(B6363_BATTLE_SETUP_TRAINERBATTLELOADARG16 battle_setup_b6363_trainerbattleloadarg16 NO_APPEND
+    SOURCE battle_setup DEFINES B6363_BATTLE_SETUP_TRAINERBATTLELOADARG16
+    SYMBOL_SIZES "TrainerBattleLoadArg16=12")
 set(B5760_BATTLE_SETUP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_setup_matching_partial.ld")
 file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -35,6 +38,8 @@ file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_setup_battlesetup_startbattlepikewildbattle.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_battlesetup_startbattlepikewildbattle)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_b6363_trainerbattleloadarg16.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.b6363_after_trainerbattleloadarg16)\n"
     "    \"${C_BUILD_DIR}/battle_setup_gettrainerbflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainerbflag)\n"
     "    \"${C_BUILD_DIR}/battle_setup_gettraineraflag.o\"(.text)\n"
@@ -79,6 +84,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_setup_getrematchtrainerid.o"
         "${C_BUILD_DIR}/battle_setup_getlastbeatenrematchtrainerid.o"
         "${C_BUILD_DIR}/battle_setup_battlesetup_startbattlepikewildbattle.o"
+        "${C_BUILD_DIR}/battle_setup_b6363_trainerbattleloadarg16.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_setup.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbflag.o"
         "${C_BUILD_DIR}/battle_setup_gettraineraflag.o"
@@ -94,4 +100,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_setup_getlastbeatenrematchtrainerid.o"
         "${C_BUILD_DIR}/battle_setup_battlesetup_startbattlepikewildbattle.o"
         "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/battle_setup_b6363_trainerbattleloadarg16.o"
     VERBATIM)

@@ -3070,15 +3070,7 @@ _0802BDC8: .4byte sPokemonJump
 _0802BDCC: .4byte 0x000005FF
 	thumb_func_end ResetVineAfterHit
 
-	thumb_func_start IsGameOver
-IsGameOver:
-	ldr r0, _0802BDD8
-	ldr r0, [r0]
-	ldr r0, [r0, #0x10]
-	bx lr
-	.align 2, 0
-_0802BDD8: .4byte sPokemonJump
-	thumb_func_end IsGameOver
+	.section .text.b6363_after_isgameover, "ax", %progbits
 
 	thumb_func_start ResetPlayersJumpStates
 ResetPlayersJumpStates:
@@ -5269,15 +5261,7 @@ FreeWindowsAndDigitObj:
 	.align 2, 0
 	thumb_func_end FreeWindowsAndDigitObj
 
-	thumb_func_start InitPokeJumpGfx
-InitPokeJumpGfx:
-	movs r1, #0
-	strh r1, [r0, #4]
-	str r1, [r0]
-	movs r1, #0xff
-	strh r1, [r0, #0x12]
-	bx lr
-	thumb_func_end InitPokeJumpGfx
+	.section .text.b6363_after_initpokejumpgfx, "ax", %progbits
 
 	thumb_func_start SetUpPokeJumpGfxFuncById
 SetUpPokeJumpGfxFuncById:

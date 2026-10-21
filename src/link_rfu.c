@@ -1,3 +1,16 @@
+#if defined(B6363_LINK_RFU_READU16)
+typedef unsigned char B6363_u8;
+typedef signed char B6363_s8;
+typedef unsigned short B6363_u16;
+typedef signed short B6363_s16;
+typedef unsigned int B6363_u32;
+typedef signed int B6363_s32;
+
+#ifdef B6363_LINK_RFU_READU16
+
+B6363_u16 ReadU16(const B6363_u8 *data){return (B6363_u16)((data[1]<<8)|data[0]);}
+#endif
+#else
 #if defined(B6361_LINK_RFU_RFU_LMAN_SETLMANCALLBACK)
 typedef unsigned char B6361_u8;
 typedef signed char B6361_s8;
@@ -73,3 +86,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6359 ROM-exact matching-C slices */
 
 #endif /* B6361 ROM-exact matching-C slices */
+
+#endif /* B6363 ROM-exact matching-C slices */

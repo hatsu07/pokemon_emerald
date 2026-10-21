@@ -1543,15 +1543,7 @@ TrainerBattleLoadArg32:
 	bx lr
 	thumb_func_end TrainerBattleLoadArg32
 
-	thumb_func_start TrainerBattleLoadArg16
-TrainerBattleLoadArg16:
-	adds r1, r0, #0
-	ldrb r0, [r1]
-	ldrb r1, [r1, #1]
-	lsls r1, r1, #8
-	orrs r0, r1
-	bx lr
-	thumb_func_end TrainerBattleLoadArg16
+	.section .text.b6363_after_trainerbattleloadarg16, "ax", %progbits
 
 	thumb_func_start TrainerBattleLoadArg8
 TrainerBattleLoadArg8:

@@ -37,6 +37,9 @@ add_agbcc_module(B6359_LINK_RFU_RFU_ISMASTER link_rfu_b6359_rfu_ismaster NO_APPE
 add_agbcc_module(B6361_LINK_RFU_RFU_LMAN_SETLMANCALLBACK link_rfu_b6361_rfu_lman_setlmancallback NO_APPEND
     SOURCE link_rfu DEFINES B6361_LINK_RFU_RFU_LMAN_SETLMANCALLBACK
     SYMBOL_SIZES "rfu_LMAN_setLMANCallback=12")
+add_agbcc_module(B6363_LINK_RFU_READU16 link_rfu_b6363_readu16 NO_APPEND
+    SOURCE link_rfu DEFINES B6363_LINK_RFU_READU16
+    SYMBOL_SIZES "ReadU16=12")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -66,6 +69,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_rfuvsync)\n"
     "    \"${C_BUILD_DIR}/link_rfu_isunionroomlistentaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_isunionroomlistentaskactive)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6363_readu16.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6363_after_readu16)\n"
     "    \"${C_BUILD_DIR}/link_rfu_getrfusendqueuelength.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_getrfusendqueuelength)\n"
     "  }\n"
@@ -88,6 +93,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6359_rfugetstatus.o"
         "${C_BUILD_DIR}/link_rfu_b6359_rfu_ismaster.o"
         "${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o"
+        "${C_BUILD_DIR}/link_rfu_b6363_readu16.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -103,4 +109,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6359_rfugetstatus.o"
         "${C_BUILD_DIR}/link_rfu_b6359_rfu_ismaster.o"
         "${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o"
+        "${C_BUILD_DIR}/link_rfu_b6363_readu16.o"
     VERBATIM)

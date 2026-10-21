@@ -1,3 +1,16 @@
+#if defined(B6363_BATTLE_SETUP_TRAINERBATTLELOADARG16)
+typedef unsigned char B6363_u8;
+typedef signed char B6363_s8;
+typedef unsigned short B6363_u16;
+typedef signed short B6363_s16;
+typedef unsigned int B6363_u32;
+typedef signed int B6363_s32;
+
+#ifdef B6363_BATTLE_SETUP_TRAINERBATTLELOADARG16
+
+B6363_u16 TrainerBattleLoadArg16(const B6363_u8 *data){return (B6363_u16)(data[0]|(data[1]<<8));}
+#endif
+#else
 /* Batch5760: matching C functions from original ASM owner battle_setup. */
 #if defined(B5760_BATTLE_SETUP_GETTRAINERBATTLEMODE) || defined(B5762_BATTLE_SETUP_GETTRAINERBFLAG) || defined(B5762_BATTLE_SETUP_GETTRAINERAFLAG) || defined(B5762_BATTLE_SETUP_HASTRAINERBEENFOUGHT) || defined(B5762_BATTLE_SETUP_SETTRAINERFLAG) || defined(B5762_BATTLE_SETUP_GETTRAINERWONSPEECH) || defined(B5762_BATTLE_SETUP_GETTRAINERCANTBATTLESPEECH) || defined(B5774_BATTLE_SETUP_SETBATTLEDTRAINERFLAG) || defined(B5800_BATTLE_SETUP_RESETTRAINEROPPONENTIDS) || defined(B5800_BATTLE_SETUP_CLEARTRAINERFLAG) || defined(B5804_BATTLE_SETUP_GETREMATCHTRAINERID) || defined(B5804_BATTLE_SETUP_GETLASTBEATENREMATCHTRAINERID) || defined(B5881_BATTLE_SETUP_BATTLESETUP_STARTBATTLEPIKEWILDBATTLE)
 typedef unsigned char u8; typedef signed char s8; typedef unsigned short u16; typedef signed short s16; typedef unsigned int u32; typedef signed int s32;
@@ -58,3 +71,5 @@ void BattleSetup_StartBattlePikeWildBattle(void) { DoBattlePikeWildBattle(); }
 
 #endif
 #endif
+
+#endif /* B6363 ROM-exact matching-C slices */
