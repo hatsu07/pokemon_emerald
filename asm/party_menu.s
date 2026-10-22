@@ -6549,41 +6549,7 @@ _081B352C: .4byte gPlayerPartyCount
 _081B3530: .4byte CB2_ReturnToPartyMenuFromSummaryScreen
 	thumb_func_end CB2_ShowPokemonSummaryScreen
 
-	thumb_func_start CB2_ReturnToPartyMenuFromSummaryScreen
-CB2_ReturnToPartyMenuFromSummaryScreen:
-	push {lr}
-	sub sp, #0xc
-	ldr r2, _081B356C
-	ldrb r0, [r2, #8]
-	movs r1, #0x80
-	orrs r0, r1
-	strb r0, [r2, #8]
-	ldr r3, _081B3570
-	ldr r0, _081B3574
-	ldrb r0, [r0]
-	strb r0, [r3, #9]
-	ldrb r0, [r3, #8]
-	lsls r0, r0, #0x1c
-	lsrs r0, r0, #0x1c
-	ldrb r2, [r3, #0xb]
-	movs r1, #0x15
-	str r1, [sp]
-	ldr r1, _081B3578
-	str r1, [sp, #4]
-	ldr r1, [r3]
-	str r1, [sp, #8]
-	movs r1, #0xff
-	movs r3, #1
-	bl InitPartyMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B356C: .4byte gPaletteFade
-_081B3570: .4byte gPartyMenu
-_081B3574: .4byte gLastViewedMonIndex
-_081B3578: .4byte Task_TryCreateSelectionWindow
-	thumb_func_end CB2_ReturnToPartyMenuFromSummaryScreen
+	.section .text.b6517_after_cb2_returntopartymenufromsummaryscreen, "ax", %progbits
 
 	thumb_func_start CursorCb_Switch
 CursorCb_Switch:

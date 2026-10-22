@@ -294,6 +294,9 @@ add_agbcc_module(B6515_PARTY_MENU_GETFACILITYCANCELSTRING party_menu_b6515_getfa
 add_agbcc_module(B6515_PARTY_MENU_CB2_CHOOSECONTESTMON party_menu_b6515_cb2_choosecontestmon NO_APPEND
     SOURCE party_menu DEFINES B6515_PARTY_MENU_CB2_CHOOSECONTESTMON
     SYMBOL_SIZES "CB2_ChooseContestMon=64")
+add_agbcc_module(B6517_PARTY_MENU_CB2_RETURNTOPARTYMENUFROMSUMMARYSCREEN party_menu_b6517_cb2_returntopartymenufromsummaryscreen NO_APPEND
+    SOURCE party_menu DEFINES B6517_PARTY_MENU_CB2_RETURNTOPARTYMENUFROMSUMMARYSCREEN
+    SYMBOL_SIZES "CB2_ReturnToPartyMenuFromSummaryScreen=72")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -357,6 +360,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6482_after_task_trycreateselectionwindow)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_give.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_give)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6517_cb2_returntopartymenufromsummaryscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6517_after_cb2_returntopartymenufromsummaryscreen)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6515_slidepartymenuboxspritesonestep.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_slidepartymenuboxspritesonestep)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_summary.o\"(.text)\n"
@@ -606,6 +611,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6515_task_setsacredashcb.o"
         "${C_BUILD_DIR}/party_menu_b6515_getfacilitycancelstring.o"
         "${C_BUILD_DIR}/party_menu_b6515_cb2_choosecontestmon.o"
+        "${C_BUILD_DIR}/party_menu_b6517_cb2_returntopartymenufromsummaryscreen.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -708,4 +714,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6515_task_setsacredashcb.o"
         "${C_BUILD_DIR}/party_menu_b6515_getfacilitycancelstring.o"
         "${C_BUILD_DIR}/party_menu_b6515_cb2_choosecontestmon.o"
+        "${C_BUILD_DIR}/party_menu_b6517_cb2_returntopartymenufromsummaryscreen.o"
     VERBATIM)

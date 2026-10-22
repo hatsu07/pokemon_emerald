@@ -1,3 +1,15 @@
+#if defined(B6517_PARTY_MENU_CB2_RETURNTOPARTYMENUFROMSUMMARYSCREEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPaletteFade[],gPartyMenu[],gLastViewedMonIndex;extern void InitPartyMenu(u8,u8,u8,u8,u8,void (*)(u8),void (*)(void));extern void Task_TryCreateSelectionWindow(u8);
+void CB2_ReturnToPartyMenuFromSummaryScreen(void){{u8 val=gPaletteFade[8];gPaletteFade[8]=val|0x80;}gPartyMenu[9]=gLastViewedMonIndex;InitPartyMenu((u8)(gPartyMenu[8]<<4)>>4,255,gPartyMenu[11],1,21,Task_TryCreateSelectionWindow,*(void (**)(void))gPartyMenu);}
+
+#else
 #if defined(B6515_PARTY_MENU_POKEMON_AILMENTS_GET_PRIMARY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1150,3 +1162,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6512 proven ROM-exact pure-C slices */
 
 #endif /* Batch6515 proven ROM-exact pure-C slices */
+
+#endif /* Batch6517 proven ROM-exact pure-C slices */
