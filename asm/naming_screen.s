@@ -3120,27 +3120,7 @@ _080E3BCC:
 	bx r0
 	thumb_func_end InputState_Enabled
 
-	thumb_func_start NamingScreen_InputState_Override
-NamingScreen_InputState_Override:
-	push {lr}
-	adds r2, r0, #0
-	movs r0, #0
-	strh r0, [r2, #0xa]
-	ldr r0, _080E3BF0
-	ldrh r1, [r0, #0x2e]
-	movs r0, #0x80
-	lsls r0, r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _080E3BEA
-	movs r0, #7
-	strh r0, [r2, #0xa]
-_080E3BEA:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E3BF0: .4byte gMain
-	thumb_func_end NamingScreen_InputState_Override
+	.section .text.b6428_after_namingscreen_inputstate_override, "ax", %progbits
 
 	thumb_func_start HandleDpadMovement
 HandleDpadMovement:

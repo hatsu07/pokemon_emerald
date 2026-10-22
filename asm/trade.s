@@ -5762,29 +5762,7 @@ _08079ACE:
 	bx r0
 	thumb_func_end QueueAction
 
-	thumb_func_start GetNumQueuedActions
-GetNumQueuedActions:
-	push {lr}
-	movs r3, #0
-	ldr r0, _08079AF8
-	ldr r0, [r0]
-	movs r2, #0x8d
-	lsls r2, r2, #4
-	adds r1, r0, r2
-	movs r2, #3
-_08079AE4:
-	ldrb r0, [r1]
-	adds r3, r3, r0
-	adds r1, #8
-	subs r2, #1
-	cmp r2, #0
-	bge _08079AE4
-	adds r0, r3, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08079AF8: .4byte sTradeMenu
-	thumb_func_end GetNumQueuedActions
+	.section .text.b6428_after_getnumqueuedactions, "ax", %progbits
 
 	thumb_func_start DoQueuedActions
 DoQueuedActions:

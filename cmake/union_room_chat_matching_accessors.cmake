@@ -52,6 +52,9 @@ add_agbcc_module(B6417_UNION_ROOM_CHAT_DESTROYSTDMESSAGEWINDOW union_room_chat_b
 add_agbcc_module(B6426_UNION_ROOM_CHAT_FREESPRITES union_room_chat_b6426_freesprites NO_APPEND
     SOURCE union_room_chat DEFINES B6426_UNION_ROOM_CHAT_FREESPRITES
     SYMBOL_SIZES "FreeSprites=24")
+add_agbcc_module(B6428_UNION_ROOM_CHAT_CHATMESSAGEISNOTEMPTY union_room_chat_b6428_chatmessageisnotempty NO_APPEND
+    SOURCE union_room_chat DEFINES B6428_UNION_ROOM_CHAT_CHATMESSAGEISNOTEMPTY
+    SYMBOL_SIZES "ChatMessageIsNotEmpty=28")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -59,6 +62,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6368_setchatfunction.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6368_after_setchatfunction)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6428_chatmessageisnotempty.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6428_after_chatmessageisnotempty)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6403_getendofmessageptr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6403_after_getendofmessageptr)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o\"(.text)\n"
@@ -121,6 +126,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6417_destroyyesnomenuwindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6417_destroystdmessagewindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6426_freesprites.o"
+        "${C_BUILD_DIR}/union_room_chat_b6428_chatmessageisnotempty.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -142,4 +148,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6417_destroyyesnomenuwindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6417_destroystdmessagewindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6426_freesprites.o"
+        "${C_BUILD_DIR}/union_room_chat_b6428_chatmessageisnotempty.o"
     VERBATIM)

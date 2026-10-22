@@ -2879,19 +2879,7 @@ _0800CFE0: .4byte sRfuManagerStatus
 _0800CFE4: .4byte sRfuStatusBufferB
 	thumb_func_end rfu_LMAN_checkNICommunicateStatus
 
-	thumb_func_start rfu_LMAN_setMSCCallback
-rfu_LMAN_setMSCCallback:
-	push {lr}
-	ldr r1, _0800CFF8
-	str r0, [r1, #0x44]
-	ldr r0, _0800CFFC
-	bl rfu_setMSCCallback
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800CFF8: .4byte sRfuLinkWork5
-_0800CFFC: .4byte rfu_LMAN_MSC_callback
-	thumb_func_end rfu_LMAN_setMSCCallback
+	.section .text.b6428_after_rfu_lman_setmsccallback, "ax", %progbits
 
 	.section .text.b6361_after_rfu_lman_setlmancallback, "ax", %progbits
 
@@ -6254,24 +6242,7 @@ _0800E9D4: .4byte Task_ChildSearchForParent
 _0800E9D8: .4byte sRfuLinkWork8
 	thumb_func_end CreateTask_ChildSearchForParent
 
-	thumb_func_start LmanAcceptSlotFlagIsNotZero
-LmanAcceptSlotFlagIsNotZero:
-	push {lr}
-	ldr r0, _0800E9EC
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0800E9F0
-	movs r0, #0
-	b _0800E9F2
-	.align 2, 0
-_0800E9EC: .4byte sRfuLinkWork5
-_0800E9F0:
-	movs r0, #1
-_0800E9F2:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end LmanAcceptSlotFlagIsNotZero
+	.section .text.b6428_after_lmanacceptslotflagisnotzero, "ax", %progbits
 
 	thumb_func_start LinkRfu_StopManagerAndFinalizeSlots
 LinkRfu_StopManagerAndFinalizeSlots:
@@ -12734,25 +12705,7 @@ _08011D0A:
 	bx r0
 	thumb_func_end TryConnectToUnionRoomParent
 
-	thumb_func_start IsRfuRecoveringFromLinkLoss
-IsRfuRecoveringFromLinkLoss:
-	push {lr}
-	ldr r0, _08011D20
-	adds r0, #0xf0
-	ldrb r0, [r0]
-	cmp r0, #1
-	beq _08011D24
-	movs r0, #0
-	b _08011D26
-	.align 2, 0
-_08011D20: .4byte sRfuLinkWork8
-_08011D24:
-	movs r0, #1
-_08011D26:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsRfuRecoveringFromLinkLoss
+	.section .text.b6428_after_isrfurecoveringfromlinkloss, "ax", %progbits
 
 	thumb_func_start IsRfuCommunicatingWithAllChildren
 IsRfuCommunicatingWithAllChildren:

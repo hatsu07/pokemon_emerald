@@ -97,6 +97,15 @@ add_agbcc_module(B6417_LINK_RFU_RFU_LMAN_ENDMANAGER link_rfu_b6417_rfu_lman_endm
 add_agbcc_module(B6426_LINK_RFU_RFU_SETBERRYBLENDERLINKCALLBACK link_rfu_b6426_rfu_setberryblenderlinkcallback NO_APPEND
     SOURCE link_rfu DEFINES B6426_LINK_RFU_RFU_SETBERRYBLENDERLINKCALLBACK
     SYMBOL_SIZES "Rfu_SetBerryBlenderLinkCallback=28")
+add_agbcc_module(B6428_LINK_RFU_RFU_LMAN_SETMSCCALLBACK link_rfu_b6428_rfu_lman_setmsccallback NO_APPEND
+    SOURCE link_rfu DEFINES B6428_LINK_RFU_RFU_LMAN_SETMSCCALLBACK
+    SYMBOL_SIZES "rfu_LMAN_setMSCCallback=24")
+add_agbcc_module(B6428_LINK_RFU_LMANACCEPTSLOTFLAGISNOTZERO link_rfu_b6428_lmanacceptslotflagisnotzero NO_APPEND
+    SOURCE link_rfu DEFINES B6428_LINK_RFU_LMANACCEPTSLOTFLAGISNOTZERO
+    SYMBOL_SIZES "LmanAcceptSlotFlagIsNotZero=28")
+add_agbcc_module(B6428_LINK_RFU_ISRFURECOVERINGFROMLINKLOSS link_rfu_b6428_isrfurecoveringfromlinkloss NO_APPEND
+    SOURCE link_rfu DEFINES B6428_LINK_RFU_ISRFURECOVERINGFROMLINKLOSS
+    SYMBOL_SIZES "IsRfuRecoveringFromLinkLoss=28")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -108,12 +117,16 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_lman_powerdownrfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6411_rfu_lman_child_linkrecoveryprocess.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6411_after_rfu_lman_child_linkrecoveryprocess)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6428_rfu_lman_setmsccallback.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_rfu_lman_setmsccallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6361_after_rfu_lman_setlmancallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6082_link_rfu_after_debug_noops)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6366_rfu_getindexofnewestchild.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfu_getindexofnewestchild)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6428_lmanacceptslotflagisnotzero.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_lmanacceptslotflagisnotzero)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_stopunionroomlinkmanager.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_stopunionroomlinkmanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o\"(.text)\n"
@@ -162,6 +175,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_isunionroomlistentaskactive)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6363_readu16.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6363_after_readu16)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6428_isrfurecoveringfromlinkloss.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_isrfurecoveringfromlinkloss)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6414_debug_printempty.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6414_after_debug_printempty)\n"
     "    \"${C_BUILD_DIR}/link_rfu_getrfusendqueuelength.o\"(.text)\n"
@@ -208,6 +223,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6414_debug_printempty.o"
         "${C_BUILD_DIR}/link_rfu_b6417_rfu_lman_endmanager.o"
         "${C_BUILD_DIR}/link_rfu_b6426_rfu_setberryblenderlinkcallback.o"
+        "${C_BUILD_DIR}/link_rfu_b6428_rfu_lman_setmsccallback.o"
+        "${C_BUILD_DIR}/link_rfu_b6428_lmanacceptslotflagisnotzero.o"
+        "${C_BUILD_DIR}/link_rfu_b6428_isrfurecoveringfromlinkloss.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -243,4 +261,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6414_debug_printempty.o"
         "${C_BUILD_DIR}/link_rfu_b6417_rfu_lman_endmanager.o"
         "${C_BUILD_DIR}/link_rfu_b6426_rfu_setberryblenderlinkcallback.o"
+        "${C_BUILD_DIR}/link_rfu_b6428_rfu_lman_setmsccallback.o"
+        "${C_BUILD_DIR}/link_rfu_b6428_lmanacceptslotflagisnotzero.o"
+        "${C_BUILD_DIR}/link_rfu_b6428_isrfurecoveringfromlinkloss.o"
     VERBATIM)

@@ -92,6 +92,9 @@ add_agbcc_module(B6426_EASY_CHAT_CLEARWORDSELECTWINDOW easy_chat_b6426_clearword
 add_agbcc_module(B6426_EASY_CHAT_SETMODEWINDOWTOTRANSITION easy_chat_b6426_setmodewindowtotransition NO_APPEND
     SOURCE easy_chat DEFINES B6426_EASY_CHAT_SETMODEWINDOWTOTRANSITION
     SYMBOL_SIZES "SetModeWindowToTransition=28")
+add_agbcc_module(B6428_EASY_CHAT_STARTEASYCHATFUNCTION easy_chat_b6428_starteasychatfunction NO_APPEND
+    SOURCE easy_chat DEFINES B6428_EASY_CHAT_STARTEASYCHATFUNCTION
+    SYMBOL_SIZES "StartEasyChatFunction=24")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -143,6 +146,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_didplayerinputquestionnairephrase1)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_didplayerinputquestionnairephrase2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_didplayerinputquestionnairephrase2)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6428_starteasychatfunction.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6428_after_starteasychatfunction)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_createeasychatyesnomenu)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6426_clearwordselectwindow.o\"(.text)\n"
@@ -200,6 +205,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6426_isfuncidforquizladyscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6426_clearwordselectwindow.o"
         "${C_BUILD_DIR}/easy_chat_b6426_setmodewindowtotransition.o"
+        "${C_BUILD_DIR}/easy_chat_b6428_starteasychatfunction.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -234,4 +240,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6426_isfuncidforquizladyscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6426_clearwordselectwindow.o"
         "${C_BUILD_DIR}/easy_chat_b6426_setmodewindowtotransition.o"
+        "${C_BUILD_DIR}/easy_chat_b6428_starteasychatfunction.o"
     VERBATIM)

@@ -1,3 +1,15 @@
+#if defined(B6428_ITEM_MENU_ISWALLYSBAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 gBagPosition[];
+u8 IsWallysBag(void){if(gBagPosition[4]==10)return 1;return 0;}
+#else
 #if defined(B6426_ITEM_MENU_BAGMENU_PRINTTHEREISNOPOKEMON)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -100,5 +112,7 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* B6406 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */

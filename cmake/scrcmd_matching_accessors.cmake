@@ -383,6 +383,12 @@ add_agbcc_module(B6397_SCRCMD_COMPARE_012 scrcmd_b6397_compare_012 NO_APPEND
 add_agbcc_module(B6417_SCRCMD_WAITFORMOVEMENTFINISH scrcmd_b6417_waitformovementfinish NO_APPEND
     SOURCE scrcmd DEFINES B6417_SCRCMD_WAITFORMOVEMENTFINISH
     SYMBOL_SIZES "WaitForMovementFinish=40")
+add_agbcc_module(B6428_SCRCMD_ISPALETTENOTACTIVE scrcmd_b6428_ispalettenotactive NO_APPEND
+    SOURCE scrcmd DEFINES B6428_SCRCMD_ISPALETTENOTACTIVE
+    SYMBOL_SIZES "IsPaletteNotActive=32")
+add_agbcc_module(B6428_SCRCMD_RUNPAUSETIMER scrcmd_b6428_runpausetimer NO_APPEND
+    SOURCE scrcmd DEFINES B6428_SCRCMD_RUNPAUSETIMER
+    SYMBOL_SIZES "RunPauseTimer=32")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -478,10 +484,14 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_080995f8)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099614.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099614)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6428_ispalettenotactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6428_after_ispalettenotactive)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099650.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099650)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099678.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099678)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6428_runpausetimer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6428_after_runpausetimer)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809973c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809973c)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099760.o\"(.text)\n"
@@ -878,6 +888,8 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_bulk_08098e4c.o"
         "${C_BUILD_DIR}/scrcmd_b6397_compare_012.o"
         "${C_BUILD_DIR}/scrcmd_b6417_waitformovementfinish.o"
+        "${C_BUILD_DIR}/scrcmd_b6428_ispalettenotactive.o"
+        "${C_BUILD_DIR}/scrcmd_b6428_runpausetimer.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1041,4 +1053,6 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_bulk_08098e4c.o"
         "${C_BUILD_DIR}/scrcmd_b6397_compare_012.o"
         "${C_BUILD_DIR}/scrcmd_b6417_waitformovementfinish.o"
+        "${C_BUILD_DIR}/scrcmd_b6428_ispalettenotactive.o"
+        "${C_BUILD_DIR}/scrcmd_b6428_runpausetimer.o"
     VERBATIM)

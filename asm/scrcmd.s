@@ -532,26 +532,7 @@ ScrCmd_compare_var_to_var:
 
 	.section .text.scrcmd_after_bulk_08099614, "ax", %progbits
 
-	thumb_func_start IsPaletteNotActive
-IsPaletteNotActive:
-	push {lr}
-	ldr r0, _08099644
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	beq _08099648
-	movs r0, #0
-	b _0809964A
-	.align 2, 0
-_08099644: .4byte gPaletteFade
-_08099648:
-	movs r0, #1
-_0809964A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsPaletteNotActive
+	.section .text.b6428_after_ispalettenotactive, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_08099650, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099678, "ax", %progbits
@@ -609,27 +590,7 @@ _08099714: .4byte REG_TM0CNT
 _08099718: .4byte IsPaletteNotActive
 	thumb_func_end ScrCmd_fadescreenswapbuffers
 
-	thumb_func_start RunPauseTimer
-RunPauseTimer:
-	push {lr}
-	ldr r1, _08099730
-	ldrh r0, [r1]
-	subs r0, #1
-	strh r0, [r1]
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	beq _08099734
-	movs r0, #0
-	b _08099736
-	.align 2, 0
-_08099730: .4byte sPauseCounter
-_08099734:
-	movs r0, #1
-_08099736:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end RunPauseTimer
+	.section .text.b6428_after_runpausetimer, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809973c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099760, "ax", %progbits

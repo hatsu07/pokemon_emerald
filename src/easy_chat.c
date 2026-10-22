@@ -1,3 +1,16 @@
+#if defined(B6428_EASY_CHAT_STARTEASYCHATFUNCTION)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern struct {u16 mode; u16 pad; u16 func;} *sScreenControl;
+extern void RunEasyChatFunction(void);
+void StartEasyChatFunction(u16 func){sScreenControl->func=func;sScreenControl->mode=0;RunEasyChatFunction();}
+#else
 #if defined(B6426_EASY_CHAT_ISFUNCIDFORQUIZLADYSCREEN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -251,5 +264,7 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* B6414 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */

@@ -1,3 +1,14 @@
+#if defined(B6428_TV_GETPOKENEWSSLOTIFACTIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+s8 GetPokeNewsSlotIfActive(const u8 *data,u8 slot){if(data[slot*4]==0)return -1;return (s8)slot;}
+#else
 #if defined(B6426_TV_ISLEADMONNICKNAMEDORNOTENGLISH)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -134,5 +145,7 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* B6411 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */

@@ -1,3 +1,39 @@
+#if defined(B6428_LINK_RFU_RFU_LMAN_SETMSCCALLBACK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern struct {u8 pad[0x44]; B6424_Fn cb;} sRfuLinkWork5;
+extern void rfu_LMAN_MSC_callback(void);
+extern void rfu_setMSCCallback(B6424_Fn);
+void rfu_LMAN_setMSCCallback(B6424_Fn cb){sRfuLinkWork5.cb=cb;rfu_setMSCCallback(rfu_LMAN_MSC_callback);}
+#elif defined(B6428_LINK_RFU_LMANACCEPTSLOTFLAGISNOTZERO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 sRfuLinkWork5[];
+u8 LmanAcceptSlotFlagIsNotZero(void){if(sRfuLinkWork5[0]!=0)return 1;return 0;}
+#elif defined(B6428_LINK_RFU_ISRFURECOVERINGFROMLINKLOSS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 sRfuLinkWork8[];
+u8 IsRfuRecoveringFromLinkLoss(void){if(sRfuLinkWork8[0xf0]==1)return 1;return 0;}
+#else
 #if defined(B6426_LINK_RFU_RFU_SETBERRYBLENDERLINKCALLBACK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -296,5 +332,7 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6414 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */

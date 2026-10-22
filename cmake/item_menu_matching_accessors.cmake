@@ -34,6 +34,9 @@ add_agbcc_module(B6426_ITEM_MENU_BAGMENU_PRINTTHEREISNOPOKEMON item_menu_b6426_b
 add_agbcc_module(B6426_ITEM_MENU_ASKSELLITEMS item_menu_b6426_asksellitems NO_APPEND
     SOURCE item_menu DEFINES B6426_ITEM_MENU_ASKSELLITEMS
     SYMBOL_SIZES "AskSellItems=24")
+add_agbcc_module(B6428_ITEM_MENU_ISWALLYSBAG item_menu_b6428_iswallysbag NO_APPEND
+    SOURCE item_menu DEFINES B6428_ITEM_MENU_ISWALLYSBAG
+    SYMBOL_SIZES "IsWallysBag=28")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -55,6 +58,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_itemmenu_checktag)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6426_asksellitems.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_asksellitems)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6428_iswallysbag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6428_after_iswallysbag)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_bag_menu_leave_maybe_3.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_bag_menu_leave_maybe_3)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_cb2_favorladyexitbagmenu.o\"(.text)\n"
@@ -79,6 +84,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6417_apprenticeopenbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6426_bagmenu_printthereisnopokemon.o"
         "${C_BUILD_DIR}/item_menu_b6426_asksellitems.o"
+        "${C_BUILD_DIR}/item_menu_b6428_iswallysbag.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -92,4 +98,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6417_apprenticeopenbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6426_bagmenu_printthereisnopokemon.o"
         "${C_BUILD_DIR}/item_menu_b6426_asksellitems.o"
+        "${C_BUILD_DIR}/item_menu_b6428_iswallysbag.o"
     VERBATIM)

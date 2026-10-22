@@ -62,6 +62,9 @@ add_agbcc_module(B6417_NAMING_SCREEN_DEBUG_NAMINGSCREENNICKNAME naming_screen_b6
 add_agbcc_module(B6426_NAMING_SCREEN_MAINSTATE_HANDLEINPUT naming_screen_b6426_mainstate_handleinput NO_APPEND
     SOURCE naming_screen DEFINES B6426_NAMING_SCREEN_MAINSTATE_HANDLEINPUT
     SYMBOL_SIZES "MainState_HandleInput=16")
+add_agbcc_module(B6428_NAMING_SCREEN_NAMINGSCREEN_INPUTSTATE_OVERRIDE naming_screen_b6428_namingscreen_inputstate_override NO_APPEND
+    SOURCE naming_screen DEFINES B6428_NAMING_SCREEN_NAMINGSCREEN_INPUTSTATE_OVERRIDE
+    SYMBOL_SIZES "NamingScreen_InputState_Override=36")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -87,6 +90,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_taskdummy2)\n"
     "    \"${C_BUILD_DIR}/naming_screen_inputstate2_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_inputstate2)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6428_namingscreen_inputstate_override.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6428_after_namingscreen_inputstate_override)\n"
     "    \"${C_BUILD_DIR}/naming_screen_dummygendericon_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_dummygendericon)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6411_addtextcharacter.o\"(.text)\n"
@@ -125,6 +130,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreencaughtmon.o"
         "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreennickname.o"
         "${C_BUILD_DIR}/naming_screen_b6426_mainstate_handleinput.o"
+        "${C_BUILD_DIR}/naming_screen_b6428_namingscreen_inputstate_override.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -144,4 +150,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreencaughtmon.o"
         "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreennickname.o"
         "${C_BUILD_DIR}/naming_screen_b6426_mainstate_handleinput.o"
+        "${C_BUILD_DIR}/naming_screen_b6428_namingscreen_inputstate_override.o"
     VERBATIM)

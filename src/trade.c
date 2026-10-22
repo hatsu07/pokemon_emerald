@@ -1,3 +1,15 @@
+#if defined(B6428_TRADE_GETNUMQUEUEDACTIONS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 *sTradeMenu;
+u32 GetNumQueuedActions(void){u32 sum=0;u8 *p=sTradeMenu+0x8d0;s32 i=3;while(i>=0){sum+=*p;p+=8;i--;}return sum;}
+#else
 #if defined(B6417_TRADE_SPRITECB_GBASCREEN)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -109,3 +121,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* B6414 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

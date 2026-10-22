@@ -2039,25 +2039,7 @@ _0801EBCC: .4byte sWork
 _0801EBD0: .4byte sCaseToggleTable
 	thumb_func_end SwitchCaseOfLastMessageCharacter
 
-	thumb_func_start ChatMessageIsNotEmpty
-ChatMessageIsNotEmpty:
-	push {lr}
-	ldr r0, _0801EBE4
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x15]
-	cmp r0, #0
-	bne _0801EBE8
-	movs r0, #0
-	b _0801EBEA
-	.align 2, 0
-_0801EBE4: .4byte sWork
-_0801EBE8:
-	movs r0, #1
-_0801EBEA:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ChatMessageIsNotEmpty
+	.section .text.b6428_after_chatmessageisnotempty, "ax", %progbits
 
 	thumb_func_start RegisterTextAtRow
 RegisterTextAtRow:

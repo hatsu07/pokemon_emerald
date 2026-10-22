@@ -32,6 +32,9 @@ add_agbcc_module(B6417_DAYCARE_TAKEPOKEMONFROMDAYCARE daycare_b6417_takepokemonf
 add_agbcc_module(B6426_DAYCARE_TRIGGERPENDINGDAYCAREEGG daycare_b6426_triggerpendingdaycareegg NO_APPEND
     SOURCE daycare DEFINES B6426_DAYCARE_TRIGGERPENDINGDAYCAREEGG
     SYMBOL_SIZES "TriggerPendingDaycareEgg=28")
+add_agbcc_module(B6428_DAYCARE_CHOOSESENDDAYCAREMON daycare_b6428_choosesenddaycaremon NO_APPEND
+    SOURCE daycare DEFINES B6428_DAYCARE_CHOOSESENDDAYCAREMON
+    SYMBOL_SIZES "ChooseSendDaycareMon=24")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -59,6 +62,8 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getdaycaremonnicknames)\n"
     "    \"${C_BUILD_DIR}/daycare_getdaycarecompatibilityscorefromsave.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getdaycarecompatibilityscorefromsave)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6428_choosesenddaycaremon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6428_after_choosesenddaycaremon)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -77,6 +82,7 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6403_shouldegghatch.o"
         "${C_BUILD_DIR}/daycare_b6417_takepokemonfromdaycare.o"
         "${C_BUILD_DIR}/daycare_b6426_triggerpendingdaycareegg.o"
+        "${C_BUILD_DIR}/daycare_b6428_choosesenddaycaremon.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -90,4 +96,5 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6403_shouldegghatch.o"
         "${C_BUILD_DIR}/daycare_b6417_takepokemonfromdaycare.o"
         "${C_BUILD_DIR}/daycare_b6426_triggerpendingdaycareegg.o"
+        "${C_BUILD_DIR}/daycare_b6428_choosesenddaycaremon.o"
     VERBATIM)

@@ -41,6 +41,9 @@ add_agbcc_module(B6414_TRADE_SPRITECB_CABLEENDRECEIVING trade_b6414_spritecb_cab
 add_agbcc_module(B6417_TRADE_SPRITECB_GBASCREEN trade_b6417_spritecb_gbascreen NO_APPEND
     SOURCE trade DEFINES B6417_TRADE_SPRITECB_GBASCREEN
     SYMBOL_SIZES "SpriteCB_GbaScreen=36")
+add_agbcc_module(B6428_TRADE_GETNUMQUEUEDACTIONS trade_b6428_getnumqueuedactions NO_APPEND
+    SOURCE trade DEFINES B6428_TRADE_GETNUMQUEUEDACTIONS
+    SYMBOL_SIZES "GetNumQueuedActions=40")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -56,6 +59,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6397_after_trade_memcpy)\n"
     "    \"${C_BUILD_DIR}/trade_b6403_setlinkdata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6403_after_setlinkdata)\n"
+    "    \"${C_BUILD_DIR}/trade_b6428_getnumqueuedactions.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6428_after_getnumqueuedactions)\n"
     "    \"${C_BUILD_DIR}/trade_b6411_isdeoxysormewuntradable.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6411_after_isdeoxysormewuntradable)\n"
     "    \"${C_BUILD_DIR}/trade_b6414_spritecb_linkmonglow.o\"(.text)\n"
@@ -89,6 +94,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6414_spritecb_cableendsending.o"
         "${C_BUILD_DIR}/trade_b6414_spritecb_cableendreceiving.o"
         "${C_BUILD_DIR}/trade_b6417_spritecb_gbascreen.o"
+        "${C_BUILD_DIR}/trade_b6428_getnumqueuedactions.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -103,4 +109,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6414_spritecb_cableendsending.o"
         "${C_BUILD_DIR}/trade_b6414_spritecb_cableendreceiving.o"
         "${C_BUILD_DIR}/trade_b6417_spritecb_gbascreen.o"
+        "${C_BUILD_DIR}/trade_b6428_getnumqueuedactions.o"
     VERBATIM)

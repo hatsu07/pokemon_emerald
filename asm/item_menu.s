@@ -5892,24 +5892,7 @@ _081ADA58: .4byte sTaskWork1
 _081ADA5C: .4byte gMain
 	thumb_func_end WaitDepositErrorMessage
 
-	thumb_func_start IsWallysBag
-IsWallysBag:
-	push {lr}
-	ldr r0, _081ADA70
-	ldrb r0, [r0, #4]
-	cmp r0, #0xa
-	beq _081ADA74
-	movs r0, #0
-	b _081ADA76
-	.align 2, 0
-_081ADA70: .4byte gBagPosition
-_081ADA74:
-	movs r0, #1
-_081ADA76:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsWallysBag
+	.section .text.b6428_after_iswallysbag, "ax", %progbits
 
 	thumb_func_start PrepareBagForWallyTutorial
 PrepareBagForWallyTutorial:

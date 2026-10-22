@@ -1,3 +1,18 @@
+#if defined(B6428_NAMING_SCREEN_NAMINGSCREEN_INPUTSTATE_OVERRIDE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern struct {u8 pad[0x2e];u16 keys;} gMain;
+void NamingScreen_InputState_Override(void *state){
+    *(u16 *)((u8 *)state+10)=0;
+    if(gMain.keys&0x100)*(u16 *)((u8 *)state+10)=7;
+}
+#else
 #if defined(B6426_NAMING_SCREEN_MAINSTATE_HANDLEINPUT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -146,5 +161,7 @@ void DummyGenderIcon(void) { }
 #endif /* B6414 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */

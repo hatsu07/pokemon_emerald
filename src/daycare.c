@@ -1,3 +1,17 @@
+#if defined(B6428_DAYCARE_CHOOSESENDDAYCAREMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern B6424_Fn gMain[];
+extern void ChooseMonForDaycare(void);
+extern void CB2_ReturnToField(void);
+void ChooseSendDaycareMon(void){ChooseMonForDaycare();gMain[2]=CB2_ReturnToField;}
+#else
 #if defined(B6426_DAYCARE_TRIGGERPENDINGDAYCAREEGG)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -100,5 +114,7 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* B6403 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */

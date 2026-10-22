@@ -9914,27 +9914,7 @@ _080F19A2:
 	bx r1
 	thumb_func_end TryMixPokeNewsShow
 
-	thumb_func_start GetPokeNewsSlotIfActive
-GetPokeNewsSlotIfActive:
-	push {lr}
-	lsls r1, r1, #0x18
-	lsrs r2, r1, #0x18
-	lsls r1, r2, #2
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	cmp r0, #0
-	beq _080F19BE
-	lsls r0, r2, #0x18
-	asrs r0, r0, #0x18
-	b _080F19C2
-_080F19BE:
-	movs r0, #1
-	rsbs r0, r0, #0
-_080F19C2:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetPokeNewsSlotIfActive
+	.section .text.b6428_after_getpokenewsslotifactive, "ax", %progbits
 
 	thumb_func_start ClearInvalidPokeNews
 ClearInvalidPokeNews:

@@ -4128,20 +4128,7 @@ _0811CA0E:
 _0811CA14: .4byte sScreenControl
 	thumb_func_end FreeEasyChatScreenControl
 
-	thumb_func_start StartEasyChatFunction
-StartEasyChatFunction:
-	push {lr}
-	ldr r1, _0811CA2C
-	ldr r1, [r1]
-	movs r2, #0
-	strh r0, [r1, #4]
-	strh r2, [r1]
-	bl RunEasyChatFunction
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811CA2C: .4byte sScreenControl
-	thumb_func_end StartEasyChatFunction
+	.section .text.b6428_after_starteasychatfunction, "ax", %progbits
 
 	thumb_func_start RunEasyChatFunction
 RunEasyChatFunction:

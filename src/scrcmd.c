@@ -1,3 +1,26 @@
+#if defined(B6428_SCRCMD_ISPALETTENOTACTIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 gPaletteFade[];
+u8 IsPaletteNotActive(void){if((gPaletteFade[7]&0x80)==0)return 1;else return 0;}
+#elif defined(B6428_SCRCMD_RUNPAUSETIMER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u16 sPauseCounter;
+u8 RunPauseTimer(void){u32 value=sPauseCounter;value--;sPauseCounter=value;if((value<<16)==0)return 1;return 0;}
+#else
 #if defined(B6417_SCRCMD_WAITFORMOVEMENTFINISH)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -815,3 +838,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* B6397 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

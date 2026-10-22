@@ -39,6 +39,9 @@ add_agbcc_module(B6417_TV_INITTRYMIXPOKENEWSSHOW tv_b6417_inittrymixpokenewsshow
 add_agbcc_module(B6426_TV_ISLEADMONNICKNAMEDORNOTENGLISH tv_b6426_isleadmonnicknamedornotenglish NO_APPEND
     SOURCE tv DEFINES B6426_TV_ISLEADMONNICKNAMEDORNOTENGLISH
     SYMBOL_SIZES "IsLeadMonNicknamedOrNotEnglish=24")
+add_agbcc_module(B6428_TV_GETPOKENEWSSLOTIFACTIVE tv_b6428_getpokenewsslotifactive NO_APPEND
+    SOURCE tv DEFINES B6428_TV_GETPOKENEWSSLOTIFACTIVE
+    SYMBOL_SIZES "GetPokeNewsSlotIfActive=32")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -68,6 +71,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6389_after_settvshowinactive)\n"
     "    \"${C_BUILD_DIR}/tv_b6417_inittrymixpokenewsshow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6417_after_inittrymixpokenewsshow)\n"
+    "    \"${C_BUILD_DIR}/tv_b6428_getpokenewsslotifactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6428_after_getpokenewsslotifactive)\n"
     "    \"${C_BUILD_DIR}/tv_noop_dummied_b6085.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6085_tv_after_dummied)\n"
     "    \"${C_BUILD_DIR}/tv_b6366_resettvshowstate.o\"(.text)\n"
@@ -93,6 +98,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6411_tv_bernoullitrial.o"
         "${C_BUILD_DIR}/tv_b6417_inittrymixpokenewsshow.o"
         "${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o"
+        "${C_BUILD_DIR}/tv_b6428_getpokenewsslotifactive.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -109,4 +115,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6411_tv_bernoullitrial.o"
         "${C_BUILD_DIR}/tv_b6417_inittrymixpokenewsshow.o"
         "${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o"
+        "${C_BUILD_DIR}/tv_b6428_getpokenewsslotifactive.o"
     VERBATIM)

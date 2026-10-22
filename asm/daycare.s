@@ -3090,16 +3090,4 @@ _08070D48: .4byte Task_HandleDaycareLevelMenuInput
 _08070D4C: .4byte gTasks
 	thumb_func_end ShowDaycareLevelMenu
 
-	thumb_func_start ChooseSendDaycareMon
-ChooseSendDaycareMon:
-	push {lr}
-	bl ChooseMonForDaycare
-	ldr r1, _08070D60
-	ldr r0, _08070D64
-	str r0, [r1, #8]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08070D60: .4byte gMain
-_08070D64: .4byte CB2_ReturnToField
-	thumb_func_end ChooseSendDaycareMon
+	.section .text.b6428_after_choosesenddaycaremon, "ax", %progbits
