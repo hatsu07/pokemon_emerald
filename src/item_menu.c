@@ -1,3 +1,16 @@
+#if defined(B6538_ITEM_MENU_GETSWITCHBAGPOCKETDIRECTION)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gBagMenu;extern struct {u8 pad[46];u16 newKeys;} gMain;
+extern u8 GetLRKeysState(void);extern void PlaySE(u16);
+u8 GetSwitchBagPocketDirection(void){u8 lr;if((gBagMenu[0x81b]&15)!=0)return 0;lr=GetLRKeysState();if((gMain.newKeys&0x20)||lr==1){PlaySE(5);return 1;}if((gMain.newKeys&0x10)||lr==2){PlaySE(5);return 2;}return 0;}
+
+#else
 #if defined(B6531_ITEM_MENU_BAGMENU_PRINTITEMCANTBEHELD)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -480,3 +493,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6525 proven ROM-exact pure-C slices */
 
 #endif /* Batch6531 proven ROM-exact pure-C slices */
+
+#endif /* Batch6538 proven ROM-exact pure-C slices */

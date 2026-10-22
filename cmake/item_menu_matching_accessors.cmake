@@ -121,6 +121,9 @@ add_agbcc_module(B6531_ITEM_MENU_BAGMENU_PRINTITEMCANTBEHELD item_menu_b6531_bag
 add_agbcc_module(B6531_ITEM_MENU_BAGMENU_ADDWINDOW item_menu_b6531_bagmenu_addwindow NO_APPEND
     SOURCE item_menu DEFINES B6531_ITEM_MENU_BAGMENU_ADDWINDOW
     SYMBOL_SIZES "BagMenu_AddWindow=72")
+add_agbcc_module(B6538_ITEM_MENU_GETSWITCHBAGPOCKETDIRECTION item_menu_b6538_getswitchbagpocketdirection NO_APPEND
+    SOURCE item_menu DEFINES B6538_ITEM_MENU_GETSWITCHBAGPOCKETDIRECTION
+    SYMBOL_SIZES "GetSwitchBagPocketDirection=96")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -162,6 +165,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_updatepocketitemlists)\n"
     "    \"${C_BUILD_DIR}/item_menu_setpocketlistpositions.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.item_menu_after_setpocketlistpositions)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6538_getswitchbagpocketdirection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6538_after_getswitchbagpocketdirection)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_canswapitems.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_canswapitems)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6490_printcontextmenuitemgrid.o\"(.text)\n"
@@ -253,6 +258,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6525_bagmenu_canceltoss.o"
         "${C_BUILD_DIR}/item_menu_b6531_bagmenu_printitemcantbeheld.o"
         "${C_BUILD_DIR}/item_menu_b6531_bagmenu_addwindow.o"
+        "${C_BUILD_DIR}/item_menu_b6538_getswitchbagpocketdirection.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -295,4 +301,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6525_bagmenu_canceltoss.o"
         "${C_BUILD_DIR}/item_menu_b6531_bagmenu_printitemcantbeheld.o"
         "${C_BUILD_DIR}/item_menu_b6531_bagmenu_addwindow.o"
+        "${C_BUILD_DIR}/item_menu_b6538_getswitchbagpocketdirection.o"
     VERBATIM)

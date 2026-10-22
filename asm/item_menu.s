@@ -2146,56 +2146,7 @@ _081ABC94: .4byte gTasks
 _081ABC98: .4byte Task_BagMenu
 	thumb_func_end set_callback3_to_bag
 
-	thumb_func_start GetSwitchBagPocketDirection
-GetSwitchBagPocketDirection:
-	push {lr}
-	ldr r0, _081ABCD4
-	ldr r0, [r0]
-	ldr r1, _081ABCD8
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	movs r0, #0xf
-	ands r0, r1
-	cmp r0, #0
-	bne _081ABCF6
-	bl GetLRKeysState
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	ldr r0, _081ABCDC
-	ldrh r1, [r0, #0x2e]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	bne _081ABCC8
-	cmp r2, #1
-	bne _081ABCE0
-_081ABCC8:
-	movs r0, #5
-	bl PlaySE
-	movs r0, #1
-	b _081ABCF8
-	.align 2, 0
-_081ABCD4: .4byte gBagMenu
-_081ABCD8: .4byte 0x0000081B
-_081ABCDC: .4byte gMain
-_081ABCE0:
-	movs r0, #0x10
-	ands r0, r1
-	cmp r0, #0
-	bne _081ABCEC
-	cmp r2, #2
-	bne _081ABCF6
-_081ABCEC:
-	movs r0, #5
-	bl PlaySE
-	movs r0, #2
-	b _081ABCF8
-_081ABCF6:
-	movs r0, #0
-_081ABCF8:
-	pop {r1}
-	bx r1
-	thumb_func_end GetSwitchBagPocketDirection
+	.section .text.b6538_after_getswitchbagpocketdirection, "ax", %progbits
 
 	thumb_func_start ChangeBagPocketId
 ChangeBagPocketId:
