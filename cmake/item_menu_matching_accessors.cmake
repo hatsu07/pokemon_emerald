@@ -94,6 +94,9 @@ add_agbcc_module(B6482_ITEM_MENU_ISVALIDCONTEXTMENUPOS item_menu_b6482_isvalidco
 add_agbcc_module(B6485_ITEM_MENU_BAG_MENU_ADD_LIST_SCROLL_ARROW_INDICATORS_MAYBE item_menu_b6485_bag_menu_add_list_scroll_arrow_indicators_maybe NO_APPEND
     SOURCE item_menu DEFINES B6485_ITEM_MENU_BAG_MENU_ADD_LIST_SCROLL_ARROW_INDICATORS_MAYBE
     SYMBOL_SIZES "bag_menu_add_list_scroll_arrow_indicators_maybe=72")
+add_agbcc_module(B6490_ITEM_MENU_PRINTCONTEXTMENUITEMGRID item_menu_b6490_printcontextmenuitemgrid NO_APPEND
+    SOURCE item_menu DEFINES B6490_ITEM_MENU_PRINTCONTEXTMENUITEMGRID
+    SYMBOL_SIZES "PrintContextMenuItemGrid=112")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -131,6 +134,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.item_menu_after_setpocketlistpositions)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_canswapitems.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_canswapitems)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6490_printcontextmenuitemgrid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6490_after_printcontextmenuitemgrid)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6482_isvalidcontextmenupos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6482_after_isvalidcontextmenupos)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6426_bagmenu_printthereisnopokemon.o\"(.text)\n"
@@ -199,6 +204,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6480_additemmessagewindow.o"
         "${C_BUILD_DIR}/item_menu_b6482_isvalidcontextmenupos.o"
         "${C_BUILD_DIR}/item_menu_b6485_bag_menu_add_list_scroll_arrow_indicators_maybe.o"
+        "${C_BUILD_DIR}/item_menu_b6490_printcontextmenuitemgrid.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -232,4 +238,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6480_additemmessagewindow.o"
         "${C_BUILD_DIR}/item_menu_b6482_isvalidcontextmenupos.o"
         "${C_BUILD_DIR}/item_menu_b6485_bag_menu_add_list_scroll_arrow_indicators_maybe.o"
+        "${C_BUILD_DIR}/item_menu_b6490_printcontextmenuitemgrid.o"
     VERBATIM)

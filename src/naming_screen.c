@@ -1,3 +1,15 @@
+#if defined(B6490_NAMING_SCREEN_PAGESWAPSPRITE_INIT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gSprites[],*sNamingScreen;extern u8 NamingScreen_PageToNextGfxId(u8);extern void SetPageSwapButtonGfx(u8,void*,void*);
+u8 PageSwapSprite_Init(u8 *p){u8 *a=gSprites+(u32)*(s16*)(p+0x3a)*68;u8 *b=gSprites+(u32)*(s16*)(p+0x3c)*68;u8 id=NamingScreen_PageToNextGfxId(sNamingScreen[0x1e22]);SetPageSwapButtonGfx(id,a,b);++*(u16*)(p+0x2e);return 0;}
+
+#else
 #if defined(B6485_NAMING_SCREEN_MAINSTATE_WAITFADEIN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -463,3 +475,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6482 proven ROM-exact pure-C slices */
 
 #endif /* Batch6485 proven ROM-exact pure-C slices */
+
+#endif /* Batch6490 proven ROM-exact pure-C slices */

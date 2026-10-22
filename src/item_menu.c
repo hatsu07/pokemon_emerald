@@ -1,3 +1,15 @@
+#if defined(B6490_ITEM_MENU_PRINTCONTEXTMENUITEMGRID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sItemMenuActions[],*gBagMenu;extern void PrintMenuActionGrid(u8,u8,u8,u8,u32,u8,u8,const void*,void*);extern void InitMenuGridDefaultCursorHeight(u8,u8,u8,u8,u32,u8,u8,u8);
+void PrintContextMenuItemGrid(u8 window,u8 x,u8 y){PrintMenuActionGrid(window,1,8,2,48,x,y,sItemMenuActions,*(void**)(gBagMenu+0x820));InitMenuGridDefaultCursorHeight(window,1,0,2,48,x,y,0);}
+
+#else
 #if defined(B6485_ITEM_MENU_BAG_MENU_ADD_LIST_SCROLL_ARROW_INDICATORS_MAYBE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -362,3 +374,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6482 proven ROM-exact pure-C slices */
 
 #endif /* Batch6485 proven ROM-exact pure-C slices */
+
+#endif /* Batch6490 proven ROM-exact pure-C slices */

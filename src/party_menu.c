@@ -1,3 +1,48 @@
+#if defined(B6490_PARTY_MENU_ISMULTIBATTLE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 gBattleTypeFlags;extern u8 gMain[];
+u8 IsMultiBattle(void){if((gBattleTypeFlags&0x49)==0x49){if(gMain[0x439]&2)return 1;}return 0;}
+
+#elif defined(B6490_PARTY_MENU_CREATELEVELUPSTATSWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPartyMenuLevelUpStatsWindowTemplate[],*sPartyMenuInternal;extern u8 AddWindow(const void*);extern void DrawStdFrameWithCustomTileAndPalette(u8,u8,u16,u8);
+u8 CreateLevelUpStatsWindow(void){u8 id=AddWindow(gPartyMenuLevelUpStatsWindowTemplate);sPartyMenuInternal[12]=id;DrawStdFrameWithCustomTileAndPalette(sPartyMenuInternal[12],0,0x4f,13);return sPartyMenuInternal[12];}
+
+#elif defined(B6490_PARTY_MENU_TASK_SHOWSUMMARYSCREENTOFORGETMOVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPartyMenuInternal;extern u8 IsPartyMenuTextPrinterActive(void);extern void Task_ClosePartyMenu(u8),CB2_ShowSummaryScreenToForgetMove(void);
+void Task_ShowSummaryScreenToForgetMove(u8 task){if(IsPartyMenuTextPrinterActive()!=1){*(BFn*)(sPartyMenuInternal+4)=CB2_ShowSummaryScreenToForgetMove;Task_ClosePartyMenu(task);}}
+
+#elif defined(B6490_PARTY_MENU_REMOVEITEMTOGIVEFROMBAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPartyMenu[];extern void RemovePCItem(u8,u8),RemoveBagItem(u16,u8);
+void RemoveItemToGiveFromBag(u16 item){if(gPartyMenu[11]==6)RemovePCItem((u8)item,1);else RemoveBagItem(item,1);}
+
+#else
 #if defined(B6487_PARTY_MENU_DISPLAYPARTYPOKEMONHP)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -640,3 +685,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6485 proven ROM-exact pure-C slices */
 
 #endif /* Batch6487 proven ROM-exact pure-C slices */
+
+#endif /* Batch6490 proven ROM-exact pure-C slices */

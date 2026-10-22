@@ -2740,36 +2740,7 @@ _0800A8CC: .4byte sLinkWork39
 _0800A8D0: .4byte sLinkWork27
 	thumb_func_end LinkCB_WaitCloseLink
 
-	thumb_func_start SetLinkStandbyCallback
-SetLinkStandbyCallback:
-	push {lr}
-	ldr r0, _0800A8E4
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _0800A8E8
-	bl Rfu_SetLinkStandbyCallback
-	b _0800A8FA
-	.align 2, 0
-_0800A8E4: .4byte gWirelessCommType
-_0800A8E8:
-	ldr r1, _0800A900
-	ldr r0, [r1]
-	cmp r0, #0
-	bne _0800A8F4
-	ldr r0, _0800A904
-	str r0, [r1]
-_0800A8F4:
-	ldr r1, _0800A908
-	movs r0, #0
-	strb r0, [r1]
-_0800A8FA:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A900: .4byte sLinkWork39
-_0800A904: .4byte LinkCB_Standby
-_0800A908: .4byte sLinkWork27
-	thumb_func_end SetLinkStandbyCallback
+	.section .text.b6490_after_setlinkstandbycallback, "ax", %progbits
 
 	.section .text.b6480_after_linkcb_standby, "ax", %progbits
 

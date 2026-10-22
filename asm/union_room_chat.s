@@ -5253,46 +5253,7 @@ _0802077A:
 	bx r1
 	thumb_func_end TryKeyboardCursorReopen
 
-	thumb_func_start CreateTextEntrySprites
-CreateTextEntrySprites:
-	push {r4, r5, lr}
-	ldr r0, _080207C4
-	movs r1, #0x4c
-	movs r2, #0x98
-	movs r3, #2
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r5, _080207C8
-	ldr r2, [r5]
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	ldr r4, _080207CC
-	adds r1, r1, r4
-	str r1, [r2, #8]
-	ldr r0, _080207D0
-	movs r1, #0x40
-	movs r2, #0x98
-	movs r3, #1
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, [r5]
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r4
-	str r1, [r2, #4]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080207C4: .4byte sUnionRoomChatSpriteTemplate_TextEntryCursor
-_080207C8: .4byte sSpriteWork
-_080207CC: .4byte gSprites
-_080207D0: .4byte sUnionRoomChatSpriteTemplate_TextEntryArrow
-	thumb_func_end CreateTextEntrySprites
+	.section .text.b6490_after_createtextentrysprites, "ax", %progbits
 
 	thumb_func_start SpriteCB_TextEntryCursor
 SpriteCB_TextEntryCursor:

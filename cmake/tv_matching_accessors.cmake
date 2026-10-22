@@ -105,6 +105,12 @@ add_agbcc_module(B6482_TV_FINDINACTIVESHOWINARRAY tv_b6482_findinactiveshowinarr
 add_agbcc_module(B6482_TV_SECRETBASESECRETS_GETSTATEFORFLAGNUMBER tv_b6482_secretbasesecrets_getstateforflagnumber NO_APPEND
     SOURCE tv DEFINES B6482_TV_SECRETBASESECRETS_GETSTATEFORFLAGNUMBER
     SYMBOL_SIZES "SecretBaseSecrets_GetStateForFlagNumber=64")
+add_agbcc_module(B6490_TV_RESOLVEWORLDOFMASTERSSHOW tv_b6490_resolveworldofmastersshow NO_APPEND
+    SOURCE tv DEFINES B6490_TV_RESOLVEWORLDOFMASTERSSHOW
+    SYMBOL_SIZES "ResolveWorldOfMastersShow=56")
+add_agbcc_module(B6490_TV_GETTVCHANNELBYSHOWTYPE tv_b6490_gettvchannelbyshowtype NO_APPEND
+    SOURCE tv DEFINES B6490_TV_GETTVCHANNELBYSHOWTYPE
+    SYMBOL_SIZES "GetTVChannelByShowType=64")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -124,6 +130,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6465_after_updatemassoutbreaktimeleft)\n"
     "    \"${C_BUILD_DIR}/tv_setpokemonanglerspecies.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.tv_after_setpokemonanglerspecies)\n"
+    "    \"${C_BUILD_DIR}/tv_b6490_resolveworldofmastersshow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6490_after_resolveworldofmastersshow)\n"
     "    \"${C_BUILD_DIR}/tv_b6371_alerttvthatplayerplayedslotmachine.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6371_after_alerttvthatplayerplayedslotmachine)\n"
     "    \"${C_BUILD_DIR}/tv_b6448_incrementdailyslotsuses.o\"(.text)\n"
@@ -164,6 +172,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6465_after_changeboxpokemonnickname_cb)\n"
     "    \"${C_BUILD_DIR}/tv_b6475_tv_copynicknametostringvar1andensureterminated.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6475_after_tv_copynicknametostringvar1andensureterminated)\n"
+    "    \"${C_BUILD_DIR}/tv_b6490_gettvchannelbyshowtype.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6490_after_gettvchannelbyshowtype)\n"
     "    \"${C_BUILD_DIR}/tv_b6386_getplayeridasu32.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6386_after_getplayeridasu32)\n"
     "    \"${C_BUILD_DIR}/tv_b6482_findinactiveshowinarray.o\"(.text)\n"
@@ -225,6 +235,8 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6480_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname.o"
         "${C_BUILD_DIR}/tv_b6482_findinactiveshowinarray.o"
         "${C_BUILD_DIR}/tv_b6482_secretbasesecrets_getstateforflagnumber.o"
+        "${C_BUILD_DIR}/tv_b6490_resolveworldofmastersshow.o"
+        "${C_BUILD_DIR}/tv_b6490_gettvchannelbyshowtype.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -263,4 +275,6 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6480_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname.o"
         "${C_BUILD_DIR}/tv_b6482_findinactiveshowinarray.o"
         "${C_BUILD_DIR}/tv_b6482_secretbasesecrets_getstateforflagnumber.o"
+        "${C_BUILD_DIR}/tv_b6490_resolveworldofmastersshow.o"
+        "${C_BUILD_DIR}/tv_b6490_gettvchannelbyshowtype.o"
     VERBATIM)

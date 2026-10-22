@@ -134,6 +134,9 @@ add_agbcc_module(B6485_NAMING_SCREEN_MAINSTATE_WAITFADEIN naming_screen_b6485_ma
 add_agbcc_module(B6485_NAMING_SCREEN_NAMINGSCREEN_CREATEPCICON naming_screen_b6485_namingscreen_createpcicon NO_APPEND
     SOURCE naming_screen DEFINES B6485_NAMING_SCREEN_NAMINGSCREEN_CREATEPCICON
     SYMBOL_SIZES "NamingScreen_CreatePCIcon=64")
+add_agbcc_module(B6490_NAMING_SCREEN_PAGESWAPSPRITE_INIT naming_screen_b6490_pageswapsprite_init NO_APPEND
+    SOURCE naming_screen DEFINES B6490_NAMING_SCREEN_PAGESWAPSPRITE_INIT
+    SYMBOL_SIZES "PageSwapSprite_Init=84")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -177,6 +180,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6392_after_startpageswapbuttonanim)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6465_spritecb_pageswap.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6465_after_spritecb_pageswap)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6490_pageswapsprite_init.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6490_after_pageswapsprite_init)\n"
     "    \"${C_BUILD_DIR}/naming_screen_pageswapspriteidle_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_pageswapspriteidle)\n"
     "    \"${C_BUILD_DIR}/naming_screen_taskdummy2_b6100.o\"(.text)\n"
@@ -269,6 +274,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6482_keyboardkeyhandler_ok.o"
         "${C_BUILD_DIR}/naming_screen_b6485_mainstate_waitfadein.o"
         "${C_BUILD_DIR}/naming_screen_b6485_namingscreen_createpcicon.o"
+        "${C_BUILD_DIR}/naming_screen_b6490_pageswapsprite_init.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -312,4 +318,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6482_keyboardkeyhandler_ok.o"
         "${C_BUILD_DIR}/naming_screen_b6485_mainstate_waitfadein.o"
         "${C_BUILD_DIR}/naming_screen_b6485_namingscreen_createpcicon.o"
+        "${C_BUILD_DIR}/naming_screen_b6490_pageswapsprite_init.o"
     VERBATIM)

@@ -2034,46 +2034,7 @@ _080E350C: .4byte sSpriteTemplate_PageSwapButton
 
 	.section .text.b6465_after_spritecb_pageswap, "ax", %progbits
 
-	thumb_func_start PageSwapSprite_Init
-PageSwapSprite_Init:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	movs r1, #0x3a
-	ldrsh r0, [r6, r1]
-	lsls r5, r0, #4
-	adds r5, r5, r0
-	lsls r5, r5, #2
-	ldr r1, _080E35B4
-	adds r5, r5, r1
-	movs r2, #0x3c
-	ldrsh r0, [r6, r2]
-	lsls r4, r0, #4
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	adds r4, r4, r1
-	ldr r0, _080E35B8
-	ldr r0, [r0]
-	ldr r1, _080E35BC
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bl NamingScreen_PageToNextGfxId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	adds r1, r5, #0
-	adds r2, r4, #0
-	bl SetPageSwapButtonGfx
-	ldrh r0, [r6, #0x2e]
-	adds r0, #1
-	strh r0, [r6, #0x2e]
-	movs r0, #0
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080E35B4: .4byte gSprites
-_080E35B8: .4byte sNamingScreen
-_080E35BC: .4byte 0x00001E22
-	thumb_func_end PageSwapSprite_Init
+	.section .text.b6490_after_pageswapsprite_init, "ax", %progbits
 
 
 	.section .text.b6100_naming_after_pageswapspriteidle, "ax", %progbits

@@ -3290,35 +3290,7 @@ _080EE558: .4byte gGameLanguage
 
 	.section .text.tv_after_setpokemonanglerspecies, "ax", %progbits
 
-	thumb_func_start ResolveWorldOfMastersShow
-ResolveWorldOfMastersShow:
-	push {r4, lr}
-	ldr r4, _080EE594
-	ldr r0, [r4]
-	ldr r2, _080EE598
-	adds r1, r0, r2
-	ldrb r0, [r1]
-	cmp r0, #0x19
-	bne _080EE58E
-	ldrh r0, [r1, #2]
-	cmp r0, #0x13
-	bls _080EE582
-	bl TryPutWorldOfMastersOnAir
-_080EE582:
-	ldr r0, [r4]
-	ldr r1, _080EE59C
-	adds r0, r0, r1
-	movs r1, #0x18
-	bl DeleteTVShowInArrayByIdx
-_080EE58E:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EE594: .4byte gSaveBlock1Ptr
-_080EE598: .4byte 0x00002B2C
-_080EE59C: .4byte 0x000027CC
-	thumb_func_end ResolveWorldOfMastersShow
+	.section .text.b6490_after_resolveworldofmastersshow, "ax", %progbits
 
 	thumb_func_start TryPutWorldOfMastersOnAir
 TryPutWorldOfMastersOnAir:
@@ -7695,46 +7667,7 @@ _080F0AA0:
 _080F0AA8: .4byte gSpecialVar_Result
 	thumb_func_end TV_CheckMonOTIDEqualsPlayerID
 
-	thumb_func_start GetTVChannelByShowType
-GetTVChannelByShowType:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	adds r2, r1, #0
-	cmp r1, #0
-	beq _080F0AE2
-	subs r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0x13
-	bhi _080F0AC6
-	movs r0, #2
-	b _080F0AE8
-_080F0AC6:
-	adds r0, r1, #0
-	subs r0, #0x15
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0x13
-	bhi _080F0AD6
-	movs r0, #3
-	b _080F0AE8
-_080F0AD6:
-	adds r0, r2, #0
-	subs r0, #0x29
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0x13
-	bls _080F0AE6
-_080F0AE2:
-	movs r0, #0
-	b _080F0AE8
-_080F0AE6:
-	movs r0, #4
-_080F0AE8:
-	pop {r1}
-	bx r1
-	thumb_func_end GetTVChannelByShowType
+	.section .text.b6490_after_gettvchannelbyshowtype, "ax", %progbits
 
 	.section .text.b6386_after_getplayeridasu32, "ax", %progbits
 

@@ -1,3 +1,25 @@
+#if defined(B6490_TV_RESOLVEWORLDOFMASTERSSHOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr;extern void TryPutWorldOfMastersOnAir(void),DeleteTVShowInArrayByIdx(void*,u8);
+void ResolveWorldOfMastersShow(void){u8 *p=gSaveBlock1Ptr+0x2b2c;if(p[0]==0x19){if(*(u16*)(p+2)>19)TryPutWorldOfMastersOnAir();DeleteTVShowInArrayByIdx(gSaveBlock1Ptr+0x27cc,24);}}
+
+#elif defined(B6490_TV_GETTVCHANNELBYSHOWTYPE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+u8 GetTVChannelByShowType(u8 type){if(type==0)return 0;if((u8)(type-1)<=19)return 2;if((u8)(type-0x15)<=19)return 3;if((u8)(type-0x29)<=19)return 4;return 0;}
+
+#else
 #if defined(B6482_TV_FINDINACTIVESHOWINARRAY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -416,3 +438,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6480 proven ROM-exact pure-C slices */
 
 #endif /* Batch6482 proven ROM-exact pure-C slices */
+
+#endif /* Batch6490 proven ROM-exact pure-C slices */

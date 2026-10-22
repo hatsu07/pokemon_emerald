@@ -156,6 +156,9 @@ add_agbcc_module(B6485_LINK_RESETBLOCKRECEIVEDFLAG link_b6485_resetblockreceived
 add_agbcc_module(B6487_LINK_GETBLOCKRECEIVEDSTATUS link_b6487_getblockreceivedstatus NO_APPEND
     SOURCE link DEFINES B6487_LINK_GETBLOCKRECEIVEDSTATUS
     SYMBOL_SIZES "GetBlockReceivedStatus=56")
+add_agbcc_module(B6490_LINK_SETLINKSTANDBYCALLBACK link_b6490_setlinkstandbycallback NO_APPEND
+    SOURCE link DEFINES B6490_LINK_SETLINKSTANDBYCALLBACK
+    SYMBOL_SIZES "SetLinkStandbyCallback=56")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -239,6 +242,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getdummy2)\n"
     "    \"${C_BUILD_DIR}/link_b6480_linkcb_readycloselink.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6480_after_linkcb_readycloselink)\n"
+    "    \"${C_BUILD_DIR}/link_b6490_setlinkstandbycallback.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6490_after_setlinkstandbycallback)\n"
     "    \"${C_BUILD_DIR}/link_b6480_linkcb_standby.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6480_after_linkcb_standby)\n"
     "    \"${C_BUILD_DIR}/link_setlinkerrorbuffer.o\"(.text)\n"
@@ -339,6 +344,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6485_setberryblenderlinkcallback.o"
         "${C_BUILD_DIR}/link_b6485_resetblockreceivedflag.o"
         "${C_BUILD_DIR}/link_b6487_getblockreceivedstatus.o"
+        "${C_BUILD_DIR}/link_b6490_setlinkstandbycallback.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -398,4 +404,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6485_setberryblenderlinkcallback.o"
         "${C_BUILD_DIR}/link_b6485_resetblockreceivedflag.o"
         "${C_BUILD_DIR}/link_b6487_getblockreceivedstatus.o"
+        "${C_BUILD_DIR}/link_b6490_setlinkstandbycallback.o"
     VERBATIM)

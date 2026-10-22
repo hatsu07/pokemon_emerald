@@ -81,6 +81,9 @@ add_agbcc_module(B6485_DODRIO_BERRY_PICKING_INITCOUNTDOWN dodrio_berry_picking_b
 add_agbcc_module(B6485_DODRIO_BERRY_PICKING_READYTOENDGAME_LEADER dodrio_berry_picking_b6485_readytoendgame_leader NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6485_DODRIO_BERRY_PICKING_READYTOENDGAME_LEADER
     SYMBOL_SIZES "ReadyToEndGame_Leader=64")
+add_agbcc_module(B6490_DODRIO_BERRY_PICKING_FREEDODRIOSPRITES dodrio_berry_picking_b6490_freedodriosprites NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6490_DODRIO_BERRY_PICKING_FREEDODRIOSPRITES
+    SYMBOL_SIZES "FreeDodrioSprites=64")
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -120,6 +123,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6465_after_sendpacket_pickstate)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6403_sendpacket_readytoend.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6403_after_sendpacket_readytoend)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6490_freedodriosprites.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6490_after_freedodriosprites)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6406_setalldodrioinvisibility.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6406_after_setalldodrioinvisibility)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6417_setdodrioanim.o\"(.text)\n"
@@ -180,6 +185,7 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6467_stopgfxfuncs.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6485_initcountdown.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6485_readytoendgame_leader.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6490_freedodriosprites.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -211,4 +217,5 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6467_stopgfxfuncs.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6485_initcountdown.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6485_readytoendgame_leader.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6490_freedodriosprites.o"
     VERBATIM)

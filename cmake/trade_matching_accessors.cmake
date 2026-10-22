@@ -101,6 +101,12 @@ add_agbcc_module(B6480_TRADE_CB_INITEXITCANCELEDTRADE trade_b6480_cb_initexitcan
 add_agbcc_module(B6480_TRADE_TASK_INGAMETRADE trade_b6480_task_ingametrade NO_APPEND
     SOURCE trade DEFINES B6480_TRADE_TASK_INGAMETRADE
     SYMBOL_SIZES "Task_InGameTrade=60")
+add_agbcc_module(B6490_TRADE_SPRITECB_BOUNCINGPOKEBALLDEPARTEND trade_b6490_spritecb_bouncingpokeballdepartend NO_APPEND
+    SOURCE trade DEFINES B6490_TRADE_SPRITECB_BOUNCINGPOKEBALLDEPARTEND
+    SYMBOL_SIZES "SpriteCB_BouncingPokeballDepartEnd=96")
+add_agbcc_module(B6490_TRADE_GETINGAMETRADESPECIESINFO trade_b6490_getingametradespeciesinfo NO_APPEND
+    SOURCE trade DEFINES B6490_TRADE_GETINGAMETRADESPECIESINFO
+    SYMBOL_SIZES "GetInGameTradeSpeciesInfo=80")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -162,6 +168,10 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
     "    \"${C_BUILD_DIR}/trade_b6458_dotradeanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6458_after_dotradeanim)\n"
+    "    \"${C_BUILD_DIR}/trade_b6490_spritecb_bouncingpokeballdepartend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6490_after_spritecb_bouncingpokeballdepartend)\n"
+    "    \"${C_BUILD_DIR}/trade_b6490_getingametradespeciesinfo.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6490_after_getingametradespeciesinfo)\n"
     "    \"${C_BUILD_DIR}/trade_b6475_gettradespecies.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6475_after_gettradespecies)\n"
     "    \"${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o\"(.text)\n"
@@ -209,6 +219,8 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6475_gettradespecies.o"
         "${C_BUILD_DIR}/trade_b6480_cb_initexitcanceledtrade.o"
         "${C_BUILD_DIR}/trade_b6480_task_ingametrade.o"
+        "${C_BUILD_DIR}/trade_b6490_spritecb_bouncingpokeballdepartend.o"
+        "${C_BUILD_DIR}/trade_b6490_getingametradespeciesinfo.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -243,4 +255,6 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6475_gettradespecies.o"
         "${C_BUILD_DIR}/trade_b6480_cb_initexitcanceledtrade.o"
         "${C_BUILD_DIR}/trade_b6480_task_ingametrade.o"
+        "${C_BUILD_DIR}/trade_b6490_spritecb_bouncingpokeballdepartend.o"
+        "${C_BUILD_DIR}/trade_b6490_getingametradespeciesinfo.o"
     VERBATIM)

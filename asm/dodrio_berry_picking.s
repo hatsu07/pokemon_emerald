@@ -7655,42 +7655,7 @@ _0802832A:
 	bx r1
 	thumb_func_end DoDodrioIntroAnim
 
-	thumb_func_start FreeDodrioSprites
-FreeDodrioSprites:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	movs r4, #0
-	cmp r4, r5
-	bhs _08028372
-	ldr r6, _08028378
-_0802834E:
-	lsls r0, r4, #2
-	adds r0, r0, r6
-	ldr r0, [r0]
-	ldrh r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _0802837C
-	adds r0, r0, r1
-	cmp r0, #0
-	beq _08028368
-	bl DestroySpriteAndFreeResources
-_08028368:
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, r5
-	blo _0802834E
-_08028372:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08028378: .4byte sDodrioSpriteIds
-_0802837C: .4byte gSprites
-	thumb_func_end FreeDodrioSprites
+	.section .text.b6490_after_freedodriosprites, "ax", %progbits
 
 	thumb_func_start SetDodrioInvisibility
 SetDodrioInvisibility:

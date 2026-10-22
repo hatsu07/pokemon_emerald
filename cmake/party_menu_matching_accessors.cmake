@@ -162,6 +162,18 @@ add_agbcc_module(B6487_PARTY_MENU_DISPLAYPARTYPOKEMONHP party_menu_b6487_display
 add_agbcc_module(B6487_PARTY_MENU_PARTY_MENU_POKEBALL_OBJECT party_menu_b6487_party_menu_pokeball_object NO_APPEND
     SOURCE party_menu DEFINES B6487_PARTY_MENU_PARTY_MENU_POKEBALL_OBJECT
     SYMBOL_SIZES "party_menu_pokeball_object=40")
+add_agbcc_module(B6490_PARTY_MENU_ISMULTIBATTLE party_menu_b6490_ismultibattle NO_APPEND
+    SOURCE party_menu DEFINES B6490_PARTY_MENU_ISMULTIBATTLE
+    SYMBOL_SIZES "IsMultiBattle=56")
+add_agbcc_module(B6490_PARTY_MENU_CREATELEVELUPSTATSWINDOW party_menu_b6490_createlevelupstatswindow NO_APPEND
+    SOURCE party_menu DEFINES B6490_PARTY_MENU_CREATELEVELUPSTATSWINDOW
+    SYMBOL_SIZES "CreateLevelUpStatsWindow=48")
+add_agbcc_module(B6490_PARTY_MENU_TASK_SHOWSUMMARYSCREENTOFORGETMOVE party_menu_b6490_task_showsummaryscreentoforgetmove NO_APPEND
+    SOURCE party_menu DEFINES B6490_PARTY_MENU_TASK_SHOWSUMMARYSCREENTOFORGETMOVE
+    SYMBOL_SIZES "Task_ShowSummaryScreenToForgetMove=48")
+add_agbcc_module(B6490_PARTY_MENU_REMOVEITEMTOGIVEFROMBAG party_menu_b6490_removeitemtogivefrombag NO_APPEND
+    SOURCE party_menu DEFINES B6490_PARTY_MENU_REMOVEITEMTOGIVEFROMBAG
+    SYMBOL_SIZES "RemoveItemToGiveFromBag=44")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -171,6 +183,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6389_after_reset_brm)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymiscgraphicstile)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6490_ismultibattle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6490_after_ismultibattle)\n"
     "    \"${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getcursorselectionmonid)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymenutype.o\"(.text)\n"
@@ -199,6 +213,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6487_after_displaypartypokemonhp)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6490_createlevelupstatswindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6490_after_createlevelupstatswindow)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6465_removelevelupstatswindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_removelevelupstatswindow)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6482_task_trycreateselectionwindow.o\"(.text)\n"
@@ -247,12 +263,16 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_isitemflute)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_ismovehm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_ismovehm)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6490_task_showsummaryscreentoforgetmove.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6490_after_task_showsummaryscreentoforgetmove)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6470_cb2_returntopartymenuwhilelearningmove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6470_after_cb2_returntopartymenuwhilelearningmove)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6458_task_trylearningnextmoveaftertext.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_task_trylearningnextmoveaftertext)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_cb2_partymenufromstartmenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6490_removeitemtogivefrombag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6490_after_removeitemtogivefrombag)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6465_choosemontogivemailfrommailbox.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_choosemontogivemailfrommailbox)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6453_clearselectedpartyorder.o\"(.text)\n"
@@ -342,6 +362,10 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6485_task_waitaftermultipartnerpartyslidein.o"
         "${C_BUILD_DIR}/party_menu_b6487_displaypartypokemonhp.o"
         "${C_BUILD_DIR}/party_menu_b6487_party_menu_pokeball_object.o"
+        "${C_BUILD_DIR}/party_menu_b6490_ismultibattle.o"
+        "${C_BUILD_DIR}/party_menu_b6490_createlevelupstatswindow.o"
+        "${C_BUILD_DIR}/party_menu_b6490_task_showsummaryscreentoforgetmove.o"
+        "${C_BUILD_DIR}/party_menu_b6490_removeitemtogivefrombag.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -400,4 +424,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6485_task_waitaftermultipartnerpartyslidein.o"
         "${C_BUILD_DIR}/party_menu_b6487_displaypartypokemonhp.o"
         "${C_BUILD_DIR}/party_menu_b6487_party_menu_pokeball_object.o"
+        "${C_BUILD_DIR}/party_menu_b6490_ismultibattle.o"
+        "${C_BUILD_DIR}/party_menu_b6490_createlevelupstatswindow.o"
+        "${C_BUILD_DIR}/party_menu_b6490_task_showsummaryscreentoforgetmove.o"
+        "${C_BUILD_DIR}/party_menu_b6490_removeitemtogivefrombag.o"
     VERBATIM)

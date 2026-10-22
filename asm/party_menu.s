@@ -2269,36 +2269,7 @@ _081B0F18: .4byte gPartyMenuConfirmButtonTilemap
 _081B0F1C: .4byte gPartyMenuCancelButtonTilemap
 	thumb_func_end DrawCancelConfirmButtons
 
-	thumb_func_start IsMultiBattle
-IsMultiBattle:
-	push {lr}
-	ldr r0, _081B0F44
-	ldr r0, [r0]
-	movs r1, #0x49
-	ands r0, r1
-	cmp r0, #0x49
-	bne _081B0F50
-	ldr r0, _081B0F48
-	ldr r1, _081B0F4C
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	movs r0, #2
-	ands r0, r1
-	cmp r0, #0
-	beq _081B0F50
-	movs r0, #1
-	b _081B0F52
-	.align 2, 0
-_081B0F44: .4byte gBattleTypeFlags
-_081B0F48: .4byte gMain
-_081B0F4C: .4byte 0x439
-_081B0F50:
-	movs r0, #0
-_081B0F52:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsMultiBattle
+	.section .text.b6490_after_ismultibattle, "ax", %progbits
 
 	thumb_func_start SwapPartyPokemon
 SwapPartyPokemon:
@@ -6295,29 +6266,7 @@ _081B2FD8: .4byte gTextFlags
 
 	.section .text.b6411_after_partymenudisplayyesnomenu, "ax", %progbits
 
-	thumb_func_start CreateLevelUpStatsWindow
-CreateLevelUpStatsWindow:
-	push {r4, lr}
-	ldr r0, _081B302C
-	bl AddWindow
-	ldr r4, _081B3030
-	ldr r1, [r4]
-	strb r0, [r1, #0xc]
-	ldr r0, [r4]
-	ldrb r0, [r0, #0xc]
-	movs r1, #0
-	movs r2, #0x4f
-	movs r3, #0xd
-	bl DrawStdFrameWithCustomTileAndPalette
-	ldr r0, [r4]
-	ldrb r0, [r0, #0xc]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081B302C: .4byte gPartyMenuLevelUpStatsWindowTemplate
-_081B3030: .4byte sPartyMenuInternal
-	thumb_func_end CreateLevelUpStatsWindow
+	.section .text.b6490_after_createlevelupstatswindow, "ax", %progbits
 
 	.section .text.b6465_after_removelevelupstatswindow, "ax", %progbits
 
@@ -13461,30 +13410,7 @@ _081B6D30:
 	.align 2, 0
 	thumb_func_end Task_HandleReplaceMoveYesNoInput
 
-	thumb_func_start Task_ShowSummaryScreenToForgetMove
-Task_ShowSummaryScreenToForgetMove:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B6D58
-	ldr r0, _081B6D60
-	ldr r1, [r0]
-	ldr r0, _081B6D64
-	str r0, [r1, #4]
-	adds r0, r4, #0
-	bl Task_ClosePartyMenu
-_081B6D58:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B6D60: .4byte sPartyMenuInternal
-_081B6D64: .4byte CB2_ShowSummaryScreenToForgetMove
-	thumb_func_end Task_ShowSummaryScreenToForgetMove
+	.section .text.b6490_after_task_showsummaryscreentoforgetmove, "ax", %progbits
 
 	thumb_func_start CB2_ShowSummaryScreenToForgetMove
 CB2_ShowSummaryScreenToForgetMove:
@@ -15771,30 +15697,7 @@ _081B8088: .4byte gTasks
 _081B808C: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 	thumb_func_end DisplayItemMustBeRemovedFirstMessage
 
-	thumb_func_start RemoveItemToGiveFromBag
-RemoveItemToGiveFromBag:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	ldr r0, _081B80AC
-	ldrb r0, [r0, #0xb]
-	cmp r0, #6
-	bne _081B80B0
-	lsls r0, r1, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #1
-	bl RemovePCItem
-	b _081B80B8
-	.align 2, 0
-_081B80AC: .4byte gPartyMenu
-_081B80B0:
-	adds r0, r1, #0
-	movs r1, #1
-	bl RemoveBagItem
-_081B80B8:
-	pop {r0}
-	bx r0
-	thumb_func_end RemoveItemToGiveFromBag
+	.section .text.b6490_after_removeitemtogivefrombag, "ax", %progbits
 
 	thumb_func_start ReturnGiveItemToBagOrPC
 ReturnGiveItemToBagOrPC:

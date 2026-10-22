@@ -7092,31 +7092,7 @@ _0800F298: .4byte sRfuLinkWork2
 
 	.section .text.b6397_after_issendingkeystorfu, "ax", %progbits
 
-	thumb_func_start StartSendingKeysToRfu
-StartSendingKeysToRfu:
-	push {r4, lr}
-	ldr r4, _0800F2E4
-	ldr r0, [r4]
-	cmp r0, #0
-	beq _0800F2DA
-	ldr r0, _0800F2E8
-	ldr r1, _0800F2EC
-	ldr r2, _0800F2F0
-	movs r3, #1
-	bl AGBAssert
-_0800F2DA:
-	ldr r0, _0800F2F4
-	str r0, [r4]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800F2E4: .4byte sRfuLinkWork8
-_0800F2E8: .4byte sASCII_RfuSourceFile
-_0800F2EC: .4byte 0x000005E6
-_0800F2F0: .4byte sASCII_RfuFuncNullAssertion
-_0800F2F4: .4byte SendKeysToRfu
-	thumb_func_end StartSendingKeysToRfu
+	.section .text.b6490_after_startsendingkeystorfu, "ax", %progbits
 
 	.section .text.b6359_after_rfu_set_zero, "ax", %progbits
 
@@ -8275,58 +8251,9 @@ DisconnectRfu:
 _0800FC64: .4byte sRfuManagerStatus
 	thumb_func_end DisconnectRfu
 
-	thumb_func_start TryDisconnectRfu
-TryDisconnectRfu:
-	push {r4, lr}
-	ldr r4, _0800FC80
-	ldrb r0, [r4, #0xc]
-	cmp r0, #0
-	bne _0800FC88
-	bl rfu_LMAN_requestChangeAgbClockMaster
-	ldr r0, _0800FC84
-	adds r1, r4, r0
-	movs r0, #2
-	strb r0, [r1]
-	b _0800FC8C
-	.align 2, 0
-_0800FC80: .4byte sRfuLinkWork8
-_0800FC84: .4byte 0x0000099C
-_0800FC88:
-	ldr r0, _0800FC94
-	str r0, [r4]
-_0800FC8C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800FC94: .4byte DisconnectRfu
-	thumb_func_end TryDisconnectRfu
+	.section .text.b6490_after_trydisconnectrfu, "ax", %progbits
 
-	thumb_func_start LinkRfu_FatalError
-LinkRfu_FatalError:
-	push {lr}
-	bl rfu_LMAN_requestChangeAgbClockMaster
-	ldr r2, _0800FCBC
-	ldr r0, _0800FCC0
-	adds r1, r2, r0
-	movs r0, #1
-	strb r0, [r1]
-	ldr r0, _0800FCC4
-	ldr r1, [r0]
-	ldrb r0, [r1, #2]
-	ldrb r1, [r1, #3]
-	orrs r0, r1
-	ldr r1, _0800FCC8
-	adds r2, r2, r1
-	strb r0, [r2]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800FCBC: .4byte sRfuLinkWork8
-_0800FCC0: .4byte 0x0000099C
-_0800FCC4: .4byte sRfuManagerStatus
-_0800FCC8: .4byte 0x0000099B
-	thumb_func_end LinkRfu_FatalError
+	.section .text.b6490_after_linkrfu_fatalerror, "ax", %progbits
 
 	thumb_func_start WaitAllReadyToCloseLink
 WaitAllReadyToCloseLink:

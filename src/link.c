@@ -1,3 +1,15 @@
+#if defined(B6490_LINK_SETLINKSTANDBYCALLBACK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gWirelessCommType,sLinkWork27;extern BFn sLinkWork39;extern void Rfu_SetLinkStandbyCallback(void),LinkCB_Standby(void);
+void SetLinkStandbyCallback(void){if(gWirelessCommType==1)Rfu_SetLinkStandbyCallback();else{if(sLinkWork39==0)sLinkWork39=LinkCB_Standby;sLinkWork27=0;}}
+
+#else
 #if defined(B6487_LINK_GETBLOCKRECEIVEDSTATUS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -590,3 +602,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6485 proven ROM-exact pure-C slices */
 
 #endif /* Batch6487 proven ROM-exact pure-C slices */
+
+#endif /* Batch6490 proven ROM-exact pure-C slices */

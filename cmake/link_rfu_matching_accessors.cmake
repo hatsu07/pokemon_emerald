@@ -196,6 +196,15 @@ add_agbcc_module(B6487_LINK_RFU_RFU_LMAN_INITIALIZERFU link_rfu_b6487_rfu_lman_i
 add_agbcc_module(B6487_LINK_RFU_RFU_LMAN_REQUESTCHANGEAGBCLOCKMASTER link_rfu_b6487_rfu_lman_requestchangeagbclockmaster NO_APPEND
     SOURCE link_rfu DEFINES B6487_LINK_RFU_RFU_LMAN_REQUESTCHANGEAGBCLOCKMASTER
     SYMBOL_SIZES "rfu_LMAN_requestChangeAgbClockMaster=40")
+add_agbcc_module(B6490_LINK_RFU_STARTSENDINGKEYSTORFU link_rfu_b6490_startsendingkeystorfu NO_APPEND
+    SOURCE link_rfu DEFINES B6490_LINK_RFU_STARTSENDINGKEYSTORFU
+    SYMBOL_SIZES "StartSendingKeysToRfu=52")
+add_agbcc_module(B6490_LINK_RFU_TRYDISCONNECTRFU link_rfu_b6490_trydisconnectrfu NO_APPEND
+    SOURCE link_rfu DEFINES B6490_LINK_RFU_TRYDISCONNECTRFU
+    SYMBOL_SIZES "TryDisconnectRfu=48")
+add_agbcc_module(B6490_LINK_RFU_LINKRFU_FATALERROR link_rfu_b6490_linkrfu_fatalerror NO_APPEND
+    SOURCE link_rfu DEFINES B6490_LINK_RFU_LINKRFU_FATALERROR
+    SYMBOL_SIZES "LinkRfu_FatalError=52")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -253,6 +262,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_gethostrfugamedata)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6397_issendingkeystorfu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6397_after_issendingkeystorfu)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6490_startsendingkeystorfu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6490_after_startsendingkeystorfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_set_zero.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_set_zero)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6426_rfu_setberryblenderlinkcallback.o\"(.text)\n"
@@ -265,6 +276,10 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_rfu_sendblockrequest)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6475_rfushutdownafterdisconnect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6475_after_rfushutdownafterdisconnect)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6490_trydisconnectrfu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6490_after_trydisconnectrfu)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6490_linkrfu_fatalerror.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6490_after_linkrfu_fatalerror)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6485_task_tryreadycloselink.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6485_after_task_tryreadycloselink)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6470_task_add_05_task_del_08fa224_when_no_rfufunc.o\"(.text)\n"
@@ -406,6 +421,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6485_task_tryreadycloselink.o"
         "${C_BUILD_DIR}/link_rfu_b6487_rfu_lman_initializerfu.o"
         "${C_BUILD_DIR}/link_rfu_b6487_rfu_lman_requestchangeagbclockmaster.o"
+        "${C_BUILD_DIR}/link_rfu_b6490_startsendingkeystorfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6490_trydisconnectrfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6490_linkrfu_fatalerror.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -474,4 +492,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6485_task_tryreadycloselink.o"
         "${C_BUILD_DIR}/link_rfu_b6487_rfu_lman_initializerfu.o"
         "${C_BUILD_DIR}/link_rfu_b6487_rfu_lman_requestchangeagbclockmaster.o"
+        "${C_BUILD_DIR}/link_rfu_b6490_startsendingkeystorfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6490_trydisconnectrfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6490_linkrfu_fatalerror.o"
     VERBATIM)

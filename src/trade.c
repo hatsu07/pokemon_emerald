@@ -1,3 +1,26 @@
+#if defined(B6490_TRADE_SPRITECB_BOUNCINGPOKEBALLDEPARTEND)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern s8 gTradeSpriteMotionYDeltaTable[];extern u8 *sTradeAnim;extern void StartSpriteAffineAnim(void*,u8),DestroySprite(void*);
+void SpriteCB_BouncingPokeballDepartEnd(u8 *sprite){s16 frame=*(s16*)(sprite+0x30);if(frame==20)StartSpriteAffineAnim(sprite,1);frame=++*(s16*)(sprite+0x30);if(frame>20){s16 idx=*(s16*)(sprite+0x2e);*(u16*)(sprite+0x26)-=gTradeSpriteMotionYDeltaTable[idx];++*(u16*)(sprite+0x2e);if(*(s16*)(sprite+0x2e)==23){DestroySprite(sprite);*(u16*)(sTradeAnim+0x94)=14;}}}
+
+#elif defined(B6490_TRADE_GETINGAMETRADESPECIESINFO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_0x8004;extern u8 sIngameTrades[],gStringVar1[],gStringVar2[],gSpeciesNames[];extern u8 *StringCopy(u8*,const u8*);
+u16 GetInGameTradeSpeciesInfo(void){u8 *p=sIngameTrades+(u32)gSpecialVar_0x8004*60;StringCopy(gStringVar1,gSpeciesNames+(u32)*(u16*)(p+0x38)*6);StringCopy(gStringVar2,gSpeciesNames+(u32)*(u16*)(p+0xc)*6);return *(u16*)(p+0x38);}
+
+#else
 #if defined(B6480_TRADE_CB_INITEXITCANCELEDTRADE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -371,3 +394,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6475 proven ROM-exact pure-C slices */
 
 #endif /* Batch6480 proven ROM-exact pure-C slices */
+
+#endif /* Batch6490 proven ROM-exact pure-C slices */

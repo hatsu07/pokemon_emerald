@@ -3685,61 +3685,7 @@ _081AC930: .4byte 0x828
 _081AC934: .4byte sItemMenuActions
 	thumb_func_end PrintContextMenuItems
 
-	thumb_func_start PrintContextMenuItemGrid
-PrintContextMenuItemGrid:
-	push {r4, r5, r6, lr}
-	mov r6, r8
-	push {r6}
-	sub sp, #0x14
-	adds r6, r0, #0
-	adds r4, r1, #0
-	adds r5, r2, #0
-	lsls r6, r6, #0x18
-	lsrs r6, r6, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	movs r0, #0x30
-	mov r8, r0
-	str r0, [sp]
-	str r4, [sp, #4]
-	str r5, [sp, #8]
-	ldr r0, _081AC9A0
-	str r0, [sp, #0xc]
-	ldr r0, _081AC9A4
-	ldr r0, [r0]
-	movs r1, #0x82
-	lsls r1, r1, #4
-	adds r0, r0, r1
-	ldr r0, [r0]
-	str r0, [sp, #0x10]
-	adds r0, r6, #0
-	movs r1, #1
-	movs r2, #8
-	movs r3, #2
-	bl PrintMenuActionGrid
-	mov r0, r8
-	str r0, [sp]
-	str r4, [sp, #4]
-	str r5, [sp, #8]
-	movs r0, #0
-	str r0, [sp, #0xc]
-	adds r0, r6, #0
-	movs r1, #1
-	movs r2, #0
-	movs r3, #2
-	bl InitMenuGridDefaultCursorHeight
-	add sp, #0x14
-	pop {r3}
-	mov r8, r3
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AC9A0: .4byte sItemMenuActions
-_081AC9A4: .4byte gBagMenu
-	thumb_func_end PrintContextMenuItemGrid
+	.section .text.b6490_after_printcontextmenuitemgrid, "ax", %progbits
 
 	thumb_func_start Task_ItemContext_Normal
 Task_ItemContext_Normal:

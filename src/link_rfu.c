@@ -1,3 +1,37 @@
+#if defined(B6490_LINK_RFU_STARTSENDINGKEYSTORFU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern BFn sRfuLinkWork8;extern u8 sASCII_RfuSourceFile[],sASCII_RfuFuncNullAssertion[];extern void SendKeysToRfu(void),AGBAssert(const void*,u32,const void*,u32);
+void StartSendingKeysToRfu(void){if(sRfuLinkWork8)AGBAssert(sASCII_RfuSourceFile,0x5e6,sASCII_RfuFuncNullAssertion,1);sRfuLinkWork8=SendKeysToRfu;}
+
+#elif defined(B6490_LINK_RFU_TRYDISCONNECTRFU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork8[];extern void rfu_LMAN_requestChangeAgbClockMaster(void),DisconnectRfu(void);
+void TryDisconnectRfu(void){if(sRfuLinkWork8[12]==0){rfu_LMAN_requestChangeAgbClockMaster();sRfuLinkWork8[0x99c]=2;}else{*(BFn*)sRfuLinkWork8=DisconnectRfu;}}
+
+#elif defined(B6490_LINK_RFU_LINKRFU_FATALERROR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork8[],*sRfuManagerStatus;extern void rfu_LMAN_requestChangeAgbClockMaster(void);
+void LinkRfu_FatalError(void){rfu_LMAN_requestChangeAgbClockMaster();sRfuLinkWork8[0x99c]=1;sRfuLinkWork8[0x99b]=sRfuManagerStatus[2]|sRfuManagerStatus[3];}
+
+#else
 #if defined(B6487_LINK_RFU_RFU_LMAN_INITIALIZERFU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -726,3 +760,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6485 proven ROM-exact pure-C slices */
 
 #endif /* Batch6487 proven ROM-exact pure-C slices */
+
+#endif /* Batch6490 proven ROM-exact pure-C slices */

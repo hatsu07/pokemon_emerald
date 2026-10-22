@@ -13400,56 +13400,7 @@ _0807E07C: .4byte SpriteCB_BouncingPokeballDepartEnd
 _0807E080: .4byte 0x0000FFFF
 	thumb_func_end SpriteCB_BouncingPokeballDepart
 
-	thumb_func_start SpriteCB_BouncingPokeballDepartEnd
-SpriteCB_BouncingPokeballDepartEnd:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r1, #0x30
-	ldrsh r0, [r4, r1]
-	cmp r0, #0x14
-	bne _0807E098
-	adds r0, r4, #0
-	movs r1, #1
-	bl StartSpriteAffineAnim
-_0807E098:
-	ldrh r0, [r4, #0x30]
-	adds r0, #1
-	strh r0, [r4, #0x30]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0x14
-	ble _0807E0D6
-	ldr r1, _0807E0DC
-	movs r2, #0x2e
-	ldrsh r0, [r4, r2]
-	adds r0, r0, r1
-	movs r1, #0
-	ldrsb r1, [r0, r1]
-	ldrh r0, [r4, #0x26]
-	subs r0, r0, r1
-	strh r0, [r4, #0x26]
-	ldrh r0, [r4, #0x2e]
-	adds r0, #1
-	strh r0, [r4, #0x2e]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0x17
-	bne _0807E0D6
-	adds r0, r4, #0
-	bl DestroySprite
-	ldr r0, _0807E0E0
-	ldr r0, [r0]
-	adds r0, #0x94
-	movs r1, #0xe
-	strh r1, [r0]
-_0807E0D6:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0807E0DC: .4byte gTradeSpriteMotionYDeltaTable
-_0807E0E0: .4byte sTradeAnim
-	thumb_func_end SpriteCB_BouncingPokeballDepartEnd
+	.section .text.b6490_after_spritecb_bouncingpokeballdepartend, "ax", %progbits
 
 	thumb_func_start SpriteCB_BouncingPokeballArrive
 SpriteCB_BouncingPokeballArrive:
@@ -13526,42 +13477,7 @@ _0807E16C: .4byte gTradeSpriteMotionYDeltaTable
 _0807E170: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_BouncingPokeballArrive
 
-	thumb_func_start GetInGameTradeSpeciesInfo
-GetInGameTradeSpeciesInfo:
-	push {r4, r5, lr}
-	ldr r0, _0807E1B0
-	ldrh r0, [r0]
-	lsls r4, r0, #4
-	subs r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0807E1B4
-	adds r4, r4, r0
-	ldr r0, _0807E1B8
-	ldrh r2, [r4, #0x38]
-	lsls r1, r2, #1
-	adds r1, r1, r2
-	lsls r1, r1, #1
-	ldr r5, _0807E1BC
-	adds r1, r1, r5
-	bl StringCopy
-	ldr r0, _0807E1C0
-	ldrh r2, [r4, #0xc]
-	lsls r1, r2, #1
-	adds r1, r1, r2
-	lsls r1, r1, #1
-	adds r1, r1, r5
-	bl StringCopy
-	ldrh r0, [r4, #0x38]
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0807E1B0: .4byte gSpecialVar_0x8004
-_0807E1B4: .4byte sIngameTrades
-_0807E1B8: .4byte gStringVar1
-_0807E1BC: .4byte gSpeciesNames
-_0807E1C0: .4byte gStringVar2
-	thumb_func_end GetInGameTradeSpeciesInfo
+	.section .text.b6490_after_getingametradespeciesinfo, "ax", %progbits
 
 	thumb_func_start BufferInGameTradeMonName
 BufferInGameTradeMonName:

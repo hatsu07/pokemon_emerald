@@ -1,3 +1,15 @@
+#if defined(B6490_DODRIO_BERRY_PICKING_FREEDODRIOSPRITES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sDodrioSpriteIds[];extern u8 gSprites[];extern void DestroySpriteAndFreeResources(void*);
+void FreeDodrioSprites(u8 count){u8 i;for(i=0;i<count;i++){u16 id=*(u16*)sDodrioSpriteIds[i];u8 *p=gSprites+(u32)id*68;if(p)DestroySpriteAndFreeResources(p);}}
+
+#else
 #if defined(B6485_DODRIO_BERRY_PICKING_INITCOUNTDOWN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -326,3 +338,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6467 proven ROM-exact pure-C slices */
 
 #endif /* Batch6485 proven ROM-exact pure-C slices */
+
+#endif /* Batch6490 proven ROM-exact pure-C slices */
