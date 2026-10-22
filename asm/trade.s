@@ -4274,31 +4274,7 @@ _08078F88:
 _08078F8C: .4byte sTradeMenu
 	thumb_func_end CB_WaitToStartRfuTrade
 
-	thumb_func_start CB_PartnersMonWasInvalid
-CB_PartnersMonWasInvalid:
-	push {lr}
-	ldr r0, _08078FB4
-	ldrh r1, [r0, #0x2e]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _08078FB0
-	ldr r0, _08078FB8
-	movs r1, #0
-	bl SetLinkData
-	ldr r0, _08078FBC
-	ldr r0, [r0]
-	adds r0, #0x6f
-	movs r1, #0x64
-	strb r1, [r0]
-_08078FB0:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08078FB4: .4byte gMain
-_08078FB8: .4byte 0x0000BBCC
-_08078FBC: .4byte sTradeMenu
-	thumb_func_end CB_PartnersMonWasInvalid
+	.section .text.b6467_after_cb_partnersmonwasinvalid, "ax", %progbits
 
 	thumb_func_start RunTradeMenuCallback
 RunTradeMenuCallback:

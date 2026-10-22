@@ -11661,28 +11661,7 @@ _0802A3E8: .4byte 0x3024
 _0802A3EC: .4byte 0x3008
 	thumb_func_end Msg_SomeoneDroppedOut
 
-	thumb_func_start StopGfxFuncs
-StopGfxFuncs:
-	push {r4, lr}
-	ldr r4, _0802A414
-	ldr r0, [r4]
-	ldr r1, _0802A418
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bl DestroyTask
-	ldr r0, [r4]
-	movs r1, #0xc0
-	lsls r1, r1, #6
-	adds r0, r0, r1
-	movs r1, #1
-	str r1, [r0]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802A414: .4byte sGfx
-_0802A418: .4byte 0x3004
-	thumb_func_end StopGfxFuncs
+	.section .text.b6467_after_stopgfxfuncs, "ax", %progbits
 
 	.section .text.b6075_dodrio_after_2, "ax", %progbits
 	.align 2, 0

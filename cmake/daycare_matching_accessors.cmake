@@ -74,6 +74,9 @@ add_agbcc_module(B6465_DAYCARE_COUNTPOKEMONINDAYCARE daycare_b6465_countpokemoni
 add_agbcc_module(B6465_DAYCARE_STORESELECTEDPOKEMONINDAYCARE daycare_b6465_storeselectedpokemonindaycare NO_APPEND
     SOURCE daycare DEFINES B6465_DAYCARE_STORESELECTEDPOKEMONINDAYCARE
     SYMBOL_SIZES "StoreSelectedPokemonInDaycare=48")
+add_agbcc_module(B6467_DAYCARE_CLEARALLDAYCAREDATA daycare_b6467_clearalldaycaredata NO_APPEND
+    SOURCE daycare DEFINES B6467_DAYCARE_CLEARALLDAYCAREDATA
+    SYMBOL_SIZES "ClearAllDaycareData=52")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -103,6 +106,8 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6389_after_debug_adddaycaresteps)\n"
     "    \"${C_BUILD_DIR}/daycare_b6435_cleardaycaremon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6435_after_cleardaycaremon)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6467_clearalldaycaredata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6467_after_clearalldaycaredata)\n"
     "    \"${C_BUILD_DIR}/daycare_b6426_triggerpendingdaycareegg.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6426_after_triggerpendingdaycareegg)\n"
     "    \"${C_BUILD_DIR}/daycare_b6435_triggerpendingdaycaremaleegg.o\"(.text)\n"
@@ -161,6 +166,7 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6462_egggroupsoverlap.o"
         "${C_BUILD_DIR}/daycare_b6465_countpokemonindaycare.o"
         "${C_BUILD_DIR}/daycare_b6465_storeselectedpokemonindaycare.o"
+        "${C_BUILD_DIR}/daycare_b6467_clearalldaycaredata.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -188,4 +194,5 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6462_egggroupsoverlap.o"
         "${C_BUILD_DIR}/daycare_b6465_countpokemonindaycare.o"
         "${C_BUILD_DIR}/daycare_b6465_storeselectedpokemonindaycare.o"
+        "${C_BUILD_DIR}/daycare_b6467_clearalldaycaredata.o"
     VERBATIM)

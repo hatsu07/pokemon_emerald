@@ -1,3 +1,15 @@
+#if defined(B6467_TRADE_CB_PARTNERSMONWASINVALID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+struct InputMain {u8 unused[46];u16 newKeys;};extern struct InputMain gMain;
+extern u8 *sTradeMenu;extern void SetLinkData(u32,u32);
+void CB_PartnersMonWasInvalid(void){if(gMain.newKeys&1){u8 *p;SetLinkData(0xbbcc,0);p=sTradeMenu;p[111]=100;}}
+#else
 #if defined(B6465_TRADE_SPRITECB_LINKMONGLOWWIRELESS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -304,3 +316,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6467 proven ROM-exact pure-C slices */

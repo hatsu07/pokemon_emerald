@@ -266,32 +266,7 @@ ScrCmd_copylocal:
 	.section .text.scrcmd_after_bulk_080990f8, "ax", %progbits
 	.section .text.b6397_after_compare_012, "ax", %progbits
 
-	thumb_func_start ScrCmd_compare_local_to_local
-ScrCmd_compare_local_to_local:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r2, [r4, #8]
-	ldrb r0, [r2]
-	lsls r0, r0, #2
-	adds r3, r4, #0
-	adds r3, #0x64
-	adds r0, r3, r0
-	ldrb r0, [r0]
-	adds r2, #1
-	str r2, [r4, #8]
-	ldrb r1, [r2]
-	lsls r1, r1, #2
-	adds r3, r3, r1
-	ldrb r1, [r3]
-	adds r2, #1
-	str r2, [r4, #8]
-	bl compare_012
-	strb r0, [r4, #2]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_compare_local_to_local
+	.section .text.b6467_after_scrcmd_compare_local_to_local, "ax", %progbits
 
 	.section .text.b6462_after_scrcmd_compare_local_to_value, "ax", %progbits
 

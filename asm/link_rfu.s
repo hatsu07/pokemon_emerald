@@ -4271,24 +4271,7 @@ _0800DA54:
 	bx r1
 	thumb_func_end Rfu_GetWonderDistributorPlayerData
 
-	thumb_func_start CopyHostRfuGameDataAndUsername
-CopyHostRfuGameDataAndUsername:
-	push {r4, lr}
-	adds r4, r1, #0
-	ldr r1, _0800DA78
-	movs r2, #0xd
-	bl memcpy
-	ldr r1, _0800DA7C
-	adds r0, r4, #0
-	movs r2, #8
-	bl memcpy
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800DA78: .4byte gHostRfuGameData
-_0800DA7C: .4byte gHostRfuUsername
-	thumb_func_end CopyHostRfuGameDataAndUsername
+	.section .text.b6467_after_copyhostrfugamedataandusername, "ax", %progbits
 
 	thumb_func_start CreateWirelessStatusIndicatorSprite
 CreateWirelessStatusIndicatorSprite:

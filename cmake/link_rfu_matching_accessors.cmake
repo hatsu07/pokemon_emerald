@@ -163,6 +163,9 @@ add_agbcc_module(B6465_LINK_RFU_RFU_LMAN_DISCONNECT link_rfu_b6465_rfu_lman_disc
 add_agbcc_module(B6465_LINK_RFU_REQUESTDISCONNECTSLOTBYTRAINERNAMEANDID link_rfu_b6465_requestdisconnectslotbytrainernameandid NO_APPEND
     SOURCE link_rfu DEFINES B6465_LINK_RFU_REQUESTDISCONNECTSLOTBYTRAINERNAMEANDID
     SYMBOL_SIZES "RequestDisconnectSlotByTrainerNameAndId=32")
+add_agbcc_module(B6467_LINK_RFU_COPYHOSTRFUGAMEDATAANDUSERNAME link_rfu_b6467_copyhostrfugamedataandusername NO_APPEND
+    SOURCE link_rfu DEFINES B6467_LINK_RFU_COPYHOSTRFUGAMEDATAANDUSERNAME
+    SYMBOL_SIZES "CopyHostRfuGameDataAndUsername=36")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -184,6 +187,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6361_after_rfu_lman_setlmancallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6460_rfu_lman_managerchangeagbclockmaster.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6460_after_rfu_lman_managerchangeagbclockmaster)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6467_copyhostrfugamedataandusername.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6467_after_copyhostrfugamedataandusername)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6430_setwirelessstatusindicatoranim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6430_after_setwirelessstatusindicatoranim)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6451_copytrainerrecord.o\"(.text)\n"
@@ -340,6 +345,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_occurecallback.o"
         "${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_disconnect.o"
         "${C_BUILD_DIR}/link_rfu_b6465_requestdisconnectslotbytrainernameandid.o"
+        "${C_BUILD_DIR}/link_rfu_b6467_copyhostrfugamedataandusername.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -397,4 +403,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_occurecallback.o"
         "${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_disconnect.o"
         "${C_BUILD_DIR}/link_rfu_b6465_requestdisconnectslotbytrainernameandid.o"
+        "${C_BUILD_DIR}/link_rfu_b6467_copyhostrfugamedataandusername.o"
     VERBATIM)

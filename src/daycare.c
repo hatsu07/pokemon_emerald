@@ -1,3 +1,14 @@
+#if defined(B6467_DAYCARE_CLEARALLDAYCAREDATA)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void ClearDaycareMon(void*);
+void ClearAllDaycareData(u8 *daycare){u8 n=0;u32 mult=0x8c;do{u32 offset=n;offset*=mult;ClearDaycareMon(daycare+offset);n=(u8)(n+1);}while(n<=1);*(u32 *)(daycare+0x118)=0;daycare[0x11c]=0;}
+#else
 #if defined(B6465_DAYCARE_COUNTPOKEMONINDAYCARE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -291,3 +302,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6462 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6467 proven ROM-exact pure-C slices */

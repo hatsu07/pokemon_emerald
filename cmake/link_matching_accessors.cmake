@@ -114,6 +114,9 @@ add_agbcc_module(B6458_LINK_SETBLOCKRECEIVEDFLAG link_b6458_setblockreceivedflag
 add_agbcc_module(B6462_LINK_INITLINK link_b6462_initlink NO_APPEND
     SOURCE link DEFINES B6462_LINK_INITLINK
     SYMBOL_SIZES "InitLink=44")
+add_agbcc_module(B6467_LINK_GETMULTIPLAYERID link_b6467_getmultiplayerid NO_APPEND
+    SOURCE link DEFINES B6467_LINK_GETMULTIPLAYERID
+    SYMBOL_SIZES "GetMultiplayerId=40")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -153,6 +156,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getberryblenderkeysendattempts)\n"
     "    \"${C_BUILD_DIR}/link_b6442_sendberryblendernospaceforpokeblocks.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_sendberryblendernospaceforpokeblocks)\n"
+    "    \"${C_BUILD_DIR}/link_b6467_getmultiplayerid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6467_after_getmultiplayerid)\n"
     "    \"${C_BUILD_DIR}/link_b6435_bitmask_all_link_players_but_self.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_bitmask_all_link_players_but_self)\n"
     "    \"${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o\"(.text)\n"
@@ -255,6 +260,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6458_startsendingkeystolink.o"
         "${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o"
         "${C_BUILD_DIR}/link_b6462_initlink.o"
+        "${C_BUILD_DIR}/link_b6467_getmultiplayerid.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -300,4 +306,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6458_startsendingkeystolink.o"
         "${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o"
         "${C_BUILD_DIR}/link_b6462_initlink.o"
+        "${C_BUILD_DIR}/link_b6467_getmultiplayerid.o"
     VERBATIM)

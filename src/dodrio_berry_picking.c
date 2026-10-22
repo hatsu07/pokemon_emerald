@@ -1,3 +1,14 @@
+#if defined(B6467_DODRIO_BERRY_PICKING_STOPGFXFUNCS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sGfx;extern void DestroyTask(u8);
+void StopGfxFuncs(void){u8 **p=&sGfx;u32 offset=0x3004;DestroyTask((*p)[offset]);*(u32*)(*p+(offset-4))=1;}
+#else
 #if defined(B6465_DODRIO_BERRY_PICKING_WAITGAMESTART)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -288,3 +299,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6460 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6467 proven ROM-exact pure-C slices */

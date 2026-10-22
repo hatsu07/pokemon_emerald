@@ -73,6 +73,9 @@ add_agbcc_module(B6458_ITEM_MENU_ITEMMENU_CONFIRMQUIZLADY item_menu_b6458_itemme
 add_agbcc_module(B6465_ITEM_MENU_ALLOCATEBAGITEMLISTBUFFERS item_menu_b6465_allocatebagitemlistbuffers NO_APPEND
     SOURCE item_menu DEFINES B6465_ITEM_MENU_ALLOCATEBAGITEMLISTBUFFERS
     SYMBOL_SIZES "AllocateBagItemListBuffers=40")
+add_agbcc_module(B6467_ITEM_MENU_HANDLEERRORMESSAGE item_menu_b6467_handleerrormessage NO_APPEND
+    SOURCE item_menu DEFINES B6467_ITEM_MENU_HANDLEERRORMESSAGE
+    SYMBOL_SIZES "HandleErrorMessage=40")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -108,6 +111,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_canswapitems)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6426_bagmenu_printthereisnopokemon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_bagmenu_printthereisnopokemon)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6467_handleerrormessage.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6467_after_handleerrormessage)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_itemmenu_checktag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_itemmenu_checktag)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6442_bag_menu_mail_related.o\"(.text)\n"
@@ -157,6 +162,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6458_resetbagscrollpositions.o"
         "${C_BUILD_DIR}/item_menu_b6458_itemmenu_confirmquizlady.o"
         "${C_BUILD_DIR}/item_menu_b6465_allocatebagitemlistbuffers.o"
+        "${C_BUILD_DIR}/item_menu_b6467_handleerrormessage.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -183,4 +189,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6458_resetbagscrollpositions.o"
         "${C_BUILD_DIR}/item_menu_b6458_itemmenu_confirmquizlady.o"
         "${C_BUILD_DIR}/item_menu_b6465_allocatebagitemlistbuffers.o"
+        "${C_BUILD_DIR}/item_menu_b6467_handleerrormessage.o"
     VERBATIM)

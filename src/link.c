@@ -1,3 +1,15 @@
+#if defined(B6467_LINK_GETMULTIPLAYERID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+#define REG_SIOCNT (*(volatile u32 *)0x04000128)
+extern u8 gWirelessCommType;extern u8 rfu_get_multiplayer_id(void);
+u8 GetMultiplayerId(void){if(gWirelessCommType==1)return (u8)rfu_get_multiplayer_id();return (REG_SIOCNT<<26)>>30;}
+#else
 #if defined(B6462_LINK_INITLINK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -413,3 +425,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6462 proven ROM-exact pure-C slices */
+
+#endif /* Batch6467 proven ROM-exact pure-C slices */

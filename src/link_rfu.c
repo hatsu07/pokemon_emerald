@@ -1,3 +1,15 @@
+#if defined(B6467_LINK_RFU_COPYHOSTRFUGAMEDATAANDUSERNAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gHostRfuGameData[];extern u8 gHostRfuUsername[];
+extern void *memcpy(void*,const void*,unsigned long);
+void CopyHostRfuGameDataAndUsername(u8 *dst,u8 *name){u8 *n=name;memcpy(dst,gHostRfuGameData,13);memcpy(n,gHostRfuUsername,8);}
+#else
 #if defined(B6465_LINK_RFU_RFU_LMAN_OCCURECALLBACK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -586,3 +598,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6462 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6467 proven ROM-exact pure-C slices */

@@ -1,3 +1,14 @@
+#if defined(B6467_SCRCMD_SCRCMD_COMPARE_LOCAL_TO_LOCAL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 compare_012(u8,u8);
+u8 ScrCmd_compare_local_to_local(u8 *ctx){u8 *p=*(u8**)(ctx+8);u32 x=(u32)*p<<2;u8 *vars=ctx+100;u8 a=vars[x];p++;*(u8**)(ctx+8)=p;{u32 y=(u32)*p<<2;u8 b=vars[y];p++;*(u8**)(ctx+8)=p;ctx[2]=compare_012(a,b);}return 0;}
+#else
 #if defined(B6465_SCRCMD_SCRCMD_COMPARE_ADDR_TO_LOCAL)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1032,3 +1043,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6462 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6467 proven ROM-exact pure-C slices */

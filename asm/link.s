@@ -1960,29 +1960,7 @@ _0800A00C: .4byte LinkCB_BerryBlenderSendHeldKeys
 
 	.section .text.b6442_after_sendberryblendernospaceforpokeblocks, "ax", %progbits
 
-	thumb_func_start GetMultiplayerId
-GetMultiplayerId:
-	push {lr}
-	ldr r0, _0800A040
-	ldrb r0, [r0]
-	cmp r0, #1
-	beq _0800A048
-	ldr r0, _0800A044
-	ldr r0, [r0]
-	lsls r0, r0, #0x1a
-	lsrs r0, r0, #0x1e
-	b _0800A050
-	.align 2, 0
-_0800A040: .4byte gWirelessCommType
-_0800A044: .4byte REG_SIOCNT
-_0800A048:
-	bl rfu_get_multiplayer_id
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-_0800A050:
-	pop {r1}
-	bx r1
-	thumb_func_end GetMultiplayerId
+	.section .text.b6467_after_getmultiplayerid, "ax", %progbits
 
 	.section .text.b6435_after_bitmask_all_link_players_but_self, "ax", %progbits
 

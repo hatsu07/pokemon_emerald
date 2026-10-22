@@ -72,6 +72,9 @@ add_agbcc_module(B6465_DODRIO_BERRY_PICKING_WAITGAMESTART dodrio_berry_picking_b
 add_agbcc_module(B6465_DODRIO_BERRY_PICKING_SENDPACKET_PICKSTATE dodrio_berry_picking_b6465_sendpacket_pickstate NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6465_DODRIO_BERRY_PICKING_SENDPACKET_PICKSTATE
     SYMBOL_SIZES "SendPacket_PickState=44")
+add_agbcc_module(B6467_DODRIO_BERRY_PICKING_STOPGFXFUNCS dodrio_berry_picking_b6467_stopgfxfuncs NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6467_DODRIO_BERRY_PICKING_STOPGFXFUNCS
+    SYMBOL_SIZES "StopGfxFuncs=44")
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -121,6 +124,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_freeallwindowbuffers_)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6451_task_tryrungfxfunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6451_after_task_tryrungfxfunc)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6467_stopgfxfuncs.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6467_after_stopgfxfuncs)\n"
     "    \"${C_BUILD_DIR}/dodrio_noop_2_b6075.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6075_dodrio_after_2)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getgfxfunc.o\"(.text)\n"
@@ -162,6 +167,7 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6460_createdodriogametask.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6465_waitgamestart.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6465_sendpacket_pickstate.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6467_stopgfxfuncs.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -190,4 +196,5 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6460_createdodriogametask.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6465_waitgamestart.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6465_sendpacket_pickstate.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6467_stopgfxfuncs.o"
     VERBATIM)

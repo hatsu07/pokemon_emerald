@@ -1,3 +1,15 @@
+#if defined(B6467_ITEM_MENU_HANDLEERRORMESSAGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+struct InputMain {u8 unused[46];u16 newKeys;};extern struct InputMain gMain;
+extern void PlaySE(u16);extern void BagMenu_InitListsMenu(u8);
+void HandleErrorMessage(u8 id){u8 task=id;if((gMain.newKeys&1)!=0){PlaySE(5);BagMenu_InitListsMenu(task);}}
+#else
 #if defined(B6465_ITEM_MENU_ALLOCATEBAGITEMLISTBUFFERS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -265,3 +277,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6467 proven ROM-exact pure-C slices */

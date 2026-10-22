@@ -4710,28 +4710,7 @@ _081AD140: .4byte gText_Var1CantBeHeld
 _081AD144: .4byte HandleErrorMessage
 	thumb_func_end BagMenu_PrintItemCantBeHeld
 
-	thumb_func_start HandleErrorMessage
-HandleErrorMessage:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _081AD16C
-	ldrh r1, [r0, #0x2e]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _081AD166
-	movs r0, #5
-	bl PlaySE
-	adds r0, r4, #0
-	bl BagMenu_InitListsMenu
-_081AD166:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AD16C: .4byte gMain
-	thumb_func_end HandleErrorMessage
+	.section .text.b6467_after_handleerrormessage, "ax", %progbits
 
 	.section .text.b6403_after_itemmenu_checktag, "ax", %progbits
 

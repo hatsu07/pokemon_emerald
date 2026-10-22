@@ -502,35 +502,7 @@ _0806F9F6:
 
 	.section .text.b6435_after_cleardaycaremon, "ax", %progbits
 
-	thumb_func_start ClearAllDaycareData
-ClearAllDaycareData:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	movs r4, #0
-	movs r6, #0x8c
-_0806FA30:
-	adds r0, r4, #0
-	muls r0, r6, r0
-	adds r0, r5, r0
-	bl ClearDaycareMon
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #1
-	bls _0806FA30
-	movs r1, #0x8c
-	lsls r1, r1, #1
-	adds r0, r5, r1
-	movs r1, #0
-	str r1, [r0]
-	movs r2, #0x8e
-	lsls r2, r2, #1
-	adds r0, r5, r2
-	strb r1, [r0]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	thumb_func_end ClearAllDaycareData
+	.section .text.b6467_after_clearalldaycaredata, "ax", %progbits
 
 	thumb_func_start GetEggSpecies
 GetEggSpecies:
