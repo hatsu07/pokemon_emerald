@@ -69,6 +69,15 @@ add_agbcc_module(B6426_LINK_SETWIRELESSCOMMTYPE0_INTERNAL link_b6426_setwireless
 add_agbcc_module(B6426_LINK_SETWIRELESSCOMMTYPE0 link_b6426_setwirelesscommtype0 NO_APPEND
     SOURCE link DEFINES B6426_LINK_SETWIRELESSCOMMTYPE0
     SYMBOL_SIZES "SetWirelessCommType0=28")
+add_agbcc_module(B6435_LINK_LINKCB_SENDHELDKEYS link_b6435_linkcb_sendheldkeys NO_APPEND
+    SOURCE link DEFINES B6435_LINK_LINKCB_SENDHELDKEYS
+    SYMBOL_SIZES "LinkCB_SendHeldKeys=28")
+add_agbcc_module(B6435_LINK_OPENLINKTIMED link_b6435_openlinktimed NO_APPEND
+    SOURCE link DEFINES B6435_LINK_OPENLINKTIMED
+    SYMBOL_SIZES "OpenLinkTimed=28")
+add_agbcc_module(B6435_LINK_BITMASK_ALL_LINK_PLAYERS_BUT_SELF link_b6435_bitmask_all_link_players_but_self NO_APPEND
+    SOURCE link DEFINES B6435_LINK_BITMASK_ALL_LINK_PLAYERS_BUT_SELF
+    SYMBOL_SIZES "bitmask_all_link_players_but_self=28")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -76,10 +85,14 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/link_setlocallinkplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlocallinkplayerid)\n"
+    "    \"${C_BUILD_DIR}/link_b6435_linkcb_sendheldkeys.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_linkcb_sendheldkeys)\n"
     "    \"${C_BUILD_DIR}/link_b6417_clearlinkcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6417_after_clearlinkcallback)\n"
     "    \"${C_BUILD_DIR}/link_b6417_clearlinkcallback_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6417_after_clearlinkcallback_2)\n"
+    "    \"${C_BUILD_DIR}/link_b6435_openlinktimed.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_openlinktimed)\n"
     "    \"${C_BUILD_DIR}/link_getlinkplayertrainerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getlinkplayertrainerid)\n"
     "    \"${C_BUILD_DIR}/link_b6371_resetblocksend.o\"(.text)\n"
@@ -90,6 +103,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6359_after_linkcb_blocksendend)\n"
     "    \"${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getberryblenderkeysendattempts)\n"
+    "    \"${C_BUILD_DIR}/link_b6435_bitmask_all_link_players_but_self.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_bitmask_all_link_players_but_self)\n"
     "    \"${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6411_after_checkshouldadvancelinkstate)\n"
     "    \"${C_BUILD_DIR}/link_b6397_linktestcalcblockchecksum.o\"(.text)\n"
@@ -165,6 +180,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6426_setwirelesscommtype1.o"
         "${C_BUILD_DIR}/link_b6426_setwirelesscommtype0_internal.o"
         "${C_BUILD_DIR}/link_b6426_setwirelesscommtype0.o"
+        "${C_BUILD_DIR}/link_b6435_linkcb_sendheldkeys.o"
+        "${C_BUILD_DIR}/link_b6435_openlinktimed.o"
+        "${C_BUILD_DIR}/link_b6435_bitmask_all_link_players_but_self.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -195,4 +213,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6426_setwirelesscommtype1.o"
         "${C_BUILD_DIR}/link_b6426_setwirelesscommtype0_internal.o"
         "${C_BUILD_DIR}/link_b6426_setwirelesscommtype0.o"
+        "${C_BUILD_DIR}/link_b6435_linkcb_sendheldkeys.o"
+        "${C_BUILD_DIR}/link_b6435_openlinktimed.o"
+        "${C_BUILD_DIR}/link_b6435_bitmask_all_link_players_but_self.o"
     VERBATIM)

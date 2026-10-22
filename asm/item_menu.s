@@ -26,18 +26,7 @@ ResetBagScrollPositions:
 _081AA910: .4byte gBagPosition
 	thumb_func_end ResetBagScrollPositions
 
-	thumb_func_start CB2_BagMenuFromStartMenu
-CB2_BagMenuFromStartMenu:
-	push {lr}
-	ldr r2, _081AA924
-	movs r0, #0
-	movs r1, #5
-	bl GoToBagMenu
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AA924: .4byte CB2_ReturnToFieldWithOpenMenu
-	thumb_func_end CB2_BagMenuFromStartMenu
+	.section .text.b6435_after_cb2_bagmenufromstartmenu, "ax", %progbits
 
 	thumb_func_start CB2_BagMenuFromBattle
 CB2_BagMenuFromBattle:
@@ -77,16 +66,7 @@ CB2_ChooseBerry:
 _081AA964: .4byte CB2_ReturnToFieldContinueScript
 	thumb_func_end CB2_ChooseBerry
 
-	thumb_func_start ChooseBerryForMachine
-ChooseBerryForMachine:
-	push {lr}
-	adds r2, r0, #0
-	movs r0, #5
-	movs r1, #3
-	bl GoToBagMenu
-	pop {r0}
-	bx r0
-	thumb_func_end ChooseBerryForMachine
+	.section .text.b6435_after_chooseberryformachine, "ax", %progbits
 
 	thumb_func_start CB2_GoToSellMenu
 CB2_GoToSellMenu:
@@ -1843,23 +1823,7 @@ _081AB80C:
 _081AB814: .4byte 0x0000082E
 	thumb_func_end UpdatePocketItemList
 
-	thumb_func_start UpdatePocketItemLists
-UpdatePocketItemLists:
-	push {r4, lr}
-	movs r4, #0
-_081AB81C:
-	adds r0, r4, #0
-	bl UpdatePocketItemList
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #4
-	bls _081AB81C
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end UpdatePocketItemLists
+	.section .text.b6435_after_updatepocketitemlists, "ax", %progbits
 
 	thumb_func_start SetInitialScrollAndCursorPositions
 SetInitialScrollAndCursorPositions:

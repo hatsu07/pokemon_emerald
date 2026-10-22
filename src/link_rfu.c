@@ -1,3 +1,45 @@
+#if defined(B6435_LINK_RFU_NAMEISNOTEMPTY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+u8 NameIsNotEmpty(const u8 *name) {
+    s32 i=0;
+    while(i<=7){if(name[i]!=0)return 1;i++;}
+    return 0;
+}
+#elif defined(B6435_LINK_RFU_LINKRFU_CREATECONNECTIONASPARENT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sAcceptedSerialNos[];
+extern void rfu_LMAN_establishConnection(u8,u8,u8,const void *);
+void LinkRfu_CreateConnectionAsParent(void) {
+    rfu_LMAN_establishConnection(1,0,0xf0,sAcceptedSerialNos);
+}
+#elif defined(B6435_LINK_RFU_CALLRFUFUNC)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern BFn sRfuLinkWork8;
+void CallRfuFunc(void) {
+    if(sRfuLinkWork8!=0)sRfuLinkWork8();
+}
+#else
 #if defined(B6430_LINK_RFU_SETWIRELESSSTATUSINDICATORANIM)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -357,3 +399,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6430 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

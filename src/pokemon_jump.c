@@ -1,3 +1,72 @@
+#if defined(B6435_POKEMON_JUMP_FREEPOKEMONJUMP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void FreeWindowsAndDigitObj(void);
+extern u8 *sPokemonJump;
+extern void Free(void *);
+void FreePokemonJump(void) {
+    FreeWindowsAndDigitObj();
+    Free(sPokemonJump);
+}
+#elif defined(B6435_POKEMON_JUMP_SENDPACKET_UNUSED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void Rfu_SendPacket(void *);
+void SendPacket_Unused(u32 n) {
+    struct Packet {u8 kind;u8 pad[3];u32 n;u32 tail;};
+    struct Packet p;
+    p.kind=2;
+    p.n=n;
+    Rfu_SendPacket(&p);
+}
+#elif defined(B6435_POKEMON_JUMP_RESETPOKEJUMPRESULTS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *GetPokeJumpRecords(void);
+void ResetPokeJumpResults(void) {
+    u8 *p=GetPokeJumpRecords();
+    u16 z=0;
+    *(u16 *)(p+0)=z;
+    *(u32 *)(p+12)=z;
+    *(u16 *)(p+4)=z;
+    *(u16 *)(p+6)=z;
+    *(u32 *)(p+8)=z;
+    *(u16 *)(p+2)=z;
+}
+#elif defined(B6435_POKEMON_JUMP_TRUNCATETOFIRSTWORDONLY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+void TruncateToFirstWordOnly(u8 *p) {
+    while(*p!=0xff) {
+        if(*p==0){*p=0xff;break;}
+        p++;
+    }
+}
+#else
 #if defined(B6430_POKEMON_JUMP_RESETPOKEJUMPSPRITEDATA)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -237,3 +306,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6430 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

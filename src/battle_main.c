@@ -1,3 +1,36 @@
+#if defined(B6435_BATTLE_MAIN_WAITFOREVOSCENETOFINISH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern BFn gMain[];
+extern void BattleMainCB2(void);
+extern void TryEvolvePokemon(void);
+extern BFn sRuntimeWork2;
+void WaitForEvoSceneToFinish(void) {
+    if (gMain[1] == BattleMainCB2) sRuntimeWork2=TryEvolvePokemon;
+}
+#elif defined(B6435_BATTLE_MAIN_HANDLEACTION_TRYFINISH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 HandleFaintedMonActions(void);
+extern u8 *gBattleStruct;
+extern u8 gCurrentActionFuncId;
+void HandleAction_TryFinish(void) {
+    u8 finished=HandleFaintedMonActions();
+    if (finished == 0) {gBattleStruct[0x4d]=finished;gCurrentActionFuncId=12;}
+}
+#else
 #if defined(B6426_BATTLE_MAIN_SPRITECB_VSLETTERINIT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -183,3 +216,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* B6421 ROM-exact matching-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

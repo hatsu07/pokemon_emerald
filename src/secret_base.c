@@ -1,3 +1,36 @@
+#if defined(B6435_SECRET_BASE_WARPOUTOFSECRETBASE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void Task_WarpOutOfSecretBase(u8);
+extern u8 CreateTask(BFn,u8);
+extern void FadeScreen(u8,u8);
+void WarpOutOfSecretBase(void) {
+    CreateTask((BFn)Task_WarpOutOfSecretBase,0);
+    FadeScreen(1,0);
+}
+#elif defined(B6435_SECRET_BASE_SHOWREGISTRYMENUDELETEYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void DisplayYesNoMenuDefaultYes(void);
+extern BFn sDeleteRegistryYesNoFuncs[];
+extern void DoYesNoFuncWithChoice(u8,BFn *);
+void ShowRegistryMenuDeleteYesNo(u8 task) {
+    DisplayYesNoMenuDefaultYes();
+    DoYesNoFuncWithChoice(task,sDeleteRegistryYesNoFuncs);
+}
+#else
 #if defined(B6426_SECRET_BASE_ENTERNEWLYCREATEDSECRETBASE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -103,3 +136,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* B6421 ROM-exact matching-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

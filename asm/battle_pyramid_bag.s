@@ -5,17 +5,7 @@
 
 	.section .text.b6371_after_initbattlepyramidbagcursorposition, "ax", %progbits
 
-	thumb_func_start CB2_PyramidBagMenuFromStartMenu
-CB2_PyramidBagMenuFromStartMenu:
-	push {lr}
-	ldr r1, _081C4714
-	movs r0, #0
-	bl GoToBattlePyramidBagMenu
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C4714: .4byte CB2_ReturnToFieldWithOpenMenu
-	thumb_func_end CB2_PyramidBagMenuFromStartMenu
+	.section .text.b6435_after_cb2_pyramidbagmenufromstartmenu, "ax", %progbits
 
 	thumb_func_start OpenBattlePyramidBagInBattle
 OpenBattlePyramidBagInBattle:
@@ -1453,23 +1443,7 @@ _081C528C: .4byte 0x822
 _081C5290: .4byte 0x821
 	thumb_func_end InitPyramidBagScroll
 
-	thumb_func_start PrintSelectorArrow
-PrintSelectorArrow:
-	push {r4, lr}
-	adds r4, r1, #0
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	bl ListMenuGetYCoordForPrintingArrowCursor
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	adds r1, r4, #0
-	bl PrintSelectorArrowAtPos
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PrintSelectorArrow
+	.section .text.b6435_after_printselectorarrow, "ax", %progbits
 
 	thumb_func_start PrintSelectorArrowAtPos
 PrintSelectorArrowAtPos:

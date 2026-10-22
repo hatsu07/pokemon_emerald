@@ -1,3 +1,21 @@
+#if defined(B6435_SCRCMD_SCRCMD_TURNVOBJECT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void TurnVirtualObject(u8,u8);
+u8 ScrCmd_turnvobject(u8 *script) {
+    u8 *p=*(u8 **)(script+8);
+    u8 one=*p++;
+    *(u8 **)(script+8)=p;
+    {u8 two=*p++;*(u8 **)(script+8)=p;TurnVirtualObject(one,two);}
+    return 0;
+}
+#else
 #if defined(B6428_SCRCMD_ISPALETTENOTACTIVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -840,3 +858,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* B6417 ROM-exact matching-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

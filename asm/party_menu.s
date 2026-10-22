@@ -10990,21 +10990,7 @@ _081B55EE:
 	.align 2, 0
 	thumb_func_end SetUpFieldMove_Waterfall
 
-	thumb_func_start FieldCallback_Dive
-FieldCallback_Dive:
-	push {lr}
-	bl GetCursorSelectionMonId
-	ldr r1, _081B5610
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	str r0, [r1]
-	movs r0, #0x2c
-	bl FieldEffectStart
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B5610: .4byte gFieldEffectArguments
-	thumb_func_end FieldCallback_Dive
+	.section .text.b6435_after_fieldcallback_dive, "ax", %progbits
 
 	thumb_func_start SetUpFieldMove_Dive
 SetUpFieldMove_Dive:
@@ -12460,26 +12446,7 @@ _081B619E:
 	bx r1
 	thumb_func_end UsingHPEVItemOnShedinja
 
-	thumb_func_start IsItemFlute
-IsItemFlute:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #0x27
-	beq _081B61B6
-	cmp r0, #0x29
-	beq _081B61B6
-	cmp r0, #0x28
-	bne _081B61BA
-_081B61B6:
-	movs r0, #1
-	b _081B61BC
-_081B61BA:
-	movs r0, #0
-_081B61BC:
-	pop {r1}
-	bx r1
-	thumb_func_end IsItemFlute
+	.section .text.b6435_after_isitemflute, "ax", %progbits
 
 	thumb_func_start ExecuteTableBasedItemEffect__
 ExecuteTableBasedItemEffect__:
@@ -18297,19 +18264,7 @@ _081B9060: .4byte hm_add_c3_without_phase_2
 _081B9064: .4byte CB2_ReturnToField
 	thumb_func_end BufferMonSelection
 
-	thumb_func_start hm_add_c3_without_phase_2
-hm_add_c3_without_phase_2:
-	push {lr}
-	bl pal_fill_black
-	ldr r0, _081B907C
-	movs r1, #0xa
-	bl CreateTask
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081B907C: .4byte task_hm_without_phase_2
-	thumb_func_end hm_add_c3_without_phase_2
+	.section .text.b6435_after_hm_add_c3_without_phase_2, "ax", %progbits
 
 	thumb_func_start task_hm_without_phase_2
 task_hm_without_phase_2:

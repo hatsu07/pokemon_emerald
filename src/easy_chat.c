@@ -1,3 +1,18 @@
+#if defined(B6435_EASY_CHAT_INITEASYCHATSCREENCONTROL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 InitEasyChatScreenControl_(void);
+u8 InitEasyChatScreenControl(void) {
+    if(InitEasyChatScreenControl_()==0)return 0;
+    return 1;
+}
+#else
 #if defined(B6428_EASY_CHAT_STARTEASYCHATFUNCTION)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -268,3 +283,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

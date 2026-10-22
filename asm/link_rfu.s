@@ -4825,28 +4825,7 @@ CopyTrainerRecord:
 	.align 2, 0
 	thumb_func_end CopyTrainerRecord
 
-	thumb_func_start NameIsNotEmpty
-NameIsNotEmpty:
-	push {lr}
-	adds r2, r0, #0
-	movs r1, #0
-_0800DE5A:
-	adds r0, r2, r1
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _0800DE66
-	movs r0, #1
-	b _0800DE6E
-_0800DE66:
-	adds r1, #1
-	cmp r1, #7
-	ble _0800DE5A
-	movs r0, #0
-_0800DE6E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end NameIsNotEmpty
+	.section .text.b6435_after_nameisnotempty, "ax", %progbits
 
 	thumb_func_start RecordMixTrainerNames
 RecordMixTrainerNames:
@@ -5958,19 +5937,7 @@ _0800E7C8: .4byte gTasks
 _0800E7CC: .4byte Task_PlayerExchange
 	thumb_func_end Task_UnionRoomListen
 
-	thumb_func_start LinkRfu_CreateConnectionAsParent
-LinkRfu_CreateConnectionAsParent:
-	push {lr}
-	ldr r3, _0800E7E4
-	movs r0, #1
-	movs r1, #0
-	movs r2, #0xf0
-	bl rfu_LMAN_establishConnection
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800E7E4: .4byte sAcceptedSerialNos
-	thumb_func_end LinkRfu_CreateConnectionAsParent
+	.section .text.b6435_after_linkrfu_createconnectionasparent, "ax", %progbits
 
 	thumb_func_start LinkRfu_StopManagerBeforeEnteringChat
 LinkRfu_StopManagerBeforeEnteringChat:
@@ -9037,20 +9004,7 @@ _0800FFAC:
 
 	.section .text.b6406_after_islinkrfutaskfinished, "ax", %progbits
 
-	thumb_func_start CallRfuFunc
-CallRfuFunc:
-	push {lr}
-	ldr r0, _0801003C
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _08010036
-	bl _call_via_r0
-_08010036:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801003C: .4byte sRfuLinkWork8
-	thumb_func_end CallRfuFunc
+	.section .text.b6435_after_callrfufunc, "ax", %progbits
 
 	thumb_func_start CheckForLeavingGroupMembers
 CheckForLeavingGroupMembers:

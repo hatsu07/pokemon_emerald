@@ -3925,22 +3925,7 @@ _0811C84A:
 	.align 2, 0
 	thumb_func_end IsEasyChatWordLengthRestricted
 
-	thumb_func_start InitEasyChatScreenControl
-InitEasyChatScreenControl:
-	push {lr}
-	bl InitEasyChatScreenControl_
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0811C860
-	movs r0, #1
-	b _0811C862
-_0811C860:
-	movs r0, #0
-_0811C862:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end InitEasyChatScreenControl
+	.section .text.b6435_after_initeasychatscreencontrol, "ax", %progbits
 
 	thumb_func_start LoadEasyChatScreen
 LoadEasyChatScreen:

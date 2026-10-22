@@ -1,3 +1,45 @@
+#if defined(B6435_ITEM_MENU_CB2_BAGMENUFROMSTARTMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void CB2_ReturnToFieldWithOpenMenu(void);
+extern void GoToBagMenu(u8,u8,BFn);
+void CB2_BagMenuFromStartMenu(void) {
+    GoToBagMenu(0,5,CB2_ReturnToFieldWithOpenMenu);
+}
+#elif defined(B6435_ITEM_MENU_CHOOSEBERRYFORMACHINE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void GoToBagMenu(u8,u8,BFn);
+void ChooseBerryForMachine(BFn cb) {
+    GoToBagMenu(5,3,cb);
+}
+#elif defined(B6435_ITEM_MENU_UPDATEPOCKETITEMLISTS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void UpdatePocketItemList(u8);
+void UpdatePocketItemLists(void) {
+    u8 i=0;
+    do{UpdatePocketItemList(i);i++;}while(i<=4);
+}
+#else
 #if defined(B6428_ITEM_MENU_ISWALLYSBAG)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -116,3 +158,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

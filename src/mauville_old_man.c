@@ -1,3 +1,31 @@
+#if defined(B6435_MAUVILLE_OLD_MAN_SCRSPECIAL_SETMAUVILLEOLDMANEVENTOBJGFX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void VarSet(u16,u16);
+void ScrSpecial_SetMauvilleOldManEventObjGfx(void) {
+    VarSet(0x4010,0x45);
+}
+#elif defined(B6435_MAUVILLE_OLD_MAN_SCRSPECIAL_STORYTELLERSTORYLISTMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void Task_StoryListMenu(u8);
+extern u8 CreateTask(BFn,u8);
+void ScrSpecial_StorytellerStoryListMenu(void) {
+    CreateTask((BFn)Task_StoryListMenu,0x50);
+}
+#else
 #if defined(B6426_MAUVILLE_OLD_MAN_SCRSPECIAL_GETCURRENTMAUVILLEMAN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -111,3 +139,5 @@ void SetupTrader(void) { Storyteller_ResetFlag(); }
 #endif /* B6417 ROM-exact matching-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

@@ -51,6 +51,15 @@ add_agbcc_module(B6426_PARTY_MENU_FIELDCALLBACK_PREPAREFADEINFROMMENU party_menu
 add_agbcc_module(B6430_PARTY_MENU_GETMONNICKNAME party_menu_b6430_getmonnickname NO_APPEND
     SOURCE party_menu DEFINES B6430_PARTY_MENU_GETMONNICKNAME
     SYMBOL_SIZES "GetMonNickname=24")
+add_agbcc_module(B6435_PARTY_MENU_FIELDCALLBACK_DIVE party_menu_b6435_fieldcallback_dive NO_APPEND
+    SOURCE party_menu DEFINES B6435_PARTY_MENU_FIELDCALLBACK_DIVE
+    SYMBOL_SIZES "FieldCallback_Dive=28")
+add_agbcc_module(B6435_PARTY_MENU_ISITEMFLUTE party_menu_b6435_isitemflute NO_APPEND
+    SOURCE party_menu DEFINES B6435_PARTY_MENU_ISITEMFLUTE
+    SYMBOL_SIZES "IsItemFlute=28")
+add_agbcc_module(B6435_PARTY_MENU_HM_ADD_C3_WITHOUT_PHASE_2 party_menu_b6435_hm_add_c3_without_phase_2 NO_APPEND
+    SOURCE party_menu DEFINES B6435_PARTY_MENU_HM_ADD_C3_WITHOUT_PHASE_2
+    SYMBOL_SIZES "hm_add_c3_without_phase_2=24")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -84,16 +93,22 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6414_after_brm_get_selected_species)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_setupfieldmove_fly.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_setupfieldmove_fly)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6435_fieldcallback_dive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_fieldcallback_dive)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_createsmallpokeballbuttonsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_partymenustartspriteanim)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6435_isitemflute.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_isitemflute)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_ismovehm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_ismovehm)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_haspartyslotalreadybeenselected)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_choosemonfortradingboard)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_hm_add_c3_without_phase_2)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -120,6 +135,9 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o"
         "${C_BUILD_DIR}/party_menu_b6426_fieldcallback_preparefadeinfrommenu.o"
         "${C_BUILD_DIR}/party_menu_b6430_getmonnickname.o"
+        "${C_BUILD_DIR}/party_menu_b6435_fieldcallback_dive.o"
+        "${C_BUILD_DIR}/party_menu_b6435_isitemflute.o"
+        "${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -141,4 +159,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o"
         "${C_BUILD_DIR}/party_menu_b6426_fieldcallback_preparefadeinfrommenu.o"
         "${C_BUILD_DIR}/party_menu_b6430_getmonnickname.o"
+        "${C_BUILD_DIR}/party_menu_b6435_fieldcallback_dive.o"
+        "${C_BUILD_DIR}/party_menu_b6435_isitemflute.o"
+        "${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o"
     VERBATIM)

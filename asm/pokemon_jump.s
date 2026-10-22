@@ -73,18 +73,7 @@ _0802A736:
 	bx r0
 	thumb_func_end StartPokemonJump
 
-	thumb_func_start FreePokemonJump
-FreePokemonJump:
-	push {lr}
-	bl FreeWindowsAndDigitObj
-	ldr r0, _0802A750
-	ldr r0, [r0]
-	bl Free
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802A750: .4byte sPokemonJump
-	thumb_func_end FreePokemonJump
+	.section .text.b6435_after_freepokemonjump, "ax", %progbits
 
 	thumb_func_start InitGame
 InitGame:
@@ -7155,20 +7144,7 @@ _0802DE10:
 	bx r1
 	thumb_func_end RecvPacket_MonInfo
 
-	thumb_func_start SendPacket_Unused
-SendPacket_Unused:
-	push {lr}
-	sub sp, #0xc
-	mov r2, sp
-	movs r1, #2
-	strb r1, [r2]
-	str r0, [sp, #4]
-	mov r0, sp
-	bl Rfu_SendPacket
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	thumb_func_end SendPacket_Unused
+	.section .text.b6435_after_sendpacket_unused, "ax", %progbits
 
 	thumb_func_start SendPacket_LeaderState
 SendPacket_LeaderState:
@@ -7418,20 +7394,7 @@ _0802E01A:
 
 	.section .text.pokemon_jump_after_getpokejumprecords, "ax", %progbits
 
-	thumb_func_start ResetPokeJumpResults
-ResetPokeJumpResults:
-	push {lr}
-	bl GetPokeJumpRecords
-	movs r1, #0
-	strh r1, [r0]
-	str r1, [r0, #0xc]
-	strh r1, [r0, #4]
-	strh r1, [r0, #6]
-	str r1, [r0, #8]
-	strh r1, [r0, #2]
-	pop {r0}
-	bx r0
-	thumb_func_end ResetPokeJumpResults
+	.section .text.b6435_after_resetpokejumpresults, "ax", %progbits
 
 	thumb_func_start TryUpdateRecords
 TryUpdateRecords:
@@ -7718,26 +7681,7 @@ _0802E27C: .4byte gStringVar1
 _0802E280: .4byte sRecordsTexts
 	thumb_func_end PrintPokemonJumpRecordsText
 
-	thumb_func_start TruncateToFirstWordOnly
-TruncateToFirstWordOnly:
-	push {lr}
-	adds r1, r0, #0
-	b _0802E28C
-_0802E28A:
-	adds r1, #1
-_0802E28C:
-	ldrb r0, [r1]
-	cmp r0, #0xff
-	beq _0802E29A
-	cmp r0, #0
-	bne _0802E28A
-	movs r0, #0xff
-	strb r0, [r1]
-_0802E29A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end TruncateToFirstWordOnly
+	.section .text.b6435_after_truncatetofirstwordonly, "ax", %progbits
 
 	thumb_func_start CreateStaticCountdownTask
 CreateStaticCountdownTask:

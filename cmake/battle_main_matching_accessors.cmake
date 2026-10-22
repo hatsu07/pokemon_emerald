@@ -63,6 +63,12 @@ add_agbcc_module(B6426_BATTLE_MAIN_SPRITECB_VSLETTERINIT battle_main_b6426_sprit
 add_agbcc_module(B6426_BATTLE_MAIN_SPRITECB_TRAINERTHROWOBJECT battle_main_b6426_spritecb_trainerthrowobject NO_APPEND
     SOURCE battle_main DEFINES B6426_BATTLE_MAIN_SPRITECB_TRAINERTHROWOBJECT
     SYMBOL_SIZES "SpriteCB_TrainerThrowObject=24")
+add_agbcc_module(B6435_BATTLE_MAIN_WAITFOREVOSCENETOFINISH battle_main_b6435_waitforevoscenetofinish NO_APPEND
+    SOURCE battle_main DEFINES B6435_BATTLE_MAIN_WAITFOREVOSCENETOFINISH
+    SYMBOL_SIZES "WaitForEvoSceneToFinish=40")
+add_agbcc_module(B6435_BATTLE_MAIN_HANDLEACTION_TRYFINISH battle_main_b6435_handleaction_tryfinish NO_APPEND
+    SOURCE battle_main DEFINES B6435_BATTLE_MAIN_HANDLEACTION_TRYFINISH
+    SYMBOL_SIZES "HandleAction_TryFinish=40")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -106,12 +112,16 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6397_after_battleintroskiprecordmonstodex)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleendturn_monfled.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleendturn_monfled)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6435_waitforevoscenetofinish.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6435_after_waitforevoscenetofinish)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_watchescarefully.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_watchescarefully)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_safarizoneballthrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_safarizoneballthrow)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_wallyballthrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_wallyballthrow)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6435_handleaction_tryfinish.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6435_after_handleaction_tryfinish)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_nothingisfainted.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_nothingisfainted)\n"
     "  }\n"
@@ -144,6 +154,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6421_hblankcb_battle.o"
         "${C_BUILD_DIR}/battle_main_b6426_spritecb_vsletterinit.o"
         "${C_BUILD_DIR}/battle_main_b6426_spritecb_trainerthrowobject.o"
+        "${C_BUILD_DIR}/battle_main_b6435_waitforevoscenetofinish.o"
+        "${C_BUILD_DIR}/battle_main_b6435_handleaction_tryfinish.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -169,4 +181,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6421_hblankcb_battle.o"
         "${C_BUILD_DIR}/battle_main_b6426_spritecb_vsletterinit.o"
         "${C_BUILD_DIR}/battle_main_b6426_spritecb_trainerthrowobject.o"
+        "${C_BUILD_DIR}/battle_main_b6435_waitforevoscenetofinish.o"
+        "${C_BUILD_DIR}/battle_main_b6435_handleaction_tryfinish.o"
     VERBATIM)

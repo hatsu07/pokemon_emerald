@@ -14146,26 +14146,7 @@ _0803DB80: .4byte sRuntimeWork2
 _0803DB84: .4byte ReturnFromBattleToOverworld
 	thumb_func_end TryEvolvePokemon
 
-	thumb_func_start WaitForEvoSceneToFinish
-WaitForEvoSceneToFinish:
-	push {lr}
-	ldr r0, _0803DBA0
-	ldr r1, [r0, #4]
-	ldr r0, _0803DBA4
-	cmp r1, r0
-	bne _0803DB9A
-	ldr r1, _0803DBA8
-	ldr r0, _0803DBAC
-	str r0, [r1]
-_0803DB9A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0803DBA0: .4byte gMain
-_0803DBA4: .4byte BattleMainCB2
-_0803DBA8: .4byte sRuntimeWork2
-_0803DBAC: .4byte TryEvolvePokemon
-	thumb_func_end WaitForEvoSceneToFinish
+	.section .text.b6435_after_waitforevoscenetofinish, "ax", %progbits
 
 	thumb_func_start ReturnFromBattleToOverworld
 ReturnFromBattleToOverworld:
@@ -16344,28 +16325,7 @@ _0803EE68: .4byte gBattleOutcome
 
 	.section .text.b6392_after_handleaction_wallyballthrow, "ax", %progbits
 
-	thumb_func_start HandleAction_TryFinish
-HandleAction_TryFinish:
-	push {lr}
-	bl HandleFaintedMonActions
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0
-	bne _0803EF00
-	ldr r0, _0803EF04
-	ldr r0, [r0]
-	adds r0, #0x4d
-	strb r1, [r0]
-	ldr r1, _0803EF08
-	movs r0, #0xc
-	strb r0, [r1]
-_0803EF00:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0803EF04: .4byte gBattleStruct
-_0803EF08: .4byte gCurrentActionFuncId
-	thumb_func_end HandleAction_TryFinish
+	.section .text.b6435_after_handleaction_tryfinish, "ax", %progbits
 
 	.section .text.b6392_after_handleaction_nothingisfainted, "ax", %progbits
 

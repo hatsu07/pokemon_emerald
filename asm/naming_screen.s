@@ -487,20 +487,7 @@ _080E2654: .4byte 0x00001E11
 _080E2658: .4byte 0x0000080C
 	thumb_func_end NamingScreen_InitBGs
 
-	thumb_func_start CreateNamingScreenTask
-CreateNamingScreenTask:
-	push {lr}
-	ldr r0, _080E2670
-	movs r1, #2
-	bl CreateTask
-	ldr r0, _080E2674
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E2670: .4byte Task_NamingScreen
-_080E2674: .4byte CB2_NamingScreen
-	thumb_func_end CreateNamingScreenTask
+	.section .text.b6435_after_createnamingscreentask, "ax", %progbits
 
 	thumb_func_start Task_NamingScreen
 Task_NamingScreen:
@@ -1191,22 +1178,7 @@ _080E2C64: .4byte 0x00001E10
 _080E2C68: .4byte 0x00001E22
 	thumb_func_end NamingScreen_MainState_WaitPageSwap
 
-	thumb_func_start StartPageSwapAnim
-StartPageSwapAnim:
-	push {r4, lr}
-	ldr r4, _080E2C88
-	adds r0, r4, #0
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl _call_via_r4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E2C88: .4byte Task_HandlePageSwapAnim
-	thumb_func_end StartPageSwapAnim
+	.section .text.b6435_after_startpageswapanim, "ax", %progbits
 
 	thumb_func_start Task_HandlePageSwapAnim
 Task_HandlePageSwapAnim:
@@ -1390,20 +1362,7 @@ _080E2E2C: .4byte 0x00001E18
 _080E2E30: .4byte 0x00001E21
 	thumb_func_end PageSwapAnimState_2
 
-	thumb_func_start PageSwapAnimState_Done
-PageSwapAnimState_Done:
-	push {lr}
-	ldr r0, _080E2E4C
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl DestroyTask
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080E2E4C: .4byte Task_HandlePageSwapAnim
-	thumb_func_end PageSwapAnimState_Done
+	.section .text.b6435_after_pageswapanimstate_done, "ax", %progbits
 
 	thumb_func_start MoveCursorToOKButton
 MoveCursorToOKButton:
@@ -4633,16 +4592,7 @@ NamingScreen_TurnOffScreen:
 	.align 2, 0
 	thumb_func_end NamingScreen_TurnOffScreen
 
-	thumb_func_start NamingScreen_InitDisplayMode
-NamingScreen_InitDisplayMode:
-	push {lr}
-	ldr r0, _080E4784
-	bl SetVBlankCallback
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E4784: .4byte VBlankCB_NamingScreen
-	thumb_func_end NamingScreen_InitDisplayMode
+	.section .text.b6435_after_namingscreen_initdisplaymode, "ax", %progbits
 
 	thumb_func_start VBlankCB_NamingScreen
 VBlankCB_NamingScreen:

@@ -1648,22 +1648,7 @@ ScrCmd_createvobject:
 	bx r1
 	thumb_func_end ScrCmd_createvobject
 
-	thumb_func_start ScrCmd_turnvobject
-ScrCmd_turnvobject:
-	push {lr}
-	ldr r2, [r0, #8]
-	ldrb r3, [r2]
-	adds r2, #1
-	str r2, [r0, #8]
-	ldrb r1, [r2]
-	adds r2, #1
-	str r2, [r0, #8]
-	adds r0, r3, #0
-	bl TurnVirtualObject
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_turnvobject
+	.section .text.b6435_after_scrcmd_turnvobject, "ax", %progbits
 
 	thumb_func_start ScrCmd_lockall
 ScrCmd_lockall:

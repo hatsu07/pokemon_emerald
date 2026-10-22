@@ -1,3 +1,33 @@
+#if defined(B6435_BATTLE_PYRAMID_BAG_CB2_PYRAMIDBAGMENUFROMSTARTMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void GoToBattlePyramidBagMenu(u8, BFn);
+extern void CB2_ReturnToFieldWithOpenMenu(void);
+void CB2_PyramidBagMenuFromStartMenu(void) {
+    GoToBattlePyramidBagMenu(0, CB2_ReturnToFieldWithOpenMenu);
+}
+#elif defined(B6435_BATTLE_PYRAMID_BAG_PRINTSELECTORARROW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 ListMenuGetYCoordForPrintingArrowCursor(u8);
+extern void PrintSelectorArrowAtPos(u8,u8);
+void PrintSelectorArrow(u8 slot,u8 x) {
+    u8 y=ListMenuGetYCoordForPrintingArrowCursor(slot);
+    PrintSelectorArrowAtPos(y,x);
+}
+#else
 #if defined(B6426_BATTLE_PYRAMID_BAG_DRAWTOSSNUMBERWINDOW)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -81,3 +111,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* B6417 ROM-exact matching-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

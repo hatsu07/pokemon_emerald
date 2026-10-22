@@ -55,6 +55,12 @@ add_agbcc_module(B6426_UNION_ROOM_CHAT_FREESPRITES union_room_chat_b6426_freespr
 add_agbcc_module(B6428_UNION_ROOM_CHAT_CHATMESSAGEISNOTEMPTY union_room_chat_b6428_chatmessageisnotempty NO_APPEND
     SOURCE union_room_chat DEFINES B6428_UNION_ROOM_CHAT_CHATMESSAGEISNOTEMPTY
     SYMBOL_SIZES "ChatMessageIsNotEmpty=28")
+add_agbcc_module(B6435_UNION_ROOM_CHAT_ISDISPLAYLOADGFXSUBTASKACTIVE union_room_chat_b6435_isdisplayloadgfxsubtaskactive NO_APPEND
+    SOURCE union_room_chat DEFINES B6435_UNION_ROOM_CHAT_ISDISPLAYLOADGFXSUBTASKACTIVE
+    SYMBOL_SIZES "IsDisplayLoadGfxSubtaskActive=16")
+add_agbcc_module(B6435_UNION_ROOM_CHAT_PROCESSMENUINPUT union_room_chat_b6435_processmenuinput NO_APPEND
+    SOURCE union_room_chat DEFINES B6435_UNION_ROOM_CHAT_PROCESSMENUINPUT
+    SYMBOL_SIZES "ProcessMenuInput=16")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -90,12 +96,16 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6363_after_gettextentrycursorposition)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getreceivedplayername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getreceivedplayername)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6435_isdisplayloadgfxsubtaskactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6435_after_isdisplayloadgfxsubtaskactive)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6363_resetdisplaystatedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6363_after_resetdisplaystatedata)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6375_getdisplaysubtaskstatus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6375_after_getdisplaysubtaskstatus)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6417_destroyyesnomenuwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6417_after_destroyyesnomenuwindow)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6435_processmenuinput.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6435_after_processmenuinput)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6417_destroystdmessagewindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6417_after_destroystdmessagewindow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6426_freesprites.o\"(.text)\n"
@@ -127,6 +137,8 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6417_destroystdmessagewindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6426_freesprites.o"
         "${C_BUILD_DIR}/union_room_chat_b6428_chatmessageisnotempty.o"
+        "${C_BUILD_DIR}/union_room_chat_b6435_isdisplayloadgfxsubtaskactive.o"
+        "${C_BUILD_DIR}/union_room_chat_b6435_processmenuinput.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -149,4 +161,6 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6417_destroystdmessagewindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6426_freesprites.o"
         "${C_BUILD_DIR}/union_room_chat_b6428_chatmessageisnotempty.o"
+        "${C_BUILD_DIR}/union_room_chat_b6435_isdisplayloadgfxsubtaskactive.o"
+        "${C_BUILD_DIR}/union_room_chat_b6435_processmenuinput.o"
     VERBATIM)

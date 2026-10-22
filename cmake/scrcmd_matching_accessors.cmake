@@ -389,6 +389,9 @@ add_agbcc_module(B6428_SCRCMD_ISPALETTENOTACTIVE scrcmd_b6428_ispalettenotactive
 add_agbcc_module(B6428_SCRCMD_RUNPAUSETIMER scrcmd_b6428_runpausetimer NO_APPEND
     SOURCE scrcmd DEFINES B6428_SCRCMD_RUNPAUSETIMER
     SYMBOL_SIZES "RunPauseTimer=32")
+add_agbcc_module(B6435_SCRCMD_SCRCMD_TURNVOBJECT scrcmd_b6435_scrcmd_turnvobject NO_APPEND
+    SOURCE scrcmd DEFINES B6435_SCRCMD_SCRCMD_TURNVOBJECT
+    SYMBOL_SIZES "ScrCmd_turnvobject=28")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -558,6 +561,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a364)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a398.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a398)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6435_scrcmd_turnvobject.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6435_after_scrcmd_turnvobject)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a4cc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a4cc)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a55c.o\"(.text)\n"
@@ -890,6 +895,7 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6417_waitformovementfinish.o"
         "${C_BUILD_DIR}/scrcmd_b6428_ispalettenotactive.o"
         "${C_BUILD_DIR}/scrcmd_b6428_runpausetimer.o"
+        "${C_BUILD_DIR}/scrcmd_b6435_scrcmd_turnvobject.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1055,4 +1061,5 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6417_waitformovementfinish.o"
         "${C_BUILD_DIR}/scrcmd_b6428_ispalettenotactive.o"
         "${C_BUILD_DIR}/scrcmd_b6428_runpausetimer.o"
+        "${C_BUILD_DIR}/scrcmd_b6435_scrcmd_turnvobject.o"
     VERBATIM)

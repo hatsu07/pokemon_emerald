@@ -39,6 +39,12 @@ add_agbcc_module(B6426_DODRIO_BERRY_PICKING_DEBUG_UPDATENUMPLAYERS dodrio_berry_
 add_agbcc_module(B6430_DODRIO_BERRY_PICKING_SETGAMEFUNC dodrio_berry_picking_b6430_setgamefunc NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6430_DODRIO_BERRY_PICKING_SETGAMEFUNC
     SYMBOL_SIZES "SetGameFunc=36")
+add_agbcc_module(B6435_DODRIO_BERRY_PICKING_INCREMENTWITHLIMIT dodrio_berry_picking_b6435_incrementwithlimit NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6435_DODRIO_BERRY_PICKING_INCREMENTWITHLIMIT
+    SYMBOL_SIZES "IncrementWithLimit=16")
+add_agbcc_module(B6435_DODRIO_BERRY_PICKING_MIN dodrio_berry_picking_b6435_min NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6435_DODRIO_BERRY_PICKING_MIN
+    SYMBOL_SIZES "Min=16")
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -50,6 +56,10 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6414_after_setalldodriodisabled)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getnumplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getnumplayers)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6435_incrementwithlimit.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6435_after_incrementwithlimit)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6435_min.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6435_after_min)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6373_getplayeridbypos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6373_after_getplayeridbypos)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6426_debug_updatenumplayers.o\"(.text)\n"
@@ -96,6 +106,8 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6417_setberryanim.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6426_debug_updatenumplayers.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6430_setgamefunc.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6435_incrementwithlimit.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6435_min.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -113,4 +125,6 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6417_setberryanim.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6426_debug_updatenumplayers.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6430_setgamefunc.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6435_incrementwithlimit.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6435_min.o"
     VERBATIM)

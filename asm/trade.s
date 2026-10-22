@@ -85,16 +85,7 @@ _08076C00:
 	.align 2, 0
 	thumb_func_end IsLinkTradeTaskFinished
 
-	thumb_func_start _GetBlockReceivedStatus
-_GetBlockReceivedStatus:
-	push {lr}
-	bl GetBlockReceivedStatus
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end _GetBlockReceivedStatus
+	.section .text.b6435_after__getblockreceivedstatus, "ax", %progbits
 
 	thumb_func_start TradeResetReceivedFlags
 TradeResetReceivedFlags:
@@ -146,16 +137,7 @@ _08076C60:
 
 	.section .text.trade_after_settradelinkstandbycallback, "ax", %progbits
 
-	thumb_func_start _IsLinkTaskFinished
-_IsLinkTaskFinished:
-	push {lr}
-	bl IsLinkTaskFinished
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end _IsLinkTaskFinished
+	.section .text.b6435_after__islinktaskfinished, "ax", %progbits
 
 	thumb_func_start InitTradeMenu
 InitTradeMenu:
@@ -14129,20 +14111,7 @@ _0807E442:
 	bx r1
 	thumb_func_end GetTradeSpecies
 
-	thumb_func_start CreateInGameTradePokemon
-CreateInGameTradePokemon:
-	push {lr}
-	ldr r0, _0807E45C
-	ldrb r0, [r0]
-	ldr r1, _0807E460
-	ldrb r1, [r1]
-	bl _CreateInGameTradePokemon
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0807E45C: .4byte gSpecialVar_0x8005
-_0807E460: .4byte gSpecialVar_0x8004
-	thumb_func_end CreateInGameTradePokemon
+	.section .text.b6435_after_createingametradepokemon, "ax", %progbits
 
 	thumb_func_start CB2_UpdateLinkTrade
 CB2_UpdateLinkTrade:

@@ -1454,22 +1454,7 @@ _08009B02:
 	.align 2, 0
 	thumb_func_end IsSendingKeysToLink
 
-	thumb_func_start LinkCB_SendHeldKeys
-LinkCB_SendHeldKeys:
-	push {lr}
-	ldr r0, _08009B1C
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _08009B18
-	ldr r0, _08009B20
-	bl BuildSendCmd
-_08009B18:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08009B1C: .4byte sLinkWork37
-_08009B20: .4byte 0x0000CAFE
-	thumb_func_end LinkCB_SendHeldKeys
+	.section .text.b6435_after_linkcb_sendheldkeys, "ax", %progbits
 
 	.section .text.b6417_after_clearlinkcallback, "ax", %progbits
 
@@ -1641,21 +1626,7 @@ _08009C6A:
 	.align 2, 0
 	thumb_func_end Link_AnyPartnersPlayingFRLG_JP
 
-	thumb_func_start OpenLinkTimed
-OpenLinkTimed:
-	push {lr}
-	ldr r0, _08009C84
-	movs r1, #0
-	str r1, [r0]
-	ldr r0, _08009C88
-	strh r1, [r0]
-	bl OpenLink
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08009C84: .4byte sLinkWork6
-_08009C88: .4byte sLinkDataExchangeTimer
-	thumb_func_end OpenLinkTimed
+	.section .text.b6435_after_openlinktimed, "ax", %progbits
 
 	thumb_func_start GetLinkPlayerDataExchangeStatusTimed
 GetLinkPlayerDataExchangeStatusTimed:
@@ -2120,22 +2091,7 @@ _0800A050:
 	bx r1
 	thumb_func_end GetMultiplayerId
 
-	thumb_func_start bitmask_all_link_players_but_self
-bitmask_all_link_players_but_self:
-	push {lr}
-	bl GetMultiplayerId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r0, #1
-	lsls r0, r1
-	movs r1, #0xf
-	eors r0, r1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	thumb_func_end bitmask_all_link_players_but_self
+	.section .text.b6435_after_bitmask_all_link_players_but_self, "ax", %progbits
 
 	thumb_func_start SendBlock
 SendBlock:

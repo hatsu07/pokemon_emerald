@@ -1,3 +1,62 @@
+#if defined(B6435_DAYCARE_CLEARDAYCAREMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void ZeroBoxMonData(void *);
+extern void ClearDaycareMonMail(void *);
+void ClearDaycareMon(u8 *p) {
+    ZeroBoxMonData(p);
+    *(u32 *)(p+0x88)=0;
+    ClearDaycareMonMail(p+0x50);
+}
+#elif defined(B6435_DAYCARE_TRIGGERPENDINGDAYCAREMALEEGG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gSaveBlock1Ptr;
+extern void _TriggerPendingDaycareMaleEgg(void *);
+void TriggerPendingDaycareMaleEgg(void) {
+    _TriggerPendingDaycareMaleEgg(gSaveBlock1Ptr+0x3030);
+}
+#elif defined(B6435_DAYCARE_REJECTEGGFROMDAYCARE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gSaveBlock1Ptr;
+extern void RemoveEggFromDayCare(void *);
+void RejectEggFromDayCare(void) {
+    RemoveEggFromDayCare(gSaveBlock1Ptr+0x3030);
+}
+#elif defined(B6435_DAYCARE_GIVEEGGFROMDAYCARE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gSaveBlock1Ptr;
+extern void _GiveEggFromDaycare(void *);
+void GiveEggFromDaycare(void) {
+    _GiveEggFromDaycare(gSaveBlock1Ptr+0x3030);
+}
+#else
 #if defined(B6428_DAYCARE_CHOOSESENDDAYCAREMON)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -118,3 +177,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

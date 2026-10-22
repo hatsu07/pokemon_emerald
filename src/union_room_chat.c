@@ -1,3 +1,30 @@
+#if defined(B6435_UNION_ROOM_CHAT_ISDISPLAYLOADGFXSUBTASKACTIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 GetDisplaySubtaskStatus(u8);
+u8 IsDisplayLoadGfxSubtaskActive(void) {
+    return GetDisplaySubtaskStatus(0);
+}
+#elif defined(B6435_UNION_ROOM_CHAT_PROCESSMENUINPUT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern s8 Menu_ProcessInput(void);
+s8 ProcessMenuInput(void) {
+    return Menu_ProcessInput();
+}
+#else
 #if defined(B6428_UNION_ROOM_CHAT_CHATMESSAGEISNOTEMPTY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -199,3 +226,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

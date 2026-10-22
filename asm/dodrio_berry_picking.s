@@ -6396,31 +6396,9 @@ _080277E2:
 	bx r1
 	thumb_func_end TryGivePrize
 
-	thumb_func_start IncrementWithLimit
-IncrementWithLimit:
-	push {lr}
-	adds r2, r0, #0
-	adds r0, r1, #0
-	cmp r2, r0
-	bhs _080277F4
-	adds r0, r2, #1
-_080277F4:
-	pop {r1}
-	bx r1
-	thumb_func_end IncrementWithLimit
+	.section .text.b6435_after_incrementwithlimit, "ax", %progbits
 
-	thumb_func_start Min
-Min:
-	push {lr}
-	adds r2, r0, #0
-	adds r0, r1, #0
-	cmp r2, r0
-	bhs _08027804
-	adds r0, r2, #0
-_08027804:
-	pop {r1}
-	bx r1
-	thumb_func_end Min
+	.section .text.b6435_after_min, "ax", %progbits
 
 	.section .text.b6373_after_getplayeridbypos, "ax", %progbits
 

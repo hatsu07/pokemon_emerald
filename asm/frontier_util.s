@@ -3494,23 +3494,7 @@ _081A3374: .4byte 0x00000E1A
 _081A3378: .4byte 0x00000E1E
 	thumb_func_end CheckPutFrontierTVShowOnAir
 
-	thumb_func_start Script_GetFrontierBrainStatus
-Script_GetFrontierBrainStatus:
-	push {r4, lr}
-	ldr r0, _081A3398
-	bl VarGet
-	ldr r4, _081A339C
-	bl GetFrontierBrainStatus
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A3398: .4byte 0x000040CF
-_081A339C: .4byte gSpecialVar_Result
-	thumb_func_end Script_GetFrontierBrainStatus
+	.section .text.b6435_after_script_getfrontierbrainstatus, "ax", %progbits
 
 	thumb_func_start GetFrontierBrainStatus
 GetFrontierBrainStatus:

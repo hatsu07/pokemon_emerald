@@ -2873,16 +2873,7 @@ _0801F33E:
 	bx r1
 	thumb_func_end TryAllocDisplay
 
-	thumb_func_start IsDisplayLoadGfxSubtaskActive
-IsDisplayLoadGfxSubtaskActive:
-	push {lr}
-	movs r0, #0
-	bl GetDisplaySubtaskStatus
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	thumb_func_end IsDisplayLoadGfxSubtaskActive
+	.section .text.b6435_after_isdisplayloadgfxsubtaskactive, "ax", %progbits
 
 	thumb_func_start FreeDisplay
 FreeDisplay:
@@ -4186,16 +4177,7 @@ _0801FD08: .4byte sDisplayWork
 
 	.section .text.b6417_after_destroyyesnomenuwindow, "ax", %progbits
 
-	thumb_func_start ProcessMenuInput
-ProcessMenuInput:
-	push {lr}
-	bl Menu_ProcessInput
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ProcessMenuInput
+	.section .text.b6435_after_processmenuinput, "ax", %progbits
 
 	thumb_func_start AddStdMessageWindow
 AddStdMessageWindow:

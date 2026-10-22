@@ -1,3 +1,50 @@
+#if defined(B6435_PARTY_MENU_FIELDCALLBACK_DIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 GetCursorSelectionMonId(void);
+extern u32 gFieldEffectArguments[];
+extern void FieldEffectStart(u8);
+void FieldCallback_Dive(void) {
+    gFieldEffectArguments[0]=GetCursorSelectionMonId();
+    FieldEffectStart(0x2c);
+}
+#elif defined(B6435_PARTY_MENU_ISITEMFLUTE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+u8 IsItemFlute(u16 item) {
+    if(item==0x27 || item==0x29 || item==0x28)return 1;
+    return 0;
+}
+#elif defined(B6435_PARTY_MENU_HM_ADD_C3_WITHOUT_PHASE_2)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void pal_fill_black(void);
+extern void task_hm_without_phase_2(u8);
+extern u8 CreateTask(BFn,u8);
+u8 hm_add_c3_without_phase_2(void) {
+    pal_fill_black();
+    CreateTask((BFn)task_hm_without_phase_2,10);
+    return 1;
+}
+#else
 #if defined(B6430_PARTY_MENU_GETMONNICKNAME)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -177,3 +224,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6430 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

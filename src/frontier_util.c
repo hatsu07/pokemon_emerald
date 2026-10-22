@@ -1,3 +1,20 @@
+#if defined(B6435_FRONTIER_UTIL_SCRIPT_GETFRONTIERBRAINSTATUS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 VarGet(u16);
+extern u8 GetFrontierBrainStatus(void);
+extern u16 gSpecialVar_Result;
+void Script_GetFrontierBrainStatus(void) {
+    VarGet(0x40cf);
+    gSpecialVar_Result=GetFrontierBrainStatus();
+}
+#else
 #if defined(B6432_FRONTIER_UTIL_TOWERGETWINSTREAK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -85,3 +102,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* B6417 ROM-exact matching-C slices */
 
 #endif /* Batch6432 proven ROM-exact pure-C slice */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

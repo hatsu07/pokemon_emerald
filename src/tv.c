@@ -1,3 +1,50 @@
+#if defined(B6435_TV_TURNOFFTVSCREEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u32 sRuntimeWork19[];
+extern void SetTVMetatilesOnMap(u32,u32,u32);
+extern void DrawWholeMapView(void);
+void TurnOffTVScreen(void) {
+    SetTVMetatilesOnMap(sRuntimeWork19[0],sRuntimeWork19[1],2);
+    DrawWholeMapView();
+}
+#elif defined(B6435_TV_TURNONTVSCREEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u32 sRuntimeWork19[];
+extern void SetTVMetatilesOnMap(u32,u32,u32);
+extern void DrawWholeMapView(void);
+void TurnOnTVScreen(void) {
+    SetTVMetatilesOnMap(sRuntimeWork19[0],sRuntimeWork19[1],3);
+    DrawWholeMapView();
+}
+#elif defined(B6435_TV_CLEARPOKEMONNEWS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void ClearPokemonNewsI(u8);
+void ClearPokemonNews(void) {
+    u8 i=0;
+    do{ClearPokemonNewsI(i);i++;}while(i<=15);
+}
+#else
 #if defined(B6428_TV_GETPOKENEWSSLOTIFACTIVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -149,3 +196,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

@@ -1507,20 +1507,7 @@ _080EA3C0: .4byte mapldr_default
 _080EA3C4: .4byte CB2_LoadMap
 	thumb_func_end Task_WarpOutOfSecretBase
 
-	thumb_func_start WarpOutOfSecretBase
-WarpOutOfSecretBase:
-	push {lr}
-	ldr r0, _080EA3E0
-	movs r1, #0
-	bl CreateTask
-	movs r0, #1
-	movs r1, #0
-	bl FadeScreen
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EA3E0: .4byte Task_WarpOutOfSecretBase
-	thumb_func_end WarpOutOfSecretBase
+	.section .text.b6435_after_warpoutofsecretbase, "ax", %progbits
 
 	thumb_func_start IsCurSecretBaseOwnedByAnotherPlayer
 IsCurSecretBaseOwnedByAnotherPlayer:
@@ -2639,22 +2626,7 @@ _080EACAC: .4byte gText_OkayToDeleteFromRegistry
 _080EACB0: .4byte ShowRegistryMenuDeleteYesNo
 	thumb_func_end ShowRegistryMenuDeleteConfirmation
 
-	thumb_func_start ShowRegistryMenuDeleteYesNo
-ShowRegistryMenuDeleteYesNo:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	bl DisplayYesNoMenuDefaultYes
-	ldr r1, _080EACD0
-	adds r0, r4, #0
-	bl DoYesNoFuncWithChoice
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EACD0: .4byte sDeleteRegistryYesNoFuncs
-	thumb_func_end ShowRegistryMenuDeleteYesNo
+	.section .text.b6435_after_showregistrymenudeleteyesno, "ax", %progbits
 
 	thumb_func_start DeleteRegistry_Yes_Callback
 DeleteRegistry_Yes_Callback:

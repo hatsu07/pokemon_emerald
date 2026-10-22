@@ -1,3 +1,45 @@
+#if defined(B6435_TRADE__GETBLOCKRECEIVEDSTATUS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 GetBlockReceivedStatus(void);
+u8 _GetBlockReceivedStatus(void) {
+    return GetBlockReceivedStatus();
+}
+#elif defined(B6435_TRADE__ISLINKTASKFINISHED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 IsLinkTaskFinished(void);
+u8 _IsLinkTaskFinished(void) {
+    return IsLinkTaskFinished();
+}
+#elif defined(B6435_TRADE_CREATEINGAMETRADEPOKEMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 gSpecialVar_0x8005;
+extern u8 gSpecialVar_0x8004;
+extern void _CreateInGameTradePokemon(u8,u8);
+void CreateInGameTradePokemon(void) {
+    _CreateInGameTradePokemon(gSpecialVar_0x8005,gSpecialVar_0x8004);
+}
+#else
 #if defined(B6430_TRADE_CLEARLINKTIMEOUTTIMER)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -143,3 +185,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6430 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

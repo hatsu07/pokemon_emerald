@@ -1,3 +1,49 @@
+#if defined(B6435_LINK_LINKCB_SENDHELDKEYS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sLinkWork37;
+extern void BuildSendCmd(u16);
+void LinkCB_SendHeldKeys(void) {
+    if(sLinkWork37==1)BuildSendCmd(0xcafe);
+}
+#elif defined(B6435_LINK_OPENLINKTIMED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u32 sLinkWork6;
+extern u16 sLinkDataExchangeTimer;
+extern void OpenLink(void);
+void OpenLinkTimed(void) {
+    sLinkWork6=0;
+    sLinkDataExchangeTimer=0;
+    OpenLink();
+}
+#elif defined(B6435_LINK_BITMASK_ALL_LINK_PLAYERS_BUT_SELF)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 GetMultiplayerId(void);
+u8 bitmask_all_link_players_but_self(void) {
+    u8 i=GetMultiplayerId();
+    return (1u<<i)^0xf;
+}
+#else
 #if defined(B6426_LINK_SETWIRELESSCOMMTYPE1)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -225,3 +271,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* B6421 ROM-exact matching-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

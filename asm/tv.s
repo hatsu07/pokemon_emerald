@@ -315,35 +315,9 @@ _080ECCC0:
 	.align 2, 0
 	thumb_func_end SetTVMetatilesOnMap
 
-	thumb_func_start TurnOffTVScreen
-TurnOffTVScreen:
-	push {lr}
-	ldr r1, _080ECCE8
-	ldr r0, [r1]
-	ldr r1, [r1, #4]
-	movs r2, #2
-	bl SetTVMetatilesOnMap
-	bl DrawWholeMapView
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ECCE8: .4byte sRuntimeWork19
-	thumb_func_end TurnOffTVScreen
+	.section .text.b6435_after_turnofftvscreen, "ax", %progbits
 
-	thumb_func_start TurnOnTVScreen
-TurnOnTVScreen:
-	push {lr}
-	ldr r1, _080ECD04
-	ldr r0, [r1]
-	ldr r1, [r1, #4]
-	movs r2, #3
-	bl SetTVMetatilesOnMap
-	bl DrawWholeMapView
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ECD04: .4byte sRuntimeWork19
-	thumb_func_end TurnOnTVScreen
+	.section .text.b6435_after_turnontvscreen, "ax", %progbits
 
 	thumb_func_start special_0x45
 special_0x45:
@@ -5815,23 +5789,7 @@ _080EF930: .4byte 0x00002B51
 
 	.section .text.b6411_after_getfirstemptypokenewsslot, "ax", %progbits
 
-	thumb_func_start ClearPokemonNews
-ClearPokemonNews:
-	push {r4, lr}
-	movs r4, #0
-_080EF964:
-	adds r0, r4, #0
-	bl ClearPokemonNewsI
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #0xf
-	bls _080EF964
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ClearPokemonNews
+	.section .text.b6435_after_clearpokemonnews, "ax", %progbits
 
 	thumb_func_start ClearPokemonNewsI
 ClearPokemonNewsI:

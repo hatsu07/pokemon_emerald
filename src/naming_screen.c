@@ -1,3 +1,68 @@
+#if defined(B6435_NAMING_SCREEN_CREATENAMINGSCREENTASK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void Task_NamingScreen(u8);
+extern void CB2_NamingScreen(void);
+extern u8 CreateTask(BFn,u8);
+extern void SetMainCallback2(BFn);
+void CreateNamingScreenTask(void) {
+    CreateTask((BFn)Task_NamingScreen,2);
+    SetMainCallback2(CB2_NamingScreen);
+}
+#elif defined(B6435_NAMING_SCREEN_STARTPAGESWAPANIM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void Task_HandlePageSwapAnim(u8);
+extern u8 CreateTask(BFn,u8);
+void StartPageSwapAnim(void) {
+    BFn fn=(BFn)Task_HandlePageSwapAnim;
+    u8 id=CreateTask(fn,0);
+    ((void (*)(u8))fn)(id);
+}
+#elif defined(B6435_NAMING_SCREEN_PAGESWAPANIMSTATE_DONE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void Task_HandlePageSwapAnim(u8);
+extern u8 FindTaskIdByFunc(BFn);
+extern void DestroyTask(u8);
+u8 PageSwapAnimState_Done(void) {
+    u8 task=FindTaskIdByFunc((BFn)Task_HandlePageSwapAnim);
+    DestroyTask(task);
+    return 0;
+}
+#elif defined(B6435_NAMING_SCREEN_NAMINGSCREEN_INITDISPLAYMODE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void VBlankCB_NamingScreen(void);
+extern void SetVBlankCallback(BFn);
+void NamingScreen_InitDisplayMode(void) {
+    SetVBlankCallback(VBlankCB_NamingScreen);
+}
+#else
 #if defined(B6428_NAMING_SCREEN_NAMINGSCREEN_INPUTSTATE_OVERRIDE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -165,3 +230,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

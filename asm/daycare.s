@@ -627,23 +627,7 @@ _0806F9F6:
 	.align 2, 0
 	thumb_func_end ClearDaycareMonMail
 
-	thumb_func_start ClearDaycareMon
-ClearDaycareMon:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ZeroBoxMonData
-	adds r1, r4, #0
-	adds r1, #0x88
-	movs r0, #0
-	str r0, [r1]
-	adds r4, #0x50
-	adds r0, r4, #0
-	bl ClearDaycareMonMail
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ClearDaycareMon
+	.section .text.b6435_after_cleardaycaremon, "ax", %progbits
 
 	thumb_func_start ClearAllDaycareData
 ClearAllDaycareData:
@@ -929,20 +913,7 @@ _TriggerPendingDaycareMaleEgg:
 
 	.section .text.b6426_after_triggerpendingdaycareegg, "ax", %progbits
 
-	thumb_func_start TriggerPendingDaycareMaleEgg
-TriggerPendingDaycareMaleEgg:
-	push {lr}
-	ldr r0, _0806FC68
-	ldr r0, [r0]
-	ldr r1, _0806FC6C
-	adds r0, r0, r1
-	bl _TriggerPendingDaycareMaleEgg
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0806FC68: .4byte gSaveBlock1Ptr
-_0806FC6C: .4byte 0x3030
-	thumb_func_end TriggerPendingDaycareMaleEgg
+	.section .text.b6435_after_triggerpendingdaycaremaleegg, "ax", %progbits
 
 	thumb_func_start RemoveIVIndexFromList
 RemoveIVIndexFromList:
@@ -1592,20 +1563,7 @@ _08070164: .4byte sHatchedEggFinalMoves
 
 	.section .text.b6371_after_removeeggfromdaycare, "ax", %progbits
 
-	thumb_func_start RejectEggFromDayCare
-RejectEggFromDayCare:
-	push {lr}
-	ldr r0, _08070194
-	ldr r0, [r0]
-	ldr r1, _08070198
-	adds r0, r0, r1
-	bl RemoveEggFromDayCare
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08070194: .4byte gSaveBlock1Ptr
-_08070198: .4byte 0x3030
-	thumb_func_end RejectEggFromDayCare
+	.section .text.b6435_after_rejecteggfromdaycare, "ax", %progbits
 
 	thumb_func_start AlterEggSpeciesWithIncenseItem
 AlterEggSpeciesWithIncenseItem:
@@ -2015,20 +1973,7 @@ _080704C8: .4byte gEasyChatWord_Egg_Copy1
 _080704CC: .4byte gSpeciesInfoEggCyclesFieldBase
 	thumb_func_end SetInitialEggData
 
-	thumb_func_start GiveEggFromDaycare
-GiveEggFromDaycare:
-	push {lr}
-	ldr r0, _080704E4
-	ldr r0, [r0]
-	ldr r1, _080704E8
-	adds r0, r0, r1
-	bl _GiveEggFromDaycare
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080704E4: .4byte gSaveBlock1Ptr
-_080704E8: .4byte 0x3030
-	thumb_func_end GiveEggFromDaycare
+	.section .text.b6435_after_giveeggfromdaycare, "ax", %progbits
 
 	thumb_func_start _DoEggActions_CheckHatch
 _DoEggActions_CheckHatch:

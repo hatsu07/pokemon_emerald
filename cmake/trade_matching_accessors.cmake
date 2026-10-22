@@ -47,15 +47,28 @@ add_agbcc_module(B6428_TRADE_GETNUMQUEUEDACTIONS trade_b6428_getnumqueuedactions
 add_agbcc_module(B6430_TRADE_CLEARLINKTIMEOUTTIMER trade_b6430_clearlinktimeouttimer NO_APPEND
     SOURCE trade DEFINES B6430_TRADE_CLEARLINKTIMEOUTTIMER
     SYMBOL_SIZES "ClearLinkTimeoutTimer=40")
+add_agbcc_module(B6435_TRADE__GETBLOCKRECEIVEDSTATUS trade_b6435__getblockreceivedstatus NO_APPEND
+    SOURCE trade DEFINES B6435_TRADE__GETBLOCKRECEIVEDSTATUS
+    SYMBOL_SIZES "_GetBlockReceivedStatus=16")
+add_agbcc_module(B6435_TRADE__ISLINKTASKFINISHED trade_b6435__islinktaskfinished NO_APPEND
+    SOURCE trade DEFINES B6435_TRADE__ISLINKTASKFINISHED
+    SYMBOL_SIZES "_IsLinkTaskFinished=16")
+add_agbcc_module(B6435_TRADE_CREATEINGAMETRADEPOKEMON trade_b6435_createingametradepokemon NO_APPEND
+    SOURCE trade DEFINES B6435_TRADE_CREATEINGAMETRADEPOKEMON
+    SYMBOL_SIZES "CreateInGameTradePokemon=28")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/trade_b6435__getblockreceivedstatus.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6435_after__getblockreceivedstatus)\n"
     "    \"${C_BUILD_DIR}/trade_b6411_iswirelesstrade.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6411_after_iswirelesstrade)\n"
     "    \"${C_BUILD_DIR}/trade_settradelinkstandbycallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_settradelinkstandbycallback)\n"
+    "    \"${C_BUILD_DIR}/trade_b6435__islinktaskfinished.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6435_after__islinktaskfinished)\n"
     "    \"${C_BUILD_DIR}/trade_b6411_cb2_startcreatetrademenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6411_after_cb2_startcreatetrademenu)\n"
     "    \"${C_BUILD_DIR}/trade_b6397_trade_memcpy.o\"(.text)\n"
@@ -78,6 +91,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6430_after_clearlinktimeouttimer)\n"
     "    \"${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
+    "    \"${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6435_after_createingametradepokemon)\n"
     "    \"${C_BUILD_DIR}/trade_loadtradeanimgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_loadtradeanimgfx)\n"
     "  }\n"
@@ -101,6 +116,9 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6417_spritecb_gbascreen.o"
         "${C_BUILD_DIR}/trade_b6428_getnumqueuedactions.o"
         "${C_BUILD_DIR}/trade_b6430_clearlinktimeouttimer.o"
+        "${C_BUILD_DIR}/trade_b6435__getblockreceivedstatus.o"
+        "${C_BUILD_DIR}/trade_b6435__islinktaskfinished.o"
+        "${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -117,4 +135,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6417_spritecb_gbascreen.o"
         "${C_BUILD_DIR}/trade_b6428_getnumqueuedactions.o"
         "${C_BUILD_DIR}/trade_b6430_clearlinktimeouttimer.o"
+        "${C_BUILD_DIR}/trade_b6435__getblockreceivedstatus.o"
+        "${C_BUILD_DIR}/trade_b6435__islinktaskfinished.o"
+        "${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o"
     VERBATIM)

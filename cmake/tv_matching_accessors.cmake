@@ -42,11 +42,24 @@ add_agbcc_module(B6426_TV_ISLEADMONNICKNAMEDORNOTENGLISH tv_b6426_isleadmonnickn
 add_agbcc_module(B6428_TV_GETPOKENEWSSLOTIFACTIVE tv_b6428_getpokenewsslotifactive NO_APPEND
     SOURCE tv DEFINES B6428_TV_GETPOKENEWSSLOTIFACTIVE
     SYMBOL_SIZES "GetPokeNewsSlotIfActive=32")
+add_agbcc_module(B6435_TV_TURNOFFTVSCREEN tv_b6435_turnofftvscreen NO_APPEND
+    SOURCE tv DEFINES B6435_TV_TURNOFFTVSCREEN
+    SYMBOL_SIZES "TurnOffTVScreen=28")
+add_agbcc_module(B6435_TV_TURNONTVSCREEN tv_b6435_turnontvscreen NO_APPEND
+    SOURCE tv DEFINES B6435_TV_TURNONTVSCREEN
+    SYMBOL_SIZES "TurnOnTVScreen=28")
+add_agbcc_module(B6435_TV_CLEARPOKEMONNEWS tv_b6435_clearpokemonnews NO_APPEND
+    SOURCE tv DEFINES B6435_TV_CLEARPOKEMONNEWS
+    SYMBOL_SIZES "ClearPokemonNews=28")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/tv_b6435_turnofftvscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6435_after_turnofftvscreen)\n"
+    "    \"${C_BUILD_DIR}/tv_b6435_turnontvscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6435_after_turnontvscreen)\n"
     "    \"${C_BUILD_DIR}/tv_b6406_tv_store_id_3x.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6406_after_tv_store_id_3x)\n"
     "    \"${C_BUILD_DIR}/tv_noop_interview_b6085.o\"(.text)\n"
@@ -57,6 +70,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6371_after_alerttvthatplayerplayedslotmachine)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_getfirstemptypokenewsslot.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_getfirstemptypokenewsslot)\n"
+    "    \"${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6435_after_clearpokemonnews)\n"
     "    \"${C_BUILD_DIR}/tv_b6366_interviewbefore_dummy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6366_after_interviewbefore_dummy)\n"
     "    \"${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o\"(.text)\n"
@@ -99,6 +114,9 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6417_inittrymixpokenewsshow.o"
         "${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o"
         "${C_BUILD_DIR}/tv_b6428_getpokenewsslotifactive.o"
+        "${C_BUILD_DIR}/tv_b6435_turnofftvscreen.o"
+        "${C_BUILD_DIR}/tv_b6435_turnontvscreen.o"
+        "${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -116,4 +134,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6417_inittrymixpokenewsshow.o"
         "${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o"
         "${C_BUILD_DIR}/tv_b6428_getpokenewsslotifactive.o"
+        "${C_BUILD_DIR}/tv_b6435_turnofftvscreen.o"
+        "${C_BUILD_DIR}/tv_b6435_turnontvscreen.o"
+        "${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o"
     VERBATIM)

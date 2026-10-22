@@ -37,17 +37,32 @@ add_agbcc_module(B6426_ITEM_MENU_ASKSELLITEMS item_menu_b6426_asksellitems NO_AP
 add_agbcc_module(B6428_ITEM_MENU_ISWALLYSBAG item_menu_b6428_iswallysbag NO_APPEND
     SOURCE item_menu DEFINES B6428_ITEM_MENU_ISWALLYSBAG
     SYMBOL_SIZES "IsWallysBag=28")
+add_agbcc_module(B6435_ITEM_MENU_CB2_BAGMENUFROMSTARTMENU item_menu_b6435_cb2_bagmenufromstartmenu NO_APPEND
+    SOURCE item_menu DEFINES B6435_ITEM_MENU_CB2_BAGMENUFROMSTARTMENU
+    SYMBOL_SIZES "CB2_BagMenuFromStartMenu=20")
+add_agbcc_module(B6435_ITEM_MENU_CHOOSEBERRYFORMACHINE item_menu_b6435_chooseberryformachine NO_APPEND
+    SOURCE item_menu DEFINES B6435_ITEM_MENU_CHOOSEBERRYFORMACHINE
+    SYMBOL_SIZES "ChooseBerryForMachine=16")
+add_agbcc_module(B6435_ITEM_MENU_UPDATEPOCKETITEMLISTS item_menu_b6435_updatepocketitemlists NO_APPEND
+    SOURCE item_menu DEFINES B6435_ITEM_MENU_UPDATEPOCKETITEMLISTS
+    SYMBOL_SIZES "UpdatePocketItemLists=28")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6435_cb2_bagmenufromstartmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_cb2_bagmenufromstartmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6435_chooseberryformachine.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_chooseberryformachine)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6417_apprenticeopenbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6417_after_apprenticeopenbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_favorladyopenbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_favorladyopenbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_quizladyopenbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_quizladyopenbagmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6435_updatepocketitemlists.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_updatepocketitemlists)\n"
     "    \"${C_BUILD_DIR}/item_menu_setpocketlistpositions.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.item_menu_after_setpocketlistpositions)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_canswapitems.o\"(.text)\n"
@@ -85,6 +100,9 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6426_bagmenu_printthereisnopokemon.o"
         "${C_BUILD_DIR}/item_menu_b6426_asksellitems.o"
         "${C_BUILD_DIR}/item_menu_b6428_iswallysbag.o"
+        "${C_BUILD_DIR}/item_menu_b6435_cb2_bagmenufromstartmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6435_chooseberryformachine.o"
+        "${C_BUILD_DIR}/item_menu_b6435_updatepocketitemlists.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -99,4 +117,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6426_bagmenu_printthereisnopokemon.o"
         "${C_BUILD_DIR}/item_menu_b6426_asksellitems.o"
         "${C_BUILD_DIR}/item_menu_b6428_iswallysbag.o"
+        "${C_BUILD_DIR}/item_menu_b6435_cb2_bagmenufromstartmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6435_chooseberryformachine.o"
+        "${C_BUILD_DIR}/item_menu_b6435_updatepocketitemlists.o"
     VERBATIM)

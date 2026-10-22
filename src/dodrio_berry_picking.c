@@ -1,3 +1,30 @@
+#if defined(B6435_DODRIO_BERRY_PICKING_INCREMENTWITHLIMIT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+u32 IncrementWithLimit(u32 a,u32 limit) {
+    if(a<limit)return a+1;
+    return limit;
+}
+#elif defined(B6435_DODRIO_BERRY_PICKING_MIN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+u32 Min(u32 a,u32 b) {
+    if(a<b)return a;
+    return b;
+}
+#else
 #if defined(B6430_DODRIO_BERRY_PICKING_SETGAMEFUNC)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -147,3 +174,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6430 proven ROM-exact pure-C slices */
+
+#endif /* Batch6435 proven ROM-exact pure-C slices */

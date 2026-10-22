@@ -109,6 +109,15 @@ add_agbcc_module(B6428_LINK_RFU_ISRFURECOVERINGFROMLINKLOSS link_rfu_b6428_isrfu
 add_agbcc_module(B6430_LINK_RFU_SETWIRELESSSTATUSINDICATORANIM link_rfu_b6430_setwirelessstatusindicatoranim NO_APPEND
     SOURCE link_rfu DEFINES B6430_LINK_RFU_SETWIRELESSSTATUSINDICATORANIM
     SYMBOL_SIZES "SetWirelessStatusIndicatorAnim=24")
+add_agbcc_module(B6435_LINK_RFU_NAMEISNOTEMPTY link_rfu_b6435_nameisnotempty NO_APPEND
+    SOURCE link_rfu DEFINES B6435_LINK_RFU_NAMEISNOTEMPTY
+    SYMBOL_SIZES "NameIsNotEmpty=32")
+add_agbcc_module(B6435_LINK_RFU_LINKRFU_CREATECONNECTIONASPARENT link_rfu_b6435_linkrfu_createconnectionasparent NO_APPEND
+    SOURCE link_rfu DEFINES B6435_LINK_RFU_LINKRFU_CREATECONNECTIONASPARENT
+    SYMBOL_SIZES "LinkRfu_CreateConnectionAsParent=24")
+add_agbcc_module(B6435_LINK_RFU_CALLRFUFUNC link_rfu_b6435_callrfufunc NO_APPEND
+    SOURCE link_rfu DEFINES B6435_LINK_RFU_CALLRFUFUNC
+    SYMBOL_SIZES "CallRfuFunc=24")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -126,10 +135,14 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6361_after_rfu_lman_setlmancallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6430_setwirelessstatusindicatoranim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6430_after_setwirelessstatusindicatoranim)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6435_nameisnotempty.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_nameisnotempty)\n"
     "    \"${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6082_link_rfu_after_debug_noops)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6366_rfu_getindexofnewestchild.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfu_getindexofnewestchild)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6435_linkrfu_createconnectionasparent.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_linkrfu_createconnectionasparent)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6428_lmanacceptslotflagisnotzero.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_lmanacceptslotflagisnotzero)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_stopunionroomlinkmanager.o\"(.text)\n"
@@ -154,6 +167,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_getlinkplayercount)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6406_islinkrfutaskfinished.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6406_after_islinkrfutaskfinished)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6435_callrfufunc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_callrfufunc)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o\"(.text)\n"
@@ -232,6 +247,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6428_lmanacceptslotflagisnotzero.o"
         "${C_BUILD_DIR}/link_rfu_b6428_isrfurecoveringfromlinkloss.o"
         "${C_BUILD_DIR}/link_rfu_b6430_setwirelessstatusindicatoranim.o"
+        "${C_BUILD_DIR}/link_rfu_b6435_nameisnotempty.o"
+        "${C_BUILD_DIR}/link_rfu_b6435_linkrfu_createconnectionasparent.o"
+        "${C_BUILD_DIR}/link_rfu_b6435_callrfufunc.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -271,4 +289,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6428_lmanacceptslotflagisnotzero.o"
         "${C_BUILD_DIR}/link_rfu_b6428_isrfurecoveringfromlinkloss.o"
         "${C_BUILD_DIR}/link_rfu_b6430_setwirelessstatusindicatoranim.o"
+        "${C_BUILD_DIR}/link_rfu_b6435_nameisnotempty.o"
+        "${C_BUILD_DIR}/link_rfu_b6435_linkrfu_createconnectionasparent.o"
+        "${C_BUILD_DIR}/link_rfu_b6435_callrfufunc.o"
     VERBATIM)

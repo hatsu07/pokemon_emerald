@@ -1011,17 +1011,7 @@ _08120E0C:
 	.align 2, 0
 	thumb_func_end Task_BardSong
 
-	thumb_func_start ScrSpecial_SetMauvilleOldManEventObjGfx
-ScrSpecial_SetMauvilleOldManEventObjGfx:
-	push {lr}
-	ldr r0, _08120E28
-	movs r1, #0x45
-	bl VarSet
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08120E28: .4byte 0x4010
-	thumb_func_end ScrSpecial_SetMauvilleOldManEventObjGfx
+	.section .text.b6435_after_scrspecial_setmauvilleoldmaneventobjgfx, "ax", %progbits
 
 	thumb_func_start StorytellerDisplayStory
 StorytellerDisplayStory:
@@ -1859,17 +1849,7 @@ _08121470: .4byte sMauvilleOldManWork1
 _08121474: .4byte sStorytellerWindowId
 	thumb_func_end Task_StoryListMenu
 
-	thumb_func_start ScrSpecial_StorytellerStoryListMenu
-ScrSpecial_StorytellerStoryListMenu:
-	push {lr}
-	ldr r0, _08121488
-	movs r1, #0x50
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08121488: .4byte Task_StoryListMenu
-	thumb_func_end ScrSpecial_StorytellerStoryListMenu
+	.section .text.b6435_after_scrspecial_storytellerstorylistmenu, "ax", %progbits
 
 	thumb_func_start Script_StorytellerDisplayStory
 Script_StorytellerDisplayStory:
