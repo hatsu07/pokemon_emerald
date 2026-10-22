@@ -3878,51 +3878,7 @@ _081B1CDA:
 _081B1CE0: .4byte Task_PartyMenuModifyHP
 	thumb_func_end ResetHPTaskData
 
-	thumb_func_start pokemon_ailments_get_primary
-pokemon_ailments_get_primary:
-	push {lr}
-	adds r1, r0, #0
-	movs r0, #0x88
-	ands r0, r1
-	cmp r0, #0
-	beq _081B1CF4
-	movs r0, #1
-	b _081B1D26
-_081B1CF4:
-	movs r0, #0x40
-	ands r0, r1
-	cmp r0, #0
-	beq _081B1D00
-	movs r0, #2
-	b _081B1D26
-_081B1D00:
-	movs r0, #7
-	ands r0, r1
-	cmp r0, #0
-	beq _081B1D0C
-	movs r0, #3
-	b _081B1D26
-_081B1D0C:
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	beq _081B1D18
-	movs r0, #4
-	b _081B1D26
-_081B1D18:
-	movs r0, #0x10
-	ands r0, r1
-	cmp r0, #0
-	bne _081B1D24
-	movs r0, #0
-	b _081B1D26
-_081B1D24:
-	movs r0, #5
-_081B1D26:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end pokemon_ailments_get_primary
+	.section .text.b6515_after_pokemon_ailments_get_primary, "ax", %progbits
 
 	thumb_func_start GetMonAilment
 GetMonAilment:
@@ -4599,113 +4555,9 @@ _081B22E2:
 	.align 2, 0
 	thumb_func_end BlitBitmapToPartyWindow
 
-	thumb_func_start BlitBitmapToPartyWindow_Default1
-BlitBitmapToPartyWindow_Default1:
-	push {r4, r5, r6, lr}
-	sub sp, #0xc
-	ldr r4, [sp, #0x1c]
-	ldr r5, [sp, #0x20]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r6, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	cmp r3, #0
-	bne _081B2320
-	cmp r4, #0
-	bne _081B2320
-	movs r3, #0xa
-	movs r4, #7
-_081B2320:
-	cmp r5, #0
-	bne _081B233C
-	ldr r1, _081B2338
-	str r2, [sp]
-	str r3, [sp, #4]
-	str r4, [sp, #8]
-	movs r2, #0xa
-	adds r3, r6, #0
-	bl BlitBitmapToPartyWindow
-	b _081B234C
-	.align 2, 0
-_081B2338: .4byte gPartyMenuSlotTilemapMain
-_081B233C:
-	ldr r1, _081B2354
-	str r2, [sp]
-	str r3, [sp, #4]
-	str r4, [sp, #8]
-	movs r2, #0xa
-	adds r3, r6, #0
-	bl BlitBitmapToPartyWindow
-_081B234C:
-	add sp, #0xc
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B2354: .4byte gPartyMenuSlotTilemapMainNoHP
-	thumb_func_end BlitBitmapToPartyWindow_Default1
+	.section .text.b6515_after_blitbitmaptopartywindow_default1, "ax", %progbits
 
-	thumb_func_start BlitBitmapToPartyWindow_Default2
-BlitBitmapToPartyWindow_Default2:
-	push {r4, r5, r6, lr}
-	sub sp, #0xc
-	ldr r4, [sp, #0x1c]
-	ldr r5, [sp, #0x20]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r6, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	cmp r3, #0
-	bne _081B2384
-	cmp r4, #0
-	bne _081B2384
-	movs r3, #0x12
-	movs r4, #3
-_081B2384:
-	cmp r5, #0
-	bne _081B23A0
-	ldr r1, _081B239C
-	str r2, [sp]
-	str r3, [sp, #4]
-	str r4, [sp, #8]
-	movs r2, #0x12
-	adds r3, r6, #0
-	bl BlitBitmapToPartyWindow
-	b _081B23B0
-	.align 2, 0
-_081B239C: .4byte gPartyMenuSlotTilemapWide
-_081B23A0:
-	ldr r1, _081B23B8
-	str r2, [sp]
-	str r3, [sp, #4]
-	str r4, [sp, #8]
-	movs r2, #0x12
-	adds r3, r6, #0
-	bl BlitBitmapToPartyWindow
-_081B23B0:
-	add sp, #0xc
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B23B8: .4byte gPartyMenuSlotTilemapWideNoHP
-	thumb_func_end BlitBitmapToPartyWindow_Default2
+	.section .text.b6515_after_blitbitmaptopartywindow_default2, "ax", %progbits
 
 	.section .text.b6411_after_drawemptyslot, "ax", %progbits
 
@@ -7176,54 +7028,7 @@ MovePartyMenuBoxSprites:
 _081B38FC: .4byte gSprites
 	thumb_func_end MovePartyMenuBoxSprites
 
-	thumb_func_start SlidePartyMenuBoxSpritesOneStep
-SlidePartyMenuBoxSpritesOneStep:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	ldr r0, _081B3954
-	adds r4, r1, r0
-	movs r1, #0x14
-	ldrsh r0, [r4, r1]
-	cmp r0, #0
-	beq _081B392E
-	ldr r2, _081B3958
-	ldr r0, _081B395C
-	movs r1, #9
-	ldrsb r1, [r0, r1]
-	lsls r1, r1, #4
-	ldr r0, [r2]
-	adds r0, r0, r1
-	movs r2, #0x14
-	ldrsh r1, [r4, r2]
-	bl MovePartyMenuBoxSprites
-_081B392E:
-	movs r1, #0x16
-	ldrsh r0, [r4, r1]
-	cmp r0, #0
-	beq _081B394C
-	ldr r2, _081B3958
-	ldr r0, _081B395C
-	movs r1, #0xa
-	ldrsb r1, [r0, r1]
-	lsls r1, r1, #4
-	ldr r0, [r2]
-	adds r0, r0, r1
-	movs r2, #0x16
-	ldrsh r1, [r4, r2]
-	bl MovePartyMenuBoxSprites
-_081B394C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B3954: .4byte sTaskWork1
-_081B3958: .4byte sPartyMenuBoxes
-_081B395C: .4byte gPartyMenu
-	thumb_func_end SlidePartyMenuBoxSpritesOneStep
+	.section .text.b6515_after_slidepartymenuboxspritesonestep, "ax", %progbits
 
 	thumb_func_start SlidePartyMenuBoxOneStep
 SlidePartyMenuBoxOneStep:
@@ -8180,41 +7985,7 @@ _081B4198: .4byte Task_ReturnToChooseMonAfterText
 
 	.section .text.b6485_after_task_writemailtogivemonaftertext, "ax", %progbits
 
-	thumb_func_start CB2_WriteMailToGiveMon
-CB2_WriteMailToGiveMon:
-	push {lr}
-	ldr r0, _081B4204
-	movs r1, #9
-	ldrsb r1, [r0, r1]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _081B4208
-	adds r0, r0, r1
-	movs r1, #0x40
-	bl GetMonData
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _081B420C
-	lsls r2, r0, #3
-	adds r2, r2, r0
-	lsls r2, r2, #2
-	ldr r0, _081B4210
-	adds r2, r2, r0
-	ldr r1, [r1]
-	adds r1, r1, r2
-	ldr r2, _081B4214
-	movs r0, #4
-	movs r3, #3
-	bl DoEasyChatScreen
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B4204: .4byte gPartyMenu
-_081B4208: .4byte gPlayerParty
-_081B420C: .4byte gSaveBlock1Ptr
-_081B4210: .4byte 0x00002BE0
-_081B4214: .4byte CB2_ReturnToPartyMenuFromWritingMail
-	thumb_func_end CB2_WriteMailToGiveMon
+	.section .text.b6515_after_cb2_writemailtogivemon, "ax", %progbits
 
 	thumb_func_start CB2_ReturnToPartyMenuFromWritingMail
 CB2_ReturnToPartyMenuFromWritingMail:
@@ -8777,38 +8548,7 @@ _081B4708: .4byte HandleMenuInput
 
 	.section .text.b6475_after_cursorcb_read, "ax", %progbits
 
-	thumb_func_start CB2_ReadHeldMail
-CB2_ReadHeldMail:
-	push {lr}
-	ldr r0, _081B476C
-	movs r1, #9
-	ldrsb r1, [r0, r1]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _081B4770
-	adds r0, r0, r1
-	movs r1, #0x40
-	bl GetMonData
-	ldr r2, _081B4774
-	lsls r1, r0, #3
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	ldr r0, _081B4778
-	adds r1, r1, r0
-	ldr r0, [r2]
-	adds r0, r0, r1
-	ldr r1, _081B477C
-	movs r2, #1
-	bl ReadMail
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B476C: .4byte gPartyMenu
-_081B4770: .4byte gPlayerParty
-_081B4774: .4byte gSaveBlock1Ptr
-_081B4778: .4byte 0x00002BE0
-_081B477C: .4byte CB2_ReturnToPartyMenuFromReadingMail
-	thumb_func_end CB2_ReadHeldMail
+	.section .text.b6515_after_cb2_readheldmail, "ax", %progbits
 
 	thumb_func_start CB2_ReturnToPartyMenuFromReadingMail
 CB2_ReturnToPartyMenuFromReadingMail:
@@ -10241,39 +9981,7 @@ _081B549E:
 
 	.section .text.b6453_after_hm_surf_run_dp02scr, "ax", %progbits
 
-	thumb_func_start SetUpFieldMove_Surf
-SetUpFieldMove_Surf:
-	push {lr}
-	bl PartyHasMonWithSurf
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _081B54FC
-	bl IsPlayerFacingSurfableFishableWater
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _081B54FC
-	ldr r1, _081B54EC
-	ldr r0, _081B54F0
-	str r0, [r1]
-	ldr r1, _081B54F4
-	ldr r0, _081B54F8
-	str r0, [r1]
-	movs r0, #1
-	b _081B54FE
-	.align 2, 0
-_081B54EC: .4byte gFieldCallback2
-_081B54F0: .4byte FieldCallback_PrepareFadeInFromMenu
-_081B54F4: .4byte gPostMenuFieldCallback
-_081B54F8: .4byte hm_surf_run_dp02scr
-_081B54FC:
-	movs r0, #0
-_081B54FE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end SetUpFieldMove_Surf
+	.section .text.b6515_after_setupfieldmove_surf, "ax", %progbits
 
 	thumb_func_start DisplayCantUseSurfMessage
 DisplayCantUseSurfMessage:
@@ -11447,44 +11155,7 @@ _081B5F16:
 _081B5F1C: .4byte gPyramidBagMenuState
 	thumb_func_end CB2_ReturnToBagMenu
 
-	thumb_func_start Task_SetSacredAshCB
-Task_SetSacredAshCB:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r3, r0, #0x18
-	ldr r0, _081B5F58
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _081B5F52
-	ldr r0, _081B5F5C
-	ldrb r1, [r0, #8]
-	movs r0, #0xf
-	ands r0, r1
-	cmp r0, #1
-	bne _081B5F46
-	ldr r0, _081B5F60
-	ldr r1, [r0]
-	ldr r0, _081B5F64
-	str r0, [r1, #4]
-_081B5F46:
-	ldr r0, _081B5F68
-	ldr r1, _081B5F6C
-	ldr r2, [r0]
-	adds r0, r3, #0
-	bl _call_via_r2
-_081B5F52:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B5F58: .4byte gPaletteFade
-_081B5F5C: .4byte gPartyMenu
-_081B5F60: .4byte sPartyMenuInternal
-_081B5F64: .4byte CB2_SetUpExitToBattleScreen
-_081B5F68: .4byte sSaveAndFrontendWork25
-_081B5F6C: .4byte Task_ClosePartyMenuAfterText
-	thumb_func_end Task_SetSacredAshCB
+	.section .text.b6515_after_task_setsacredashcb, "ax", %progbits
 
 	.section .text.b6512_after_ishprecoveryitem, "ax", %progbits
 
@@ -15653,44 +15324,7 @@ _081B8552:
 _081B8558: .4byte gSpecialVar_0x8004
 	thumb_func_end GetBattleEntryLevelCap
 
-	thumb_func_start GetFacilityCancelString
-GetFacilityCancelString:
-	push {lr}
-	ldr r0, _081B8578
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	movs r2, #0xf8
-	lsls r2, r2, #0x18
-	adds r0, r0, r2
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bhi _081B8580
-	ldr r0, _081B857C
-	b _081B859A
-	.align 2, 0
-_081B8578: .4byte 0x000040CF
-_081B857C: .4byte gText_CancelBattle
-_081B8580:
-	cmp r1, #1
-	bne _081B8598
-	ldr r0, _081B8590
-	ldrh r0, [r0]
-	cmp r0, #2
-	bne _081B8598
-	ldr r0, _081B8594
-	b _081B859A
-	.align 2, 0
-_081B8590: .4byte gSpecialVar_0x8005
-_081B8594: .4byte gText_ReturnToWaitingRoom
-_081B8598:
-	ldr r0, _081B85A0
-_081B859A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081B85A0: .4byte gText_CancelChallenge
-	thumb_func_end GetFacilityCancelString
+	.section .text.b6515_after_getfacilitycancelstring, "ax", %progbits
 
 	.section .text.b6411_after_choosemonfortradingboard, "ax", %progbits
 
@@ -16930,36 +16564,7 @@ _081B9108: .4byte Task_HandleChooseMonInput
 _081B910C: .4byte CB2_ChooseContestMon
 	thumb_func_end Task_ChooseContestMon
 
-	thumb_func_start CB2_ChooseContestMon
-CB2_ChooseContestMon:
-	push {lr}
-	bl GetCursorSelectionMonId
-	ldr r2, _081B913C
-	strb r0, [r2]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #5
-	bls _081B9126
-	movs r0, #0xff
-	strb r0, [r2]
-_081B9126:
-	ldr r1, _081B9140
-	ldrb r0, [r2]
-	strh r0, [r1]
-	ldr r1, _081B9144
-	ldr r0, _081B9148
-	str r0, [r1]
-	ldr r0, _081B914C
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B913C: .4byte gContestMonPartyIndex
-_081B9140: .4byte gSpecialVar_0x8004
-_081B9144: .4byte gFieldCallback2
-_081B9148: .4byte hm_add_c3_without_phase_2
-_081B914C: .4byte CB2_ReturnToField
-	thumb_func_end CB2_ChooseContestMon
+	.section .text.b6515_after_cb2_choosecontestmon, "ax", %progbits
 
 	thumb_func_start PartyMenuChooseContestMon
 PartyMenuChooseContestMon:

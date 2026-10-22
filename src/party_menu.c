@@ -1,3 +1,113 @@
+#if defined(B6515_PARTY_MENU_POKEMON_AILMENTS_GET_PRIMARY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+u8 pokemon_ailments_get_primary(u32 status){if(status&0x88)return 1;if(status&0x40)return 2;if(status&7)return 3;if(status&0x20)return 4;if(status&0x10)return 5;return 0;}
+
+#elif defined(B6515_PARTY_MENU_BLITBITMAPTOPARTYWINDOW_DEFAULT1)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern const u8 gPartyMenuSlotTilemapMain[],gPartyMenuSlotTilemapMainNoHP[];extern void BlitBitmapToPartyWindow(u8,const u8*,u8,u8,u8,u8,u8);
+void BlitBitmapToPartyWindow_Default1(u8 window,u8 y,u8 x,u8 w,u8 h,u8 noHp){if(w==0&&h==0){w=10;h=7;}if(noHp==0)BlitBitmapToPartyWindow(window,gPartyMenuSlotTilemapMain,10,y,x,w,h);else BlitBitmapToPartyWindow(window,gPartyMenuSlotTilemapMainNoHP,10,y,x,w,h);}
+
+#elif defined(B6515_PARTY_MENU_BLITBITMAPTOPARTYWINDOW_DEFAULT2)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern const u8 gPartyMenuSlotTilemapWide[],gPartyMenuSlotTilemapWideNoHP[];extern void BlitBitmapToPartyWindow(u8,const u8*,u8,u8,u8,u8,u8);
+void BlitBitmapToPartyWindow_Default2(u8 window,u8 y,u8 x,u8 w,u8 h,u8 noHp){if(w==0&&h==0){w=18;h=3;}if(noHp==0)BlitBitmapToPartyWindow(window,gPartyMenuSlotTilemapWide,18,y,x,w,h);else BlitBitmapToPartyWindow(window,gPartyMenuSlotTilemapWideNoHP,18,y,x,w,h);}
+
+#elif defined(B6515_PARTY_MENU_SLIDEPARTYMENUBOXSPRITESONESTEP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sTaskWork1[],gPartyMenu[],*sPartyMenuBoxes;extern void MovePartyMenuBoxSprites(void*,s16);
+void SlidePartyMenuBoxSpritesOneStep(u8 id){u8 *data=sTaskWork1+id*40;if(*(s16*)(data+20)!=0)MovePartyMenuBoxSprites(sPartyMenuBoxes+(s8)gPartyMenu[9]*16,*(s16*)(data+20));if(*(s16*)(data+22)!=0)MovePartyMenuBoxSprites(sPartyMenuBoxes+(s8)gPartyMenu[10]*16,*(s16*)(data+22));}
+
+#elif defined(B6515_PARTY_MENU_CB2_WRITEMAILTOGIVEMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPartyMenu[],gPlayerParty[],*gSaveBlock1Ptr;extern u32 GetMonData(void*,s32);extern void DoEasyChatScreen(u8,void*,void (*)(void),u8);extern void CB2_ReturnToPartyMenuFromWritingMail(void);
+void CB2_WriteMailToGiveMon(void){u8 id=(u8)GetMonData(gPlayerParty+(s8)gPartyMenu[9]*100,64);DoEasyChatScreen(4,gSaveBlock1Ptr+0x2be0+id*36,CB2_ReturnToPartyMenuFromWritingMail,3);}
+
+#elif defined(B6515_PARTY_MENU_CB2_READHELDMAIL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPartyMenu[],gPlayerParty[],*gSaveBlock1Ptr;extern u32 GetMonData(void*,s32);extern void ReadMail(void*,void (*)(void),u8);extern void CB2_ReturnToPartyMenuFromReadingMail(void);
+void CB2_ReadHeldMail(void){u32 id=GetMonData(gPlayerParty+(s8)gPartyMenu[9]*100,64);ReadMail(gSaveBlock1Ptr+0x2be0+id*36,CB2_ReturnToPartyMenuFromReadingMail,1);}
+
+#elif defined(B6515_PARTY_MENU_SETUPFIELDMOVE_SURF)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void (*gFieldCallback2)(void),(*gPostMenuFieldCallback)(void);extern u8 PartyHasMonWithSurf(void),IsPlayerFacingSurfableFishableWater(void);extern void FieldCallback_PrepareFadeInFromMenu(void),hm_surf_run_dp02scr(void);
+u8 SetUpFieldMove_Surf(void){if(PartyHasMonWithSurf()==1&&IsPlayerFacingSurfableFishableWater()==1){gFieldCallback2=FieldCallback_PrepareFadeInFromMenu;gPostMenuFieldCallback=hm_surf_run_dp02scr;return 1;}return 0;}
+
+#elif defined(B6515_PARTY_MENU_TASK_SETSACREDASHCB)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPaletteFade[],gPartyMenu[],*sPartyMenuInternal;extern BFn sSaveAndFrontendWork25;extern void CB2_SetUpExitToBattleScreen(void),Task_ClosePartyMenuAfterText(u8);
+void Task_SetSacredAshCB(u8 task){if(gPaletteFade[7]&128)return;if((gPartyMenu[8]&15)==1)*(BFn*)(sPartyMenuInternal+4)=CB2_SetUpExitToBattleScreen;((void(*)(u8,void(*)(u8)))sSaveAndFrontendWork25)(task,Task_ClosePartyMenuAfterText);}
+
+#elif defined(B6515_PARTY_MENU_GETFACILITYCANCELSTRING)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern const u8 gText_CancelBattle[],gText_ReturnToWaitingRoom[],gText_CancelChallenge[];extern u16 gSpecialVar_0x8005;extern u16 VarGet(u16);
+const u8 *GetFacilityCancelString(void){u8 kind=(u8)VarGet(0x40cf);if((u8)(kind-8)<=1)return gText_CancelBattle;if(kind==1&&gSpecialVar_0x8005==2)return gText_ReturnToWaitingRoom;return gText_CancelChallenge;}
+
+#elif defined(B6515_PARTY_MENU_CB2_CHOOSECONTESTMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gContestMonPartyIndex;extern u16 gSpecialVar_0x8004;extern void (*gFieldCallback2)(void);extern u8 GetCursorSelectionMonId(void);extern void SetMainCallback2(void (*)(void));extern void hm_add_c3_without_phase_2(void),CB2_ReturnToField(void);
+void CB2_ChooseContestMon(void){gContestMonPartyIndex=GetCursorSelectionMonId();if(gContestMonPartyIndex>5)gContestMonPartyIndex=0xff;gSpecialVar_0x8004=gContestMonPartyIndex;gFieldCallback2=hm_add_c3_without_phase_2;SetMainCallback2(CB2_ReturnToField);}
+
+#else
 #if defined(B6512_PARTY_MENU_ISHPRECOVERYITEM)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1038,3 +1148,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6510 proven ROM-exact pure-C slices */
 
 #endif /* Batch6512 proven ROM-exact pure-C slices */
+
+#endif /* Batch6515 proven ROM-exact pure-C slices */

@@ -264,6 +264,36 @@ add_agbcc_module(B6510_PARTY_MENU_ISSELECTEDMONEGG party_menu_b6510_isselectedmo
 add_agbcc_module(B6512_PARTY_MENU_ISHPRECOVERYITEM party_menu_b6512_ishprecoveryitem NO_APPEND
     SOURCE party_menu DEFINES B6512_PARTY_MENU_ISHPRECOVERYITEM
     SYMBOL_SIZES "IsHPRecoveryItem=64")
+add_agbcc_module(B6515_PARTY_MENU_POKEMON_AILMENTS_GET_PRIMARY party_menu_b6515_pokemon_ailments_get_primary NO_APPEND
+    SOURCE party_menu DEFINES B6515_PARTY_MENU_POKEMON_AILMENTS_GET_PRIMARY
+    SYMBOL_SIZES "pokemon_ailments_get_primary=72")
+add_agbcc_module(B6515_PARTY_MENU_BLITBITMAPTOPARTYWINDOW_DEFAULT1 party_menu_b6515_blitbitmaptopartywindow_default1 NO_APPEND
+    SOURCE party_menu DEFINES B6515_PARTY_MENU_BLITBITMAPTOPARTYWINDOW_DEFAULT1
+    SYMBOL_SIZES "BlitBitmapToPartyWindow_Default1=100")
+add_agbcc_module(B6515_PARTY_MENU_BLITBITMAPTOPARTYWINDOW_DEFAULT2 party_menu_b6515_blitbitmaptopartywindow_default2 NO_APPEND
+    SOURCE party_menu DEFINES B6515_PARTY_MENU_BLITBITMAPTOPARTYWINDOW_DEFAULT2
+    SYMBOL_SIZES "BlitBitmapToPartyWindow_Default2=100")
+add_agbcc_module(B6515_PARTY_MENU_SLIDEPARTYMENUBOXSPRITESONESTEP party_menu_b6515_slidepartymenuboxspritesonestep NO_APPEND
+    SOURCE party_menu DEFINES B6515_PARTY_MENU_SLIDEPARTYMENUBOXSPRITESONESTEP
+    SYMBOL_SIZES "SlidePartyMenuBoxSpritesOneStep=96")
+add_agbcc_module(B6515_PARTY_MENU_CB2_WRITEMAILTOGIVEMON party_menu_b6515_cb2_writemailtogivemon NO_APPEND
+    SOURCE party_menu DEFINES B6515_PARTY_MENU_CB2_WRITEMAILTOGIVEMON
+    SYMBOL_SIZES "CB2_WriteMailToGiveMon=76")
+add_agbcc_module(B6515_PARTY_MENU_CB2_READHELDMAIL party_menu_b6515_cb2_readheldmail NO_APPEND
+    SOURCE party_menu DEFINES B6515_PARTY_MENU_CB2_READHELDMAIL
+    SYMBOL_SIZES "CB2_ReadHeldMail=72")
+add_agbcc_module(B6515_PARTY_MENU_SETUPFIELDMOVE_SURF party_menu_b6515_setupfieldmove_surf NO_APPEND
+    SOURCE party_menu DEFINES B6515_PARTY_MENU_SETUPFIELDMOVE_SURF
+    SYMBOL_SIZES "SetUpFieldMove_Surf=68")
+add_agbcc_module(B6515_PARTY_MENU_TASK_SETSACREDASHCB party_menu_b6515_task_setsacredashcb NO_APPEND
+    SOURCE party_menu DEFINES B6515_PARTY_MENU_TASK_SETSACREDASHCB
+    SYMBOL_SIZES "Task_SetSacredAshCB=80")
+add_agbcc_module(B6515_PARTY_MENU_GETFACILITYCANCELSTRING party_menu_b6515_getfacilitycancelstring NO_APPEND
+    SOURCE party_menu DEFINES B6515_PARTY_MENU_GETFACILITYCANCELSTRING
+    SYMBOL_SIZES "GetFacilityCancelString=72")
+add_agbcc_module(B6515_PARTY_MENU_CB2_CHOOSECONTESTMON party_menu_b6515_cb2_choosecontestmon NO_APPEND
+    SOURCE party_menu DEFINES B6515_PARTY_MENU_CB2_CHOOSECONTESTMON
+    SYMBOL_SIZES "CB2_ChooseContestMon=64")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -295,6 +325,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6507_after_task_waitforlinkandreturntochoosemon)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_pokemon_item_not_removed)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6515_pokemon_ailments_get_primary.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_pokemon_ailments_get_primary)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6480_ismonallowedindodrioberrypicking.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6480_after_ismonallowedindodrioberrypicking)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6507_cancelparticipationprompt.o\"(.text)\n"
@@ -305,6 +337,10 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_gettutormove)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymenupalettefrombuffer)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6515_blitbitmaptopartywindow_default1.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_blitbitmaptopartywindow_default1)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6515_blitbitmaptopartywindow_default2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_blitbitmaptopartywindow_default2)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_drawemptyslot.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_drawemptyslot)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6485_displaypartypokemonbardetail.o\"(.text)\n"
@@ -321,16 +357,22 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6482_after_task_trycreateselectionwindow)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_give.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_give)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6515_slidepartymenuboxspritesonestep.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_slidepartymenuboxspritesonestep)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_summary.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_summary)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6500_task_switchitemsyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_switchitemsyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6485_task_writemailtogivemonaftertext.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6485_after_task_writemailtogivemonaftertext)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6515_cb2_writemailtogivemon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_cb2_writemailtogivemon)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6500_task_tosshelditemyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_tosshelditemyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_read.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_read)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6515_cb2_readheldmail.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_cb2_readheldmail)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6500_task_sendmailtopcyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_sendmailtopcyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6500_task_losemailmessageyesno.o\"(.text)\n"
@@ -349,6 +391,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6414_after_brm_get_selected_species)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6453_hm_surf_run_dp02scr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6453_after_hm_surf_run_dp02scr)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6515_setupfieldmove_surf.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_setupfieldmove_surf)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_setupfieldmove_fly.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_setupfieldmove_fly)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6465_cb2_returntopartymenufromflymap.o\"(.text)\n"
@@ -371,6 +415,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_party_menu_get_status_condition_and_update_object)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_loadpartymenuailmentgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_loadpartymenuailmentgfx)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6515_task_setsacredashcb.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_task_setsacredashcb)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6512_ishprecoveryitem.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6512_after_ishprecoveryitem)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6510_usinghpevitemonshedinja.o\"(.text)\n"
@@ -415,6 +461,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_getpartyslotentrystatus)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_haspartyslotalreadybeenselected)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6515_getfacilitycancelstring.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_getfacilitycancelstring)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_choosemonfortradingboard)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6465_choosemonformovetutor.o\"(.text)\n"
@@ -441,6 +489,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_buffermonselection)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_hm_add_c3_without_phase_2)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6515_cb2_choosecontestmon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_cb2_choosecontestmon)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6510_dobattlepyramidmonshavehelditem.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_dobattlepyramidmonshavehelditem)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6510_movedeleterchoosemovetoforget.o\"(.text)\n"
@@ -546,6 +596,16 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6510_getnummovesselectedmonhas.o"
         "${C_BUILD_DIR}/party_menu_b6510_isselectedmonegg.o"
         "${C_BUILD_DIR}/party_menu_b6512_ishprecoveryitem.o"
+        "${C_BUILD_DIR}/party_menu_b6515_pokemon_ailments_get_primary.o"
+        "${C_BUILD_DIR}/party_menu_b6515_blitbitmaptopartywindow_default1.o"
+        "${C_BUILD_DIR}/party_menu_b6515_blitbitmaptopartywindow_default2.o"
+        "${C_BUILD_DIR}/party_menu_b6515_slidepartymenuboxspritesonestep.o"
+        "${C_BUILD_DIR}/party_menu_b6515_cb2_writemailtogivemon.o"
+        "${C_BUILD_DIR}/party_menu_b6515_cb2_readheldmail.o"
+        "${C_BUILD_DIR}/party_menu_b6515_setupfieldmove_surf.o"
+        "${C_BUILD_DIR}/party_menu_b6515_task_setsacredashcb.o"
+        "${C_BUILD_DIR}/party_menu_b6515_getfacilitycancelstring.o"
+        "${C_BUILD_DIR}/party_menu_b6515_cb2_choosecontestmon.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -638,4 +698,14 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6510_getnummovesselectedmonhas.o"
         "${C_BUILD_DIR}/party_menu_b6510_isselectedmonegg.o"
         "${C_BUILD_DIR}/party_menu_b6512_ishprecoveryitem.o"
+        "${C_BUILD_DIR}/party_menu_b6515_pokemon_ailments_get_primary.o"
+        "${C_BUILD_DIR}/party_menu_b6515_blitbitmaptopartywindow_default1.o"
+        "${C_BUILD_DIR}/party_menu_b6515_blitbitmaptopartywindow_default2.o"
+        "${C_BUILD_DIR}/party_menu_b6515_slidepartymenuboxspritesonestep.o"
+        "${C_BUILD_DIR}/party_menu_b6515_cb2_writemailtogivemon.o"
+        "${C_BUILD_DIR}/party_menu_b6515_cb2_readheldmail.o"
+        "${C_BUILD_DIR}/party_menu_b6515_setupfieldmove_surf.o"
+        "${C_BUILD_DIR}/party_menu_b6515_task_setsacredashcb.o"
+        "${C_BUILD_DIR}/party_menu_b6515_getfacilitycancelstring.o"
+        "${C_BUILD_DIR}/party_menu_b6515_cb2_choosecontestmon.o"
     VERBATIM)
