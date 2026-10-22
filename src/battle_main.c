@@ -1,3 +1,36 @@
+#if defined(B6426_BATTLE_MAIN_SPRITECB_VSLETTERINIT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern void StartSpriteAffineAnim(void *, u8);
+extern void SpriteCB_VsLetter(void *);
+extern void PlaySE(u16);
+void SpriteCB_VsLetterInit(void *sprite){
+    StartSpriteAffineAnim(sprite,1);
+    *(void (**)(void *))((u8 *)sprite+0x1c)=SpriteCB_VsLetter;
+    PlaySE(0x68);
+}
+#elif defined(B6426_BATTLE_MAIN_SPRITECB_TRAINERTHROWOBJECT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern void StartSpriteAnim(void *, u8);
+extern void SpriteCB_TrainerThrowObject_Main(void *);
+void SpriteCB_TrainerThrowObject(void *sprite){
+    StartSpriteAnim(sprite,1);
+    *(void (**)(void *))((u8 *)sprite+0x1c)=SpriteCB_TrainerThrowObject_Main;
+}
+#else
 #if defined(B6421_BATTLE_MAIN_HBLANKCB_BATTLE)
 typedef unsigned char B6421_u8;
 typedef unsigned short B6421_u16;
@@ -148,3 +181,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* B6417 ROM-exact matching-C slices */
 
 #endif /* B6421 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

@@ -1,3 +1,30 @@
+#if defined(B6426_SECRET_BASE_ENTERNEWLYCREATEDSECRETBASE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 CreateTask(B6424_Fn,u8);
+extern void Task_EnterNewlyCreatedSecretBase(void);
+extern void FadeScreen(u8,u8);
+void EnterNewlyCreatedSecretBase(void){CreateTask(Task_EnterNewlyCreatedSecretBase,0);FadeScreen(1,0);}
+#elif defined(B6426_SECRET_BASE_DELETEREGISTRY_YES_SHOWDELETEDMESSAGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 gText_RegisteredDataDeleted[];
+extern void DeleteRegistry_Yes_Callback(void);
+extern void DisplayItemMessageOnField(u8,const u8 *,B6424_Fn);
+void DeleteRegistry_Yes_ShowDeletedMessage(u8 x){DisplayItemMessageOnField(x,gText_RegisteredDataDeleted,DeleteRegistry_Yes_Callback);}
+#else
 #if defined(B6421_SECRET_BASE_PREPSECRETBASEBATTLEFLAGS)
 typedef unsigned char B6421_u8;
 typedef unsigned short B6421_u16;
@@ -74,3 +101,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* B6417 ROM-exact matching-C slices */
 
 #endif /* B6421 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

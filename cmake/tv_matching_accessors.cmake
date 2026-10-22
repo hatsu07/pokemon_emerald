@@ -36,6 +36,9 @@ add_agbcc_module(B6411_TV_TV_BERNOULLITRIAL tv_b6411_tv_bernoullitrial NO_APPEND
 add_agbcc_module(B6417_TV_INITTRYMIXPOKENEWSSHOW tv_b6417_inittrymixpokenewsshow NO_APPEND
     SOURCE tv DEFINES B6417_TV_INITTRYMIXPOKENEWSSHOW
     SYMBOL_SIZES "InitTryMixPokeNewsShow=44")
+add_agbcc_module(B6426_TV_ISLEADMONNICKNAMEDORNOTENGLISH tv_b6426_isleadmonnicknamedornotenglish NO_APPEND
+    SOURCE tv DEFINES B6426_TV_ISLEADMONNICKNAMEDORNOTENGLISH
+    SYMBOL_SIZES "IsLeadMonNicknamedOrNotEnglish=24")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -53,6 +56,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_getfirstemptypokenewsslot)\n"
     "    \"${C_BUILD_DIR}/tv_b6366_interviewbefore_dummy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6366_after_interviewbefore_dummy)\n"
+    "    \"${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6426_after_isleadmonnicknamedornotenglish)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_findemptytvslotwithinfirstfiveshowsofarray.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_findemptytvslotwithinfirstfiveshowsofarray)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_tv_bernoullitrial.o\"(.text)\n"
@@ -87,6 +92,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6411_findemptytvslotwithinfirstfiveshowsofarray.o"
         "${C_BUILD_DIR}/tv_b6411_tv_bernoullitrial.o"
         "${C_BUILD_DIR}/tv_b6417_inittrymixpokenewsshow.o"
+        "${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -102,4 +108,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6411_findemptytvslotwithinfirstfiveshowsofarray.o"
         "${C_BUILD_DIR}/tv_b6411_tv_bernoullitrial.o"
         "${C_BUILD_DIR}/tv_b6417_inittrymixpokenewsshow.o"
+        "${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o"
     VERBATIM)

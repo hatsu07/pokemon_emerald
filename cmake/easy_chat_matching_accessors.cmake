@@ -83,11 +83,22 @@ add_agbcc_module(B6417_EASY_CHAT_CREATEEASYCHATYESNOMENU easy_chat_b6417_createe
 add_agbcc_module(B6417_EASY_CHAT_RESETLOWERWINDOWSCROLL easy_chat_b6417_resetlowerwindowscroll NO_APPEND
     SOURCE easy_chat DEFINES B6417_EASY_CHAT_RESETLOWERWINDOWSCROLL
     SYMBOL_SIZES "ResetLowerWindowScroll=40")
+add_agbcc_module(B6426_EASY_CHAT_ISFUNCIDFORQUIZLADYSCREEN easy_chat_b6426_isfuncidforquizladyscreen NO_APPEND
+    SOURCE easy_chat DEFINES B6426_EASY_CHAT_ISFUNCIDFORQUIZLADYSCREEN
+    SYMBOL_SIZES "IsFuncIdForQuizLadyScreen=24")
+add_agbcc_module(B6426_EASY_CHAT_CLEARWORDSELECTWINDOW easy_chat_b6426_clearwordselectwindow NO_APPEND
+    SOURCE easy_chat DEFINES B6426_EASY_CHAT_CLEARWORDSELECTWINDOW
+    SYMBOL_SIZES "ClearWordSelectWindow=24")
+add_agbcc_module(B6426_EASY_CHAT_SETMODEWINDOWTOTRANSITION easy_chat_b6426_setmodewindowtotransition NO_APPEND
+    SOURCE easy_chat DEFINES B6426_EASY_CHAT_SETMODEWINDOWTOTRANSITION
+    SYMBOL_SIZES "SetModeWindowToTransition=28")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6426_isfuncidforquizladyscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6426_after_isfuncidforquizladyscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6411_doquizanswereasychatscreen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6411_after_doquizanswereasychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6411_doquizquestioneasychatscreen.o\"(.text)\n"
@@ -134,12 +145,16 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_didplayerinputquestionnairephrase2)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_createeasychatyesnomenu)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6426_clearwordselectwindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6426_after_clearwordselectwindow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_resetlowerwindowscroll.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_resetlowerwindowscroll)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6406_destroyrectanglecursorsprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6406_after_destroyrectanglecursorsprites)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6406_after_hidemodewindow)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6426_setmodewindowtotransition.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6426_after_setmodewindowtotransition)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6386_ismodewindowanimactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6386_after_ismodewindowanimactive)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6389_hidescrollindicators.o\"(.text)\n"
@@ -182,6 +197,9 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6417_didplayerinputquestionnairephrase2.o"
         "${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o"
         "${C_BUILD_DIR}/easy_chat_b6417_resetlowerwindowscroll.o"
+        "${C_BUILD_DIR}/easy_chat_b6426_isfuncidforquizladyscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6426_clearwordselectwindow.o"
+        "${C_BUILD_DIR}/easy_chat_b6426_setmodewindowtotransition.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -213,4 +231,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6417_didplayerinputquestionnairephrase2.o"
         "${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o"
         "${C_BUILD_DIR}/easy_chat_b6417_resetlowerwindowscroll.o"
+        "${C_BUILD_DIR}/easy_chat_b6426_isfuncidforquizladyscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6426_clearwordselectwindow.o"
+        "${C_BUILD_DIR}/easy_chat_b6426_setmodewindowtotransition.o"
     VERBATIM)

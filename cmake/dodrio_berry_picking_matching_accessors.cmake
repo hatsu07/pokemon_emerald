@@ -33,6 +33,9 @@ add_agbcc_module(B6417_DODRIO_BERRY_PICKING_SETDODRIOANIM dodrio_berry_picking_b
 add_agbcc_module(B6417_DODRIO_BERRY_PICKING_SETBERRYANIM dodrio_berry_picking_b6417_setberryanim NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6417_DODRIO_BERRY_PICKING_SETBERRYANIM
     SYMBOL_SIZES "SetBerryAnim=44")
+add_agbcc_module(B6426_DODRIO_BERRY_PICKING_DEBUG_UPDATENUMPLAYERS dodrio_berry_picking_b6426_debug_updatenumplayers NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6426_DODRIO_BERRY_PICKING_DEBUG_UPDATENUMPLAYERS
+    SYMBOL_SIZES "Debug_UpdateNumPlayers=24")
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -44,6 +47,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getnumplayers)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6373_getplayeridbypos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6373_after_getplayeridbypos)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6426_debug_updatenumplayers.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6426_after_debug_updatenumplayers)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6403_sendpacket_readytoend.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6403_after_sendpacket_readytoend)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6406_setalldodrioinvisibility.o\"(.text)\n"
@@ -84,6 +89,7 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6414_setalldodriodisabled.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6417_setdodrioanim.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6417_setberryanim.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6426_debug_updatenumplayers.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -99,4 +105,5 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6414_setalldodriodisabled.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6417_setdodrioanim.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6417_setberryanim.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6426_debug_updatenumplayers.o"
     VERBATIM)

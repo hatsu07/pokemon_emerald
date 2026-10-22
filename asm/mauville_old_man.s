@@ -144,20 +144,7 @@ _081206E0:
 
 	.section .text.mauville_old_man_after_getcurrentmauvilleoldman, "ax", %progbits
 
-	thumb_func_start ScrSpecial_GetCurrentMauvilleMan
-ScrSpecial_GetCurrentMauvilleMan:
-	push {r4, lr}
-	ldr r4, _08120710
-	bl GetCurrentMauvilleOldMan
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08120710: .4byte gSpecialVar_Result
-	thumb_func_end ScrSpecial_GetCurrentMauvilleMan
+	.section .text.b6426_after_scrspecial_getcurrentmauvilleman, "ax", %progbits
 
 	.section .text.b6386_after_scrspecial_hasbardsongbeenchanged, "ax", %progbits
 
@@ -281,18 +268,7 @@ _08120818: .4byte 0x00002E2A
 _0812081C: .4byte gStringVar4
 	thumb_func_end PrepareSongText
 
-	thumb_func_start ScrSpecial_PlayBardSong
-ScrSpecial_PlayBardSong:
-	push {lr}
-	ldr r0, _08120834
-	ldrb r0, [r0]
-	bl StartBardSong
-	bl ScriptContext1_Stop
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08120834: .4byte gSpecialVar_0x8004
-	thumb_func_end ScrSpecial_PlayBardSong
+	.section .text.b6426_after_scrspecial_playbardsong, "ax", %progbits
 
 	thumb_func_start ScrSpecial_GetHipsterSpokenFlag
 ScrSpecial_GetHipsterSpokenFlag:

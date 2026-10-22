@@ -1,3 +1,29 @@
+#if defined(B6426_ITEM_MENU_BAGMENU_PRINTTHEREISNOPOKEMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 gText_NoPokemon[];
+extern void HandleErrorMessage(void);
+extern void DisplayItemMessage(u8,u8,const u8 *,B6424_Fn);
+void BagMenu_PrintThereIsNoPokemon(u8 arg){DisplayItemMessage(arg,1,gText_NoPokemon,HandleErrorMessage);}
+#elif defined(B6426_ITEM_MENU_ASKSELLITEMS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 sYesNoSellItemFunctions[];
+extern void BagMenu_YesNo(u8,u8,const void *);
+void AskSellItems(u8 arg){BagMenu_YesNo(arg,6,sYesNoSellItemFunctions);}
+#else
 #if defined(B6417_ITEM_MENU_APPRENTICEOPENBAGMENU)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -74,3 +100,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* B6406 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

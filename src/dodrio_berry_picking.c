@@ -1,3 +1,16 @@
+#if defined(B6426_DODRIO_BERRY_PICKING_DEBUG_UPDATENUMPLAYERS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 *sDodrioGame;
+extern u8 GetLinkPlayerCount(void);
+void Debug_UpdateNumPlayers(void){sDodrioGame[0x24]=GetLinkPlayerCount();}
+#else
 #if defined(B6417_DODRIO_BERRY_PICKING_SETDODRIOANIM) || defined(B6417_DODRIO_BERRY_PICKING_SETBERRYANIM)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -111,3 +124,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* B6414 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

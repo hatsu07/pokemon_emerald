@@ -1,3 +1,53 @@
+#if defined(B6426_POKEMON_JUMP_TRYUPDATEEXCELLENTSRECORD)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 *sPokemonJump;
+void TryUpdateExcellentsRecord(u16 value){
+    u16 *record=(u16 *)(sPokemonJump+14);
+    if(value>*record)*record=value;
+}
+#elif defined(B6426_POKEMON_JUMP_ISSPECIESALLOWEDINPOKEMONJUMP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern s16 GetPokemonJumpSpeciesIdx(u16);
+u8 IsSpeciesAllowedInPokemonJump(u16 species){return GetPokemonJumpSpeciesIdx(species)>=0;}
+#elif defined(B6426_POKEMON_JUMP_STARTMONHITSHAKE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern void *sPokemonJumpGfx;
+extern void Gfx_StartMonHitShake(void *,u8);
+void StartMonHitShake(u8 n){Gfx_StartMonHitShake(sPokemonJumpGfx,n);}
+#elif defined(B6426_POKEMON_JUMP_STARTMONHITFLASH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern void *sPokemonJumpGfx;
+extern void Gfx_StartMonHitFlash(void *,u8);
+void StartMonHitFlash(u8 n){Gfx_StartMonHitFlash(sPokemonJumpGfx,n);}
+#else
 #if defined(B6417_POKEMON_JUMP_SENDPACKET_MEMBERSTATE)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -167,3 +217,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* B6414 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

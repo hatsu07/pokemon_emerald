@@ -7186,19 +7186,7 @@ _080F03DE:
 	bx r1
 	thumb_func_end IsPartyMonNicknamed
 
-	thumb_func_start IsLeadMonNicknamedOrNotEnglish
-IsLeadMonNicknamedOrNotEnglish:
-	push {lr}
-	bl GetLeadMonIndex
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl IsPartyMonNicknamed
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsLeadMonNicknamedOrNotEnglish
+	.section .text.b6426_after_isleadmonnicknamedornotenglish, "ax", %progbits
 
 	thumb_func_start DeleteTVShowInArrayByIdx
 DeleteTVShowInArrayByIdx:

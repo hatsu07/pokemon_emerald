@@ -3812,18 +3812,7 @@ _081B1B0E:
 	.align 2, 0
 	thumb_func_end TryTakeMonItem
 
-	thumb_func_start pokemon_item_not_removed
-pokemon_item_not_removed:
-	push {lr}
-	ldr r0, _081B1B28
-	ldr r1, _081B1B2C
-	bl StringExpandPlaceholders
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B1B28: .4byte gStringVar4
-_081B1B2C: .4byte gText_BagFullCouldNotRemoveItem
-	thumb_func_end pokemon_item_not_removed
+	.section .text.b6426_after_pokemon_item_not_removed, "ax", %progbits
 
 	thumb_func_start Task_PartyMenuModifyHP
 Task_PartyMenuModifyHP:
@@ -10772,19 +10761,7 @@ _081B53D0: .4byte gFieldCallback2
 _081B53D4: .4byte gPostMenuFieldCallback
 	thumb_func_end Task_HandleFieldMoveExitAreaYesNoInput
 
-	thumb_func_start FieldCallback_PrepareFadeInFromMenu
-FieldCallback_PrepareFadeInFromMenu:
-	push {lr}
-	bl pal_fill_black
-	ldr r0, _081B53EC
-	movs r1, #8
-	bl CreateTask
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081B53EC: .4byte task_launch_hm_phase_2
-	thumb_func_end FieldCallback_PrepareFadeInFromMenu
+	.section .text.b6426_after_fieldcallback_preparefadeinfrommenu, "ax", %progbits
 
 	thumb_func_start task_launch_hm_phase_2
 task_launch_hm_phase_2:

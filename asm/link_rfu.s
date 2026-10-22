@@ -7452,22 +7452,7 @@ _0800F32C: .4byte sLinkWork35
 _0800F330: .4byte sBerryBlenderKeySendAttempts
 	thumb_func_end Rfu_BerryBlenderSendHeldKeys
 
-	thumb_func_start Rfu_SetBerryBlenderLinkCallback
-Rfu_SetBerryBlenderLinkCallback:
-	push {lr}
-	ldr r1, _0800F348
-	ldr r0, [r1]
-	cmp r0, #0
-	bne _0800F342
-	ldr r0, _0800F34C
-	str r0, [r1]
-_0800F342:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800F348: .4byte sRfuLinkWork8
-_0800F34C: .4byte Rfu_BerryBlenderSendHeldKeys
-	thumb_func_end Rfu_SetBerryBlenderLinkCallback
+	.section .text.b6426_after_rfu_setberryblenderlinkcallback, "ax", %progbits
 
 	thumb_func_start RfuHandleReceiveCommand
 RfuHandleReceiveCommand:

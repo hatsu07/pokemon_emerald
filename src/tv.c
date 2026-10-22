@@ -1,3 +1,16 @@
+#if defined(B6426_TV_ISLEADMONNICKNAMEDORNOTENGLISH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 GetLeadMonIndex(void);
+extern u8 IsPartyMonNicknamed(u8);
+u8 IsLeadMonNicknamedOrNotEnglish(void){return IsPartyMonNicknamed(GetLeadMonIndex());}
+#else
 #if defined(B6417_TV_INITTRYMIXPOKENEWSSHOW)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -121,3 +134,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* B6411 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

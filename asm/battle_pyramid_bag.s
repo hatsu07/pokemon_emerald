@@ -3646,21 +3646,7 @@ PrintOnWindow_Font1:
 _081C64A8: .4byte sBattlePyramidBagTextColors
 	thumb_func_end PrintOnWindow_Font1
 
-	thumb_func_start DrawTossNumberWindow
-DrawTossNumberWindow:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0
-	movs r2, #1
-	movs r3, #0xe
-	bl DrawStdFrameWithCustomTileAndPalette
-	movs r0, #1
-	bl ScheduleBgCopyTilemapToVram
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DrawTossNumberWindow
+	.section .text.b6426_after_drawtossnumberwindow, "ax", %progbits
 
 
 	.section .text.battle_pyramid_bag_after_getmenuactionwindowid, "ax", %progbits
@@ -4014,21 +4000,7 @@ FreeItemIconSpriteByAltId:
 	bx r0
 	thumb_func_end FreeItemIconSpriteByAltId
 
-	thumb_func_start CreateSwapLine
-CreateSwapLine:
-	push {lr}
-	ldr r0, _081C67E0
-	ldr r0, [r0]
-	ldr r1, _081C67E4
-	adds r0, r0, r1
-	movs r1, #8
-	bl CreateSwapLineSprites
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C67E0: .4byte gPyramidBagMenu
-_081C67E4: .4byte 0x807
-	thumb_func_end CreateSwapLine
+	.section .text.b6426_after_createswapline, "ax", %progbits
 
 	.section .text.b6406_after_setswaplineinvisibility, "ax", %progbits
 

@@ -4145,22 +4145,7 @@ _0803881E:
 _08038824: .4byte 0x2710
 	thumb_func_end SpriteCB_VsLetter
 
-	thumb_func_start SpriteCB_VsLetterInit
-SpriteCB_VsLetterInit:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r1, #1
-	bl StartSpriteAffineAnim
-	ldr r0, _08038844
-	str r0, [r4, #0x1c]
-	movs r0, #0x68
-	bl PlaySE
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08038844: .4byte SpriteCB_VsLetter
-	thumb_func_end SpriteCB_VsLetterInit
+	.section .text.b6426_after_spritecb_vsletterinit, "ax", %progbits
 
 	thumb_func_start BufferPartyVsScreenHealth_AtEnd
 BufferPartyVsScreenHealth_AtEnd:
@@ -6346,20 +6331,7 @@ _08039AA0:
 
 	.section .text.b6417_after_spritecb_trainerthrowobject_main, "ax", %progbits
 
-	thumb_func_start SpriteCB_TrainerThrowObject
-SpriteCB_TrainerThrowObject:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r1, #1
-	bl StartSpriteAnim
-	ldr r0, _08039ADC
-	str r0, [r4, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08039ADC: .4byte SpriteCB_TrainerThrowObject_Main
-	thumb_func_end SpriteCB_TrainerThrowObject
+	.section .text.b6426_after_spritecb_trainerthrowobject, "ax", %progbits
 
 	.section .text.b6400_after_animsetcentertocornervecx, "ax", %progbits
 

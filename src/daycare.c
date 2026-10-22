@@ -1,3 +1,16 @@
+#if defined(B6426_DAYCARE_TRIGGERPENDINGDAYCAREEGG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 *gSaveBlock1Ptr;
+extern void _TriggerPendingDaycareEgg(void *);
+void TriggerPendingDaycareEgg(void){_TriggerPendingDaycareEgg(gSaveBlock1Ptr+0x3030);}
+#else
 #if defined(B6417_DAYCARE_TAKEPOKEMONFROMDAYCARE)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -87,3 +100,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* B6403 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

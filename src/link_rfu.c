@@ -1,3 +1,18 @@
+#if defined(B6426_LINK_RFU_RFU_SETBERRYBLENDERLINKCALLBACK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern B6424_Fn sRfuLinkWork8;
+extern void Rfu_BerryBlenderSendHeldKeys(void);
+void Rfu_SetBerryBlenderLinkCallback(void){
+    if(sRfuLinkWork8==0)sRfuLinkWork8=Rfu_BerryBlenderSendHeldKeys;
+}
+#else
 #if defined(B6417_LINK_RFU_RFU_LMAN_ENDMANAGER)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -281,3 +296,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* B6414 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

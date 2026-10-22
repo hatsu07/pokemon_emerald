@@ -1,3 +1,15 @@
+#if defined(B6426_NAMING_SCREEN_MAINSTATE_HANDLEINPUT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 HandleKeyboardEvent(void);
+u8 MainState_HandleInput(void){return HandleKeyboardEvent();}
+#else
 #if defined(B6417_NAMING_SCREEN_DEBUG_NAMINGSCREENCAUGHTMON) || defined(B6417_NAMING_SCREEN_DEBUG_NAMINGSCREENNICKNAME)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -134,3 +146,5 @@ void DummyGenderIcon(void) { }
 #endif /* B6414 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

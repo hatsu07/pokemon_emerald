@@ -927,20 +927,7 @@ _TriggerPendingDaycareMaleEgg:
 	bx r0
 	thumb_func_end _TriggerPendingDaycareMaleEgg
 
-	thumb_func_start TriggerPendingDaycareEgg
-TriggerPendingDaycareEgg:
-	push {lr}
-	ldr r0, _0806FC4C
-	ldr r0, [r0]
-	ldr r1, _0806FC50
-	adds r0, r0, r1
-	bl _TriggerPendingDaycareEgg
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0806FC4C: .4byte gSaveBlock1Ptr
-_0806FC50: .4byte 0x3030
-	thumb_func_end TriggerPendingDaycareEgg
+	.section .text.b6426_after_triggerpendingdaycareegg, "ax", %progbits
 
 	thumb_func_start TriggerPendingDaycareMaleEgg
 TriggerPendingDaycareMaleEgg:

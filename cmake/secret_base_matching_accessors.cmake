@@ -15,6 +15,12 @@ add_agbcc_module(B6417_SECRET_BASE_CHECKPLAYERHASSECRETBASE secret_base_b6417_ch
 add_agbcc_module(B6421_SECRET_BASE_PREPSECRETBASEBATTLEFLAGS secret_base_b6421_prepsecretbasebattleflags NO_APPEND
     SOURCE secret_base DEFINES B6421_SECRET_BASE_PREPSECRETBASEBATTLEFLAGS
     SYMBOL_SIZES "PrepSecretBaseBattleFlags=40")
+add_agbcc_module(B6426_SECRET_BASE_ENTERNEWLYCREATEDSECRETBASE secret_base_b6426_enternewlycreatedsecretbase NO_APPEND
+    SOURCE secret_base DEFINES B6426_SECRET_BASE_ENTERNEWLYCREATEDSECRETBASE
+    SYMBOL_SIZES "EnterNewlyCreatedSecretBase=28")
+add_agbcc_module(B6426_SECRET_BASE_DELETEREGISTRY_YES_SHOWDELETEDMESSAGE secret_base_b6426_deleteregistry_yes_showdeletedmessage NO_APPEND
+    SOURCE secret_base DEFINES B6426_SECRET_BASE_DELETEREGISTRY_YES_SHOWDELETEDMESSAGE
+    SYMBOL_SIZES "DeleteRegistry_Yes_ShowDeletedMessage=28")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -28,8 +34,12 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.secret_base_after_getsecretbasetypeinfrontofplayer)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6400_getnamelength.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6400_after_getnamelength)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6426_enternewlycreatedsecretbase.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6426_after_enternewlycreatedsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6403_after_curmapissecretbase)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6426_deleteregistry_yes_showdeletedmessage.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6426_after_deleteregistry_yes_showdeletedmessage)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6421_prepsecretbasebattleflags.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6421_after_prepsecretbasebattleflags)\n"
     "  }\n"
@@ -45,6 +55,8 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6417_checkplayerhassecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6421_prepsecretbasebattleflags.o"
+        "${C_BUILD_DIR}/secret_base_b6426_enternewlycreatedsecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6426_deleteregistry_yes_showdeletedmessage.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -53,4 +65,6 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6417_checkplayerhassecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6421_prepsecretbasebattleflags.o"
+        "${C_BUILD_DIR}/secret_base_b6426_enternewlycreatedsecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6426_deleteregistry_yes_showdeletedmessage.o"
     VERBATIM)

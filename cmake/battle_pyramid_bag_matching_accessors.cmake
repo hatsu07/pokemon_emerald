@@ -10,6 +10,12 @@ add_agbcc_module(B6406_BATTLE_PYRAMID_BAG_SETSWAPLINEINVISIBILITY battle_pyramid
 add_agbcc_module(B6417_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGYESNO battle_pyramid_bag_b6417_createpyramidbagyesno NO_APPEND
     SOURCE battle_pyramid_bag DEFINES B6417_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGYESNO
     SYMBOL_SIZES "CreatePyramidBagYesNo=44")
+add_agbcc_module(B6426_BATTLE_PYRAMID_BAG_DRAWTOSSNUMBERWINDOW battle_pyramid_bag_b6426_drawtossnumberwindow NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6426_BATTLE_PYRAMID_BAG_DRAWTOSSNUMBERWINDOW
+    SYMBOL_SIZES "DrawTossNumberWindow=28")
+add_agbcc_module(B6426_BATTLE_PYRAMID_BAG_CREATESWAPLINE battle_pyramid_bag_b6426_createswapline NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6426_BATTLE_PYRAMID_BAG_CREATESWAPLINE
+    SYMBOL_SIZES "CreateSwapLine=28")
 set(B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pyramid_bag_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -17,10 +23,14 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6371_initbattlepyramidbagcursorposition.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6371_after_initbattlepyramidbagcursorposition)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6426_drawtossnumberwindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6426_after_drawtossnumberwindow)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.battle_pyramid_bag_after_getmenuactionwindowid)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6417_createpyramidbagyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6417_after_createpyramidbagyesno)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6426_createswapline.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6426_after_createswapline)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6406_setswaplineinvisibility.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6406_after_setswaplineinvisibility)\n"
     "  }\n"
@@ -34,10 +44,14 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6371_initbattlepyramidbagcursorposition.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6406_setswaplineinvisibility.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6417_createpyramidbagyesno.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6426_drawtossnumberwindow.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6426_createswapline.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pyramid_bag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
         "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6371_initbattlepyramidbagcursorposition.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6406_setswaplineinvisibility.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6417_createpyramidbagyesno.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6426_drawtossnumberwindow.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6426_createswapline.o"
     VERBATIM)

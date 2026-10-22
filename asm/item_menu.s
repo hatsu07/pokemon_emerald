@@ -4803,21 +4803,7 @@ _081AD0E2:
 	bx r0
 	thumb_func_end ItemMenu_Give
 
-	thumb_func_start BagMenu_PrintThereIsNoPokemon
-BagMenu_PrintThereIsNoPokemon:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _081AD0FC
-	ldr r3, _081AD100
-	movs r1, #1
-	bl DisplayItemMessage
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AD0FC: .4byte gText_NoPokemon
-_081AD100: .4byte HandleErrorMessage
-	thumb_func_end BagMenu_PrintThereIsNoPokemon
+	.section .text.b6426_after_bagmenu_printthereisnopokemon, "ax", %progbits
 
 	thumb_func_start BagMenu_PrintItemCantBeHeld
 BagMenu_PrintItemCantBeHeld:
@@ -5265,19 +5251,7 @@ _081AD4D4: .4byte gText_ICanPayVar1
 _081AD4D8: .4byte AskSellItems
 	thumb_func_end DisplaySellItemPriceAndConfirm
 
-	thumb_func_start AskSellItems
-AskSellItems:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _081AD4F0
-	movs r1, #6
-	bl BagMenu_YesNo
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AD4F0: .4byte sYesNoSellItemFunctions
-	thumb_func_end AskSellItems
+	.section .text.b6426_after_asksellitems, "ax", %progbits
 
 	thumb_func_start BagMenu_CancelSell
 BagMenu_CancelSell:

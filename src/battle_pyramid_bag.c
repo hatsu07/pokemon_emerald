@@ -1,3 +1,31 @@
+#if defined(B6426_BATTLE_PYRAMID_BAG_DRAWTOSSNUMBERWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern void DrawStdFrameWithCustomTileAndPalette(u8,u8,u16,u8);
+extern void ScheduleBgCopyTilemapToVram(u8);
+void DrawTossNumberWindow(u8 window){
+    DrawStdFrameWithCustomTileAndPalette(window,0,1,14);
+    ScheduleBgCopyTilemapToVram(1);
+}
+#elif defined(B6426_BATTLE_PYRAMID_BAG_CREATESWAPLINE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 *gPyramidBagMenu;
+extern void CreateSwapLineSprites(void *,u8);
+void CreateSwapLine(void){CreateSwapLineSprites(gPyramidBagMenu+0x807,8);}
+#else
 #if defined(B6417_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGYESNO)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -51,3 +79,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* B6406 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

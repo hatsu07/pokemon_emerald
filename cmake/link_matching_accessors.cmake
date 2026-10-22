@@ -60,6 +60,15 @@ add_agbcc_module(B6417_LINK_CLEARLINKCALLBACK_2 link_b6417_clearlinkcallback_2 N
 add_agbcc_module(B6421_LINK_CHECKMASTERORSLAVE link_b6421_checkmasterorslave NO_APPEND
     SOURCE link DEFINES B6421_LINK_CHECKMASTERORSLAVE
     SYMBOL_SIZES "CheckMasterOrSlave=44")
+add_agbcc_module(B6426_LINK_SETWIRELESSCOMMTYPE1 link_b6426_setwirelesscommtype1 NO_APPEND
+    SOURCE link DEFINES B6426_LINK_SETWIRELESSCOMMTYPE1
+    SYMBOL_SIZES "SetWirelessCommType1=28")
+add_agbcc_module(B6426_LINK_SETWIRELESSCOMMTYPE0_INTERNAL link_b6426_setwirelesscommtype0_internal NO_APPEND
+    SOURCE link DEFINES B6426_LINK_SETWIRELESSCOMMTYPE0_INTERNAL
+    SYMBOL_SIZES "SetWirelessCommType0_Internal=28")
+add_agbcc_module(B6426_LINK_SETWIRELESSCOMMTYPE0 link_b6426_setwirelesscommtype0 NO_APPEND
+    SOURCE link DEFINES B6426_LINK_SETWIRELESSCOMMTYPE0
+    SYMBOL_SIZES "SetWirelessCommType0=28")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -109,6 +118,12 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setsuppresslinkerrormessage)\n"
     "    \"${C_BUILD_DIR}/link_haslinkerroroccurred.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_haslinkerroroccurred)\n"
+    "    \"${C_BUILD_DIR}/link_b6426_setwirelesscommtype1.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6426_after_setwirelesscommtype1)\n"
+    "    \"${C_BUILD_DIR}/link_b6426_setwirelesscommtype0_internal.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6426_after_setwirelesscommtype0_internal)\n"
+    "    \"${C_BUILD_DIR}/link_b6426_setwirelesscommtype0.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6426_after_setwirelesscommtype0)\n"
     "    \"${C_BUILD_DIR}/link_islinkrecvqueueatoverworldmax.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_islinkrecvqueueatoverworldmax)\n"
     "    \"${C_BUILD_DIR}/link_getwirelesscommtype.o\"(.text)\n"
@@ -147,6 +162,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6417_clearlinkcallback.o"
         "${C_BUILD_DIR}/link_b6417_clearlinkcallback_2.o"
         "${C_BUILD_DIR}/link_b6421_checkmasterorslave.o"
+        "${C_BUILD_DIR}/link_b6426_setwirelesscommtype1.o"
+        "${C_BUILD_DIR}/link_b6426_setwirelesscommtype0_internal.o"
+        "${C_BUILD_DIR}/link_b6426_setwirelesscommtype0.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -174,4 +192,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6417_clearlinkcallback.o"
         "${C_BUILD_DIR}/link_b6417_clearlinkcallback_2.o"
         "${C_BUILD_DIR}/link_b6421_checkmasterorslave.o"
+        "${C_BUILD_DIR}/link_b6426_setwirelesscommtype1.o"
+        "${C_BUILD_DIR}/link_b6426_setwirelesscommtype0_internal.o"
+        "${C_BUILD_DIR}/link_b6426_setwirelesscommtype0.o"
     VERBATIM)

@@ -6714,19 +6714,7 @@ _08027A44: .4byte sDodrioBerryPickingRecordTextYCoords
 _08027A48: .4byte sDodrioBerryPickingRecordNumYCoords
 	thumb_func_end PrintRecordsText
 
-	thumb_func_start Debug_UpdateNumPlayers
-Debug_UpdateNumPlayers:
-	push {lr}
-	bl GetLinkPlayerCount
-	ldr r1, _08027A60
-	ldr r1, [r1]
-	adds r1, #0x24
-	strb r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08027A60: .4byte sDodrioGame
-	thumb_func_end Debug_UpdateNumPlayers
+	.section .text.b6426_after_debug_updatenumplayers, "ax", %progbits
 
 	thumb_func_start Debug_SetPlayerNamesAndResults
 Debug_SetPlayerNamesAndResults:

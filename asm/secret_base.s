@@ -868,20 +868,7 @@ _080E9E7C: .4byte EnterNewlyCreatedSecretBase_StartFadeIn
 _080E9E80: .4byte CB2_LoadMap
 	thumb_func_end Task_EnterNewlyCreatedSecretBase
 
-	thumb_func_start EnterNewlyCreatedSecretBase
-EnterNewlyCreatedSecretBase:
-	push {lr}
-	ldr r0, _080E9E9C
-	movs r1, #0
-	bl CreateTask
-	movs r0, #1
-	movs r1, #0
-	bl FadeScreen
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E9E9C: .4byte Task_EnterNewlyCreatedSecretBase
-	thumb_func_end EnterNewlyCreatedSecretBase
+	.section .text.b6426_after_enternewlycreatedsecretbase, "ax", %progbits
 
 	.section .text.b6403_after_curmapissecretbase, "ax", %progbits
 
@@ -2739,20 +2726,7 @@ _080EAD60: .4byte 0x00001A9D
 _080EAD64: .4byte HandleRegistryMenuInput
 	thumb_func_end DeleteRegistry_Yes_Callback
 
-	thumb_func_start DeleteRegistry_Yes_ShowDeletedMessage
-DeleteRegistry_Yes_ShowDeletedMessage:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _080EAD7C
-	ldr r2, _080EAD80
-	bl DisplayItemMessageOnField
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EAD7C: .4byte gText_RegisteredDataDeleted
-_080EAD80: .4byte DeleteRegistry_Yes_Callback
-	thumb_func_end DeleteRegistry_Yes_ShowDeletedMessage
+	.section .text.b6426_after_deleteregistry_yes_showdeletedmessage, "ax", %progbits
 
 	thumb_func_start DeleteRegistry_No
 DeleteRegistry_No:

@@ -1,3 +1,16 @@
+#if defined(B6426_UNION_ROOM_CHAT_FREESPRITES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern void *sSpriteWork;
+extern void Free(void *);
+void FreeSprites(void){if(sSpriteWork!=0)Free(sSpriteWork);}
+#else
 #if defined(B6417_UNION_ROOM_CHAT_DESTROYYESNOMENUWINDOW) || defined(B6417_UNION_ROOM_CHAT_DESTROYSTDMESSAGEWINDOW)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -170,3 +183,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* B6414 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

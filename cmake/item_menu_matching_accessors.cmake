@@ -28,6 +28,12 @@ add_agbcc_module(B6406_ITEM_MENU_CB2_QUIZLADYEXITBAGMENU item_menu_b6406_cb2_qui
 add_agbcc_module(B6417_ITEM_MENU_APPRENTICEOPENBAGMENU item_menu_b6417_apprenticeopenbagmenu NO_APPEND
     SOURCE item_menu DEFINES B6417_ITEM_MENU_APPRENTICEOPENBAGMENU
     SYMBOL_SIZES "ApprenticeOpenBagMenu=40")
+add_agbcc_module(B6426_ITEM_MENU_BAGMENU_PRINTTHEREISNOPOKEMON item_menu_b6426_bagmenu_printthereisnopokemon NO_APPEND
+    SOURCE item_menu DEFINES B6426_ITEM_MENU_BAGMENU_PRINTTHEREISNOPOKEMON
+    SYMBOL_SIZES "BagMenu_PrintThereIsNoPokemon=28")
+add_agbcc_module(B6426_ITEM_MENU_ASKSELLITEMS item_menu_b6426_asksellitems NO_APPEND
+    SOURCE item_menu DEFINES B6426_ITEM_MENU_ASKSELLITEMS
+    SYMBOL_SIZES "AskSellItems=24")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -43,8 +49,12 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.item_menu_after_setpocketlistpositions)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_canswapitems.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_canswapitems)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6426_bagmenu_printthereisnopokemon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_bagmenu_printthereisnopokemon)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_itemmenu_checktag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_itemmenu_checktag)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6426_asksellitems.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_asksellitems)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_bag_menu_leave_maybe_3.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_bag_menu_leave_maybe_3)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_cb2_favorladyexitbagmenu.o\"(.text)\n"
@@ -67,6 +77,8 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6406_cb2_favorladyexitbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6417_apprenticeopenbagmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6426_bagmenu_printthereisnopokemon.o"
+        "${C_BUILD_DIR}/item_menu_b6426_asksellitems.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -78,4 +90,6 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6406_cb2_favorladyexitbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o"
         "${C_BUILD_DIR}/item_menu_b6417_apprenticeopenbagmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6426_bagmenu_printthereisnopokemon.o"
+        "${C_BUILD_DIR}/item_menu_b6426_asksellitems.o"
     VERBATIM)

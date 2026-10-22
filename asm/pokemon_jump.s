@@ -3894,23 +3894,7 @@ _0802C470: .4byte sPokemonJump
 
 	.section .text.pokemon_jump_after_getscorebonus, "ax", %progbits
 
-	thumb_func_start TryUpdateExcellentsRecord
-TryUpdateExcellentsRecord:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	ldr r0, _0802C4AC
-	ldr r0, [r0]
-	ldrh r2, [r0, #0xe]
-	cmp r1, r2
-	bls _0802C4A6
-	strh r1, [r0, #0xe]
-_0802C4A6:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802C4AC: .4byte sPokemonJump
-	thumb_func_end TryUpdateExcellentsRecord
+	.section .text.b6426_after_tryupdateexcellentsrecord, "ax", %progbits
 
 	thumb_func_start HasEnoughScoreForPrize
 HasEnoughScoreForPrize:
@@ -4080,20 +4064,7 @@ GetPokeJumpPlayerName:
 _0802C5F8: .4byte sPokemonJump
 	thumb_func_end GetPokeJumpPlayerName
 
-	thumb_func_start IsSpeciesAllowedInPokemonJump
-IsSpeciesAllowedInPokemonJump:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetPokemonJumpSpeciesIdx
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	mvns r0, r0
-	lsrs r0, r0, #0x1f
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsSpeciesAllowedInPokemonJump
+	.section .text.b6426_after_isspeciesallowedinpokemonjump, "ax", %progbits
 
 	thumb_func_start IsPokemonJumpSpeciesInParty
 IsPokemonJumpSpeciesInParty:
@@ -6752,35 +6723,9 @@ PrintJumpsInRow:
 	.align 2, 0
 	thumb_func_end PrintJumpsInRow
 
-	thumb_func_start StartMonHitShake
-StartMonHitShake:
-	push {lr}
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r0, _0802DA94
-	ldr r0, [r0]
-	bl Gfx_StartMonHitShake
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802DA94: .4byte sPokemonJumpGfx
-	thumb_func_end StartMonHitShake
+	.section .text.b6426_after_startmonhitshake, "ax", %progbits
 
-	thumb_func_start StartMonHitFlash
-StartMonHitFlash:
-	push {lr}
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r0, _0802DAAC
-	ldr r0, [r0]
-	bl Gfx_StartMonHitFlash
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802DAAC: .4byte sPokemonJumpGfx
-	thumb_func_end StartMonHitFlash
+	.section .text.b6426_after_startmonhitflash, "ax", %progbits
 
 	thumb_func_start IsMonHitShakeActive
 IsMonHitShakeActive:

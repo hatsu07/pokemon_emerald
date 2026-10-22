@@ -1,3 +1,40 @@
+#if defined(B6426_LINK_SETWIRELESSCOMMTYPE1)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 sLinkWork37;
+extern u8 gWirelessCommType;
+void SetWirelessCommType1(void){if(sLinkWork37==0)gWirelessCommType=1;}
+#elif defined(B6426_LINK_SETWIRELESSCOMMTYPE0_INTERNAL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 sLinkWork37;
+extern u8 gWirelessCommType;
+void SetWirelessCommType0_Internal(void){if(sLinkWork37==0)gWirelessCommType=0;}
+#elif defined(B6426_LINK_SETWIRELESSCOMMTYPE0)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 sLinkWork37;
+extern u8 gWirelessCommType;
+void SetWirelessCommType0(void){if(sLinkWork37==0)gWirelessCommType=0;}
+#else
 #if defined(B6421_LINK_CHECKMASTERORSLAVE)
 typedef unsigned char B6421_u8;
 typedef unsigned short B6421_u16;
@@ -186,3 +223,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* B6417 ROM-exact matching-C slices */
 
 #endif /* B6421 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

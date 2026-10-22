@@ -1,3 +1,29 @@
+#if defined(B6426_MAUVILLE_OLD_MAN_SCRSPECIAL_GETCURRENTMAUVILLEMAN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u16 gSpecialVar_Result;
+extern u8 GetCurrentMauvilleOldMan(void);
+void ScrSpecial_GetCurrentMauvilleMan(void){gSpecialVar_Result=GetCurrentMauvilleOldMan();}
+#elif defined(B6426_MAUVILLE_OLD_MAN_SCRSPECIAL_PLAYBARDSONG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 gSpecialVar_0x8004;
+extern void StartBardSong(u8);
+extern void ScriptContext1_Stop(void);
+void ScrSpecial_PlayBardSong(void){StartBardSong(gSpecialVar_0x8004);ScriptContext1_Stop();}
+#else
 #if defined(B6417_MAUVILLE_OLD_MAN_SCRSPECIAL_STORYTELLERINITIALIZERANDOMSTAT) || defined(B6417_MAUVILLE_OLD_MAN_SANITIZERECEIVEDEMERALDOLDMAN)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -83,3 +109,5 @@ void SetupTrader(void) { Storyteller_ResetFlag(); }
 #endif /* B6386 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

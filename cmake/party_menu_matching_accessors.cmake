@@ -42,6 +42,12 @@ add_agbcc_module(B6417_PARTY_MENU_SETUPFIELDMOVE_FLY party_menu_b6417_setupfield
 add_agbcc_module(B6417_PARTY_MENU_ISMOVEHM party_menu_b6417_ismovehm NO_APPEND
     SOURCE party_menu DEFINES B6417_PARTY_MENU_ISMOVEHM
     SYMBOL_SIZES "IsMoveHm=48")
+add_agbcc_module(B6426_PARTY_MENU_POKEMON_ITEM_NOT_REMOVED party_menu_b6426_pokemon_item_not_removed NO_APPEND
+    SOURCE party_menu DEFINES B6426_PARTY_MENU_POKEMON_ITEM_NOT_REMOVED
+    SYMBOL_SIZES "pokemon_item_not_removed=24")
+add_agbcc_module(B6426_PARTY_MENU_FIELDCALLBACK_PREPAREFADEINFROMMENU party_menu_b6426_fieldcallback_preparefadeinfrommenu NO_APPEND
+    SOURCE party_menu DEFINES B6426_PARTY_MENU_FIELDCALLBACK_PREPAREFADEINFROMMENU
+    SYMBOL_SIZES "FieldCallback_PrepareFadeInFromMenu=24")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -57,6 +63,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymenutype)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6400_getcurrentpartyslotptr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6400_after_getcurrentpartyslotptr)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_pokemon_item_not_removed)\n"
     "    \"${C_BUILD_DIR}/party_menu_gettutormove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_gettutormove)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o\"(.text)\n"
@@ -65,6 +73,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_drawemptyslot)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6426_fieldcallback_preparefadeinfrommenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_fieldcallback_preparefadeinfrommenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6414_after_brm_get_selected_species)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_setupfieldmove_fly.o\"(.text)\n"
@@ -102,6 +112,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o"
         "${C_BUILD_DIR}/party_menu_b6417_setupfieldmove_fly.o"
         "${C_BUILD_DIR}/party_menu_b6417_ismovehm.o"
+        "${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o"
+        "${C_BUILD_DIR}/party_menu_b6426_fieldcallback_preparefadeinfrommenu.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -120,4 +132,6 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o"
         "${C_BUILD_DIR}/party_menu_b6417_setupfieldmove_fly.o"
         "${C_BUILD_DIR}/party_menu_b6417_ismovehm.o"
+        "${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o"
+        "${C_BUILD_DIR}/party_menu_b6426_fieldcallback_preparefadeinfrommenu.o"
     VERBATIM)

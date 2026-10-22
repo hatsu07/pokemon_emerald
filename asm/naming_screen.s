@@ -817,16 +817,7 @@ _080E2924: .4byte sNamingScreen
 _080E2928: .4byte 0x00001E10
 	thumb_func_end MainState_WaitFadeIn
 
-	thumb_func_start MainState_HandleInput
-MainState_HandleInput:
-	push {lr}
-	bl HandleKeyboardEvent
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MainState_HandleInput
+	.section .text.b6426_after_mainstate_handleinput, "ax", %progbits
 
 	thumb_func_start MainState_MoveToOKButton
 MainState_MoveToOKButton:

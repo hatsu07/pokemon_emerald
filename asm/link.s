@@ -3922,57 +3922,11 @@ _0800AF56:
 	bx r1
 	thumb_func_end HandleLinkConnection
 
-	thumb_func_start SetWirelessCommType1
-SetWirelessCommType1:
-	push {lr}
-	ldr r0, _0800AF70
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0800AF6C
-	ldr r1, _0800AF74
-	movs r0, #1
-	strb r0, [r1]
-_0800AF6C:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800AF70: .4byte sLinkWork37
-_0800AF74: .4byte gWirelessCommType
-	thumb_func_end SetWirelessCommType1
+	.section .text.b6426_after_setwirelesscommtype1, "ax", %progbits
 
-	thumb_func_start SetWirelessCommType0_Internal
-SetWirelessCommType0_Internal:
-	push {lr}
-	ldr r0, _0800AF8C
-	ldrb r1, [r0]
-	cmp r1, #0
-	bne _0800AF86
-	ldr r0, _0800AF90
-	strb r1, [r0]
-_0800AF86:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800AF8C: .4byte sLinkWork37
-_0800AF90: .4byte gWirelessCommType
-	thumb_func_end SetWirelessCommType0_Internal
+	.section .text.b6426_after_setwirelesscommtype0_internal, "ax", %progbits
 
-	thumb_func_start SetWirelessCommType0
-SetWirelessCommType0:
-	push {lr}
-	ldr r0, _0800AFA8
-	ldrb r1, [r0]
-	cmp r1, #0
-	bne _0800AFA2
-	ldr r0, _0800AFAC
-	strb r1, [r0]
-_0800AFA2:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800AFA8: .4byte sLinkWork37
-_0800AFAC: .4byte gWirelessCommType
-	thumb_func_end SetWirelessCommType0
+	.section .text.b6426_after_setwirelesscommtype0, "ax", %progbits
 
 	thumb_func_start GetLinkRecvQueueLength
 GetLinkRecvQueueLength:

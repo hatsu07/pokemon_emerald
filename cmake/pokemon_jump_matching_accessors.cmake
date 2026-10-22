@@ -47,6 +47,18 @@ add_agbcc_module(B6414_POKEMON_JUMP_TRYUPDATEVINESWING pokemon_jump_b6414_tryupd
 add_agbcc_module(B6417_POKEMON_JUMP_SENDPACKET_MEMBERSTATE pokemon_jump_b6417_sendpacket_memberstate NO_APPEND
     SOURCE pokemon_jump DEFINES B6417_POKEMON_JUMP_SENDPACKET_MEMBERSTATE
     SYMBOL_SIZES "SendPacket_MemberState=48")
+add_agbcc_module(B6426_POKEMON_JUMP_TRYUPDATEEXCELLENTSRECORD pokemon_jump_b6426_tryupdateexcellentsrecord NO_APPEND
+    SOURCE pokemon_jump DEFINES B6426_POKEMON_JUMP_TRYUPDATEEXCELLENTSRECORD
+    SYMBOL_SIZES "TryUpdateExcellentsRecord=28")
+add_agbcc_module(B6426_POKEMON_JUMP_ISSPECIESALLOWEDINPOKEMONJUMP pokemon_jump_b6426_isspeciesallowedinpokemonjump NO_APPEND
+    SOURCE pokemon_jump DEFINES B6426_POKEMON_JUMP_ISSPECIESALLOWEDINPOKEMONJUMP
+    SYMBOL_SIZES "IsSpeciesAllowedInPokemonJump=24")
+add_agbcc_module(B6426_POKEMON_JUMP_STARTMONHITSHAKE pokemon_jump_b6426_startmonhitshake NO_APPEND
+    SOURCE pokemon_jump DEFINES B6426_POKEMON_JUMP_STARTMONHITSHAKE
+    SYMBOL_SIZES "StartMonHitShake=24")
+add_agbcc_module(B6426_POKEMON_JUMP_STARTMONHITFLASH pokemon_jump_b6426_startmonhitflash NO_APPEND
+    SOURCE pokemon_jump DEFINES B6426_POKEMON_JUMP_STARTMONHITFLASH
+    SYMBOL_SIZES "StartMonHitFlash=24")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -70,16 +82,24 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_clearunreadfield)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_getscorebonus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.pokemon_jump_after_getscorebonus)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6426_tryupdateexcellentsrecord.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_tryupdateexcellentsrecord)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_unpackprizedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_unpackprizedata)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.pokemon_jump_after_getpokejumpmultiplayerid)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6389_getmoninfobymultiplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6389_after_getmoninfobymultiplayerid)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6426_isspeciesallowedinpokemonjump.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_isspeciesallowedinpokemonjump)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_initpokejumpgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_initpokejumpgfx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6406_after_setupresetvinegfx)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitshake.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_startmonhitshake)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitflash.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_startmonhitflash)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6403_after_sendpacket_moninfo)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6417_sendpacket_memberstate.o\"(.text)\n"
@@ -110,6 +130,10 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6411_getpokemonjumpspeciesidx.o"
         "${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o"
         "${C_BUILD_DIR}/pokemon_jump_b6417_sendpacket_memberstate.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6426_tryupdateexcellentsrecord.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6426_isspeciesallowedinpokemonjump.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitshake.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitflash.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -129,4 +153,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6411_getpokemonjumpspeciesidx.o"
         "${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o"
         "${C_BUILD_DIR}/pokemon_jump_b6417_sendpacket_memberstate.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6426_tryupdateexcellentsrecord.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6426_isspeciesallowedinpokemonjump.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitshake.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitflash.o"
     VERBATIM)

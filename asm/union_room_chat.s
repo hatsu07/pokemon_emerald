@@ -5289,20 +5289,7 @@ _080205E6:
 	bx r1
 	thumb_func_end TryAllocSprites
 
-	thumb_func_start FreeSprites
-FreeSprites:
-	push {lr}
-	ldr r0, _08020600
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _080205FA
-	bl Free
-_080205FA:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08020600: .4byte sSpriteWork
-	thumb_func_end FreeSprites
+	.section .text.b6426_after_freesprites, "ax", %progbits
 
 	thumb_func_start CreateKeyboardCursorSprite
 CreateKeyboardCursorSprite:

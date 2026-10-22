@@ -1,3 +1,32 @@
+#if defined(B6426_PARTY_MENU_POKEMON_ITEM_NOT_REMOVED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 gStringVar4[];
+extern u8 gText_BagFullCouldNotRemoveItem[];
+extern u8 *StringExpandPlaceholders(u8 *,const u8 *);
+void pokemon_item_not_removed(void){StringExpandPlaceholders(gStringVar4,gText_BagFullCouldNotRemoveItem);}
+#elif defined(B6426_PARTY_MENU_FIELDCALLBACK_PREPAREFADEINFROMMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern void pal_fill_black(void);
+extern u8 CreateTask(B6424_Fn,u8);
+extern void task_launch_hm_phase_2(void);
+u8 FieldCallback_PrepareFadeInFromMenu(void){
+    pal_fill_black();CreateTask(task_launch_hm_phase_2,8);return 1;
+}
+#else
 #if defined(B6417_PARTY_MENU_SETUPFIELDMOVE_FLY) || defined(B6417_PARTY_MENU_ISMOVEHM)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -128,3 +157,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* B6414 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */

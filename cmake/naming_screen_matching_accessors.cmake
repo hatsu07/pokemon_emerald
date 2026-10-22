@@ -59,11 +59,16 @@ add_agbcc_module(B6417_NAMING_SCREEN_DEBUG_NAMINGSCREENCAUGHTMON naming_screen_b
 add_agbcc_module(B6417_NAMING_SCREEN_DEBUG_NAMINGSCREENNICKNAME naming_screen_b6417_debug_namingscreennickname NO_APPEND
     SOURCE naming_screen DEFINES B6417_NAMING_SCREEN_DEBUG_NAMINGSCREENNICKNAME
     SYMBOL_SIZES "Debug_NamingScreenNickname=40")
+add_agbcc_module(B6426_NAMING_SCREEN_MAINSTATE_HANDLEINPUT naming_screen_b6426_mainstate_handleinput NO_APPEND
+    SOURCE naming_screen DEFINES B6426_NAMING_SCREEN_MAINSTATE_HANDLEINPUT
+    SYMBOL_SIZES "MainState_HandleInput=16")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6426_mainstate_handleinput.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6426_after_mainstate_handleinput)\n"
     "    \"${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.naming_screen_after_ispageswapanimnotinprogress)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6389_pageswapanimstate_init.o\"(.text)\n"
@@ -119,6 +124,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenbox.o"
         "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreencaughtmon.o"
         "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreennickname.o"
+        "${C_BUILD_DIR}/naming_screen_b6426_mainstate_handleinput.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -137,4 +143,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6414_debug_namingscreenbox.o"
         "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreencaughtmon.o"
         "${C_BUILD_DIR}/naming_screen_b6417_debug_namingscreennickname.o"
+        "${C_BUILD_DIR}/naming_screen_b6426_mainstate_handleinput.o"
     VERBATIM)

@@ -792,20 +792,7 @@ _0811B0D4:
 _0811B0D8: .4byte sQuizLadyEasyChatScreens
 	thumb_func_end GetQuizLadyScreenByFuncId
 
-	thumb_func_start IsFuncIdForQuizLadyScreen
-IsFuncIdForQuizLadyScreen:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetQuizLadyScreenByFuncId
-	adds r1, r0, #0
-	mvns r1, r1
-	rsbs r0, r1, #0
-	orrs r0, r1
-	lsrs r0, r0, #0x1f
-	pop {r1}
-	bx r1
-	thumb_func_end IsFuncIdForQuizLadyScreen
+	.section .text.b6426_after_isfuncidforquizladyscreen, "ax", %progbits
 
 	thumb_func_start EnterQuizLadyScreen
 EnterQuizLadyScreen:
@@ -7161,19 +7148,7 @@ _0811E1BE:
 	.align 2, 0
 	thumb_func_end EraseWordSelectRows
 
-	thumb_func_start ClearWordSelectWindow
-ClearWordSelectWindow:
-	push {lr}
-	movs r0, #2
-	movs r1, #0x11
-	bl FillWindowPixelBuffer
-	movs r0, #2
-	movs r1, #2
-	bl CopyWindowToVram
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ClearWordSelectWindow
+	.section .text.b6426_after_clearwordselectwindow, "ax", %progbits
 
 	thumb_func_start InitLowerWindowAnim
 InitLowerWindowAnim:
@@ -8564,22 +8539,7 @@ _0811ECA0:
 	.align 2, 0
 	thumb_func_end DestroySideWindowSprites
 
-	thumb_func_start SetModeWindowToTransition
-SetModeWindowToTransition:
-	push {lr}
-	ldr r0, _0811ECC0
-	ldr r0, [r0]
-	movs r1, #0xba
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	movs r1, #4
-	bl StartSpriteAnim
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811ECC0: .4byte sScreenControl
-	thumb_func_end SetModeWindowToTransition
+	.section .text.b6426_after_setmodewindowtotransition, "ax", %progbits
 
 	thumb_func_start UpdateModeWindowAnim
 UpdateModeWindowAnim:

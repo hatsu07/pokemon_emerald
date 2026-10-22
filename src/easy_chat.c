@@ -1,3 +1,39 @@
+#if defined(B6426_EASY_CHAT_ISFUNCIDFORQUIZLADYSCREEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern s32 GetQuizLadyScreenByFuncId(u16);
+u8 IsFuncIdForQuizLadyScreen(u16 func){return GetQuizLadyScreenByFuncId(func)!=-1;}
+#elif defined(B6426_EASY_CHAT_CLEARWORDSELECTWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern void FillWindowPixelBuffer(u8,u8);
+extern void CopyWindowToVram(u8,u8);
+void ClearWordSelectWindow(void){FillWindowPixelBuffer(2,17);CopyWindowToVram(2,2);}
+#elif defined(B6426_EASY_CHAT_SETMODEWINDOWTOTRANSITION)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 *sScreenControl;
+extern void StartSpriteAnim(void *,u8);
+void SetModeWindowToTransition(void){StartSpriteAnim(*(void **)(sScreenControl+0x2e8),4);}
+#else
 #if defined(B6417_EASY_CHAT_DIDPLAYERINPUTQUESTIONNAIREPHRASE2) || defined(B6417_EASY_CHAT_CREATEEASYCHATYESNOMENU) || defined(B6417_EASY_CHAT_RESETLOWERWINDOWSCROLL)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -215,3 +251,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* B6414 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6426 proven ROM-exact pure-C slices */
