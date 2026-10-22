@@ -8761,27 +8761,7 @@ _0800FF84:
 	.align 2, 0
 	thumb_func_end IsRfuSerialNumberValid
 
-	thumb_func_start Rfu_SetLinkRecovery
-Rfu_SetLinkRecovery:
-	push {lr}
-	cmp r0, #0
-	beq _0800FFA0
-	movs r1, #0x96
-	lsls r1, r1, #2
-	movs r0, #1
-	bl rfu_LMAN_setLinkRecovery
-	movs r0, #0
-	b _0800FFAC
-_0800FFA0:
-	movs r0, #0
-	movs r1, #0
-	bl rfu_LMAN_setLinkRecovery
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-_0800FFAC:
-	pop {r1}
-	bx r1
-	thumb_func_end Rfu_SetLinkRecovery
+	.section .text.b6472_after_rfu_setlinkrecovery, "ax", %progbits
 
 	.section .text.b6403_after_rfu_stoppartnersearch, "ax", %progbits
 

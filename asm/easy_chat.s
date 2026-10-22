@@ -4224,30 +4224,7 @@ _0811CC56:
 _0811CC84: .4byte sPhraseFrameDimensions
 	thumb_func_end UpdateMainCursor
 
-	thumb_func_start UpdateMainCursorOnButtons
-UpdateMainCursorOnButtons:
-	push {r4, lr}
-	ldr r4, _0811CCB0
-	bl GetMainCursorColumn
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0811CCB4
-	ldr r1, [r1]
-	ldrb r1, [r1, #0xa]
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	adds r0, r0, r4
-	ldrb r0, [r0]
-	movs r1, #0xa
-	bl SetMainCursorPos
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0811CCB0: .4byte sEasyChatClearControlText
-_0811CCB4: .4byte sScreenControl
-	thumb_func_end UpdateMainCursorOnButtons
+	.section .text.b6472_after_updatemaincursoronbuttons, "ax", %progbits
 
 	thumb_func_start ShowConfirmExitPrompt
 ShowConfirmExitPrompt:

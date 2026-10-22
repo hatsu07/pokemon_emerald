@@ -1499,30 +1499,7 @@ _081AB640: .4byte sBagScrollArrowsTemplate
 _081AB644: .4byte gBagPosition + 6
 	thumb_func_end bag_menu_add_list_scroll_arrow_indicators_maybe
 
-	thumb_func_start DestroyPocketSwitchArrowPair
-DestroyPocketSwitchArrowPair:
-	push {r4, lr}
-	ldr r4, _081AB66C
-	ldr r0, [r4]
-	ldr r2, _081AB670
-	adds r1, r0, r2
-	ldrb r0, [r1]
-	cmp r0, #0xff
-	beq _081AB666
-	bl RemoveScrollIndicatorArrowPair
-	ldr r0, [r4]
-	ldr r1, _081AB670
-	adds r0, r0, r1
-	movs r1, #0xff
-	strb r1, [r0]
-_081AB666:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AB66C: .4byte gBagMenu
-_081AB670: .4byte 0x0000081F
-	thumb_func_end DestroyPocketSwitchArrowPair
+	.section .text.b6472_after_destroypocketswitcharrowpair, "ax", %progbits
 
 	thumb_func_start FreeBagItemListBuffers
 FreeBagItemListBuffers:

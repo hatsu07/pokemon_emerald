@@ -1,3 +1,14 @@
+#if defined(B6472_DAYCARE_DAYCARE_FINDEMPTYSPOT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetBoxMonData(void*,u32);
+s8 Daycare_FindEmptySpot(u8 *daycare){u8 i=0;do{u32 offset=0x8c*i;if(GetBoxMonData(daycare+offset,11)!=0){i++;i=(u8)i;}else return (s8)i;}while(i<=1);return (s8)-1;}
+#else
 #if defined(B6470_DAYCARE_SETDAYCARECOMPATIBILITYSTRING)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -317,3 +328,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6467 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6472 proven ROM-exact pure-C slices */

@@ -1549,32 +1549,7 @@ _0809A558: .4byte sRuntimeWork21
 
 	.section .text.scrcmd_after_bulk_0809a55c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a578, "ax", %progbits
-	thumb_func_start ScrCmd_messageautoscroll
-ScrCmd_messageautoscroll:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	adds r3, r0, #0
-	cmp r3, #0
-	bne _0809A5A4
-	ldr r3, [r4, #0x64]
-_0809A5A4:
-	ldr r2, _0809A5C0
-	ldrb r0, [r2]
-	movs r1, #4
-	orrs r0, r1
-	movs r1, #8
-	orrs r0, r1
-	strb r0, [r2]
-	adds r0, r3, #0
-	bl ShowFieldAutoScrollMessage
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A5C0: .4byte gTextFlags
-	thumb_func_end ScrCmd_messageautoscroll
+	.section .text.b6472_after_scrcmd_messageautoscroll, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809a5c4, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a600, "ax", %progbits

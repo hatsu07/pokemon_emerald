@@ -175,6 +175,9 @@ add_agbcc_module(B6470_LINK_RFU_UPDATEGAMEDATA_SETACTIVITY link_rfu_b6470_update
 add_agbcc_module(B6470_LINK_RFU_DESTROYTASK_RFUIDLE link_rfu_b6470_destroytask_rfuidle NO_APPEND
     SOURCE link_rfu DEFINES B6470_LINK_RFU_DESTROYTASK_RFUIDLE
     SYMBOL_SIZES "DestroyTask_RfuIdle=40")
+add_agbcc_module(B6472_LINK_RFU_RFU_SETLINKRECOVERY link_rfu_b6472_rfu_setlinkrecovery NO_APPEND
+    SOURCE link_rfu DEFINES B6472_LINK_RFU_RFU_SETLINKRECOVERY
+    SYMBOL_SIZES "Rfu_SetLinkRecovery=36")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -240,6 +243,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_task_add_05_task_del_08fa224_when_no_rfufunc)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6397_after_rfu_setlinkstandbycallback)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6472_rfu_setlinkrecovery.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6472_after_rfu_setlinkrecovery)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6403_rfu_stoppartnersearch.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6403_after_rfu_stoppartnersearch)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6400_rfu_get_multiplayer_id.o\"(.text)\n"
@@ -364,6 +369,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6470_task_add_05_task_del_08fa224_when_no_rfufunc.o"
         "${C_BUILD_DIR}/link_rfu_b6470_updategamedata_setactivity.o"
         "${C_BUILD_DIR}/link_rfu_b6470_destroytask_rfuidle.o"
+        "${C_BUILD_DIR}/link_rfu_b6472_rfu_setlinkrecovery.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -425,4 +431,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6470_task_add_05_task_del_08fa224_when_no_rfufunc.o"
         "${C_BUILD_DIR}/link_rfu_b6470_updategamedata_setactivity.o"
         "${C_BUILD_DIR}/link_rfu_b6470_destroytask_rfuidle.o"
+        "${C_BUILD_DIR}/link_rfu_b6472_rfu_setlinkrecovery.o"
     VERBATIM)

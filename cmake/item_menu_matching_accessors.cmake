@@ -79,6 +79,9 @@ add_agbcc_module(B6467_ITEM_MENU_HANDLEERRORMESSAGE item_menu_b6467_handleerrorm
 add_agbcc_module(B6470_ITEM_MENU_BAGMENU_YESNO item_menu_b6470_bagmenu_yesno NO_APPEND
     SOURCE item_menu DEFINES B6470_ITEM_MENU_BAGMENU_YESNO
     SYMBOL_SIZES "BagMenu_YesNo=48")
+add_agbcc_module(B6472_ITEM_MENU_DESTROYPOCKETSWITCHARROWPAIR item_menu_b6472_destroypocketswitcharrowpair NO_APPEND
+    SOURCE item_menu DEFINES B6472_ITEM_MENU_DESTROYPOCKETSWITCHARROWPAIR
+    SYMBOL_SIZES "DestroyPocketSwitchArrowPair=44")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -106,6 +109,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6465_after_allocatebagitemlistbuffers)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6442_bagmenu_printcursor_.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bagmenu_printcursor_)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6472_after_destroypocketswitcharrowpair)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6435_updatepocketitemlists.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_updatepocketitemlists)\n"
     "    \"${C_BUILD_DIR}/item_menu_setpocketlistpositions.o\"(.text)\n"
@@ -169,6 +174,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6465_allocatebagitemlistbuffers.o"
         "${C_BUILD_DIR}/item_menu_b6467_handleerrormessage.o"
         "${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o"
+        "${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -197,4 +203,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6465_allocatebagitemlistbuffers.o"
         "${C_BUILD_DIR}/item_menu_b6467_handleerrormessage.o"
         "${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o"
+        "${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o"
     VERBATIM)

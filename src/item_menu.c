@@ -1,3 +1,14 @@
+#if defined(B6472_ITEM_MENU_DESTROYPOCKETSWITCHARROWPAIR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gBagMenu;extern void RemoveScrollIndicatorArrowPair(u8);
+void DestroyPocketSwitchArrowPair(void){u8 *p=gBagMenu;u8 *at=p+0x81f;if(*at!=0xff){RemoveScrollIndicatorArrowPair(*at);gBagMenu[0x81f]=0xff;}}
+#else
 #if defined(B6470_ITEM_MENU_BAGMENU_YESNO)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -292,3 +303,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6467 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6472 proven ROM-exact pure-C slices */

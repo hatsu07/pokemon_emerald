@@ -440,6 +440,9 @@ add_agbcc_module(B6470_SCRCMD_SCRCMD_GOTOSTD scrcmd_b6470_scrcmd_gotostd NO_APPE
 add_agbcc_module(B6470_SCRCMD_SCRCMD_CALLSTD scrcmd_b6470_scrcmd_callstd NO_APPEND
     SOURCE scrcmd DEFINES B6470_SCRCMD_SCRCMD_CALLSTD
     SYMBOL_SIZES "ScrCmd_callstd=48")
+add_agbcc_module(B6472_SCRCMD_SCRCMD_MESSAGEAUTOSCROLL scrcmd_b6472_scrcmd_messageautoscroll NO_APPEND
+    SOURCE scrcmd DEFINES B6472_SCRCMD_SCRCMD_MESSAGEAUTOSCROLL
+    SYMBOL_SIZES "ScrCmd_messageautoscroll=48")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -639,6 +642,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a55c)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a578.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a578)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6472_scrcmd_messageautoscroll.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6472_after_scrcmd_messageautoscroll)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a5c4.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a5c4)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a600.o\"(.text)\n"
@@ -992,6 +997,7 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6467_scrcmd_compare_local_to_local.o"
         "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_gotostd.o"
         "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_callstd.o"
+        "${C_BUILD_DIR}/scrcmd_b6472_scrcmd_messageautoscroll.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1174,4 +1180,5 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6467_scrcmd_compare_local_to_local.o"
         "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_gotostd.o"
         "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_callstd.o"
+        "${C_BUILD_DIR}/scrcmd_b6472_scrcmd_messageautoscroll.o"
     VERBATIM)

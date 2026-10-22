@@ -1764,39 +1764,7 @@ VBlankCB_TradeMenu:
 	.align 2, 0
 	thumb_func_end VBlankCB_TradeMenu
 
-	thumb_func_start CB_FadeToStartTrade
-CB_FadeToStartTrade:
-	push {r4, lr}
-	sub sp, #4
-	ldr r4, _08077B30
-	ldr r1, [r4]
-	adds r1, #0xa8
-	ldrb r0, [r1]
-	adds r0, #1
-	strb r0, [r1]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xf
-	bls _08077B28
-	movs r0, #1
-	rsbs r0, r0, #0
-	movs r1, #0
-	str r1, [sp]
-	movs r2, #0
-	movs r3, #0x10
-	bl BeginNormalPaletteFade
-	ldr r0, [r4]
-	adds r0, #0x6f
-	movs r1, #0xa
-	strb r1, [r0]
-_08077B28:
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08077B30: .4byte sTradeMenu
-	thumb_func_end CB_FadeToStartTrade
+	.section .text.b6472_after_cb_fadetostarttrade, "ax", %progbits
 
 	thumb_func_start CB_WaitToStartTrade
 CB_WaitToStartTrade:

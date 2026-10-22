@@ -17628,29 +17628,7 @@ _081B8DD6:
 
 	.section .text.b6442_after_cb2_setupexittobattlescreen, "ax", %progbits
 
-	thumb_func_start ShowPartyMenuToShowcaseMultiBattleParty
-ShowPartyMenuToShowcaseMultiBattleParty:
-	push {lr}
-	sub sp, #0xc
-	movs r0, #0x7f
-	str r0, [sp]
-	ldr r0, _081B8E14
-	str r0, [sp, #4]
-	ldr r0, _081B8E18
-	ldr r0, [r0, #8]
-	str r0, [sp, #8]
-	movs r0, #5
-	movs r1, #3
-	movs r2, #0
-	movs r3, #0
-	bl InitPartyMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B8E14: .4byte Task_InitMultiPartnerPartySlideIn
-_081B8E18: .4byte gMain
-	thumb_func_end ShowPartyMenuToShowcaseMultiBattleParty
+	.section .text.b6472_after_showpartymenutoshowcasemultibattleparty, "ax", %progbits
 
 	thumb_func_start Task_InitMultiPartnerPartySlideIn
 Task_InitMultiPartnerPartySlideIn:

@@ -1411,30 +1411,7 @@ _08009B02:
 
 	.section .text.b6417_after_clearlinkcallback_2, "ax", %progbits
 
-	thumb_func_start GetLinkPlayerCount
-GetLinkPlayerCount:
-	push {lr}
-	ldr r0, _08009B7C
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _08009B84
-	ldr r0, _08009B80
-	ldr r0, [r0]
-	movs r1, #0x1c
-	ands r0, r1
-	lsrs r0, r0, #2
-	b _08009B8C
-	.align 2, 0
-_08009B7C: .4byte gWirelessCommType
-_08009B80: .4byte sLinkWork26
-_08009B84:
-	bl Rfu_GetLinkPlayerCount
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-_08009B8C:
-	pop {r1}
-	bx r1
-	thumb_func_end GetLinkPlayerCount
+	.section .text.b6472_after_getlinkplayercount, "ax", %progbits
 
 	thumb_func_start AreAnyLinkPlayersUsingVersions
 AreAnyLinkPlayersUsingVersions:

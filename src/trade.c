@@ -1,3 +1,14 @@
+#if defined(B6472_TRADE_CB_FADETOSTARTTRADE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sTradeMenu;extern void BeginNormalPaletteFade(u32,s8,u8,u8,u16);
+void CB_FadeToStartTrade(void){u8 **ref=&sTradeMenu;u8 *ptr=*ref+0xa8;u32 n=*ptr+1;*ptr=n;if((u8)n>15){BeginNormalPaletteFade(0xffffffff,0,0,16,0);(*ref)[0x6f]=10;}}
+#else
 #if defined(B6467_TRADE_CB_PARTNERSMONWASINVALID)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -318,3 +329,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6467 proven ROM-exact pure-C slices */
+
+#endif /* Batch6472 proven ROM-exact pure-C slices */

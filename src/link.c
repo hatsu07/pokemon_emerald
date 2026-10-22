@@ -1,3 +1,14 @@
+#if defined(B6472_LINK_GETLINKPLAYERCOUNT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gWirelessCommType;extern u32 sLinkWork26;extern u8 Rfu_GetLinkPlayerCount(void);
+u8 GetLinkPlayerCount(void){if(gWirelessCommType!=0){u8 n=Rfu_GetLinkPlayerCount();return n;}else{u32 flags=sLinkWork26;flags&=0x1c;return flags>>2;}}
+#else
 #if defined(B6470_LINK_SENDRECVDONE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -440,3 +451,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6467 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6472 proven ROM-exact pure-C slices */

@@ -1,3 +1,14 @@
+#if defined(B6472_SCRCMD_SCRCMD_MESSAGEAUTOSCROLL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *ScriptReadWord(void*);extern u8 gTextFlags;extern void ShowFieldAutoScrollMessage(u8*);
+u8 ScrCmd_messageautoscroll(u8 *ctx){u8 *msg=ScriptReadWord(ctx);u8 flags;if(msg==0)msg=*(u8**)(ctx+0x64);flags=gTextFlags;flags|=4;flags|=8;gTextFlags=flags;ShowFieldAutoScrollMessage(msg);return 0;}
+#else
 #if defined(B6470_SCRCMD_SCRCMD_GOTOSTD)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1068,3 +1079,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6467 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6472 proven ROM-exact pure-C slices */

@@ -1,3 +1,14 @@
+#if defined(B6472_PARTY_MENU_SHOWPARTYMENUTOSHOWCASEMULTIBATTLEPARTY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Task_InitMultiPartnerPartySlideIn(u8);extern struct{u32 pad0;u32 pad1;BFn callback;} gMain;extern void InitPartyMenu(u32,u32,u32,u32,u32,BFn,BFn);
+void ShowPartyMenuToShowcaseMultiBattleParty(void){InitPartyMenu(5,3,0,0,127,(BFn)Task_InitMultiPartnerPartySlideIn,gMain.callback);}
+#else
 #if defined(B6470_PARTY_MENU_CB2_RETURNTOPARTYMENUWHILELEARNINGMOVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -488,3 +499,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6472 proven ROM-exact pure-C slices */

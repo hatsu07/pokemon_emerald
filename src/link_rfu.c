@@ -1,3 +1,14 @@
+#if defined(B6472_LINK_RFU_RFU_SETLINKRECOVERY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 rfu_LMAN_setLinkRecovery(u8,u16);
+u8 Rfu_SetLinkRecovery(s32 enabled){if(enabled==0)return rfu_LMAN_setLinkRecovery(0,0);rfu_LMAN_setLinkRecovery(1,0x258);return 0;}
+#else
 #if defined(B6470_LINK_RFU_TASK_ADD_05_TASK_DEL_08FA224_WHEN_NO_RFUFUNC)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -633,3 +644,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6467 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6472 proven ROM-exact pure-C slices */

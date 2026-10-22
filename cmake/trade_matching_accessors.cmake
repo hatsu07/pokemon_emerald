@@ -89,6 +89,9 @@ add_agbcc_module(B6465_TRADE_SPRITECB_LINKMONGLOWWIRELESS trade_b6465_spritecb_l
 add_agbcc_module(B6467_TRADE_CB_PARTNERSMONWASINVALID trade_b6467_cb_partnersmonwasinvalid NO_APPEND
     SOURCE trade DEFINES B6467_TRADE_CB_PARTNERSMONWASINVALID
     SYMBOL_SIZES "CB_PartnersMonWasInvalid=48")
+add_agbcc_module(B6472_TRADE_CB_FADETOSTARTTRADE trade_b6472_cb_fadetostarttrade NO_APPEND
+    SOURCE trade DEFINES B6472_TRADE_CB_FADETOSTARTTRADE
+    SYMBOL_SIZES "CB_FadeToStartTrade=60")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -106,6 +109,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6435_after__islinktaskfinished)\n"
     "    \"${C_BUILD_DIR}/trade_b6411_cb2_startcreatetrademenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6411_after_cb2_startcreatetrademenu)\n"
+    "    \"${C_BUILD_DIR}/trade_b6472_cb_fadetostarttrade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6472_after_cb_fadetostarttrade)\n"
     "    \"${C_BUILD_DIR}/trade_b6397_trade_memcpy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6397_after_trade_memcpy)\n"
     "    \"${C_BUILD_DIR}/trade_b6442__setlinkdata.o\"(.text)\n"
@@ -185,6 +190,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6458_dotradeanim.o"
         "${C_BUILD_DIR}/trade_b6465_spritecb_linkmonglowwireless.o"
         "${C_BUILD_DIR}/trade_b6467_cb_partnersmonwasinvalid.o"
+        "${C_BUILD_DIR}/trade_b6472_cb_fadetostarttrade.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -215,4 +221,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6458_dotradeanim.o"
         "${C_BUILD_DIR}/trade_b6465_spritecb_linkmonglowwireless.o"
         "${C_BUILD_DIR}/trade_b6467_cb_partnersmonwasinvalid.o"
+        "${C_BUILD_DIR}/trade_b6472_cb_fadetostarttrade.o"
     VERBATIM)

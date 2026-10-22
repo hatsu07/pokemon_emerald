@@ -80,6 +80,9 @@ add_agbcc_module(B6467_DAYCARE_CLEARALLDAYCAREDATA daycare_b6467_clearalldaycare
 add_agbcc_module(B6470_DAYCARE_SETDAYCARECOMPATIBILITYSTRING daycare_b6470_setdaycarecompatibilitystring NO_APPEND
     SOURCE daycare DEFINES B6470_DAYCARE_SETDAYCARECOMPATIBILITYSTRING
     SYMBOL_SIZES "SetDaycareCompatibilityString=64")
+add_agbcc_module(B6472_DAYCARE_DAYCARE_FINDEMPTYSPOT daycare_b6472_daycare_findemptyspot NO_APPEND
+    SOURCE daycare DEFINES B6472_DAYCARE_DAYCARE_FINDEMPTYSPOT
+    SYMBOL_SIZES "Daycare_FindEmptySpot=48")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -91,6 +94,8 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getmonnick)\n"
     "    \"${C_BUILD_DIR}/daycare_b6465_countpokemonindaycare.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6465_after_countpokemonindaycare)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6472_daycare_findemptyspot.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6472_after_daycare_findemptyspot)\n"
     "    \"${C_BUILD_DIR}/daycare_b6442_storepokemoninemptydaycareslot.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6442_after_storepokemoninemptydaycareslot)\n"
     "    \"${C_BUILD_DIR}/daycare_b6465_storeselectedpokemonindaycare.o\"(.text)\n"
@@ -173,6 +178,7 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6465_storeselectedpokemonindaycare.o"
         "${C_BUILD_DIR}/daycare_b6467_clearalldaycaredata.o"
         "${C_BUILD_DIR}/daycare_b6470_setdaycarecompatibilitystring.o"
+        "${C_BUILD_DIR}/daycare_b6472_daycare_findemptyspot.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -202,4 +208,5 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6465_storeselectedpokemonindaycare.o"
         "${C_BUILD_DIR}/daycare_b6467_clearalldaycaredata.o"
         "${C_BUILD_DIR}/daycare_b6470_setdaycarecompatibilitystring.o"
+        "${C_BUILD_DIR}/daycare_b6472_daycare_findemptyspot.o"
     VERBATIM)

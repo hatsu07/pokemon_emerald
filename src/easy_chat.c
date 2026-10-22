@@ -1,3 +1,14 @@
+#if defined(B6472_EASY_CHAT_UPDATEMAINCURSORONBUTTONS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sEasyChatClearControlText[];extern u8 *sScreenControl;extern u8 GetMainCursorColumn(void);extern void SetMainCursorPos(u8,u8);
+u8 UpdateMainCursorOnButtons(void){u8 *text=sEasyChatClearControlText;u8 column=GetMainCursorColumn();u8 *p=sScreenControl;u32 index=(u32)column+(u32)p[10]*4;SetMainCursorPos(text[index],10);return 0;}
+#else
 #if defined(B6470_EASY_CHAT_STARTCONFIRMEXITPROMPT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -492,3 +503,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6472 proven ROM-exact pure-C slices */

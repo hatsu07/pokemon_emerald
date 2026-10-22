@@ -149,6 +149,9 @@ add_agbcc_module(B6470_EASY_CHAT_STARTCONFIRMEXITPROMPT easy_chat_b6470_startcon
 add_agbcc_module(B6470_EASY_CHAT_GETNUMTRENDYSAYINGSUNLOCKED easy_chat_b6470_getnumtrendysayingsunlocked NO_APPEND
     SOURCE easy_chat DEFINES B6470_EASY_CHAT_GETNUMTRENDYSAYINGSUNLOCKED
     SYMBOL_SIZES "GetNumTrendySayingsUnlocked=44")
+add_agbcc_module(B6472_EASY_CHAT_UPDATEMAINCURSORONBUTTONS easy_chat_b6472_updatemaincursoronbuttons NO_APPEND
+    SOURCE easy_chat DEFINES B6472_EASY_CHAT_UPDATEMAINCURSORONBUTTONS
+    SYMBOL_SIZES "UpdateMainCursorOnButtons=48")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -222,6 +225,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6451_after_freeeasychatscreencontrol)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6428_starteasychatfunction.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6428_after_starteasychatfunction)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6472_updatemaincursoronbuttons.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6472_after_updatemaincursoronbuttons)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_createeasychatyesnomenu)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6458_drawlowerwindow.o\"(.text)\n"
@@ -314,6 +319,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6458_initializeeasychatwordarray.o"
         "${C_BUILD_DIR}/easy_chat_b6470_startconfirmexitprompt.o"
         "${C_BUILD_DIR}/easy_chat_b6470_getnumtrendysayingsunlocked.o"
+        "${C_BUILD_DIR}/easy_chat_b6472_updatemaincursoronbuttons.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -367,4 +373,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6458_initializeeasychatwordarray.o"
         "${C_BUILD_DIR}/easy_chat_b6470_startconfirmexitprompt.o"
         "${C_BUILD_DIR}/easy_chat_b6470_getnumtrendysayingsunlocked.o"
+        "${C_BUILD_DIR}/easy_chat_b6472_updatemaincursoronbuttons.o"
     VERBATIM)

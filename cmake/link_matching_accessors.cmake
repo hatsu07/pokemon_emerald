@@ -120,6 +120,9 @@ add_agbcc_module(B6467_LINK_GETMULTIPLAYERID link_b6467_getmultiplayerid NO_APPE
 add_agbcc_module(B6470_LINK_SENDRECVDONE link_b6470_sendrecvdone NO_APPEND
     SOURCE link DEFINES B6470_LINK_SENDRECVDONE
     SYMBOL_SIZES "SendRecvDone=48")
+add_agbcc_module(B6472_LINK_GETLINKPLAYERCOUNT link_b6472_getlinkplayercount NO_APPEND
+    SOURCE link DEFINES B6472_LINK_GETLINKPLAYERCOUNT
+    SYMBOL_SIZES "GetLinkPlayerCount=44")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -139,6 +142,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6417_after_clearlinkcallback)\n"
     "    \"${C_BUILD_DIR}/link_b6417_clearlinkcallback_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6417_after_clearlinkcallback_2)\n"
+    "    \"${C_BUILD_DIR}/link_b6472_getlinkplayercount.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6472_after_getlinkplayercount)\n"
     "    \"${C_BUILD_DIR}/link_b6442_link_anypartnersplayingrubyorsapphire.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_link_anypartnersplayingrubyorsapphire)\n"
     "    \"${C_BUILD_DIR}/link_b6435_openlinktimed.o\"(.text)\n"
@@ -267,6 +272,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6462_initlink.o"
         "${C_BUILD_DIR}/link_b6467_getmultiplayerid.o"
         "${C_BUILD_DIR}/link_b6470_sendrecvdone.o"
+        "${C_BUILD_DIR}/link_b6472_getlinkplayercount.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -314,4 +320,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6462_initlink.o"
         "${C_BUILD_DIR}/link_b6467_getmultiplayerid.o"
         "${C_BUILD_DIR}/link_b6470_sendrecvdone.o"
+        "${C_BUILD_DIR}/link_b6472_getlinkplayercount.o"
     VERBATIM)
