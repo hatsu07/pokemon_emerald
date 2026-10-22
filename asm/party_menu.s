@@ -12775,35 +12775,7 @@ _081B69C8: .4byte sTMHMMoves
 
 	.section .text.b6417_after_ismovehm, "ax", %progbits
 
-	thumb_func_start MonKnowsMove
-MonKnowsMove:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r5, r1, #0x10
-	movs r4, #0
-_081B6A06:
-	adds r1, r4, #0
-	adds r1, #0xd
-	adds r0, r6, #0
-	bl GetMonData
-	cmp r0, r5
-	bne _081B6A18
-	movs r0, #1
-	b _081B6A24
-_081B6A18:
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #3
-	bls _081B6A06
-	movs r0, #0
-_081B6A24:
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MonKnowsMove
+	.section .text.b6505_after_monknowsmove, "ax", %progbits
 
 	thumb_func_start DisplayLearnMoveMessage
 DisplayLearnMoveMessage:
@@ -13159,32 +13131,7 @@ _081B6D30:
 
 	.section .text.b6490_after_task_showsummaryscreentoforgetmove, "ax", %progbits
 
-	thumb_func_start CB2_ShowSummaryScreenToForgetMove
-CB2_ShowSummaryScreenToForgetMove:
-	push {r4, lr}
-	sub sp, #4
-	ldr r0, _081B6D90
-	ldr r4, _081B6D94
-	ldrb r1, [r4, #9]
-	ldr r2, _081B6D98
-	ldrb r2, [r2]
-	subs r2, #1
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	ldr r3, _081B6D9C
-	ldrh r4, [r4, #0xe]
-	str r4, [sp]
-	bl ShowSelectMovePokemonSummaryScreen
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B6D90: .4byte gPlayerParty
-_081B6D94: .4byte gPartyMenu
-_081B6D98: .4byte gPlayerPartyCount
-_081B6D9C: .4byte CB2_ReturnToPartyMenuWhileLearningMove
-	thumb_func_end CB2_ShowSummaryScreenToForgetMove
+	.section .text.b6505_after_cb2_showsummaryscreentoforgetmove, "ax", %progbits
 
 	.section .text.b6470_after_cb2_returntopartymenuwhilelearningmove, "ax", %progbits
 

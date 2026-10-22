@@ -1,3 +1,26 @@
+#if defined(B6505_PARTY_MENU_MONKNOWSMOVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetMonData(const void*,s32);
+u8 MonKnowsMove(const void *mon,u16 move){u8 i;for(i=0;i<=3;i++){if(GetMonData(mon,i+13)==move)return 1;}return 0;}
+
+#elif defined(B6505_PARTY_MENU_CB2_SHOWSUMMARYSCREENTOFORGETMOVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPlayerParty[],gPartyMenu[],gPlayerPartyCount;extern void CB2_ReturnToPartyMenuWhileLearningMove(void),ShowSelectMovePokemonSummaryScreen(void*,u8,u8,BFn,u16);
+void CB2_ShowSummaryScreenToForgetMove(void){ShowSelectMovePokemonSummaryScreen(gPlayerParty,gPartyMenu[9],(u8)(gPlayerPartyCount-1),CB2_ReturnToPartyMenuWhileLearningMove,*(u16*)(gPartyMenu+14));}
+
+#else
 #if defined(B6500_PARTY_MENU_TASK_SWITCHITEMSYESNO)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -850,3 +873,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6497 proven ROM-exact pure-C slices */
 
 #endif /* Batch6500 proven ROM-exact pure-C slices */
+
+#endif /* Batch6505 proven ROM-exact pure-C slices */

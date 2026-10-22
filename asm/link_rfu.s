@@ -3,45 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start rfu_LMAN_REQBN_softReset_and_checkID
-rfu_LMAN_REQBN_softReset_and_checkID:
-	push {r4, lr}
-	bl rfu_REQBN_softReset_and_checkID
-	adds r4, r0, #0
-	ldr r0, _0800B9C0
-	cmp r4, r0
-	bne _0800B990
-	ldr r1, _0800B9C4
-	movs r0, #1
-	strb r0, [r1, #8]
-_0800B990:
-	ldr r0, _0800B9C4
-	ldrb r2, [r0, #4]
-	adds r1, r0, #0
-	cmp r2, #0x17
-	beq _0800B9A4
-	cmp r2, #1
-	beq _0800B9A4
-	movs r0, #0
-	strb r0, [r1, #5]
-	strb r0, [r1, #4]
-_0800B9A4:
-	movs r0, #0
-	strb r0, [r1, #7]
-	strb r0, [r1, #0xd]
-	strb r0, [r1, #1]
-	strb r0, [r1]
-	movs r0, #0xff
-	strb r0, [r1, #6]
-	bl rfu_LMAN_managerChangeAgbClockMaster
-	adds r0, r4, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0800B9C0: .4byte 0x8001
-_0800B9C4: .4byte sRfuLinkWork5
-	thumb_func_end rfu_LMAN_REQBN_softReset_and_checkID
+	.section .text.b6505_after_rfu_lman_reqbn_softreset_and_checkid, "ax", %progbits
 
 	thumb_func_start rfu_REQ_sendData_wrapper
 rfu_REQ_sendData_wrapper:
@@ -7015,41 +6977,7 @@ _0800F24C: .4byte 0x996
 _0800F250: .4byte 0x000008F6
 	thumb_func_end LoadLinkPlayerIds
 
-	thumb_func_start SendKeysToRfu
-SendKeysToRfu:
-	push {lr}
-	ldr r0, _0800F28C
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _0800F286
-	ldr r3, _0800F290
-	ldrh r2, [r3]
-	cmp r2, #0
-	beq _0800F286
-	ldr r0, _0800F294
-	ldrb r0, [r0]
-	cmp r0, #1
-	beq _0800F286
-	ldr r1, _0800F298
-	ldrb r0, [r1]
-	adds r0, #1
-	strb r0, [r1]
-	ldrb r0, [r1]
-	lsls r0, r0, #8
-	orrs r0, r2
-	strh r0, [r3]
-	movs r0, #0xbe
-	lsls r0, r0, #8
-	bl RfuPrepareSendBuffer
-_0800F286:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800F28C: .4byte sLinkWork37
-_0800F290: .4byte sRuntimeWork16
-_0800F294: .4byte gLinkTransferringData
-_0800F298: .4byte sRfuLinkWork2
-	thumb_func_end SendKeysToRfu
+	.section .text.b6505_after_sendkeystorfu, "ax", %progbits
 
 
 	.section .text.link_rfu_after_gethostrfugamedata, "ax", %progbits

@@ -217,11 +217,19 @@ add_agbcc_module(B6497_LINK_RFU_CREATETASK_RFURECONNECTWITHPARENT link_rfu_b6497
 add_agbcc_module(B6500_LINK_RFU_INITCHILDRECVBUFFERS link_rfu_b6500_initchildrecvbuffers NO_APPEND
     SOURCE link_rfu DEFINES B6500_LINK_RFU_INITCHILDRECVBUFFERS
     SYMBOL_SIZES "InitChildRecvBuffers=72")
+add_agbcc_module(B6505_LINK_RFU_RFU_LMAN_REQBN_SOFTRESET_AND_CHECKID link_rfu_b6505_rfu_lman_reqbn_softreset_and_checkid NO_APPEND
+    SOURCE link_rfu DEFINES B6505_LINK_RFU_RFU_LMAN_REQBN_SOFTRESET_AND_CHECKID
+    SYMBOL_SIZES "rfu_LMAN_REQBN_softReset_and_checkID=76")
+add_agbcc_module(B6505_LINK_RFU_SENDKEYSTORFU link_rfu_b6505_sendkeystorfu NO_APPEND
+    SOURCE link_rfu DEFINES B6505_LINK_RFU_SENDKEYSTORFU
+    SYMBOL_SIZES "SendKeysToRfu=72")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6505_rfu_lman_reqbn_softreset_and_checkid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6505_after_rfu_lman_reqbn_softreset_and_checkid)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6417_rfu_lman_endmanager.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6417_after_rfu_lman_endmanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6487_rfu_lman_initializerfu.o\"(.text)\n"
@@ -272,6 +280,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_stopunionroomlinkmanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6480_readysenddataforslots.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6480_after_readysenddataforslots)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6505_sendkeystorfu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6505_after_sendkeystorfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_gethostrfugamedata)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6397_issendingkeystorfu.o\"(.text)\n"
@@ -448,6 +458,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6495_linkleaderreadytoexitstandby.o"
         "${C_BUILD_DIR}/link_rfu_b6497_createtask_rfureconnectwithparent.o"
         "${C_BUILD_DIR}/link_rfu_b6500_initchildrecvbuffers.o"
+        "${C_BUILD_DIR}/link_rfu_b6505_rfu_lman_reqbn_softreset_and_checkid.o"
+        "${C_BUILD_DIR}/link_rfu_b6505_sendkeystorfu.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -523,4 +535,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6495_linkleaderreadytoexitstandby.o"
         "${C_BUILD_DIR}/link_rfu_b6497_createtask_rfureconnectwithparent.o"
         "${C_BUILD_DIR}/link_rfu_b6500_initchildrecvbuffers.o"
+        "${C_BUILD_DIR}/link_rfu_b6505_rfu_lman_reqbn_softreset_and_checkid.o"
+        "${C_BUILD_DIR}/link_rfu_b6505_sendkeystorfu.o"
     VERBATIM)

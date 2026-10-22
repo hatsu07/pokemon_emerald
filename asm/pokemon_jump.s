@@ -6834,52 +6834,7 @@ _0802E01A:
 
 	.section .text.b6435_after_resetpokejumpresults, "ax", %progbits
 
-	thumb_func_start TryUpdateRecords
-TryUpdateRecords:
-	push {r4, r5, r6, lr}
-	adds r4, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r5, r1, #0x10
-	lsls r2, r2, #0x10
-	lsrs r6, r2, #0x10
-	bl GetPokeJumpRecords
-	adds r1, r0, #0
-	movs r2, #0
-	ldr r0, [r1, #0xc]
-	cmp r0, r4
-	bhs _0802E070
-	ldr r0, _0802E098
-	cmp r4, r0
-	bhi _0802E070
-	str r4, [r1, #0xc]
-	movs r2, #1
-_0802E070:
-	ldrh r0, [r1]
-	cmp r0, r5
-	bhs _0802E080
-	ldr r0, _0802E09C
-	cmp r5, r0
-	bhi _0802E080
-	strh r5, [r1]
-	movs r2, #1
-_0802E080:
-	ldrh r0, [r1, #4]
-	cmp r0, r6
-	bhs _0802E090
-	ldr r0, _0802E09C
-	cmp r6, r0
-	bhi _0802E090
-	strh r6, [r1, #4]
-	movs r2, #1
-_0802E090:
-	adds r0, r2, #0
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0802E098: .4byte 0x18696
-_0802E09C: .4byte 0x0000270F
-	thumb_func_end TryUpdateRecords
+	.section .text.b6505_after_tryupdaterecords, "ax", %progbits
 
 	.section .text.b6451_after_incrementgameswithmaxplayers, "ax", %progbits
 

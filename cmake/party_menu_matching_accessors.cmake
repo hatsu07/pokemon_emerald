@@ -216,6 +216,12 @@ add_agbcc_module(B6500_PARTY_MENU_TASK_STOPLEARNINGMOVEYESNO party_menu_b6500_ta
 add_agbcc_module(B6500_PARTY_MENU_TASK_SWITCHITEMSFROMBAGYESNO party_menu_b6500_task_switchitemsfrombagyesno NO_APPEND
     SOURCE party_menu DEFINES B6500_PARTY_MENU_TASK_SWITCHITEMSFROMBAGYESNO
     SYMBOL_SIZES "Task_SwitchItemsFromBagYesNo=52")
+add_agbcc_module(B6505_PARTY_MENU_MONKNOWSMOVE party_menu_b6505_monknowsmove NO_APPEND
+    SOURCE party_menu DEFINES B6505_PARTY_MENU_MONKNOWSMOVE
+    SYMBOL_SIZES "MonKnowsMove=48")
+add_agbcc_module(B6505_PARTY_MENU_CB2_SHOWSUMMARYSCREENTOFORGETMOVE party_menu_b6505_cb2_showsummaryscreentoforgetmove NO_APPEND
+    SOURCE party_menu DEFINES B6505_PARTY_MENU_CB2_SHOWSUMMARYSCREENTOFORGETMOVE
+    SYMBOL_SIZES "CB2_ShowSummaryScreenToForgetMove=56")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -323,10 +329,14 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_isitemflute)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_ismovehm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_ismovehm)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6505_monknowsmove.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6505_after_monknowsmove)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6500_task_replacemoveyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_replacemoveyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6490_task_showsummaryscreentoforgetmove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6490_after_task_showsummaryscreentoforgetmove)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6505_cb2_showsummaryscreentoforgetmove.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6505_after_cb2_showsummaryscreentoforgetmove)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6470_cb2_returntopartymenuwhilelearningmove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6470_after_cb2_returntopartymenuwhilelearningmove)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6500_task_stoplearningmoveyesno.o\"(.text)\n"
@@ -450,6 +460,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6500_task_replacemoveyesno.o"
         "${C_BUILD_DIR}/party_menu_b6500_task_stoplearningmoveyesno.o"
         "${C_BUILD_DIR}/party_menu_b6500_task_switchitemsfrombagyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6505_monknowsmove.o"
+        "${C_BUILD_DIR}/party_menu_b6505_cb2_showsummaryscreentoforgetmove.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -526,4 +538,6 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6500_task_replacemoveyesno.o"
         "${C_BUILD_DIR}/party_menu_b6500_task_stoplearningmoveyesno.o"
         "${C_BUILD_DIR}/party_menu_b6500_task_switchitemsfrombagyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6505_monknowsmove.o"
+        "${C_BUILD_DIR}/party_menu_b6505_cb2_showsummaryscreentoforgetmove.o"
     VERBATIM)

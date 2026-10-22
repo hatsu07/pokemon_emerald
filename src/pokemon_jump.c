@@ -1,3 +1,15 @@
+#if defined(B6505_POKEMON_JUMP_TRYUPDATERECORDS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *GetPokeJumpRecords(void);
+u8 TryUpdateRecords(u32 score,u16 wins,u16 streak){u8 *p=GetPokeJumpRecords();u8 changed=0;if(*(u32*)(p+12)<score&&score<=0x18696){*(u32*)(p+12)=score;changed=1;}if(*(u16*)p<wins&&wins<=9999){*(u16*)p=wins;changed=1;}if(*(u16*)(p+4)<streak&&streak<=9999){*(u16*)(p+4)=streak;changed=1;}return changed;}
+
+#else
 #if defined(B6500_POKEMON_JUMP_GFX_ISMONINTROBOUNCEACTIVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -751,3 +763,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6497 proven ROM-exact pure-C slices */
 
 #endif /* Batch6500 proven ROM-exact pure-C slices */
+
+#endif /* Batch6505 proven ROM-exact pure-C slices */

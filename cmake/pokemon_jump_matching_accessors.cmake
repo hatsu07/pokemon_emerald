@@ -182,6 +182,9 @@ add_agbcc_module(B6500_POKEMON_JUMP_GFX_ISMONINTROBOUNCEACTIVE pokemon_jump_b650
 add_agbcc_module(B6500_POKEMON_JUMP_CREATESTATICCOUNTDOWNTASK pokemon_jump_b6500_createstaticcountdowntask NO_APPEND
     SOURCE pokemon_jump DEFINES B6500_POKEMON_JUMP_CREATESTATICCOUNTDOWNTASK
     SYMBOL_SIZES "CreateStaticCountdownTask=76")
+add_agbcc_module(B6505_POKEMON_JUMP_TRYUPDATERECORDS pokemon_jump_b6505_tryupdaterecords NO_APPEND
+    SOURCE pokemon_jump DEFINES B6505_POKEMON_JUMP_TRYUPDATERECORDS
+    SYMBOL_SIZES "TryUpdateRecords=84")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -297,6 +300,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.pokemon_jump_after_getpokejumprecords)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6435_resetpokejumpresults.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6435_after_resetpokejumpresults)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6505_tryupdaterecords.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6505_after_tryupdaterecords)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_incrementgameswithmaxplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_incrementgameswithmaxplayers)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6465_showpokemonjumprecords.o\"(.text)\n"
@@ -380,6 +385,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6497_updatebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6500_gfx_ismonintrobounceactive.o"
         "${C_BUILD_DIR}/pokemon_jump_b6500_createstaticcountdowntask.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6505_tryupdaterecords.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -444,4 +450,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6497_updatebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6500_gfx_ismonintrobounceactive.o"
         "${C_BUILD_DIR}/pokemon_jump_b6500_createstaticcountdowntask.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6505_tryupdaterecords.o"
     VERBATIM)

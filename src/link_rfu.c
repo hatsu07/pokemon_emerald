@@ -1,3 +1,26 @@
+#if defined(B6505_LINK_RFU_RFU_LMAN_REQBN_SOFTRESET_AND_CHECKID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork5[];extern u32 rfu_REQBN_softReset_and_checkID(void);extern void rfu_LMAN_managerChangeAgbClockMaster(void);
+u32 rfu_LMAN_REQBN_softReset_and_checkID(void){u32 result=rfu_REQBN_softReset_and_checkID();if(result==0x8001)sRfuLinkWork5[8]=1;if(sRfuLinkWork5[4]!=23&&sRfuLinkWork5[4]!=1){sRfuLinkWork5[5]=0;sRfuLinkWork5[4]=0;}sRfuLinkWork5[7]=0;sRfuLinkWork5[13]=0;sRfuLinkWork5[1]=0;sRfuLinkWork5[0]=0;sRfuLinkWork5[6]=0xff;rfu_LMAN_managerChangeAgbClockMaster();return result;}
+
+#elif defined(B6505_LINK_RFU_SENDKEYSTORFU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sLinkWork37,gLinkTransferringData,sRfuLinkWork2;extern u16 sRuntimeWork16;extern void RfuPrepareSendBuffer(u16);
+void SendKeysToRfu(void){if(sLinkWork37!=0&&sRuntimeWork16!=0&&gLinkTransferringData!=1){sRfuLinkWork2++;sRuntimeWork16|=((u16)sRfuLinkWork2<<8);RfuPrepareSendBuffer(0xbe00);}}
+
+#else
 #if defined(B6500_LINK_RFU_INITCHILDRECVBUFFERS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -815,3 +838,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6497 proven ROM-exact pure-C slices */
 
 #endif /* Batch6500 proven ROM-exact pure-C slices */
+
+#endif /* Batch6505 proven ROM-exact pure-C slices */
