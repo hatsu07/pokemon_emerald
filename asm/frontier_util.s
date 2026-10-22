@@ -882,32 +882,7 @@ _081A1DD4: .4byte gText_FrontierOpenLevelResultsLabel
 _081A1DD8: .4byte gEasyChatWordJP_Voices_Index08_Copy1
 	thumb_func_end ShowTowerResultsWindow
 
-	thumb_func_start DomeGetWinStreak
-DomeGetWinStreak:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	ldr r2, _081A1E00
-	ldr r2, [r2]
-	lsrs r1, r1, #0x17
-	lsrs r0, r0, #0x16
-	adds r1, r1, r0
-	ldr r0, _081A1E04
-	adds r2, r2, r0
-	adds r2, r2, r1
-	ldrh r0, [r2]
-	ldr r1, _081A1E08
-	cmp r0, r1
-	bls _081A1DFC
-	adds r0, r1, #0
-_081A1DFC:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A1E00: .4byte gSaveBlock2Ptr
-_081A1E04: .4byte 0x00000D0C
-_081A1E08: .4byte 0x0000270F
-	thumb_func_end DomeGetWinStreak
+	.section .text.b6444_after_domegetwinstreak, "ax", %progbits
 
 	thumb_func_start PrintTwoStrings
 PrintTwoStrings:
@@ -4293,25 +4268,7 @@ _081A3AC0: .4byte 0x00000EBA
 _081A3AC4: .4byte 0x0000FFFF
 	thumb_func_end GiveBattlePoints
 
-	thumb_func_start GetFacilitySymbolCount
-GetFacilitySymbolCount:
-	push {r4, lr}
-	ldr r0, _081A3AE8
-	bl VarGet
-	ldr r4, _081A3AEC
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetPlayerSymbolCountForFacility
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A3AE8: .4byte 0x000040CF
-_081A3AEC: .4byte gSpecialVar_Result
-	thumb_func_end GetFacilitySymbolCount
+	.section .text.b6444_after_getfacilitysymbolcount, "ax", %progbits
 
 	thumb_func_start GiveFacilitySymbol
 GiveFacilitySymbol:

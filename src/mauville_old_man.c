@@ -1,3 +1,14 @@
+#if defined(B6444_MAUVILLE_OLD_MAN_STARTBARDSONG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void Task_BardSong(u8);extern u8 CreateTask(BFn,u8);extern u8 gTasks[];void StartBardSong(u8 value){u8 id=CreateTask((BFn)Task_BardSong,0x50);u8 *base=gTasks;u32 idx=(u32)id<<2;idx+=id;idx<<=3;*(u16 *)(base+idx+0x12)=value;}
+#else
 #if defined(B6442_MAUVILLE_OLD_MAN_STORYTELLERGETGAMESTAT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -185,3 +196,5 @@ void SetupTrader(void) { Storyteller_ResetFlag(); }
 #endif /* Batch6439 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6444 proven ROM-exact pure-C slices */

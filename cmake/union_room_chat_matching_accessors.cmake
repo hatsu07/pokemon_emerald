@@ -70,6 +70,9 @@ add_agbcc_module(B6442_UNION_ROOM_CHAT_HIDEKEYBOARDSWAPMENU union_room_chat_b644
 add_agbcc_module(B6442_UNION_ROOM_CHAT_LOADCHATUNUSEDPALETTEANDCLEARBG3TILE union_room_chat_b6442_loadchatunusedpaletteandclearbg3tile NO_APPEND
     SOURCE union_room_chat DEFINES B6442_UNION_ROOM_CHAT_LOADCHATUNUSEDPALETTEANDCLEARBG3TILE
     SYMBOL_SIZES "LoadChatUnusedPaletteAndClearBg3Tile=36")
+add_agbcc_module(B6444_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYARROW union_room_chat_b6444_spritecb_textentryarrow NO_APPEND
+    SOURCE union_room_chat DEFINES B6444_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYARROW
+    SYMBOL_SIZES "SpriteCB_TextEntryArrow=44")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -125,6 +128,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6442_after_loadchatunusedpaletteandclearbg3tile)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6426_freesprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6426_after_freesprites)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6444_spritecb_textentryarrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6444_after_spritecb_textentryarrow)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -157,6 +162,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6437_getlengthofmessageentry.o"
         "${C_BUILD_DIR}/union_room_chat_b6442_hidekeyboardswapmenu.o"
         "${C_BUILD_DIR}/union_room_chat_b6442_loadchatunusedpaletteandclearbg3tile.o"
+        "${C_BUILD_DIR}/union_room_chat_b6444_spritecb_textentryarrow.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -184,4 +190,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6437_getlengthofmessageentry.o"
         "${C_BUILD_DIR}/union_room_chat_b6442_hidekeyboardswapmenu.o"
         "${C_BUILD_DIR}/union_room_chat_b6442_loadchatunusedpaletteandclearbg3tile.o"
+        "${C_BUILD_DIR}/union_room_chat_b6444_spritecb_textentryarrow.o"
     VERBATIM)

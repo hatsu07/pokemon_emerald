@@ -215,26 +215,7 @@ _08098F84: .4byte PetalburgCity_MapScripts
 	.section .text.scrcmd_after_bulk_08098f9c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08098fb4, "ax", %progbits
 
-	thumb_func_start ScrCmd_loadword
-ScrCmd_loadword:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	ldr r0, [r4, #8]
-	ldrb r5, [r0]
-	adds r0, #1
-	str r0, [r4, #8]
-	adds r0, r4, #0
-	bl ScriptReadWord
-	lsls r5, r5, #2
-	adds r4, #0x64
-	adds r4, r4, r5
-	str r0, [r4]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_loadword
+	.section .text.b6444_after_scrcmd_loadword, "ax", %progbits
 
 	thumb_func_start ScrCmd_loadbytefromaddr
 ScrCmd_loadbytefromaddr:

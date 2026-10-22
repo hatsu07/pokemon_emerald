@@ -697,30 +697,7 @@ _08120B68: .4byte .LResetMauvilleOldManFlag_JumpTable
 	.align 2, 0
 	thumb_func_end ResetMauvilleOldManFlag
 
-	thumb_func_start StartBardSong
-StartBardSong:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _08120BC8
-	movs r1, #0x50
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _08120BCC
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	strh r4, [r1, #0x12]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08120BC8: .4byte Task_BardSong
-_08120BCC: .4byte gTasks
-	thumb_func_end StartBardSong
+	.section .text.b6444_after_startbardsong, "ax", %progbits
 
 	.section .text.b6371_after_enabletextprinters, "ax", %progbits
 

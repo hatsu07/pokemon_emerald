@@ -1,3 +1,24 @@
+#if defined(B6444_EASY_CHAT_SETSELECTEDWORD)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 GetWordIndexToReplace(void);extern u8 *sEasyChatScreen;void SetSelectedWord(u16 word){u32 n=(u32)GetWordIndexToReplace()<<16;u8 *p=sEasyChatScreen;n>>=15;p+=0x3c;p+=n;*(u16 *)p=word;}
+#elif defined(B6444_EASY_CHAT_GETUNLOCKEDEASYCHATGROUPID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sWordData;u8 GetUnlockedEasyChatGroupId(u8 index){u8 *p=sWordData;u16 len=*(u16 *)p;if(index>=len)return 0x16;{u32 n=(u32)index<<1;p+=2;p+=n;return *p;}}
+#else
 #if defined(B6442_EASY_CHAT_EASYCHAT_FREERESOURCES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -365,3 +386,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6437 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6444 proven ROM-exact pure-C slices */

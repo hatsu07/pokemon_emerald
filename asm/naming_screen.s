@@ -2930,25 +2930,7 @@ _080E3ACC: .4byte 0x00001E10
 
 	.section .text.b6442_after_inputinit, "ax", %progbits
 
-	thumb_func_start GetInputEvent
-GetInputEvent:
-	push {lr}
-	ldr r0, _080E3B00
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080E3B04
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	ldrb r0, [r1, #0xa]
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080E3B00: .4byte NamingScreen_Task_HandleInput
-_080E3B04: .4byte gTasks
-	thumb_func_end GetInputEvent
+	.section .text.b6444_after_getinputevent, "ax", %progbits
 
 	thumb_func_start SetInputState
 SetInputState:

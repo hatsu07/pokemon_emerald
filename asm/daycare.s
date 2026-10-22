@@ -2550,21 +2550,7 @@ _080709AE:
 _080709BC: .4byte gText_GenderlessSymbol
 	thumb_func_end AppendGenderSymbol
 
-	thumb_func_start AppendMonGenderSymbol
-AppendMonGenderSymbol:
-	push {r4, lr}
-	adds r4, r0, #0
-	adds r0, r1, #0
-	bl GetBoxMonGender
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl AppendGenderSymbol
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end AppendMonGenderSymbol
+	.section .text.b6444_after_appendmongendersymbol, "ax", %progbits
 
 	thumb_func_start GetDaycareLevelMenuText
 GetDaycareLevelMenuText:

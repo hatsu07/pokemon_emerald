@@ -62,6 +62,9 @@ add_agbcc_module(B6442_TRADE_REQUESTLINKDATA trade_b6442_requestlinkdata NO_APPE
 add_agbcc_module(B6442_TRADE__SETLINKDATA trade_b6442__setlinkdata NO_APPEND
     SOURCE trade DEFINES B6442_TRADE__SETLINKDATA
     SYMBOL_SIZES "_SetLinkData=20")
+add_agbcc_module(B6444_TRADE_TRADEGETMULTIPLAYERID trade_b6444_tradegetmultiplayerid NO_APPEND
+    SOURCE trade DEFINES B6444_TRADE_TRADEGETMULTIPLAYERID
+    SYMBOL_SIZES "TradeGetMultiplayerId=32")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -99,6 +102,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6417_after_spritecb_gbascreen)\n"
     "    \"${C_BUILD_DIR}/trade_b6430_clearlinktimeouttimer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6430_after_clearlinktimeouttimer)\n"
+    "    \"${C_BUILD_DIR}/trade_b6444_tradegetmultiplayerid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6444_after_tradegetmultiplayerid)\n"
     "    \"${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
     "    \"${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o\"(.text)\n"
@@ -131,6 +136,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o"
         "${C_BUILD_DIR}/trade_b6442_requestlinkdata.o"
         "${C_BUILD_DIR}/trade_b6442__setlinkdata.o"
+        "${C_BUILD_DIR}/trade_b6444_tradegetmultiplayerid.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -152,4 +158,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o"
         "${C_BUILD_DIR}/trade_b6442_requestlinkdata.o"
         "${C_BUILD_DIR}/trade_b6442__setlinkdata.o"
+        "${C_BUILD_DIR}/trade_b6444_tradegetmultiplayerid.o"
     VERBATIM)

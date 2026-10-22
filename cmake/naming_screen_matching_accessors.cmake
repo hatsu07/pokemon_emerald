@@ -83,6 +83,9 @@ add_agbcc_module(B6442_NAMING_SCREEN_NAMINGSCREEN_MOVECURSORTOOKBUTTON naming_sc
 add_agbcc_module(B6442_NAMING_SCREEN_INPUTINIT naming_screen_b6442_inputinit NO_APPEND
     SOURCE naming_screen DEFINES B6442_NAMING_SCREEN_INPUTINIT
     SYMBOL_SIZES "InputInit=20")
+add_agbcc_module(B6444_NAMING_SCREEN_GETINPUTEVENT naming_screen_b6444_getinputevent NO_APPEND
+    SOURCE naming_screen DEFINES B6444_NAMING_SCREEN_GETINPUTEVENT
+    SYMBOL_SIZES "GetInputEvent=36")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -116,6 +119,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_taskdummy2)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6442_inputinit.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6442_after_inputinit)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6444_getinputevent.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6444_after_getinputevent)\n"
     "    \"${C_BUILD_DIR}/naming_screen_inputstate2_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_inputstate2)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6428_namingscreen_inputstate_override.o\"(.text)\n"
@@ -167,6 +172,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6435_namingscreen_initdisplaymode.o"
         "${C_BUILD_DIR}/naming_screen_b6442_namingscreen_movecursortookbutton.o"
         "${C_BUILD_DIR}/naming_screen_b6442_inputinit.o"
+        "${C_BUILD_DIR}/naming_screen_b6444_getinputevent.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -193,4 +199,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6435_namingscreen_initdisplaymode.o"
         "${C_BUILD_DIR}/naming_screen_b6442_namingscreen_movecursortookbutton.o"
         "${C_BUILD_DIR}/naming_screen_b6442_inputinit.o"
+        "${C_BUILD_DIR}/naming_screen_b6444_getinputevent.o"
     VERBATIM)

@@ -80,6 +80,9 @@ add_agbcc_module(B6437_POKEMON_JUMP_SETPOKEJUMPTASK pokemon_jump_b6437_setpokeju
 add_agbcc_module(B6442_POKEMON_JUMP_GETNUMPOKEJUMPPLAYERS pokemon_jump_b6442_getnumpokejumpplayers NO_APPEND
     SOURCE pokemon_jump DEFINES B6442_POKEMON_JUMP_GETNUMPOKEJUMPPLAYERS
     SYMBOL_SIZES "GetNumPokeJumpPlayers=16")
+add_agbcc_module(B6444_POKEMON_JUMP_GFX_ISMONHITSHAKEACTIVE pokemon_jump_b6444_gfx_ismonhitshakeactive NO_APPEND
+    SOURCE pokemon_jump DEFINES B6444_POKEMON_JUMP_GFX_ISMONHITSHAKEACTIVE
+    SYMBOL_SIZES "Gfx_IsMonHitShakeActive=40")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -121,6 +124,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_isspeciesallowedinpokemonjump)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6430_resetpokejumpspritedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6430_after_resetpokejumpspritedata)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6444_gfx_ismonhitshakeactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6444_after_gfx_ismonhitshakeactive)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_initpokejumpgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_initpokejumpgfx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o\"(.text)\n"
@@ -176,6 +181,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6435_truncatetofirstwordonly.o"
         "${C_BUILD_DIR}/pokemon_jump_b6437_setpokejumptask.o"
         "${C_BUILD_DIR}/pokemon_jump_b6442_getnumpokejumpplayers.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6444_gfx_ismonhitshakeactive.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -206,4 +212,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6435_truncatetofirstwordonly.o"
         "${C_BUILD_DIR}/pokemon_jump_b6437_setpokejumptask.o"
         "${C_BUILD_DIR}/pokemon_jump_b6442_getnumpokejumpplayers.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6444_gfx_ismonhitshakeactive.o"
     VERBATIM)

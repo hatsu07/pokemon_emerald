@@ -48,6 +48,9 @@ add_agbcc_module(B6442_MAUVILLE_OLD_MAN_STORYTELLERGETGAMESTAT mauville_old_man_
 add_agbcc_module(B6442_MAUVILLE_OLD_MAN_SCRIPT_STORYTELLERDISPLAYSTORY mauville_old_man_b6442_script_storytellerdisplaystory NO_APPEND
     SOURCE mauville_old_man DEFINES B6442_MAUVILLE_OLD_MAN_SCRIPT_STORYTELLERDISPLAYSTORY
     SYMBOL_SIZES "Script_StorytellerDisplayStory=20")
+add_agbcc_module(B6444_MAUVILLE_OLD_MAN_STARTBARDSONG mauville_old_man_b6444_startbardsong NO_APPEND
+    SOURCE mauville_old_man DEFINES B6444_MAUVILLE_OLD_MAN_STARTBARDSONG
+    SYMBOL_SIZES "StartBardSong=48")
 set(B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/mauville_old_man_matching_partial.ld")
 file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -69,6 +72,8 @@ file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.mauville_old_man_after_setupstoryteller)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_setuptrader.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.mauville_old_man_after_setuptrader)\n"
+    "    \"${C_BUILD_DIR}/mauville_old_man_b6444_startbardsong.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6444_after_startbardsong)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6371_enabletextprinters.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6371_after_enabletextprinters)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6371_bardsong_textsubprinter.o\"(.text)\n"
@@ -114,6 +119,7 @@ add_custom_command(
         "${C_BUILD_DIR}/mauville_old_man_b6439_getstorybystat.o"
         "${C_BUILD_DIR}/mauville_old_man_b6442_storytellergetgamestat.o"
         "${C_BUILD_DIR}/mauville_old_man_b6442_script_storytellerdisplaystory.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6444_startbardsong.o"
     DEPENDS "${ASM_BUILD_DIR}/mauville_old_man.o"
         "${C_BUILD_DIR}/mauville_old_man_getcurrentmauvilleoldman.o"
         "${C_BUILD_DIR}/mauville_old_man_resettraderflag.o"
@@ -134,4 +140,5 @@ add_custom_command(
         "${C_BUILD_DIR}/mauville_old_man_b6439_getstorybystat.o"
         "${C_BUILD_DIR}/mauville_old_man_b6442_storytellergetgamestat.o"
         "${C_BUILD_DIR}/mauville_old_man_b6442_script_storytellerdisplaystory.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6444_startbardsong.o"
     VERBATIM)

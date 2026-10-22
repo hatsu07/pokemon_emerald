@@ -1,3 +1,24 @@
+#if defined(B6444_FRONTIER_UTIL_DOMEGETWINSTREAK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gSaveBlock2Ptr;u16 DomeGetWinStreak(u8 a,u8 b){u8 *p=gSaveBlock2Ptr;u32 offset=((u32)b<<1)+((u32)a<<2);p+=0xd0c;p+=offset;{u16 n=*(u16 *)p;if(n>9999)n=9999;return n;}}
+#elif defined(B6444_FRONTIER_UTIL_GETFACILITYSYMBOLCOUNT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 VarGet(u16);extern u8 GetPlayerSymbolCountForFacility(u8);extern u16 gSpecialVar_Result;void GetFacilitySymbolCount(void){u16 n=VarGet(0x40cf);u16 *dest=&gSpecialVar_Result;u8 v=(u8)n;u8 result=GetPlayerSymbolCountForFacility(v);*dest=result;}
+#else
 #if defined(B6442_FRONTIER_UTIL_PYRAMID_GETWINSTREAK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -157,3 +178,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* Batch6439 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6444 proven ROM-exact pure-C slices */

@@ -1,3 +1,14 @@
+#if defined(B6444_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYARROW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+void SpriteCB_TextEntryArrow(u8 *p){u32 n=*(u16 *)(p+0x2e)+1;u16 zero=0;*(u16 *)(p+0x2e)=n;if((s16)n>4){*(u16 *)(p+0x2e)=zero;n=*(u16 *)(p+0x24)+1;*(u16 *)(p+0x24)=n;if((s16)n>4)*(u16 *)(p+0x24)=zero;}}
+#else
 #if defined(B6442_UNION_ROOM_CHAT_HIDEKEYBOARDSWAPMENU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -270,3 +281,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6437 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6444 proven ROM-exact pure-C slices */

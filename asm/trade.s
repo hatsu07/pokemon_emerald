@@ -7254,25 +7254,7 @@ _0807A720:
 _0807A734: .4byte CB2_LinkError
 	thumb_func_end CheckForLinkTimeout
 
-	thumb_func_start TradeGetMultiplayerId
-TradeGetMultiplayerId:
-	push {lr}
-	ldr r0, _0807A748
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0807A74C
-	movs r0, #0
-	b _0807A754
-	.align 2, 0
-_0807A748: .4byte sLinkWork37
-_0807A74C:
-	bl GetMultiplayerId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-_0807A754:
-	pop {r1}
-	bx r1
-	thumb_func_end TradeGetMultiplayerId
+	.section .text.b6444_after_tradegetmultiplayerid, "ax", %progbits
 
 	thumb_func_start LoadTradeMonPic
 LoadTradeMonPic:

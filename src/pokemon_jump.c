@@ -1,3 +1,14 @@
+#if defined(B6444_POKEMON_JUMP_GFX_ISMONHITSHAKEACTIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void SpriteCB_MonHitShake(void);u8 Gfx_IsMonHitShakeActive(u32 addr,u32 offset){u8 result=0;offset<<=2;addr+=0x81a8;addr+=offset;{u8 *p=*(u8 **)addr;BFn f=*(BFn *)(p+28);if(f==SpriteCB_MonHitShake)result=1;}return result;}
+#else
 #if defined(B6442_POKEMON_JUMP_GETNUMPOKEJUMPPLAYERS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -343,3 +354,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6437 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6444 proven ROM-exact pure-C slices */

@@ -32,6 +32,12 @@ add_agbcc_module(B6439_FRONTIER_UTIL_PIKEGETWINSTREAK frontier_util_b6439_pikege
 add_agbcc_module(B6442_FRONTIER_UTIL_PYRAMID_GETWINSTREAK frontier_util_b6442_pyramid_getwinstreak NO_APPEND
     SOURCE frontier_util DEFINES B6442_FRONTIER_UTIL_PYRAMID_GETWINSTREAK
     SYMBOL_SIZES "Pyramid_GetWinStreak=44")
+add_agbcc_module(B6444_FRONTIER_UTIL_DOMEGETWINSTREAK frontier_util_b6444_domegetwinstreak NO_APPEND
+    SOURCE frontier_util DEFINES B6444_FRONTIER_UTIL_DOMEGETWINSTREAK
+    SYMBOL_SIZES "DomeGetWinStreak=48")
+add_agbcc_module(B6444_FRONTIER_UTIL_GETFACILITYSYMBOLCOUNT frontier_util_b6444_getfacilitysymbolcount NO_APPEND
+    SOURCE frontier_util DEFINES B6444_FRONTIER_UTIL_GETFACILITYSYMBOLCOUNT
+    SYMBOL_SIZES "GetFacilitySymbolCount=40")
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -47,6 +53,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6400_after_iswinstreakactive)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6432_towergetwinstreak.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6432_after_towergetwinstreak)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6444_domegetwinstreak.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6444_after_domegetwinstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6439_arenagetwinstreak.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6439_after_arenagetwinstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6439_pikegetwinstreak.o\"(.text)\n"
@@ -57,6 +65,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6435_after_script_getfrontierbrainstatus)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6417_istrainerfrontierbrain.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6417_after_istrainerfrontierbrain)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6444_getfacilitysymbolcount.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6444_after_getfacilitysymbolcount)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6417_checkbattletypeflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6417_after_checkbattletypeflag)\n"
     "    \"${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o\"(.text)\n"
@@ -80,6 +90,8 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6439_arenagetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6439_pikegetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6442_pyramid_getwinstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6444_domegetwinstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6444_getfacilitysymbolcount.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -94,4 +106,6 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6439_arenagetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6439_pikegetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6442_pyramid_getwinstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6444_domegetwinstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6444_getfacilitysymbolcount.o"
     VERBATIM)

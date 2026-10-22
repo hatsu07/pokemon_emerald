@@ -53,6 +53,9 @@ add_agbcc_module(B6442_DAYCARE_STOREPOKEMONINEMPTYDAYCARESLOT daycare_b6442_stor
 add_agbcc_module(B6442_DAYCARE_GETDAYCAREPOKEMONCOUNT daycare_b6442_getdaycarepokemoncount NO_APPEND
     SOURCE daycare DEFINES B6442_DAYCARE_GETDAYCAREPOKEMONCOUNT
     SYMBOL_SIZES "GetDaycarePokemonCount=36")
+add_agbcc_module(B6444_DAYCARE_APPENDMONGENDERSYMBOL daycare_b6444_appendmongendersymbol NO_APPEND
+    SOURCE daycare DEFINES B6444_DAYCARE_APPENDMONGENDERSYMBOL
+    SYMBOL_SIZES "AppendMonGenderSymbol=28")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -92,6 +95,8 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6442_after_getdaycarepokemoncount)\n"
     "    \"${C_BUILD_DIR}/daycare_getdaycarecompatibilityscorefromsave.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getdaycarecompatibilityscorefromsave)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6444_appendmongendersymbol.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6444_after_appendmongendersymbol)\n"
     "    \"${C_BUILD_DIR}/daycare_b6428_choosesenddaycaremon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6428_after_choosesenddaycaremon)\n"
     "  }\n"
@@ -119,6 +124,7 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6435_giveeggfromdaycare.o"
         "${C_BUILD_DIR}/daycare_b6442_storepokemoninemptydaycareslot.o"
         "${C_BUILD_DIR}/daycare_b6442_getdaycarepokemoncount.o"
+        "${C_BUILD_DIR}/daycare_b6444_appendmongendersymbol.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -139,4 +145,5 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6435_giveeggfromdaycare.o"
         "${C_BUILD_DIR}/daycare_b6442_storepokemoninemptydaycareslot.o"
         "${C_BUILD_DIR}/daycare_b6442_getdaycarepokemoncount.o"
+        "${C_BUILD_DIR}/daycare_b6444_appendmongendersymbol.o"
     VERBATIM)

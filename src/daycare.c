@@ -1,3 +1,14 @@
+#if defined(B6444_DAYCARE_APPENDMONGENDERSYMBOL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 GetBoxMonGender(void *);extern u32 AppendGenderSymbol(void *,u8);u32 AppendMonGenderSymbol(void *out,void *mon){u8 gender=GetBoxMonGender(mon);return AppendGenderSymbol(out,gender);}
+#else
 #if defined(B6442_DAYCARE_STOREPOKEMONINEMPTYDAYCARESLOT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -207,3 +218,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6444 proven ROM-exact pure-C slices */

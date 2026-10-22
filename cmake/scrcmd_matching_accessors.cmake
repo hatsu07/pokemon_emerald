@@ -404,6 +404,9 @@ add_agbcc_module(B6442_SCRCMD_SCRCMD_COMPARE_ADDR_TO_VALUE scrcmd_b6442_scrcmd_c
 add_agbcc_module(B6442_SCRCMD_WAITFORFANFAREFINISH scrcmd_b6442_waitforfanfarefinish NO_APPEND
     SOURCE scrcmd DEFINES B6442_SCRCMD_WAITFORFANFAREFINISH
     SYMBOL_SIZES "WaitForFanfareFinish=16")
+add_agbcc_module(B6444_SCRCMD_SCRCMD_LOADWORD scrcmd_b6444_scrcmd_loadword NO_APPEND
+    SOURCE scrcmd DEFINES B6444_SCRCMD_SCRCMD_LOADWORD
+    SYMBOL_SIZES "ScrCmd_loadword=36")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -447,6 +450,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08098f9c)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08098fb4.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08098fb4)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6444_scrcmd_loadword.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6444_after_scrcmd_loadword)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099014.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099014)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809908c.o\"(.text)\n"
@@ -920,6 +925,7 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6437_isdooranimationstopped.o"
         "${C_BUILD_DIR}/scrcmd_b6442_scrcmd_compare_addr_to_value.o"
         "${C_BUILD_DIR}/scrcmd_b6442_waitforfanfarefinish.o"
+        "${C_BUILD_DIR}/scrcmd_b6444_scrcmd_loadword.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1090,4 +1096,5 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6437_isdooranimationstopped.o"
         "${C_BUILD_DIR}/scrcmd_b6442_scrcmd_compare_addr_to_value.o"
         "${C_BUILD_DIR}/scrcmd_b6442_waitforfanfarefinish.o"
+        "${C_BUILD_DIR}/scrcmd_b6444_scrcmd_loadword.o"
     VERBATIM)

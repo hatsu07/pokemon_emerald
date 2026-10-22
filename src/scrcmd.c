@@ -1,3 +1,14 @@
+#if defined(B6444_SCRCMD_SCRCMD_LOADWORD)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u32 ScriptReadWord(void *);u8 ScrCmd_loadword(u8 *ctx){u8 *s=*(u8 **)(ctx+8);u8 n=*s;u32 x;*(u8 **)(ctx+8)=s+1;x=ScriptReadWord(ctx);{u32 off=(u32)n<<2;u8 *p=ctx+0x64;p+=off;*(u32 *)p=x;}return 0;}
+#else
 #if defined(B6442_SCRCMD_SCRCMD_COMPARE_ADDR_TO_VALUE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -918,3 +929,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6437 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6444 proven ROM-exact pure-C slices */

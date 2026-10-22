@@ -5499,32 +5499,7 @@ _08020804:
 	.align 2, 0
 	thumb_func_end SpriteCB_TextEntryCursor
 
-	thumb_func_start SpriteCB_TextEntryArrow
-SpriteCB_TextEntryArrow:
-	push {lr}
-	adds r1, r0, #0
-	ldrh r0, [r1, #0x2e]
-	adds r0, #1
-	movs r2, #0
-	strh r0, [r1, #0x2e]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #4
-	ble _08020832
-	strh r2, [r1, #0x2e]
-	ldrh r0, [r1, #0x24]
-	adds r0, #1
-	strh r0, [r1, #0x24]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #4
-	ble _08020832
-	strh r2, [r1, #0x24]
-_08020832:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SpriteCB_TextEntryArrow
+	.section .text.b6444_after_spritecb_textentryarrow, "ax", %progbits
 
 	thumb_func_start CreateRButtonSprites
 CreateRButtonSprites:

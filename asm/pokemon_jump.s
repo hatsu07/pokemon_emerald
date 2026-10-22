@@ -4404,28 +4404,7 @@ _0802C904: .4byte 0x000081A8
 _0802C908: .4byte SpriteCB_MonHitShake
 	thumb_func_end Gfx_StartMonHitShake
 
-	thumb_func_start Gfx_IsMonHitShakeActive
-Gfx_IsMonHitShakeActive:
-	push {lr}
-	movs r2, #0
-	lsls r1, r1, #2
-	ldr r3, _0802C92C
-	adds r0, r0, r3
-	adds r0, r0, r1
-	ldr r0, [r0]
-	ldr r1, [r0, #0x1c]
-	ldr r0, _0802C930
-	cmp r1, r0
-	bne _0802C924
-	movs r2, #1
-_0802C924:
-	adds r0, r2, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0802C92C: .4byte 0x000081A8
-_0802C930: .4byte SpriteCB_MonHitShake
-	thumb_func_end Gfx_IsMonHitShakeActive
+	.section .text.b6444_after_gfx_ismonhitshakeactive, "ax", %progbits
 
 	thumb_func_start SpriteCB_MonHitShake
 SpriteCB_MonHitShake:

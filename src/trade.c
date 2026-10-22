@@ -1,3 +1,14 @@
+#if defined(B6444_TRADE_TRADEGETMULTIPLAYERID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sLinkWork37;extern u8 GetMultiplayerId(void);u8 TradeGetMultiplayerId(void){if(sLinkWork37){u8 n=GetMultiplayerId();return n;}return 0;}
+#else
 #if defined(B6442_TRADE_REQUESTLINKDATA)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -212,3 +223,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6444 proven ROM-exact pure-C slices */

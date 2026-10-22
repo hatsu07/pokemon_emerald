@@ -2264,26 +2264,7 @@ _0811BC4E:
 _0811BC54: .4byte sEasyChatScreen
 	thumb_func_end ResetCurrentPhraseToSaved
 
-	thumb_func_start SetSelectedWord
-SetSelectedWord:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	bl GetWordIndexToReplace
-	lsls r0, r0, #0x10
-	ldr r1, _0811BC78
-	ldr r1, [r1]
-	lsrs r0, r0, #0xf
-	adds r1, #0x3c
-	adds r1, r1, r0
-	strh r4, [r1]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811BC78: .4byte sEasyChatScreen
-	thumb_func_end SetSelectedWord
+	.section .text.b6444_after_setselectedword, "ax", %progbits
 
 	thumb_func_start DidPhraseChange
 DidPhraseChange:
@@ -10034,30 +10015,7 @@ GetNumUnlockedEasyChatGroups:
 _0811F910: .4byte sWordData
 	thumb_func_end GetNumUnlockedEasyChatGroups
 
-	thumb_func_start GetUnlockedEasyChatGroupId
-GetUnlockedEasyChatGroupId:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	ldr r0, _0811F930
-	ldr r1, [r0]
-	ldrh r0, [r1]
-	cmp r2, r0
-	bhs _0811F934
-	lsls r0, r2, #1
-	adds r1, #2
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	b _0811F936
-	.align 2, 0
-_0811F930: .4byte sWordData
-_0811F934:
-	movs r0, #0x16
-_0811F936:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetUnlockedEasyChatGroupId
+	.section .text.b6444_after_getunlockedeasychatgroupid, "ax", %progbits
 
 	thumb_func_start BufferEasyChatWordGroupName
 BufferEasyChatWordGroupName:

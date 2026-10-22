@@ -116,6 +116,12 @@ add_agbcc_module(B6442_EASY_CHAT_PRINTINITIALWORDSELECTTEXT easy_chat_b6442_prin
 add_agbcc_module(B6442_EASY_CHAT_EASYCHATISNATIONALPOKEDEXENABLED easy_chat_b6442_easychatisnationalpokedexenabled NO_APPEND
     SOURCE easy_chat DEFINES B6442_EASY_CHAT_EASYCHATISNATIONALPOKEDEXENABLED
     SYMBOL_SIZES "EasyChatIsNationalPokedexEnabled=16")
+add_agbcc_module(B6444_EASY_CHAT_SETSELECTEDWORD easy_chat_b6444_setselectedword NO_APPEND
+    SOURCE easy_chat DEFINES B6444_EASY_CHAT_SETSELECTEDWORD
+    SYMBOL_SIZES "SetSelectedWord=36")
+add_agbcc_module(B6444_EASY_CHAT_GETUNLOCKEDEASYCHATGROUPID easy_chat_b6444_getunlockedeasychatgroupid NO_APPEND
+    SOURCE easy_chat DEFINES B6444_EASY_CHAT_GETUNLOCKEDEASYCHATGROUPID
+    SYMBOL_SIZES "GetUnlockedEasyChatGroupId=40")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -139,6 +145,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatbackupstate)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6400_after_startswitchkeyboardmode)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6444_setselectedword.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6444_after_setselectedword)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6437_setkeyboardcursorinbuttonwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6437_after_setkeyboardcursorinbuttonwindow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6386_getwordindextoreplace.o\"(.text)\n"
@@ -201,6 +209,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6389_after_hidestartselectbuttons)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_easychatisnationalpokedexenabled)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6444_getunlockedeasychatgroupid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6444_after_getunlockedeasychatgroupid)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -248,6 +258,8 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6442_easychat_freeresources.o"
         "${C_BUILD_DIR}/easy_chat_b6442_printinitialwordselecttext.o"
         "${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o"
+        "${C_BUILD_DIR}/easy_chat_b6444_setselectedword.o"
+        "${C_BUILD_DIR}/easy_chat_b6444_getunlockedeasychatgroupid.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -290,4 +302,6 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6442_easychat_freeresources.o"
         "${C_BUILD_DIR}/easy_chat_b6442_printinitialwordselecttext.o"
         "${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o"
+        "${C_BUILD_DIR}/easy_chat_b6444_setselectedword.o"
+        "${C_BUILD_DIR}/easy_chat_b6444_getunlockedeasychatgroupid.o"
     VERBATIM)
