@@ -1,3 +1,70 @@
+#if defined(B6533_EASY_CHAT_SHOWCREATEQUIZMSG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sScreenControl;extern void StopMainCursorAnim(void),PrintEasyChatStdMessage(u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 ShowCreateQuizMsg(void){switch(*(u16*)sScreenControl){case 0:StopMainCursorAnim();PrintEasyChatStdMessage(4);++*(u16*)sScreenControl;break;case 1:return IsDma3ManagerBusyWithBgCopy();}return 1;}
+
+#elif defined(B6533_EASY_CHAT_SHOWSELECTANSWERMSG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sScreenControl;extern void StopMainCursorAnim(void),PrintEasyChatStdMessage(u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 ShowSelectAnswerMsg(void){switch(*(u16*)sScreenControl){case 0:StopMainCursorAnim();PrintEasyChatStdMessage(5);++*(u16*)sScreenControl;break;case 1:return IsDma3ManagerBusyWithBgCopy();}return 1;}
+
+#elif defined(B6533_EASY_CHAT_SHOWSONGTOOSHORTMSG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sScreenControl;extern void StopMainCursorAnim(void),PrintEasyChatStdMessage(u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 ShowSongTooShortMsg(void){switch(*(u16*)sScreenControl){case 0:StopMainCursorAnim();PrintEasyChatStdMessage(6);++*(u16*)sScreenControl;break;case 1:return IsDma3ManagerBusyWithBgCopy();}return 1;}
+
+#elif defined(B6533_EASY_CHAT_SHOWCANTDELETELYRICSMSG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sScreenControl;extern void StopMainCursorAnim(void),PrintEasyChatStdMessage(u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 ShowCantDeleteLyricsMsg(void){switch(*(u16*)sScreenControl){case 0:StopMainCursorAnim();PrintEasyChatStdMessage(7);++*(u16*)sScreenControl;break;case 1:return IsDma3ManagerBusyWithBgCopy();}return 1;}
+
+#elif defined(B6533_EASY_CHAT_SHOWCOMBINETWOWORDSMSG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sScreenControl;extern void StopMainCursorAnim(void),PrintEasyChatStdMessage(u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 ShowCombineTwoWordsMsg(void){switch(*(u16*)sScreenControl){case 0:StopMainCursorAnim();PrintEasyChatStdMessage(8);++*(u16*)sScreenControl;break;case 1:return IsDma3ManagerBusyWithBgCopy();}return 1;}
+
+#elif defined(B6533_EASY_CHAT_SHOWCANTEXITMSG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sScreenControl;extern void StopMainCursorAnim(void),PrintEasyChatStdMessage(u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 ShowCantExitMsg(void){switch(*(u16*)sScreenControl){case 0:StopMainCursorAnim();PrintEasyChatStdMessage(9);++*(u16*)sScreenControl;break;case 1:return IsDma3ManagerBusyWithBgCopy();}return 1;}
+
+#else
 #if defined(B6531_EASY_CHAT_GETRANDOMEASYCHATWORDFROMUNLOCKEDGROUP)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -767,3 +834,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6525 proven ROM-exact pure-C slices */
 
 #endif /* Batch6531 proven ROM-exact pure-C slices */
+
+#endif /* Batch6533 proven ROM-exact pure-C slices */

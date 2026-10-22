@@ -1314,35 +1314,7 @@ _081B0832:
 	bx r0
 	thumb_func_end DisplayPartyPokemonSelectForContest
 
-	thumb_func_start DisplayPartyPokemonSelectForRelearner
-DisplayPartyPokemonSelectForRelearner:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	movs r0, #0x64
-	muls r0, r4, r0
-	ldr r1, _081B085C
-	adds r0, r0, r1
-	bl GetNumberOfRelearnableMoves
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _081B0860
-	adds r0, r4, #0
-	movs r1, #9
-	bl DisplayPartyPokemonSelectData
-	b _081B0868
-	.align 2, 0
-_081B085C: .4byte gPlayerParty
-_081B0860:
-	adds r0, r4, #0
-	movs r1, #8
-	bl DisplayPartyPokemonSelectData
-_081B0868:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DisplayPartyPokemonSelectForRelearner
+	.section .text.b6533_after_displaypartypokemonselectforrelearner, "ax", %progbits
 
 	.section .text.b6525_after_displaypartypokemondataforwirelessminigame, "ax", %progbits
 

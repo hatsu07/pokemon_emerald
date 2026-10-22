@@ -1,3 +1,15 @@
+#if defined(B6533_PARTY_MENU_DISPLAYPARTYPOKEMONSELECTFORRELEARNER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPlayerParty[];extern u8 GetNumberOfRelearnableMoves(void*);extern void DisplayPartyPokemonSelectData(u8,u8);
+void DisplayPartyPokemonSelectForRelearner(u8 party){if(GetNumberOfRelearnableMoves(gPlayerParty+100*party)==0){DisplayPartyPokemonSelectData(party,9);}else{DisplayPartyPokemonSelectData(party,8);}}
+
+#else
 #if defined(B6531_PARTY_MENU_DISPLAYPARTYPOKEMONSELECTHELDITEMRELATED)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1422,3 +1434,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6525 proven ROM-exact pure-C slices */
 
 #endif /* Batch6531 proven ROM-exact pure-C slices */
+
+#endif /* Batch6533 proven ROM-exact pure-C slices */

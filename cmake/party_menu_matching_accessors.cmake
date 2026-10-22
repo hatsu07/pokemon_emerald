@@ -363,6 +363,9 @@ add_agbcc_module(B6531_PARTY_MENU_TASK_PARTYMENUCHOOSECONTESTMON party_menu_b653
 add_agbcc_module(B6531_PARTY_MENU_TASK_PARTYMENUCHOOSEMONFORMOVERELEARNER party_menu_b6531_task_partymenuchoosemonformoverelearner NO_APPEND
     SOURCE party_menu DEFINES B6531_PARTY_MENU_TASK_PARTYMENUCHOOSEMONFORMOVERELEARNER
     SYMBOL_SIZES "Task_PartyMenuChooseMonForMoveRelearner=76")
+add_agbcc_module(B6533_PARTY_MENU_DISPLAYPARTYPOKEMONSELECTFORRELEARNER party_menu_b6533_displaypartypokemonselectforrelearner NO_APPEND
+    SOURCE party_menu DEFINES B6533_PARTY_MENU_DISPLAYPARTYPOKEMONSELECTFORRELEARNER
+    SYMBOL_SIZES "DisplayPartyPokemonSelectForRelearner=56")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -376,6 +379,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6525_after_partymenuexittask)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6389_reset_brm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6389_after_reset_brm)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6533_displaypartypokemonselectforrelearner.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6533_after_displaypartypokemonselectforrelearner)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6525_displaypartypokemondataforwirelessminigame.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6525_after_displaypartypokemondataforwirelessminigame)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6531_displaypartypokemonselecthelditemrelated.o\"(.text)\n"
@@ -744,6 +749,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6531_task_choosecontestmon.o"
         "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosecontestmon.o"
         "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosemonformoverelearner.o"
+        "${C_BUILD_DIR}/party_menu_b6533_displaypartypokemonselectforrelearner.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -869,4 +875,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6531_task_choosecontestmon.o"
         "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosecontestmon.o"
         "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosemonformoverelearner.o"
+        "${C_BUILD_DIR}/party_menu_b6533_displaypartypokemonselectforrelearner.o"
     VERBATIM)

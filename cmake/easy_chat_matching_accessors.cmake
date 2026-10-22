@@ -212,6 +212,24 @@ add_agbcc_module(B6525_EASY_CHAT_INITEASYCHATSCREENWORDDATA easy_chat_b6525_init
 add_agbcc_module(B6531_EASY_CHAT_GETRANDOMEASYCHATWORDFROMUNLOCKEDGROUP easy_chat_b6531_getrandomeasychatwordfromunlockedgroup NO_APPEND
     SOURCE easy_chat DEFINES B6531_EASY_CHAT_GETRANDOMEASYCHATWORDFROMUNLOCKEDGROUP
     SYMBOL_SIZES "GetRandomEasyChatWordFromUnlockedGroup=60")
+add_agbcc_module(B6533_EASY_CHAT_SHOWCREATEQUIZMSG easy_chat_b6533_showcreatequizmsg NO_APPEND
+    SOURCE easy_chat DEFINES B6533_EASY_CHAT_SHOWCREATEQUIZMSG
+    SYMBOL_SIZES "ShowCreateQuizMsg=64")
+add_agbcc_module(B6533_EASY_CHAT_SHOWSELECTANSWERMSG easy_chat_b6533_showselectanswermsg NO_APPEND
+    SOURCE easy_chat DEFINES B6533_EASY_CHAT_SHOWSELECTANSWERMSG
+    SYMBOL_SIZES "ShowSelectAnswerMsg=64")
+add_agbcc_module(B6533_EASY_CHAT_SHOWSONGTOOSHORTMSG easy_chat_b6533_showsongtooshortmsg NO_APPEND
+    SOURCE easy_chat DEFINES B6533_EASY_CHAT_SHOWSONGTOOSHORTMSG
+    SYMBOL_SIZES "ShowSongTooShortMsg=64")
+add_agbcc_module(B6533_EASY_CHAT_SHOWCANTDELETELYRICSMSG easy_chat_b6533_showcantdeletelyricsmsg NO_APPEND
+    SOURCE easy_chat DEFINES B6533_EASY_CHAT_SHOWCANTDELETELYRICSMSG
+    SYMBOL_SIZES "ShowCantDeleteLyricsMsg=64")
+add_agbcc_module(B6533_EASY_CHAT_SHOWCOMBINETWOWORDSMSG easy_chat_b6533_showcombinetwowordsmsg NO_APPEND
+    SOURCE easy_chat DEFINES B6533_EASY_CHAT_SHOWCOMBINETWOWORDSMSG
+    SYMBOL_SIZES "ShowCombineTwoWordsMsg=64")
+add_agbcc_module(B6533_EASY_CHAT_SHOWCANTEXITMSG easy_chat_b6533_showcantexitmsg NO_APPEND
+    SOURCE easy_chat DEFINES B6533_EASY_CHAT_SHOWCANTEXITMSG
+    SYMBOL_SIZES "ShowCantExitMsg=64")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -299,6 +317,18 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6502_after_reprintphrase)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6472_updatemaincursoronbuttons.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6472_after_updatemaincursoronbuttons)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6533_showcreatequizmsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6533_after_showcreatequizmsg)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6533_showselectanswermsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6533_after_showselectanswermsg)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6533_showsongtooshortmsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6533_after_showsongtooshortmsg)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6533_showcantdeletelyricsmsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6533_after_showcantdeletelyricsmsg)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6533_showcombinetwowordsmsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6533_after_showcombinetwowordsmsg)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6533_showcantexitmsg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6533_after_showcantexitmsg)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_createeasychatyesnomenu)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6458_drawlowerwindow.o\"(.text)\n"
@@ -440,6 +470,12 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6525_updatemodewindowanim.o"
         "${C_BUILD_DIR}/easy_chat_b6525_initeasychatscreenworddata.o"
         "${C_BUILD_DIR}/easy_chat_b6531_getrandomeasychatwordfromunlockedgroup.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showcreatequizmsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showselectanswermsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showsongtooshortmsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showcantdeletelyricsmsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showcombinetwowordsmsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showcantexitmsg.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -514,4 +550,10 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6525_updatemodewindowanim.o"
         "${C_BUILD_DIR}/easy_chat_b6525_initeasychatscreenworddata.o"
         "${C_BUILD_DIR}/easy_chat_b6531_getrandomeasychatwordfromunlockedgroup.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showcreatequizmsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showselectanswermsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showsongtooshortmsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showcantdeletelyricsmsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showcombinetwowordsmsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6533_showcantexitmsg.o"
     VERBATIM)
