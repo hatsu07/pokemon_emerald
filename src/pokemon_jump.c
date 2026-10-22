@@ -1,3 +1,16 @@
+#if defined(B6475_POKEMON_JUMP_GETPRIZEDATA)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 GetPrizeItemId(void),GetPrizeQuantity(void);
+u16 GetPrizeData(void){u16 id=GetPrizeItemId();u16 qty=GetPrizeQuantity();return ((qty<<12)|(id&0xfff));}
+
+#else
 #if defined(B6470_POKEMON_JUMP_STARTPOKEJUMPCOUNTDOWN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -580,3 +593,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6475 proven ROM-exact pure-C slices */

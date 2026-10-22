@@ -1,3 +1,16 @@
+#if defined(B6475_EASY_CHAT_SETWINDOWDIMENSIONS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void SetGpuReg(u16,u16);
+void SetWindowDimensions(u8 x1,u8 y1,u8 x2,u8 y2){u16 a=((u16)x1<<8)|((u16)x1+x2);u16 b=((u16)y1<<8)|((u16)y1+y2);SetGpuReg(0x40,a);SetGpuReg(0x44,b);}
+
+#else
 #if defined(B6472_EASY_CHAT_UPDATEMAINCURSORONBUTTONS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -505,3 +518,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6470 proven ROM-exact pure-C slices */
 
 #endif /* Batch6472 proven ROM-exact pure-C slices */
+
+#endif /* Batch6475 proven ROM-exact pure-C slices */

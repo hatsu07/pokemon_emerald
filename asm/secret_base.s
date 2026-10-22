@@ -1442,36 +1442,7 @@ _080EA3C4: .4byte CB2_LoadMap
 
 	.section .text.b6435_after_warpoutofsecretbase, "ax", %progbits
 
-	thumb_func_start IsCurSecretBaseOwnedByAnotherPlayer
-IsCurSecretBaseOwnedByAnotherPlayer:
-	push {lr}
-	ldr r0, _080EA400
-	ldr r0, [r0]
-	ldr r1, _080EA404
-	adds r0, r0, r1
-	ldr r1, _080EA408
-	ldrb r0, [r0]
-	ldrb r1, [r1]
-	cmp r0, r1
-	beq _080EA410
-	ldr r1, _080EA40C
-	movs r0, #1
-	b _080EA414
-	.align 2, 0
-_080EA400: .4byte gSaveBlock1Ptr
-_080EA404: .4byte 0x00001A9C
-_080EA408: .4byte sCurSecretBaseId
-_080EA40C: .4byte gSpecialVar_Result
-_080EA410:
-	ldr r1, _080EA41C
-	movs r0, #0
-_080EA414:
-	strh r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EA41C: .4byte gSpecialVar_Result
-	thumb_func_end IsCurSecretBaseOwnedByAnotherPlayer
+	.section .text.b6475_after_iscursecretbaseownedbyanotherplayer, "ax", %progbits
 
 	thumb_func_start GetSecretBaseMapName
 GetSecretBaseMapName:

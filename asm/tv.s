@@ -7712,29 +7712,7 @@ _080F0A10: .4byte ChangeBoxPokemonNickname_CB
 
 	.section .text.b6465_after_changeboxpokemonnickname_cb, "ax", %progbits
 
-	thumb_func_start TV_CopyNicknameToStringVar1AndEnsureTerminated
-TV_CopyNicknameToStringVar1AndEnsureTerminated:
-	push {r4, lr}
-	ldr r0, _080F0A5C
-	ldrh r1, [r0]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _080F0A60
-	adds r0, r0, r1
-	ldr r4, _080F0A64
-	movs r1, #2
-	adds r2, r4, #0
-	bl GetMonData
-	adds r0, r4, #0
-	bl StringGetEnd10
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F0A5C: .4byte gSpecialVar_0x8004
-_080F0A60: .4byte gPlayerParty
-_080F0A64: .4byte gStringVar1
-	thumb_func_end TV_CopyNicknameToStringVar1AndEnsureTerminated
+	.section .text.b6475_after_tv_copynicknametostringvar1andensureterminated, "ax", %progbits
 
 	thumb_func_start TV_CheckMonOTIDEqualsPlayerID
 TV_CheckMonOTIDEqualsPlayerID:

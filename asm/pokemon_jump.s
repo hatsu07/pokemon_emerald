@@ -3837,27 +3837,7 @@ _0802C4CE:
 	.align 2, 0
 	thumb_func_end HasEnoughScoreForPrize
 
-	thumb_func_start GetPrizeData
-GetPrizeData:
-	push {r4, lr}
-	bl GetPrizeItemId
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	bl GetPrizeQuantity
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #4
-	ldr r1, _0802C4F8
-	ands r4, r1
-	orrs r0, r4
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0802C4F8: .4byte 0x00000FFF
-	thumb_func_end GetPrizeData
+	.section .text.b6475_after_getprizedata, "ax", %progbits
 
 	.section .text.b6366_after_unpackprizedata, "ax", %progbits
 

@@ -1,3 +1,16 @@
+#if defined(B6475_ITEM_MENU_ITEMMENU_SHOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 gSpecialVar_0x8005,gSpecialVar_ItemId,gSpecialVar_Result;extern void BagMenu_RemoveSomeWindow(void);extern void Task_FadeAndCloseBagMenu(u8);
+void ItemMenu_Show(u8 task){gSpecialVar_0x8005=gSpecialVar_ItemId;gSpecialVar_Result=1;BagMenu_RemoveSomeWindow();Task_FadeAndCloseBagMenu(task);}
+
+#else
 #if defined(B6472_ITEM_MENU_DESTROYPOCKETSWITCHARROWPAIR)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -305,3 +318,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6470 proven ROM-exact pure-C slices */
 
 #endif /* Batch6472 proven ROM-exact pure-C slices */
+
+#endif /* Batch6475 proven ROM-exact pure-C slices */

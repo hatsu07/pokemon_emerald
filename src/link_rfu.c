@@ -1,3 +1,28 @@
+#if defined(B6475_LINK_RFU_RFUSHUTDOWNAFTERDISCONNECT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void rfu_clearAllSlot(void),rfu_LMAN_powerDownRFU(void);extern u8 sLinkWork37,sRfuLinkWork8[];
+void RfuShutdownAfterDisconnect(void){rfu_clearAllSlot();rfu_LMAN_powerDownRFU();sLinkWork37=0;sRfuLinkWork8[0xef]=1;*(u32*)sRfuLinkWork8=0;}
+
+#elif defined(B6475_LINK_RFU_CREATETASK_RFUIDLE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void nullsub_14(u8);extern u8 sRfuLinkWork8[];extern u8 FuncIsActiveTask(BFn),CreateTask(BFn,u8);
+void CreateTask_RfuIdle(void){BFn cb=(BFn)nullsub_14;if(!FuncIsActiveTask(cb)){u8 id=CreateTask(cb,0);sRfuLinkWork8[0x66]=id;}}
+
+#else
 #if defined(B6472_LINK_RFU_RFU_SETLINKRECOVERY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -646,3 +671,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6470 proven ROM-exact pure-C slices */
 
 #endif /* Batch6472 proven ROM-exact pure-C slices */
+
+#endif /* Batch6475 proven ROM-exact pure-C slices */

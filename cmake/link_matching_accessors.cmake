@@ -123,6 +123,18 @@ add_agbcc_module(B6470_LINK_SENDRECVDONE link_b6470_sendrecvdone NO_APPEND
 add_agbcc_module(B6472_LINK_GETLINKPLAYERCOUNT link_b6472_getlinkplayercount NO_APPEND
     SOURCE link DEFINES B6472_LINK_GETLINKPLAYERCOUNT
     SYMBOL_SIZES "GetLinkPlayerCount=44")
+add_agbcc_module(B6475_LINK_SENDBLOCK link_b6475_sendblock NO_APPEND
+    SOURCE link DEFINES B6475_LINK_SENDBLOCK
+    SYMBOL_SIZES "SendBlock=44")
+add_agbcc_module(B6475_LINK_LINKCB_REQUESTPLAYERDATAEXCHANGE link_b6475_linkcb_requestplayerdataexchange NO_APPEND
+    SOURCE link DEFINES B6475_LINK_LINKCB_REQUESTPLAYERDATAEXCHANGE
+    SYMBOL_SIZES "LinkCB_RequestPlayerDataExchange=44")
+add_agbcc_module(B6475_LINK_INITTIMER link_b6475_inittimer NO_APPEND
+    SOURCE link DEFINES B6475_LINK_INITTIMER
+    SYMBOL_SIZES "InitTimer=48")
+add_agbcc_module(B6475_LINK_STOPTIMER link_b6475_stoptimer NO_APPEND
+    SOURCE link DEFINES B6475_LINK_STOPTIMER
+    SYMBOL_SIZES "StopTimer=52")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -168,12 +180,16 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6467_after_getmultiplayerid)\n"
     "    \"${C_BUILD_DIR}/link_b6435_bitmask_all_link_players_but_self.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_bitmask_all_link_players_but_self)\n"
+    "    \"${C_BUILD_DIR}/link_b6475_sendblock.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6475_after_sendblock)\n"
     "    \"${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6458_after_setblockreceivedflag)\n"
     "    \"${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6411_after_checkshouldadvancelinkstate)\n"
     "    \"${C_BUILD_DIR}/link_b6397_linktestcalcblockchecksum.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6397_after_linktestcalcblockchecksum)\n"
+    "    \"${C_BUILD_DIR}/link_b6475_linkcb_requestplayerdataexchange.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6475_after_linkcb_requestplayerdataexchange)\n"
     "    \"${C_BUILD_DIR}/link_setlinkdebugvalues.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlinkdebugvalues)\n"
     "    \"${C_BUILD_DIR}/link_b6455_getsavedlinkplayercountasbitflags.o\"(.text)\n"
@@ -216,8 +232,12 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_resetserial)\n"
     "    \"${C_BUILD_DIR}/link_b6421_checkmasterorslave.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6421_after_checkmasterorslave)\n"
+    "    \"${C_BUILD_DIR}/link_b6475_inittimer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6475_after_inittimer)\n"
     "    \"${C_BUILD_DIR}/link_b6451_timer3intr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6451_after_timer3intr)\n"
+    "    \"${C_BUILD_DIR}/link_b6475_stoptimer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6475_after_stoptimer)\n"
     "    \"${C_BUILD_DIR}/link_b6470_sendrecvdone.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6470_after_sendrecvdone)\n"
     "  }\n"
@@ -273,6 +293,10 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6467_getmultiplayerid.o"
         "${C_BUILD_DIR}/link_b6470_sendrecvdone.o"
         "${C_BUILD_DIR}/link_b6472_getlinkplayercount.o"
+        "${C_BUILD_DIR}/link_b6475_sendblock.o"
+        "${C_BUILD_DIR}/link_b6475_linkcb_requestplayerdataexchange.o"
+        "${C_BUILD_DIR}/link_b6475_inittimer.o"
+        "${C_BUILD_DIR}/link_b6475_stoptimer.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -321,4 +345,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6467_getmultiplayerid.o"
         "${C_BUILD_DIR}/link_b6470_sendrecvdone.o"
         "${C_BUILD_DIR}/link_b6472_getlinkplayercount.o"
+        "${C_BUILD_DIR}/link_b6475_sendblock.o"
+        "${C_BUILD_DIR}/link_b6475_linkcb_requestplayerdataexchange.o"
+        "${C_BUILD_DIR}/link_b6475_inittimer.o"
+        "${C_BUILD_DIR}/link_b6475_stoptimer.o"
     VERBATIM)

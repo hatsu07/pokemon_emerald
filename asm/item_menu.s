@@ -5939,30 +5939,7 @@ _081ADC3E:
 	bx r0
 	thumb_func_end Task_WallyTutorialBagMenu
 
-	thumb_func_start ItemMenu_Show
-ItemMenu_Show:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r1, _081ADC6C
-	ldr r0, _081ADC70
-	ldrh r0, [r0]
-	strh r0, [r1]
-	ldr r1, _081ADC74
-	movs r0, #1
-	strh r0, [r1]
-	bl BagMenu_RemoveSomeWindow
-	adds r0, r4, #0
-	bl Task_FadeAndCloseBagMenu
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ADC6C: .4byte gSpecialVar_0x8005
-_081ADC70: .4byte gSpecialVar_ItemId
-_081ADC74: .4byte gSpecialVar_Result
-	thumb_func_end ItemMenu_Show
+	.section .text.b6475_after_itemmenu_show, "ax", %progbits
 
 	.section .text.b6406_after_bag_menu_leave_maybe_3, "ax", %progbits
 

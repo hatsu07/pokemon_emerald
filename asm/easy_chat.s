@@ -7491,33 +7491,7 @@ _0811E668: .4byte sScreenControl
 _0811E66C: .4byte 0x000002CE
 	thumb_func_end GetLowerWindowScrollOffset
 
-	thumb_func_start SetWindowDimensions
-SetWindowDimensions:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	lsls r4, r0, #8
-	adds r0, r0, r2
-	orrs r4, r0
-	lsls r5, r1, #8
-	adds r1, r1, r3
-	orrs r5, r1
-	movs r0, #0x40
-	adds r1, r4, #0
-	bl SetGpuReg
-	movs r0, #0x44
-	adds r1, r5, #0
-	bl SetGpuReg
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	thumb_func_end SetWindowDimensions
+	.section .text.b6475_after_setwindowdimensions, "ax", %progbits
 
 	thumb_func_start LoadEasyChatGfx
 LoadEasyChatGfx:

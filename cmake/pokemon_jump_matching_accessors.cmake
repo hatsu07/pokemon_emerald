@@ -143,6 +143,9 @@ add_agbcc_module(B6470_POKEMON_JUMP_PRINTJUMPSINROW pokemon_jump_b6470_printjump
 add_agbcc_module(B6470_POKEMON_JUMP_STOPMONHITFLASH pokemon_jump_b6470_stopmonhitflash NO_APPEND
     SOURCE pokemon_jump DEFINES B6470_POKEMON_JUMP_STOPMONHITFLASH
     SYMBOL_SIZES "StopMonHitFlash=20")
+add_agbcc_module(B6475_POKEMON_JUMP_GETPRIZEDATA pokemon_jump_b6475_getprizedata NO_APPEND
+    SOURCE pokemon_jump DEFINES B6475_POKEMON_JUMP_GETPRIZEDATA
+    SYMBOL_SIZES "GetPrizeData=40")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -178,6 +181,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.pokemon_jump_after_getscorebonus)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6426_tryupdateexcellentsrecord.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_tryupdateexcellentsrecord)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6475_getprizedata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6475_after_getprizedata)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_unpackprizedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_unpackprizedata)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6446_getprizeitemid.o\"(.text)\n"
@@ -302,6 +307,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6470_freewindowsanddigitobj.o"
         "${C_BUILD_DIR}/pokemon_jump_b6470_printjumpsinrow.o"
         "${C_BUILD_DIR}/pokemon_jump_b6470_stopmonhitflash.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6475_getprizedata.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -353,4 +359,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6470_freewindowsanddigitobj.o"
         "${C_BUILD_DIR}/pokemon_jump_b6470_printjumpsinrow.o"
         "${C_BUILD_DIR}/pokemon_jump_b6470_stopmonhitflash.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6475_getprizedata.o"
     VERBATIM)

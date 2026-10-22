@@ -152,6 +152,9 @@ add_agbcc_module(B6470_EASY_CHAT_GETNUMTRENDYSAYINGSUNLOCKED easy_chat_b6470_get
 add_agbcc_module(B6472_EASY_CHAT_UPDATEMAINCURSORONBUTTONS easy_chat_b6472_updatemaincursoronbuttons NO_APPEND
     SOURCE easy_chat DEFINES B6472_EASY_CHAT_UPDATEMAINCURSORONBUTTONS
     SYMBOL_SIZES "UpdateMainCursorOnButtons=48")
+add_agbcc_module(B6475_EASY_CHAT_SETWINDOWDIMENSIONS easy_chat_b6475_setwindowdimensions NO_APPEND
+    SOURCE easy_chat DEFINES B6475_EASY_CHAT_SETWINDOWDIMENSIONS
+    SYMBOL_SIZES "SetWindowDimensions=52")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -237,6 +240,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6426_after_clearwordselectwindow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_resetlowerwindowscroll.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_resetlowerwindowscroll)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6475_setwindowdimensions.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6475_after_setwindowdimensions)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6406_destroyrectanglecursorsprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6406_after_destroyrectanglecursorsprites)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o\"(.text)\n"
@@ -320,6 +325,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6470_startconfirmexitprompt.o"
         "${C_BUILD_DIR}/easy_chat_b6470_getnumtrendysayingsunlocked.o"
         "${C_BUILD_DIR}/easy_chat_b6472_updatemaincursoronbuttons.o"
+        "${C_BUILD_DIR}/easy_chat_b6475_setwindowdimensions.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -374,4 +380,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6470_startconfirmexitprompt.o"
         "${C_BUILD_DIR}/easy_chat_b6470_getnumtrendysayingsunlocked.o"
         "${C_BUILD_DIR}/easy_chat_b6472_updatemaincursoronbuttons.o"
+        "${C_BUILD_DIR}/easy_chat_b6475_setwindowdimensions.o"
     VERBATIM)

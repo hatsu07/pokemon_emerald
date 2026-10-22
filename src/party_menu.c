@@ -1,3 +1,40 @@
+#if defined(B6475_PARTY_MENU_CURSORCB_GIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sPartyMenuInternal;extern void CB2_ShowPokemonSummaryScreen(void);extern void PlaySE(u16),Task_ClosePartyMenu(u8);
+void CursorCb_Give(u8 id){PlaySE(5);*(BFn*)(sPartyMenuInternal+4)=CB2_ShowPokemonSummaryScreen;Task_ClosePartyMenu(id);}
+
+#elif defined(B6475_PARTY_MENU_CURSORCB_SUMMARY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sPartyMenuInternal;extern void CB2_SelectBagItemToGive(void);extern void PlaySE(u16),Task_ClosePartyMenu(u8);
+void CursorCb_Summary(u8 id){PlaySE(5);*(BFn*)(sPartyMenuInternal+4)=CB2_SelectBagItemToGive;Task_ClosePartyMenu(id);}
+
+#elif defined(B6475_PARTY_MENU_CURSORCB_READ)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sPartyMenuInternal;extern void CB2_ReadHeldMail(void);extern void PlaySE(u16),Task_ClosePartyMenu(u8);
+void CursorCb_Read(u8 id){PlaySE(5);*(BFn*)(sPartyMenuInternal+4)=CB2_ReadHeldMail;Task_ClosePartyMenu(id);}
+
+#else
 #if defined(B6472_PARTY_MENU_SHOWPARTYMENUTOSHOWCASEMULTIBATTLEPARTY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -501,3 +538,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6470 proven ROM-exact pure-C slices */
 
 #endif /* Batch6472 proven ROM-exact pure-C slices */
+
+#endif /* Batch6475 proven ROM-exact pure-C slices */

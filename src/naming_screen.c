@@ -1,3 +1,16 @@
+#if defined(B6475_NAMING_SCREEN_MAINSTATE_BEGINFADEINOUT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sNamingScreen;extern void BeginNormalPaletteFade(u32,s8,u8,u8,u16);
+u8 MainState_BeginFadeInOut(void){BeginNormalPaletteFade(0xffffffff,0,0,16,0);sNamingScreen[0x1e10]++;return 0;}
+
+#else
 #if defined(B6470_NAMING_SCREEN_SQUISHCURSOR)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -398,3 +411,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6475 proven ROM-exact pure-C slices */

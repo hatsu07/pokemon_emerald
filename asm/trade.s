@@ -13861,37 +13861,7 @@ _0807E3CE:
 _0807E408: .4byte sIngameTradeMail
 	thumb_func_end GetInGameTradeMail
 
-	thumb_func_start GetTradeSpecies
-GetTradeSpecies:
-	push {r4, r5, r6, lr}
-	ldr r6, _0807E438
-	ldrh r0, [r6]
-	movs r5, #0x64
-	muls r0, r5, r0
-	ldr r4, _0807E43C
-	adds r0, r0, r4
-	movs r1, #0x2d
-	bl GetMonData
-	cmp r0, #0
-	bne _0807E440
-	ldrh r0, [r6]
-	muls r0, r5, r0
-	adds r0, r0, r4
-	movs r1, #0xb
-	bl GetMonData
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	b _0807E442
-	.align 2, 0
-_0807E438: .4byte gSpecialVar_0x8005
-_0807E43C: .4byte gPlayerParty
-_0807E440:
-	movs r0, #0
-_0807E442:
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	thumb_func_end GetTradeSpecies
+	.section .text.b6475_after_gettradespecies, "ax", %progbits
 
 	.section .text.b6435_after_createingametradepokemon, "ax", %progbits
 

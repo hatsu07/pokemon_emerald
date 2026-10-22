@@ -129,6 +129,15 @@ add_agbcc_module(B6470_PARTY_MENU_CHOOSEMONFORDAYCARE party_menu_b6470_choosemon
 add_agbcc_module(B6472_PARTY_MENU_SHOWPARTYMENUTOSHOWCASEMULTIBATTLEPARTY party_menu_b6472_showpartymenutoshowcasemultibattleparty NO_APPEND
     SOURCE party_menu DEFINES B6472_PARTY_MENU_SHOWPARTYMENUTOSHOWCASEMULTIBATTLEPARTY
     SYMBOL_SIZES "ShowPartyMenuToShowcaseMultiBattleParty=44")
+add_agbcc_module(B6475_PARTY_MENU_CURSORCB_GIVE party_menu_b6475_cursorcb_give NO_APPEND
+    SOURCE party_menu DEFINES B6475_PARTY_MENU_CURSORCB_GIVE
+    SYMBOL_SIZES "CursorCb_Give=44")
+add_agbcc_module(B6475_PARTY_MENU_CURSORCB_SUMMARY party_menu_b6475_cursorcb_summary NO_APPEND
+    SOURCE party_menu DEFINES B6475_PARTY_MENU_CURSORCB_SUMMARY
+    SYMBOL_SIZES "CursorCb_Summary=44")
+add_agbcc_module(B6475_PARTY_MENU_CURSORCB_READ party_menu_b6475_cursorcb_read NO_APPEND
+    SOURCE party_menu DEFINES B6475_PARTY_MENU_CURSORCB_READ
+    SYMBOL_SIZES "CursorCb_Read=44")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -160,6 +169,12 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6465_removelevelupstatswindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_removelevelupstatswindow)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_give.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_give)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_summary.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_summary)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_read.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_read)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6460_movecursortoconfirm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6460_after_movecursortoconfirm)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_cursorcb_store.o\"(.text)\n"
@@ -276,6 +291,9 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6470_choosemonforwirelessminigame.o"
         "${C_BUILD_DIR}/party_menu_b6470_choosemonfordaycare.o"
         "${C_BUILD_DIR}/party_menu_b6472_showpartymenutoshowcasemultibattleparty.o"
+        "${C_BUILD_DIR}/party_menu_b6475_cursorcb_give.o"
+        "${C_BUILD_DIR}/party_menu_b6475_cursorcb_summary.o"
+        "${C_BUILD_DIR}/party_menu_b6475_cursorcb_read.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -323,4 +341,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6470_choosemonforwirelessminigame.o"
         "${C_BUILD_DIR}/party_menu_b6470_choosemonfordaycare.o"
         "${C_BUILD_DIR}/party_menu_b6472_showpartymenutoshowcasemultibattleparty.o"
+        "${C_BUILD_DIR}/party_menu_b6475_cursorcb_give.o"
+        "${C_BUILD_DIR}/party_menu_b6475_cursorcb_summary.o"
+        "${C_BUILD_DIR}/party_menu_b6475_cursorcb_read.o"
     VERBATIM)

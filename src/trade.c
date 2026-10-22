@@ -1,3 +1,16 @@
+#if defined(B6475_TRADE_GETTRADESPECIES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 gSpecialVar_0x8005;extern u8 gPlayerParty[];extern u32 GetMonData(void*,u32);
+u16 GetTradeSpecies(void){u8 *p=gPlayerParty+(u32)gSpecialVar_0x8005*100;if(GetMonData(p,0x2d)!=0)return 0;return (u16)GetMonData(gPlayerParty+(u32)gSpecialVar_0x8005*100,11);}
+
+#else
 #if defined(B6472_TRADE_CB_FADETOSTARTTRADE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -331,3 +344,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6467 proven ROM-exact pure-C slices */
 
 #endif /* Batch6472 proven ROM-exact pure-C slices */
+
+#endif /* Batch6475 proven ROM-exact pure-C slices */

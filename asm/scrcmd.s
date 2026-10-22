@@ -1913,31 +1913,7 @@ _0809A9E4: .4byte gScriptStringVarPointers
 	.section .text.scrcmd_after_bulk_0809ab20, "ax", %progbits
 	.section .text.b6451_after_scrcmd_vloadword, "ax", %progbits
 
-	thumb_func_start ScrCmd_vbufferstring
-ScrCmd_vbufferstring:
-	push {r4, lr}
-	ldr r1, [r0, #8]
-	ldrb r4, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	bl ScriptReadWord
-	adds r1, r0, #0
-	ldr r0, _0809AB98
-	ldr r0, [r0]
-	subs r1, r1, r0
-	ldr r0, _0809AB9C
-	lsls r4, r4, #2
-	adds r4, r4, r0
-	ldr r0, [r4]
-	bl StringCopy
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809AB98: .4byte sAddressOffset
-_0809AB9C: .4byte gScriptStringVarPointers
-	thumb_func_end ScrCmd_vbufferstring
+	.section .text.b6475_after_scrcmd_vbufferstring, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809aba0, "ax", %progbits
 	thumb_func_start ScrCmd_givemon
@@ -2103,32 +2079,7 @@ _0809AE10: .4byte gSaveBlock1Ptr
 
 	.section .text.scrcmd_after_bulk_0809ae14, "ax", %progbits
 
-	thumb_func_start ScrCmd_updatemoneybox
-ScrCmd_updatemoneybox:
-	push {lr}
-	ldr r1, [r0, #8]
-	adds r1, #1
-	adds r2, r1, #1
-	str r2, [r0, #8]
-	ldrb r1, [r1, #1]
-	adds r2, #1
-	str r2, [r0, #8]
-	cmp r1, #0
-	bne _0809AE46
-	ldr r0, _0809AE4C
-	ldr r0, [r0]
-	movs r1, #0x92
-	lsls r1, r1, #3
-	adds r0, r0, r1
-	bl GetMoney
-	bl ChangeAmountInMoneyBox
-_0809AE46:
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809AE4C: .4byte gSaveBlock1Ptr
-	thumb_func_end ScrCmd_updatemoneybox
+	.section .text.b6475_after_scrcmd_updatemoneybox, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809ae50, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809ae78, "ax", %progbits

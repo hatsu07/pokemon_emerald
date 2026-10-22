@@ -178,6 +178,12 @@ add_agbcc_module(B6470_LINK_RFU_DESTROYTASK_RFUIDLE link_rfu_b6470_destroytask_r
 add_agbcc_module(B6472_LINK_RFU_RFU_SETLINKRECOVERY link_rfu_b6472_rfu_setlinkrecovery NO_APPEND
     SOURCE link_rfu DEFINES B6472_LINK_RFU_RFU_SETLINKRECOVERY
     SYMBOL_SIZES "Rfu_SetLinkRecovery=36")
+add_agbcc_module(B6475_LINK_RFU_RFUSHUTDOWNAFTERDISCONNECT link_rfu_b6475_rfushutdownafterdisconnect NO_APPEND
+    SOURCE link_rfu DEFINES B6475_LINK_RFU_RFUSHUTDOWNAFTERDISCONNECT
+    SYMBOL_SIZES "RfuShutdownAfterDisconnect=44")
+add_agbcc_module(B6475_LINK_RFU_CREATETASK_RFUIDLE link_rfu_b6475_createtask_rfuidle NO_APPEND
+    SOURCE link_rfu DEFINES B6475_LINK_RFU_CREATETASK_RFUIDLE
+    SYMBOL_SIZES "CreateTask_RfuIdle=44")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -239,6 +245,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_resetsenddatamanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6442_rfu_sendblockrequest.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_rfu_sendblockrequest)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6475_rfushutdownafterdisconnect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6475_after_rfushutdownafterdisconnect)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6470_task_add_05_task_del_08fa224_when_no_rfufunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_task_add_05_task_del_08fa224_when_no_rfufunc)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o\"(.text)\n"
@@ -289,6 +297,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6408_after_clearrecvcommands)\n"
     "    \"${C_BUILD_DIR}/link_rfu_isunionroomlistentaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_isunionroomlistentaskactive)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6475_createtask_rfuidle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6475_after_createtask_rfuidle)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6470_destroytask_rfuidle.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_destroytask_rfuidle)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6363_readu16.o\"(.text)\n"
@@ -370,6 +380,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6470_updategamedata_setactivity.o"
         "${C_BUILD_DIR}/link_rfu_b6470_destroytask_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6472_rfu_setlinkrecovery.o"
+        "${C_BUILD_DIR}/link_rfu_b6475_rfushutdownafterdisconnect.o"
+        "${C_BUILD_DIR}/link_rfu_b6475_createtask_rfuidle.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -432,4 +444,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6470_updategamedata_setactivity.o"
         "${C_BUILD_DIR}/link_rfu_b6470_destroytask_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6472_rfu_setlinkrecovery.o"
+        "${C_BUILD_DIR}/link_rfu_b6475_rfushutdownafterdisconnect.o"
+        "${C_BUILD_DIR}/link_rfu_b6475_createtask_rfuidle.o"
     VERBATIM)

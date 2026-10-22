@@ -8330,27 +8330,7 @@ _0800FBF4:
 
 	.section .text.b6442_after_rfu_sendblockrequest, "ax", %progbits
 
-	thumb_func_start RfuShutdownAfterDisconnect
-RfuShutdownAfterDisconnect:
-	push {lr}
-	bl rfu_clearAllSlot
-	bl rfu_LMAN_powerDownRFU
-	ldr r1, _0800FC40
-	movs r0, #0
-	strb r0, [r1]
-	ldr r2, _0800FC44
-	adds r3, r2, #0
-	adds r3, #0xef
-	movs r1, #0
-	movs r0, #1
-	strb r0, [r3]
-	str r1, [r2]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800FC40: .4byte sLinkWork37
-_0800FC44: .4byte sRfuLinkWork8
-	thumb_func_end RfuShutdownAfterDisconnect
+	.section .text.b6475_after_rfushutdownafterdisconnect, "ax", %progbits
 
 	thumb_func_start DisconnectRfu
 DisconnectRfu:
@@ -11495,29 +11475,7 @@ _08011678: .4byte CB2_RfuIdle
 
 	.section .text.link_rfu_after_isunionroomlistentaskactive, "ax", %progbits
 
-	thumb_func_start CreateTask_RfuIdle
-CreateTask_RfuIdle:
-	push {r4, lr}
-	ldr r4, _080116B4
-	adds r0, r4, #0
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _080116AE
-	adds r0, r4, #0
-	movs r1, #0
-	bl CreateTask
-	ldr r1, _080116B8
-	adds r1, #0x66
-	strb r0, [r1]
-_080116AE:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080116B4: .4byte nullsub_14
-_080116B8: .4byte sRfuLinkWork8
-	thumb_func_end CreateTask_RfuIdle
+	.section .text.b6475_after_createtask_rfuidle, "ax", %progbits
 
 	.section .text.b6470_after_destroytask_rfuidle, "ax", %progbits
 

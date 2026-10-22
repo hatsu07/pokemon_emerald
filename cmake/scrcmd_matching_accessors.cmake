@@ -443,6 +443,12 @@ add_agbcc_module(B6470_SCRCMD_SCRCMD_CALLSTD scrcmd_b6470_scrcmd_callstd NO_APPE
 add_agbcc_module(B6472_SCRCMD_SCRCMD_MESSAGEAUTOSCROLL scrcmd_b6472_scrcmd_messageautoscroll NO_APPEND
     SOURCE scrcmd DEFINES B6472_SCRCMD_SCRCMD_MESSAGEAUTOSCROLL
     SYMBOL_SIZES "ScrCmd_messageautoscroll=48")
+add_agbcc_module(B6475_SCRCMD_SCRCMD_VBUFFERSTRING scrcmd_b6475_scrcmd_vbufferstring NO_APPEND
+    SOURCE scrcmd DEFINES B6475_SCRCMD_SCRCMD_VBUFFERSTRING
+    SYMBOL_SIZES "ScrCmd_vbufferstring=52")
+add_agbcc_module(B6475_SCRCMD_SCRCMD_UPDATEMONEYBOX scrcmd_b6475_scrcmd_updatemoneybox NO_APPEND
+    SOURCE scrcmd DEFINES B6475_SCRCMD_SCRCMD_UPDATEMONEYBOX
+    SYMBOL_SIZES "ScrCmd_updatemoneybox=48")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -686,6 +692,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809ab20)\n"
     "    \"${C_BUILD_DIR}/scrcmd_b6451_scrcmd_vloadword.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6451_after_scrcmd_vloadword)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6475_scrcmd_vbufferstring.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6475_after_scrcmd_vbufferstring)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809aba0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809aba0)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809ac5c.o\"(.text)\n"
@@ -700,6 +708,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809ad98)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809ae14.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809ae14)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6475_scrcmd_updatemoneybox.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6475_after_scrcmd_updatemoneybox)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809ae50.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809ae50)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809ae78.o\"(.text)\n"
@@ -998,6 +1008,8 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_gotostd.o"
         "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_callstd.o"
         "${C_BUILD_DIR}/scrcmd_b6472_scrcmd_messageautoscroll.o"
+        "${C_BUILD_DIR}/scrcmd_b6475_scrcmd_vbufferstring.o"
+        "${C_BUILD_DIR}/scrcmd_b6475_scrcmd_updatemoneybox.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1181,4 +1193,6 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_gotostd.o"
         "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_callstd.o"
         "${C_BUILD_DIR}/scrcmd_b6472_scrcmd_messageautoscroll.o"
+        "${C_BUILD_DIR}/scrcmd_b6475_scrcmd_vbufferstring.o"
+        "${C_BUILD_DIR}/scrcmd_b6475_scrcmd_updatemoneybox.o"
     VERBATIM)

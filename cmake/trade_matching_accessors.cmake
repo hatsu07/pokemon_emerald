@@ -92,6 +92,9 @@ add_agbcc_module(B6467_TRADE_CB_PARTNERSMONWASINVALID trade_b6467_cb_partnersmon
 add_agbcc_module(B6472_TRADE_CB_FADETOSTARTTRADE trade_b6472_cb_fadetostarttrade NO_APPEND
     SOURCE trade DEFINES B6472_TRADE_CB_FADETOSTARTTRADE
     SYMBOL_SIZES "CB_FadeToStartTrade=60")
+add_agbcc_module(B6475_TRADE_GETTRADESPECIES trade_b6475_gettradespecies NO_APPEND
+    SOURCE trade DEFINES B6475_TRADE_GETTRADESPECIES
+    SYMBOL_SIZES "GetTradeSpecies=60")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -151,6 +154,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
     "    \"${C_BUILD_DIR}/trade_b6458_dotradeanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6458_after_dotradeanim)\n"
+    "    \"${C_BUILD_DIR}/trade_b6475_gettradespecies.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6475_after_gettradespecies)\n"
     "    \"${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6435_after_createingametradepokemon)\n"
     "    \"${C_BUILD_DIR}/trade_loadtradeanimgfx.o\"(.text)\n"
@@ -191,6 +196,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6465_spritecb_linkmonglowwireless.o"
         "${C_BUILD_DIR}/trade_b6467_cb_partnersmonwasinvalid.o"
         "${C_BUILD_DIR}/trade_b6472_cb_fadetostarttrade.o"
+        "${C_BUILD_DIR}/trade_b6475_gettradespecies.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -222,4 +228,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6465_spritecb_linkmonglowwireless.o"
         "${C_BUILD_DIR}/trade_b6467_cb_partnersmonwasinvalid.o"
         "${C_BUILD_DIR}/trade_b6472_cb_fadetostarttrade.o"
+        "${C_BUILD_DIR}/trade_b6475_gettradespecies.o"
     VERBATIM)

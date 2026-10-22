@@ -842,32 +842,7 @@ _080E29D4: .4byte sNamingScreen
 _080E29D8: .4byte 0x00001E10
 	thumb_func_end MainState_6
 
-	thumb_func_start MainState_BeginFadeInOut
-MainState_BeginFadeInOut:
-	push {lr}
-	sub sp, #4
-	movs r0, #1
-	rsbs r0, r0, #0
-	movs r1, #0
-	str r1, [sp]
-	movs r2, #0
-	movs r3, #0x10
-	bl BeginNormalPaletteFade
-	ldr r0, _080E2A08
-	ldr r1, [r0]
-	ldr r0, _080E2A0C
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	adds r0, #1
-	strb r0, [r1]
-	movs r0, #0
-	add sp, #4
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080E2A08: .4byte sNamingScreen
-_080E2A0C: .4byte 0x00001E10
-	thumb_func_end MainState_BeginFadeInOut
+	.section .text.b6475_after_mainstate_beginfadeinout, "ax", %progbits
 
 	thumb_func_start MainState_WaitFadeOutAndExit
 MainState_WaitFadeOutAndExit:

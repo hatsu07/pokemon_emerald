@@ -1,3 +1,52 @@
+#if defined(B6475_LINK_SENDBLOCK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 gWirelessCommType;extern u8 InitBlockSend(const void*,u16);extern u8 Rfu_InitBlockSend(const void*,u16);
+u8 SendBlock(u32 unused,const void*buf,u16 size){if(gWirelessCommType==1)return Rfu_InitBlockSend(buf,size);return InitBlockSend(buf,size);}
+
+#elif defined(B6475_LINK_LINKCB_REQUESTPLAYERDATAEXCHANGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u32 sLinkWork26,sLinkWork39;extern void BuildSendCmd(u32);
+void LinkCB_RequestPlayerDataExchange(void){if(sLinkWork26&0x20)BuildSendCmd(0x2222);sLinkWork39=0;}
+
+#elif defined(B6475_LINK_INITTIMER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sLinkWork44[];extern void EnableInterrupts(u16);
+void InitTimer(void){if(sLinkWork44[0]!=0){*(volatile u16*)0x0400010c=0xff3b;*(volatile u16*)0x0400010e=0x41;EnableInterrupts(0x40);}}
+
+#elif defined(B6475_LINK_STOPTIMER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sLinkWork44[];
+void StopTimer(void){if(sLinkWork44[0]!=0){*(volatile u16*)0x0400010e &= 0xff7f;*(volatile u16*)0x0400010c=0xff3b;}}
+
+#else
 #if defined(B6472_LINK_GETLINKPLAYERCOUNT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -453,3 +502,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6470 proven ROM-exact pure-C slices */
 
 #endif /* Batch6472 proven ROM-exact pure-C slices */
+
+#endif /* Batch6475 proven ROM-exact pure-C slices */

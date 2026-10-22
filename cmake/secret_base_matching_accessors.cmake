@@ -63,6 +63,9 @@ add_agbcc_module(B6465_SECRET_BASE_SECRETBASEMAPPOPUPENABLED secret_base_b6465_s
 add_agbcc_module(B6465_SECRET_BASE_CLEARANDLEAVESECRETBASE secret_base_b6465_clearandleavesecretbase NO_APPEND
     SOURCE secret_base DEFINES B6465_SECRET_BASE_CLEARANDLEAVESECRETBASE
     SYMBOL_SIZES "ClearAndLeaveSecretBase=48")
+add_agbcc_module(B6475_SECRET_BASE_ISCURSECRETBASEOWNEDBYANOTHERPLAYER secret_base_b6475_iscursecretbaseownedbyanotherplayer NO_APPEND
+    SOURCE secret_base DEFINES B6475_SECRET_BASE_ISCURSECRETBASEOWNEDBYANOTHERPLAYER
+    SYMBOL_SIZES "IsCurSecretBaseOwnedByAnotherPlayer=60")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -88,6 +91,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_trysetcursecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6435_warpoutofsecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6435_after_warpoutofsecretbase)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6475_iscursecretbaseownedbyanotherplayer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6475_after_iscursecretbaseownedbyanotherplayer)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6439_registrymenu_oncursormove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6439_after_registrymenu_oncursormove)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6465_clearandleavesecretbase.o\"(.text)\n"
@@ -141,6 +146,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6465_clearsecretbases.o"
         "${C_BUILD_DIR}/secret_base_b6465_secretbasemappopupenabled.o"
         "${C_BUILD_DIR}/secret_base_b6465_clearandleavesecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6475_iscursecretbaseownedbyanotherplayer.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -165,4 +171,5 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6465_clearsecretbases.o"
         "${C_BUILD_DIR}/secret_base_b6465_secretbasemappopupenabled.o"
         "${C_BUILD_DIR}/secret_base_b6465_clearandleavesecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6475_iscursecretbaseownedbyanotherplayer.o"
     VERBATIM)

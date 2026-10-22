@@ -6946,27 +6946,7 @@ _081B3494: .4byte sPartyMenuInternal
 _081B3498: .4byte sCursorOptions
 	thumb_func_end HandleMenuInput
 
-	thumb_func_start CursorCb_Give
-CursorCb_Give:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #5
-	bl PlaySE
-	ldr r0, _081B34C0
-	ldr r1, [r0]
-	ldr r0, _081B34C4
-	str r0, [r1, #4]
-	adds r0, r4, #0
-	bl Task_ClosePartyMenu
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B34C0: .4byte sPartyMenuInternal
-_081B34C4: .4byte CB2_ShowPokemonSummaryScreen
-	thumb_func_end CursorCb_Give
+	.section .text.b6475_after_cursorcb_give, "ax", %progbits
 
 	thumb_func_start CB2_ShowPokemonSummaryScreen
 CB2_ShowPokemonSummaryScreen:
@@ -8132,27 +8112,7 @@ _081B3E30: .4byte gTasks
 _081B3E34: .4byte HandleMenuInput
 	thumb_func_end CursorCb_Item
 
-	thumb_func_start CursorCb_Summary
-CursorCb_Summary:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #5
-	bl PlaySE
-	ldr r0, _081B3E5C
-	ldr r1, [r0]
-	ldr r0, _081B3E60
-	str r0, [r1, #4]
-	adds r0, r4, #0
-	bl Task_ClosePartyMenu
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B3E5C: .4byte sPartyMenuInternal
-_081B3E60: .4byte CB2_SelectBagItemToGive
-	thumb_func_end CursorCb_Summary
+	.section .text.b6475_after_cursorcb_summary, "ax", %progbits
 
 	thumb_func_start CB2_SelectBagItemToGive
 CB2_SelectBagItemToGive:
@@ -9190,27 +9150,7 @@ _081B4704: .4byte gTasks
 _081B4708: .4byte HandleMenuInput
 	thumb_func_end CursorCb_Mail
 
-	thumb_func_start CursorCb_Read
-CursorCb_Read:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #5
-	bl PlaySE
-	ldr r0, _081B4730
-	ldr r1, [r0]
-	ldr r0, _081B4734
-	str r0, [r1, #4]
-	adds r0, r4, #0
-	bl Task_ClosePartyMenu
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B4730: .4byte sPartyMenuInternal
-_081B4734: .4byte CB2_ReadHeldMail
-	thumb_func_end CursorCb_Read
+	.section .text.b6475_after_cursorcb_read, "ax", %progbits
 
 	thumb_func_start CB2_ReadHeldMail
 CB2_ReadHeldMail:

@@ -82,6 +82,9 @@ add_agbcc_module(B6470_ITEM_MENU_BAGMENU_YESNO item_menu_b6470_bagmenu_yesno NO_
 add_agbcc_module(B6472_ITEM_MENU_DESTROYPOCKETSWITCHARROWPAIR item_menu_b6472_destroypocketswitcharrowpair NO_APPEND
     SOURCE item_menu DEFINES B6472_ITEM_MENU_DESTROYPOCKETSWITCHARROWPAIR
     SYMBOL_SIZES "DestroyPocketSwitchArrowPair=44")
+add_agbcc_module(B6475_ITEM_MENU_ITEMMENU_SHOW item_menu_b6475_itemmenu_show NO_APPEND
+    SOURCE item_menu DEFINES B6475_ITEM_MENU_ITEMMENU_SHOW
+    SYMBOL_SIZES "ItemMenu_Show=52")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -129,6 +132,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_asksellitems)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6428_iswallysbag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6428_after_iswallysbag)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6475_itemmenu_show.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6475_after_itemmenu_show)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_bag_menu_leave_maybe_3.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_bag_menu_leave_maybe_3)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_cb2_favorladyexitbagmenu.o\"(.text)\n"
@@ -175,6 +180,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6467_handleerrormessage.o"
         "${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o"
         "${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o"
+        "${C_BUILD_DIR}/item_menu_b6475_itemmenu_show.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -204,4 +210,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6467_handleerrormessage.o"
         "${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o"
         "${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o"
+        "${C_BUILD_DIR}/item_menu_b6475_itemmenu_show.o"
     VERBATIM)

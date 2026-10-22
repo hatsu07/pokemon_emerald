@@ -1,3 +1,16 @@
+#if defined(B6475_TV_TV_COPYNICKNAMETOSTRINGVAR1ANDENSURETERMINATED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 gSpecialVar_0x8004;extern u8 gPlayerParty[],gStringVar1[];extern void GetMonData(void*,u32,void*),StringGetEnd10(u8*);
+void TV_CopyNicknameToStringVar1AndEnsureTerminated(void){GetMonData(gPlayerParty+100*gSpecialVar_0x8004,2,gStringVar1);StringGetEnd10(gStringVar1);}
+
+#else
 #if defined(B6470_TV_TV_GETNICKNAMESUMMOD8)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -348,3 +361,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6475 proven ROM-exact pure-C slices */

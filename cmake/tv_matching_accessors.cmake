@@ -90,6 +90,9 @@ add_agbcc_module(B6470_TV_TV_GETNICKNAMESUMMOD8 tv_b6470_tv_getnicknamesummod8 N
 add_agbcc_module(B6470_TV_CHANGEPOKEMONNICKNAME_CB tv_b6470_changepokemonnickname_cb NO_APPEND
     SOURCE tv DEFINES B6470_TV_CHANGEPOKEMONNICKNAME_CB
     SYMBOL_SIZES "ChangePokemonNickname_CB=44")
+add_agbcc_module(B6475_TV_TV_COPYNICKNAMETOSTRINGVAR1ANDENSURETERMINATED tv_b6475_tv_copynicknametostringvar1andensureterminated NO_APPEND
+    SOURCE tv DEFINES B6475_TV_TV_COPYNICKNAMETOSTRINGVAR1ANDENSURETERMINATED
+    SYMBOL_SIZES "TV_CopyNicknameToStringVar1AndEnsureTerminated=48")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -143,6 +146,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6470_after_changepokemonnickname_cb)\n"
     "    \"${C_BUILD_DIR}/tv_b6465_changeboxpokemonnickname_cb.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6465_after_changeboxpokemonnickname_cb)\n"
+    "    \"${C_BUILD_DIR}/tv_b6475_tv_copynicknametostringvar1andensureterminated.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6475_after_tv_copynicknametostringvar1andensureterminated)\n"
     "    \"${C_BUILD_DIR}/tv_b6386_getplayeridasu32.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6386_after_getplayeridasu32)\n"
     "    \"${C_BUILD_DIR}/tv_b6389_settvshowinactive.o\"(.text)\n"
@@ -195,6 +200,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6465_changeboxpokemonnickname_cb.o"
         "${C_BUILD_DIR}/tv_b6470_tv_getnicknamesummod8.o"
         "${C_BUILD_DIR}/tv_b6470_changepokemonnickname_cb.o"
+        "${C_BUILD_DIR}/tv_b6475_tv_copynicknametostringvar1andensureterminated.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -228,4 +234,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6465_changeboxpokemonnickname_cb.o"
         "${C_BUILD_DIR}/tv_b6470_tv_getnicknamesummod8.o"
         "${C_BUILD_DIR}/tv_b6470_changepokemonnickname_cb.o"
+        "${C_BUILD_DIR}/tv_b6475_tv_copynicknametostringvar1andensureterminated.o"
     VERBATIM)

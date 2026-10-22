@@ -1,3 +1,28 @@
+#if defined(B6475_SCRCMD_SCRCMD_VBUFFERSTRING)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *ScriptReadWord(void*),*StringCopy(u8*,const u8*);extern u8 *sAddressOffset,*gScriptStringVarPointers[];
+u8 ScrCmd_vbufferstring(u8 *ctx){u8 *p=*(u8**)(ctx+8);u8 slot=*p;*(u8**)(ctx+8)=p+1;{u8 *src=ScriptReadWord(ctx);u8 *str=(u8*)((u32)src-(u32)sAddressOffset);StringCopy(gScriptStringVarPointers[slot],str);}return 0;}
+
+#elif defined(B6475_SCRCMD_SCRCMD_UPDATEMONEYBOX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gSaveBlock1Ptr;extern u32 GetMoney(void*);extern void ChangeAmountInMoneyBox(u32);
+u8 ScrCmd_updatemoneybox(u8 *ctx){u8 *p=*(u8**)(ctx+8);p++;*(u8**)(ctx+8)=p+1;{u8 v=p[1];p++;*(u8**)(ctx+8)=p+1;if(v==0){u32 m=GetMoney(gSaveBlock1Ptr+0x490);ChangeAmountInMoneyBox(m);}}return 0;}
+
+#else
 #if defined(B6472_SCRCMD_SCRCMD_MESSAGEAUTOSCROLL)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1081,3 +1106,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
 
 #endif /* Batch6472 proven ROM-exact pure-C slices */
+
+#endif /* Batch6475 proven ROM-exact pure-C slices */

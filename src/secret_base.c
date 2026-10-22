@@ -1,3 +1,16 @@
+#if defined(B6475_SECRET_BASE_ISCURSECRETBASEOWNEDBYANOTHERPLAYER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gSaveBlock1Ptr,sCurSecretBaseId;extern u16 gSpecialVar_Result;
+void IsCurSecretBaseOwnedByAnotherPlayer(void){if(gSaveBlock1Ptr[0x1a9c]!=sCurSecretBaseId)gSpecialVar_Result=1;else gSpecialVar_Result=0;}
+
+#else
 #if defined(B6465_SECRET_BASE_CLEARSECRETBASES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -285,3 +298,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6460 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6475 proven ROM-exact pure-C slices */

@@ -1941,31 +1941,7 @@ _0800A00C: .4byte LinkCB_BerryBlenderSendHeldKeys
 
 	.section .text.b6435_after_bitmask_all_link_players_but_self, "ax", %progbits
 
-	thumb_func_start SendBlock
-SendBlock:
-	push {lr}
-	adds r3, r1, #0
-	lsls r2, r2, #0x10
-	lsrs r1, r2, #0x10
-	ldr r0, _0800A088
-	ldrb r0, [r0]
-	cmp r0, #1
-	beq _0800A08C
-	adds r0, r3, #0
-	bl InitBlockSend
-	b _0800A092
-	.align 2, 0
-_0800A088: .4byte gWirelessCommType
-_0800A08C:
-	adds r0, r3, #0
-	bl Rfu_InitBlockSend
-_0800A092:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end SendBlock
+	.section .text.b6475_after_sendblock, "ax", %progbits
 
 	thumb_func_start SendBlockRequest
 SendBlockRequest:
@@ -2378,28 +2354,7 @@ _0800A3E0:
 	.align 2, 0
 	thumb_func_end LinkTest_prntstr
 
-	thumb_func_start LinkCB_RequestPlayerDataExchange
-LinkCB_RequestPlayerDataExchange:
-	push {lr}
-	ldr r0, _0800A408
-	ldr r0, [r0]
-	movs r1, #0x20
-	ands r0, r1
-	cmp r0, #0
-	beq _0800A3FC
-	ldr r0, _0800A40C
-	bl BuildSendCmd
-_0800A3FC:
-	ldr r1, _0800A410
-	movs r0, #0
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A408: .4byte sLinkWork26
-_0800A40C: .4byte 0x2222
-_0800A410: .4byte sLinkWork39
-	thumb_func_end LinkCB_RequestPlayerDataExchange
+	.section .text.b6475_after_linkcb_requestplayerdataexchange, "ax", %progbits
 
 	thumb_func_start Task_PrintTestData
 Task_PrintTestData:
@@ -3952,30 +3907,7 @@ _0800B216:
 
 	.section .text.b6421_after_checkmasterorslave, "ax", %progbits
 
-	thumb_func_start InitTimer
-InitTimer:
-	push {lr}
-	ldr r0, _0800B270
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _0800B26A
-	ldr r1, _0800B274
-	ldr r2, _0800B278
-	adds r0, r2, #0
-	strh r0, [r1]
-	adds r1, #2
-	movs r0, #0x41
-	strh r0, [r1]
-	movs r0, #0x40
-	bl EnableInterrupts
-_0800B26A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800B270: .4byte sLinkWork44
-_0800B274: .4byte REG_TM3CNT_L
-_0800B278: .4byte 0x0000FF3B
-	thumb_func_end InitTimer
+	.section .text.b6475_after_inittimer, "ax", %progbits
 
 	thumb_func_start EnqueueSendCmd
 EnqueueSendCmd:
@@ -4755,32 +4687,7 @@ _0800B848:
 _0800B850: .4byte REG_SIODATA8
 	thumb_func_end DoSend
 
-	thumb_func_start StopTimer
-StopTimer:
-	push {lr}
-	ldr r0, _0800B874
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _0800B870
-	ldr r2, _0800B878
-	ldrh r1, [r2]
-	ldr r0, _0800B87C
-	ands r0, r1
-	strh r0, [r2]
-	ldr r1, _0800B880
-	ldr r2, _0800B884
-	adds r0, r2, #0
-	strh r0, [r1]
-_0800B870:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800B874: .4byte sLinkWork44
-_0800B878: .4byte REG_TM3CNT_H
-_0800B87C: .4byte 0x0000FF7F
-_0800B880: .4byte REG_TM3CNT_L
-_0800B884: .4byte 0x0000FF3B
-	thumb_func_end StopTimer
+	.section .text.b6475_after_stoptimer, "ax", %progbits
 
 	.section .text.b6470_after_sendrecvdone, "ax", %progbits
 
