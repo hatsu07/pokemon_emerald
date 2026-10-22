@@ -244,6 +244,9 @@ add_agbcc_module(B6520_LINK_RFU_INITIALIZERFULINKMANAGER_JOINGROUP link_rfu_b652
 add_agbcc_module(B6525_LINK_RFU_RFU_BERRYBLENDERSENDHELDKEYS link_rfu_b6525_rfu_berryblendersendheldkeys NO_APPEND
     SOURCE link_rfu DEFINES B6525_LINK_RFU_RFU_BERRYBLENDERSENDHELDKEYS
     SYMBOL_SIZES "Rfu_BerryBlenderSendHeldKeys=48")
+add_agbcc_module(B6526_LINK_RFU_INITRFU link_rfu_b6526_initrfu NO_APPEND
+    SOURCE link_rfu DEFINES B6526_LINK_RFU_INITRFU
+    SYMBOL_SIZES "InitRFU=48")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -285,6 +288,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_nameisnotempty)\n"
     "    \"${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6082_link_rfu_after_debug_noops)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6526_initrfu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6526_after_initrfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6366_rfu_getindexofnewestchild.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfu_getindexofnewestchild)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6500_initchildrecvbuffers.o\"(.text)\n"
@@ -502,6 +507,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6520_vblank_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6520_initializerfulinkmanager_joingroup.o"
         "${C_BUILD_DIR}/link_rfu_b6525_rfu_berryblendersendheldkeys.o"
+        "${C_BUILD_DIR}/link_rfu_b6526_initrfu.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -586,4 +592,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6520_vblank_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6520_initializerfulinkmanager_joingroup.o"
         "${C_BUILD_DIR}/link_rfu_b6525_rfu_berryblendersendheldkeys.o"
+        "${C_BUILD_DIR}/link_rfu_b6526_initrfu.o"
     VERBATIM)

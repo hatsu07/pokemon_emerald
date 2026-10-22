@@ -4991,30 +4991,7 @@ _0800E18C: .4byte gLinkPlayers
 _0800E190: .4byte 0x1000046
 	thumb_func_end ResetLinkRfuGFLayer
 
-	thumb_func_start InitRFU
-	.globl InitRFU
-InitRFU:
-	push {r4, r5, r6, lr}
-	ldr r4, _0800E1BC
-	ldr r5, [r4, #4]
-	ldr r6, [r4, #8]
-	bl InitRFUAPI
-	bl rfu_REQ_stopMode
-	bl rfu_waitREQComplete
-	ldr r1, _0800E1C0
-	movs r0, #0
-	strh r0, [r1]
-	str r5, [r4, #4]
-	str r6, [r4, #8]
-	movs r0, #1
-	strh r0, [r1]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800E1BC: .4byte gIntrTable
-_0800E1C0: .4byte REG_IME
-	thumb_func_end InitRFU
+	.section .text.b6526_after_initrfu, "ax", %progbits
 
 	thumb_func_start InitRFUAPI
 InitRFUAPI:

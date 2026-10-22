@@ -1,3 +1,16 @@
+#if defined(B6526_LINK_RFU_INITRFU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u32 gIntrTable[];extern void InitRFUAPI(void),rfu_REQ_stopMode(void),rfu_waitREQComplete(void);
+void InitRFU(void){u32 a=gIntrTable[1],b=gIntrTable[2];InitRFUAPI();rfu_REQ_stopMode();rfu_waitREQComplete();*(volatile u16 *)0x04000208=0;gIntrTable[1]=a;gIntrTable[2]=b;*(volatile u16 *)0x04000208=1;}
+
+#else
 #if defined(B6525_LINK_RFU_RFU_BERRYBLENDERSENDHELDKEYS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -928,3 +941,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6525 proven ROM-exact pure-C slices */
+
+#endif /* Batch6526 proven ROM-exact pure-C slices */
