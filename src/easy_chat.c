@@ -1,3 +1,26 @@
+#if defined(B6502_EASY_CHAT_CANSCROLLDOWN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sEasyChatScreen;
+u8 CanScrollDown(void){u8 *p=sEasyChatScreen;switch(p[4]){case 2:if(p[9]==0 && p[12]+4<=p[13]-1)return 1;break;case 3:if(p[14]+4<=p[15])return 1;break;}return 0;}
+
+#elif defined(B6502_EASY_CHAT_REPRINTPHRASE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sScreenControl;extern void PrintCurrentPhrase(void);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 ReprintPhrase(void){switch(*(u16*)sScreenControl){case 0:PrintCurrentPhrase();*(u16*)sScreenControl+=1;break;case 1:return IsDma3ManagerBusyWithBgCopy();}return 1;}
+
+#else
 #if defined(B6500_EASY_CHAT_BUFFEREASYCHATWORDGROUPNAME)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -623,3 +646,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6495 proven ROM-exact pure-C slices */
 
 #endif /* Batch6500 proven ROM-exact pure-C slices */
+
+#endif /* Batch6502 proven ROM-exact pure-C slices */

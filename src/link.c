@@ -1,3 +1,26 @@
+#if defined(B6502_LINK_LINKCB_STANDBYFORALL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sLinkWork29[];extern u32 sLinkWork39;extern u8 GetLinkPlayerCount(void);
+void LinkCB_StandbyForAll(void){u8 n=GetLinkPlayerCount(),i=0;while(i<n && sLinkWork29[i])i++;if(i==n){u8 j=0;do{sLinkWork29[j]=0;j++;}while(j<=3);sLinkWork39=0;}}
+
+#elif defined(B6502_LINK_CHECKERRORSTATUS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sLinkOpen,sLinkWork32,sLinkWork43,sLinkWork46,sLinkWork18;extern u32 sLinkWork26;extern u8 sLinkErrorBuffer[];extern void CB2_LinkError(void),SetMainCallback2(void(*)(void)),CloseLink(void);
+void CheckErrorStatus(void){if(sLinkOpen){u32 status=sLinkWork26;if((status&0x7f000)!=0){if(sLinkWork32==0){*(u32*)sLinkErrorBuffer=status;sLinkErrorBuffer[4]=sLinkWork46;sLinkErrorBuffer[5]=sLinkWork43;SetMainCallback2(CB2_LinkError);}sLinkWork18=1;CloseLink();}}}
+
+#else
 #if defined(B6497_LINK_SENDBLOCKREQUEST)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -654,3 +677,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6495 proven ROM-exact pure-C slices */
 
 #endif /* Batch6497 proven ROM-exact pure-C slices */
+
+#endif /* Batch6502 proven ROM-exact pure-C slices */

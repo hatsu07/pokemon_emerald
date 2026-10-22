@@ -171,6 +171,12 @@ add_agbcc_module(B6495_LINK_SETCLOSELINKCALLBACK link_b6495_setcloselinkcallback
 add_agbcc_module(B6497_LINK_SENDBLOCKREQUEST link_b6497_sendblockrequest NO_APPEND
     SOURCE link DEFINES B6497_LINK_SENDBLOCKREQUEST
     SYMBOL_SIZES "SendBlockRequest=72")
+add_agbcc_module(B6502_LINK_LINKCB_STANDBYFORALL link_b6502_linkcb_standbyforall NO_APPEND
+    SOURCE link DEFINES B6502_LINK_LINKCB_STANDBYFORALL
+    SYMBOL_SIZES "LinkCB_StandbyForAll=88")
+add_agbcc_module(B6502_LINK_CHECKERRORSTATUS link_b6502_checkerrorstatus NO_APPEND
+    SOURCE link DEFINES B6502_LINK_CHECKERRORSTATUS
+    SYMBOL_SIZES "CheckErrorStatus=100")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -266,6 +272,10 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6490_after_setlinkstandbycallback)\n"
     "    \"${C_BUILD_DIR}/link_b6480_linkcb_standby.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6480_after_linkcb_standby)\n"
+    "    \"${C_BUILD_DIR}/link_b6502_linkcb_standbyforall.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6502_after_linkcb_standbyforall)\n"
+    "    \"${C_BUILD_DIR}/link_b6502_checkerrorstatus.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6502_after_checkerrorstatus)\n"
     "    \"${C_BUILD_DIR}/link_setlinkerrorbuffer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlinkerrorbuffer)\n"
     "    \"${C_BUILD_DIR}/link_getsiomultisi.o\"(.text)\n"
@@ -369,6 +379,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6495_setcloselinkcallbackandtype.o"
         "${C_BUILD_DIR}/link_b6495_setcloselinkcallback.o"
         "${C_BUILD_DIR}/link_b6497_sendblockrequest.o"
+        "${C_BUILD_DIR}/link_b6502_linkcb_standbyforall.o"
+        "${C_BUILD_DIR}/link_b6502_checkerrorstatus.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -433,4 +445,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6495_setcloselinkcallbackandtype.o"
         "${C_BUILD_DIR}/link_b6495_setcloselinkcallback.o"
         "${C_BUILD_DIR}/link_b6497_sendblockrequest.o"
+        "${C_BUILD_DIR}/link_b6502_linkcb_standbyforall.o"
+        "${C_BUILD_DIR}/link_b6502_checkerrorstatus.o"
     VERBATIM)

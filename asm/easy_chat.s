@@ -3166,46 +3166,7 @@ _0811C42A:
 	.align 2, 0
 	thumb_func_end CanScrollUp
 
-	thumb_func_start CanScrollDown
-CanScrollDown:
-	push {lr}
-	ldr r0, _0811C444
-	ldr r2, [r0]
-	ldrb r0, [r2, #4]
-	cmp r0, #2
-	beq _0811C448
-	cmp r0, #3
-	beq _0811C45E
-	b _0811C46C
-	.align 2, 0
-_0811C444: .4byte sEasyChatScreen
-_0811C448:
-	ldrb r0, [r2, #9]
-	cmp r0, #0
-	bne _0811C46C
-	ldrb r1, [r2, #0xc]
-	adds r1, #4
-	ldrb r0, [r2, #0xd]
-	subs r0, #1
-	cmp r1, r0
-	bgt _0811C46C
-	movs r0, #1
-	b _0811C46E
-_0811C45E:
-	ldrb r0, [r2, #0xe]
-	adds r0, #4
-	ldrb r2, [r2, #0xf]
-	cmp r0, r2
-	bgt _0811C46C
-	movs r0, #1
-	b _0811C46E
-_0811C46C:
-	movs r0, #0
-_0811C46E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end CanScrollDown
+	.section .text.b6502_after_canscrolldown, "ax", %progbits
 
 	thumb_func_start FooterHasFourOptions_
 FooterHasFourOptions_:
@@ -4027,38 +3988,7 @@ _0811CB90:
 	bx r1
 	thumb_func_end RunEasyChatFunction
 
-	thumb_func_start ReprintPhrase
-ReprintPhrase:
-	push {r4, lr}
-	ldr r4, _0811CBA8
-	ldr r0, [r4]
-	ldrh r0, [r0]
-	cmp r0, #0
-	beq _0811CBAC
-	cmp r0, #1
-	beq _0811CBBA
-	b _0811CBC4
-	.align 2, 0
-_0811CBA8: .4byte sScreenControl
-_0811CBAC:
-	bl PrintCurrentPhrase
-	ldr r1, [r4]
-	ldrh r0, [r1]
-	adds r0, #1
-	strh r0, [r1]
-	b _0811CBC4
-_0811CBBA:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0811CBC6
-_0811CBC4:
-	movs r0, #1
-_0811CBC6:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ReprintPhrase
+	.section .text.b6502_after_reprintphrase, "ax", %progbits
 
 	thumb_func_start UpdateMainCursor
 UpdateMainCursor:
