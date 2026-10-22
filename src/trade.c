@@ -1,3 +1,21 @@
+#if defined(B6430_TRADE_CLEARLINKTIMEOUTTIMER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 *sTradeAnim;
+void ClearLinkTimeoutTimer(void){
+    struct TradeTimer {u8 pad[0x88];u8 byte0;u8 byte1;u16 time;};
+    struct TradeTimer *p=(struct TradeTimer *)sTradeAnim;
+    p->time=0;
+    p->byte0=0;
+    sTradeAnim[0x89]=0;
+}
+#else
 #if defined(B6428_TRADE_GETNUMQUEUEDACTIONS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -123,3 +141,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* B6417 ROM-exact matching-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6430 proven ROM-exact pure-C slices */

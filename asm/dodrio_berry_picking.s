@@ -3203,26 +3203,7 @@ CreateDodrioGameTask:
 _08026004: .4byte sDodrioGame
 	thumb_func_end CreateDodrioGameTask
 
-	thumb_func_start SetGameFunc
-SetGameFunc:
-	push {r4, lr}
-	ldr r2, _08026028
-	ldr r1, [r2]
-	ldrb r3, [r1, #0x18]
-	movs r4, #0
-	strb r3, [r1, #0x1c]
-	ldr r1, [r2]
-	strb r0, [r1, #0x18]
-	ldr r0, [r2]
-	strb r4, [r0, #0x10]
-	ldr r0, [r2]
-	strb r4, [r0, #0x14]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08026028: .4byte sDodrioGame
-	thumb_func_end SetGameFunc
+	.section .text.b6430_after_setgamefunc, "ax", %progbits
 
 	thumb_func_start SlideTreeBordersOut
 SlideTreeBordersOut:

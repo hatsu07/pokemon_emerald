@@ -106,6 +106,9 @@ add_agbcc_module(B6428_LINK_RFU_LMANACCEPTSLOTFLAGISNOTZERO link_rfu_b6428_lmana
 add_agbcc_module(B6428_LINK_RFU_ISRFURECOVERINGFROMLINKLOSS link_rfu_b6428_isrfurecoveringfromlinkloss NO_APPEND
     SOURCE link_rfu DEFINES B6428_LINK_RFU_ISRFURECOVERINGFROMLINKLOSS
     SYMBOL_SIZES "IsRfuRecoveringFromLinkLoss=28")
+add_agbcc_module(B6430_LINK_RFU_SETWIRELESSSTATUSINDICATORANIM link_rfu_b6430_setwirelessstatusindicatoranim NO_APPEND
+    SOURCE link_rfu DEFINES B6430_LINK_RFU_SETWIRELESSSTATUSINDICATORANIM
+    SYMBOL_SIZES "SetWirelessStatusIndicatorAnim=24")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -121,6 +124,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_rfu_lman_setmsccallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6361_after_rfu_lman_setlmancallback)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6430_setwirelessstatusindicatoranim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6430_after_setwirelessstatusindicatoranim)\n"
     "    \"${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6082_link_rfu_after_debug_noops)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6366_rfu_getindexofnewestchild.o\"(.text)\n"
@@ -226,6 +231,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6428_rfu_lman_setmsccallback.o"
         "${C_BUILD_DIR}/link_rfu_b6428_lmanacceptslotflagisnotzero.o"
         "${C_BUILD_DIR}/link_rfu_b6428_isrfurecoveringfromlinkloss.o"
+        "${C_BUILD_DIR}/link_rfu_b6430_setwirelessstatusindicatoranim.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -264,4 +270,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6428_rfu_lman_setmsccallback.o"
         "${C_BUILD_DIR}/link_rfu_b6428_lmanacceptslotflagisnotzero.o"
         "${C_BUILD_DIR}/link_rfu_b6428_isrfurecoveringfromlinkloss.o"
+        "${C_BUILD_DIR}/link_rfu_b6430_setwirelessstatusindicatoranim.o"
     VERBATIM)

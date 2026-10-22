@@ -44,6 +44,9 @@ add_agbcc_module(B6417_TRADE_SPRITECB_GBASCREEN trade_b6417_spritecb_gbascreen N
 add_agbcc_module(B6428_TRADE_GETNUMQUEUEDACTIONS trade_b6428_getnumqueuedactions NO_APPEND
     SOURCE trade DEFINES B6428_TRADE_GETNUMQUEUEDACTIONS
     SYMBOL_SIZES "GetNumQueuedActions=40")
+add_agbcc_module(B6430_TRADE_CLEARLINKTIMEOUTTIMER trade_b6430_clearlinktimeouttimer NO_APPEND
+    SOURCE trade DEFINES B6430_TRADE_CLEARLINKTIMEOUTTIMER
+    SYMBOL_SIZES "ClearLinkTimeoutTimer=40")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -71,6 +74,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6414_after_spritecb_cableendreceiving)\n"
     "    \"${C_BUILD_DIR}/trade_b6417_spritecb_gbascreen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6417_after_spritecb_gbascreen)\n"
+    "    \"${C_BUILD_DIR}/trade_b6430_clearlinktimeouttimer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6430_after_clearlinktimeouttimer)\n"
     "    \"${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
     "    \"${C_BUILD_DIR}/trade_loadtradeanimgfx.o\"(.text)\n"
@@ -95,6 +100,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6414_spritecb_cableendreceiving.o"
         "${C_BUILD_DIR}/trade_b6417_spritecb_gbascreen.o"
         "${C_BUILD_DIR}/trade_b6428_getnumqueuedactions.o"
+        "${C_BUILD_DIR}/trade_b6430_clearlinktimeouttimer.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -110,4 +116,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6414_spritecb_cableendreceiving.o"
         "${C_BUILD_DIR}/trade_b6417_spritecb_gbascreen.o"
         "${C_BUILD_DIR}/trade_b6428_getnumqueuedactions.o"
+        "${C_BUILD_DIR}/trade_b6430_clearlinktimeouttimer.o"
     VERBATIM)

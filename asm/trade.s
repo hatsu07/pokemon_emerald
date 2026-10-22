@@ -7227,29 +7227,7 @@ VBlankCB_TradeAnim:
 	.align 2, 0
 	thumb_func_end VBlankCB_TradeAnim
 
-	thumb_func_start ClearLinkTimeoutTimer
-ClearLinkTimeoutTimer:
-	push {r4, lr}
-	ldr r3, _0807A6BC
-	ldr r1, [r3]
-	movs r0, #0x8a
-	adds r0, r0, r1
-	mov ip, r0
-	movs r2, #0
-	movs r0, #0
-	mov r4, ip
-	strh r0, [r4]
-	adds r1, #0x88
-	strb r2, [r1]
-	ldr r0, [r3]
-	adds r0, #0x89
-	strb r2, [r0]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0807A6BC: .4byte sTradeAnim
-	thumb_func_end ClearLinkTimeoutTimer
+	.section .text.b6430_after_clearlinktimeouttimer, "ax", %progbits
 
 	thumb_func_start CheckForLinkTimeout
 CheckForLinkTimeout:

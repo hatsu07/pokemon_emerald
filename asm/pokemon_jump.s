@@ -4146,22 +4146,7 @@ _0802C6A8: .4byte sPokemonJumpCompressedSpriteSheets
 _0802C6AC: .4byte sPokemonJumpSpritePalettes
 	thumb_func_end LoadSpriteSheetsAndPalettes
 
-	thumb_func_start ResetPokeJumpSpriteData
-ResetPokeJumpSpriteData:
-	push {lr}
-	movs r2, #0
-	movs r1, #7
-	adds r0, #0x3c
-_0802C6B8:
-	strh r2, [r0]
-	subs r0, #2
-	subs r1, #1
-	cmp r1, #0
-	bge _0802C6B8
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ResetPokeJumpSpriteData
+	.section .text.b6430_after_resetpokejumpspritedata, "ax", %progbits
 
 	thumb_func_start CreateJumpMonSprite
 CreateJumpMonSprite:

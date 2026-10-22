@@ -3431,19 +3431,7 @@ _081B180C:
 	.align 2, 0
 	thumb_func_end GetNewSlotDoubleLayout
 
-	thumb_func_start GetMonNickname
-GetMonNickname:
-	push {r4, lr}
-	adds r4, r1, #0
-	movs r1, #2
-	adds r2, r4, #0
-	bl GetMonData
-	adds r0, r4, #0
-	bl StringGetEnd10
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end GetMonNickname
+	.section .text.b6430_after_getmonnickname, "ax", %progbits
 
 	thumb_func_start DisplayPartyMenuMessage
 DisplayPartyMenuMessage:

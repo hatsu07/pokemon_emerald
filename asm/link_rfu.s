@@ -4554,22 +4554,7 @@ _0800DC22:
 	bx r1
 	thumb_func_end GetParentSignalStrength
 
-	thumb_func_start SetWirelessStatusIndicatorAnim
-SetWirelessStatusIndicatorAnim:
-	push {lr}
-	adds r2, r0, #0
-	movs r3, #0x32
-	ldrsh r0, [r2, r3]
-	cmp r0, r1
-	beq _0800DC3C
-	movs r0, #0
-	strh r1, [r2, #0x32]
-	strh r0, [r2, #0x34]
-	strh r0, [r2, #0x36]
-_0800DC3C:
-	pop {r0}
-	bx r0
-	thumb_func_end SetWirelessStatusIndicatorAnim
+	.section .text.b6430_after_setwirelessstatusindicatoranim, "ax", %progbits
 
 	thumb_func_start UpdateWirelessStatusIndicatorSprite
 	.globl UpdateWirelessStatusIndicatorSprite

@@ -59,6 +59,9 @@ add_agbcc_module(B6426_POKEMON_JUMP_STARTMONHITSHAKE pokemon_jump_b6426_startmon
 add_agbcc_module(B6426_POKEMON_JUMP_STARTMONHITFLASH pokemon_jump_b6426_startmonhitflash NO_APPEND
     SOURCE pokemon_jump DEFINES B6426_POKEMON_JUMP_STARTMONHITFLASH
     SYMBOL_SIZES "StartMonHitFlash=24")
+add_agbcc_module(B6430_POKEMON_JUMP_RESETPOKEJUMPSPRITEDATA pokemon_jump_b6430_resetpokejumpspritedata NO_APPEND
+    SOURCE pokemon_jump DEFINES B6430_POKEMON_JUMP_RESETPOKEJUMPSPRITEDATA
+    SYMBOL_SIZES "ResetPokeJumpSpriteData=24")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -92,6 +95,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6389_after_getmoninfobymultiplayerid)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6426_isspeciesallowedinpokemonjump.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_isspeciesallowedinpokemonjump)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6430_resetpokejumpspritedata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6430_after_resetpokejumpspritedata)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_initpokejumpgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_initpokejumpgfx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o\"(.text)\n"
@@ -134,6 +139,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6426_isspeciesallowedinpokemonjump.o"
         "${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitshake.o"
         "${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitflash.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6430_resetpokejumpspritedata.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -157,4 +163,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6426_isspeciesallowedinpokemonjump.o"
         "${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitshake.o"
         "${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitflash.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6430_resetpokejumpspritedata.o"
     VERBATIM)

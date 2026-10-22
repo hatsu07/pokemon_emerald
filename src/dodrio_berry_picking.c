@@ -1,3 +1,22 @@
+#if defined(B6430_DODRIO_BERRY_PICKING_SETGAMEFUNC)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 *sDodrioGame;
+void SetGameFunc(u32 state){
+    u8 previous=sDodrioGame[0x18];
+    u8 zero=0;
+    sDodrioGame[0x1c]=previous;
+    sDodrioGame[0x18]=state;
+    sDodrioGame[0x10]=zero;
+    sDodrioGame[0x14]=zero;
+}
+#else
 #if defined(B6426_DODRIO_BERRY_PICKING_DEBUG_UPDATENUMPLAYERS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -126,3 +145,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* B6417 ROM-exact matching-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6430 proven ROM-exact pure-C slices */

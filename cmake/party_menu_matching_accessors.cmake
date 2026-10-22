@@ -48,6 +48,9 @@ add_agbcc_module(B6426_PARTY_MENU_POKEMON_ITEM_NOT_REMOVED party_menu_b6426_poke
 add_agbcc_module(B6426_PARTY_MENU_FIELDCALLBACK_PREPAREFADEINFROMMENU party_menu_b6426_fieldcallback_preparefadeinfrommenu NO_APPEND
     SOURCE party_menu DEFINES B6426_PARTY_MENU_FIELDCALLBACK_PREPAREFADEINFROMMENU
     SYMBOL_SIZES "FieldCallback_PrepareFadeInFromMenu=24")
+add_agbcc_module(B6430_PARTY_MENU_GETMONNICKNAME party_menu_b6430_getmonnickname NO_APPEND
+    SOURCE party_menu DEFINES B6430_PARTY_MENU_GETMONNICKNAME
+    SYMBOL_SIZES "GetMonNickname=24")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -63,6 +66,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymenutype)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6400_getcurrentpartyslotptr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6400_after_getcurrentpartyslotptr)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6430_getmonnickname.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6430_after_getmonnickname)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_pokemon_item_not_removed)\n"
     "    \"${C_BUILD_DIR}/party_menu_gettutormove.o\"(.text)\n"
@@ -114,6 +119,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6417_ismovehm.o"
         "${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o"
         "${C_BUILD_DIR}/party_menu_b6426_fieldcallback_preparefadeinfrommenu.o"
+        "${C_BUILD_DIR}/party_menu_b6430_getmonnickname.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -134,4 +140,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6417_ismovehm.o"
         "${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o"
         "${C_BUILD_DIR}/party_menu_b6426_fieldcallback_preparefadeinfrommenu.o"
+        "${C_BUILD_DIR}/party_menu_b6430_getmonnickname.o"
     VERBATIM)

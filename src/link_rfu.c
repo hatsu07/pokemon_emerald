@@ -1,3 +1,22 @@
+#if defined(B6430_LINK_RFU_SETWIRELESSSTATUSINDICATORANIM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+void SetWirelessStatusIndicatorAnim(void *sprite,s32 anim){
+    u8 *p=(u8 *)sprite;
+    if(*(s16 *)(p+0x32)!=anim){
+        u16 zero=0;
+        *(u16 *)(p+0x32)=anim;
+        *(u16 *)(p+0x34)=zero;
+        *(u16 *)(p+0x36)=zero;
+    }
+}
+#else
 #if defined(B6428_LINK_RFU_RFU_LMAN_SETMSCCALLBACK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -336,3 +355,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6430 proven ROM-exact pure-C slices */

@@ -1,3 +1,19 @@
+#if defined(B6430_POKEMON_JUMP_RESETPOKEJUMPSPRITEDATA)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+void ResetPokeJumpSpriteData(u8 *raw){
+    u16 z=0;
+    s32 count=7;
+    u16 *p=(u16 *)(raw+0x3c);
+    while(count>=0){*p=z;p--;count--;}
+}
+#else
 #if defined(B6426_POKEMON_JUMP_TRYUPDATEEXCELLENTSRECORD)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -219,3 +235,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* B6417 ROM-exact matching-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6430 proven ROM-exact pure-C slices */

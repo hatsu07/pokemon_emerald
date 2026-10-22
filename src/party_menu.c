@@ -1,3 +1,19 @@
+#if defined(B6430_PARTY_MENU_GETMONNICKNAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u32 GetMonData(void *,s32,void *);
+extern u8 *StringGetEnd10(u8 *);
+u8 *GetMonNickname(void *mon,u8 *dst){
+    GetMonData(mon,2,dst);
+    return StringGetEnd10(dst);
+}
+#else
 #if defined(B6426_PARTY_MENU_POKEMON_ITEM_NOT_REMOVED)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -159,3 +175,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* B6417 ROM-exact matching-C slices */
 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
+
+#endif /* Batch6430 proven ROM-exact pure-C slices */
