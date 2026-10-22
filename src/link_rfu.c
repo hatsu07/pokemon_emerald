@@ -1,3 +1,18 @@
+#if defined(B6439_LINK_RFU_SETHOSTRFUGAMEDATA)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 gHostRfuGameData[];
+extern void InitHostRfuGameData(void *,u8,u32,u32);
+void SetHostRfuGameData(u8 a,u32 b,u32 c) {
+    InitHostRfuGameData(gHostRfuGameData,a,c,b);
+}
+#else
 #if defined(B6435_LINK_RFU_NAMEISNOTEMPTY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -401,3 +416,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6430 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6439 proven ROM-exact pure-C slices */

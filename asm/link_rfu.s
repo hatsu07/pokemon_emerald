@@ -10322,22 +10322,7 @@ ResetHostRfuGameData:
 _08010A70: .4byte gHostRfuGameData
 	thumb_func_end ResetHostRfuGameData
 
-	thumb_func_start SetHostRfuGameData
-SetHostRfuGameData:
-	push {r4, lr}
-	adds r4, r0, #0
-	adds r3, r1, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _08010A8C
-	adds r1, r4, #0
-	bl InitHostRfuGameData
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08010A8C: .4byte gHostRfuGameData
-	thumb_func_end SetHostRfuGameData
+	.section .text.b6439_after_sethostrfugamedata, "ax", %progbits
 
 	thumb_func_start SetHostRfuWonderFlags
 SetHostRfuWonderFlags:

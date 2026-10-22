@@ -39,6 +39,9 @@ add_agbcc_module(B6435_MAUVILLE_OLD_MAN_SCRSPECIAL_SETMAUVILLEOLDMANEVENTOBJGFX 
 add_agbcc_module(B6435_MAUVILLE_OLD_MAN_SCRSPECIAL_STORYTELLERSTORYLISTMENU mauville_old_man_b6435_scrspecial_storytellerstorylistmenu NO_APPEND
     SOURCE mauville_old_man DEFINES B6435_MAUVILLE_OLD_MAN_SCRSPECIAL_STORYTELLERSTORYLISTMENU
     SYMBOL_SIZES "ScrSpecial_StorytellerStoryListMenu=20")
+add_agbcc_module(B6439_MAUVILLE_OLD_MAN_GETSTORYBYSTAT mauville_old_man_b6439_getstorybystat NO_APPEND
+    SOURCE mauville_old_man DEFINES B6439_MAUVILLE_OLD_MAN_GETSTORYBYSTAT
+    SYMBOL_SIZES "GetStoryByStat=44")
 set(B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/mauville_old_man_matching_partial.ld")
 file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -66,6 +69,8 @@ file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6371_after_bardsong_textsubprinter)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6435_scrspecial_setmauvilleoldmaneventobjgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6435_after_scrspecial_setmauvilleoldmaneventobjgfx)\n"
+    "    \"${C_BUILD_DIR}/mauville_old_man_b6439_getstorybystat.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6439_after_getstorybystat)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6386_storytellersetrecordedtrainerstat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6386_after_storytellersetrecordedtrainerstat)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6435_scrspecial_storytellerstorylistmenu.o\"(.text)\n"
@@ -96,6 +101,7 @@ add_custom_command(
         "${C_BUILD_DIR}/mauville_old_man_b6426_scrspecial_playbardsong.o"
         "${C_BUILD_DIR}/mauville_old_man_b6435_scrspecial_setmauvilleoldmaneventobjgfx.o"
         "${C_BUILD_DIR}/mauville_old_man_b6435_scrspecial_storytellerstorylistmenu.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6439_getstorybystat.o"
     DEPENDS "${ASM_BUILD_DIR}/mauville_old_man.o"
         "${C_BUILD_DIR}/mauville_old_man_getcurrentmauvilleoldman.o"
         "${C_BUILD_DIR}/mauville_old_man_resettraderflag.o"
@@ -113,4 +119,5 @@ add_custom_command(
         "${C_BUILD_DIR}/mauville_old_man_b6426_scrspecial_playbardsong.o"
         "${C_BUILD_DIR}/mauville_old_man_b6435_scrspecial_setmauvilleoldmaneventobjgfx.o"
         "${C_BUILD_DIR}/mauville_old_man_b6435_scrspecial_storytellerstorylistmenu.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6439_getstorybystat.o"
     VERBATIM)

@@ -1553,29 +1553,7 @@ _081A2358: .4byte gText_FrontierOpenLevelResultsLabel
 _081A235C: .4byte gEasyChatWordJP_Voices_Index08_Copy1
 	thumb_func_end ShowPalaceResultsWindow
 
-	thumb_func_start ArenaGetWinStreak
-ArenaGetWinStreak:
-	push {lr}
-	lsls r0, r0, #0x18
-	ldr r1, _081A2380
-	ldr r1, [r1]
-	lsrs r0, r0, #0x17
-	ldr r2, _081A2384
-	adds r1, r1, r2
-	adds r1, r1, r0
-	ldrh r0, [r1]
-	ldr r1, _081A2388
-	cmp r0, r1
-	bls _081A237A
-	adds r0, r1, #0
-_081A237A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A2380: .4byte gSaveBlock2Ptr
-_081A2384: .4byte 0x00000E04
-_081A2388: .4byte 0x0000270F
-	thumb_func_end ArenaGetWinStreak
+	.section .text.b6439_after_arenagetwinstreak, "ax", %progbits
 
 	thumb_func_start PikePrintCleared
 PikePrintCleared:
@@ -1962,29 +1940,7 @@ _081A26C8: .4byte 0x00000DDE
 _081A26CC: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 	thumb_func_end ArenaPrintRecordStreak
 
-	thumb_func_start PikeGetWinStreak
-PikeGetWinStreak:
-	push {lr}
-	lsls r0, r0, #0x18
-	ldr r1, _081A26F0
-	ldr r1, [r1]
-	lsrs r0, r0, #0x17
-	ldr r2, _081A26F4
-	adds r1, r1, r2
-	adds r1, r1, r0
-	ldrh r0, [r1]
-	ldr r1, _081A26F8
-	cmp r0, r1
-	bls _081A26EA
-	adds r0, r1, #0
-_081A26EA:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A26F0: .4byte gSaveBlock2Ptr
-_081A26F4: .4byte 0x00000DDA
-_081A26F8: .4byte 0x0000270F
-	thumb_func_end PikeGetWinStreak
+	.section .text.b6439_after_pikegetwinstreak, "ax", %progbits
 
 	thumb_func_start Pike_PrintPrevOrCurrentStreak
 Pike_PrintPrevOrCurrentStreak:

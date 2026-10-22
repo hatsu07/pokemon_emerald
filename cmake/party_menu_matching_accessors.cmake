@@ -63,6 +63,9 @@ add_agbcc_module(B6435_PARTY_MENU_HM_ADD_C3_WITHOUT_PHASE_2 party_menu_b6435_hm_
 add_agbcc_module(B6437_PARTY_MENU_UPDATEPARTYMONHELDITEMSPRITE party_menu_b6437_updatepartymonhelditemsprite NO_APPEND
     SOURCE party_menu DEFINES B6437_PARTY_MENU_UPDATEPARTYMONHELDITEMSPRITE
     SYMBOL_SIZES "UpdatePartyMonHeldItemSprite=28")
+add_agbcc_module(B6439_PARTY_MENU_MOVEMULTIPARTYMENUBOXSPRITE party_menu_b6439_movemultipartymenuboxsprite NO_APPEND
+    SOURCE party_menu DEFINES B6439_PARTY_MENU_MOVEMULTIPARTYMENUBOXSPRITE
+    SYMBOL_SIZES "MoveMultiPartyMenuBoxSprite=36")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -112,6 +115,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_haspartyslotalreadybeenselected)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_choosemonfortradingboard)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6439_movemultipartymenuboxsprite.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6439_after_movemultipartymenuboxsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_hm_add_c3_without_phase_2)\n"
     "  }\n"
@@ -144,6 +149,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6435_isitemflute.o"
         "${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o"
         "${C_BUILD_DIR}/party_menu_b6437_updatepartymonhelditemsprite.o"
+        "${C_BUILD_DIR}/party_menu_b6439_movemultipartymenuboxsprite.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -169,4 +175,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6435_isitemflute.o"
         "${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o"
         "${C_BUILD_DIR}/party_menu_b6437_updatepartymonhelditemsprite.o"
+        "${C_BUILD_DIR}/party_menu_b6439_movemultipartymenuboxsprite.o"
     VERBATIM)

@@ -1256,32 +1256,7 @@ _08120FCC:
 	bx r1
 	thumb_func_end StorytellerGetGameStat
 
-	thumb_func_start GetStoryByStat
-GetStoryByStat:
-	push {lr}
-	adds r3, r0, #0
-	movs r2, #0
-	ldr r1, _08120FE8
-_08120FDC:
-	ldrb r0, [r1]
-	cmp r0, r3
-	bne _08120FEC
-	adds r0, r1, #0
-	b _08120FF6
-	.align 2, 0
-_08120FE8: .4byte sStorytellerStories
-_08120FEC:
-	adds r1, #0x10
-	adds r2, #1
-	cmp r2, #0x23
-	ble _08120FDC
-	ldr r0, _08120FFC
-_08120FF6:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08120FFC: .4byte sStorytellerStories + 0x230
-	thumb_func_end GetStoryByStat
+	.section .text.b6439_after_getstorybystat, "ax", %progbits
 
 	thumb_func_start GetStoryTitleByStat
 GetStoryTitleByStat:

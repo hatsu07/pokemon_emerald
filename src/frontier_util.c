@@ -1,3 +1,40 @@
+#if defined(B6439_FRONTIER_UTIL_ARENAGETWINSTREAK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gSaveBlock2Ptr;
+u16 ArenaGetWinStreak(u8 i) {
+    u8 *p=gSaveBlock2Ptr;
+    u32 n=(u32)i<<1;
+    u32 off=0xe04;
+    p=p+off;
+    p=p+n;
+    {u16 v=*(u16 *)p;if(v>9999)v=9999;return v;}
+}
+#elif defined(B6439_FRONTIER_UTIL_PIKEGETWINSTREAK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gSaveBlock2Ptr;
+u16 PikeGetWinStreak(u8 i) {
+    u8 *p=gSaveBlock2Ptr;
+    u32 n=(u32)i<<1;
+    u32 off=0xdda;
+    p=p+off;
+    p=p+n;
+    {u16 v=*(u16 *)p;if(v>9999)v=9999;return v;}
+}
+#else
 #if defined(B6435_FRONTIER_UTIL_SCRIPT_GETFRONTIERBRAINSTATUS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -104,3 +141,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* Batch6432 proven ROM-exact pure-C slice */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6439 proven ROM-exact pure-C slices */

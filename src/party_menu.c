@@ -1,3 +1,17 @@
+#if defined(B6439_PARTY_MENU_MOVEMULTIPARTYMENUBOXSPRITE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 gSprites[];
+void MoveMultiPartyMenuBoxSprite(u8 idx,s16 x) {
+    if (x>=0) {u8 *base=gSprites;u32 offset=idx;offset=offset*17;offset=offset*4;*(u16 *)(base+offset+36)=x;}
+}
+#else
 #if defined(B6437_PARTY_MENU_UPDATEPARTYMONHELDITEMSPRITE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -244,3 +258,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6437 proven ROM-exact pure-C slices */
+
+#endif /* Batch6439 proven ROM-exact pure-C slices */

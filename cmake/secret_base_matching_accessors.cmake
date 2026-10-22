@@ -27,6 +27,9 @@ add_agbcc_module(B6435_SECRET_BASE_WARPOUTOFSECRETBASE secret_base_b6435_warpout
 add_agbcc_module(B6435_SECRET_BASE_SHOWREGISTRYMENUDELETEYESNO secret_base_b6435_showregistrymenudeleteyesno NO_APPEND
     SOURCE secret_base DEFINES B6435_SECRET_BASE_SHOWREGISTRYMENUDELETEYESNO
     SYMBOL_SIZES "ShowRegistryMenuDeleteYesNo=32")
+add_agbcc_module(B6439_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE secret_base_b6439_registrymenu_oncursormove NO_APPEND
+    SOURCE secret_base DEFINES B6439_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE
+    SYMBOL_SIZES "RegistryMenu_OnCursorMove=32")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -46,6 +49,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6403_after_curmapissecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6435_warpoutofsecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6435_after_warpoutofsecretbase)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6439_registrymenu_oncursormove.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6439_after_registrymenu_oncursormove)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6435_showregistrymenudeleteyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6435_after_showregistrymenudeleteyesno)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6426_deleteregistry_yes_showdeletedmessage.o\"(.text)\n"
@@ -69,6 +74,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6426_deleteregistry_yes_showdeletedmessage.o"
         "${C_BUILD_DIR}/secret_base_b6435_warpoutofsecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6435_showregistrymenudeleteyesno.o"
+        "${C_BUILD_DIR}/secret_base_b6439_registrymenu_oncursormove.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -81,4 +87,5 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6426_deleteregistry_yes_showdeletedmessage.o"
         "${C_BUILD_DIR}/secret_base_b6435_warpoutofsecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6435_showregistrymenudeleteyesno.o"
+        "${C_BUILD_DIR}/secret_base_b6439_registrymenu_oncursormove.o"
     VERBATIM)

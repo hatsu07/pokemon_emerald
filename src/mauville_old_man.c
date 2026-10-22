@@ -1,3 +1,20 @@
+#if defined(B6439_MAUVILLE_OLD_MAN_GETSTORYBYSTAT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sStorytellerStories[];
+u8 *GetStoryByStat(u32 stat) {
+    s32 i=0;
+    u8 *p=sStorytellerStories;
+    while (i<=35) {if(*p==stat)return p;p+=0x10;i++;}
+    return sStorytellerStories+0x230;
+}
+#else
 #if defined(B6435_MAUVILLE_OLD_MAN_SCRSPECIAL_SETMAUVILLEOLDMANEVENTOBJGFX)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -141,3 +158,5 @@ void SetupTrader(void) { Storyteller_ResetFlag(); }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6439 proven ROM-exact pure-C slices */

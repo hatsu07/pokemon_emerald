@@ -1576,23 +1576,7 @@ _080EA464: .4byte 0x00001A9E
 _080EA468: .4byte gText_ApostropheSBase
 	thumb_func_end GetSecretBaseMapName
 
-	thumb_func_start RegistryMenu_OnCursorMove
-RegistryMenu_OnCursorMove:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r0, _080EA488
-	bl VarGet
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl GetSecretBaseMapName
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080EA488: .4byte 0x4054
-	thumb_func_end RegistryMenu_OnCursorMove
+	.section .text.b6439_after_registrymenu_oncursormove, "ax", %progbits
 
 	thumb_func_start DeleteRegistry_Yes
 DeleteRegistry_Yes:

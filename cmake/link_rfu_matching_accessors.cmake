@@ -118,6 +118,9 @@ add_agbcc_module(B6435_LINK_RFU_LINKRFU_CREATECONNECTIONASPARENT link_rfu_b6435_
 add_agbcc_module(B6435_LINK_RFU_CALLRFUFUNC link_rfu_b6435_callrfufunc NO_APPEND
     SOURCE link_rfu DEFINES B6435_LINK_RFU_CALLRFUFUNC
     SYMBOL_SIZES "CallRfuFunc=24")
+add_agbcc_module(B6439_LINK_RFU_SETHOSTRFUGAMEDATA link_rfu_b6439_sethostrfugamedata NO_APPEND
+    SOURCE link_rfu DEFINES B6439_LINK_RFU_SETHOSTRFUGAMEDATA
+    SYMBOL_SIZES "SetHostRfuGameData=28")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -171,6 +174,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_callrfufunc)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6439_sethostrfugamedata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6439_after_sethostrfugamedata)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6368_after_reseterrorstate)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6403_disconnectnewchild.o\"(.text)\n"
@@ -250,6 +255,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6435_nameisnotempty.o"
         "${C_BUILD_DIR}/link_rfu_b6435_linkrfu_createconnectionasparent.o"
         "${C_BUILD_DIR}/link_rfu_b6435_callrfufunc.o"
+        "${C_BUILD_DIR}/link_rfu_b6439_sethostrfugamedata.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -292,4 +298,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6435_nameisnotempty.o"
         "${C_BUILD_DIR}/link_rfu_b6435_linkrfu_createconnectionasparent.o"
         "${C_BUILD_DIR}/link_rfu_b6435_callrfufunc.o"
+        "${C_BUILD_DIR}/link_rfu_b6439_sethostrfugamedata.o"
     VERBATIM)

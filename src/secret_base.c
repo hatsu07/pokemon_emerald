@@ -1,3 +1,19 @@
+#if defined(B6439_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 VarGet(u16);
+extern u32 GetSecretBaseMapName(void *,u8);
+u32 RegistryMenu_OnCursorMove(void *p) {
+    u8 v=(u8)VarGet(0x4054);
+    return GetSecretBaseMapName(p,v);
+}
+#else
 #if defined(B6435_SECRET_BASE_WARPOUTOFSECRETBASE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -138,3 +154,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6439 proven ROM-exact pure-C slices */

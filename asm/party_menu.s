@@ -18075,27 +18075,7 @@ _081B8F06:
 _081B8F0C: .4byte sTaskWork1
 	thumb_func_end Task_WaitAfterMultiPartnerPartySlideIn
 
-	thumb_func_start MoveMultiPartyMenuBoxSprite
-MoveMultiPartyMenuBoxSprite:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	lsls r1, r1, #0x10
-	lsrs r3, r1, #0x10
-	cmp r1, #0
-	blt _081B8F2A
-	ldr r1, _081B8F30
-	lsls r0, r2, #4
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	strh r3, [r0, #0x24]
-_081B8F2A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B8F30: .4byte gSprites
-	thumb_func_end MoveMultiPartyMenuBoxSprite
+	.section .text.b6439_after_movemultipartymenuboxsprite, "ax", %progbits
 
 	thumb_func_start SlideMultiPartyMenuBoxSpritesOneStep
 SlideMultiPartyMenuBoxSpritesOneStep:
