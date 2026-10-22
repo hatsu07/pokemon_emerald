@@ -1,3 +1,61 @@
+#if defined(B6442_PARTY_MENU_CURSORCB_STORE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void PlaySE(u16);extern void Task_ClosePartyMenu(u8);
+void CursorCb_Store(u8 taskId){PlaySE(5);Task_ClosePartyMenu(taskId);}
+#elif defined(B6442_PARTY_MENU_LOADHELDITEMICONS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sSpriteSheet_HeldItem[];extern u8 sSpritePalette_HeldItem[];
+extern void LoadSpriteSheet(void *);extern void LoadSpritePalette(void *);
+void LoadHeldItemIcons(void){LoadSpriteSheet(sSpriteSheet_HeldItem);LoadSpritePalette(sSpritePalette_HeldItem);}
+#elif defined(B6442_PARTY_MENU_PARTY_MENU_GET_STATUS_CONDITION_AND_UPDATE_OBJECT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 GetMonAilment(void *);extern void party_menu_update_status_condition_object(u8,void *);
+void party_menu_get_status_condition_and_update_object(void *mon,void *obj){u8 status=GetMonAilment(mon);party_menu_update_status_condition_object(status,obj);}
+#elif defined(B6442_PARTY_MENU_LOADPARTYMENUAILMENTGFX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sSpriteSheet_StatusIcons[];extern u8 sSpritePalette_StatusIcons[];
+extern void LoadCompressedSpriteSheet(void *);extern void LoadCompressedSpritePalette(void *);
+void LoadPartyMenuAilmentGfx(void){LoadCompressedSpriteSheet(sSpriteSheet_StatusIcons);LoadCompressedSpritePalette(sSpritePalette_StatusIcons);}
+#elif defined(B6442_PARTY_MENU_CB2_SETUPEXITTOBATTLESCREEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void SetCB2ToReshowScreenAfterMenu2(void);extern void SetMainCallback2(BFn);
+void CB2_SetUpExitToBattleScreen(void){SetMainCallback2(SetCB2ToReshowScreenAfterMenu2);}
+#else
 #if defined(B6439_PARTY_MENU_MOVEMULTIPARTYMENUBOXSPRITE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -260,3 +318,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6437 proven ROM-exact pure-C slices */
 
 #endif /* Batch6439 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

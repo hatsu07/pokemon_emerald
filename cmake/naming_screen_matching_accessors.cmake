@@ -77,6 +77,12 @@ add_agbcc_module(B6435_NAMING_SCREEN_PAGESWAPANIMSTATE_DONE naming_screen_b6435_
 add_agbcc_module(B6435_NAMING_SCREEN_NAMINGSCREEN_INITDISPLAYMODE naming_screen_b6435_namingscreen_initdisplaymode NO_APPEND
     SOURCE naming_screen DEFINES B6435_NAMING_SCREEN_NAMINGSCREEN_INITDISPLAYMODE
     SYMBOL_SIZES "NamingScreen_InitDisplayMode=16")
+add_agbcc_module(B6442_NAMING_SCREEN_NAMINGSCREEN_MOVECURSORTOOKBUTTON naming_screen_b6442_namingscreen_movecursortookbutton NO_APPEND
+    SOURCE naming_screen DEFINES B6442_NAMING_SCREEN_NAMINGSCREEN_MOVECURSORTOOKBUTTON
+    SYMBOL_SIZES "NamingScreen_MoveCursorToOKButton=16")
+add_agbcc_module(B6442_NAMING_SCREEN_INPUTINIT naming_screen_b6442_inputinit NO_APPEND
+    SOURCE naming_screen DEFINES B6442_NAMING_SCREEN_INPUTINIT
+    SYMBOL_SIZES "InputInit=20")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -100,12 +106,16 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6386_after_startbuttonflash)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6389_getcursorpos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6389_after_getcursorpos)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6442_namingscreen_movecursortookbutton.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6442_after_namingscreen_movecursortookbutton)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6392_startpageswapbuttonanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6392_after_startpageswapbuttonanim)\n"
     "    \"${C_BUILD_DIR}/naming_screen_pageswapspriteidle_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_pageswapspriteidle)\n"
     "    \"${C_BUILD_DIR}/naming_screen_taskdummy2_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_taskdummy2)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6442_inputinit.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6442_after_inputinit)\n"
     "    \"${C_BUILD_DIR}/naming_screen_inputstate2_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_inputstate2)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6428_namingscreen_inputstate_override.o\"(.text)\n"
@@ -155,6 +165,8 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6435_startpageswapanim.o"
         "${C_BUILD_DIR}/naming_screen_b6435_pageswapanimstate_done.o"
         "${C_BUILD_DIR}/naming_screen_b6435_namingscreen_initdisplaymode.o"
+        "${C_BUILD_DIR}/naming_screen_b6442_namingscreen_movecursortookbutton.o"
+        "${C_BUILD_DIR}/naming_screen_b6442_inputinit.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -179,4 +191,6 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6435_startpageswapanim.o"
         "${C_BUILD_DIR}/naming_screen_b6435_pageswapanimstate_done.o"
         "${C_BUILD_DIR}/naming_screen_b6435_namingscreen_initdisplaymode.o"
+        "${C_BUILD_DIR}/naming_screen_b6442_namingscreen_movecursortookbutton.o"
+        "${C_BUILD_DIR}/naming_screen_b6442_inputinit.o"
     VERBATIM)

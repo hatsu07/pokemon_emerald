@@ -4003,16 +4003,7 @@ _0802C598:
 	bx r1
 	thumb_func_end GetQuantityLimitedByBag
 
-	thumb_func_start GetNumPokeJumpPlayers
-GetNumPokeJumpPlayers:
-	push {lr}
-	bl GetLinkPlayerCount
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetNumPokeJumpPlayers
+	.section .text.b6442_after_getnumpokejumpplayers, "ax", %progbits
 
 
 	.section .text.pokemon_jump_after_getpokejumpmultiplayerid, "ax", %progbits

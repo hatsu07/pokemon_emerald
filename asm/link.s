@@ -29,16 +29,7 @@ _08008F9A:
 	.align 2, 0
 	thumb_func_end IsWirelessAdapterConnected
 
-	thumb_func_start Task_DestroySelf
-Task_DestroySelf:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl DestroyTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Task_DestroySelf
+	.section .text.b6442_after_task_destroyself, "ax", %progbits
 
 	thumb_func_start InitLinkTestBG
 InitLinkTestBG:
@@ -1580,22 +1571,7 @@ _08009C24:
 	bx r1
 	thumb_func_end IsFullLinkGroupWithNoRS
 
-	thumb_func_start Link_AnyPartnersPlayingRubyOrSapphire
-Link_AnyPartnersPlayingRubyOrSapphire:
-	push {lr}
-	movs r0, #2
-	movs r1, #1
-	bl AreAnyLinkPlayersUsingVersions
-	cmp r0, #0
-	bge _08009C3A
-	movs r0, #0
-	b _08009C3C
-_08009C3A:
-	movs r0, #1
-_08009C3C:
-	pop {r1}
-	bx r1
-	thumb_func_end Link_AnyPartnersPlayingRubyOrSapphire
+	.section .text.b6442_after_link_anypartnersplayingrubyorsapphire, "ax", %progbits
 
 	thumb_func_start Link_AnyPartnersPlayingFRLG_JP
 Link_AnyPartnersPlayingFRLG_JP:
@@ -2009,22 +1985,7 @@ _08009FAC: .4byte LinkCB_BlockSendEnd
 
 	.section .text.b6359_after_linkcb_blocksendend, "ax", %progbits
 
-	thumb_func_start LinkCB_BerryBlenderSendHeldKeys
-LinkCB_BerryBlenderSendHeldKeys:
-	push {lr}
-	bl GetMultiplayerId
-	ldr r0, _08009FD4
-	bl BuildSendCmd
-	ldr r1, _08009FD8
-	ldr r0, [r1]
-	adds r0, #1
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08009FD4: .4byte 0x4444
-_08009FD8: .4byte sBerryBlenderKeySendAttempts
-	thumb_func_end LinkCB_BerryBlenderSendHeldKeys
+	.section .text.b6442_after_linkcb_berryblendersendheldkeys, "ax", %progbits
 
 	thumb_func_start SetBerryBlenderLinkCallback
 SetBerryBlenderLinkCallback:
@@ -2056,16 +2017,7 @@ _0800A00C: .4byte LinkCB_BerryBlenderSendHeldKeys
 
 	.section .text.link_after_getberryblenderkeysendattempts, "ax", %progbits
 
-	thumb_func_start SendBerryBlenderNoSpaceForPokeblocks
-SendBerryBlenderNoSpaceForPokeblocks:
-	push {lr}
-	ldr r0, _0800A028
-	bl BuildSendCmd
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A028: .4byte 0x0000AAAA
-	thumb_func_end SendBerryBlenderNoSpaceForPokeblocks
+	.section .text.b6442_after_sendberryblendernospaceforpokeblocks, "ax", %progbits
 
 	thumb_func_start GetMultiplayerId
 GetMultiplayerId:
@@ -4017,15 +3969,7 @@ _0800B0DC: .4byte sLinkWork43
 _0800B0E0: .4byte sLinkWork46
 	thumb_func_end EnableSerial
 
-	thumb_func_start ResetSerial
-ResetSerial:
-	push {lr}
-	bl EnableSerial
-	bl DisableSerial
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ResetSerial
+	.section .text.b6442_after_resetserial, "ax", %progbits
 
 	thumb_func_start LinkMain1
 LinkMain1:

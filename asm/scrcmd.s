@@ -421,23 +421,7 @@ ScrCmd_compare_addr_to_local:
 	.align 2, 0
 	thumb_func_end ScrCmd_compare_addr_to_local
 
-	thumb_func_start ScrCmd_compare_addr_to_value
-ScrCmd_compare_addr_to_value:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	ldrb r0, [r0]
-	ldr r2, [r4, #8]
-	ldrb r1, [r2]
-	adds r2, #1
-	str r2, [r4, #8]
-	bl compare_012
-	strb r0, [r4, #2]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_compare_addr_to_value
+	.section .text.b6442_after_scrcmd_compare_addr_to_value, "ax", %progbits
 
 	thumb_func_start ScrCmd_compare_addr_to_addr
 ScrCmd_compare_addr_to_addr:
@@ -1343,16 +1327,7 @@ ScrCmd_setescapewarp:
 	.section .text.scrcmd_after_bulk_08099e68, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099e7c, "ax", %progbits
 
-	thumb_func_start WaitForFanfareFinish
-WaitForFanfareFinish:
-	push {lr}
-	bl IsFanfareTaskInactive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end WaitForFanfareFinish
+	.section .text.b6442_after_waitforfanfarefinish, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_08099ea0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099eb4, "ax", %progbits

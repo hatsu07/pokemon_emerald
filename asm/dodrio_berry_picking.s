@@ -3158,29 +3158,9 @@ VBlankCB_DodrioGame:
 	.align 2, 0
 	thumb_func_end VBlankCB_DodrioGame
 
-	thumb_func_start InitMonInfo
-InitMonInfo:
-	push {r4, lr}
-	adds r4, r0, #0
-	adds r0, r1, #0
-	bl IsMonShiny
-	strb r0, [r4]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end InitMonInfo
+	.section .text.b6442_after_initmoninfo, "ax", %progbits
 
-	thumb_func_start CreateTask_
-CreateTask_:
-	push {lr}
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CreateTask_
+	.section .text.b6442_after_createtask_, "ax", %progbits
 
 	thumb_func_start CreateDodrioGameTask
 CreateDodrioGameTask:
@@ -6421,22 +6401,7 @@ _08027860:
 _08027868: .4byte gSpecialVar_Result
 	thumb_func_end IsDodrioInParty
 
-	thumb_func_start ShowDodrioBerryPickingRecords
-ShowDodrioBerryPickingRecords:
-	push {r4, lr}
-	ldr r4, _08027888
-	adds r0, r4, #0
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl _call_via_r4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08027888: .4byte Task_ShowDodrioBerryPickingRecords
-	thumb_func_end ShowDodrioBerryPickingRecords
+	.section .text.b6442_after_showdodrioberrypickingrecords, "ax", %progbits
 
 	thumb_func_start Task_ShowDodrioBerryPickingRecords
 Task_ShowDodrioBerryPickingRecords:

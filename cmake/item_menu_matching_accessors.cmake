@@ -46,6 +46,15 @@ add_agbcc_module(B6435_ITEM_MENU_CHOOSEBERRYFORMACHINE item_menu_b6435_chooseber
 add_agbcc_module(B6435_ITEM_MENU_UPDATEPOCKETITEMLISTS item_menu_b6435_updatepocketitemlists NO_APPEND
     SOURCE item_menu DEFINES B6435_ITEM_MENU_UPDATEPOCKETITEMLISTS
     SYMBOL_SIZES "UpdatePocketItemLists=28")
+add_agbcc_module(B6442_ITEM_MENU_BAGMENU_PRINTCURSOR_ item_menu_b6442_bagmenu_printcursor_ NO_APPEND
+    SOURCE item_menu DEFINES B6442_ITEM_MENU_BAGMENU_PRINTCURSOR_
+    SYMBOL_SIZES "BagMenu_PrintCursor_=32")
+add_agbcc_module(B6442_ITEM_MENU_BAG_MENU_MAIL_RELATED item_menu_b6442_bag_menu_mail_related NO_APPEND
+    SOURCE item_menu DEFINES B6442_ITEM_MENU_BAG_MENU_MAIL_RELATED
+    SYMBOL_SIZES "bag_menu_mail_related=16")
+add_agbcc_module(B6442_ITEM_MENU_BAG_MENU_REMOVE_MONEY_WINDOW item_menu_b6442_bag_menu_remove_money_window NO_APPEND
+    SOURCE item_menu DEFINES B6442_ITEM_MENU_BAG_MENU_REMOVE_MONEY_WINDOW
+    SYMBOL_SIZES "bag_menu_remove_money_window=16")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -61,6 +70,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_favorladyopenbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_quizladyopenbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_quizladyopenbagmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6442_bagmenu_printcursor_.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bagmenu_printcursor_)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6435_updatepocketitemlists.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_updatepocketitemlists)\n"
     "    \"${C_BUILD_DIR}/item_menu_setpocketlistpositions.o\"(.text)\n"
@@ -71,6 +82,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_bagmenu_printthereisnopokemon)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_itemmenu_checktag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_itemmenu_checktag)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6442_bag_menu_mail_related.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bag_menu_mail_related)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6426_asksellitems.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_asksellitems)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6428_iswallysbag.o\"(.text)\n"
@@ -81,6 +94,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_cb2_favorladyexitbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_cb2_quizladyexitbagmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6442_bag_menu_remove_money_window.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bag_menu_remove_money_window)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -103,6 +118,9 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6435_cb2_bagmenufromstartmenu.o"
         "${C_BUILD_DIR}/item_menu_b6435_chooseberryformachine.o"
         "${C_BUILD_DIR}/item_menu_b6435_updatepocketitemlists.o"
+        "${C_BUILD_DIR}/item_menu_b6442_bagmenu_printcursor_.o"
+        "${C_BUILD_DIR}/item_menu_b6442_bag_menu_mail_related.o"
+        "${C_BUILD_DIR}/item_menu_b6442_bag_menu_remove_money_window.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -120,4 +138,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6435_cb2_bagmenufromstartmenu.o"
         "${C_BUILD_DIR}/item_menu_b6435_chooseberryformachine.o"
         "${C_BUILD_DIR}/item_menu_b6435_updatepocketitemlists.o"
+        "${C_BUILD_DIR}/item_menu_b6442_bagmenu_printcursor_.o"
+        "${C_BUILD_DIR}/item_menu_b6442_bag_menu_mail_related.o"
+        "${C_BUILD_DIR}/item_menu_b6442_bag_menu_remove_money_window.o"
     VERBATIM)

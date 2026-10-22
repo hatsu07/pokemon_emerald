@@ -51,6 +51,9 @@ add_agbcc_module(B6435_TV_TURNONTVSCREEN tv_b6435_turnontvscreen NO_APPEND
 add_agbcc_module(B6435_TV_CLEARPOKEMONNEWS tv_b6435_clearpokemonnews NO_APPEND
     SOURCE tv DEFINES B6435_TV_CLEARPOKEMONNEWS
     SYMBOL_SIZES "ClearPokemonNews=28")
+add_agbcc_module(B6442_TV_SECRETBASESECRETS_GETNUMACTIONSTAKEN tv_b6442_secretbasesecrets_getnumactionstaken NO_APPEND
+    SOURCE tv DEFINES B6442_TV_SECRETBASESECRETS_GETNUMACTIONSTAKEN
+    SYMBOL_SIZES "SecretBaseSecrets_GetNumActionsTaken=44")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -90,6 +93,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6428_after_getpokenewsslotifactive)\n"
     "    \"${C_BUILD_DIR}/tv_noop_dummied_b6085.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6085_tv_after_dummied)\n"
+    "    \"${C_BUILD_DIR}/tv_b6442_secretbasesecrets_getnumactionstaken.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6442_after_secretbasesecrets_getnumactionstaken)\n"
     "    \"${C_BUILD_DIR}/tv_b6366_resettvshowstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6366_after_resettvshowstate)\n"
     "  }\n"
@@ -117,6 +122,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6435_turnofftvscreen.o"
         "${C_BUILD_DIR}/tv_b6435_turnontvscreen.o"
         "${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o"
+        "${C_BUILD_DIR}/tv_b6442_secretbasesecrets_getnumactionstaken.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -137,4 +143,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6435_turnofftvscreen.o"
         "${C_BUILD_DIR}/tv_b6435_turnontvscreen.o"
         "${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o"
+        "${C_BUILD_DIR}/tv_b6442_secretbasesecrets_getnumactionstaken.o"
     VERBATIM)

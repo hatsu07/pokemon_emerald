@@ -30,6 +30,12 @@ add_agbcc_module(B6435_SECRET_BASE_SHOWREGISTRYMENUDELETEYESNO secret_base_b6435
 add_agbcc_module(B6439_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE secret_base_b6439_registrymenu_oncursormove NO_APPEND
     SOURCE secret_base DEFINES B6439_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE
     SYMBOL_SIZES "RegistryMenu_OnCursorMove=32")
+add_agbcc_module(B6442_SECRET_BASE_SHOWSECRETBASEDECORATIONMENU secret_base_b6442_showsecretbasedecorationmenu NO_APPEND
+    SOURCE secret_base DEFINES B6442_SECRET_BASE_SHOWSECRETBASEDECORATIONMENU
+    SYMBOL_SIZES "ShowSecretBaseDecorationMenu=20")
+add_agbcc_module(B6442_SECRET_BASE_SHOWSECRETBASEREGISTRYMENU secret_base_b6442_showsecretbaseregistrymenu NO_APPEND
+    SOURCE secret_base DEFINES B6442_SECRET_BASE_SHOWSECRETBASEREGISTRYMENU
+    SYMBOL_SIZES "ShowSecretBaseRegistryMenu=20")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -51,6 +57,10 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6435_after_warpoutofsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6439_registrymenu_oncursormove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6439_after_registrymenu_oncursormove)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6442_showsecretbasedecorationmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6442_after_showsecretbasedecorationmenu)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6442_showsecretbaseregistrymenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6442_after_showsecretbaseregistrymenu)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6435_showregistrymenudeleteyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6435_after_showregistrymenudeleteyesno)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6426_deleteregistry_yes_showdeletedmessage.o\"(.text)\n"
@@ -75,6 +85,8 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6435_warpoutofsecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6435_showregistrymenudeleteyesno.o"
         "${C_BUILD_DIR}/secret_base_b6439_registrymenu_oncursormove.o"
+        "${C_BUILD_DIR}/secret_base_b6442_showsecretbasedecorationmenu.o"
+        "${C_BUILD_DIR}/secret_base_b6442_showsecretbaseregistrymenu.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -88,4 +100,6 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6435_warpoutofsecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6435_showregistrymenudeleteyesno.o"
         "${C_BUILD_DIR}/secret_base_b6439_registrymenu_oncursormove.o"
+        "${C_BUILD_DIR}/secret_base_b6442_showsecretbasedecorationmenu.o"
+        "${C_BUILD_DIR}/secret_base_b6442_showsecretbaseregistrymenu.o"
     VERBATIM)

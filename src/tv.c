@@ -1,3 +1,14 @@
+#if defined(B6442_TV_SECRETBASESECRETS_GETNUMACTIONSTAKEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+u8 SecretBaseSecrets_GetNumActionsTaken(u8 *p){u8 i=0;u8 count=0;u32 value=*(u32 *)(p+12);u32 bit=1;do{if((value>>i)&bit){count++;}i++;}while(i<=0x1f);return count;}
+#else
 #if defined(B6435_TV_TURNOFFTVSCREEN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -198,3 +209,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

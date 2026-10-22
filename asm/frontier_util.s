@@ -2607,29 +2607,7 @@ _081A2C68: .4byte 0x00000E1E
 _081A2C6C: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 	thumb_func_end PyramidGetWinStreak
 
-	thumb_func_start Pyramid_GetWinStreak
-Pyramid_GetWinStreak:
-	push {lr}
-	lsls r0, r0, #0x18
-	ldr r1, _081A2C90
-	ldr r1, [r1]
-	lsrs r0, r0, #0x17
-	ldr r2, _081A2C94
-	adds r1, r1, r2
-	adds r1, r1, r0
-	ldrh r0, [r1]
-	ldr r1, _081A2C98
-	cmp r0, r1
-	bls _081A2C8A
-	adds r0, r1, #0
-_081A2C8A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A2C90: .4byte gSaveBlock2Ptr
-_081A2C94: .4byte 0x00000E1A
-_081A2C98: .4byte 0x0000270F
-	thumb_func_end Pyramid_GetWinStreak
+	.section .text.b6442_after_pyramid_getwinstreak, "ax", %progbits
 
 	thumb_func_start Pyramid_PrintPrevOrCurrentStreak
 Pyramid_PrintPrevOrCurrentStreak:

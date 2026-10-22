@@ -9975,21 +9975,7 @@ _081B4D44: .4byte gTasks
 _081B4D48: .4byte Task_HandleChooseMonInput
 	thumb_func_end CursorCb_NoEntry
 
-	thumb_func_start CursorCb_Store
-CursorCb_Store:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #5
-	bl PlaySE
-	adds r0, r4, #0
-	bl Task_ClosePartyMenu
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CursorCb_Store
+	.section .text.b6442_after_cursorcb_store, "ax", %progbits
 
 	thumb_func_start CursorCb_Register
 CursorCb_Register:
@@ -11473,19 +11459,7 @@ _081B59C4:
 _081B59CC: .4byte gSprites
 	thumb_func_end ShowOrHideHeldItemSprite
 
-	thumb_func_start LoadHeldItemIcons
-LoadHeldItemIcons:
-	push {lr}
-	ldr r0, _081B59E4
-	bl LoadSpriteSheet
-	ldr r0, _081B59E8
-	bl LoadSpritePalette
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B59E4: .4byte sSpriteSheet_HeldItem
-_081B59E8: .4byte sSpritePalette_HeldItem
-	thumb_func_end LoadHeldItemIcons
+	.section .text.b6442_after_loadhelditemicons, "ax", %progbits
 
 	thumb_func_start DrawHeldItemIconsForTrade
 DrawHeldItemIconsForTrade:
@@ -11930,19 +11904,7 @@ _081B5D7C: .4byte sSpriteTemplate_StatusIcons
 _081B5D80: .4byte gSprites
 	thumb_func_end party_menu_link_mon_status_condition_object
 
-	thumb_func_start party_menu_get_status_condition_and_update_object
-party_menu_get_status_condition_and_update_object:
-	push {r4, lr}
-	adds r4, r1, #0
-	bl GetMonAilment
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	adds r1, r4, #0
-	bl party_menu_update_status_condition_object
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end party_menu_get_status_condition_and_update_object
+	.section .text.b6442_after_party_menu_get_status_condition_and_update_object, "ax", %progbits
 
 	thumb_func_start party_menu_update_status_condition_object
 party_menu_update_status_condition_object:
@@ -11998,19 +11960,7 @@ _081B5DF2:
 _081B5DFC: .4byte gSprites
 	thumb_func_end party_menu_update_status_condition_object
 
-	thumb_func_start LoadPartyMenuAilmentGfx
-LoadPartyMenuAilmentGfx:
-	push {lr}
-	ldr r0, _081B5E14
-	bl LoadCompressedSpriteSheet
-	ldr r0, _081B5E18
-	bl LoadCompressedSpritePalette
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B5E14: .4byte sSpriteSheet_StatusIcons
-_081B5E18: .4byte sSpritePalette_StatusIcons
-	thumb_func_end LoadPartyMenuAilmentGfx
+	.section .text.b6442_after_loadpartymenuailmentgfx, "ax", %progbits
 
 	thumb_func_start CB2_ShowPartyMenuForItemUse
 CB2_ShowPartyMenuForItemUse:
@@ -17916,16 +17866,7 @@ _081B8DD6:
 	bx r0
 	thumb_func_end SwitchAliveMonIntoLeadSlot
 
-	thumb_func_start CB2_SetUpExitToBattleScreen
-CB2_SetUpExitToBattleScreen:
-	push {lr}
-	ldr r0, _081B8DEC
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B8DEC: .4byte SetCB2ToReshowScreenAfterMenu2
-	thumb_func_end CB2_SetUpExitToBattleScreen
+	.section .text.b6442_after_cb2_setupexittobattlescreen, "ax", %progbits
 
 	thumb_func_start ShowPartyMenuToShowcaseMultiBattleParty
 ShowPartyMenuToShowcaseMultiBattleParty:

@@ -25,6 +25,15 @@ add_agbcc_module(B6435_BATTLE_PYRAMID_BAG_PRINTSELECTORARROW battle_pyramid_bag_
 add_agbcc_module(B6437_BATTLE_PYRAMID_BAG_SETTASKTOMAINPYRAMIDBAGINPUTHANDLER battle_pyramid_bag_b6437_settasktomainpyramidbaginputhandler NO_APPEND
     SOURCE battle_pyramid_bag DEFINES B6437_BATTLE_PYRAMID_BAG_SETTASKTOMAINPYRAMIDBAGINPUTHANDLER
     SYMBOL_SIZES "SetTaskToMainPyramidBagInputHandler=40")
+add_agbcc_module(B6442_BATTLE_PYRAMID_BAG_OPENBATTLEPYRAMIDBAGINBATTLE battle_pyramid_bag_b6442_openbattlepyramidbaginbattle NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6442_BATTLE_PYRAMID_BAG_OPENBATTLEPYRAMIDBAGINBATTLE
+    SYMBOL_SIZES "OpenBattlePyramidBagInBattle=20")
+add_agbcc_module(B6442_BATTLE_PYRAMID_BAG_CB2_RETURNTOPYRAMIDBAGMENU battle_pyramid_bag_b6442_cb2_returntopyramidbagmenu NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6442_BATTLE_PYRAMID_BAG_CB2_RETURNTOPYRAMIDBAGMENU
+    SYMBOL_SIZES "CB2_ReturnToPyramidBagMenu=20")
+add_agbcc_module(B6442_BATTLE_PYRAMID_BAG_FREEITEMICONSPRITEBYALTID battle_pyramid_bag_b6442_freeitemiconspritebyaltid NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6442_BATTLE_PYRAMID_BAG_FREEITEMICONSPRITEBYALTID
+    SYMBOL_SIZES "FreeItemIconSpriteByAltId=20")
 set(B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pyramid_bag_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -34,6 +43,10 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6371_after_initbattlepyramidbagcursorposition)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6435_cb2_pyramidbagmenufromstartmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6435_after_cb2_pyramidbagmenufromstartmenu)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6442_openbattlepyramidbaginbattle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6442_after_openbattlepyramidbaginbattle)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6442_cb2_returntopyramidbagmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6442_after_cb2_returntopyramidbagmenu)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6435_printselectorarrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6435_after_printselectorarrow)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6437_settasktomainpyramidbaginputhandler.o\"(.text)\n"
@@ -44,6 +57,8 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.battle_pyramid_bag_after_getmenuactionwindowid)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6417_createpyramidbagyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6417_after_createpyramidbagyesno)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6442_freeitemiconspritebyaltid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6442_after_freeitemiconspritebyaltid)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6426_createswapline.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6426_after_createswapline)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6406_setswaplineinvisibility.o\"(.text)\n"
@@ -64,6 +79,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6435_cb2_pyramidbagmenufromstartmenu.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6435_printselectorarrow.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6437_settasktomainpyramidbaginputhandler.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6442_openbattlepyramidbaginbattle.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6442_cb2_returntopyramidbagmenu.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6442_freeitemiconspritebyaltid.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pyramid_bag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
         "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
@@ -75,4 +93,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6435_cb2_pyramidbagmenufromstartmenu.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6435_printselectorarrow.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6437_settasktomainpyramidbaginputhandler.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6442_openbattlepyramidbaginbattle.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6442_cb2_returntopyramidbagmenu.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6442_freeitemiconspritebyaltid.o"
     VERBATIM)

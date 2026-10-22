@@ -1,3 +1,26 @@
+#if defined(B6442_SCRCMD_SCRCMD_COMPARE_ADDR_TO_VALUE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *ScriptReadWord(void *);extern u8 compare_012(u8,u8);
+u8 ScrCmd_compare_addr_to_value(u8 *ctx){u8 *p=ScriptReadWord(ctx);u8 a=*p;u8 *pc=*(u8 **)(ctx+8);u8 b=*pc;*(u8 **)(ctx+8)=pc+1;ctx[2]=compare_012(a,b);return 0;}
+#elif defined(B6442_SCRCMD_WAITFORFANFAREFINISH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 IsFanfareTaskInactive(void);
+u8 WaitForFanfareFinish(void){return IsFanfareTaskInactive();}
+#else
 #if defined(B6437_SCRCMD_WAITFORSOUNDEFFECTFINISH)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -893,3 +916,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6437 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

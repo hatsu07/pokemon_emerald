@@ -17098,33 +17098,7 @@ _080F599C: .4byte gStringVar1
 _080F59A0: .4byte sTVWhatsNo1InHoennTodayTextGroup
 	thumb_func_end DoTVShowWhatsNo1InHoennToday
 
-	thumb_func_start SecretBaseSecrets_GetNumActionsTaken
-SecretBaseSecrets_GetNumActionsTaken:
-	push {r4, lr}
-	movs r1, #0
-	movs r2, #0
-	ldr r3, [r0, #0xc]
-	movs r4, #1
-_080F59AE:
-	adds r0, r3, #0
-	lsrs r0, r1
-	ands r0, r4
-	cmp r0, #0
-	beq _080F59BE
-	adds r0, r2, #1
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-_080F59BE:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0x1f
-	bls _080F59AE
-	adds r0, r2, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end SecretBaseSecrets_GetNumActionsTaken
+	.section .text.b6442_after_secretbasesecrets_getnumactionstaken, "ax", %progbits
 
 	thumb_func_start SecretBaseSecrets_GetStateForFlagNumber
 SecretBaseSecrets_GetStateForFlagNumber:

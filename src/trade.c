@@ -1,3 +1,26 @@
+#if defined(B6442_TRADE_REQUESTLINKDATA)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void SendBlockRequest(u8);
+void RequestLinkData(u8 n){SendBlockRequest(n);}
+#elif defined(B6442_TRADE__SETLINKDATA)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void QueueAction(u8,u8);
+void _SetLinkData(u16 *p,u16 a,u16 b){p[0]=a;p[1]=b;QueueAction(5,0);}
+#else
 #if defined(B6435_TRADE__GETBLOCKRECEIVEDSTATUS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -187,3 +210,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6430 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

@@ -1,3 +1,29 @@
+#if defined(B6442_DAYCARE_STOREPOKEMONINEMPTYDAYCARESLOT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern s8 Daycare_FindEmptySpot(void *);extern void StorePokemonInDaycare(void *,void *);
+void StorePokemonInEmptyDaycareSlot(void *mon,u8 *daycare){
+    s8 i=Daycare_FindEmptySpot(daycare);
+    StorePokemonInDaycare(mon,daycare+(s32)i*0x8c);
+}
+#elif defined(B6442_DAYCARE_GETDAYCAREPOKEMONCOUNT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gSaveBlock1Ptr;extern u8 CountPokemonInDaycare(void *);
+u8 GetDaycarePokemonCount(void){u8 count=CountPokemonInDaycare(gSaveBlock1Ptr+0x3030);if(count==0)return 0;return count;}
+#else
 #if defined(B6435_DAYCARE_CLEARDAYCAREMON)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -179,3 +205,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

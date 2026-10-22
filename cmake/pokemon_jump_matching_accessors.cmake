@@ -77,6 +77,9 @@ add_agbcc_module(B6435_POKEMON_JUMP_TRUNCATETOFIRSTWORDONLY pokemon_jump_b6435_t
 add_agbcc_module(B6437_POKEMON_JUMP_SETPOKEJUMPTASK pokemon_jump_b6437_setpokejumptask NO_APPEND
     SOURCE pokemon_jump DEFINES B6437_POKEMON_JUMP_SETPOKEJUMPTASK
     SYMBOL_SIZES "SetPokeJumpTask=28")
+add_agbcc_module(B6442_POKEMON_JUMP_GETNUMPOKEJUMPPLAYERS pokemon_jump_b6442_getnumpokejumpplayers NO_APPEND
+    SOURCE pokemon_jump DEFINES B6442_POKEMON_JUMP_GETNUMPOKEJUMPPLAYERS
+    SYMBOL_SIZES "GetNumPokeJumpPlayers=16")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -108,6 +111,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_tryupdateexcellentsrecord)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_unpackprizedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_unpackprizedata)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6442_getnumpokejumpplayers.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6442_after_getnumpokejumpplayers)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.pokemon_jump_after_getpokejumpmultiplayerid)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6389_getmoninfobymultiplayerid.o\"(.text)\n"
@@ -170,6 +175,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6435_resetpokejumpresults.o"
         "${C_BUILD_DIR}/pokemon_jump_b6435_truncatetofirstwordonly.o"
         "${C_BUILD_DIR}/pokemon_jump_b6437_setpokejumptask.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6442_getnumpokejumpplayers.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -199,4 +205,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6435_resetpokejumpresults.o"
         "${C_BUILD_DIR}/pokemon_jump_b6435_truncatetofirstwordonly.o"
         "${C_BUILD_DIR}/pokemon_jump_b6437_setpokejumptask.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6442_getnumpokejumpplayers.o"
     VERBATIM)

@@ -1,3 +1,37 @@
+#if defined(B6442_ITEM_MENU_BAGMENU_PRINTCURSOR_)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 ListMenuGetYCoordForPrintingArrowCursor(u8);extern void BagMenu_PrintCursor(u8,u8);
+void BagMenu_PrintCursor_(u8 i,u8 color){u8 y=ListMenuGetYCoordForPrintingArrowCursor(i);BagMenu_PrintCursor(y,color);}
+#elif defined(B6442_ITEM_MENU_BAG_MENU_MAIL_RELATED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void GoToBagMenu(u8,u8,u8);
+void bag_menu_mail_related(void){GoToBagMenu(12,5,0);}
+#elif defined(B6442_ITEM_MENU_BAG_MENU_REMOVE_MONEY_WINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void BagMenu_RemoveWindow(u8);extern void RemoveMoneyLabelObject(void);
+void bag_menu_remove_money_window(void){BagMenu_RemoveWindow(9);RemoveMoneyLabelObject();}
+#else
 #if defined(B6435_ITEM_MENU_CB2_BAGMENUFROMSTARTMENU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -160,3 +194,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

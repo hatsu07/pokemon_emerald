@@ -29,6 +29,9 @@ add_agbcc_module(B6439_FRONTIER_UTIL_ARENAGETWINSTREAK frontier_util_b6439_arena
 add_agbcc_module(B6439_FRONTIER_UTIL_PIKEGETWINSTREAK frontier_util_b6439_pikegetwinstreak NO_APPEND
     SOURCE frontier_util DEFINES B6439_FRONTIER_UTIL_PIKEGETWINSTREAK
     SYMBOL_SIZES "PikeGetWinStreak=44")
+add_agbcc_module(B6442_FRONTIER_UTIL_PYRAMID_GETWINSTREAK frontier_util_b6442_pyramid_getwinstreak NO_APPEND
+    SOURCE frontier_util DEFINES B6442_FRONTIER_UTIL_PYRAMID_GETWINSTREAK
+    SYMBOL_SIZES "Pyramid_GetWinStreak=44")
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -48,6 +51,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6439_after_arenagetwinstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6439_pikegetwinstreak.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6439_after_pikegetwinstreak)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6442_pyramid_getwinstreak.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6442_after_pyramid_getwinstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6435_script_getfrontierbrainstatus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6435_after_script_getfrontierbrainstatus)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6417_istrainerfrontierbrain.o\"(.text)\n"
@@ -74,6 +79,7 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6435_script_getfrontierbrainstatus.o"
         "${C_BUILD_DIR}/frontier_util_b6439_arenagetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6439_pikegetwinstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6442_pyramid_getwinstreak.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -87,4 +93,5 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6435_script_getfrontierbrainstatus.o"
         "${C_BUILD_DIR}/frontier_util_b6439_arenagetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6439_pikegetwinstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6442_pyramid_getwinstreak.o"
     VERBATIM)

@@ -1,3 +1,59 @@
+#if defined(B6442_LINK_TASK_DESTROYSELF)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void DestroyTask(u8);
+void Task_DestroySelf(u8 id){DestroyTask(id);}
+#elif defined(B6442_LINK_LINK_ANYPARTNERSPLAYINGRUBYORSAPPHIRE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern s32 AreAnyLinkPlayersUsingVersions(u8,u8);
+u8 Link_AnyPartnersPlayingRubyOrSapphire(void){if(AreAnyLinkPlayersUsingVersions(2,1)>=0)return 1;return 0;}
+#elif defined(B6442_LINK_LINKCB_BERRYBLENDERSENDHELDKEYS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 GetMultiplayerId(void);extern void BuildSendCmd(u32);extern u32 sBerryBlenderKeySendAttempts;
+void LinkCB_BerryBlenderSendHeldKeys(void){GetMultiplayerId();BuildSendCmd(0x4444);sBerryBlenderKeySendAttempts++;}
+#elif defined(B6442_LINK_SENDBERRYBLENDERNOSPACEFORPOKEBLOCKS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void BuildSendCmd(u32);
+void SendBerryBlenderNoSpaceForPokeblocks(void){BuildSendCmd(0xaaaa);}
+#elif defined(B6442_LINK_RESETSERIAL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void EnableSerial(void);extern void DisableSerial(void);
+void ResetSerial(void){EnableSerial();DisableSerial();}
+#else
 #if defined(B6435_LINK_LINKCB_SENDHELDKEYS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -273,3 +329,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

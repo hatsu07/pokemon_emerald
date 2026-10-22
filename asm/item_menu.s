@@ -1407,23 +1407,7 @@ BagMenu_PrintPocketName:
 	.align 2, 0
 	thumb_func_end BagMenu_PrintPocketName
 
-	thumb_func_start BagMenu_PrintCursor_
-BagMenu_PrintCursor_:
-	push {r4, lr}
-	adds r4, r1, #0
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	bl ListMenuGetYCoordForPrintingArrowCursor
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	adds r1, r4, #0
-	bl BagMenu_PrintCursor
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end BagMenu_PrintCursor_
+	.section .text.b6442_after_bagmenu_printcursor_, "ax", %progbits
 
 	thumb_func_start BagMenu_PrintCursor
 BagMenu_PrintCursor:
@@ -4879,16 +4863,7 @@ _081AD1F8:
 _081AD200: .4byte gSpecialVar_ItemId
 	thumb_func_end ItemMenu_UseInBattle
 
-	thumb_func_start bag_menu_mail_related
-bag_menu_mail_related:
-	push {lr}
-	movs r0, #0xc
-	movs r1, #5
-	movs r2, #0
-	bl GoToBagMenu
-	pop {r0}
-	bx r0
-	thumb_func_end bag_menu_mail_related
+	.section .text.b6442_after_bag_menu_mail_related, "ax", %progbits
 
 	thumb_func_start item_menu_type_2
 item_menu_type_2:
@@ -6456,15 +6431,7 @@ bag_menu_AddMoney_window:
 _081ADF78: .4byte gSaveBlock1Ptr
 	thumb_func_end bag_menu_AddMoney_window
 
-	thumb_func_start bag_menu_remove_money_window
-bag_menu_remove_money_window:
-	push {lr}
-	movs r0, #9
-	bl BagMenu_RemoveWindow
-	bl RemoveMoneyLabelObject
-	pop {r0}
-	bx r0
-	thumb_func_end bag_menu_remove_money_window
+	.section .text.b6442_after_bag_menu_remove_money_window, "ax", %progbits
 
 	thumb_func_start BagMenu_PrepareTMHMMoveWindow
 BagMenu_PrepareTMHMMoveWindow:

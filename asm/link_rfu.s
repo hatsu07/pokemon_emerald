@@ -6101,46 +6101,9 @@ _0800E930: .4byte Task_UnionRoomListen
 _0800E934: .4byte sRfuShutdownTasks
 	thumb_func_end LinkRfu_Shutdown
 
-	thumb_func_start CreateTask_ParentSearchForChildren
-CreateTask_ParentSearchForChildren:
-	push {lr}
-	ldr r0, _0800E94C
-	movs r1, #1
-	bl CreateTask
-	ldr r1, _0800E950
-	adds r1, #0x67
-	strb r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800E94C: .4byte Task_ParentSearchForChildren
-_0800E950: .4byte sRfuLinkWork8
-	thumb_func_end CreateTask_ParentSearchForChildren
+	.section .text.b6442_after_createtask_parentsearchforchildren, "ax", %progbits
 
-	thumb_func_start CanTryReconnectParent
-CanTryReconnectParent:
-	push {lr}
-	ldr r1, _0800E96C
-	ldrh r0, [r1, #4]
-	cmp r0, #7
-	bne _0800E974
-	ldr r2, _0800E970
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _0800E974
-	movs r0, #1
-	b _0800E976
-	.align 2, 0
-_0800E96C: .4byte sRfuLinkWork8
-_0800E970: .4byte 0x985
-_0800E974:
-	movs r0, #0
-_0800E976:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end CanTryReconnectParent
+	.section .text.b6442_after_cantryreconnectparent, "ax", %progbits
 
 	thumb_func_start TryReconnectParent
 TryReconnectParent:
@@ -6178,21 +6141,7 @@ _0800E9BA:
 	bx r1
 	thumb_func_end TryReconnectParent
 
-	thumb_func_start CreateTask_ChildSearchForParent
-CreateTask_ChildSearchForParent:
-	push {lr}
-	ldr r0, _0800E9D4
-	movs r1, #1
-	bl CreateTask
-	ldr r1, _0800E9D8
-	adds r1, #0x67
-	strb r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800E9D4: .4byte Task_ChildSearchForParent
-_0800E9D8: .4byte sRfuLinkWork8
-	thumb_func_end CreateTask_ChildSearchForParent
+	.section .text.b6442_after_createtask_childsearchforparent, "ax", %progbits
 
 	.section .text.b6428_after_lmanacceptslotflagisnotzero, "ax", %progbits
 
@@ -8509,21 +8458,7 @@ _0800FBF4:
 	bx r0
 	thumb_func_end SendLastBlock
 
-	thumb_func_start Rfu_SendBlockRequest
-Rfu_SendBlockRequest:
-	push {lr}
-	ldr r1, _0800FC18
-	adds r1, #0x5a
-	strb r0, [r1]
-	movs r0, #0xa1
-	lsls r0, r0, #8
-	bl RfuPrepareSendBuffer
-	movs r0, #1
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0800FC18: .4byte sRfuLinkWork8
-	thumb_func_end Rfu_SendBlockRequest
+	.section .text.b6442_after_rfu_sendblockrequest, "ax", %progbits
 
 	thumb_func_start RfuShutdownAfterDisconnect
 RfuShutdownAfterDisconnect:

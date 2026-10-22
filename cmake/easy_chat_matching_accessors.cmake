@@ -107,6 +107,15 @@ add_agbcc_module(B6437_EASY_CHAT_SETKEYBOARDCURSORINBUTTONWINDOW easy_chat_b6437
 add_agbcc_module(B6437_EASY_CHAT_GETLASTALPHABETCOLUMN easy_chat_b6437_getlastalphabetcolumn NO_APPEND
     SOURCE easy_chat DEFINES B6437_EASY_CHAT_GETLASTALPHABETCOLUMN
     SYMBOL_SIZES "GetLastAlphabetColumn=28")
+add_agbcc_module(B6442_EASY_CHAT_EASYCHAT_FREERESOURCES easy_chat_b6442_easychat_freeresources NO_APPEND
+    SOURCE easy_chat DEFINES B6442_EASY_CHAT_EASYCHAT_FREERESOURCES
+    SYMBOL_SIZES "EasyChat_FreeResources=28")
+add_agbcc_module(B6442_EASY_CHAT_PRINTINITIALWORDSELECTTEXT easy_chat_b6442_printinitialwordselecttext NO_APPEND
+    SOURCE easy_chat DEFINES B6442_EASY_CHAT_PRINTINITIALWORDSELECTTEXT
+    SYMBOL_SIZES "PrintInitialWordSelectText=16")
+add_agbcc_module(B6442_EASY_CHAT_EASYCHATISNATIONALPOKEDEXENABLED easy_chat_b6442_easychatisnationalpokedexenabled NO_APPEND
+    SOURCE easy_chat DEFINES B6442_EASY_CHAT_EASYCHATISNATIONALPOKEDEXENABLED
+    SYMBOL_SIZES "EasyChatIsNationalPokedexEnabled=16")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -124,6 +133,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_doquizsetanswereasychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6414_doquizsetquestioneasychatscreen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_doquizsetquestioneasychatscreen)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6442_easychat_freeresources.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_easychat_freeresources)\n"
     "    \"${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatbackupstate)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o\"(.text)\n"
@@ -170,6 +181,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6428_after_starteasychatfunction)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_createeasychatyesnomenu)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6442_printinitialwordselecttext.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_printinitialwordselecttext)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6426_clearwordselectwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6426_after_clearwordselectwindow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_resetlowerwindowscroll.o\"(.text)\n"
@@ -186,6 +199,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6389_after_hidescrollindicators)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6389_hidestartselectbuttons.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6389_after_hidestartselectbuttons)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_easychatisnationalpokedexenabled)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -230,6 +245,9 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6437_getquizladyscreenbyfuncid.o"
         "${C_BUILD_DIR}/easy_chat_b6437_setkeyboardcursorinbuttonwindow.o"
         "${C_BUILD_DIR}/easy_chat_b6437_getlastalphabetcolumn.o"
+        "${C_BUILD_DIR}/easy_chat_b6442_easychat_freeresources.o"
+        "${C_BUILD_DIR}/easy_chat_b6442_printinitialwordselecttext.o"
+        "${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -269,4 +287,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6437_getquizladyscreenbyfuncid.o"
         "${C_BUILD_DIR}/easy_chat_b6437_setkeyboardcursorinbuttonwindow.o"
         "${C_BUILD_DIR}/easy_chat_b6437_getlastalphabetcolumn.o"
+        "${C_BUILD_DIR}/easy_chat_b6442_easychat_freeresources.o"
+        "${C_BUILD_DIR}/easy_chat_b6442_printinitialwordselecttext.o"
+        "${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o"
     VERBATIM)

@@ -1,3 +1,26 @@
+#if defined(B6442_NAMING_SCREEN_NAMINGSCREEN_MOVECURSORTOOKBUTTON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void NamingScreen_SetCursorPos(u8,u8);
+void NamingScreen_MoveCursorToOKButton(void){NamingScreen_SetCursorPos(0x13,2);}
+#elif defined(B6442_NAMING_SCREEN_INPUTINIT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void NamingScreen_Task_HandleInput(u8);extern u8 CreateTask(BFn,u8);
+void InputInit(void){CreateTask((BFn)NamingScreen_Task_HandleInput,1);}
+#else
 #if defined(B6435_NAMING_SCREEN_CREATENAMINGSCREENTASK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -232,3 +255,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

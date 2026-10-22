@@ -1,3 +1,26 @@
+#if defined(B6442_UNION_ROOM_CHAT_HIDEKEYBOARDSWAPMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void ClearStdWindowAndFrameToTransparent(u8,u8);extern void ClearWindowTilemap(u8);
+void HideKeyboardSwapMenu(void){ClearStdWindowAndFrameToTransparent(3,0);ClearWindowTilemap(3);}
+#elif defined(B6442_UNION_ROOM_CHAT_LOADCHATUNUSEDPALETTEANDCLEARBG3TILE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sUnusedPalette[];extern void LoadPalette(void *,u16,u16);extern void RequestDma3Fill(u32,void *,u32,u32);
+void LoadChatUnusedPaletteAndClearBg3Tile(void){LoadPalette(sUnusedPalette,0x80,0x20);RequestDma3Fill(0,(void *)0x06004020,0x20,1);}
+#else
 #if defined(B6437_UNION_ROOM_CHAT_GETLENGTHOFMESSAGEENTRY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -245,3 +268,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6437 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

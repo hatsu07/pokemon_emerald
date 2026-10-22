@@ -37,16 +37,7 @@ _08076BAA:
 _08076BB0: .4byte sRfuLinkWork5
 	thumb_func_end SendLinkData
 
-	thumb_func_start RequestLinkData
-RequestLinkData:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl SendBlockRequest
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RequestLinkData
+	.section .text.b6442_after_requestlinkdata, "ax", %progbits
 
 	thumb_func_start IsLinkTradeTaskFinished
 IsLinkTradeTaskFinished:
@@ -3083,18 +3074,7 @@ _080785D8: .4byte 0x0000CCDD
 _080785DC: .4byte 0x0000DDEE
 	thumb_func_end Leader_HandleCommunication
 
-	thumb_func_start _SetLinkData
-_SetLinkData:
-	push {lr}
-	strh r1, [r0]
-	strh r2, [r0, #2]
-	movs r0, #5
-	movs r1, #0
-	bl QueueAction
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end _SetLinkData
+	.section .text.b6442_after__setlinkdata, "ax", %progbits
 
 	.section .text.b6403_after_setlinkdata, "ax", %progbits
 

@@ -1,3 +1,26 @@
+#if defined(B6442_SECRET_BASE_SHOWSECRETBASEDECORATIONMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void DoSecretBaseDecorationMenu(u8);extern u8 CreateTask(BFn,u8);
+void ShowSecretBaseDecorationMenu(void){CreateTask((BFn)DoSecretBaseDecorationMenu,0);}
+#elif defined(B6442_SECRET_BASE_SHOWSECRETBASEREGISTRYMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void Task_ShowSecretBaseRegistryMenu(u8);extern u8 CreateTask(BFn,u8);
+void ShowSecretBaseRegistryMenu(void){CreateTask((BFn)Task_ShowSecretBaseRegistryMenu,0);}
+#else
 #if defined(B6439_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -156,3 +179,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6439 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

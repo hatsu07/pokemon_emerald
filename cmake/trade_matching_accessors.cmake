@@ -56,11 +56,19 @@ add_agbcc_module(B6435_TRADE__ISLINKTASKFINISHED trade_b6435__islinktaskfinished
 add_agbcc_module(B6435_TRADE_CREATEINGAMETRADEPOKEMON trade_b6435_createingametradepokemon NO_APPEND
     SOURCE trade DEFINES B6435_TRADE_CREATEINGAMETRADEPOKEMON
     SYMBOL_SIZES "CreateInGameTradePokemon=28")
+add_agbcc_module(B6442_TRADE_REQUESTLINKDATA trade_b6442_requestlinkdata NO_APPEND
+    SOURCE trade DEFINES B6442_TRADE_REQUESTLINKDATA
+    SYMBOL_SIZES "RequestLinkData=16")
+add_agbcc_module(B6442_TRADE__SETLINKDATA trade_b6442__setlinkdata NO_APPEND
+    SOURCE trade DEFINES B6442_TRADE__SETLINKDATA
+    SYMBOL_SIZES "_SetLinkData=20")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/trade_b6442_requestlinkdata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6442_after_requestlinkdata)\n"
     "    \"${C_BUILD_DIR}/trade_b6435__getblockreceivedstatus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6435_after__getblockreceivedstatus)\n"
     "    \"${C_BUILD_DIR}/trade_b6411_iswirelesstrade.o\"(.text)\n"
@@ -73,6 +81,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6411_after_cb2_startcreatetrademenu)\n"
     "    \"${C_BUILD_DIR}/trade_b6397_trade_memcpy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6397_after_trade_memcpy)\n"
+    "    \"${C_BUILD_DIR}/trade_b6442__setlinkdata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6442_after__setlinkdata)\n"
     "    \"${C_BUILD_DIR}/trade_b6403_setlinkdata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6403_after_setlinkdata)\n"
     "    \"${C_BUILD_DIR}/trade_b6428_getnumqueuedactions.o\"(.text)\n"
@@ -119,6 +129,8 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6435__getblockreceivedstatus.o"
         "${C_BUILD_DIR}/trade_b6435__islinktaskfinished.o"
         "${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o"
+        "${C_BUILD_DIR}/trade_b6442_requestlinkdata.o"
+        "${C_BUILD_DIR}/trade_b6442__setlinkdata.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -138,4 +150,6 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6435__getblockreceivedstatus.o"
         "${C_BUILD_DIR}/trade_b6435__islinktaskfinished.o"
         "${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o"
+        "${C_BUILD_DIR}/trade_b6442_requestlinkdata.o"
+        "${C_BUILD_DIR}/trade_b6442__setlinkdata.o"
     VERBATIM)

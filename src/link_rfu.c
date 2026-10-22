@@ -1,3 +1,48 @@
+#if defined(B6442_LINK_RFU_CREATETASK_PARENTSEARCHFORCHILDREN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void Task_ParentSearchForChildren(u8);extern u8 CreateTask(BFn,u8);extern u8 sRfuLinkWork8[];
+void CreateTask_ParentSearchForChildren(void){u8 n=CreateTask((BFn)Task_ParentSearchForChildren,1);sRfuLinkWork8[0x67]=n;}
+#elif defined(B6442_LINK_RFU_CANTRYRECONNECTPARENT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sRfuLinkWork8[];
+u8 CanTryReconnectParent(void){u8 *p=sRfuLinkWork8;if(*(u16 *)(p+4)==7 && p[0x985])return 1;return 0;}
+#elif defined(B6442_LINK_RFU_CREATETASK_CHILDSEARCHFORPARENT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void Task_ChildSearchForParent(u8);extern u8 CreateTask(BFn,u8);extern u8 sRfuLinkWork8[];
+void CreateTask_ChildSearchForParent(void){u8 n=CreateTask((BFn)Task_ChildSearchForParent,1);sRfuLinkWork8[0x67]=n;}
+#elif defined(B6442_LINK_RFU_RFU_SENDBLOCKREQUEST)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sRfuLinkWork8[];extern void RfuPrepareSendBuffer(u16);
+u8 Rfu_SendBlockRequest(u8 request){sRfuLinkWork8[0x5a]=request;RfuPrepareSendBuffer(0xa100);return 1;}
+#else
 #if defined(B6439_LINK_RFU_SETHOSTRFUGAMEDATA)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -418,3 +463,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6439 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

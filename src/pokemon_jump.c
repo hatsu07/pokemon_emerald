@@ -1,3 +1,15 @@
+#if defined(B6442_POKEMON_JUMP_GETNUMPOKEJUMPPLAYERS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 GetLinkPlayerCount(void);
+u8 GetNumPokeJumpPlayers(void){return GetLinkPlayerCount();}
+#else
 #if defined(B6437_POKEMON_JUMP_SETPOKEJUMPTASK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -329,3 +341,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6437 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

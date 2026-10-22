@@ -7,17 +7,7 @@
 
 	.section .text.b6435_after_cb2_pyramidbagmenufromstartmenu, "ax", %progbits
 
-	thumb_func_start OpenBattlePyramidBagInBattle
-OpenBattlePyramidBagInBattle:
-	push {lr}
-	ldr r1, _081C4728
-	movs r0, #1
-	bl GoToBattlePyramidBagMenu
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C4728: .4byte CB2_SetUpReshowBattleScreenAfterMenu
-	thumb_func_end OpenBattlePyramidBagInBattle
+	.section .text.b6442_after_openbattlepyramidbaginbattle, "ax", %progbits
 
 	thumb_func_start ChooseItemsToTossFromPyramidBag
 ChooseItemsToTossFromPyramidBag:
@@ -66,18 +56,7 @@ _081C4784: .4byte hm_add_c3_without_phase_2
 _081C4788: .4byte CB2_ReturnToField
 	thumb_func_end Task_ChooseItemsToTossFromPyramidBag
 
-	thumb_func_start CB2_ReturnToPyramidBagMenu
-CB2_ReturnToPyramidBagMenu:
-	push {lr}
-	ldr r0, _081C479C
-	ldr r1, [r0]
-	movs r0, #4
-	bl GoToBattlePyramidBagMenu
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C479C: .4byte gPyramidBagMenuState
-	thumb_func_end CB2_ReturnToPyramidBagMenu
+	.section .text.b6442_after_cb2_returntopyramidbagmenu, "ax", %progbits
 
 	thumb_func_start GoToBattlePyramidBagMenu
 GoToBattlePyramidBagMenu:
@@ -3941,18 +3920,7 @@ _081C67B0: .4byte 0x1025
 _081C67B4: .4byte gSprites
 	thumb_func_end ShowItemImage
 
-	thumb_func_start FreeItemIconSpriteByAltId
-FreeItemIconSpriteByAltId:
-	push {lr}
-	lsls r0, r0, #0x18
-	movs r1, #0x80
-	lsls r1, r1, #0x11
-	adds r0, r0, r1
-	lsrs r0, r0, #0x18
-	bl FreeItemIconSprite
-	pop {r0}
-	bx r0
-	thumb_func_end FreeItemIconSpriteByAltId
+	.section .text.b6442_after_freeitemiconspritebyaltid, "ax", %progbits
 
 	.section .text.b6426_after_createswapline, "ax", %progbits
 

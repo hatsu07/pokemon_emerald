@@ -66,6 +66,21 @@ add_agbcc_module(B6437_PARTY_MENU_UPDATEPARTYMONHELDITEMSPRITE party_menu_b6437_
 add_agbcc_module(B6439_PARTY_MENU_MOVEMULTIPARTYMENUBOXSPRITE party_menu_b6439_movemultipartymenuboxsprite NO_APPEND
     SOURCE party_menu DEFINES B6439_PARTY_MENU_MOVEMULTIPARTYMENUBOXSPRITE
     SYMBOL_SIZES "MoveMultiPartyMenuBoxSprite=36")
+add_agbcc_module(B6442_PARTY_MENU_CURSORCB_STORE party_menu_b6442_cursorcb_store NO_APPEND
+    SOURCE party_menu DEFINES B6442_PARTY_MENU_CURSORCB_STORE
+    SYMBOL_SIZES "CursorCb_Store=28")
+add_agbcc_module(B6442_PARTY_MENU_LOADHELDITEMICONS party_menu_b6442_loadhelditemicons NO_APPEND
+    SOURCE party_menu DEFINES B6442_PARTY_MENU_LOADHELDITEMICONS
+    SYMBOL_SIZES "LoadHeldItemIcons=28")
+add_agbcc_module(B6442_PARTY_MENU_PARTY_MENU_GET_STATUS_CONDITION_AND_UPDATE_OBJECT party_menu_b6442_party_menu_get_status_condition_and_update_object NO_APPEND
+    SOURCE party_menu DEFINES B6442_PARTY_MENU_PARTY_MENU_GET_STATUS_CONDITION_AND_UPDATE_OBJECT
+    SYMBOL_SIZES "party_menu_get_status_condition_and_update_object=24")
+add_agbcc_module(B6442_PARTY_MENU_LOADPARTYMENUAILMENTGFX party_menu_b6442_loadpartymenuailmentgfx NO_APPEND
+    SOURCE party_menu DEFINES B6442_PARTY_MENU_LOADPARTYMENUAILMENTGFX
+    SYMBOL_SIZES "LoadPartyMenuAilmentGfx=28")
+add_agbcc_module(B6442_PARTY_MENU_CB2_SETUPEXITTOBATTLESCREEN party_menu_b6442_cb2_setupexittobattlescreen NO_APPEND
+    SOURCE party_menu DEFINES B6442_PARTY_MENU_CB2_SETUPEXITTOBATTLESCREEN
+    SYMBOL_SIZES "CB2_SetUpExitToBattleScreen=16")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -93,6 +108,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_drawemptyslot)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6442_cursorcb_store.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_cursorcb_store)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6426_fieldcallback_preparefadeinfrommenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_fieldcallback_preparefadeinfrommenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o\"(.text)\n"
@@ -103,10 +120,16 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_fieldcallback_dive)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6437_updatepartymonhelditemsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6437_after_updatepartymonhelditemsprite)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6442_loadhelditemicons.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_loadhelditemicons)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_createsmallpokeballbuttonsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_partymenustartspriteanim)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6442_party_menu_get_status_condition_and_update_object.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_party_menu_get_status_condition_and_update_object)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6442_loadpartymenuailmentgfx.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_loadpartymenuailmentgfx)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6435_isitemflute.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_isitemflute)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_ismovehm.o\"(.text)\n"
@@ -115,6 +138,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_haspartyslotalreadybeenselected)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_choosemonfortradingboard)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6442_cb2_setupexittobattlescreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_cb2_setupexittobattlescreen)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6439_movemultipartymenuboxsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6439_after_movemultipartymenuboxsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o\"(.text)\n"
@@ -150,6 +175,11 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o"
         "${C_BUILD_DIR}/party_menu_b6437_updatepartymonhelditemsprite.o"
         "${C_BUILD_DIR}/party_menu_b6439_movemultipartymenuboxsprite.o"
+        "${C_BUILD_DIR}/party_menu_b6442_cursorcb_store.o"
+        "${C_BUILD_DIR}/party_menu_b6442_loadhelditemicons.o"
+        "${C_BUILD_DIR}/party_menu_b6442_party_menu_get_status_condition_and_update_object.o"
+        "${C_BUILD_DIR}/party_menu_b6442_loadpartymenuailmentgfx.o"
+        "${C_BUILD_DIR}/party_menu_b6442_cb2_setupexittobattlescreen.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -176,4 +206,9 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o"
         "${C_BUILD_DIR}/party_menu_b6437_updatepartymonhelditemsprite.o"
         "${C_BUILD_DIR}/party_menu_b6439_movemultipartymenuboxsprite.o"
+        "${C_BUILD_DIR}/party_menu_b6442_cursorcb_store.o"
+        "${C_BUILD_DIR}/party_menu_b6442_loadhelditemicons.o"
+        "${C_BUILD_DIR}/party_menu_b6442_party_menu_get_status_condition_and_update_object.o"
+        "${C_BUILD_DIR}/party_menu_b6442_loadpartymenuailmentgfx.o"
+        "${C_BUILD_DIR}/party_menu_b6442_cb2_setupexittobattlescreen.o"
     VERBATIM)

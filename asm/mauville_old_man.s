@@ -1242,19 +1242,7 @@ _08120FB8: .4byte gSaveBlock1Ptr
 _08120FBC: .4byte 0x00002E28
 	thumb_func_end Storyteller_ResetFlag
 
-	thumb_func_start StorytellerGetGameStat
-StorytellerGetGameStat:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0x32
-	bne _08120FCC
-	movs r0, #0
-_08120FCC:
-	bl GetGameStat
-	pop {r1}
-	bx r1
-	thumb_func_end StorytellerGetGameStat
+	.section .text.b6442_after_storytellergetgamestat, "ax", %progbits
 
 	.section .text.b6439_after_getstorybystat, "ax", %progbits
 
@@ -1826,17 +1814,7 @@ _08121474: .4byte sStorytellerWindowId
 
 	.section .text.b6435_after_scrspecial_storytellerstorylistmenu, "ax", %progbits
 
-	thumb_func_start Script_StorytellerDisplayStory
-Script_StorytellerDisplayStory:
-	push {lr}
-	ldr r0, _0812149C
-	ldrb r0, [r0]
-	bl ScrSpecial_StorytellerGetFreeStorySlot
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0812149C: .4byte sMauvilleOldManWork1
-	thumb_func_end Script_StorytellerDisplayStory
+	.section .text.b6442_after_script_storytellerdisplaystory, "ax", %progbits
 
 	.section .text.b6417_after_scrspecial_storytellerinitializerandomstat, "ax", %progbits
 

@@ -121,6 +121,18 @@ add_agbcc_module(B6435_LINK_RFU_CALLRFUFUNC link_rfu_b6435_callrfufunc NO_APPEND
 add_agbcc_module(B6439_LINK_RFU_SETHOSTRFUGAMEDATA link_rfu_b6439_sethostrfugamedata NO_APPEND
     SOURCE link_rfu DEFINES B6439_LINK_RFU_SETHOSTRFUGAMEDATA
     SYMBOL_SIZES "SetHostRfuGameData=28")
+add_agbcc_module(B6442_LINK_RFU_CREATETASK_PARENTSEARCHFORCHILDREN link_rfu_b6442_createtask_parentsearchforchildren NO_APPEND
+    SOURCE link_rfu DEFINES B6442_LINK_RFU_CREATETASK_PARENTSEARCHFORCHILDREN
+    SYMBOL_SIZES "CreateTask_ParentSearchForChildren=28")
+add_agbcc_module(B6442_LINK_RFU_CANTRYRECONNECTPARENT link_rfu_b6442_cantryreconnectparent NO_APPEND
+    SOURCE link_rfu DEFINES B6442_LINK_RFU_CANTRYRECONNECTPARENT
+    SYMBOL_SIZES "CanTryReconnectParent=40")
+add_agbcc_module(B6442_LINK_RFU_CREATETASK_CHILDSEARCHFORPARENT link_rfu_b6442_createtask_childsearchforparent NO_APPEND
+    SOURCE link_rfu DEFINES B6442_LINK_RFU_CREATETASK_CHILDSEARCHFORPARENT
+    SYMBOL_SIZES "CreateTask_ChildSearchForParent=28")
+add_agbcc_module(B6442_LINK_RFU_RFU_SENDBLOCKREQUEST link_rfu_b6442_rfu_sendblockrequest NO_APPEND
+    SOURCE link_rfu DEFINES B6442_LINK_RFU_RFU_SENDBLOCKREQUEST
+    SYMBOL_SIZES "Rfu_SendBlockRequest=28")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -146,6 +158,12 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfu_getindexofnewestchild)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6435_linkrfu_createconnectionasparent.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_linkrfu_createconnectionasparent)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6442_createtask_parentsearchforchildren.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_createtask_parentsearchforchildren)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6442_cantryreconnectparent.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_cantryreconnectparent)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6442_createtask_childsearchforparent.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_createtask_childsearchforparent)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6428_lmanacceptslotflagisnotzero.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_lmanacceptslotflagisnotzero)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_stopunionroomlinkmanager.o\"(.text)\n"
@@ -160,6 +178,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6426_after_rfu_setberryblenderlinkcallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6371_resetsenddatamanager.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_resetsenddatamanager)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6442_rfu_sendblockrequest.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_rfu_sendblockrequest)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6397_after_rfu_setlinkstandbycallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6403_rfu_stoppartnersearch.o\"(.text)\n"
@@ -256,6 +276,10 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6435_linkrfu_createconnectionasparent.o"
         "${C_BUILD_DIR}/link_rfu_b6435_callrfufunc.o"
         "${C_BUILD_DIR}/link_rfu_b6439_sethostrfugamedata.o"
+        "${C_BUILD_DIR}/link_rfu_b6442_createtask_parentsearchforchildren.o"
+        "${C_BUILD_DIR}/link_rfu_b6442_cantryreconnectparent.o"
+        "${C_BUILD_DIR}/link_rfu_b6442_createtask_childsearchforparent.o"
+        "${C_BUILD_DIR}/link_rfu_b6442_rfu_sendblockrequest.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -299,4 +323,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6435_linkrfu_createconnectionasparent.o"
         "${C_BUILD_DIR}/link_rfu_b6435_callrfufunc.o"
         "${C_BUILD_DIR}/link_rfu_b6439_sethostrfugamedata.o"
+        "${C_BUILD_DIR}/link_rfu_b6442_createtask_parentsearchforchildren.o"
+        "${C_BUILD_DIR}/link_rfu_b6442_cantryreconnectparent.o"
+        "${C_BUILD_DIR}/link_rfu_b6442_createtask_childsearchforparent.o"
+        "${C_BUILD_DIR}/link_rfu_b6442_rfu_sendblockrequest.o"
     VERBATIM)

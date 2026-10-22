@@ -78,11 +78,28 @@ add_agbcc_module(B6435_LINK_OPENLINKTIMED link_b6435_openlinktimed NO_APPEND
 add_agbcc_module(B6435_LINK_BITMASK_ALL_LINK_PLAYERS_BUT_SELF link_b6435_bitmask_all_link_players_but_self NO_APPEND
     SOURCE link DEFINES B6435_LINK_BITMASK_ALL_LINK_PLAYERS_BUT_SELF
     SYMBOL_SIZES "bitmask_all_link_players_but_self=28")
+add_agbcc_module(B6442_LINK_TASK_DESTROYSELF link_b6442_task_destroyself NO_APPEND
+    SOURCE link DEFINES B6442_LINK_TASK_DESTROYSELF
+    SYMBOL_SIZES "Task_DestroySelf=16")
+add_agbcc_module(B6442_LINK_LINK_ANYPARTNERSPLAYINGRUBYORSAPPHIRE link_b6442_link_anypartnersplayingrubyorsapphire NO_APPEND
+    SOURCE link DEFINES B6442_LINK_LINK_ANYPARTNERSPLAYINGRUBYORSAPPHIRE
+    SYMBOL_SIZES "Link_AnyPartnersPlayingRubyOrSapphire=24")
+add_agbcc_module(B6442_LINK_LINKCB_BERRYBLENDERSENDHELDKEYS link_b6442_linkcb_berryblendersendheldkeys NO_APPEND
+    SOURCE link DEFINES B6442_LINK_LINKCB_BERRYBLENDERSENDHELDKEYS
+    SYMBOL_SIZES "LinkCB_BerryBlenderSendHeldKeys=32")
+add_agbcc_module(B6442_LINK_SENDBERRYBLENDERNOSPACEFORPOKEBLOCKS link_b6442_sendberryblendernospaceforpokeblocks NO_APPEND
+    SOURCE link DEFINES B6442_LINK_SENDBERRYBLENDERNOSPACEFORPOKEBLOCKS
+    SYMBOL_SIZES "SendBerryBlenderNoSpaceForPokeblocks=16")
+add_agbcc_module(B6442_LINK_RESETSERIAL link_b6442_resetserial NO_APPEND
+    SOURCE link DEFINES B6442_LINK_RESETSERIAL
+    SYMBOL_SIZES "ResetSerial=16")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/link_b6442_task_destroyself.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_task_destroyself)\n"
     "    \"${C_BUILD_DIR}/link_setlocallinkplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlocallinkplayerid)\n"
     "    \"${C_BUILD_DIR}/link_b6435_linkcb_sendheldkeys.o\"(.text)\n"
@@ -91,6 +108,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6417_after_clearlinkcallback)\n"
     "    \"${C_BUILD_DIR}/link_b6417_clearlinkcallback_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6417_after_clearlinkcallback_2)\n"
+    "    \"${C_BUILD_DIR}/link_b6442_link_anypartnersplayingrubyorsapphire.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_link_anypartnersplayingrubyorsapphire)\n"
     "    \"${C_BUILD_DIR}/link_b6435_openlinktimed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_openlinktimed)\n"
     "    \"${C_BUILD_DIR}/link_getlinkplayertrainerid.o\"(.text)\n"
@@ -101,8 +120,12 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6400_after_linkcb_blocksendbegin)\n"
     "    \"${C_BUILD_DIR}/link_b6359_linkcb_blocksendend.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6359_after_linkcb_blocksendend)\n"
+    "    \"${C_BUILD_DIR}/link_b6442_linkcb_berryblendersendheldkeys.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_linkcb_berryblendersendheldkeys)\n"
     "    \"${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getberryblenderkeysendattempts)\n"
+    "    \"${C_BUILD_DIR}/link_b6442_sendberryblendernospaceforpokeblocks.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_sendberryblendernospaceforpokeblocks)\n"
     "    \"${C_BUILD_DIR}/link_b6435_bitmask_all_link_players_but_self.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_bitmask_all_link_players_but_self)\n"
     "    \"${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o\"(.text)\n"
@@ -143,6 +166,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_islinkrecvqueueatoverworldmax)\n"
     "    \"${C_BUILD_DIR}/link_getwirelesscommtype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getwirelesscommtype)\n"
+    "    \"${C_BUILD_DIR}/link_b6442_resetserial.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_resetserial)\n"
     "    \"${C_BUILD_DIR}/link_b6421_checkmasterorslave.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6421_after_checkmasterorslave)\n"
     "  }\n"
@@ -183,6 +208,11 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6435_linkcb_sendheldkeys.o"
         "${C_BUILD_DIR}/link_b6435_openlinktimed.o"
         "${C_BUILD_DIR}/link_b6435_bitmask_all_link_players_but_self.o"
+        "${C_BUILD_DIR}/link_b6442_task_destroyself.o"
+        "${C_BUILD_DIR}/link_b6442_link_anypartnersplayingrubyorsapphire.o"
+        "${C_BUILD_DIR}/link_b6442_linkcb_berryblendersendheldkeys.o"
+        "${C_BUILD_DIR}/link_b6442_sendberryblendernospaceforpokeblocks.o"
+        "${C_BUILD_DIR}/link_b6442_resetserial.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -216,4 +246,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6435_linkcb_sendheldkeys.o"
         "${C_BUILD_DIR}/link_b6435_openlinktimed.o"
         "${C_BUILD_DIR}/link_b6435_bitmask_all_link_players_but_self.o"
+        "${C_BUILD_DIR}/link_b6442_task_destroyself.o"
+        "${C_BUILD_DIR}/link_b6442_link_anypartnersplayingrubyorsapphire.o"
+        "${C_BUILD_DIR}/link_b6442_linkcb_berryblendersendheldkeys.o"
+        "${C_BUILD_DIR}/link_b6442_sendberryblendernospaceforpokeblocks.o"
+        "${C_BUILD_DIR}/link_b6442_resetserial.o"
     VERBATIM)

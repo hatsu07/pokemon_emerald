@@ -1,3 +1,39 @@
+#if defined(B6442_BATTLE_PYRAMID_BAG_OPENBATTLEPYRAMIDBAGINBATTLE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void CB2_SetUpReshowBattleScreenAfterMenu(void);
+extern void GoToBattlePyramidBagMenu(u8,BFn);
+void OpenBattlePyramidBagInBattle(void){GoToBattlePyramidBagMenu(1,CB2_SetUpReshowBattleScreenAfterMenu);}
+#elif defined(B6442_BATTLE_PYRAMID_BAG_CB2_RETURNTOPYRAMIDBAGMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u32 *gPyramidBagMenuState;
+extern void GoToBattlePyramidBagMenu(u8,void *);
+void CB2_ReturnToPyramidBagMenu(void){GoToBattlePyramidBagMenu(4,gPyramidBagMenuState);}
+#elif defined(B6442_BATTLE_PYRAMID_BAG_FREEITEMICONSPRITEBYALTID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void FreeItemIconSprite(u8);
+void FreeItemIconSpriteByAltId(u8 id){u32 val=(u32)id<<24;val+=0x1000000;FreeItemIconSprite((u8)(val>>24));}
+#else
 #if defined(B6437_BATTLE_PYRAMID_BAG_SETTASKTOMAINPYRAMIDBAGINPUTHANDLER)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -132,3 +168,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6437 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

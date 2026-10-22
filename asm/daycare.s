@@ -192,25 +192,7 @@ _0806F644: .4byte gSaveBlock1Ptr
 _0806F648: .4byte 0x00002BE0
 	thumb_func_end StorePokemonInDaycare
 
-	thumb_func_start StorePokemonInEmptyDaycareSlot
-StorePokemonInEmptyDaycareSlot:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	adds r4, r1, #0
-	adds r0, r4, #0
-	bl Daycare_FindEmptySpot
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	movs r1, #0x8c
-	muls r0, r1, r0
-	adds r4, r4, r0
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl StorePokemonInDaycare
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	thumb_func_end StorePokemonInEmptyDaycareSlot
+	.section .text.b6442_after_storepokemoninemptydaycareslot, "ax", %progbits
 
 	thumb_func_start StoreSelectedPokemonInDaycare
 StoreSelectedPokemonInDaycare:
@@ -2226,26 +2208,7 @@ _0807071A:
 	bx r1
 	thumb_func_end GetDaycareState
 
-	thumb_func_start GetDaycarePokemonCount
-GetDaycarePokemonCount:
-	push {lr}
-	ldr r0, _0807073C
-	ldr r0, [r0]
-	ldr r1, _08070740
-	adds r0, r0, r1
-	bl CountPokemonInDaycare
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0
-	bne _08070738
-	movs r0, #0
-_08070738:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0807073C: .4byte gSaveBlock1Ptr
-_08070740: .4byte 0x3030
-	thumb_func_end GetDaycarePokemonCount
+	.section .text.b6442_after_getdaycarepokemoncount, "ax", %progbits
 
 	thumb_func_start EggGroupsOverlap
 EggGroupsOverlap:

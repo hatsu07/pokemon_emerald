@@ -1,3 +1,37 @@
+#if defined(B6442_DODRIO_BERRY_PICKING_INITMONINFO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 IsMonShiny(void *);
+void InitMonInfo(u8 *info,void *mon){*info=IsMonShiny(mon);}
+#elif defined(B6442_DODRIO_BERRY_PICKING_CREATETASK_)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 CreateTask(BFn,u8);
+void CreateTask_(BFn task,u8 priority){CreateTask(task,priority);}
+#elif defined(B6442_DODRIO_BERRY_PICKING_SHOWDODRIOBERRYPICKINGRECORDS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void Task_ShowDodrioBerryPickingRecords(u8);extern u8 CreateTask(BFn,u8);
+void ShowDodrioBerryPickingRecords(void){u8 n=CreateTask((BFn)Task_ShowDodrioBerryPickingRecords,0);Task_ShowDodrioBerryPickingRecords(n);}
+#else
 #if defined(B6437_DODRIO_BERRY_PICKING_RESETREADYTOSTART)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -193,3 +227,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6437 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

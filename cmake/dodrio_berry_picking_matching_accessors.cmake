@@ -48,11 +48,24 @@ add_agbcc_module(B6435_DODRIO_BERRY_PICKING_MIN dodrio_berry_picking_b6435_min N
 add_agbcc_module(B6437_DODRIO_BERRY_PICKING_RESETREADYTOSTART dodrio_berry_picking_b6437_resetreadytostart NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6437_DODRIO_BERRY_PICKING_RESETREADYTOSTART
     SYMBOL_SIZES "ResetReadyToStart=40")
+add_agbcc_module(B6442_DODRIO_BERRY_PICKING_INITMONINFO dodrio_berry_picking_b6442_initmoninfo NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6442_DODRIO_BERRY_PICKING_INITMONINFO
+    SYMBOL_SIZES "InitMonInfo=20")
+add_agbcc_module(B6442_DODRIO_BERRY_PICKING_CREATETASK_ dodrio_berry_picking_b6442_createtask_ NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6442_DODRIO_BERRY_PICKING_CREATETASK_
+    SYMBOL_SIZES "CreateTask_=16")
+add_agbcc_module(B6442_DODRIO_BERRY_PICKING_SHOWDODRIOBERRYPICKINGRECORDS dodrio_berry_picking_b6442_showdodrioberrypickingrecords NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6442_DODRIO_BERRY_PICKING_SHOWDODRIOBERRYPICKINGRECORDS
+    SYMBOL_SIZES "ShowDodrioBerryPickingRecords=32")
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6442_initmoninfo.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6442_after_initmoninfo)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6442_createtask_.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6442_after_createtask_)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6430_setgamefunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6430_after_setgamefunc)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6414_setalldodriodisabled.o\"(.text)\n"
@@ -67,6 +80,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6435_after_min)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6373_getplayeridbypos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6373_after_getplayeridbypos)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6442_showdodrioberrypickingrecords.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6442_after_showdodrioberrypickingrecords)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6426_debug_updatenumplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6426_after_debug_updatenumplayers)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6403_sendpacket_readytoend.o\"(.text)\n"
@@ -114,6 +129,9 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6435_incrementwithlimit.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6435_min.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6437_resetreadytostart.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6442_initmoninfo.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6442_createtask_.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6442_showdodrioberrypickingrecords.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -134,4 +152,7 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6435_incrementwithlimit.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6435_min.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6437_resetreadytostart.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6442_initmoninfo.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6442_createtask_.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6442_showdodrioberrypickingrecords.o"
     VERBATIM)

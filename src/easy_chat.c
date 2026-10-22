@@ -1,3 +1,37 @@
+#if defined(B6442_EASY_CHAT_EASYCHAT_FREERESOURCES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void *sEasyChatScreen;extern void Free(void *);
+void EasyChat_FreeResources(void){if(sEasyChatScreen){Free(sEasyChatScreen);sEasyChatScreen=0;}}
+#elif defined(B6442_EASY_CHAT_PRINTINITIALWORDSELECTTEXT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void PrintWordSelectText(u8,u8);
+void PrintInitialWordSelectText(void){PrintWordSelectText(0,4);}
+#elif defined(B6442_EASY_CHAT_EASYCHATISNATIONALPOKEDEXENABLED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 IsNationalPokedexEnabled(void);
+u8 EasyChatIsNationalPokedexEnabled(void){return IsNationalPokedexEnabled();}
+#else
 #if defined(B6437_EASY_CHAT_GETQUIZLADYSCREENBYFUNCID)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -329,3 +363,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6437 proven ROM-exact pure-C slices */
+
+#endif /* Batch6442 proven ROM-exact pure-C slices */

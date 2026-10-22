@@ -950,23 +950,7 @@ _0811B2C8: .4byte 0x0000FFFF
 _0811B2CC: .4byte sEasyChatScreen
 	thumb_func_end EasyChat_AllocateResources
 
-	thumb_func_start EasyChat_FreeResources
-EasyChat_FreeResources:
-	push {r4, lr}
-	ldr r4, _0811B2E8
-	ldr r0, [r4]
-	cmp r0, #0
-	beq _0811B2E2
-	bl Free
-	movs r0, #0
-	str r0, [r4]
-_0811B2E2:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811B2E8: .4byte sEasyChatScreen
-	thumb_func_end EasyChat_FreeResources
+	.section .text.b6442_after_easychat_freeresources, "ax", %progbits
 
 	thumb_func_start HandleEasyChatInput
 HandleEasyChatInput:
@@ -6775,16 +6759,7 @@ _0811DF7C:
 _0811DFA8: .4byte sEasyChatKeyboardRows
 	thumb_func_end PrintKeyboardAlphabet
 
-	thumb_func_start PrintInitialWordSelectText
-PrintInitialWordSelectText:
-	push {lr}
-	movs r0, #0
-	movs r1, #4
-	bl PrintWordSelectText
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PrintInitialWordSelectText
+	.section .text.b6442_after_printinitialwordselecttext, "ax", %progbits
 
 	thumb_func_start PrintWordSelectNextRowDown
 PrintWordSelectNextRowDown:
@@ -9659,16 +9634,7 @@ _0811F5CC:
 _0811F5D4: .4byte 0x0000FFFF
 	thumb_func_end GetRandomUnlockedTrendySaying
 
-	thumb_func_start EasyChatIsNationalPokedexEnabled
-EasyChatIsNationalPokedexEnabled:
-	push {lr}
-	bl IsNationalPokedexEnabled
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end EasyChatIsNationalPokedexEnabled
+	.section .text.b6442_after_easychatisnationalpokedexenabled, "ax", %progbits
 
 	thumb_func_start GetRandomUnlockedEasyChatPokemon
 GetRandomUnlockedEasyChatPokemon:

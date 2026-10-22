@@ -1947,16 +1947,7 @@ _080E32E0: .4byte gSprites
 
 	.section .text.b6389_after_getcursorpos, "ax", %progbits
 
-	thumb_func_start NamingScreen_MoveCursorToOKButton
-NamingScreen_MoveCursorToOKButton:
-	push {lr}
-	movs r0, #0x13
-	movs r1, #2
-	bl NamingScreen_SetCursorPos
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end NamingScreen_MoveCursorToOKButton
+	.section .text.b6442_after_namingscreen_movecursortookbutton, "ax", %progbits
 
 	thumb_func_start SetCursorInvisibility
 SetCursorInvisibility:
@@ -2937,17 +2928,7 @@ _080E3AC8: .4byte sNamingScreen
 _080E3ACC: .4byte 0x00001E10
 	thumb_func_end SwapKeyboardPage
 
-	thumb_func_start InputInit
-InputInit:
-	push {lr}
-	ldr r0, _080E3AE0
-	movs r1, #1
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E3AE0: .4byte NamingScreen_Task_HandleInput
-	thumb_func_end InputInit
+	.section .text.b6442_after_inputinit, "ax", %progbits
 
 	thumb_func_start GetInputEvent
 GetInputEvent:

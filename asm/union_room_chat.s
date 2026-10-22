@@ -4664,17 +4664,7 @@ ShowKeyboardSwapMenu:
 _08020128: .4byte sKeyboardPageTitleTexts
 	thumb_func_end ShowKeyboardSwapMenu
 
-	thumb_func_start HideKeyboardSwapMenu
-HideKeyboardSwapMenu:
-	push {lr}
-	movs r0, #3
-	movs r1, #0
-	bl ClearStdWindowAndFrameToTransparent
-	movs r0, #3
-	bl ClearWindowTilemap
-	pop {r0}
-	bx r0
-	thumb_func_end HideKeyboardSwapMenu
+	.section .text.b6442_after_hidekeyboardswapmenu, "ax", %progbits
 
 	thumb_func_start PrintChatMessage
 PrintChatMessage:
@@ -4952,24 +4942,7 @@ _08020394: .4byte 0x2148
 _08020398: .4byte gUnionRoomChat_Background_Tilemap
 	thumb_func_end LoadChatWindowGfx
 
-	thumb_func_start LoadChatUnusedPaletteAndClearBg3Tile
-LoadChatUnusedPaletteAndClearBg3Tile:
-	push {lr}
-	ldr r0, _080203B8
-	movs r1, #0x80
-	movs r2, #0x20
-	bl LoadPalette
-	ldr r1, _080203BC
-	movs r0, #0
-	movs r2, #0x20
-	movs r3, #1
-	bl RequestDma3Fill
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080203B8: .4byte sUnusedPalette
-_080203BC: .4byte VRAM + 0x4020
-	thumb_func_end LoadChatUnusedPaletteAndClearBg3Tile
+	.section .text.b6442_after_loadchatunusedpaletteandclearbg3tile, "ax", %progbits
 
 	thumb_func_start LoadChatMessagesWindow
 LoadChatMessagesWindow:

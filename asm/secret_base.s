@@ -2130,29 +2130,9 @@ _080EA8CC: .4byte gSaveBlock1Ptr
 _080EA8D0: .4byte 0x00001A9D
 	thumb_func_end ToggleCurSecretBaseRegistry
 
-	thumb_func_start ShowSecretBaseDecorationMenu
-ShowSecretBaseDecorationMenu:
-	push {lr}
-	ldr r0, _080EA8E4
-	movs r1, #0
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EA8E4: .4byte DoSecretBaseDecorationMenu
-	thumb_func_end ShowSecretBaseDecorationMenu
+	.section .text.b6442_after_showsecretbasedecorationmenu, "ax", %progbits
 
-	thumb_func_start ShowSecretBaseRegistryMenu
-ShowSecretBaseRegistryMenu:
-	push {lr}
-	ldr r0, _080EA8F8
-	movs r1, #0
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EA8F8: .4byte Task_ShowSecretBaseRegistryMenu
-	thumb_func_end ShowSecretBaseRegistryMenu
+	.section .text.b6442_after_showsecretbaseregistrymenu, "ax", %progbits
 
 	thumb_func_start Task_ShowSecretBaseRegistryMenu
 Task_ShowSecretBaseRegistryMenu:
