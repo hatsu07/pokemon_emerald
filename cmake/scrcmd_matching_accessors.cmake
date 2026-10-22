@@ -449,6 +449,9 @@ add_agbcc_module(B6475_SCRCMD_SCRCMD_VBUFFERSTRING scrcmd_b6475_scrcmd_vbufferst
 add_agbcc_module(B6475_SCRCMD_SCRCMD_UPDATEMONEYBOX scrcmd_b6475_scrcmd_updatemoneybox NO_APPEND
     SOURCE scrcmd DEFINES B6475_SCRCMD_SCRCMD_UPDATEMONEYBOX
     SYMBOL_SIZES "ScrCmd_updatemoneybox=48")
+add_agbcc_module(B6477_SCRCMD_SCRCMD_YESNOBOX scrcmd_b6477_scrcmd_yesnobox NO_APPEND
+    SOURCE scrcmd DEFINES B6477_SCRCMD_SCRCMD_YESNOBOX
+    SYMBOL_SIZES "ScrCmd_yesnobox=44")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -660,6 +663,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6455_after_waitforaorbpress)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a648.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a648)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6477_scrcmd_yesnobox.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6477_after_scrcmd_yesnobox)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a714.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a714)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a768.o\"(.text)\n"
@@ -1010,6 +1015,7 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6472_scrcmd_messageautoscroll.o"
         "${C_BUILD_DIR}/scrcmd_b6475_scrcmd_vbufferstring.o"
         "${C_BUILD_DIR}/scrcmd_b6475_scrcmd_updatemoneybox.o"
+        "${C_BUILD_DIR}/scrcmd_b6477_scrcmd_yesnobox.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1195,4 +1201,5 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6472_scrcmd_messageautoscroll.o"
         "${C_BUILD_DIR}/scrcmd_b6475_scrcmd_vbufferstring.o"
         "${C_BUILD_DIR}/scrcmd_b6475_scrcmd_updatemoneybox.o"
+        "${C_BUILD_DIR}/scrcmd_b6477_scrcmd_yesnobox.o"
     VERBATIM)

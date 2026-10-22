@@ -1,3 +1,16 @@
+#if defined(B6477_TV_TV_PRINTINTTOSTRINGVAR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gTVStringVarPtrs[];extern u8 CountDigits(u32);extern void ConvertIntToDecimalStringN(u8*,u32,u8,u8);
+void TV_PrintIntToStringVar(u8 id,u32 value){u32 digits=CountDigits(value);u8 *dest=gTVStringVarPtrs[id];ConvertIntToDecimalStringN(dest,value,0,(u8)digits);}
+
+#else
 #if defined(B6475_TV_TV_COPYNICKNAMETOSTRINGVAR1ANDENSURETERMINATED)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -363,3 +376,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
+
+#endif /* Batch6477 proven ROM-exact pure-C slices */

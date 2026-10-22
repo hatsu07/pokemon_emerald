@@ -83,6 +83,9 @@ add_agbcc_module(B6470_DAYCARE_SETDAYCARECOMPATIBILITYSTRING daycare_b6470_setda
 add_agbcc_module(B6472_DAYCARE_DAYCARE_FINDEMPTYSPOT daycare_b6472_daycare_findemptyspot NO_APPEND
     SOURCE daycare DEFINES B6472_DAYCARE_DAYCARE_FINDEMPTYSPOT
     SYMBOL_SIZES "Daycare_FindEmptySpot=48")
+add_agbcc_module(B6477_DAYCARE_GETDAYCARESTATE daycare_b6477_getdaycarestate NO_APPEND
+    SOURCE daycare DEFINES B6477_DAYCARE_GETDAYCARESTATE
+    SYMBOL_SIZES "GetDaycareState=72")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -132,6 +135,8 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_iseggpending)\n"
     "    \"${C_BUILD_DIR}/daycare_getdaycaremonnicknames.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getdaycaremonnicknames)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6477_getdaycarestate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6477_after_getdaycarestate)\n"
     "    \"${C_BUILD_DIR}/daycare_b6442_getdaycarepokemoncount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6442_after_getdaycarepokemoncount)\n"
     "    \"${C_BUILD_DIR}/daycare_b6462_egggroupsoverlap.o\"(.text)\n"
@@ -179,6 +184,7 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6467_clearalldaycaredata.o"
         "${C_BUILD_DIR}/daycare_b6470_setdaycarecompatibilitystring.o"
         "${C_BUILD_DIR}/daycare_b6472_daycare_findemptyspot.o"
+        "${C_BUILD_DIR}/daycare_b6477_getdaycarestate.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -209,4 +215,5 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6467_clearalldaycaredata.o"
         "${C_BUILD_DIR}/daycare_b6470_setdaycarecompatibilitystring.o"
         "${C_BUILD_DIR}/daycare_b6472_daycare_findemptyspot.o"
+        "${C_BUILD_DIR}/daycare_b6477_getdaycarestate.o"
     VERBATIM)

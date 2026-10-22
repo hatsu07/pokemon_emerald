@@ -2004,44 +2004,7 @@ _080706B8: .4byte gStringVar1
 
 	.section .text.daycare_after_getdaycaremonnicknames, "ax", %progbits
 
-	thumb_func_start GetDaycareState
-GetDaycareState:
-	push {r4, lr}
-	ldr r4, _080706F0
-	ldr r0, [r4]
-	ldr r1, _080706F4
-	adds r0, r0, r1
-	bl IsEggPending
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _080706F8
-	movs r0, #1
-	b _0807071A
-	.align 2, 0
-_080706F0: .4byte gSaveBlock1Ptr
-_080706F4: .4byte 0x3030
-_080706F8:
-	ldr r0, [r4]
-	ldr r1, _08070710
-	adds r0, r0, r1
-	bl CountPokemonInDaycare
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0
-	bne _08070714
-	movs r0, #0
-	b _0807071A
-	.align 2, 0
-_08070710: .4byte 0x3030
-_08070714:
-	adds r0, #1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-_0807071A:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end GetDaycareState
+	.section .text.b6477_after_getdaycarestate, "ax", %progbits
 
 	.section .text.b6442_after_getdaycarepokemoncount, "ax", %progbits
 

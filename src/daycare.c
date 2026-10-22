@@ -1,3 +1,16 @@
+#if defined(B6477_DAYCARE_GETDAYCARESTATE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gSaveBlock1Ptr;extern u8 IsEggPending(void*);extern u8 CountPokemonInDaycare(void*);
+u8 GetDaycareState(void){u8 **save=&gSaveBlock1Ptr;u8 v;if(IsEggPending(*save+0x3030)!=0)return 1;v=CountPokemonInDaycare(*save+0x3030);if(v!=0)return (u8)(v+1);return 0;}
+
+#else
 #if defined(B6472_DAYCARE_DAYCARE_FINDEMPTYSPOT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -330,3 +343,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6470 proven ROM-exact pure-C slices */
 
 #endif /* Batch6472 proven ROM-exact pure-C slices */
+
+#endif /* Batch6477 proven ROM-exact pure-C slices */

@@ -1558,31 +1558,7 @@ _0809A558: .4byte sRuntimeWork21
 	.section .text.b6455_after_waitforaorbpress, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809a648, "ax", %progbits
-	thumb_func_start ScrCmd_yesnobox
-ScrCmd_yesnobox:
-	push {lr}
-	ldr r2, [r0, #8]
-	ldrb r3, [r2]
-	adds r2, #1
-	str r2, [r0, #8]
-	ldrb r1, [r2]
-	adds r2, #1
-	str r2, [r0, #8]
-	adds r0, r3, #0
-	bl ScriptMenu_YesNo
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _0809A67E
-	movs r0, #0
-	b _0809A684
-_0809A67E:
-	bl ScriptContext1_Stop
-	movs r0, #1
-_0809A684:
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_yesnobox
+	.section .text.b6477_after_scrcmd_yesnobox, "ax", %progbits
 
 	thumb_func_start ScrCmd_multichoice
 ScrCmd_multichoice:

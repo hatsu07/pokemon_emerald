@@ -1,3 +1,14 @@
+#if defined(B6477_SCRCMD_SCRCMD_YESNOBOX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 ScriptMenu_YesNo(u8,u8);extern void ScriptContext1_Stop(void);
+u8 ScrCmd_yesnobox(u8 *ctx){u8 *p=*(u8**)(ctx+8);u8 x=*p++;*(u8**)(ctx+8)=p;{u8 y=*p++;*(u8**)(ctx+8)=p;if(ScriptMenu_YesNo(x,y)==1){ScriptContext1_Stop();return 1;}}return 0;}
+#else
 #if defined(B6475_SCRCMD_SCRCMD_VBUFFERSTRING)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1108,3 +1119,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6472 proven ROM-exact pure-C slices */
 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
+
+#endif /* Batch6477 proven ROM-exact pure-C slices */

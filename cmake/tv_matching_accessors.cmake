@@ -93,6 +93,9 @@ add_agbcc_module(B6470_TV_CHANGEPOKEMONNICKNAME_CB tv_b6470_changepokemonnicknam
 add_agbcc_module(B6475_TV_TV_COPYNICKNAMETOSTRINGVAR1ANDENSURETERMINATED tv_b6475_tv_copynicknametostringvar1andensureterminated NO_APPEND
     SOURCE tv DEFINES B6475_TV_TV_COPYNICKNAMETOSTRINGVAR1ANDENSURETERMINATED
     SYMBOL_SIZES "TV_CopyNicknameToStringVar1AndEnsureTerminated=48")
+add_agbcc_module(B6477_TV_TV_PRINTINTTOSTRINGVAR tv_b6477_tv_printinttostringvar NO_APPEND
+    SOURCE tv DEFINES B6477_TV_TV_PRINTINTTOSTRINGVAR
+    SYMBOL_SIZES "TV_PrintIntToStringVar=48")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -130,6 +133,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_getfirstemptypokenewsslot)\n"
     "    \"${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6435_after_clearpokemonnews)\n"
+    "    \"${C_BUILD_DIR}/tv_b6477_tv_printinttostringvar.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6477_after_tv_printinttostringvar)\n"
     "    \"${C_BUILD_DIR}/tv_b6366_interviewbefore_dummy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6366_after_interviewbefore_dummy)\n"
     "    \"${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o\"(.text)\n"
@@ -201,6 +206,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6470_tv_getnicknamesummod8.o"
         "${C_BUILD_DIR}/tv_b6470_changepokemonnickname_cb.o"
         "${C_BUILD_DIR}/tv_b6475_tv_copynicknametostringvar1andensureterminated.o"
+        "${C_BUILD_DIR}/tv_b6477_tv_printinttostringvar.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -235,4 +241,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6470_tv_getnicknamesummod8.o"
         "${C_BUILD_DIR}/tv_b6470_changepokemonnickname_cb.o"
         "${C_BUILD_DIR}/tv_b6475_tv_copynicknametostringvar1andensureterminated.o"
+        "${C_BUILD_DIR}/tv_b6477_tv_printinttostringvar.o"
     VERBATIM)

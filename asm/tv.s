@@ -6269,31 +6269,7 @@ _080EFE3C: .4byte gSpecialVar_0x8004
 _080EFE40: .4byte 0x000027CC
 	thumb_func_end SetContestCategoryStringVarForInterview
 
-	thumb_func_start TV_PrintIntToStringVar
-TV_PrintIntToStringVar:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	adds r0, r5, #0
-	bl CountDigits
-	adds r3, r0, #0
-	ldr r0, _080EFE70
-	lsls r4, r4, #2
-	adds r4, r4, r0
-	ldr r0, [r4]
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	adds r1, r5, #0
-	movs r2, #0
-	bl ConvertIntToDecimalStringN
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EFE70: .4byte gTVStringVarPtrs
-	thumb_func_end TV_PrintIntToStringVar
+	.section .text.b6477_after_tv_printinttostringvar, "ax", %progbits
 
 	thumb_func_start CountDigits
 CountDigits:
