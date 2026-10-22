@@ -5573,62 +5573,11 @@ _080EF780: .4byte gGameLanguage
 
 	.section .text.b6448_after_incrementdailyslotsuses, "ax", %progbits
 
-	thumb_func_start IncrementDailyRouletteUses
-IncrementDailyRouletteUses:
-	push {r4, lr}
-	ldr r4, _080EF7C8
-	adds r0, r4, #0
-	bl VarGet
-	adds r1, r0, #0
-	adds r1, #1
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	bl VarSet
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EF7C8: .4byte 0x000040EB
-	thumb_func_end IncrementDailyRouletteUses
+	.section .text.b6451_after_incrementdailyrouletteuses, "ax", %progbits
 
-	thumb_func_start IncrementDailyWildBattles
-IncrementDailyWildBattles:
-	push {r4, lr}
-	ldr r4, _080EF7EC
-	adds r0, r4, #0
-	bl VarGet
-	adds r1, r0, #0
-	adds r1, #1
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	bl VarSet
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EF7EC: .4byte 0x000040E7
-	thumb_func_end IncrementDailyWildBattles
+	.section .text.b6451_after_incrementdailywildbattles, "ax", %progbits
 
-	thumb_func_start IncrementDailyBerryBlender
-IncrementDailyBerryBlender:
-	push {r4, lr}
-	ldr r4, _080EF810
-	adds r0, r4, #0
-	bl VarGet
-	adds r1, r0, #0
-	adds r1, #1
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	bl VarSet
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EF810: .4byte 0x000040E8
-	thumb_func_end IncrementDailyBerryBlender
+	.section .text.b6451_after_incrementdailyberryblender, "ax", %progbits
 
 	thumb_func_start IncrementDailyPlantedBerries
 IncrementDailyPlantedBerries:

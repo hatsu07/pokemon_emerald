@@ -1,3 +1,34 @@
+#if defined(B6451_SECRET_BASE_TRYSETCURSECRETBASE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void SetCurSecretBaseId(void);extern void TrySetCurSecretBaseIndex(void);extern u16 gSpecialVar_Result;
+u8 TrySetCurSecretBase(void){SetCurSecretBaseId();TrySetCurSecretBaseIndex();if(gSpecialVar_Result==1)return 0;return 1;}
+#elif defined(B6451_SECRET_BASE_MOVEOUTOFSECRETBASE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void IncrementGameStat(u8);extern void ClearAndLeaveSecretBase(void);
+void MoveOutOfSecretBase(void){IncrementGameStat(20);ClearAndLeaveSecretBase();}
+#elif defined(B6451_SECRET_BASE_TRYSAVEREGISTEREDDUPLICATE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void TrySaveFriendsSecretBase(void *,void *);extern void ClearSecretBase(void *);
+void TrySaveRegisteredDuplicate(u8 *p,u8 *q){if((p[1]&15)==1){TrySaveFriendsSecretBase(p,q);ClearSecretBase(p);}}
+#else
 #if defined(B6446_SECRET_BASE_CLEARJAPANESESECRETBASES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -194,3 +225,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6446 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

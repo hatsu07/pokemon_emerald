@@ -86,6 +86,12 @@ add_agbcc_module(B6442_NAMING_SCREEN_INPUTINIT naming_screen_b6442_inputinit NO_
 add_agbcc_module(B6444_NAMING_SCREEN_GETINPUTEVENT naming_screen_b6444_getinputevent NO_APPEND
     SOURCE naming_screen DEFINES B6444_NAMING_SCREEN_GETINPUTEVENT
     SYMBOL_SIZES "GetInputEvent=36")
+add_agbcc_module(B6451_NAMING_SCREEN_ISPLAYERORWALDANAMINGSCREEN naming_screen_b6451_isplayerorwaldanamingscreen NO_APPEND
+    SOURCE naming_screen DEFINES B6451_NAMING_SCREEN_ISPLAYERORWALDANAMINGSCREEN
+    SYMBOL_SIZES "IsPlayerOrWaldaNamingScreen=40")
+add_agbcc_module(B6451_NAMING_SCREEN_CREATEHELPERTASKS naming_screen_b6451_createhelpertasks NO_APPEND
+    SOURCE naming_screen DEFINES B6451_NAMING_SCREEN_CREATEHELPERTASKS
+    SYMBOL_SIZES "CreateHelperTasks=16")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -93,6 +99,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6435_createnamingscreentask.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6435_after_createnamingscreentask)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6451_isplayerorwaldanamingscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6451_after_isplayerorwaldanamingscreen)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6426_mainstate_handleinput.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6426_after_mainstate_handleinput)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6435_startpageswapanim.o\"(.text)\n"
@@ -129,6 +137,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_dummygendericon)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6411_addtextcharacter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6411_after_addtextcharacter)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6451_createhelpertasks.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6451_after_createhelpertasks)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6435_namingscreen_initdisplaymode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6435_after_namingscreen_initdisplaymode)\n"
     "    \"${C_BUILD_DIR}/naming_screen_setcursorpos.o\"(.text)\n"
@@ -173,6 +183,8 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6442_namingscreen_movecursortookbutton.o"
         "${C_BUILD_DIR}/naming_screen_b6442_inputinit.o"
         "${C_BUILD_DIR}/naming_screen_b6444_getinputevent.o"
+        "${C_BUILD_DIR}/naming_screen_b6451_isplayerorwaldanamingscreen.o"
+        "${C_BUILD_DIR}/naming_screen_b6451_createhelpertasks.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -200,4 +212,6 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6442_namingscreen_movecursortookbutton.o"
         "${C_BUILD_DIR}/naming_screen_b6442_inputinit.o"
         "${C_BUILD_DIR}/naming_screen_b6444_getinputevent.o"
+        "${C_BUILD_DIR}/naming_screen_b6451_isplayerorwaldanamingscreen.o"
+        "${C_BUILD_DIR}/naming_screen_b6451_createhelpertasks.o"
     VERBATIM)

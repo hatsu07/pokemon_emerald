@@ -60,6 +60,15 @@ add_agbcc_module(B6448_TV_INCREMENTDAILYSLOTSUSES tv_b6448_incrementdailyslotsus
 add_agbcc_module(B6448_TV_DELETETVSHOWINARRAYBYIDX tv_b6448_deletetvshowinarraybyidx NO_APPEND
     SOURCE tv DEFINES B6448_TV_DELETETVSHOWINARRAYBYIDX
     SYMBOL_SIZES "DeleteTVShowInArrayByIdx=44")
+add_agbcc_module(B6451_TV_INCREMENTDAILYROULETTEUSES tv_b6451_incrementdailyrouletteuses NO_APPEND
+    SOURCE tv DEFINES B6451_TV_INCREMENTDAILYROULETTEUSES
+    SYMBOL_SIZES "IncrementDailyRouletteUses=36")
+add_agbcc_module(B6451_TV_INCREMENTDAILYWILDBATTLES tv_b6451_incrementdailywildbattles NO_APPEND
+    SOURCE tv DEFINES B6451_TV_INCREMENTDAILYWILDBATTLES
+    SYMBOL_SIZES "IncrementDailyWildBattles=36")
+add_agbcc_module(B6451_TV_INCREMENTDAILYBERRYBLENDER tv_b6451_incrementdailyberryblender NO_APPEND
+    SOURCE tv DEFINES B6451_TV_INCREMENTDAILYBERRYBLENDER
+    SYMBOL_SIZES "IncrementDailyBerryBlender=36")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -79,6 +88,12 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6371_after_alerttvthatplayerplayedslotmachine)\n"
     "    \"${C_BUILD_DIR}/tv_b6448_incrementdailyslotsuses.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6448_after_incrementdailyslotsuses)\n"
+    "    \"${C_BUILD_DIR}/tv_b6451_incrementdailyrouletteuses.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6451_after_incrementdailyrouletteuses)\n"
+    "    \"${C_BUILD_DIR}/tv_b6451_incrementdailywildbattles.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6451_after_incrementdailywildbattles)\n"
+    "    \"${C_BUILD_DIR}/tv_b6451_incrementdailyberryblender.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6451_after_incrementdailyberryblender)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_getfirstemptypokenewsslot.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_getfirstemptypokenewsslot)\n"
     "    \"${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o\"(.text)\n"
@@ -135,6 +150,9 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6442_secretbasesecrets_getnumactionstaken.o"
         "${C_BUILD_DIR}/tv_b6448_incrementdailyslotsuses.o"
         "${C_BUILD_DIR}/tv_b6448_deletetvshowinarraybyidx.o"
+        "${C_BUILD_DIR}/tv_b6451_incrementdailyrouletteuses.o"
+        "${C_BUILD_DIR}/tv_b6451_incrementdailywildbattles.o"
+        "${C_BUILD_DIR}/tv_b6451_incrementdailyberryblender.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -158,4 +176,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6442_secretbasesecrets_getnumactionstaken.o"
         "${C_BUILD_DIR}/tv_b6448_incrementdailyslotsuses.o"
         "${C_BUILD_DIR}/tv_b6448_deletetvshowinarraybyidx.o"
+        "${C_BUILD_DIR}/tv_b6451_incrementdailyrouletteuses.o"
+        "${C_BUILD_DIR}/tv_b6451_incrementdailywildbattles.o"
+        "${C_BUILD_DIR}/tv_b6451_incrementdailyberryblender.o"
     VERBATIM)

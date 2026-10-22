@@ -1,3 +1,24 @@
+#if defined(B6451_LINK_CLEARSAVEDLINKPLAYERS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sSavedLinkPlayers[];extern void CpuSet(void *,u32,u32);
+void ClearSavedLinkPlayers(void){u8 *p=sSavedLinkPlayers;s32 n=3;do{CpuSet(p,0,28);p+=28;--n;}while(n>=0);}
+#elif defined(B6451_LINK_TIMER3INTR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void StopTimer(void);extern void StartTransfer(void);
+void Timer3Intr(void){StopTimer();StartTransfer();}
+#else
 #if defined(B6442_LINK_TASK_DESTROYSELF)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -331,3 +352,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

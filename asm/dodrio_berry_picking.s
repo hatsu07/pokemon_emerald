@@ -9071,16 +9071,7 @@ LoadWindowFrameGfx:
 	.align 2, 0
 	thumb_func_end LoadWindowFrameGfx
 
-	thumb_func_start LoadUserWindowFrameGfx
-LoadUserWindowFrameGfx:
-	push {lr}
-	movs r0, #0
-	movs r1, #0xa
-	movs r2, #0xb0
-	bl LoadUserWindowBorderGfx_
-	pop {r0}
-	bx r0
-	thumb_func_end LoadUserWindowFrameGfx
+	.section .text.b6451_after_loaduserwindowframegfx, "ax", %progbits
 
 	thumb_func_start ResetGfxState
 ResetGfxState:
@@ -9436,25 +9427,7 @@ _0802902A:
 _0802903C: .4byte sDodrioBerryPickingGfxFuncs
 	thumb_func_end SetGfxFuncById
 
-	thumb_func_start Task_TryRunGfxFunc
-Task_TryRunGfxFunc:
-	push {lr}
-	ldr r0, _08029060
-	ldr r0, [r0]
-	movs r1, #0xc0
-	lsls r1, r1, #6
-	adds r0, r0, r1
-	ldr r0, [r0]
-	cmp r0, #0
-	bne _0802905A
-	bl GetGfxFunc
-	bl _call_via_r0
-_0802905A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08029060: .4byte sGfx
-	thumb_func_end Task_TryRunGfxFunc
+	.section .text.b6451_after_task_tryrungfxfunc, "ax", %progbits
 
 	thumb_func_start LoadGfx
 LoadGfx:

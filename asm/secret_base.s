@@ -1422,26 +1422,7 @@ WarpIntoSecretBase:
 _080EA31C: .4byte SecretBase_EventScript_LeaveSecretBase
 	thumb_func_end WarpIntoSecretBase
 
-	thumb_func_start TrySetCurSecretBase
-TrySetCurSecretBase:
-	push {lr}
-	bl SetCurSecretBaseId
-	bl TrySetCurSecretBaseIndex
-	ldr r0, _080EA338
-	ldrh r0, [r0]
-	cmp r0, #1
-	beq _080EA33C
-	movs r0, #1
-	b _080EA33E
-	.align 2, 0
-_080EA338: .4byte gSpecialVar_Result
-_080EA33C:
-	movs r0, #0
-_080EA33E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end TrySetCurSecretBase
+	.section .text.b6451_after_trysetcursecretbase, "ax", %progbits
 
 	thumb_func_start Task_WarpOutOfSecretBase
 Task_WarpOutOfSecretBase:
@@ -1902,15 +1883,7 @@ _080EA718: .4byte 0x00001AAA
 _080EA71C: .4byte 0x00001A9C
 	thumb_func_end ClearAndLeaveSecretBase
 
-	thumb_func_start MoveOutOfSecretBase
-MoveOutOfSecretBase:
-	push {lr}
-	movs r0, #0x14
-	bl IncrementGameStat
-	bl ClearAndLeaveSecretBase
-	pop {r0}
-	bx r0
-	thumb_func_end MoveOutOfSecretBase
+	.section .text.b6451_after_moveoutofsecretbase, "ax", %progbits
 
 	thumb_func_start ClosePlayerSecretBaseEntrance
 ClosePlayerSecretBaseEntrance:
@@ -4367,26 +4340,7 @@ _080EBA68:
 	.align 2, 0
 	thumb_func_end ClearDuplicateOwnedSecretBases
 
-	thumb_func_start TrySaveRegisteredDuplicate
-TrySaveRegisteredDuplicate:
-	push {r4, lr}
-	adds r4, r0, #0
-	adds r2, r1, #0
-	ldrb r1, [r4, #1]
-	movs r0, #0xf
-	ands r0, r1
-	cmp r0, #1
-	bne _080EBA9E
-	adds r0, r4, #0
-	adds r1, r2, #0
-	bl TrySaveFriendsSecretBase
-	adds r0, r4, #0
-	bl ClearSecretBase
-_080EBA9E:
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end TrySaveRegisteredDuplicate
+	.section .text.b6451_after_trysaveregisteredduplicate, "ax", %progbits
 
 	thumb_func_start TrySaveRegisteredDuplicates
 TrySaveRegisteredDuplicates:

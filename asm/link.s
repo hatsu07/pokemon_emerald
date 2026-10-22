@@ -2844,26 +2844,7 @@ _0800A6AA:
 	.align 2, 0
 	thumb_func_end DoesLinkPlayerCountMatchSaved
 
-	thumb_func_start ClearSavedLinkPlayers
-ClearSavedLinkPlayers:
-	push {r4, r5, lr}
-	ldr r5, _0800A6D8
-	movs r4, #3
-_0800A6BE:
-	adds r0, r5, #0
-	movs r1, #0
-	movs r2, #0x1c
-	bl CpuSet
-	adds r5, #0x1c
-	subs r4, #1
-	cmp r4, #0
-	bge _0800A6BE
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A6D8: .4byte sSavedLinkPlayers
-	thumb_func_end ClearSavedLinkPlayers
+	.section .text.b6451_after_clearsavedlinkplayers, "ax", %progbits
 
 	thumb_func_start CheckLinkPlayersMatchSaved
 CheckLinkPlayersMatchSaved:
@@ -4473,15 +4454,7 @@ _0800B4DA:
 _0800B4E0: .4byte sLinkWork10
 	thumb_func_end LinkVSync
 
-	thumb_func_start Timer3Intr
-Timer3Intr:
-	push {lr}
-	bl StopTimer
-	bl StartTransfer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Timer3Intr
+	.section .text.b6451_after_timer3intr, "ax", %progbits
 
 	thumb_func_start SerialCB
 SerialCB:

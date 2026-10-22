@@ -56,6 +56,12 @@ add_agbcc_module(B6442_DAYCARE_GETDAYCAREPOKEMONCOUNT daycare_b6442_getdaycarepo
 add_agbcc_module(B6444_DAYCARE_APPENDMONGENDERSYMBOL daycare_b6444_appendmongendersymbol NO_APPEND
     SOURCE daycare DEFINES B6444_DAYCARE_APPENDMONGENDERSYMBOL
     SYMBOL_SIZES "AppendMonGenderSymbol=28")
+add_agbcc_module(B6451_DAYCARE_TAKESELECTEDPOKEMONMONFROMDAYCARESHIFTSLOTS daycare_b6451_takeselectedpokemonmonfromdaycareshiftslots NO_APPEND
+    SOURCE daycare DEFINES B6451_DAYCARE_TAKESELECTEDPOKEMONMONFROMDAYCARESHIFTSLOTS
+    SYMBOL_SIZES "TakeSelectedPokemonMonFromDaycareShiftSlots=40")
+add_agbcc_module(B6451_DAYCARE_GETNUMLEVELSGAINEDFROMSTEPS daycare_b6451_getnumlevelsgainedfromsteps NO_APPEND
+    SOURCE daycare DEFINES B6451_DAYCARE_GETNUMLEVELSGAINEDFROMSTEPS
+    SYMBOL_SIZES "GetNumLevelsGainedFromSteps=44")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -67,8 +73,12 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getmonnick)\n"
     "    \"${C_BUILD_DIR}/daycare_b6442_storepokemoninemptydaycareslot.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6442_after_storepokemoninemptydaycareslot)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6451_takeselectedpokemonmonfromdaycareshiftslots.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6451_after_takeselectedpokemonmonfromdaycareshiftslots)\n"
     "    \"${C_BUILD_DIR}/daycare_b6417_takepokemonfromdaycare.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6417_after_takepokemonfromdaycare)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6451_getnumlevelsgainedfromsteps.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6451_after_getnumlevelsgainedfromsteps)\n"
     "    \"${C_BUILD_DIR}/daycare_getdaycarecostformon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getdaycarecostformon)\n"
     "    \"${C_BUILD_DIR}/daycare_b6389_debug_adddaycaresteps.o\"(.text)\n"
@@ -125,6 +135,8 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6442_storepokemoninemptydaycareslot.o"
         "${C_BUILD_DIR}/daycare_b6442_getdaycarepokemoncount.o"
         "${C_BUILD_DIR}/daycare_b6444_appendmongendersymbol.o"
+        "${C_BUILD_DIR}/daycare_b6451_takeselectedpokemonmonfromdaycareshiftslots.o"
+        "${C_BUILD_DIR}/daycare_b6451_getnumlevelsgainedfromsteps.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -146,4 +158,6 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6442_storepokemoninemptydaycareslot.o"
         "${C_BUILD_DIR}/daycare_b6442_getdaycarepokemoncount.o"
         "${C_BUILD_DIR}/daycare_b6444_appendmongendersymbol.o"
+        "${C_BUILD_DIR}/daycare_b6451_takeselectedpokemonmonfromdaycareshiftslots.o"
+        "${C_BUILD_DIR}/daycare_b6451_getnumlevelsgainedfromsteps.o"
     VERBATIM)

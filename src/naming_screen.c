@@ -1,3 +1,24 @@
+#if defined(B6451_NAMING_SCREEN_ISPLAYERORWALDANAMINGSCREEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sNamingScreen;
+u32 IsPlayerOrWaldaNamingScreen(void){u8 type=sNamingScreen[0x1e2c];if(type==0||type==4)return 1;return 0;}
+#elif defined(B6451_NAMING_SCREEN_CREATEHELPERTASKS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void InputInit(void);extern void MoveCursorToOKButton(void);
+void CreateHelperTasks(void){InputInit();MoveCursorToOKButton();}
+#else
 #if defined(B6444_NAMING_SCREEN_GETINPUTEVENT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -270,3 +291,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6444 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

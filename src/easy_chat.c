@@ -1,3 +1,34 @@
+#if defined(B6451_EASY_CHAT_QUIZLADYSHOWQUIZQUESTION)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void SetMainCallback2(BFn);extern void CB2_QuizLadyQuestion(void);
+void QuizLadyShowQuizQuestion(void){SetMainCallback2(CB2_QuizLadyQuestion);}
+#elif defined(B6451_EASY_CHAT_FREEEASYCHATSCREENCONTROL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sScreenControl;extern void Free(void *);
+void FreeEasyChatScreenControl(void){if(sScreenControl){Free(sScreenControl);sScreenControl=0;}}
+#elif defined(B6451_EASY_CHAT_FREEEASYCHATSCREENWORDDATA)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sWordData;extern void Free(void *);
+void FreeEasyChatScreenWordData(void){if(sWordData){Free(sWordData);sWordData=0;}}
+#else
 #if defined(B6444_EASY_CHAT_SETSELECTEDWORD)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -388,3 +419,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6444 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

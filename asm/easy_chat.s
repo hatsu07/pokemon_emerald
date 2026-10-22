@@ -757,16 +757,7 @@ _0811B09E:
 _0811B0A4: .4byte gMain
 	thumb_func_end CB2_QuizLadyQuestion
 
-	thumb_func_start QuizLadyShowQuizQuestion
-QuizLadyShowQuizQuestion:
-	push {lr}
-	ldr r0, _0811B0B4
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811B0B4: .4byte CB2_QuizLadyQuestion
-	thumb_func_end QuizLadyShowQuizQuestion
+	.section .text.b6451_after_quizladyshowquizquestion, "ax", %progbits
 
 	.section .text.b6437_after_getquizladyscreenbyfuncid, "ax", %progbits
 
@@ -3999,23 +3990,7 @@ _0811C9F0:
 _0811C9F8: .4byte sScreenControl
 	thumb_func_end LoadEasyChatScreen
 
-	thumb_func_start FreeEasyChatScreenControl
-FreeEasyChatScreenControl:
-	push {r4, lr}
-	ldr r4, _0811CA14
-	ldr r0, [r4]
-	cmp r0, #0
-	beq _0811CA0E
-	bl Free
-	movs r0, #0
-	str r0, [r4]
-_0811CA0E:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811CA14: .4byte sScreenControl
-	thumb_func_end FreeEasyChatScreenControl
+	.section .text.b6451_after_freeeasychatscreencontrol, "ax", %progbits
 
 	.section .text.b6428_after_starteasychatfunction, "ax", %progbits
 
@@ -9877,23 +9852,7 @@ _0811F80E:
 	bx r1
 	thumb_func_end InitEasyChatScreenWordData
 
-	thumb_func_start FreeEasyChatScreenWordData
-FreeEasyChatScreenWordData:
-	push {r4, lr}
-	ldr r4, _0811F82C
-	ldr r0, [r4]
-	cmp r0, #0
-	beq _0811F826
-	bl Free
-	movs r0, #0
-	str r0, [r4]
-_0811F826:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811F82C: .4byte sWordData
-	thumb_func_end FreeEasyChatScreenWordData
+	.section .text.b6451_after_freeeasychatscreenworddata, "ax", %progbits
 
 	thumb_func_start SetUnlockedEasyChatGroups
 SetUnlockedEasyChatGroups:

@@ -3495,18 +3495,7 @@ _081B1898:
 _081B18A0: .4byte gTasks
 	thumb_func_end Task_PrintAndWaitForText
 
-	thumb_func_start IsPartyMenuTextPrinterActive
-IsPartyMenuTextPrinterActive:
-	push {lr}
-	ldr r0, _081B18B4
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081B18B4: .4byte Task_PrintAndWaitForText
-	thumb_func_end IsPartyMenuTextPrinterActive
+	.section .text.b6451_after_ispartymenutextprinteractive, "ax", %progbits
 
 	thumb_func_start Task_WaitForLinkAndReturnToChooseMon
 Task_WaitForLinkAndReturnToChooseMon:

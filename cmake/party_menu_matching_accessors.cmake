@@ -81,6 +81,9 @@ add_agbcc_module(B6442_PARTY_MENU_LOADPARTYMENUAILMENTGFX party_menu_b6442_loadp
 add_agbcc_module(B6442_PARTY_MENU_CB2_SETUPEXITTOBATTLESCREEN party_menu_b6442_cb2_setupexittobattlescreen NO_APPEND
     SOURCE party_menu DEFINES B6442_PARTY_MENU_CB2_SETUPEXITTOBATTLESCREEN
     SYMBOL_SIZES "CB2_SetUpExitToBattleScreen=16")
+add_agbcc_module(B6451_PARTY_MENU_ISPARTYMENUTEXTPRINTERACTIVE party_menu_b6451_ispartymenutextprinteractive NO_APPEND
+    SOURCE party_menu DEFINES B6451_PARTY_MENU_ISPARTYMENUTEXTPRINTERACTIVE
+    SYMBOL_SIZES "IsPartyMenuTextPrinterActive=20")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -98,6 +101,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6400_after_getcurrentpartyslotptr)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6430_getmonnickname.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6430_after_getmonnickname)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6451_ispartymenutextprinteractive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6451_after_ispartymenutextprinteractive)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_pokemon_item_not_removed)\n"
     "    \"${C_BUILD_DIR}/party_menu_gettutormove.o\"(.text)\n"
@@ -180,6 +185,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6442_party_menu_get_status_condition_and_update_object.o"
         "${C_BUILD_DIR}/party_menu_b6442_loadpartymenuailmentgfx.o"
         "${C_BUILD_DIR}/party_menu_b6442_cb2_setupexittobattlescreen.o"
+        "${C_BUILD_DIR}/party_menu_b6451_ispartymenutextprinteractive.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -211,4 +217,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6442_party_menu_get_status_condition_and_update_object.o"
         "${C_BUILD_DIR}/party_menu_b6442_loadpartymenuailmentgfx.o"
         "${C_BUILD_DIR}/party_menu_b6442_cb2_setupexittobattlescreen.o"
+        "${C_BUILD_DIR}/party_menu_b6451_ispartymenutextprinteractive.o"
     VERBATIM)

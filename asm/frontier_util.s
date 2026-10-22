@@ -1312,32 +1312,7 @@ _081A2198: .4byte gSaveBlock2Ptr
 _081A219C: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 	thumb_func_end PalacePrintRecordStreak
 
-	thumb_func_start FactoryGetRentsCount
-FactoryGetRentsCount:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	ldr r2, _081A21C4
-	ldr r2, [r2]
-	lsrs r1, r1, #0x17
-	lsrs r0, r0, #0x16
-	adds r1, r1, r0
-	ldr r0, _081A21C8
-	adds r2, r2, r0
-	adds r2, r2, r1
-	ldrh r0, [r2]
-	ldr r1, _081A21CC
-	cmp r0, r1
-	bls _081A21C0
-	adds r0, r1, #0
-_081A21C0:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A21C4: .4byte gSaveBlock2Ptr
-_081A21C8: .4byte 0x00000DC8
-_081A21CC: .4byte 0x0000270F
-	thumb_func_end FactoryGetRentsCount
+	.section .text.b6451_after_factorygetrentscount, "ax", %progbits
 
 	thumb_func_start ArenaPrintPrevOrCurrentStreak
 ArenaPrintPrevOrCurrentStreak:
@@ -2211,59 +2186,9 @@ _081A296C: .4byte 0x00000DFA
 _081A2970: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 	thumb_func_end PyramidPrintRecordStreak
 
-	thumb_func_start FactoryGetWinStreak
-FactoryGetWinStreak:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	ldr r2, _081A2998
-	ldr r2, [r2]
-	lsrs r1, r1, #0x17
-	lsrs r0, r0, #0x16
-	adds r1, r1, r0
-	ldr r0, _081A299C
-	adds r2, r2, r0
-	adds r2, r2, r1
-	ldrh r0, [r2]
-	ldr r1, _081A29A0
-	cmp r0, r1
-	bls _081A2994
-	adds r0, r1, #0
-_081A2994:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A2998: .4byte gSaveBlock2Ptr
-_081A299C: .4byte 0x00000DE2
-_081A29A0: .4byte 0x0000270F
-	thumb_func_end FactoryGetWinStreak
+	.section .text.b6451_after_factorygetwinstreak, "ax", %progbits
 
-	thumb_func_start PalaceGetWinStreak
-PalaceGetWinStreak:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	ldr r2, _081A29C8
-	ldr r2, [r2]
-	lsrs r1, r1, #0x17
-	lsrs r0, r0, #0x16
-	adds r1, r1, r0
-	ldr r0, _081A29CC
-	adds r2, r2, r0
-	adds r2, r2, r1
-	ldrh r0, [r2]
-	ldr r1, _081A29D0
-	cmp r0, r1
-	bls _081A29C4
-	adds r0, r1, #0
-_081A29C4:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A29C8: .4byte gSaveBlock2Ptr
-_081A29CC: .4byte 0x00000DF2
-_081A29D0: .4byte 0x0000270F
-	thumb_func_end PalaceGetWinStreak
+	.section .text.b6451_after_palacegetwinstreak, "ax", %progbits
 
 	thumb_func_start PalacePrintPrevOrCurrentStreak
 PalacePrintPrevOrCurrentStreak:

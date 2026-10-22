@@ -1,3 +1,34 @@
+#if defined(B6451_TRADE_TASK_DRAWSELECTIONSUMMARY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void FillBgTilemapBufferRect_Palette0(u8,u8,u8,u8,u8,u8);extern void CopyBgTilemapBufferToVram(u8);
+void Task_DrawSelectionSummary(void){FillBgTilemapBufferRect_Palette0(0,0,0,0,30,20);CopyBgTilemapBufferToVram(0);}
+#elif defined(B6451_TRADE_TASK_DRAWSELECTIONTRADE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void FillBgTilemapBufferRect_Palette0(u8,u8,u8,u8,u8,u8);extern void CopyBgTilemapBufferToVram(u8);
+void Task_DrawSelectionTrade(void){FillBgTilemapBufferRect_Palette0(0,0,0,0,30,20);CopyBgTilemapBufferToVram(0);}
+#elif defined(B6451_TRADE_INITTRADESEQUENCEBGGPUREGS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void SetTradeSequenceBgGpuRegs(u8);
+void InitTradeSequenceBgGpuRegs(void){SetTradeSequenceBgGpuRegs(5);SetTradeSequenceBgGpuRegs(0);}
+#else
 #if defined(B6444_TRADE_TRADEGETMULTIPLAYERID)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -225,3 +256,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6444 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

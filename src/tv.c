@@ -1,3 +1,34 @@
+#if defined(B6451_TV_INCREMENTDAILYROULETTEUSES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 VarGet(u16);extern void VarSet(u16,u16);
+void IncrementDailyRouletteUses(void){u32 key=0x40eb;u32 n=VarGet(key);n++;VarSet(key,(u16)n);}
+#elif defined(B6451_TV_INCREMENTDAILYWILDBATTLES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 VarGet(u16);extern void VarSet(u16,u16);
+void IncrementDailyWildBattles(void){u32 key=0x40e7;u32 n=VarGet(key);n++;VarSet(key,(u16)n);}
+#elif defined(B6451_TV_INCREMENTDAILYBERRYBLENDER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 VarGet(u16);extern void VarSet(u16,u16);
+void IncrementDailyBerryBlender(void){u32 key=0x40e8;u32 n=VarGet(key);n++;VarSet(key,(u16)n);}
+#else
 #if defined(B6448_TV_INCREMENTDAILYSLOTSUSES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -234,3 +265,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6448 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

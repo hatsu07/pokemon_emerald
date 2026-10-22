@@ -73,6 +73,9 @@ add_agbcc_module(B6442_UNION_ROOM_CHAT_LOADCHATUNUSEDPALETTEANDCLEARBG3TILE unio
 add_agbcc_module(B6444_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYARROW union_room_chat_b6444_spritecb_textentryarrow NO_APPEND
     SOURCE union_room_chat DEFINES B6444_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYARROW
     SYMBOL_SIZES "SpriteCB_TextEntryArrow=44")
+add_agbcc_module(B6451_UNION_ROOM_CHAT_GETLASTCHAROFMESSAGEPTR union_room_chat_b6451_getlastcharofmessageptr NO_APPEND
+    SOURCE union_room_chat DEFINES B6451_UNION_ROOM_CHAT_GETLASTCHAROFMESSAGEPTR
+    SYMBOL_SIZES "GetLastCharOfMessagePtr=48")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -84,6 +87,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6428_after_chatmessageisnotempty)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6403_getendofmessageptr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6403_after_getendofmessageptr)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6451_getlastcharofmessageptr.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6451_after_getlastcharofmessageptr)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6366_after_preparesendbuffer_null)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_join.o\"(.text)\n"
@@ -163,6 +168,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6442_hidekeyboardswapmenu.o"
         "${C_BUILD_DIR}/union_room_chat_b6442_loadchatunusedpaletteandclearbg3tile.o"
         "${C_BUILD_DIR}/union_room_chat_b6444_spritecb_textentryarrow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6451_getlastcharofmessageptr.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -191,4 +197,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6442_hidekeyboardswapmenu.o"
         "${C_BUILD_DIR}/union_room_chat_b6442_loadchatunusedpaletteandclearbg3tile.o"
         "${C_BUILD_DIR}/union_room_chat_b6444_spritecb_textentryarrow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6451_getlastcharofmessageptr.o"
     VERBATIM)

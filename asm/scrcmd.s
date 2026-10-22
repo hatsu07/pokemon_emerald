@@ -2113,23 +2113,7 @@ _0809A9E4: .4byte gScriptStringVarPointers
 	.section .text.scrcmd_after_bulk_0809aa9c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809aae0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809ab20, "ax", %progbits
-	thumb_func_start ScrCmd_vloadword
-ScrCmd_vloadword:
-	push {lr}
-	bl ScriptReadWord
-	adds r1, r0, #0
-	ldr r0, _0809AB64
-	ldr r0, [r0]
-	subs r1, r1, r0
-	ldr r0, _0809AB68
-	bl StringExpandPlaceholders
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809AB64: .4byte sAddressOffset
-_0809AB68: .4byte gStringVar4
-	thumb_func_end ScrCmd_vloadword
+	.section .text.b6451_after_scrcmd_vloadword, "ax", %progbits
 
 	thumb_func_start ScrCmd_vbufferstring
 ScrCmd_vbufferstring:

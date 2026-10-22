@@ -122,11 +122,22 @@ add_agbcc_module(B6444_EASY_CHAT_SETSELECTEDWORD easy_chat_b6444_setselectedword
 add_agbcc_module(B6444_EASY_CHAT_GETUNLOCKEDEASYCHATGROUPID easy_chat_b6444_getunlockedeasychatgroupid NO_APPEND
     SOURCE easy_chat DEFINES B6444_EASY_CHAT_GETUNLOCKEDEASYCHATGROUPID
     SYMBOL_SIZES "GetUnlockedEasyChatGroupId=40")
+add_agbcc_module(B6451_EASY_CHAT_QUIZLADYSHOWQUIZQUESTION easy_chat_b6451_quizladyshowquizquestion NO_APPEND
+    SOURCE easy_chat DEFINES B6451_EASY_CHAT_QUIZLADYSHOWQUIZQUESTION
+    SYMBOL_SIZES "QuizLadyShowQuizQuestion=16")
+add_agbcc_module(B6451_EASY_CHAT_FREEEASYCHATSCREENCONTROL easy_chat_b6451_freeeasychatscreencontrol NO_APPEND
+    SOURCE easy_chat DEFINES B6451_EASY_CHAT_FREEEASYCHATSCREENCONTROL
+    SYMBOL_SIZES "FreeEasyChatScreenControl=28")
+add_agbcc_module(B6451_EASY_CHAT_FREEEASYCHATSCREENWORDDATA easy_chat_b6451_freeeasychatscreenworddata NO_APPEND
+    SOURCE easy_chat DEFINES B6451_EASY_CHAT_FREEEASYCHATSCREENWORDDATA
+    SYMBOL_SIZES "FreeEasyChatScreenWordData=28")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6451_quizladyshowquizquestion.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6451_after_quizladyshowquizquestion)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6437_getquizladyscreenbyfuncid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6437_after_getquizladyscreenbyfuncid)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6426_isfuncidforquizladyscreen.o\"(.text)\n"
@@ -185,6 +196,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_didplayerinputquestionnairephrase2)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6435_initeasychatscreencontrol.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6435_after_initeasychatscreencontrol)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreencontrol.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6451_after_freeeasychatscreencontrol)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6428_starteasychatfunction.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6428_after_starteasychatfunction)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o\"(.text)\n"
@@ -209,6 +222,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6389_after_hidestartselectbuttons)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_easychatisnationalpokedexenabled)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6451_after_freeeasychatscreenworddata)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6444_getunlockedeasychatgroupid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6444_after_getunlockedeasychatgroupid)\n"
     "  }\n"
@@ -260,6 +275,9 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o"
         "${C_BUILD_DIR}/easy_chat_b6444_setselectedword.o"
         "${C_BUILD_DIR}/easy_chat_b6444_getunlockedeasychatgroupid.o"
+        "${C_BUILD_DIR}/easy_chat_b6451_quizladyshowquizquestion.o"
+        "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreencontrol.o"
+        "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -304,4 +322,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o"
         "${C_BUILD_DIR}/easy_chat_b6444_setselectedword.o"
         "${C_BUILD_DIR}/easy_chat_b6444_getunlockedeasychatgroupid.o"
+        "${C_BUILD_DIR}/easy_chat_b6451_quizladyshowquizquestion.o"
+        "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreencontrol.o"
+        "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o"
     VERBATIM)

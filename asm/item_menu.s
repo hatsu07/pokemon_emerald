@@ -53,46 +53,13 @@ _081AA94C:
 _081AA950: .4byte CB2_SetUpReshowBattleScreenAfterMenu
 	thumb_func_end CB2_BagMenuFromBattle
 
-	thumb_func_start CB2_ChooseBerry
-CB2_ChooseBerry:
-	push {lr}
-	ldr r2, _081AA964
-	movs r0, #4
-	movs r1, #3
-	bl GoToBagMenu
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AA964: .4byte CB2_ReturnToFieldContinueScript
-	thumb_func_end CB2_ChooseBerry
+	.section .text.b6451_after_cb2_chooseberry, "ax", %progbits
 
 	.section .text.b6435_after_chooseberryformachine, "ax", %progbits
 
-	thumb_func_start CB2_GoToSellMenu
-CB2_GoToSellMenu:
-	push {lr}
-	ldr r2, _081AA988
-	movs r0, #3
-	movs r1, #5
-	bl GoToBagMenu
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AA988: .4byte CB2_ExitSellMenu
-	thumb_func_end CB2_GoToSellMenu
+	.section .text.b6451_after_cb2_gotosellmenu, "ax", %progbits
 
-	thumb_func_start CB2_GoToItemDepositMenu
-CB2_GoToItemDepositMenu:
-	push {lr}
-	ldr r2, _081AA99C
-	movs r0, #6
-	movs r1, #5
-	bl GoToBagMenu
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AA99C: .4byte CB2_PlayerPCExitBagMenu
-	thumb_func_end CB2_GoToItemDepositMenu
+	.section .text.b6451_after_cb2_gotoitemdepositmenu, "ax", %progbits
 
 	.section .text.b6417_after_apprenticeopenbagmenu, "ax", %progbits
 

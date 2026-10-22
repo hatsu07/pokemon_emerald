@@ -1,3 +1,34 @@
+#if defined(B6451_BATTLE_MAIN_SPRITECB_WILDMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void SpriteCb_MoveWildMonToRight(void);extern void StartSpriteAnimIfDifferent(void *,u8);extern void BeginNormalPaletteFade(u32,u32,u32,u32,u32);
+void SpriteCb_WildMon(u8 *s){*(BFn *)(s+28)=SpriteCb_MoveWildMonToRight;StartSpriteAnimIfDifferent(s,0);BeginNormalPaletteFade(0x20000,0,10,10,0x2108);}
+#elif defined(B6451_BATTLE_MAIN_BATTLEINTROPRINTWILDMONATTACKED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 gBattleControllerExecFlags;extern BFn sRuntimeWork2;extern void BattleIntroPrintPlayerSendsOut(void);extern void PrepareStringBattle(u8,u8);
+void BattleIntroPrintWildMonAttacked(void){if(gBattleControllerExecFlags==0){sRuntimeWork2=BattleIntroPrintPlayerSendsOut;PrepareStringBattle(0,0);}}
+#elif defined(B6451_BATTLE_MAIN_RUNBATTLESCRIPTCOMMANDS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 gBattleControllerExecFlags;extern u8 *gBattlescriptCurrInstr;extern BFn gBattleScriptingCommandsTable[];
+void RunBattleScriptCommands(void){if(gBattleControllerExecFlags==0){BFn fn=gBattleScriptingCommandsTable[*gBattlescriptCurrInstr];fn();}}
+#else
 #if defined(B6446_BATTLE_MAIN_OAC_POKE_ALLY_)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -247,3 +278,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* Batch6437 proven ROM-exact pure-C slices */
 
 #endif /* Batch6446 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

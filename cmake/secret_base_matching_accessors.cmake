@@ -39,6 +39,15 @@ add_agbcc_module(B6442_SECRET_BASE_SHOWSECRETBASEREGISTRYMENU secret_base_b6442_
 add_agbcc_module(B6446_SECRET_BASE_CLEARJAPANESESECRETBASES secret_base_b6446_clearjapanesesecretbases NO_APPEND
     SOURCE secret_base DEFINES B6446_SECRET_BASE_CLEARJAPANESESECRETBASES
     SYMBOL_SIZES "ClearJapaneseSecretBases=32")
+add_agbcc_module(B6451_SECRET_BASE_TRYSETCURSECRETBASE secret_base_b6451_trysetcursecretbase NO_APPEND
+    SOURCE secret_base DEFINES B6451_SECRET_BASE_TRYSETCURSECRETBASE
+    SYMBOL_SIZES "TrySetCurSecretBase=36")
+add_agbcc_module(B6451_SECRET_BASE_MOVEOUTOFSECRETBASE secret_base_b6451_moveoutofsecretbase NO_APPEND
+    SOURCE secret_base DEFINES B6451_SECRET_BASE_MOVEOUTOFSECRETBASE
+    SYMBOL_SIZES "MoveOutOfSecretBase=16")
+add_agbcc_module(B6451_SECRET_BASE_TRYSAVEREGISTEREDDUPLICATE secret_base_b6451_trysaveregisteredduplicate NO_APPEND
+    SOURCE secret_base DEFINES B6451_SECRET_BASE_TRYSAVEREGISTEREDDUPLICATE
+    SYMBOL_SIZES "TrySaveRegisteredDuplicate=36")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -56,10 +65,14 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6426_after_enternewlycreatedsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6403_after_curmapissecretbase)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6451_trysetcursecretbase.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_trysetcursecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6435_warpoutofsecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6435_after_warpoutofsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6439_registrymenu_oncursormove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6439_after_registrymenu_oncursormove)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6451_moveoutofsecretbase.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_moveoutofsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6442_showsecretbasedecorationmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6442_after_showsecretbasedecorationmenu)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6442_showsecretbaseregistrymenu.o\"(.text)\n"
@@ -70,6 +83,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6426_after_deleteregistry_yes_showdeletedmessage)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6421_prepsecretbasebattleflags.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6421_after_prepsecretbasebattleflags)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_trysaveregisteredduplicate)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6446_clearjapanesesecretbases.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6446_after_clearjapanesesecretbases)\n"
     "  }\n"
@@ -93,6 +108,9 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6442_showsecretbasedecorationmenu.o"
         "${C_BUILD_DIR}/secret_base_b6442_showsecretbaseregistrymenu.o"
         "${C_BUILD_DIR}/secret_base_b6446_clearjapanesesecretbases.o"
+        "${C_BUILD_DIR}/secret_base_b6451_trysetcursecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6451_moveoutofsecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -109,4 +127,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6442_showsecretbasedecorationmenu.o"
         "${C_BUILD_DIR}/secret_base_b6442_showsecretbaseregistrymenu.o"
         "${C_BUILD_DIR}/secret_base_b6446_clearjapanesesecretbases.o"
+        "${C_BUILD_DIR}/secret_base_b6451_trysetcursecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6451_moveoutofsecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o"
     VERBATIM)

@@ -133,6 +133,9 @@ add_agbcc_module(B6442_LINK_RFU_CREATETASK_CHILDSEARCHFORPARENT link_rfu_b6442_c
 add_agbcc_module(B6442_LINK_RFU_RFU_SENDBLOCKREQUEST link_rfu_b6442_rfu_sendblockrequest NO_APPEND
     SOURCE link_rfu DEFINES B6442_LINK_RFU_RFU_SENDBLOCKREQUEST
     SYMBOL_SIZES "Rfu_SendBlockRequest=28")
+add_agbcc_module(B6451_LINK_RFU_COPYTRAINERRECORD link_rfu_b6451_copytrainerrecord NO_APPEND
+    SOURCE link_rfu DEFINES B6451_LINK_RFU_COPYTRAINERRECORD
+    SYMBOL_SIZES "CopyTrainerRecord=16")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -150,6 +153,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6361_after_rfu_lman_setlmancallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6430_setwirelessstatusindicatoranim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6430_after_setwirelessstatusindicatoranim)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6451_copytrainerrecord.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6451_after_copytrainerrecord)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6435_nameisnotempty.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_nameisnotempty)\n"
     "    \"${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o\"(.text)\n"
@@ -280,6 +285,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6442_cantryreconnectparent.o"
         "${C_BUILD_DIR}/link_rfu_b6442_createtask_childsearchforparent.o"
         "${C_BUILD_DIR}/link_rfu_b6442_rfu_sendblockrequest.o"
+        "${C_BUILD_DIR}/link_rfu_b6451_copytrainerrecord.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -327,4 +333,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6442_cantryreconnectparent.o"
         "${C_BUILD_DIR}/link_rfu_b6442_createtask_childsearchforparent.o"
         "${C_BUILD_DIR}/link_rfu_b6442_rfu_sendblockrequest.o"
+        "${C_BUILD_DIR}/link_rfu_b6451_copytrainerrecord.o"
     VERBATIM)

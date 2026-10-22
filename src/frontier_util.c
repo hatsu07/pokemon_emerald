@@ -1,3 +1,34 @@
+#if defined(B6451_FRONTIER_UTIL_FACTORYGETRENTSCOUNT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock2Ptr;
+u16 FactoryGetRentsCount(u8 a,u8 b){u8 *p=gSaveBlock2Ptr;u32 off=((u32)b<<1)+((u32)a<<2);p+=0xdc8;p+=off;{u16 n=*(u16 *)p;if(n>9999)n=9999;return n;}}
+#elif defined(B6451_FRONTIER_UTIL_FACTORYGETWINSTREAK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock2Ptr;
+u16 FactoryGetWinStreak(u8 a,u8 b){u8 *p=gSaveBlock2Ptr;u32 off=((u32)b<<1)+((u32)a<<2);p+=0xde2;p+=off;{u16 n=*(u16 *)p;if(n>9999)n=9999;return n;}}
+#elif defined(B6451_FRONTIER_UTIL_PALACEGETWINSTREAK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock2Ptr;
+u16 PalaceGetWinStreak(u8 a,u8 b){u8 *p=gSaveBlock2Ptr;u32 off=((u32)b<<1)+((u32)a<<2);p+=0xdf2;p+=off;{u16 n=*(u16 *)p;if(n>9999)n=9999;return n;}}
+#else
 #if defined(B6444_FRONTIER_UTIL_DOMEGETWINSTREAK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -180,3 +211,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6444 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

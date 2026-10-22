@@ -93,6 +93,12 @@ add_agbcc_module(B6442_LINK_SENDBERRYBLENDERNOSPACEFORPOKEBLOCKS link_b6442_send
 add_agbcc_module(B6442_LINK_RESETSERIAL link_b6442_resetserial NO_APPEND
     SOURCE link DEFINES B6442_LINK_RESETSERIAL
     SYMBOL_SIZES "ResetSerial=16")
+add_agbcc_module(B6451_LINK_CLEARSAVEDLINKPLAYERS link_b6451_clearsavedlinkplayers NO_APPEND
+    SOURCE link DEFINES B6451_LINK_CLEARSAVEDLINKPLAYERS
+    SYMBOL_SIZES "ClearSavedLinkPlayers=36")
+add_agbcc_module(B6451_LINK_TIMER3INTR link_b6451_timer3intr NO_APPEND
+    SOURCE link DEFINES B6451_LINK_TIMER3INTR
+    SYMBOL_SIZES "Timer3Intr=16")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -138,6 +144,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getsavedplayercount)\n"
     "    \"${C_BUILD_DIR}/link_getsavedmultiplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getsavedmultiplayerid)\n"
+    "    \"${C_BUILD_DIR}/link_b6451_clearsavedlinkplayers.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6451_after_clearsavedlinkplayers)\n"
     "    \"${C_BUILD_DIR}/link_b6371_resetlinkplayercount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6371_after_resetlinkplayercount)\n"
     "    \"${C_BUILD_DIR}/link_getlinkplayercount_2.o\"(.text)\n"
@@ -170,6 +178,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_resetserial)\n"
     "    \"${C_BUILD_DIR}/link_b6421_checkmasterorslave.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6421_after_checkmasterorslave)\n"
+    "    \"${C_BUILD_DIR}/link_b6451_timer3intr.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6451_after_timer3intr)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -213,6 +223,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6442_linkcb_berryblendersendheldkeys.o"
         "${C_BUILD_DIR}/link_b6442_sendberryblendernospaceforpokeblocks.o"
         "${C_BUILD_DIR}/link_b6442_resetserial.o"
+        "${C_BUILD_DIR}/link_b6451_clearsavedlinkplayers.o"
+        "${C_BUILD_DIR}/link_b6451_timer3intr.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -251,4 +263,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6442_linkcb_berryblendersendheldkeys.o"
         "${C_BUILD_DIR}/link_b6442_sendberryblendernospaceforpokeblocks.o"
         "${C_BUILD_DIR}/link_b6442_resetserial.o"
+        "${C_BUILD_DIR}/link_b6451_clearsavedlinkplayers.o"
+        "${C_BUILD_DIR}/link_b6451_timer3intr.o"
     VERBATIM)

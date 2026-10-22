@@ -2134,35 +2134,7 @@ _0801EC90: .4byte sWork
 
 	.section .text.b6403_after_getendofmessageptr, "ax", %progbits
 
-	thumb_func_start GetLastCharOfMessagePtr
-GetLastCharOfMessagePtr:
-	push {lr}
-	ldr r0, _0801ECE4
-	ldr r0, [r0]
-	adds r2, r0, #0
-	adds r2, #0x1a
-	adds r1, r2, #0
-	ldrb r0, [r0, #0x1a]
-	cmp r0, #0xff
-	beq _0801ECDC
-_0801ECCA:
-	adds r2, r1, #0
-	ldrb r0, [r2]
-	cmp r0, #0xf9
-	bne _0801ECD4
-	adds r1, r2, #1
-_0801ECD4:
-	adds r1, #1
-	ldrb r0, [r1]
-	cmp r0, #0xff
-	bne _0801ECCA
-_0801ECDC:
-	adds r0, r2, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0801ECE4: .4byte sWork
-	thumb_func_end GetLastCharOfMessagePtr
+	.section .text.b6451_after_getlastcharofmessageptr, "ax", %progbits
 
 	thumb_func_start GetNumOverflowCharsInMessage
 GetNumOverflowCharsInMessage:

@@ -3926,27 +3926,5 @@ _081C67B4: .4byte gSprites
 
 	.section .text.b6406_after_setswaplineinvisibility, "ax", %progbits
 
-	thumb_func_start UpdateSwapLinePos
-UpdateSwapLinePos:
-	push {lr}
-	adds r3, r0, #0
-	lsls r3, r3, #0x18
-	ldr r0, _081C6830
-	ldr r0, [r0]
-	ldr r1, _081C6834
-	adds r0, r0, r1
-	lsrs r3, r3, #4
-	movs r1, #0x80
-	lsls r1, r1, #0xd
-	adds r3, r3, r1
-	lsrs r3, r3, #0x10
-	movs r1, #0x88
-	movs r2, #0x78
-	bl UpdateSwapLineSpritesPos
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C6830: .4byte gPyramidBagMenu
-_081C6834: .4byte 0x807
-	thumb_func_end UpdateSwapLinePos
+	.section .text.b6451_after_updateswaplinepos, "ax", %progbits
 

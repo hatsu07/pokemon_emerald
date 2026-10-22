@@ -5636,45 +5636,9 @@ _08079A30: .4byte sTradeMenu
 _08079A34: .4byte OBJ_VRAM0
 	thumb_func_end RedrawPartyWindow
 
-	thumb_func_start Task_DrawSelectionSummary
-Task_DrawSelectionSummary:
-	push {lr}
-	sub sp, #8
-	movs r0, #0x1e
-	str r0, [sp]
-	movs r0, #0x14
-	str r0, [sp, #4]
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	movs r3, #0
-	bl FillBgTilemapBufferRect_Palette0
-	movs r0, #0
-	bl CopyBgTilemapBufferToVram
-	add sp, #8
-	pop {r0}
-	bx r0
-	thumb_func_end Task_DrawSelectionSummary
+	.section .text.b6451_after_task_drawselectionsummary, "ax", %progbits
 
-	thumb_func_start Task_DrawSelectionTrade
-Task_DrawSelectionTrade:
-	push {lr}
-	sub sp, #8
-	movs r0, #0x1e
-	str r0, [sp]
-	movs r0, #0x14
-	str r0, [sp, #4]
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	movs r3, #0
-	bl FillBgTilemapBufferRect_Palette0
-	movs r0, #0
-	bl CopyBgTilemapBufferToVram
-	add sp, #8
-	pop {r0}
-	bx r0
-	thumb_func_end Task_DrawSelectionTrade
+	.section .text.b6451_after_task_drawselectiontrade, "ax", %progbits
 
 	thumb_func_start QueueAction
 QueueAction:
@@ -7754,17 +7718,7 @@ _0807AB94: .4byte gWirelessCommType
 _0807AB98: .4byte CB2_UpdateLinkTrade
 	thumb_func_end CB2_LinkTrade
 
-	thumb_func_start InitTradeSequenceBgGpuRegs
-InitTradeSequenceBgGpuRegs:
-	push {lr}
-	movs r0, #5
-	bl SetTradeSequenceBgGpuRegs
-	movs r0, #0
-	bl SetTradeSequenceBgGpuRegs
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end InitTradeSequenceBgGpuRegs
+	.section .text.b6451_after_inittradesequencebggpuregs, "ax", %progbits
 
 	thumb_func_start LinkTradeDrawWindow
 LinkTradeDrawWindow:

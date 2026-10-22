@@ -34,6 +34,9 @@ add_agbcc_module(B6442_BATTLE_PYRAMID_BAG_CB2_RETURNTOPYRAMIDBAGMENU battle_pyra
 add_agbcc_module(B6442_BATTLE_PYRAMID_BAG_FREEITEMICONSPRITEBYALTID battle_pyramid_bag_b6442_freeitemiconspritebyaltid NO_APPEND
     SOURCE battle_pyramid_bag DEFINES B6442_BATTLE_PYRAMID_BAG_FREEITEMICONSPRITEBYALTID
     SYMBOL_SIZES "FreeItemIconSpriteByAltId=20")
+add_agbcc_module(B6451_BATTLE_PYRAMID_BAG_UPDATESWAPLINEPOS battle_pyramid_bag_b6451_updateswaplinepos NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6451_BATTLE_PYRAMID_BAG_UPDATESWAPLINEPOS
+    SYMBOL_SIZES "UpdateSwapLinePos=44")
 set(B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pyramid_bag_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -63,6 +66,8 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6426_after_createswapline)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6406_setswaplineinvisibility.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6406_after_setswaplineinvisibility)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6451_updateswaplinepos.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6451_after_updateswaplinepos)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -82,6 +87,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6442_openbattlepyramidbaginbattle.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6442_cb2_returntopyramidbagmenu.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6442_freeitemiconspritebyaltid.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6451_updateswaplinepos.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pyramid_bag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
         "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
@@ -96,4 +102,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6442_openbattlepyramidbaginbattle.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6442_cb2_returntopyramidbagmenu.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6442_freeitemiconspritebyaltid.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6451_updateswaplinepos.o"
     VERBATIM)

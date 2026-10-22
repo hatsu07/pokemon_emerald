@@ -1,3 +1,34 @@
+#if defined(B6451_ITEM_MENU_CB2_CHOOSEBERRY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void CB2_ReturnToFieldContinueScript(void);extern void GoToBagMenu(u8,u8,BFn);
+void CB2_ChooseBerry(void){GoToBagMenu(4,3,CB2_ReturnToFieldContinueScript);}
+#elif defined(B6451_ITEM_MENU_CB2_GOTOSELLMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void CB2_ExitSellMenu(void);extern void GoToBagMenu(u8,u8,BFn);
+void CB2_GoToSellMenu(void){GoToBagMenu(3,5,CB2_ExitSellMenu);}
+#elif defined(B6451_ITEM_MENU_CB2_GOTOITEMDEPOSITMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void CB2_PlayerPCExitBagMenu(void);extern void GoToBagMenu(u8,u8,BFn);
+void CB2_GoToItemDepositMenu(void){GoToBagMenu(6,5,CB2_PlayerPCExitBagMenu);}
+#else
 #if defined(B6442_ITEM_MENU_BAGMENU_PRINTCURSOR_)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -196,3 +227,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

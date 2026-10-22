@@ -1,3 +1,24 @@
+#if defined(B6451_DODRIO_BERRY_PICKING_LOADUSERWINDOWFRAMEGFX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void LoadUserWindowBorderGfx_(u8,u8,u16);
+void LoadUserWindowFrameGfx(void){LoadUserWindowBorderGfx_(0,10,0xb0);}
+#elif defined(B6451_DODRIO_BERRY_PICKING_TASK_TRYRUNGFXFUNC)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sGfx;extern BFn GetGfxFunc(void);
+void Task_TryRunGfxFunc(void){u8 *p=sGfx;if(*(u32 *)(p+0x3000)==0){BFn f=GetGfxFunc();f();}}
+#else
 #if defined(B6442_DODRIO_BERRY_PICKING_INITMONINFO)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -229,3 +250,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6437 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

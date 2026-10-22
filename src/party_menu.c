@@ -1,3 +1,14 @@
+#if defined(B6451_PARTY_MENU_ISPARTYMENUTEXTPRINTERACTIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 FuncIsActiveTask(BFn);extern void Task_PrintAndWaitForText(u8);
+u8 IsPartyMenuTextPrinterActive(void){return FuncIsActiveTask((BFn)Task_PrintAndWaitForText);}
+#else
 #if defined(B6442_PARTY_MENU_CURSORCB_STORE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -320,3 +331,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6439 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

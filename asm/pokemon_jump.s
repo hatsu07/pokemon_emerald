@@ -2675,23 +2675,7 @@ _0802BB4C: .4byte 0x000082A8
 _0802BB50: .4byte gLinkPlayers_Player0Name
 	thumb_func_end Task_CommunicatePokemonJumpMonInfo
 
-	thumb_func_start SetTaskWithPokeJumpStruct
-SetTaskWithPokeJumpStruct:
-	push {lr}
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0802BB70
-	ldr r2, [r1]
-	movs r1, #0xe
-	bl SetWordTaskArg
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802BB70: .4byte sPokemonJump
-	thumb_func_end SetTaskWithPokeJumpStruct
+	.section .text.b6451_after_settaskwithpokejumpstruct, "ax", %progbits
 
 	thumb_func_start InitVineState
 InitVineState:
@@ -6222,16 +6206,7 @@ _0802D774:
 	.align 2, 0
 	thumb_func_end RemoveMessageWindow
 
-	thumb_func_start HandlePlayAgainInput
-HandlePlayAgainInput:
-	push {lr}
-	bl Menu_ProcessInputNoWrapClearOnChoose
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end HandlePlayAgainInput
+	.section .text.b6451_after_handleplayagaininput, "ax", %progbits
 
 	thumb_func_start AddMessageWindow
 AddMessageWindow:
@@ -6995,22 +6970,7 @@ _0802DD82:
 	bx r1
 	thumb_func_end UpdateBonus
 
-	thumb_func_start Task_UpdateBonus
-Task_UpdateBonus:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl UpdateBonus
-	cmp r0, #0
-	bne _0802DD9C
-	adds r0, r4, #0
-	bl DestroyTask
-_0802DD9C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Task_UpdateBonus
+	.section .text.b6451_after_task_updatebonus, "ax", %progbits
 
 	.section .text.b6403_after_sendpacket_moninfo, "ax", %progbits
 
@@ -7359,23 +7319,7 @@ _0802E098: .4byte 0x18696
 _0802E09C: .4byte 0x0000270F
 	thumb_func_end TryUpdateRecords
 
-	thumb_func_start IncrementGamesWithMaxPlayers
-IncrementGamesWithMaxPlayers:
-	push {lr}
-	bl GetPokeJumpRecords
-	adds r2, r0, #0
-	ldrh r1, [r2, #6]
-	ldr r0, _0802E0B8
-	cmp r1, r0
-	bhi _0802E0B4
-	adds r0, r1, #1
-	strh r0, [r2, #6]
-_0802E0B4:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802E0B8: .4byte 0x0000270E
-	thumb_func_end IncrementGamesWithMaxPlayers
+	.section .text.b6451_after_incrementgameswithmaxplayers, "ax", %progbits
 
 	thumb_func_start ShowPokemonJumpRecords
 ShowPokemonJumpRecords:

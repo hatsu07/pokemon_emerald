@@ -57,6 +57,12 @@ add_agbcc_module(B6442_DODRIO_BERRY_PICKING_CREATETASK_ dodrio_berry_picking_b64
 add_agbcc_module(B6442_DODRIO_BERRY_PICKING_SHOWDODRIOBERRYPICKINGRECORDS dodrio_berry_picking_b6442_showdodrioberrypickingrecords NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6442_DODRIO_BERRY_PICKING_SHOWDODRIOBERRYPICKINGRECORDS
     SYMBOL_SIZES "ShowDodrioBerryPickingRecords=32")
+add_agbcc_module(B6451_DODRIO_BERRY_PICKING_LOADUSERWINDOWFRAMEGFX dodrio_berry_picking_b6451_loaduserwindowframegfx NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6451_DODRIO_BERRY_PICKING_LOADUSERWINDOWFRAMEGFX
+    SYMBOL_SIZES "LoadUserWindowFrameGfx=16")
+add_agbcc_module(B6451_DODRIO_BERRY_PICKING_TASK_TRYRUNGFXFUNC dodrio_berry_picking_b6451_task_tryrungfxfunc NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6451_DODRIO_BERRY_PICKING_TASK_TRYRUNGFXFUNC
+    SYMBOL_SIZES "Task_TryRunGfxFunc=36")
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -94,8 +100,12 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6075_dodrio_after_1)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6417_setberryanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6417_after_setberryanim)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6451_loaduserwindowframegfx.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6451_after_loaduserwindowframegfx)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_freeallwindowbuffers_)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6451_task_tryrungfxfunc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6451_after_task_tryrungfxfunc)\n"
     "    \"${C_BUILD_DIR}/dodrio_noop_2_b6075.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6075_dodrio_after_2)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getgfxfunc.o\"(.text)\n"
@@ -132,6 +142,8 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6442_initmoninfo.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6442_createtask_.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6442_showdodrioberrypickingrecords.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6451_loaduserwindowframegfx.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6451_task_tryrungfxfunc.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -155,4 +167,6 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6442_initmoninfo.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6442_createtask_.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6442_showdodrioberrypickingrecords.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6451_loaduserwindowframegfx.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6451_task_tryrungfxfunc.o"
     VERBATIM)

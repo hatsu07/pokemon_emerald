@@ -5527,29 +5527,7 @@ _08039412:
 _0803941C: .4byte gBattleCommunication
 	thumb_func_end AskRecordBattle
 
-	thumb_func_start SpriteCb_WildMon
-SpriteCb_WildMon:
-	push {lr}
-	sub sp, #4
-	ldr r1, _08039448
-	str r1, [r0, #0x1c]
-	movs r1, #0
-	bl StartSpriteAnimIfDifferent
-	movs r0, #0x80
-	lsls r0, r0, #0xa
-	ldr r1, _0803944C
-	str r1, [sp]
-	movs r1, #0
-	movs r2, #0xa
-	movs r3, #0xa
-	bl BeginNormalPaletteFade
-	add sp, #4
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08039448: .4byte SpriteCb_MoveWildMonToRight
-_0803944C: .4byte 0x2108
-	thumb_func_end SpriteCb_WildMon
+	.section .text.b6451_after_spritecb_wildmon, "ax", %progbits
 
 	.section .text.b6417_after_spritecb_movewildmontoright, "ax", %progbits
 
@@ -8569,27 +8547,7 @@ _0803AD94: .4byte sRuntimeWork2
 _0803AD98: .4byte BattleIntroPrintOpponentSendsOut
 	thumb_func_end BattleIntroPrintTrainerWantsToBattle
 
-	thumb_func_start BattleIntroPrintWildMonAttacked
-BattleIntroPrintWildMonAttacked:
-	push {lr}
-	ldr r0, _0803ADB8
-	ldr r0, [r0]
-	cmp r0, #0
-	bne _0803ADB4
-	ldr r1, _0803ADBC
-	ldr r0, _0803ADC0
-	str r0, [r1]
-	movs r0, #0
-	movs r1, #0
-	bl PrepareStringBattle
-_0803ADB4:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0803ADB8: .4byte gBattleControllerExecFlags
-_0803ADBC: .4byte sRuntimeWork2
-_0803ADC0: .4byte BattleIntroPrintPlayerSendsOut
-	thumb_func_end BattleIntroPrintWildMonAttacked
+	.section .text.b6451_after_battleintroprintwildmonattacked, "ax", %progbits
 
 	thumb_func_start BattleIntroPrintOpponentSendsOut
 BattleIntroPrintOpponentSendsOut:
@@ -14242,29 +14200,7 @@ _0803DCC4: .4byte gBattleScriptingCommandsTable
 _0803DCC8: .4byte gBattlescriptCurrInstr
 	thumb_func_end RunBattleScriptCommands_PopCallbacksStack
 
-	thumb_func_start RunBattleScriptCommands
-RunBattleScriptCommands:
-	push {lr}
-	ldr r0, _0803DCEC
-	ldr r0, [r0]
-	cmp r0, #0
-	bne _0803DCE8
-	ldr r1, _0803DCF0
-	ldr r0, _0803DCF4
-	ldr r0, [r0]
-	ldrb r0, [r0]
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	bl _call_via_r0
-_0803DCE8:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0803DCEC: .4byte gBattleControllerExecFlags
-_0803DCF0: .4byte gBattleScriptingCommandsTable
-_0803DCF4: .4byte gBattlescriptCurrInstr
-	thumb_func_end RunBattleScriptCommands
+	.section .text.b6451_after_runbattlescriptcommands, "ax", %progbits
 
 	thumb_func_start HandleAction_UseMove
 HandleAction_UseMove:

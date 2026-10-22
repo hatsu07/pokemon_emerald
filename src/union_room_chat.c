@@ -1,3 +1,14 @@
+#if defined(B6451_UNION_ROOM_CHAT_GETLASTCHAROFMESSAGEPTR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sWork;
+u8 *GetLastCharOfMessagePtr(void){u8 *base=sWork;u8 *last=base+26;u8 *cur=last;if(base[26]!=255){do{last=cur;if(*cur==0xf9)cur++;cur++;}while(*cur!=255);}return last;}
+#else
 #if defined(B6444_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYARROW)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -283,3 +294,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6444 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

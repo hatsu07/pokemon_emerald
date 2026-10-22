@@ -55,6 +55,15 @@ add_agbcc_module(B6442_ITEM_MENU_BAG_MENU_MAIL_RELATED item_menu_b6442_bag_menu_
 add_agbcc_module(B6442_ITEM_MENU_BAG_MENU_REMOVE_MONEY_WINDOW item_menu_b6442_bag_menu_remove_money_window NO_APPEND
     SOURCE item_menu DEFINES B6442_ITEM_MENU_BAG_MENU_REMOVE_MONEY_WINDOW
     SYMBOL_SIZES "bag_menu_remove_money_window=16")
+add_agbcc_module(B6451_ITEM_MENU_CB2_CHOOSEBERRY item_menu_b6451_cb2_chooseberry NO_APPEND
+    SOURCE item_menu DEFINES B6451_ITEM_MENU_CB2_CHOOSEBERRY
+    SYMBOL_SIZES "CB2_ChooseBerry=20")
+add_agbcc_module(B6451_ITEM_MENU_CB2_GOTOSELLMENU item_menu_b6451_cb2_gotosellmenu NO_APPEND
+    SOURCE item_menu DEFINES B6451_ITEM_MENU_CB2_GOTOSELLMENU
+    SYMBOL_SIZES "CB2_GoToSellMenu=20")
+add_agbcc_module(B6451_ITEM_MENU_CB2_GOTOITEMDEPOSITMENU item_menu_b6451_cb2_gotoitemdepositmenu NO_APPEND
+    SOURCE item_menu DEFINES B6451_ITEM_MENU_CB2_GOTOITEMDEPOSITMENU
+    SYMBOL_SIZES "CB2_GoToItemDepositMenu=20")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -62,8 +71,14 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6435_cb2_bagmenufromstartmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_cb2_bagmenufromstartmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6451_cb2_chooseberry.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6451_after_cb2_chooseberry)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6435_chooseberryformachine.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_chooseberryformachine)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6451_cb2_gotosellmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6451_after_cb2_gotosellmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6451_cb2_gotoitemdepositmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6451_after_cb2_gotoitemdepositmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6417_apprenticeopenbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6417_after_apprenticeopenbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_favorladyopenbagmenu.o\"(.text)\n"
@@ -121,6 +136,9 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6442_bagmenu_printcursor_.o"
         "${C_BUILD_DIR}/item_menu_b6442_bag_menu_mail_related.o"
         "${C_BUILD_DIR}/item_menu_b6442_bag_menu_remove_money_window.o"
+        "${C_BUILD_DIR}/item_menu_b6451_cb2_chooseberry.o"
+        "${C_BUILD_DIR}/item_menu_b6451_cb2_gotosellmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6451_cb2_gotoitemdepositmenu.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -141,4 +159,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6442_bagmenu_printcursor_.o"
         "${C_BUILD_DIR}/item_menu_b6442_bag_menu_mail_related.o"
         "${C_BUILD_DIR}/item_menu_b6442_bag_menu_remove_money_window.o"
+        "${C_BUILD_DIR}/item_menu_b6451_cb2_chooseberry.o"
+        "${C_BUILD_DIR}/item_menu_b6451_cb2_gotosellmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6451_cb2_gotoitemdepositmenu.o"
     VERBATIM)

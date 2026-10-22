@@ -65,6 +65,15 @@ add_agbcc_module(B6442_TRADE__SETLINKDATA trade_b6442__setlinkdata NO_APPEND
 add_agbcc_module(B6444_TRADE_TRADEGETMULTIPLAYERID trade_b6444_tradegetmultiplayerid NO_APPEND
     SOURCE trade DEFINES B6444_TRADE_TRADEGETMULTIPLAYERID
     SYMBOL_SIZES "TradeGetMultiplayerId=32")
+add_agbcc_module(B6451_TRADE_TASK_DRAWSELECTIONSUMMARY trade_b6451_task_drawselectionsummary NO_APPEND
+    SOURCE trade DEFINES B6451_TRADE_TASK_DRAWSELECTIONSUMMARY
+    SYMBOL_SIZES "Task_DrawSelectionSummary=36")
+add_agbcc_module(B6451_TRADE_TASK_DRAWSELECTIONTRADE trade_b6451_task_drawselectiontrade NO_APPEND
+    SOURCE trade DEFINES B6451_TRADE_TASK_DRAWSELECTIONTRADE
+    SYMBOL_SIZES "Task_DrawSelectionTrade=36")
+add_agbcc_module(B6451_TRADE_INITTRADESEQUENCEBGGPUREGS trade_b6451_inittradesequencebggpuregs NO_APPEND
+    SOURCE trade DEFINES B6451_TRADE_INITTRADESEQUENCEBGGPUREGS
+    SYMBOL_SIZES "InitTradeSequenceBgGpuRegs=20")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -88,6 +97,10 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6442_after__setlinkdata)\n"
     "    \"${C_BUILD_DIR}/trade_b6403_setlinkdata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6403_after_setlinkdata)\n"
+    "    \"${C_BUILD_DIR}/trade_b6451_task_drawselectionsummary.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6451_after_task_drawselectionsummary)\n"
+    "    \"${C_BUILD_DIR}/trade_b6451_task_drawselectiontrade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6451_after_task_drawselectiontrade)\n"
     "    \"${C_BUILD_DIR}/trade_b6428_getnumqueuedactions.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6428_after_getnumqueuedactions)\n"
     "    \"${C_BUILD_DIR}/trade_b6411_isdeoxysormewuntradable.o\"(.text)\n"
@@ -104,6 +117,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6430_after_clearlinktimeouttimer)\n"
     "    \"${C_BUILD_DIR}/trade_b6444_tradegetmultiplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6444_after_tradegetmultiplayerid)\n"
+    "    \"${C_BUILD_DIR}/trade_b6451_inittradesequencebggpuregs.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6451_after_inittradesequencebggpuregs)\n"
     "    \"${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
     "    \"${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o\"(.text)\n"
@@ -137,6 +152,9 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6442_requestlinkdata.o"
         "${C_BUILD_DIR}/trade_b6442__setlinkdata.o"
         "${C_BUILD_DIR}/trade_b6444_tradegetmultiplayerid.o"
+        "${C_BUILD_DIR}/trade_b6451_task_drawselectionsummary.o"
+        "${C_BUILD_DIR}/trade_b6451_task_drawselectiontrade.o"
+        "${C_BUILD_DIR}/trade_b6451_inittradesequencebggpuregs.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -159,4 +177,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6442_requestlinkdata.o"
         "${C_BUILD_DIR}/trade_b6442__setlinkdata.o"
         "${C_BUILD_DIR}/trade_b6444_tradegetmultiplayerid.o"
+        "${C_BUILD_DIR}/trade_b6451_task_drawselectionsummary.o"
+        "${C_BUILD_DIR}/trade_b6451_task_drawselectiontrade.o"
+        "${C_BUILD_DIR}/trade_b6451_inittradesequencebggpuregs.o"
     VERBATIM)

@@ -92,6 +92,18 @@ add_agbcc_module(B6448_POKEMON_JUMP_RESETPLAYERSJUMPSTATES pokemon_jump_b6448_re
 add_agbcc_module(B6448_POKEMON_JUMP_ISSTARTGRAPHICANIMRUNNING pokemon_jump_b6448_isstartgraphicanimrunning NO_APPEND
     SOURCE pokemon_jump DEFINES B6448_POKEMON_JUMP_ISSTARTGRAPHICANIMRUNNING
     SYMBOL_SIZES "IsStartGraphicAnimRunning=44")
+add_agbcc_module(B6451_POKEMON_JUMP_SETTASKWITHPOKEJUMPSTRUCT pokemon_jump_b6451_settaskwithpokejumpstruct NO_APPEND
+    SOURCE pokemon_jump DEFINES B6451_POKEMON_JUMP_SETTASKWITHPOKEJUMPSTRUCT
+    SYMBOL_SIZES "SetTaskWithPokeJumpStruct=32")
+add_agbcc_module(B6451_POKEMON_JUMP_HANDLEPLAYAGAININPUT pokemon_jump_b6451_handleplayagaininput NO_APPEND
+    SOURCE pokemon_jump DEFINES B6451_POKEMON_JUMP_HANDLEPLAYAGAININPUT
+    SYMBOL_SIZES "HandlePlayAgainInput=16")
+add_agbcc_module(B6451_POKEMON_JUMP_TASK_UPDATEBONUS pokemon_jump_b6451_task_updatebonus NO_APPEND
+    SOURCE pokemon_jump DEFINES B6451_POKEMON_JUMP_TASK_UPDATEBONUS
+    SYMBOL_SIZES "Task_UpdateBonus=28")
+add_agbcc_module(B6451_POKEMON_JUMP_INCREMENTGAMESWITHMAXPLAYERS pokemon_jump_b6451_incrementgameswithmaxplayers NO_APPEND
+    SOURCE pokemon_jump DEFINES B6451_POKEMON_JUMP_INCREMENTGAMESWITHMAXPLAYERS
+    SYMBOL_SIZES "IncrementGamesWithMaxPlayers=28")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -103,6 +115,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6411_after_getpokemonjumpspeciesidx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6437_setpokejumptask.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6437_after_setpokejumptask)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6451_settaskwithpokejumpstruct.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_settaskwithpokejumpstruct)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6389_pokejumprandom.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6389_after_pokejumprandom)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_isgameover.o\"(.text)\n"
@@ -143,10 +157,14 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_initpokejumpgfx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6406_after_setupresetvinegfx)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6451_handleplayagaininput.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_handleplayagaininput)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitshake.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_startmonhitshake)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitflash.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_startmonhitflash)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6451_task_updatebonus.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_task_updatebonus)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6403_after_sendpacket_moninfo)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6435_sendpacket_unused.o\"(.text)\n"
@@ -157,6 +175,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.pokemon_jump_after_getpokejumprecords)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6435_resetpokejumpresults.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6435_after_resetpokejumpresults)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6451_incrementgameswithmaxplayers.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_incrementgameswithmaxplayers)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6435_truncatetofirstwordonly.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6435_after_truncatetofirstwordonly)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6448_isstartgraphicanimrunning.o\"(.text)\n"
@@ -200,6 +220,10 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6446_getprizeitemid.o"
         "${C_BUILD_DIR}/pokemon_jump_b6448_resetplayersjumpstates.o"
         "${C_BUILD_DIR}/pokemon_jump_b6448_isstartgraphicanimrunning.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6451_settaskwithpokejumpstruct.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6451_handleplayagaininput.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6451_task_updatebonus.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6451_incrementgameswithmaxplayers.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -234,4 +258,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6446_getprizeitemid.o"
         "${C_BUILD_DIR}/pokemon_jump_b6448_resetplayersjumpstates.o"
         "${C_BUILD_DIR}/pokemon_jump_b6448_isstartgraphicanimrunning.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6451_settaskwithpokejumpstruct.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6451_handleplayagaininput.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6451_task_updatebonus.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6451_incrementgameswithmaxplayers.o"
     VERBATIM)

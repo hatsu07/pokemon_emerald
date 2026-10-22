@@ -1,3 +1,14 @@
+#if defined(B6451_BATTLE_PYRAMID_BAG_UPDATESWAPLINEPOS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gPyramidBagMenu;extern void UpdateSwapLineSpritesPos(void *,u8,u8,u16);
+void UpdateSwapLinePos(u8 index){u32 n=(u32)index<<24;u8 *p=gPyramidBagMenu;u16 xpos; p+=0x807;n>>=4;n+=0x100000;xpos=n>>16;UpdateSwapLineSpritesPos(p,0x88,0x78,xpos);}
+#else
 #if defined(B6442_BATTLE_PYRAMID_BAG_OPENBATTLEPYRAMIDBAGINBATTLE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -170,3 +181,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6437 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

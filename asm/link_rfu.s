@@ -4814,16 +4814,7 @@ _0800DE3C: .4byte 0xFFFFFC00
 _0800DE40: .4byte OAM + 0x3E8
 	thumb_func_end UpdateWirelessStatusIndicatorSprite
 
-	thumb_func_start CopyTrainerRecord
-CopyTrainerRecord:
-	push {lr}
-	stm r0!, {r1}
-	adds r1, r2, #0
-	bl StringCopy
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CopyTrainerRecord
+	.section .text.b6451_after_copytrainerrecord, "ax", %progbits
 
 	.section .text.b6435_after_nameisnotempty, "ax", %progbits
 

@@ -1,3 +1,44 @@
+#if defined(B6451_POKEMON_JUMP_SETTASKWITHPOKEJUMPSTRUCT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 CreateTask(BFn,u8);extern void SetWordTaskArg(u8,u8,void *);extern u8 *sPokemonJump;
+void SetTaskWithPokeJumpStruct(BFn callback,u8 priority){u8 n=CreateTask(callback,priority);SetWordTaskArg(n,14,sPokemonJump);}
+#elif defined(B6451_POKEMON_JUMP_HANDLEPLAYAGAININPUT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern s8 Menu_ProcessInputNoWrapClearOnChoose(void);
+s8 HandlePlayAgainInput(void){return Menu_ProcessInputNoWrapClearOnChoose();}
+#elif defined(B6451_POKEMON_JUMP_TASK_UPDATEBONUS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 UpdateBonus(void);extern void DestroyTask(u8);
+void Task_UpdateBonus(u8 id){if(UpdateBonus()==0)DestroyTask(id);}
+#elif defined(B6451_POKEMON_JUMP_INCREMENTGAMESWITHMAXPLAYERS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *GetPokeJumpRecords(void);
+void IncrementGamesWithMaxPlayers(void){u8 *p=GetPokeJumpRecords();u16 n=*(u16 *)(p+6);if(n<=9998)*(u16 *)(p+6)=n+1;}
+#else
 #if defined(B6448_POKEMON_JUMP_RESETPLAYERSJUMPSTATES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -392,3 +433,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6446 proven ROM-exact pure-C slices */
 
 #endif /* Batch6448 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

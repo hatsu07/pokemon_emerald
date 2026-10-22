@@ -75,6 +75,15 @@ add_agbcc_module(B6437_BATTLE_MAIN_SPRITECB_PLAYERMONFROMBALL battle_main_b6437_
 add_agbcc_module(B6446_BATTLE_MAIN_OAC_POKE_ALLY_ battle_main_b6446_oac_poke_ally_ NO_APPEND
     SOURCE battle_main DEFINES B6446_BATTLE_MAIN_OAC_POKE_ALLY_
     SYMBOL_SIZES "oac_poke_ally_=48")
+add_agbcc_module(B6451_BATTLE_MAIN_SPRITECB_WILDMON battle_main_b6451_spritecb_wildmon NO_APPEND
+    SOURCE battle_main DEFINES B6451_BATTLE_MAIN_SPRITECB_WILDMON
+    SYMBOL_SIZES "SpriteCb_WildMon=48")
+add_agbcc_module(B6451_BATTLE_MAIN_BATTLEINTROPRINTWILDMONATTACKED battle_main_b6451_battleintroprintwildmonattacked NO_APPEND
+    SOURCE battle_main DEFINES B6451_BATTLE_MAIN_BATTLEINTROPRINTWILDMONATTACKED
+    SYMBOL_SIZES "BattleIntroPrintWildMonAttacked=40")
+add_agbcc_module(B6451_BATTLE_MAIN_RUNBATTLESCRIPTCOMMANDS battle_main_b6451_runbattlescriptcommands NO_APPEND
+    SOURCE battle_main DEFINES B6451_BATTLE_MAIN_RUNBATTLESCRIPTCOMMANDS
+    SYMBOL_SIZES "RunBattleScriptCommands=44")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -88,6 +97,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6074_main_after_1)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6426_spritecb_vsletterinit.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6426_after_spritecb_vsletterinit)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6451_spritecb_wildmon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6451_after_spritecb_wildmon)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6417_spritecb_movewildmontoright.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6417_after_spritecb_movewildmontoright)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6417_spritecb_wildmonanimate.o\"(.text)\n"
@@ -118,12 +129,16 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6074_main_after_4)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6411_beginbattleintro.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6411_after_beginbattleintro)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6451_battleintroprintwildmonattacked.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6451_after_battleintroprintwildmonattacked)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6397_battleintroskiprecordmonstodex.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6397_after_battleintroskiprecordmonstodex)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleendturn_monfled.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleendturn_monfled)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6435_waitforevoscenetofinish.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6435_after_waitforevoscenetofinish)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6451_runbattlescriptcommands.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6451_after_runbattlescriptcommands)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_watchescarefully.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_watchescarefully)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_safarizoneballthrow.o\"(.text)\n"
@@ -168,6 +183,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6435_handleaction_tryfinish.o"
         "${C_BUILD_DIR}/battle_main_b6437_spritecb_playermonfromball.o"
         "${C_BUILD_DIR}/battle_main_b6446_oac_poke_ally_.o"
+        "${C_BUILD_DIR}/battle_main_b6451_spritecb_wildmon.o"
+        "${C_BUILD_DIR}/battle_main_b6451_battleintroprintwildmonattacked.o"
+        "${C_BUILD_DIR}/battle_main_b6451_runbattlescriptcommands.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -197,4 +215,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6435_handleaction_tryfinish.o"
         "${C_BUILD_DIR}/battle_main_b6437_spritecb_playermonfromball.o"
         "${C_BUILD_DIR}/battle_main_b6446_oac_poke_ally_.o"
+        "${C_BUILD_DIR}/battle_main_b6451_spritecb_wildmon.o"
+        "${C_BUILD_DIR}/battle_main_b6451_battleintroprintwildmonattacked.o"
+        "${C_BUILD_DIR}/battle_main_b6451_runbattlescriptcommands.o"
     VERBATIM)

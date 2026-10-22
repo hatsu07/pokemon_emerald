@@ -381,27 +381,7 @@ _0806F7EC: .4byte gStringVar1
 _0806F7F0: .4byte gPlayerParty
 	thumb_func_end TakeSelectedPokemonFromDaycare
 
-	thumb_func_start TakeSelectedPokemonMonFromDaycareShiftSlots
-TakeSelectedPokemonMonFromDaycareShiftSlots:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r0, #0x8c
-	muls r0, r1, r0
-	adds r0, r5, r0
-	bl TakeSelectedPokemonFromDaycare
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ShiftDaycareSlots
-	adds r0, r4, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end TakeSelectedPokemonMonFromDaycareShiftSlots
+	.section .text.b6451_after_takeselectedpokemonmonfromdaycareshiftslots, "ax", %progbits
 
 	.section .text.b6417_after_takepokemonfromdaycare, "ax", %progbits
 
@@ -435,29 +415,7 @@ GetLevelAfterDaycareSteps:
 	.align 2, 0
 	thumb_func_end GetLevelAfterDaycareSteps
 
-	thumb_func_start GetNumLevelsGainedFromSteps
-GetNumLevelsGainedFromSteps:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl GetLevelFromBoxMonExp
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	adds r0, r5, #0
-	adds r0, #0x88
-	ldr r1, [r0]
-	adds r0, r5, #0
-	bl GetLevelAfterDaycareSteps
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	subs r0, r0, r4
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetNumLevelsGainedFromSteps
+	.section .text.b6451_after_getnumlevelsgainedfromsteps, "ax", %progbits
 
 	thumb_func_start GetNumLevelsGainedForDaycareMon
 GetNumLevelsGainedForDaycareMon:

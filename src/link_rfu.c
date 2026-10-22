@@ -1,3 +1,14 @@
+#if defined(B6451_LINK_RFU_COPYTRAINERRECORD)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *StringCopy(u8 *,const u8 *);
+void CopyTrainerRecord(u8 *dst,u32 value,u8 *text){*(u32 *)dst=value;StringCopy(dst+4,text);}
+#else
 #if defined(B6442_LINK_RFU_CREATETASK_PARENTSEARCHFORCHILDREN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -465,3 +476,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6439 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

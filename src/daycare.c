@@ -1,3 +1,24 @@
+#if defined(B6451_DAYCARE_TAKESELECTEDPOKEMONMONFROMDAYCARESHIFTSLOTS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 TakeSelectedPokemonFromDaycare(void *);extern void ShiftDaycareSlots(void *);
+u16 TakeSelectedPokemonMonFromDaycareShiftSlots(u8 *daycare,u8 idx){u8 *p=daycare+(u32)idx*0x8c;u16 result=TakeSelectedPokemonFromDaycare(p);ShiftDaycareSlots(daycare);return result;}
+#elif defined(B6451_DAYCARE_GETNUMLEVELSGAINEDFROMSTEPS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetLevelFromBoxMonExp(void *);extern u8 GetLevelAfterDaycareSteps(void *,u32);
+u8 GetNumLevelsGainedFromSteps(u8 *p){u8 before=GetLevelFromBoxMonExp(p);u32 steps=*(u32 *)(p+0x88);u8 after=GetLevelAfterDaycareSteps(p,steps);return after-before;}
+#else
 #if defined(B6444_DAYCARE_APPENDMONGENDERSYMBOL)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -220,3 +241,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6444 proven ROM-exact pure-C slices */
+
+#endif /* Batch6451 proven ROM-exact pure-C slices */

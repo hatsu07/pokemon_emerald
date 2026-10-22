@@ -554,31 +554,7 @@ _080E2708:
 	bx r0
 	thumb_func_end Task_NamingScreen
 
-	thumb_func_start IsPlayerOrWaldaNamingScreen
-IsPlayerOrWaldaNamingScreen:
-	push {lr}
-	ldr r0, _080E2724
-	ldr r0, [r0]
-	ldr r1, _080E2728
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _080E2720
-	cmp r0, #4
-	bne _080E272C
-_080E2720:
-	movs r0, #1
-	b _080E272E
-	.align 2, 0
-_080E2724: .4byte sNamingScreen
-_080E2728: .4byte 0x00001E2C
-_080E272C:
-	movs r0, #0
-_080E272E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsPlayerOrWaldaNamingScreen
+	.section .text.b6451_after_isplayerorwaldanamingscreen, "ax", %progbits
 
 	thumb_func_start NamingScreen_PageToNextGfxId
 NamingScreen_PageToNextGfxId:
@@ -4158,15 +4134,7 @@ _080E4448: .4byte sNamingScreenSpriteSheets
 _080E444C: .4byte sNamingScreenSpritePalettes
 	thumb_func_end choose_name_or_words_screen_load_bg_tile_patterns
 
-	thumb_func_start CreateHelperTasks
-CreateHelperTasks:
-	push {lr}
-	bl InputInit
-	bl MoveCursorToOKButton
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CreateHelperTasks
+	.section .text.b6451_after_createhelpertasks, "ax", %progbits
 
 	thumb_func_start choose_name_or_words_screen_apply_bg_pals
 choose_name_or_words_screen_apply_bg_pals:
