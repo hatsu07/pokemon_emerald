@@ -9548,33 +9548,7 @@ _080104E0: .4byte 0x0000099E
 _080104E4: .4byte 0x0000099D
 	thumb_func_end Task_PlayerExchange
 
-	thumb_func_start ClearSelectedLinkPlayerIds
-ClearSelectedLinkPlayerIds:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	movs r1, #0
-	movs r5, #1
-	ldr r4, _08010510
-	movs r3, #0
-_080104F6:
-	adds r0, r2, #0
-	asrs r0, r1
-	ands r0, r5
-	cmp r0, #0
-	beq _08010504
-	adds r0, r1, r4
-	strb r3, [r0]
-_08010504:
-	adds r1, #1
-	cmp r1, #3
-	ble _080104F6
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08010510: .4byte sRfuLinkWork21
-	thumb_func_end ClearSelectedLinkPlayerIds
+	.section .text.b6453_after_clearselectedlinkplayerids, "ax", %progbits
 
 	thumb_func_start ReceiveRfuLinkPlayers
 ReceiveRfuLinkPlayers:
@@ -10228,25 +10202,7 @@ _08010A34: .4byte sRfuLinkWork8
 
 	.section .text.link_rfu_after_sethostrfuusername, "ax", %progbits
 
-	thumb_func_start ResetHostRfuGameData
-ResetHostRfuGameData:
-	push {r4, lr}
-	ldr r4, _08010A70
-	adds r0, r4, #0
-	movs r1, #0
-	movs r2, #0xd
-	bl memset
-	adds r0, r4, #0
-	movs r1, #0
-	movs r2, #0
-	movs r3, #0
-	bl InitHostRfuGameData
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08010A70: .4byte gHostRfuGameData
-	thumb_func_end ResetHostRfuGameData
+	.section .text.b6453_after_resethostrfugamedata, "ax", %progbits
 
 	.section .text.b6439_after_sethostrfugamedata, "ax", %progbits
 

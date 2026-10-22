@@ -51,6 +51,9 @@ add_agbcc_module(B6442_MAUVILLE_OLD_MAN_SCRIPT_STORYTELLERDISPLAYSTORY mauville_
 add_agbcc_module(B6444_MAUVILLE_OLD_MAN_STARTBARDSONG mauville_old_man_b6444_startbardsong NO_APPEND
     SOURCE mauville_old_man DEFINES B6444_MAUVILLE_OLD_MAN_STARTBARDSONG
     SYMBOL_SIZES "StartBardSong=48")
+add_agbcc_module(B6453_MAUVILLE_OLD_MAN_GETFREESTORYSLOT mauville_old_man_b6453_getfreestoryslot NO_APPEND
+    SOURCE mauville_old_man DEFINES B6453_MAUVILLE_OLD_MAN_GETFREESTORYSLOT
+    SYMBOL_SIZES "GetFreeStorySlot=48")
 set(B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/mauville_old_man_matching_partial.ld")
 file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -84,6 +87,8 @@ file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6442_after_storytellergetgamestat)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6439_getstorybystat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6439_after_getstorybystat)\n"
+    "    \"${C_BUILD_DIR}/mauville_old_man_b6453_getfreestoryslot.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6453_after_getfreestoryslot)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6386_storytellersetrecordedtrainerstat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6386_after_storytellersetrecordedtrainerstat)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6435_scrspecial_storytellerstorylistmenu.o\"(.text)\n"
@@ -120,6 +125,7 @@ add_custom_command(
         "${C_BUILD_DIR}/mauville_old_man_b6442_storytellergetgamestat.o"
         "${C_BUILD_DIR}/mauville_old_man_b6442_script_storytellerdisplaystory.o"
         "${C_BUILD_DIR}/mauville_old_man_b6444_startbardsong.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6453_getfreestoryslot.o"
     DEPENDS "${ASM_BUILD_DIR}/mauville_old_man.o"
         "${C_BUILD_DIR}/mauville_old_man_getcurrentmauvilleoldman.o"
         "${C_BUILD_DIR}/mauville_old_man_resettraderflag.o"
@@ -141,4 +147,5 @@ add_custom_command(
         "${C_BUILD_DIR}/mauville_old_man_b6442_storytellergetgamestat.o"
         "${C_BUILD_DIR}/mauville_old_man_b6442_script_storytellerdisplaystory.o"
         "${C_BUILD_DIR}/mauville_old_man_b6444_startbardsong.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6453_getfreestoryslot.o"
     VERBATIM)

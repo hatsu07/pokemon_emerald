@@ -131,6 +131,9 @@ add_agbcc_module(B6451_EASY_CHAT_FREEEASYCHATSCREENCONTROL easy_chat_b6451_freee
 add_agbcc_module(B6451_EASY_CHAT_FREEEASYCHATSCREENWORDDATA easy_chat_b6451_freeeasychatscreenworddata NO_APPEND
     SOURCE easy_chat DEFINES B6451_EASY_CHAT_FREEEASYCHATSCREENWORDDATA
     SYMBOL_SIZES "FreeEasyChatScreenWordData=28")
+add_agbcc_module(B6453_EASY_CHAT_ISSELECTEDWORDINDEXINVALID easy_chat_b6453_isselectedwordindexinvalid NO_APPEND
+    SOURCE easy_chat DEFINES B6453_EASY_CHAT_ISSELECTEDWORDINDEXINVALID
+    SYMBOL_SIZES "IsSelectedWordIndexInvalid=32")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -168,6 +171,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6389_after_getselectedwordindex)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6437_getlastalphabetcolumn.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6437_after_getlastalphabetcolumn)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6453_isselectedwordindexinvalid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6453_after_isselectedwordindexinvalid)\n"
     "    \"${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatscreentype)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6366_gettitletext.o\"(.text)\n"
@@ -278,6 +283,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6451_quizladyshowquizquestion.o"
         "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreencontrol.o"
         "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o"
+        "${C_BUILD_DIR}/easy_chat_b6453_isselectedwordindexinvalid.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -325,4 +331,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6451_quizladyshowquizquestion.o"
         "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreencontrol.o"
         "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o"
+        "${C_BUILD_DIR}/easy_chat_b6453_isselectedwordindexinvalid.o"
     VERBATIM)

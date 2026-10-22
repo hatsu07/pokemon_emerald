@@ -1250,34 +1250,7 @@ GetStoryActionByStat:
 	bx r1
 	thumb_func_end GetStoryActionByStat
 
-	thumb_func_start GetFreeStorySlot
-GetFreeStorySlot:
-	push {lr}
-	movs r1, #0
-	ldr r2, _08121050
-	ldr r0, [r2]
-	ldrb r0, [r0, #4]
-	cmp r0, #0
-	beq _08121048
-_08121032:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #3
-	bhi _08121048
-	ldr r0, [r2]
-	adds r0, #4
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _08121032
-_08121048:
-	adds r0, r1, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08121050: .4byte sStorytellerPtr
-	thumb_func_end GetFreeStorySlot
+	.section .text.b6453_after_getfreestoryslot, "ax", %progbits
 
 	thumb_func_start StorytellerGetRecordedTrainerStat
 StorytellerGetRecordedTrainerStat:

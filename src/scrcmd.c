@@ -1,3 +1,24 @@
+#if defined(B6453_SCRCMD_SCRCMD_LOADBYTEFROMADDR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *ScriptReadWord(void *);
+u8 ScrCmd_loadbytefromaddr(u8 *ctx){u8 *pos=*(u8 **)(ctx+8);u8 idx=*pos;u8 *read;*(u8 **)(ctx+8)=pos+1;read=ScriptReadWord(ctx);{u32 off=(u32)idx<<2;ctx+=0x64;ctx+=off;*(u32 *)ctx=*read;}return 0;}
+#elif defined(B6453_SCRCMD_SCRCMD_SETPTRBYTE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *ScriptReadWord(void *);
+u8 ScrCmd_setptrbyte(u8 *ctx){u8 *s=*(u8 **)(ctx+8);u8 idx=*s;u8 *dest;*(u8 **)(ctx+8)=s+1;dest=ScriptReadWord(ctx);{u32 shift=(u32)idx<<2;ctx+=0x64;ctx+=shift;*(u8 *)dest=*(u32 *)ctx;}return 0;}
+#else
 #if defined(B6451_SCRCMD_SCRCMD_VLOADWORD)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -944,3 +965,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6444 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6453 proven ROM-exact pure-C slices */

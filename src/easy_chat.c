@@ -1,3 +1,14 @@
+#if defined(B6453_EASY_CHAT_ISSELECTEDWORDINDEXINVALID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetSelectedWordIndex(void);extern u32 GetNumWordsInSelectedGroup(void);
+u32 IsSelectedWordIndexInvalid(void){u32 index=GetSelectedWordIndex();u32 count=GetNumWordsInSelectedGroup();u32 invalid=0;index<<=16;count<<=16;if(index>=count)invalid=1;return invalid;}
+#else
 #if defined(B6451_EASY_CHAT_QUIZLADYSHOWQUIZQUESTION)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -421,3 +432,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6444 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6453 proven ROM-exact pure-C slices */

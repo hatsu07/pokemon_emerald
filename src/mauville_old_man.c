@@ -1,3 +1,14 @@
+#if defined(B6453_MAUVILLE_OLD_MAN_GETFREESTORYSLOT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sStorytellerPtr;
+u8 GetFreeStorySlot(void){u8 idx=0;u8 **base=&sStorytellerPtr;if((*base)[4]!=0){do{idx=(u8)(idx+1);if(idx>3)break;{u8 *p=*base;p+=4;p+=idx;if(*p==0)break;}}while(1);}return idx;}
+#else
 #if defined(B6444_MAUVILLE_OLD_MAN_STARTBARDSONG)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -198,3 +209,5 @@ void SetupTrader(void) { Storyteller_ResetFlag(); }
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6444 proven ROM-exact pure-C slices */
+
+#endif /* Batch6453 proven ROM-exact pure-C slices */

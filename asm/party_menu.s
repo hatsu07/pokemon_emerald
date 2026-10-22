@@ -10805,21 +10805,7 @@ _081B549E:
 	.align 2, 0
 	thumb_func_end DisplayCantUseFlashMessage
 
-	thumb_func_start hm_surf_run_dp02scr
-hm_surf_run_dp02scr:
-	push {lr}
-	bl GetCursorSelectionMonId
-	ldr r1, _081B54BC
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	str r0, [r1]
-	movs r0, #9
-	bl FieldEffectStart
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B54BC: .4byte gFieldEffectArguments
-	thumb_func_end hm_surf_run_dp02scr
+	.section .text.b6453_after_hm_surf_run_dp02scr, "ax", %progbits
 
 	thumb_func_start SetUpFieldMove_Surf
 SetUpFieldMove_Surf:
@@ -10899,21 +10885,7 @@ _081B556C: .4byte Task_HandleChooseMonInput
 _081B5570: .4byte CB2_ReturnToFieldWithOpenMenu
 	thumb_func_end CB2_ReturnToPartyMenuFromFlyMap
 
-	thumb_func_start hm2_waterfall
-hm2_waterfall:
-	push {lr}
-	bl GetCursorSelectionMonId
-	ldr r1, _081B558C
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	str r0, [r1]
-	movs r0, #0x2b
-	bl FieldEffectStart
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B558C: .4byte gFieldEffectArguments
-	thumb_func_end hm2_waterfall
+	.section .text.b6453_after_hm2_waterfall, "ax", %progbits
 
 	thumb_func_start SetUpFieldMove_Waterfall
 SetUpFieldMove_Waterfall:
@@ -16314,18 +16286,7 @@ _081B81F0: .4byte gPartyMenu
 _081B81F4: .4byte Task_ValidateChosenHalfParty
 	thumb_func_end InitChooseHalfPartyForBattle
 
-	thumb_func_start ClearSelectedPartyOrder
-ClearSelectedPartyOrder:
-	push {lr}
-	ldr r0, _081B8208
-	movs r1, #0
-	movs r2, #4
-	bl memset
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B8208: .4byte gSelectedOrderFromParty
-	thumb_func_end ClearSelectedPartyOrder
+	.section .text.b6453_after_clearselectedpartyorder, "ax", %progbits
 
 	thumb_func_start GetPartySlotEntryStatus
 GetPartySlotEntryStatus:
@@ -17189,22 +17150,7 @@ _081B8900: .4byte gStringVar4
 _081B8904: .4byte gText_PkmnCantSwitchOut
 	thumb_func_end TrySwitchInPokemon
 
-	thumb_func_start BufferBattlePartyCurrentOrder
-BufferBattlePartyCurrentOrder:
-	push {r4, lr}
-	ldr r4, _081B8924
-	bl GetPlayerFlankId
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r4, #0
-	bl BufferBattlePartyOrder
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B8924: .4byte gBattlePartyCurrentOrder
-	thumb_func_end BufferBattlePartyCurrentOrder
+	.section .text.b6453_after_bufferbattlepartycurrentorder, "ax", %progbits
 
 	thumb_func_start BufferBattlePartyOrder
 BufferBattlePartyOrder:

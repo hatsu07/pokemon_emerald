@@ -410,6 +410,12 @@ add_agbcc_module(B6444_SCRCMD_SCRCMD_LOADWORD scrcmd_b6444_scrcmd_loadword NO_AP
 add_agbcc_module(B6451_SCRCMD_SCRCMD_VLOADWORD scrcmd_b6451_scrcmd_vloadword NO_APPEND
     SOURCE scrcmd DEFINES B6451_SCRCMD_SCRCMD_VLOADWORD
     SYMBOL_SIZES "ScrCmd_vloadword=36")
+add_agbcc_module(B6453_SCRCMD_SCRCMD_LOADBYTEFROMADDR scrcmd_b6453_scrcmd_loadbytefromaddr NO_APPEND
+    SOURCE scrcmd DEFINES B6453_SCRCMD_SCRCMD_LOADBYTEFROMADDR
+    SYMBOL_SIZES "ScrCmd_loadbytefromaddr=36")
+add_agbcc_module(B6453_SCRCMD_SCRCMD_SETPTRBYTE scrcmd_b6453_scrcmd_setptrbyte NO_APPEND
+    SOURCE scrcmd DEFINES B6453_SCRCMD_SCRCMD_SETPTRBYTE
+    SYMBOL_SIZES "ScrCmd_setptrbyte=36")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -455,8 +461,12 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08098fb4)\n"
     "    \"${C_BUILD_DIR}/scrcmd_b6444_scrcmd_loadword.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6444_after_scrcmd_loadword)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6453_scrcmd_loadbytefromaddr.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6453_after_scrcmd_loadbytefromaddr)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099014.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099014)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6453_scrcmd_setptrbyte.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6453_after_scrcmd_setptrbyte)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809908c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809908c)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_080990a8.o\"(.text)\n"
@@ -932,6 +942,8 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6442_waitforfanfarefinish.o"
         "${C_BUILD_DIR}/scrcmd_b6444_scrcmd_loadword.o"
         "${C_BUILD_DIR}/scrcmd_b6451_scrcmd_vloadword.o"
+        "${C_BUILD_DIR}/scrcmd_b6453_scrcmd_loadbytefromaddr.o"
+        "${C_BUILD_DIR}/scrcmd_b6453_scrcmd_setptrbyte.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1104,4 +1116,6 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6442_waitforfanfarefinish.o"
         "${C_BUILD_DIR}/scrcmd_b6444_scrcmd_loadword.o"
         "${C_BUILD_DIR}/scrcmd_b6451_scrcmd_vloadword.o"
+        "${C_BUILD_DIR}/scrcmd_b6453_scrcmd_loadbytefromaddr.o"
+        "${C_BUILD_DIR}/scrcmd_b6453_scrcmd_setptrbyte.o"
     VERBATIM)

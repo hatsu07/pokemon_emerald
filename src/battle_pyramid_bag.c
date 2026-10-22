@@ -1,3 +1,14 @@
+#if defined(B6453_BATTLE_PYRAMID_BAG_TASK_WAITCLOSEERRORMESSAGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern struct {u8 pad[0x2e];u16 newKeys;} gMain;extern void PlaySE(u16);extern void Task_CloseBattlePyramidBagMessage(u8);
+void Task_WaitCloseErrorMessage(u8 id){if(gMain.newKeys&1){PlaySE(5);Task_CloseBattlePyramidBagMessage(id);}}
+#else
 #if defined(B6451_BATTLE_PYRAMID_BAG_UPDATESWAPLINEPOS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -183,3 +194,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6453 proven ROM-exact pure-C slices */

@@ -104,6 +104,9 @@ add_agbcc_module(B6451_POKEMON_JUMP_TASK_UPDATEBONUS pokemon_jump_b6451_task_upd
 add_agbcc_module(B6451_POKEMON_JUMP_INCREMENTGAMESWITHMAXPLAYERS pokemon_jump_b6451_incrementgameswithmaxplayers NO_APPEND
     SOURCE pokemon_jump DEFINES B6451_POKEMON_JUMP_INCREMENTGAMESWITHMAXPLAYERS
     SYMBOL_SIZES "IncrementGamesWithMaxPlayers=28")
+add_agbcc_module(B6453_POKEMON_JUMP_RESETVINEAFTERHIT pokemon_jump_b6453_resetvineafterhit NO_APPEND
+    SOURCE pokemon_jump DEFINES B6453_POKEMON_JUMP_RESETVINEAFTERHIT
+    SYMBOL_SIZES "ResetVineAfterHit=36")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -119,6 +122,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_settaskwithpokejumpstruct)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6389_pokejumprandom.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6389_after_pokejumprandom)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6453_resetvineafterhit.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6453_after_resetvineafterhit)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_isgameover.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_isgameover)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6448_resetplayersjumpstates.o\"(.text)\n"
@@ -224,6 +229,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6451_handleplayagaininput.o"
         "${C_BUILD_DIR}/pokemon_jump_b6451_task_updatebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6451_incrementgameswithmaxplayers.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6453_resetvineafterhit.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -262,4 +268,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6451_handleplayagaininput.o"
         "${C_BUILD_DIR}/pokemon_jump_b6451_task_updatebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6451_incrementgameswithmaxplayers.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6453_resetvineafterhit.o"
     VERBATIM)

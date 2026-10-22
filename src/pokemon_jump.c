@@ -1,3 +1,14 @@
+#if defined(B6453_POKEMON_JUMP_RESETVINEAFTERHIT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPokemonJump;extern void AllowVineUpdates(void);
+void ResetVineAfterHit(void){u8 *p=sPokemonJump;*(u32 *)(p+16)=1;*(u32 *)(p+20)=6;{u32 v=0x5ff;*(u16 *)(p+52)=v;}AllowVineUpdates();}
+#else
 #if defined(B6451_POKEMON_JUMP_SETTASKWITHPOKEJUMPSTRUCT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -435,3 +446,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6448 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6453 proven ROM-exact pure-C slices */

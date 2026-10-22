@@ -1,3 +1,14 @@
+#if defined(B6453_NAMING_SCREEN_NAMINGSCREEN_PAGETONEXTGFXID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sNamingScreenPageToNextGfxId[];extern u32 IsPlayerOrWaldaNamingScreen(void);
+u8 NamingScreen_PageToNextGfxId(u8 index){u8 *table=sNamingScreenPageToNextGfxId;u32 saved=(u8)index;u32 mode=IsPlayerOrWaldaNamingScreen();saved+=mode*3;return table[saved];}
+#else
 #if defined(B6451_NAMING_SCREEN_ISPLAYERORWALDANAMINGSCREEN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -293,3 +304,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6444 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6453 proven ROM-exact pure-C slices */

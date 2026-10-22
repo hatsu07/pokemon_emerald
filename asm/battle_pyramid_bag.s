@@ -2891,28 +2891,7 @@ _081C5EF4: .4byte gText_Var1CantBeHeld
 _081C5EF8: .4byte Task_WaitCloseErrorMessage
 	thumb_func_end ShowCantHoldMessage
 
-	thumb_func_start Task_WaitCloseErrorMessage
-Task_WaitCloseErrorMessage:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _081C5F20
-	ldrh r1, [r0, #0x2e]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _081C5F1A
-	movs r0, #5
-	bl PlaySE
-	adds r0, r4, #0
-	bl Task_CloseBattlePyramidBagMessage
-_081C5F1A:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C5F20: .4byte gMain
-	thumb_func_end Task_WaitCloseErrorMessage
+	.section .text.b6453_after_task_waitcloseerrormessage, "ax", %progbits
 
 	thumb_func_start Task_CloseBattlePyramidBagMessage
 Task_CloseBattlePyramidBagMessage:

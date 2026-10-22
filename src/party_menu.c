@@ -1,3 +1,44 @@
+#if defined(B6453_PARTY_MENU_HM_SURF_RUN_DP02SCR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetCursorSelectionMonId(void);extern void FieldEffectStart(u8);extern u32 gFieldEffectArguments[];
+void hm_surf_run_dp02scr(void){u32 id=GetCursorSelectionMonId();gFieldEffectArguments[0]=(u8)id;FieldEffectStart(9);}
+#elif defined(B6453_PARTY_MENU_HM2_WATERFALL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetCursorSelectionMonId(void);extern void FieldEffectStart(u8);extern u32 gFieldEffectArguments[];
+void hm2_waterfall(void){u32 id=GetCursorSelectionMonId();gFieldEffectArguments[0]=(u8)id;FieldEffectStart(0x2b);}
+#elif defined(B6453_PARTY_MENU_CLEARSELECTEDPARTYORDER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gSelectedOrderFromParty[];extern void *memset(void *,int,unsigned long);
+void ClearSelectedPartyOrder(void){memset(gSelectedOrderFromParty,0,4);}
+#elif defined(B6453_PARTY_MENU_BUFFERBATTLEPARTYCURRENTORDER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gBattlePartyCurrentOrder[];extern u8 GetPlayerFlankId(void);extern void BufferBattlePartyOrder(void *,u8);
+void BufferBattlePartyCurrentOrder(void){u8 *p=gBattlePartyCurrentOrder;u8 id=GetPlayerFlankId();BufferBattlePartyOrder(p,id);}
+#else
 #if defined(B6451_PARTY_MENU_ISPARTYMENUTEXTPRINTERACTIVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -333,3 +374,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6453 proven ROM-exact pure-C slices */

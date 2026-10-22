@@ -136,6 +136,12 @@ add_agbcc_module(B6442_LINK_RFU_RFU_SENDBLOCKREQUEST link_rfu_b6442_rfu_sendbloc
 add_agbcc_module(B6451_LINK_RFU_COPYTRAINERRECORD link_rfu_b6451_copytrainerrecord NO_APPEND
     SOURCE link_rfu DEFINES B6451_LINK_RFU_COPYTRAINERRECORD
     SYMBOL_SIZES "CopyTrainerRecord=16")
+add_agbcc_module(B6453_LINK_RFU_CLEARSELECTEDLINKPLAYERIDS link_rfu_b6453_clearselectedlinkplayerids NO_APPEND
+    SOURCE link_rfu DEFINES B6453_LINK_RFU_CLEARSELECTEDLINKPLAYERIDS
+    SYMBOL_SIZES "ClearSelectedLinkPlayerIds=44")
+add_agbcc_module(B6453_LINK_RFU_RESETHOSTRFUGAMEDATA link_rfu_b6453_resethostrfugamedata NO_APPEND
+    SOURCE link_rfu DEFINES B6453_LINK_RFU_RESETHOSTRFUGAMEDATA
+    SYMBOL_SIZES "ResetHostRfuGameData=36")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -197,8 +203,12 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6406_after_islinkrfutaskfinished)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6435_callrfufunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_callrfufunc)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6453_clearselectedlinkplayerids.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6453_after_clearselectedlinkplayerids)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6453_resethostrfugamedata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6453_after_resethostrfugamedata)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6439_sethostrfugamedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6439_after_sethostrfugamedata)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o\"(.text)\n"
@@ -286,6 +296,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6442_createtask_childsearchforparent.o"
         "${C_BUILD_DIR}/link_rfu_b6442_rfu_sendblockrequest.o"
         "${C_BUILD_DIR}/link_rfu_b6451_copytrainerrecord.o"
+        "${C_BUILD_DIR}/link_rfu_b6453_clearselectedlinkplayerids.o"
+        "${C_BUILD_DIR}/link_rfu_b6453_resethostrfugamedata.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -334,4 +346,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6442_createtask_childsearchforparent.o"
         "${C_BUILD_DIR}/link_rfu_b6442_rfu_sendblockrequest.o"
         "${C_BUILD_DIR}/link_rfu_b6451_copytrainerrecord.o"
+        "${C_BUILD_DIR}/link_rfu_b6453_clearselectedlinkplayerids.o"
+        "${C_BUILD_DIR}/link_rfu_b6453_resethostrfugamedata.o"
     VERBATIM)

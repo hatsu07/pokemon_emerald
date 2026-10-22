@@ -2997,24 +2997,7 @@ _0811C218:
 	.align 2, 0
 	thumb_func_end IsSelectedKeyboardIndexInvalid
 
-	thumb_func_start IsSelectedWordIndexInvalid
-IsSelectedWordIndexInvalid:
-	push {r4, lr}
-	bl GetSelectedWordIndex
-	adds r4, r0, #0
-	bl GetNumWordsInSelectedGroup
-	movs r1, #0
-	lsls r4, r4, #0x10
-	lsls r0, r0, #0x10
-	cmp r4, r0
-	blo _0811C238
-	movs r1, #1
-_0811C238:
-	adds r0, r1, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end IsSelectedWordIndexInvalid
+	.section .text.b6453_after_isselectedwordindexinvalid, "ax", %progbits
 
 	thumb_func_start FooterHasFourOptions
 FooterHasFourOptions:

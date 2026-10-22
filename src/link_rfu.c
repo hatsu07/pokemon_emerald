@@ -1,3 +1,24 @@
+#if defined(B6453_LINK_RFU_CLEARSELECTEDLINKPLAYERIDS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork21[];
+void ClearSelectedLinkPlayerIds(u16 flags){s32 i=0;u32 one=1;u8 *p=sRfuLinkWork21;u8 z=0;do{if(((s32)flags>>i)&one){*(u8 *)((u32)i+(u32)p)=z;}++i;}while(i<=3);}
+#elif defined(B6453_LINK_RFU_RESETHOSTRFUGAMEDATA)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gHostRfuGameData[];extern void *memset(void *,int,unsigned long);extern void InitHostRfuGameData(u8 *,u32,u32,u32);
+void ResetHostRfuGameData(void){u8 *p=gHostRfuGameData;memset(p,0,13);InitHostRfuGameData(p,0,0,0);}
+#else
 #if defined(B6451_LINK_RFU_COPYTRAINERRECORD)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -478,3 +499,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6453 proven ROM-exact pure-C slices */

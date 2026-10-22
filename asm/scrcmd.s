@@ -217,26 +217,7 @@ _08098F84: .4byte PetalburgCity_MapScripts
 
 	.section .text.b6444_after_scrcmd_loadword, "ax", %progbits
 
-	thumb_func_start ScrCmd_loadbytefromaddr
-ScrCmd_loadbytefromaddr:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	ldr r0, [r4, #8]
-	ldrb r5, [r0]
-	adds r0, #1
-	str r0, [r4, #8]
-	adds r0, r4, #0
-	bl ScriptReadWord
-	lsls r5, r5, #2
-	adds r4, #0x64
-	adds r4, r4, r5
-	ldrb r0, [r0]
-	str r0, [r4]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_loadbytefromaddr
+	.section .text.b6453_after_scrcmd_loadbytefromaddr, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_08099014, "ax", %progbits
 	thumb_func_start ScrCmd_loadbyte
@@ -257,26 +238,7 @@ ScrCmd_loadbyte:
 	bx lr
 	thumb_func_end ScrCmd_loadbyte
 
-	thumb_func_start ScrCmd_setptrbyte
-ScrCmd_setptrbyte:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	ldr r0, [r4, #8]
-	ldrb r5, [r0]
-	adds r0, #1
-	str r0, [r4, #8]
-	adds r0, r4, #0
-	bl ScriptReadWord
-	lsls r5, r5, #2
-	adds r4, #0x64
-	adds r4, r4, r5
-	ldr r1, [r4]
-	strb r1, [r0]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_setptrbyte
+	.section .text.b6453_after_scrcmd_setptrbyte, "ax", %progbits
 
 	thumb_func_start ScrCmd_copylocal
 ScrCmd_copylocal:

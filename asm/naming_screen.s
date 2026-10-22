@@ -556,25 +556,7 @@ _080E2708:
 
 	.section .text.b6451_after_isplayerorwaldanamingscreen, "ax", %progbits
 
-	thumb_func_start NamingScreen_PageToNextGfxId
-NamingScreen_PageToNextGfxId:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r5, _080E2754
-	bl IsPlayerOrWaldaNamingScreen
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	adds r4, r4, r1
-	adds r4, r4, r5
-	ldrb r0, [r4]
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080E2754: .4byte sNamingScreenPageToNextGfxId
-	thumb_func_end NamingScreen_PageToNextGfxId
+	.section .text.b6453_after_namingscreen_pagetonextgfxid, "ax", %progbits
 
 	thumb_func_start NamingScreen_CurrentPageToNextKeyboardId
 NamingScreen_CurrentPageToNextKeyboardId:

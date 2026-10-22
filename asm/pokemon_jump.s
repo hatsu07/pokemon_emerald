@@ -2967,24 +2967,7 @@ _0802BD88: .4byte sPokemonJump
 
 	.section .text.b6389_after_pokejumprandom, "ax", %progbits
 
-	thumb_func_start ResetVineAfterHit
-ResetVineAfterHit:
-	push {lr}
-	ldr r0, _0802BDC8
-	ldr r1, [r0]
-	movs r0, #1
-	str r0, [r1, #0x10]
-	movs r0, #6
-	str r0, [r1, #0x14]
-	ldr r0, _0802BDCC
-	strh r0, [r1, #0x34]
-	bl AllowVineUpdates
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802BDC8: .4byte sPokemonJump
-_0802BDCC: .4byte 0x000005FF
-	thumb_func_end ResetVineAfterHit
+	.section .text.b6453_after_resetvineafterhit, "ax", %progbits
 
 	.section .text.b6363_after_isgameover, "ax", %progbits
 
