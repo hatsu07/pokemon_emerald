@@ -14140,24 +14140,7 @@ _081B7088: .4byte gTasks
 _081B708C: .4byte Task_ReplaceMoveYesNo
 	thumb_func_end Task_HandleStopLearningMoveYesNoInput
 
-	thumb_func_start Task_TryLearningNextMoveAfterText
-Task_TryLearningNextMoveAfterText:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B70A8
-	adds r0, r4, #0
-	bl Task_TryLearningNextMove
-_081B70A8:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Task_TryLearningNextMoveAfterText
+	.section .text.b6458_after_task_trylearningnextmoveaftertext, "ax", %progbits
 
 	thumb_func_start dp05_rare_candy
 dp05_rare_candy:
@@ -15526,28 +15509,7 @@ _081B7BCC: .4byte gTasks
 _081B7BD0: .4byte Task_ReplaceMoveYesNo
 	thumb_func_end TryTutorSelectedMon
 
-	thumb_func_start CB2_PartyMenuFromStartMenu
-CB2_PartyMenuFromStartMenu:
-	push {lr}
-	sub sp, #0xc
-	movs r0, #0
-	str r0, [sp]
-	ldr r0, _081B7BF8
-	str r0, [sp, #4]
-	ldr r0, _081B7BFC
-	str r0, [sp, #8]
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	movs r3, #0
-	bl InitPartyMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B7BF8: .4byte Task_HandleChooseMonInput
-_081B7BFC: .4byte CB2_ReturnToFieldWithOpenMenu
-	thumb_func_end CB2_PartyMenuFromStartMenu
+	.section .text.b6458_after_cb2_partymenufromstartmenu, "ax", %progbits
 
 	thumb_func_start CB2_ChooseMonToGiveItem
 CB2_ChooseMonToGiveItem:

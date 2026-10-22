@@ -4054,29 +4054,7 @@ _08078D8C:
 _08078D9C: .4byte sTradeMenu
 	thumb_func_end CB_SetSelectedMons
 
-	thumb_func_start CB_PrintIsThisTradeOkay
-CB_PrintIsThisTradeOkay:
-	push {r4, lr}
-	ldr r4, _08078DC4
-	ldr r0, [r4]
-	adds r0, #0x74
-	ldrh r1, [r0]
-	ldr r0, _08078DC8
-	cmp r1, r0
-	bne _08078DBC
-	bl PrintIsThisTradeOkay
-	ldr r0, [r4]
-	adds r0, #0x6f
-	movs r1, #0xe
-	strb r1, [r0]
-_08078DBC:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08078DC4: .4byte sTradeMenu
-_08078DC8: .4byte 0x505
-	thumb_func_end CB_PrintIsThisTradeOkay
+	.section .text.b6458_after_cb_printisthistradeokay, "ax", %progbits
 
 	thumb_func_start Wait2SecondsAndCreateYesNoMenu
 Wait2SecondsAndCreateYesNoMenu:
@@ -5569,17 +5547,7 @@ _080799A4: .4byte gSprites
 _080799A8: .4byte sTradeMonSpriteCoords
 	thumb_func_end ShowTradePartyMonIcons
 
-	thumb_func_start PrintTradePartnerPartyNicknames
-PrintTradePartnerPartyNicknames:
-	push {lr}
-	movs r0, #1
-	bl rbox_fill_rectangle
-	movs r0, #1
-	bl PrintPartyNicknames
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PrintTradePartnerPartyNicknames
+	.section .text.b6458_after_printtradepartnerpartynicknames, "ax", %progbits
 
 	thumb_func_start RedrawPartyWindow
 RedrawPartyWindow:
@@ -8876,27 +8844,7 @@ _0807B5F8: .4byte gPlayerParty
 _0807B5FC: .4byte gStringVar2
 	thumb_func_end SetTradeSceneStrings
 
-	thumb_func_start DoTradeAnim
-DoTradeAnim:
-	push {lr}
-	ldr r0, _0807B614
-	ldr r0, [r0]
-	adds r0, #0xfa
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0807B618
-	bl DoTradeAnim_Wireless
-	b _0807B61C
-	.align 2, 0
-_0807B614: .4byte sTradeAnim
-_0807B618:
-	bl DoTradeAnim_Cable
-_0807B61C:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	thumb_func_end DoTradeAnim
+	.section .text.b6458_after_dotradeanim, "ax", %progbits
 
 	thumb_func_start DoTradeAnim_Cable
 DoTradeAnim_Cable:

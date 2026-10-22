@@ -8520,32 +8520,7 @@ _0803AD5C: .4byte sRuntimeWork2
 _0803AD60: .4byte BattleIntroPrintWildMonAttacked
 	thumb_func_end BattleIntroDrawPartySummaryScreens
 
-	thumb_func_start BattleIntroPrintTrainerWantsToBattle
-BattleIntroPrintTrainerWantsToBattle:
-	push {lr}
-	ldr r0, _0803AD8C
-	ldr r0, [r0]
-	cmp r0, #0
-	bne _0803AD86
-	movs r0, #1
-	bl GetBattlerAtPosition
-	ldr r1, _0803AD90
-	strb r0, [r1]
-	ldrb r1, [r1]
-	movs r0, #0
-	bl PrepareStringBattle
-	ldr r1, _0803AD94
-	ldr r0, _0803AD98
-	str r0, [r1]
-_0803AD86:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0803AD8C: .4byte gBattleControllerExecFlags
-_0803AD90: .4byte gActiveBattler
-_0803AD94: .4byte sRuntimeWork2
-_0803AD98: .4byte BattleIntroPrintOpponentSendsOut
-	thumb_func_end BattleIntroPrintTrainerWantsToBattle
+	.section .text.b6458_after_battleintroprinttrainerwantstobattle, "ax", %progbits
 
 	.section .text.b6451_after_battleintroprintwildmonattacked, "ax", %progbits
 
@@ -16188,34 +16163,7 @@ _0803EE28: .4byte gBattlescriptsForSafariActions
 _0803EE2C: .4byte gCurrentActionFuncId
 	thumb_func_end HandleAction_GoNear
 
-	thumb_func_start HandleAction_SafariZoneRun
-HandleAction_SafariZoneRun:
-	push {r4, lr}
-	ldr r2, _0803EE58
-	ldr r1, _0803EE5C
-	ldr r4, _0803EE60
-	ldrb r0, [r4]
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	strb r0, [r2]
-	movs r0, #0x11
-	bl PlaySE
-	ldr r0, _0803EE64
-	ldrb r0, [r0]
-	strb r0, [r4]
-	ldr r1, _0803EE68
-	movs r0, #4
-	strb r0, [r1]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0803EE58: .4byte gBattlerAttacker
-_0803EE5C: .4byte gBattlerByTurnOrder
-_0803EE60: .4byte gCurrentTurnActionNumber
-_0803EE64: .4byte gBattlersCount
-_0803EE68: .4byte gBattleOutcome
-	thumb_func_end HandleAction_SafariZoneRun
+	.section .text.b6458_after_handleaction_safarizonerun, "ax", %progbits
 
 	.section .text.b6392_after_handleaction_wallyballthrow, "ax", %progbits
 

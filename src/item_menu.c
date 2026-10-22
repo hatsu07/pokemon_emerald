@@ -1,3 +1,24 @@
+#if defined(B6458_ITEM_MENU_RESETBAGSCROLLPOSITIONS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gBagPosition[];extern void *memset(void *,int,unsigned long);
+void ResetBagScrollPositions(void){u8 *p=gBagPosition;p[5]=0;memset(p+8,0,10);memset(p+0x12,0,10);}
+#elif defined(B6458_ITEM_MENU_ITEMMENU_CONFIRMQUIZLADY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_Result;extern void BagMenu_RemoveSomeWindow(void);extern void Task_FadeAndCloseBagMenu(u8);
+void ItemMenu_ConfirmQuizLady(u8 taskId){gSpecialVar_Result=1;BagMenu_RemoveSomeWindow();Task_FadeAndCloseBagMenu(taskId);}
+#else
 #if defined(B6451_ITEM_MENU_CB2_CHOOSEBERRY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -229,3 +250,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

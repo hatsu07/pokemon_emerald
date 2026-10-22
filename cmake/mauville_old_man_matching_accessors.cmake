@@ -60,6 +60,12 @@ add_agbcc_module(B6455_MAUVILLE_OLD_MAN_GETSTORYBYSTATTELLERPLAYERNAME mauville_
 add_agbcc_module(B6455_MAUVILLE_OLD_MAN_SCRSPECIAL_HASSTORYTELLERALREADYRECORDED mauville_old_man_b6455_scrspecial_hasstorytelleralreadyrecorded NO_APPEND
     SOURCE mauville_old_man DEFINES B6455_MAUVILLE_OLD_MAN_SCRSPECIAL_HASSTORYTELLERALREADYRECORDED
     SYMBOL_SIZES "ScrSpecial_HasStorytellerAlreadyRecorded=44")
+add_agbcc_module(B6458_MAUVILLE_OLD_MAN_SCRSPECIAL_GIDDYSHOULDTELLANOTHERTALE mauville_old_man_b6458_scrspecial_giddyshouldtellanothertale NO_APPEND
+    SOURCE mauville_old_man DEFINES B6458_MAUVILLE_OLD_MAN_SCRSPECIAL_GIDDYSHOULDTELLANOTHERTALE
+    SYMBOL_SIZES "ScrSpecial_GiddyShouldTellAnotherTale=56")
+add_agbcc_module(B6458_MAUVILLE_OLD_MAN_STORYTELLERSETPLAYERNAME mauville_old_man_b6458_storytellersetplayername NO_APPEND
+    SOURCE mauville_old_man DEFINES B6458_MAUVILLE_OLD_MAN_STORYTELLERSETPLAYERNAME
+    SYMBOL_SIZES "StorytellerSetPlayerName=48")
 set(B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/mauville_old_man_matching_partial.ld")
 file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -77,6 +83,8 @@ file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6386_after_scrspecial_hasbardsongbeenchanged)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6426_scrspecial_playbardsong.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6426_after_scrspecial_playbardsong)\n"
+    "    \"${C_BUILD_DIR}/mauville_old_man_b6458_scrspecial_giddyshouldtellanothertale.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6458_after_scrspecial_giddyshouldtellanothertale)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_setupstoryteller.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.mauville_old_man_after_setupstoryteller)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_setuptrader.o\"(.text)\n"
@@ -99,6 +107,8 @@ file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6386_after_storytellersetrecordedtrainerstat)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6455_getstorybystattellerplayername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6455_after_getstorybystattellerplayername)\n"
+    "    \"${C_BUILD_DIR}/mauville_old_man_b6458_storytellersetplayername.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6458_after_storytellersetplayername)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6435_scrspecial_storytellerstorylistmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6435_after_scrspecial_storytellerstorylistmenu)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6442_script_storytellerdisplaystory.o\"(.text)\n"
@@ -138,6 +148,8 @@ add_custom_command(
         "${C_BUILD_DIR}/mauville_old_man_b6453_getfreestoryslot.o"
         "${C_BUILD_DIR}/mauville_old_man_b6455_getstorybystattellerplayername.o"
         "${C_BUILD_DIR}/mauville_old_man_b6455_scrspecial_hasstorytelleralreadyrecorded.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6458_scrspecial_giddyshouldtellanothertale.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6458_storytellersetplayername.o"
     DEPENDS "${ASM_BUILD_DIR}/mauville_old_man.o"
         "${C_BUILD_DIR}/mauville_old_man_getcurrentmauvilleoldman.o"
         "${C_BUILD_DIR}/mauville_old_man_resettraderflag.o"
@@ -162,4 +174,6 @@ add_custom_command(
         "${C_BUILD_DIR}/mauville_old_man_b6453_getfreestoryslot.o"
         "${C_BUILD_DIR}/mauville_old_man_b6455_getstorybystattellerplayername.o"
         "${C_BUILD_DIR}/mauville_old_man_b6455_scrspecial_hasstorytelleralreadyrecorded.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6458_scrspecial_giddyshouldtellanothertale.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6458_storytellersetplayername.o"
     VERBATIM)

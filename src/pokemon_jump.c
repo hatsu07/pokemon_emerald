@@ -1,3 +1,24 @@
+#if defined(B6458_POKEMON_JUMP_RESETMONSPRITESUBPRIORITIES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPokemonJumpGfx;extern void Gfx_ResetMonSpriteSubpriorities(void *);
+void ResetMonSpriteSubpriorities(void){Gfx_ResetMonSpriteSubpriorities(sPokemonJumpGfx);}
+#elif defined(B6458_POKEMON_JUMP_ISMONINTROBOUNCEACTIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPokemonJumpGfx;extern u32 Gfx_IsMonIntroBounceActive(void *);
+u32 IsMonIntroBounceActive(void){return Gfx_IsMonIntroBounceActive(sPokemonJumpGfx);}
+#else
 #if defined(B6453_POKEMON_JUMP_RESETVINEAFTERHIT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -448,3 +469,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6453 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

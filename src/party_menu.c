@@ -1,3 +1,24 @@
+#if defined(B6458_PARTY_MENU_TASK_TRYLEARNINGNEXTMOVEAFTERTEXT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 IsPartyMenuTextPrinterActive(void);extern void Task_TryLearningNextMove(u8);
+void Task_TryLearningNextMoveAfterText(u8 task){if((u8)IsPartyMenuTextPrinterActive()!=1)Task_TryLearningNextMove(task);}
+#elif defined(B6458_PARTY_MENU_CB2_PARTYMENUFROMSTARTMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void InitPartyMenu(u32,u32,u32,u32,u32,BFn,BFn);extern void Task_HandleChooseMonInput(u8);extern void CB2_ReturnToFieldWithOpenMenu(void);
+void CB2_PartyMenuFromStartMenu(void){InitPartyMenu(0,0,0,0,0,(BFn)Task_HandleChooseMonInput,CB2_ReturnToFieldWithOpenMenu);}
+#else
 #if defined(B6453_PARTY_MENU_HM_SURF_RUN_DP02SCR)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -376,3 +397,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6453 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

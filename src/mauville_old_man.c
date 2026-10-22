@@ -1,3 +1,24 @@
+#if defined(B6458_MAUVILLE_OLD_MAN_SCRSPECIAL_GIDDYSHOULDTELLANOTHERTALE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr;extern u16 gSpecialVar_Result;
+void ScrSpecial_GiddyShouldTellAnotherTale(void){u8 *p=gSaveBlock1Ptr+0x2e28;if(p[1]==10){gSpecialVar_Result=0;p[1]=0;}else{gSpecialVar_Result=1;}}
+#elif defined(B6458_MAUVILLE_OLD_MAN_STORYTELLERSETPLAYERNAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sStorytellerPtr;extern void *memset(void *,int,unsigned long);extern void *memcpy(void *,const void *,unsigned long);
+void StorytellerSetPlayerName(u32 index,u8 *name){u8 **ref=&sStorytellerPtr;u32 offset=(index<<3)-index;offset+=8;{u8 *dest=*ref+offset;memset(dest,255,7);memcpy(dest,name,7);}}
+#else
 #if defined(B6455_MAUVILLE_OLD_MAN_GETSTORYBYSTATTELLERPLAYERNAME)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -234,3 +255,5 @@ void SetupTrader(void) { Storyteller_ResetFlag(); }
 #endif /* Batch6453 proven ROM-exact pure-C slices */
 
 #endif /* Batch6455 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

@@ -11569,24 +11569,7 @@ _0801153C: .4byte 0x993
 
 	.section .text.b6359_after_rfugetstatus, "ax", %progbits
 
-	thumb_func_start RfuHasErrored
-RfuHasErrored:
-	push {lr}
-	bl RfuGetStatus
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	subs r0, #1
-	cmp r0, #1
-	bls _08011584
-	movs r0, #0
-	b _08011586
-_08011584:
-	movs r0, #1
-_08011586:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end RfuHasErrored
+	.section .text.b6458_after_rfuhaserrored, "ax", %progbits
 
 	.section .text.b6366_after_rfu_isplayerexchangeactive, "ax", %progbits
 

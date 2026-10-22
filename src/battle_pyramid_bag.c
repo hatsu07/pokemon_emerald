@@ -1,3 +1,14 @@
+#if defined(B6458_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGSPRITE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gPyramidBagMenu;extern u8 sBattlePyramidBagSpriteTemplate[];extern u8 CreateSprite(const void *,s16,s16,u8);
+void CreatePyramidBagSprite(void){u8 *p=gPyramidBagMenu+0x804;*p=CreateSprite(sBattlePyramidBagSpriteTemplate,0x44,0x38,0);}
+#else
 #if defined(B6453_BATTLE_PYRAMID_BAG_TASK_WAITCLOSEERRORMESSAGE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -196,3 +207,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6453 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

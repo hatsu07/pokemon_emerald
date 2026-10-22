@@ -107,6 +107,12 @@ add_agbcc_module(B6451_POKEMON_JUMP_INCREMENTGAMESWITHMAXPLAYERS pokemon_jump_b6
 add_agbcc_module(B6453_POKEMON_JUMP_RESETVINEAFTERHIT pokemon_jump_b6453_resetvineafterhit NO_APPEND
     SOURCE pokemon_jump DEFINES B6453_POKEMON_JUMP_RESETVINEAFTERHIT
     SYMBOL_SIZES "ResetVineAfterHit=36")
+add_agbcc_module(B6458_POKEMON_JUMP_RESETMONSPRITESUBPRIORITIES pokemon_jump_b6458_resetmonspritesubpriorities NO_APPEND
+    SOURCE pokemon_jump DEFINES B6458_POKEMON_JUMP_RESETMONSPRITESUBPRIORITIES
+    SYMBOL_SIZES "ResetMonSpriteSubpriorities=20")
+add_agbcc_module(B6458_POKEMON_JUMP_ISMONINTROBOUNCEACTIVE pokemon_jump_b6458_ismonintrobounceactive NO_APPEND
+    SOURCE pokemon_jump DEFINES B6458_POKEMON_JUMP_ISMONINTROBOUNCEACTIVE
+    SYMBOL_SIZES "IsMonIntroBounceActive=20")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -168,6 +174,10 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_startmonhitshake)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitflash.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_startmonhitflash)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6458_resetmonspritesubpriorities.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6458_after_resetmonspritesubpriorities)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6458_ismonintrobounceactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6458_after_ismonintrobounceactive)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_task_updatebonus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_task_updatebonus)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o\"(.text)\n"
@@ -230,6 +240,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6451_task_updatebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6451_incrementgameswithmaxplayers.o"
         "${C_BUILD_DIR}/pokemon_jump_b6453_resetvineafterhit.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6458_resetmonspritesubpriorities.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6458_ismonintrobounceactive.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -269,4 +281,6 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6451_task_updatebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6451_incrementgameswithmaxplayers.o"
         "${C_BUILD_DIR}/pokemon_jump_b6453_resetvineafterhit.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6458_resetmonspritesubpriorities.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6458_ismonintrobounceactive.o"
     VERBATIM)

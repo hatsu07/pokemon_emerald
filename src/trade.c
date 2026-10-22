@@ -1,3 +1,34 @@
+#if defined(B6458_TRADE_CB_PRINTISTHISTRADEOKAY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sTradeMenu;extern void PrintIsThisTradeOkay(void);
+void CB_PrintIsThisTradeOkay(void){u8 *p=sTradeMenu;if(*(u16 *)(p+0x74)==0x505){PrintIsThisTradeOkay();sTradeMenu[0x6f]=0xe;}}
+#elif defined(B6458_TRADE_PRINTTRADEPARTNERPARTYNICKNAMES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void rbox_fill_rectangle(u8);extern void PrintPartyNicknames(u8);
+void PrintTradePartnerPartyNicknames(void){rbox_fill_rectangle(1);PrintPartyNicknames(1);}
+#elif defined(B6458_TRADE_DOTRADEANIM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sTradeAnim;extern u8 DoTradeAnim_Wireless(void);extern u8 DoTradeAnim_Cable(void);
+u8 DoTradeAnim(void){u8 a=sTradeAnim[0xfa];u8 v;if(a==0)v=DoTradeAnim_Wireless();else v=DoTradeAnim_Cable();return v;}
+#else
 #if defined(B6451_TRADE_TASK_DRAWSELECTIONSUMMARY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -258,3 +289,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6444 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

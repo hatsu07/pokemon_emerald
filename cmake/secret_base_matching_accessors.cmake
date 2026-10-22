@@ -48,6 +48,9 @@ add_agbcc_module(B6451_SECRET_BASE_MOVEOUTOFSECRETBASE secret_base_b6451_moveout
 add_agbcc_module(B6451_SECRET_BASE_TRYSAVEREGISTEREDDUPLICATE secret_base_b6451_trysaveregisteredduplicate NO_APPEND
     SOURCE secret_base DEFINES B6451_SECRET_BASE_TRYSAVEREGISTEREDDUPLICATE
     SYMBOL_SIZES "TrySaveRegisteredDuplicate=36")
+add_agbcc_module(B6458_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE_JP secret_base_b6458_registrymenu_oncursormove_jp NO_APPEND
+    SOURCE secret_base DEFINES B6458_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE_JP
+    SYMBOL_SIZES "RegistryMenu_OnCursorMove_JP=20")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -77,6 +80,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6442_after_showsecretbasedecorationmenu)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6442_showsecretbaseregistrymenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6442_after_showsecretbaseregistrymenu)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6458_registrymenu_oncursormove_jp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6458_after_registrymenu_oncursormove_jp)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6435_showregistrymenudeleteyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6435_after_showregistrymenudeleteyesno)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6426_deleteregistry_yes_showdeletedmessage.o\"(.text)\n"
@@ -111,6 +116,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6451_trysetcursecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6451_moveoutofsecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o"
+        "${C_BUILD_DIR}/secret_base_b6458_registrymenu_oncursormove_jp.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -130,4 +136,5 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6451_trysetcursecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6451_moveoutofsecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o"
+        "${C_BUILD_DIR}/secret_base_b6458_registrymenu_oncursormove_jp.o"
     VERBATIM)

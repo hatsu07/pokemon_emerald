@@ -1,3 +1,34 @@
+#if defined(B6458_UNION_ROOM_CHAT_PREPARESENDBUFFER_LEAVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock2Ptr;extern u8 *sWork;extern u8 *StringCopy(u8 *,const u8 *);extern void RfuSetNormalDisconnectMode(void);
+void PrepareSendBuffer_Leave(u8 *dest){dest[0]=3;StringCopy(dest+1,gSaveBlock2Ptr);dest[9]=sWork[0x13];RfuSetNormalDisconnectMode();}
+#elif defined(B6458_UNION_ROOM_CHAT_HIDEYESNOMENUWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sDisplayWork;extern void ClearStdWindowAndFrameToTransparent(u8,u8);extern void ClearWindowTilemap(u8);
+void HideYesNoMenuWindow(void){u8 *p=sDisplayWork;u16 win=*(u16 *)(p+0x18);if(win!=0xff){ClearStdWindowAndFrameToTransparent((u8)win,0);ClearWindowTilemap(sDisplayWork[0x18]);}}
+#elif defined(B6458_UNION_ROOM_CHAT_SETREGISTEREDTEXTPALETTE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sUnionRoomChatInterfacePal[];extern u8 IndexOfSpritePaletteTag(u16);extern void LoadPalette(const void *,u16,u16);
+void SetRegisteredTextPalette(u32 index){u8 *p=sUnionRoomChatInterfacePal+2+(index<<2);u32 slot=IndexOfSpritePaletteTag(0);u32 pal=((slot<<24)>>4)+0x1010000;LoadPalette(p,(u16)(pal>>16),4);}
+#else
 #if defined(B6451_UNION_ROOM_CHAT_GETLASTCHAROFMESSAGEPTR)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -296,3 +327,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6444 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

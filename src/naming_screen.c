@@ -1,3 +1,24 @@
+#if defined(B6458_NAMING_SCREEN_KEYBOARDKEYHANDLER_BACKSPACE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void TryStartButtonFlash(u8,u8,u8);extern void DeleteTextCharacter(void);
+u32 KeyboardKeyHandler_Backspace(u8 id){TryStartButtonFlash(1,1,0);if(id==5)DeleteTextCharacter();return 0;}
+#elif defined(B6458_NAMING_SCREEN_NAMINGSCREEN_TURNOFFSCREEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void SetVBlankCallback(BFn);extern void SetHBlankCallback(BFn);
+void NamingScreen_TurnOffScreen(void){SetVBlankCallback(0);SetHBlankCallback(0);}
+#else
 #if defined(B6453_NAMING_SCREEN_NAMINGSCREEN_PAGETONEXTGFXID)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -306,3 +327,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6453 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

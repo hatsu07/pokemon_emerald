@@ -2271,19 +2271,7 @@ _080EAA44: .4byte sSaveAndFrontendWork24
 _080EAA48: .4byte sRegistryListMenuTemplate
 	thumb_func_end BuildRegistryMenuItems
 
-	thumb_func_start RegistryMenu_OnCursorMove_JP
-RegistryMenu_OnCursorMove_JP:
-	push {lr}
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	cmp r1, #1
-	beq _080EAA5C
-	movs r0, #5
-	bl PlaySE
-_080EAA5C:
-	pop {r0}
-	bx r0
-	thumb_func_end RegistryMenu_OnCursorMove_JP
+	.section .text.b6458_after_registrymenu_oncursormove_jp, "ax", %progbits
 
 	thumb_func_start FinalizeRegistryMenu
 FinalizeRegistryMenu:

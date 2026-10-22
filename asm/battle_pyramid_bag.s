@@ -3768,27 +3768,7 @@ _081C66AC: .4byte 0xFFFF0000
 _081C66B0: .4byte 0x1024
 	thumb_func_end LoadPyramidBagPalette
 
-	thumb_func_start CreatePyramidBagSprite
-CreatePyramidBagSprite:
-	push {r4, lr}
-	ldr r0, _081C66D4
-	ldr r4, [r0]
-	ldr r0, _081C66D8
-	adds r4, r4, r0
-	ldr r0, _081C66DC
-	movs r1, #0x44
-	movs r2, #0x38
-	movs r3, #0
-	bl CreateSprite
-	strb r0, [r4]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C66D4: .4byte gPyramidBagMenu
-_081C66D8: .4byte 0x804
-_081C66DC: .4byte sBattlePyramidBagSpriteTemplate
-	thumb_func_end CreatePyramidBagSprite
+	.section .text.b6458_after_createpyramidbagsprite, "ax", %progbits
 
 	thumb_func_start ShakePyramidBag
 ShakePyramidBag:

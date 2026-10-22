@@ -1,3 +1,24 @@
+#if defined(B6458_LINK_STARTSENDINGKEYSTOLINK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gWirelessCommType;extern BFn sLinkWork39;extern void StartSendingKeysToRfu(void);extern void LinkCB_SendHeldKeys(void);
+void StartSendingKeysToLink(void){if(gWirelessCommType)StartSendingKeysToRfu();sLinkWork39=LinkCB_SendHeldKeys;}
+#elif defined(B6458_LINK_SETBLOCKRECEIVEDFLAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gWirelessCommType;extern u8 sLinkWork21[];extern void Rfu_SetBlockReceivedFlag(u8);
+void SetBlockReceivedFlag(u8 player){if(gWirelessCommType==1)Rfu_SetBlockReceivedFlag(player);else sLinkWork21[player]=1;}
+#else
 #if defined(B6455_LINK_RESETLINKPLAYERS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -377,3 +398,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6455 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

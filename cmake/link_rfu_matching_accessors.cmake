@@ -145,6 +145,9 @@ add_agbcc_module(B6453_LINK_RFU_RESETHOSTRFUGAMEDATA link_rfu_b6453_resethostrfu
 add_agbcc_module(B6455_LINK_RFU_WAITRFUSTATE link_rfu_b6455_waitrfustate NO_APPEND
     SOURCE link_rfu DEFINES B6455_LINK_RFU_WAITRFUSTATE
     SYMBOL_SIZES "WaitRfuState=36")
+add_agbcc_module(B6458_LINK_RFU_RFUHASERRORED link_rfu_b6458_rfuhaserrored NO_APPEND
+    SOURCE link_rfu DEFINES B6458_LINK_RFU_RFUHASERRORED
+    SYMBOL_SIZES "RfuHasErrored=28")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -228,6 +231,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfusetstatus)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfugetstatus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfugetstatus)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6458_rfuhaserrored.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6458_after_rfuhaserrored)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6366_rfu_isplayerexchangeactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfu_isplayerexchangeactive)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_ismaster.o\"(.text)\n"
@@ -304,6 +309,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6453_clearselectedlinkplayerids.o"
         "${C_BUILD_DIR}/link_rfu_b6453_resethostrfugamedata.o"
         "${C_BUILD_DIR}/link_rfu_b6455_waitrfustate.o"
+        "${C_BUILD_DIR}/link_rfu_b6458_rfuhaserrored.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -355,4 +361,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6453_clearselectedlinkplayerids.o"
         "${C_BUILD_DIR}/link_rfu_b6453_resethostrfugamedata.o"
         "${C_BUILD_DIR}/link_rfu_b6455_waitrfustate.o"
+        "${C_BUILD_DIR}/link_rfu_b6458_rfuhaserrored.o"
     VERBATIM)

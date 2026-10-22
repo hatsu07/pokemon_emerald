@@ -1,3 +1,23 @@
+#if defined(B6458_EASY_CHAT_DRAWLOWERWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void PutWindowTilemap(u8);extern void CopyBgTilemapBufferToVram(u8);
+void DrawLowerWindow(void){PutWindowTilemap(2);CopyBgTilemapBufferToVram(2);}
+#elif defined(B6458_EASY_CHAT_INITIALIZEEASYCHATWORDARRAY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+void InitializeEasyChatWordArray(u16 *p,u16 count){u16 remaining=(u16)(count-1);if(remaining!=0xffff){u16 fill=0xffff;do{*p=fill;p++;remaining--; }while(remaining!=0xffff);}}
+#else
 #if defined(B6455_EASY_CHAT_GETFOOTEROPTIONXOFFSET)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -447,3 +467,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6453 proven ROM-exact pure-C slices */
 
 #endif /* Batch6455 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

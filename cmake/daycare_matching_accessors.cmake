@@ -62,6 +62,9 @@ add_agbcc_module(B6451_DAYCARE_TAKESELECTEDPOKEMONMONFROMDAYCARESHIFTSLOTS dayca
 add_agbcc_module(B6451_DAYCARE_GETNUMLEVELSGAINEDFROMSTEPS daycare_b6451_getnumlevelsgainedfromsteps NO_APPEND
     SOURCE daycare DEFINES B6451_DAYCARE_GETNUMLEVELSGAINEDFROMSTEPS
     SYMBOL_SIZES "GetNumLevelsGainedFromSteps=44")
+add_agbcc_module(B6458_DAYCARE_GETDAYCARECOST daycare_b6458_getdaycarecost NO_APPEND
+    SOURCE daycare DEFINES B6458_DAYCARE_GETDAYCARECOST
+    SYMBOL_SIZES "GetDaycareCost=44")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -81,6 +84,8 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6451_after_getnumlevelsgainedfromsteps)\n"
     "    \"${C_BUILD_DIR}/daycare_getdaycarecostformon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getdaycarecostformon)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6458_getdaycarecost.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6458_after_getdaycarecost)\n"
     "    \"${C_BUILD_DIR}/daycare_b6389_debug_adddaycaresteps.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6389_after_debug_adddaycaresteps)\n"
     "    \"${C_BUILD_DIR}/daycare_b6435_cleardaycaremon.o\"(.text)\n"
@@ -137,6 +142,7 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6444_appendmongendersymbol.o"
         "${C_BUILD_DIR}/daycare_b6451_takeselectedpokemonmonfromdaycareshiftslots.o"
         "${C_BUILD_DIR}/daycare_b6451_getnumlevelsgainedfromsteps.o"
+        "${C_BUILD_DIR}/daycare_b6458_getdaycarecost.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -160,4 +166,5 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6444_appendmongendersymbol.o"
         "${C_BUILD_DIR}/daycare_b6451_takeselectedpokemonmonfromdaycareshiftslots.o"
         "${C_BUILD_DIR}/daycare_b6451_getnumlevelsgainedfromsteps.o"
+        "${C_BUILD_DIR}/daycare_b6458_getdaycarecost.o"
     VERBATIM)

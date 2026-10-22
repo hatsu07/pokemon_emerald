@@ -1,3 +1,14 @@
+#if defined(B6458_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE_JP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void PlaySE(u16);
+void RegistryMenu_OnCursorMove_JP(u8 index,u8 flag){if(flag!=1)PlaySE(5);}
+#else
 #if defined(B6451_SECRET_BASE_TRYSETCURSECRETBASE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -227,3 +238,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6446 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

@@ -2817,26 +2817,7 @@ _080E3A52:
 	bx r1
 	thumb_func_end KeyboardKeyHandler_Page
 
-	thumb_func_start KeyboardKeyHandler_Backspace
-KeyboardKeyHandler_Backspace:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #1
-	movs r1, #1
-	movs r2, #0
-	bl TryStartButtonFlash
-	cmp r4, #5
-	bne _080E3A72
-	bl DeleteTextCharacter
-_080E3A72:
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end KeyboardKeyHandler_Backspace
+	.section .text.b6458_after_keyboardkeyhandler_backspace, "ax", %progbits
 
 	thumb_func_start KeyboardKeyHandler_OK
 KeyboardKeyHandler_OK:
@@ -4493,17 +4474,7 @@ CB2_NamingScreen:
 	.align 2, 0
 	thumb_func_end CB2_NamingScreen
 
-	thumb_func_start NamingScreen_TurnOffScreen
-NamingScreen_TurnOffScreen:
-	push {lr}
-	movs r0, #0
-	bl SetVBlankCallback
-	movs r0, #0
-	bl SetHBlankCallback
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end NamingScreen_TurnOffScreen
+	.section .text.b6458_after_namingscreen_turnoffscreen, "ax", %progbits
 
 	.section .text.b6435_after_namingscreen_initdisplaymode, "ax", %progbits
 

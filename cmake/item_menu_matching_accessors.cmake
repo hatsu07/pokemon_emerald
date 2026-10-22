@@ -64,11 +64,19 @@ add_agbcc_module(B6451_ITEM_MENU_CB2_GOTOSELLMENU item_menu_b6451_cb2_gotosellme
 add_agbcc_module(B6451_ITEM_MENU_CB2_GOTOITEMDEPOSITMENU item_menu_b6451_cb2_gotoitemdepositmenu NO_APPEND
     SOURCE item_menu DEFINES B6451_ITEM_MENU_CB2_GOTOITEMDEPOSITMENU
     SYMBOL_SIZES "CB2_GoToItemDepositMenu=20")
+add_agbcc_module(B6458_ITEM_MENU_RESETBAGSCROLLPOSITIONS item_menu_b6458_resetbagscrollpositions NO_APPEND
+    SOURCE item_menu DEFINES B6458_ITEM_MENU_RESETBAGSCROLLPOSITIONS
+    SYMBOL_SIZES "ResetBagScrollPositions=44")
+add_agbcc_module(B6458_ITEM_MENU_ITEMMENU_CONFIRMQUIZLADY item_menu_b6458_itemmenu_confirmquizlady NO_APPEND
+    SOURCE item_menu DEFINES B6458_ITEM_MENU_ITEMMENU_CONFIRMQUIZLADY
+    SYMBOL_SIZES "ItemMenu_ConfirmQuizLady=36")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6458_resetbagscrollpositions.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6458_after_resetbagscrollpositions)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6435_cb2_bagmenufromstartmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_cb2_bagmenufromstartmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6451_cb2_chooseberry.o\"(.text)\n"
@@ -107,6 +115,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_bag_menu_leave_maybe_3)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_cb2_favorladyexitbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_cb2_favorladyexitbagmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6458_itemmenu_confirmquizlady.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6458_after_itemmenu_confirmquizlady)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_cb2_quizladyexitbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6442_bag_menu_remove_money_window.o\"(.text)\n"
@@ -139,6 +149,8 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6451_cb2_chooseberry.o"
         "${C_BUILD_DIR}/item_menu_b6451_cb2_gotosellmenu.o"
         "${C_BUILD_DIR}/item_menu_b6451_cb2_gotoitemdepositmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6458_resetbagscrollpositions.o"
+        "${C_BUILD_DIR}/item_menu_b6458_itemmenu_confirmquizlady.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -162,4 +174,6 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6451_cb2_chooseberry.o"
         "${C_BUILD_DIR}/item_menu_b6451_cb2_gotosellmenu.o"
         "${C_BUILD_DIR}/item_menu_b6451_cb2_gotoitemdepositmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6458_resetbagscrollpositions.o"
+        "${C_BUILD_DIR}/item_menu_b6458_itemmenu_confirmquizlady.o"
     VERBATIM)

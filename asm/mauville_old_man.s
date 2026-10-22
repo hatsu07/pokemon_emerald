@@ -329,35 +329,7 @@ _0812089C: .4byte gStringVar1
 _081208A0: .4byte gSpecialVar_Result
 	thumb_func_end ScrSpecial_HipsterTeachWord
 
-	thumb_func_start ScrSpecial_GiddyShouldTellAnotherTale
-ScrSpecial_GiddyShouldTellAnotherTale:
-	push {lr}
-	ldr r0, _081208C0
-	ldr r0, [r0]
-	ldr r1, _081208C4
-	adds r2, r0, r1
-	ldrb r0, [r2, #1]
-	cmp r0, #0xa
-	bne _081208CC
-	ldr r1, _081208C8
-	movs r0, #0
-	strh r0, [r1]
-	strb r0, [r2, #1]
-	b _081208D2
-	.align 2, 0
-_081208C0: .4byte gSaveBlock1Ptr
-_081208C4: .4byte 0x00002E28
-_081208C8: .4byte gSpecialVar_Result
-_081208CC:
-	ldr r1, _081208D8
-	movs r0, #1
-	strh r0, [r1]
-_081208D2:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081208D8: .4byte gSpecialVar_Result
-	thumb_func_end ScrSpecial_GiddyShouldTellAnotherTale
+	.section .text.b6458_after_scrspecial_giddyshouldtellanothertale, "ax", %progbits
 
 	thumb_func_start ScrSpecial_GenerateGiddyLine
 ScrSpecial_GenerateGiddyLine:
@@ -1305,30 +1277,7 @@ _081210C2:
 
 	.section .text.b6455_after_getstorybystattellerplayername, "ax", %progbits
 
-	thumb_func_start StorytellerSetPlayerName
-StorytellerSetPlayerName:
-	push {r4, r5, lr}
-	adds r5, r1, #0
-	ldr r2, _08121124
-	lsls r1, r0, #3
-	subs r1, r1, r0
-	adds r1, #8
-	ldr r4, [r2]
-	adds r4, r4, r1
-	adds r0, r4, #0
-	movs r1, #0xff
-	movs r2, #7
-	bl memset
-	adds r0, r4, #0
-	adds r1, r5, #0
-	movs r2, #7
-	bl memcpy
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08121124: .4byte sStorytellerPtr
-	thumb_func_end StorytellerSetPlayerName
+	.section .text.b6458_after_storytellersetplayername, "ax", %progbits
 
 	thumb_func_start StorytellerRecordNewStat
 StorytellerRecordNewStat:

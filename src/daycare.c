@@ -1,3 +1,14 @@
+#if defined(B6458_DAYCARE_GETDAYCARECOST)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr;extern u16 gSpecialVar_0x8004;extern u16 gSpecialVar_0x8005;extern u16 GetDaycareCostForMon(u8 *,u8);
+void GetDaycareCost(void){u8 *p=gSaveBlock1Ptr+0x3030;u8 index=*(u8 *)&gSpecialVar_0x8004;gSpecialVar_0x8005=GetDaycareCostForMon(p,index);}
+#else
 #if defined(B6451_DAYCARE_TAKESELECTEDPOKEMONMONFROMDAYCARESHIFTSLOTS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -243,3 +254,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6444 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

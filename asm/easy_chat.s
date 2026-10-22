@@ -6541,17 +6541,7 @@ _0811DE84:
 	bx r0
 	thumb_func_end AdjustBgTilemapForFooter
 
-	thumb_func_start DrawLowerWindow
-DrawLowerWindow:
-	push {lr}
-	movs r0, #2
-	bl PutWindowTilemap
-	movs r0, #2
-	bl CopyBgTilemapBufferToVram
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DrawLowerWindow
+	.section .text.b6458_after_drawlowerwindow, "ax", %progbits
 
 	thumb_func_start InitLowerWindowText
 InitLowerWindowText:
@@ -10566,33 +10556,7 @@ _0811FDDA:
 	bx r1
 	thumb_func_end IsEasyChatWordUnlocked
 
-	thumb_func_start InitializeEasyChatWordArray
-InitializeEasyChatWordArray:
-	push {lr}
-	adds r2, r0, #0
-	lsls r1, r1, #0x10
-	ldr r0, _0811FE08
-	adds r1, r1, r0
-	lsrs r0, r1, #0x10
-	ldr r1, _0811FE0C
-	cmp r0, r1
-	beq _0811FE02
-	adds r3, r1, #0
-_0811FDF4:
-	strh r3, [r2]
-	adds r2, #2
-	subs r0, #1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, r1
-	bne _0811FDF4
-_0811FE02:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811FE08: .4byte 0xFFFF0000
-_0811FE0C: .4byte 0x0000FFFF
-	thumb_func_end InitializeEasyChatWordArray
+	.section .text.b6458_after_initializeeasychatwordarray, "ax", %progbits
 
 	thumb_func_start InitQuestionnaireWords
 InitQuestionnaireWords:

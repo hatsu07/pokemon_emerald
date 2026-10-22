@@ -1,3 +1,14 @@
+#if defined(B6458_LINK_RFU_RFUHASERRORED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 RfuGetStatus(void);
+u32 RfuHasErrored(void){u32 value=(u8)RfuGetStatus();value--;if(value<=1)return 1;return 0;}
+#else
 #if defined(B6455_LINK_RFU_WAITRFUSTATE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -514,3 +525,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6453 proven ROM-exact pure-C slices */
 
 #endif /* Batch6455 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

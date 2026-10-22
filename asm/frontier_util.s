@@ -6056,26 +6056,7 @@ _081A49C0: .4byte 0x000040CF
 _081A49C4: .4byte sFrontierBrainObjEventGfx
 	thumb_func_end IsFrontierBrainFemale
 
-	thumb_func_start SetFrontierBrainEventObjGfx_2
-SetFrontierBrainEventObjGfx_2:
-	push {lr}
-	ldr r0, _081A49E8
-	bl VarGet
-	lsls r0, r0, #0x10
-	ldr r2, _081A49EC
-	ldr r1, _081A49F0
-	lsrs r0, r0, #0xf
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	adds r0, r2, #0
-	bl VarSet
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A49E8: .4byte 0x000040CF
-_081A49EC: .4byte 0x4010
-_081A49F0: .4byte sFrontierBrainObjEventGfx
-	thumb_func_end SetFrontierBrainEventObjGfx_2
+	.section .text.b6458_after_setfrontierbraineventobjgfx_2, "ax", %progbits
 
 	thumb_func_start CreateFrontierBrainPokemon
 CreateFrontierBrainPokemon:

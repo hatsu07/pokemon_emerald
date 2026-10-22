@@ -6600,17 +6600,7 @@ StopMonHitFlash:
 _0802DAD4: .4byte sPokemonJumpGfx
 	thumb_func_end StopMonHitFlash
 
-	thumb_func_start ResetMonSpriteSubpriorities
-ResetMonSpriteSubpriorities:
-	push {lr}
-	ldr r0, _0802DAE8
-	ldr r0, [r0]
-	bl Gfx_ResetMonSpriteSubpriorities
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802DAE8: .4byte sPokemonJumpGfx
-	thumb_func_end ResetMonSpriteSubpriorities
+	.section .text.b6458_after_resetmonspritesubpriorities, "ax", %progbits
 
 	thumb_func_start StartMonIntroBounce
 StartMonIntroBounce:
@@ -6625,17 +6615,7 @@ StartMonIntroBounce:
 _0802DAFC: .4byte sPokemonJumpGfx
 	thumb_func_end StartMonIntroBounce
 
-	thumb_func_start IsMonIntroBounceActive
-IsMonIntroBounceActive:
-	push {lr}
-	ldr r0, _0802DB10
-	ldr r0, [r0]
-	bl Gfx_IsMonIntroBounceActive
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0802DB10: .4byte sPokemonJumpGfx
-	thumb_func_end IsMonIntroBounceActive
+	.section .text.b6458_after_ismonintrobounceactive, "ax", %progbits
 
 	thumb_func_start AddPlayerNameWindows
 AddPlayerNameWindows:

@@ -137,6 +137,12 @@ add_agbcc_module(B6453_EASY_CHAT_ISSELECTEDWORDINDEXINVALID easy_chat_b6453_isse
 add_agbcc_module(B6455_EASY_CHAT_GETFOOTEROPTIONXOFFSET easy_chat_b6455_getfooteroptionxoffset NO_APPEND
     SOURCE easy_chat DEFINES B6455_EASY_CHAT_GETFOOTEROPTIONXOFFSET
     SYMBOL_SIZES "GetFooterOptionXOffset=40")
+add_agbcc_module(B6458_EASY_CHAT_DRAWLOWERWINDOW easy_chat_b6458_drawlowerwindow NO_APPEND
+    SOURCE easy_chat DEFINES B6458_EASY_CHAT_DRAWLOWERWINDOW
+    SYMBOL_SIZES "DrawLowerWindow=20")
+add_agbcc_module(B6458_EASY_CHAT_INITIALIZEEASYCHATWORDARRAY easy_chat_b6458_initializeeasychatwordarray NO_APPEND
+    SOURCE easy_chat DEFINES B6458_EASY_CHAT_INITIALIZEEASYCHATWORDARRAY
+    SYMBOL_SIZES "InitializeEasyChatWordArray=48")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -210,6 +216,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6428_after_starteasychatfunction)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_createeasychatyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_createeasychatyesnomenu)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6458_drawlowerwindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6458_after_drawlowerwindow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6442_printinitialwordselecttext.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_printinitialwordselecttext)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6426_clearwordselectwindow.o\"(.text)\n"
@@ -236,6 +244,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6444_after_getunlockedeasychatgroupid)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6455_getfooteroptionxoffset.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6455_after_getfooteroptionxoffset)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6458_initializeeasychatwordarray.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6458_after_initializeeasychatwordarray)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -290,6 +300,8 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o"
         "${C_BUILD_DIR}/easy_chat_b6453_isselectedwordindexinvalid.o"
         "${C_BUILD_DIR}/easy_chat_b6455_getfooteroptionxoffset.o"
+        "${C_BUILD_DIR}/easy_chat_b6458_drawlowerwindow.o"
+        "${C_BUILD_DIR}/easy_chat_b6458_initializeeasychatwordarray.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -339,4 +351,6 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o"
         "${C_BUILD_DIR}/easy_chat_b6453_isselectedwordindexinvalid.o"
         "${C_BUILD_DIR}/easy_chat_b6455_getfooteroptionxoffset.o"
+        "${C_BUILD_DIR}/easy_chat_b6458_drawlowerwindow.o"
+        "${C_BUILD_DIR}/easy_chat_b6458_initializeeasychatwordarray.o"
     VERBATIM)

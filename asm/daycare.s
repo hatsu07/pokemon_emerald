@@ -473,26 +473,7 @@ _0806F914: .4byte gStringVar2
 
 	.section .text.daycare_after_getdaycarecostformon, "ax", %progbits
 
-	thumb_func_start GetDaycareCost
-GetDaycareCost:
-	push {lr}
-	ldr r0, _0806F94C
-	ldr r0, [r0]
-	ldr r1, _0806F950
-	adds r0, r0, r1
-	ldr r1, _0806F954
-	ldrb r1, [r1]
-	bl GetDaycareCostForMon
-	ldr r1, _0806F958
-	strh r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0806F94C: .4byte gSaveBlock1Ptr
-_0806F950: .4byte 0x3030
-_0806F954: .4byte gSpecialVar_0x8004
-_0806F958: .4byte gSpecialVar_0x8005
-	thumb_func_end GetDaycareCost
+	.section .text.b6458_after_getdaycarecost, "ax", %progbits
 
 	.section .text.b6389_after_debug_adddaycaresteps, "ax", %progbits
 

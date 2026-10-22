@@ -3,28 +3,7 @@
 .text
 .syntax unified
 
-	thumb_func_start ResetBagScrollPositions
-ResetBagScrollPositions:
-	push {r4, lr}
-	ldr r4, _081AA910
-	movs r0, #0
-	strb r0, [r4, #5]
-	adds r0, r4, #0
-	adds r0, #8
-	movs r1, #0
-	movs r2, #0xa
-	bl memset
-	adds r4, #0x12
-	adds r0, r4, #0
-	movs r1, #0
-	movs r2, #0xa
-	bl memset
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AA910: .4byte gBagPosition
-	thumb_func_end ResetBagScrollPositions
+	.section .text.b6458_after_resetbagscrollpositions, "ax", %progbits
 
 	.section .text.b6435_after_cb2_bagmenufromstartmenu, "ax", %progbits
 
@@ -6076,24 +6055,7 @@ _081ADCC4: .4byte gSpecialVar_Result
 
 	.section .text.b6406_after_cb2_favorladyexitbagmenu, "ax", %progbits
 
-	thumb_func_start ItemMenu_ConfirmQuizLady
-ItemMenu_ConfirmQuizLady:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r1, _081ADD08
-	movs r0, #1
-	strh r0, [r1]
-	bl BagMenu_RemoveSomeWindow
-	adds r0, r4, #0
-	bl Task_FadeAndCloseBagMenu
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ADD08: .4byte gSpecialVar_Result
-	thumb_func_end ItemMenu_ConfirmQuizLady
+	.section .text.b6458_after_itemmenu_confirmquizlady, "ax", %progbits
 
 	.section .text.b6406_after_cb2_quizladyexitbagmenu, "ax", %progbits
 

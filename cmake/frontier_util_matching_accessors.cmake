@@ -47,6 +47,9 @@ add_agbcc_module(B6451_FRONTIER_UTIL_FACTORYGETWINSTREAK frontier_util_b6451_fac
 add_agbcc_module(B6451_FRONTIER_UTIL_PALACEGETWINSTREAK frontier_util_b6451_palacegetwinstreak NO_APPEND
     SOURCE frontier_util DEFINES B6451_FRONTIER_UTIL_PALACEGETWINSTREAK
     SYMBOL_SIZES "PalaceGetWinStreak=48")
+add_agbcc_module(B6458_FRONTIER_UTIL_SETFRONTIERBRAINEVENTOBJGFX_2 frontier_util_b6458_setfrontierbraineventobjgfx_2 NO_APPEND
+    SOURCE frontier_util DEFINES B6458_FRONTIER_UTIL_SETFRONTIERBRAINEVENTOBJGFX_2
+    SYMBOL_SIZES "SetFrontierBrainEventObjGfx_2=44")
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -86,6 +89,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6417_after_checkbattletypeflag)\n"
     "    \"${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_getfrontierbraintrainerpicindex)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6458_after_setfrontierbraineventobjgfx_2)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -110,6 +115,7 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6451_factorygetrentscount.o"
         "${C_BUILD_DIR}/frontier_util_b6451_factorygetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6451_palacegetwinstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -129,4 +135,5 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6451_factorygetrentscount.o"
         "${C_BUILD_DIR}/frontier_util_b6451_factorygetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6451_palacegetwinstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o"
     VERBATIM)

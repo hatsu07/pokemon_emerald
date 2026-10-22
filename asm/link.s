@@ -1395,25 +1395,7 @@ _08009AA8: .4byte gLinkTransferringData
 _08009AAC: .4byte sLinkWork35
 	thumb_func_end BuildSendCmd
 
-	thumb_func_start StartSendingKeysToLink
-StartSendingKeysToLink:
-	push {lr}
-	ldr r0, _08009AC8
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _08009ABE
-	bl StartSendingKeysToRfu
-_08009ABE:
-	ldr r1, _08009ACC
-	ldr r0, _08009AD0
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08009AC8: .4byte gWirelessCommType
-_08009ACC: .4byte sLinkWork39
-_08009AD0: .4byte LinkCB_SendHeldKeys
-	thumb_func_end StartSendingKeysToLink
+	.section .text.b6458_after_startsendingkeystolink, "ax", %progbits
 
 	thumb_func_start IsSendingKeysToLink
 IsSendingKeysToLink:
@@ -2152,31 +2134,7 @@ _0800A144:
 	bx r1
 	thumb_func_end GetBlockReceivedStatus
 
-	thumb_func_start SetBlockReceivedFlag
-SetBlockReceivedFlag:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	ldr r0, _0800A164
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _0800A168
-	adds r0, r1, #0
-	bl Rfu_SetBlockReceivedFlag
-	b _0800A170
-	.align 2, 0
-_0800A164: .4byte gWirelessCommType
-_0800A168:
-	ldr r0, _0800A174
-	adds r0, r1, r0
-	movs r1, #1
-	strb r1, [r0]
-_0800A170:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A174: .4byte sLinkWork21
-	thumb_func_end SetBlockReceivedFlag
+	.section .text.b6458_after_setblockreceivedflag, "ax", %progbits
 
 	thumb_func_start ResetBlockReceivedFlags
 ResetBlockReceivedFlags:

@@ -40,6 +40,9 @@ add_agbcc_module(B6451_BATTLE_PYRAMID_BAG_UPDATESWAPLINEPOS battle_pyramid_bag_b
 add_agbcc_module(B6453_BATTLE_PYRAMID_BAG_TASK_WAITCLOSEERRORMESSAGE battle_pyramid_bag_b6453_task_waitcloseerrormessage NO_APPEND
     SOURCE battle_pyramid_bag DEFINES B6453_BATTLE_PYRAMID_BAG_TASK_WAITCLOSEERRORMESSAGE
     SYMBOL_SIZES "Task_WaitCloseErrorMessage=40")
+add_agbcc_module(B6458_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGSPRITE battle_pyramid_bag_b6458_createpyramidbagsprite NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6458_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGSPRITE
+    SYMBOL_SIZES "CreatePyramidBagSprite=44")
 set(B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pyramid_bag_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -65,6 +68,8 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.battle_pyramid_bag_after_getmenuactionwindowid)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6417_createpyramidbagyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6417_after_createpyramidbagyesno)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6458_createpyramidbagsprite.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6458_after_createpyramidbagsprite)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6442_freeitemiconspritebyaltid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6442_after_freeitemiconspritebyaltid)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6426_createswapline.o\"(.text)\n"
@@ -94,6 +99,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6442_freeitemiconspritebyaltid.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6451_updateswaplinepos.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6453_task_waitcloseerrormessage.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6458_createpyramidbagsprite.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pyramid_bag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
         "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
@@ -110,4 +116,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6442_freeitemiconspritebyaltid.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6451_updateswaplinepos.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6453_task_waitcloseerrormessage.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6458_createpyramidbagsprite.o"
     VERBATIM)

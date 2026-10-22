@@ -1,3 +1,24 @@
+#if defined(B6458_BATTLE_MAIN_BATTLEINTROPRINTTRAINERWANTSTOBATTLE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 gBattleControllerExecFlags;extern u8 gActiveBattler;extern BFn sRuntimeWork2;extern u8 GetBattlerAtPosition(u8);extern void PrepareStringBattle(u8,u8);extern void BattleIntroPrintOpponentSendsOut(void);
+void BattleIntroPrintTrainerWantsToBattle(void){if(gBattleControllerExecFlags==0){gActiveBattler=GetBattlerAtPosition(1);PrepareStringBattle(0,gActiveBattler);sRuntimeWork2=BattleIntroPrintOpponentSendsOut;}}
+#elif defined(B6458_BATTLE_MAIN_HANDLEACTION_SAFARIZONERUN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gBattlerAttacker;extern u8 gBattlerByTurnOrder[];extern u8 gCurrentTurnActionNumber;extern u8 gBattlersCount;extern u8 gBattleOutcome;extern void PlaySE(u16);
+void HandleAction_SafariZoneRun(void){gBattlerAttacker=gBattlerByTurnOrder[gCurrentTurnActionNumber];PlaySE(0x11);gCurrentTurnActionNumber=gBattlersCount;gBattleOutcome=4;}
+#else
 #if defined(B6451_BATTLE_MAIN_SPRITECB_WILDMON)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -280,3 +301,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* Batch6446 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

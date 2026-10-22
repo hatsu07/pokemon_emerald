@@ -105,6 +105,12 @@ add_agbcc_module(B6455_LINK_RESETLINKPLAYERS link_b6455_resetlinkplayers NO_APPE
 add_agbcc_module(B6455_LINK_GETSAVEDLINKPLAYERCOUNTASBITFLAGS link_b6455_getsavedlinkplayercountasbitflags NO_APPEND
     SOURCE link DEFINES B6455_LINK_GETSAVEDLINKPLAYERCOUNTASBITFLAGS
     SYMBOL_SIZES "GetSavedLinkPlayerCountAsBitFlags=48")
+add_agbcc_module(B6458_LINK_STARTSENDINGKEYSTOLINK link_b6458_startsendingkeystolink NO_APPEND
+    SOURCE link DEFINES B6458_LINK_STARTSENDINGKEYSTOLINK
+    SYMBOL_SIZES "StartSendingKeysToLink=36")
+add_agbcc_module(B6458_LINK_SETBLOCKRECEIVEDFLAG link_b6458_setblockreceivedflag NO_APPEND
+    SOURCE link DEFINES B6458_LINK_SETBLOCKRECEIVEDFLAG
+    SYMBOL_SIZES "SetBlockReceivedFlag=44")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -114,6 +120,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_task_destroyself)\n"
     "    \"${C_BUILD_DIR}/link_setlocallinkplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlocallinkplayerid)\n"
+    "    \"${C_BUILD_DIR}/link_b6458_startsendingkeystolink.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6458_after_startsendingkeystolink)\n"
     "    \"${C_BUILD_DIR}/link_b6435_linkcb_sendheldkeys.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_linkcb_sendheldkeys)\n"
     "    \"${C_BUILD_DIR}/link_b6417_clearlinkcallback.o\"(.text)\n"
@@ -142,6 +150,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_sendberryblendernospaceforpokeblocks)\n"
     "    \"${C_BUILD_DIR}/link_b6435_bitmask_all_link_players_but_self.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_bitmask_all_link_players_but_self)\n"
+    "    \"${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6458_after_setblockreceivedflag)\n"
     "    \"${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6411_after_checkshouldadvancelinkstate)\n"
     "    \"${C_BUILD_DIR}/link_b6397_linktestcalcblockchecksum.o\"(.text)\n"
@@ -237,6 +247,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6451_timer3intr.o"
         "${C_BUILD_DIR}/link_b6455_resetlinkplayers.o"
         "${C_BUILD_DIR}/link_b6455_getsavedlinkplayercountasbitflags.o"
+        "${C_BUILD_DIR}/link_b6458_startsendingkeystolink.o"
+        "${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -279,4 +291,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6451_timer3intr.o"
         "${C_BUILD_DIR}/link_b6455_resetlinkplayers.o"
         "${C_BUILD_DIR}/link_b6455_getsavedlinkplayercountasbitflags.o"
+        "${C_BUILD_DIR}/link_b6458_startsendingkeystolink.o"
+        "${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o"
     VERBATIM)

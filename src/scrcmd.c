@@ -1,3 +1,14 @@
+#if defined(B6458_SCRCMD_SCRCMD_CMDD8)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRuntimeWork21;extern u8 GetCurrentApproachingTrainerEventObjectId(void);
+u8 ScrCmd_cmdD8(void){sRuntimeWork21=GetCurrentApproachingTrainerEventObjectId();return 0;}
+#else
 #if defined(B6455_SCRCMD_WAITFORAORBPRESS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -980,3 +991,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6453 proven ROM-exact pure-C slices */
 
 #endif /* Batch6455 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

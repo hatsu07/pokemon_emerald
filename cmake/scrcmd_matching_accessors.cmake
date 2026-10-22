@@ -419,6 +419,9 @@ add_agbcc_module(B6453_SCRCMD_SCRCMD_SETPTRBYTE scrcmd_b6453_scrcmd_setptrbyte N
 add_agbcc_module(B6455_SCRCMD_WAITFORAORBPRESS scrcmd_b6455_waitforaorbpress NO_APPEND
     SOURCE scrcmd DEFINES B6455_SCRCMD_WAITFORAORBPRESS
     SYMBOL_SIZES "WaitForAorBPress=40")
+add_agbcc_module(B6458_SCRCMD_SCRCMD_CMDD8 scrcmd_b6458_scrcmd_cmdd8 NO_APPEND
+    SOURCE scrcmd DEFINES B6458_SCRCMD_SCRCMD_CMDD8
+    SYMBOL_SIZES "ScrCmd_cmdD8=20")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -754,6 +757,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b498)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b4b4.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b4b4)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6458_scrcmd_cmdd8.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6458_after_scrcmd_cmdd8)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b51c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b51c)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b554.o\"(.text)\n"
@@ -950,6 +955,7 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6453_scrcmd_loadbytefromaddr.o"
         "${C_BUILD_DIR}/scrcmd_b6453_scrcmd_setptrbyte.o"
         "${C_BUILD_DIR}/scrcmd_b6455_waitforaorbpress.o"
+        "${C_BUILD_DIR}/scrcmd_b6458_scrcmd_cmdd8.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1125,4 +1131,5 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6453_scrcmd_loadbytefromaddr.o"
         "${C_BUILD_DIR}/scrcmd_b6453_scrcmd_setptrbyte.o"
         "${C_BUILD_DIR}/scrcmd_b6455_waitforaorbpress.o"
+        "${C_BUILD_DIR}/scrcmd_b6458_scrcmd_cmdd8.o"
     VERBATIM)

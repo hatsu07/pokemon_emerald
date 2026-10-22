@@ -84,6 +84,12 @@ add_agbcc_module(B6451_BATTLE_MAIN_BATTLEINTROPRINTWILDMONATTACKED battle_main_b
 add_agbcc_module(B6451_BATTLE_MAIN_RUNBATTLESCRIPTCOMMANDS battle_main_b6451_runbattlescriptcommands NO_APPEND
     SOURCE battle_main DEFINES B6451_BATTLE_MAIN_RUNBATTLESCRIPTCOMMANDS
     SYMBOL_SIZES "RunBattleScriptCommands=44")
+add_agbcc_module(B6458_BATTLE_MAIN_BATTLEINTROPRINTTRAINERWANTSTOBATTLE battle_main_b6458_battleintroprinttrainerwantstobattle NO_APPEND
+    SOURCE battle_main DEFINES B6458_BATTLE_MAIN_BATTLEINTROPRINTTRAINERWANTSTOBATTLE
+    SYMBOL_SIZES "BattleIntroPrintTrainerWantsToBattle=56")
+add_agbcc_module(B6458_BATTLE_MAIN_HANDLEACTION_SAFARIZONERUN battle_main_b6458_handleaction_safarizonerun NO_APPEND
+    SOURCE battle_main DEFINES B6458_BATTLE_MAIN_HANDLEACTION_SAFARIZONERUN
+    SYMBOL_SIZES "HandleAction_SafariZoneRun=60")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -129,6 +135,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6074_main_after_4)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6411_beginbattleintro.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6411_after_beginbattleintro)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6458_battleintroprinttrainerwantstobattle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6458_after_battleintroprinttrainerwantstobattle)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6451_battleintroprintwildmonattacked.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6451_after_battleintroprintwildmonattacked)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6397_battleintroskiprecordmonstodex.o\"(.text)\n"
@@ -143,6 +151,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_watchescarefully)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_safarizoneballthrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_safarizoneballthrow)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6458_handleaction_safarizonerun.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6458_after_handleaction_safarizonerun)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_wallyballthrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_wallyballthrow)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6435_handleaction_tryfinish.o\"(.text)\n"
@@ -186,6 +196,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6451_spritecb_wildmon.o"
         "${C_BUILD_DIR}/battle_main_b6451_battleintroprintwildmonattacked.o"
         "${C_BUILD_DIR}/battle_main_b6451_runbattlescriptcommands.o"
+        "${C_BUILD_DIR}/battle_main_b6458_battleintroprinttrainerwantstobattle.o"
+        "${C_BUILD_DIR}/battle_main_b6458_handleaction_safarizonerun.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -218,4 +230,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6451_spritecb_wildmon.o"
         "${C_BUILD_DIR}/battle_main_b6451_battleintroprintwildmonattacked.o"
         "${C_BUILD_DIR}/battle_main_b6451_runbattlescriptcommands.o"
+        "${C_BUILD_DIR}/battle_main_b6458_battleintroprinttrainerwantstobattle.o"
+        "${C_BUILD_DIR}/battle_main_b6458_handleaction_safarizonerun.o"
     VERBATIM)

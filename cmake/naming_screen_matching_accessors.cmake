@@ -95,6 +95,12 @@ add_agbcc_module(B6451_NAMING_SCREEN_CREATEHELPERTASKS naming_screen_b6451_creat
 add_agbcc_module(B6453_NAMING_SCREEN_NAMINGSCREEN_PAGETONEXTGFXID naming_screen_b6453_namingscreen_pagetonextgfxid NO_APPEND
     SOURCE naming_screen DEFINES B6453_NAMING_SCREEN_NAMINGSCREEN_PAGETONEXTGFXID
     SYMBOL_SIZES "NamingScreen_PageToNextGfxId=36")
+add_agbcc_module(B6458_NAMING_SCREEN_KEYBOARDKEYHANDLER_BACKSPACE naming_screen_b6458_keyboardkeyhandler_backspace NO_APPEND
+    SOURCE naming_screen DEFINES B6458_NAMING_SCREEN_KEYBOARDKEYHANDLER_BACKSPACE
+    SYMBOL_SIZES "KeyboardKeyHandler_Backspace=36")
+add_agbcc_module(B6458_NAMING_SCREEN_NAMINGSCREEN_TURNOFFSCREEN naming_screen_b6458_namingscreen_turnoffscreen NO_APPEND
+    SOURCE naming_screen DEFINES B6458_NAMING_SCREEN_NAMINGSCREEN_TURNOFFSCREEN
+    SYMBOL_SIZES "NamingScreen_TurnOffScreen=20")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -130,6 +136,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_pageswapspriteidle)\n"
     "    \"${C_BUILD_DIR}/naming_screen_taskdummy2_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_taskdummy2)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6458_keyboardkeyhandler_backspace.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6458_after_keyboardkeyhandler_backspace)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6442_inputinit.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6442_after_inputinit)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6444_getinputevent.o\"(.text)\n"
@@ -144,6 +152,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6411_after_addtextcharacter)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6451_createhelpertasks.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6451_after_createhelpertasks)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6458_namingscreen_turnoffscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6458_after_namingscreen_turnoffscreen)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6435_namingscreen_initdisplaymode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6435_after_namingscreen_initdisplaymode)\n"
     "    \"${C_BUILD_DIR}/naming_screen_setcursorpos.o\"(.text)\n"
@@ -191,6 +201,8 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6451_isplayerorwaldanamingscreen.o"
         "${C_BUILD_DIR}/naming_screen_b6451_createhelpertasks.o"
         "${C_BUILD_DIR}/naming_screen_b6453_namingscreen_pagetonextgfxid.o"
+        "${C_BUILD_DIR}/naming_screen_b6458_keyboardkeyhandler_backspace.o"
+        "${C_BUILD_DIR}/naming_screen_b6458_namingscreen_turnoffscreen.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -221,4 +233,6 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6451_isplayerorwaldanamingscreen.o"
         "${C_BUILD_DIR}/naming_screen_b6451_createhelpertasks.o"
         "${C_BUILD_DIR}/naming_screen_b6453_namingscreen_pagetonextgfxid.o"
+        "${C_BUILD_DIR}/naming_screen_b6458_keyboardkeyhandler_backspace.o"
+        "${C_BUILD_DIR}/naming_screen_b6458_namingscreen_turnoffscreen.o"
     VERBATIM)

@@ -1,3 +1,14 @@
+#if defined(B6458_FRONTIER_UTIL_SETFRONTIERBRAINEVENTOBJGFX_2)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 VarGet(u16);extern void VarSet(u16,u16);extern u8 sFrontierBrainObjEventGfx[];
+void SetFrontierBrainEventObjGfx_2(void){u16 val=VarGet(0x40cf);VarSet(0x4010,sFrontierBrainObjEventGfx[(u32)val*2]);}
+#else
 #if defined(B6451_FRONTIER_UTIL_FACTORYGETRENTSCOUNT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -213,3 +224,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* Batch6444 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6458 proven ROM-exact pure-C slices */

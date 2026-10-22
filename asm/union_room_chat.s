@@ -2203,28 +2203,7 @@ _0801ED84: .4byte gSaveBlock2Ptr
 _0801ED88: .4byte sWork
 	thumb_func_end PrepareSendBuffer_Chat
 
-	thumb_func_start PrepareSendBuffer_Leave
-PrepareSendBuffer_Leave:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #3
-	strb r0, [r4]
-	adds r0, r4, #1
-	ldr r1, _0801EDB0
-	ldr r1, [r1]
-	bl StringCopy
-	ldr r0, _0801EDB4
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x13]
-	strb r0, [r4, #9]
-	bl RfuSetNormalDisconnectMode
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801EDB0: .4byte gSaveBlock2Ptr
-_0801EDB4: .4byte sWork
-	thumb_func_end PrepareSendBuffer_Leave
+	.section .text.b6458_after_preparesendbuffer_leave, "ax", %progbits
 
 	.section .text.b6414_after_preparesendbuffer_drop, "ax", %progbits
 
@@ -4116,28 +4095,7 @@ _0801FCDC: .4byte sScriptMenuText_Yes
 _0801FCE0: .4byte sScriptMenuText_No
 	thumb_func_end AddYesNoMenuAt
 
-	thumb_func_start HideYesNoMenuWindow
-HideYesNoMenuWindow:
-	push {r4, lr}
-	ldr r4, _0801FD08
-	ldr r0, [r4]
-	ldrh r0, [r0, #0x18]
-	cmp r0, #0xff
-	beq _0801FD02
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0
-	bl ClearStdWindowAndFrameToTransparent
-	ldr r0, [r4]
-	ldrb r0, [r0, #0x18]
-	bl ClearWindowTilemap
-_0801FD02:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801FD08: .4byte sDisplayWork
-	thumb_func_end HideYesNoMenuWindow
+	.section .text.b6458_after_hideyesnomenuwindow, "ax", %progbits
 
 	.section .text.b6417_after_destroyyesnomenuwindow, "ax", %progbits
 
@@ -5294,31 +5252,7 @@ _080206AE:
 _080206C0: .4byte sSpriteWork
 	thumb_func_end MoveUnionRoomChatKeyboardCursor
 
-	thumb_func_start SetRegisteredTextPalette
-SetRegisteredTextPalette:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #2
-	ldr r0, _080206F0
-	adds r4, r4, r0
-	movs r0, #0
-	bl IndexOfSpritePaletteTag
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #4
-	ldr r0, _080206F4
-	adds r1, r1, r0
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	movs r2, #4
-	bl LoadPalette
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080206F0: .4byte sUnionRoomChatInterfacePal + 2
-_080206F4: .4byte 0x1010000
-	thumb_func_end SetRegisteredTextPalette
+	.section .text.b6458_after_setregisteredtextpalette, "ax", %progbits
 
 	thumb_func_start StartKeyboardCursorAnim
 StartKeyboardCursorAnim:

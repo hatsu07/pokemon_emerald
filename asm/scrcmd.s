@@ -2353,18 +2353,7 @@ _0809B116:
 
 	.section .text.scrcmd_after_bulk_0809b4b4, "ax", %progbits
 
-	thumb_func_start ScrCmd_cmdD8
-ScrCmd_cmdD8:
-	push {lr}
-	bl GetCurrentApproachingTrainerEventObjectId
-	ldr r1, _0809B4D0
-	strb r0, [r1]
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809B4D0: .4byte sRuntimeWork21
-	thumb_func_end ScrCmd_cmdD8
+	.section .text.b6458_after_scrcmd_cmdd8, "ax", %progbits
 
 	thumb_func_start ScrCmd_cmdD9
 ScrCmd_cmdD9:

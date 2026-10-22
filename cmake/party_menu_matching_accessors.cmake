@@ -96,6 +96,12 @@ add_agbcc_module(B6453_PARTY_MENU_CLEARSELECTEDPARTYORDER party_menu_b6453_clear
 add_agbcc_module(B6453_PARTY_MENU_BUFFERBATTLEPARTYCURRENTORDER party_menu_b6453_bufferbattlepartycurrentorder NO_APPEND
     SOURCE party_menu DEFINES B6453_PARTY_MENU_BUFFERBATTLEPARTYCURRENTORDER
     SYMBOL_SIZES "BufferBattlePartyCurrentOrder=32")
+add_agbcc_module(B6458_PARTY_MENU_TASK_TRYLEARNINGNEXTMOVEAFTERTEXT party_menu_b6458_task_trylearningnextmoveaftertext NO_APPEND
+    SOURCE party_menu DEFINES B6458_PARTY_MENU_TASK_TRYLEARNINGNEXTMOVEAFTERTEXT
+    SYMBOL_SIZES "Task_TryLearningNextMoveAfterText=32")
+add_agbcc_module(B6458_PARTY_MENU_CB2_PARTYMENUFROMSTARTMENU party_menu_b6458_cb2_partymenufromstartmenu NO_APPEND
+    SOURCE party_menu DEFINES B6458_PARTY_MENU_CB2_PARTYMENUFROMSTARTMENU
+    SYMBOL_SIZES "CB2_PartyMenuFromStartMenu=44")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -155,6 +161,10 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_isitemflute)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_ismovehm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_ismovehm)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6458_task_trylearningnextmoveaftertext.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_task_trylearningnextmoveaftertext)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_cb2_partymenufromstartmenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6453_clearselectedpartyorder.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6453_after_clearselectedpartyorder)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o\"(.text)\n"
@@ -210,6 +220,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6453_hm2_waterfall.o"
         "${C_BUILD_DIR}/party_menu_b6453_clearselectedpartyorder.o"
         "${C_BUILD_DIR}/party_menu_b6453_bufferbattlepartycurrentorder.o"
+        "${C_BUILD_DIR}/party_menu_b6458_task_trylearningnextmoveaftertext.o"
+        "${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -246,4 +258,6 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6453_hm2_waterfall.o"
         "${C_BUILD_DIR}/party_menu_b6453_clearselectedpartyorder.o"
         "${C_BUILD_DIR}/party_menu_b6453_bufferbattlepartycurrentorder.o"
+        "${C_BUILD_DIR}/party_menu_b6458_task_trylearningnextmoveaftertext.o"
+        "${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o"
     VERBATIM)
