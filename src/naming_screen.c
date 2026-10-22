@@ -1,3 +1,26 @@
+#if defined(B6547_NAMING_SCREEN_TASK_UPDATEBUTTONFLASH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u16 GetButtonPalOffset(u8);extern void MultiplyInvertedPaletteRGBComponents(u16,u8,u8,u8);
+void Task_UpdateButtonFlash(u8 taskId){u8 *task=gTasks+40*(u32)taskId;u16 base,v;
+if(*(s16*)(task+8)==3||*(s16*)(task+0xc)==0)return;
+base=GetButtonPalOffset(*(u16*)(task+8));v=task[0xe];MultiplyInvertedPaletteRGBComponents(base,v,v,v);
+if(*(s16*)(task+0x12)!=0){--*(u16*)(task+0x12);if(*(u16*)(task+0x12)!=0)return;}
+*(u16*)(task+0x12)=2;
+if(*(s16*)(task+0x10)>=0){
+ if(*(s16*)(task+0xe)<=0xd){*(u16*)(task+0xe)=(u16)(*(u16*)(task+0xe)+*(u16*)(task+0x10));
+ *(u16*)(task+0x14)=(u16)(*(u16*)(task+0x14)+*(u16*)(task+0x10));}
+ else{*(u16*)(task+0xe)=0x10;++*(u16*)(task+0x14);}
+}else{*(u16*)(task+0xe)=(u16)(*(u16*)(task+0xe)+*(u16*)(task+0x10));
+ *(u16*)(task+0x14)=(u16)(*(u16*)(task+0x14)+*(u16*)(task+0x10));}
+if(*(s16*)(task+0xe)==0x10&&*(s16*)(task+0x14)==0x16){u16 value=0xfffc;*(u16*)(task+0x10)=value;return;}
+if(*(s16*)(task+0xe)==0){*(u16*)(task+0xc)=*(u16*)(task+0xa);*(u16*)(task+0x10)=2;*(u16*)(task+0x14)=0;}}
+#else
 #if defined(B6536_NAMING_SCREEN_TRYSTARTBUTTONFLASH)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -546,3 +569,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6531 proven ROM-exact pure-C slices */
 
 #endif /* Batch6536 proven ROM-exact pure-C slices */
+
+#endif /* Batch6547 proven ROM-exact pure-C slices */
