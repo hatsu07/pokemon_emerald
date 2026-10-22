@@ -2298,35 +2298,7 @@ SwapPartyPokemon:
 	.align 2, 0
 	thumb_func_end SwapPartyPokemon
 
-	thumb_func_start Task_ClosePartyMenu
-Task_ClosePartyMenu:
-	push {r4, lr}
-	sub sp, #4
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #1
-	rsbs r0, r0, #0
-	movs r1, #0
-	str r1, [sp]
-	movs r2, #0
-	movs r3, #0x10
-	bl BeginNormalPaletteFade
-	ldr r1, _081B0FC0
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	ldr r1, _081B0FC4
-	str r1, [r0]
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B0FC0: .4byte gTasks
-_081B0FC4: .4byte Task_ClosePartyMenuAndSetCB2
-	thumb_func_end Task_ClosePartyMenu
+	.section .text.b6497_after_task_closepartymenu, "ax", %progbits
 
 	thumb_func_start Task_ClosePartyMenuAndSetCB2
 Task_ClosePartyMenuAndSetCB2:
@@ -2756,32 +2728,7 @@ _081B139E:
 	bx r1
 	thumb_func_end DisplayCancelChooseMonYesNo
 
-	thumb_func_start Task_CancelChooseMonYesNo
-Task_CancelChooseMonYesNo:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B13C8
-	bl PartyMenuDisplayYesNoMenu
-	ldr r0, _081B13D0
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B13D4
-	str r0, [r1]
-_081B13C8:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B13D0: .4byte gTasks
-_081B13D4: .4byte Task_HandleCancelChooseMonYesNoInput
-	thumb_func_end Task_CancelChooseMonYesNo
+	.section .text.b6497_after_task_cancelchoosemonyesno, "ax", %progbits
 
 	thumb_func_start Task_HandleCancelChooseMonYesNoInput
 Task_HandleCancelChooseMonYesNoInput:
@@ -4241,32 +4188,7 @@ _081B1F10: .4byte gTasks
 _081B1F14: .4byte Task_CancelParticipationYesNo
 	thumb_func_end CancelParticipationPrompt
 
-	thumb_func_start Task_CancelParticipationYesNo
-Task_CancelParticipationYesNo:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B1F3C
-	bl PartyMenuDisplayYesNoMenu
-	ldr r0, _081B1F44
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B1F48
-	str r0, [r1]
-_081B1F3C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B1F44: .4byte gTasks
-_081B1F48: .4byte Task_HandleCancelParticipationYesNoInput
-	thumb_func_end Task_CancelParticipationYesNo
+	.section .text.b6497_after_task_cancelparticipationyesno, "ax", %progbits
 
 	thumb_func_start Task_HandleCancelParticipationYesNoInput
 Task_HandleCancelParticipationYesNoInput:

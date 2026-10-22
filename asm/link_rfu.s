@@ -11717,38 +11717,7 @@ _08011AAE:
 	bx r0
 	thumb_func_end Task_RfuReconnectWithParent
 
-	thumb_func_start CreateTask_RfuReconnectWithParent
-CreateTask_RfuReconnectWithParent:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	lsls r5, r1, #0x10
-	lsrs r5, r5, #0x10
-	ldr r0, _08011AEC
-	adds r0, #0xf1
-	movs r1, #0
-	strb r1, [r0]
-	ldr r0, _08011AF0
-	movs r1, #3
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r4, r0, #2
-	adds r4, r4, r0
-	lsls r4, r4, #3
-	ldr r0, _08011AF4
-	adds r4, r4, r0
-	adds r0, r4, #0
-	adds r1, r6, #0
-	bl StringCopy
-	strh r5, [r4, #0x10]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08011AEC: .4byte sRfuLinkWork8
-_08011AF0: .4byte Task_RfuReconnectWithParent
-_08011AF4: .4byte sTaskWork1
-	thumb_func_end CreateTask_RfuReconnectWithParent
+	.section .text.b6497_after_createtask_rfureconnectwithparent, "ax", %progbits
 
 	thumb_func_start IsPartnerActivityIncompatible
 IsPartnerActivityIncompatible:

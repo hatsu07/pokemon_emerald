@@ -1,3 +1,15 @@
+#if defined(B6497_LINK_RFU_CREATETASK_RFURECONNECTWITHPARENT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork8[],sTaskWork1[];extern void Task_RfuReconnectWithParent(u8);extern u8 CreateTask(void(*)(u8),u8);extern u8 *StringCopy(u8*,const u8*);
+void CreateTask_RfuReconnectWithParent(const u8 *name,u16 trainerId){u8 task;u8 *p;sRfuLinkWork8[0xf1]=0;task=CreateTask(Task_RfuReconnectWithParent,3);p=sTaskWork1+(((u32)task<<2)+task)*8;StringCopy(p,name);*(u16*)(p+0x10)=trainerId;}
+
+#else
 #if defined(B6495_LINK_RFU_SENDREADYCLOSELINK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -787,3 +799,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6490 proven ROM-exact pure-C slices */
 
 #endif /* Batch6495 proven ROM-exact pure-C slices */
+
+#endif /* Batch6497 proven ROM-exact pure-C slices */

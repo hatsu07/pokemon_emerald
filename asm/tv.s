@@ -6457,52 +6457,7 @@ _080EFFF4:
 	.align 2, 0
 	thumb_func_end HasMixableShowAlreadyBeenSpawnedWithPlayerID
 
-	thumb_func_start TV_SortPurchasesByQuantity
-TV_SortPurchasesByQuantity:
-	push {r4, r5, r6, r7, lr}
-	movs r2, #0
-_080F0008:
-	adds r1, r2, #1
-	lsls r0, r1, #0x18
-	lsrs r5, r0, #0x18
-	adds r7, r1, #0
-	cmp r5, #2
-	bhi _080F0040
-	ldr r6, _080F0050
-	lsls r0, r2, #2
-	adds r4, r0, r6
-_080F001A:
-	lsls r0, r5, #2
-	adds r3, r0, r6
-	ldrh r0, [r4, #2]
-	ldrh r1, [r3, #2]
-	cmp r0, r1
-	bhs _080F0036
-	ldrh r1, [r4]
-	adds r2, r0, #0
-	ldrh r0, [r3]
-	strh r0, [r4]
-	ldrh r0, [r3, #2]
-	strh r0, [r4, #2]
-	strh r1, [r3]
-	strh r2, [r3, #2]
-_080F0036:
-	adds r0, r5, #1
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	cmp r5, #2
-	bls _080F001A
-_080F0040:
-	lsls r0, r7, #0x18
-	lsrs r2, r0, #0x18
-	cmp r2, #1
-	bls _080F0008
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F0050: .4byte gMartPurchaseHistory
-	thumb_func_end TV_SortPurchasesByQuantity
+	.section .text.b6497_after_tv_sortpurchasesbyquantity, "ax", %progbits
 
 	thumb_func_start FindActiveBroadcastByShowType_SetScriptResult
 FindActiveBroadcastByShowType_SetScriptResult:

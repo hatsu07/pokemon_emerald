@@ -168,6 +168,9 @@ add_agbcc_module(B6495_LINK_SETCLOSELINKCALLBACKANDTYPE link_b6495_setcloselinkc
 add_agbcc_module(B6495_LINK_SETCLOSELINKCALLBACK link_b6495_setcloselinkcallback NO_APPEND
     SOURCE link DEFINES B6495_LINK_SETCLOSELINKCALLBACK
     SYMBOL_SIZES "SetCloseLinkCallback=76")
+add_agbcc_module(B6497_LINK_SENDBLOCKREQUEST link_b6497_sendblockrequest NO_APPEND
+    SOURCE link DEFINES B6497_LINK_SENDBLOCKREQUEST
+    SYMBOL_SIZES "SendBlockRequest=72")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -219,6 +222,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_bitmask_all_link_players_but_self)\n"
     "    \"${C_BUILD_DIR}/link_b6475_sendblock.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6475_after_sendblock)\n"
+    "    \"${C_BUILD_DIR}/link_b6497_sendblockrequest.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6497_after_sendblockrequest)\n"
     "    \"${C_BUILD_DIR}/link_b6480_islinktaskfinished.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6480_after_islinktaskfinished)\n"
     "    \"${C_BUILD_DIR}/link_b6487_getblockreceivedstatus.o\"(.text)\n"
@@ -363,6 +368,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6495_linktest_prnthex.o"
         "${C_BUILD_DIR}/link_b6495_setcloselinkcallbackandtype.o"
         "${C_BUILD_DIR}/link_b6495_setcloselinkcallback.o"
+        "${C_BUILD_DIR}/link_b6497_sendblockrequest.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -426,4 +432,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6495_linktest_prnthex.o"
         "${C_BUILD_DIR}/link_b6495_setcloselinkcallbackandtype.o"
         "${C_BUILD_DIR}/link_b6495_setcloselinkcallback.o"
+        "${C_BUILD_DIR}/link_b6497_sendblockrequest.o"
     VERBATIM)

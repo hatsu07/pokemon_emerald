@@ -1,3 +1,37 @@
+#if defined(B6497_PARTY_MENU_TASK_CLOSEPARTYMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern void Task_ClosePartyMenuAndSetCB2(u8);extern void BeginNormalPaletteFade(u32,s8,u8,u8,u16);
+void Task_ClosePartyMenu(u8 task){u8 *base;BeginNormalPaletteFade(0xffffffff,0,0,16,0);base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_ClosePartyMenuAndSetCB2;}
+
+#elif defined(B6497_PARTY_MENU_TASK_CANCELCHOOSEMONYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PartyMenuDisplayYesNoMenu(void),Task_HandleCancelChooseMonYesNoInput(u8);
+void Task_CancelChooseMonYesNo(u8 task){u8 *base;if(IsPartyMenuTextPrinterActive()!=1){PartyMenuDisplayYesNoMenu();base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_HandleCancelChooseMonYesNoInput;}}
+
+#elif defined(B6497_PARTY_MENU_TASK_CANCELPARTICIPATIONYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PartyMenuDisplayYesNoMenu(void),Task_HandleCancelParticipationYesNoInput(u8);
+void Task_CancelParticipationYesNo(u8 task){u8 *base;if(IsPartyMenuTextPrinterActive()!=1){PartyMenuDisplayYesNoMenu();base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_HandleCancelParticipationYesNoInput;}}
+
+#else
 #if defined(B6495_PARTY_MENU_RETURNGIVEITEMTOBAGORPC)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -712,3 +746,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6490 proven ROM-exact pure-C slices */
 
 #endif /* Batch6495 proven ROM-exact pure-C slices */
+
+#endif /* Batch6497 proven ROM-exact pure-C slices */

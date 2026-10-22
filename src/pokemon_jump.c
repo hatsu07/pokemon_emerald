@@ -1,3 +1,15 @@
+#if defined(B6497_POKEMON_JUMP_UPDATEBONUS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPokemonJumpGfx;extern void ChangeBgY(u8,s32,u8),HideBg(u8);
+u8 UpdateBonus(void){u8 *p;u32 count=*(u32*)(sPokemonJumpGfx+0x18);if(count>31)return 0;ChangeBgY(1,128,1);p=sPokemonJumpGfx;if(++*(u32*)(p+0x18)>31)HideBg(1);return 1;}
+
+#else
 #if defined(B6495_POKEMON_JUMP_SENDLINKDATA_LEADER)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -712,3 +724,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6492 proven ROM-exact pure-C slices */
 
 #endif /* Batch6495 proven ROM-exact pure-C slices */
+
+#endif /* Batch6497 proven ROM-exact pure-C slices */

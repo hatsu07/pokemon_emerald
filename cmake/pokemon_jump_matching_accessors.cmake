@@ -173,6 +173,9 @@ add_agbcc_module(B6495_POKEMON_JUMP_SENDLINKDATA_LEADER pokemon_jump_b6495_sendl
 add_agbcc_module(B6495_POKEMON_JUMP_SHOULDPLAYAGAIN pokemon_jump_b6495_shouldplayagain NO_APPEND
     SOURCE pokemon_jump DEFINES B6495_POKEMON_JUMP_SHOULDPLAYAGAIN
     SYMBOL_SIZES "ShouldPlayAgain=56")
+add_agbcc_module(B6497_POKEMON_JUMP_UPDATEBONUS pokemon_jump_b6497_updatebonus NO_APPEND
+    SOURCE pokemon_jump DEFINES B6497_POKEMON_JUMP_UPDATEBONUS
+    SYMBOL_SIZES "UpdateBonus=56")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -272,6 +275,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6460_after_startmonintrobounce)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6458_ismonintrobounceactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6458_after_ismonintrobounceactive)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6497_updatebonus.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6497_after_updatebonus)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_task_updatebonus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_task_updatebonus)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6403_sendpacket_moninfo.o\"(.text)\n"
@@ -362,6 +367,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6492_clearmessagewindow.o"
         "${C_BUILD_DIR}/pokemon_jump_b6495_sendlinkdata_leader.o"
         "${C_BUILD_DIR}/pokemon_jump_b6495_shouldplayagain.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6497_updatebonus.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -423,4 +429,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6492_clearmessagewindow.o"
         "${C_BUILD_DIR}/pokemon_jump_b6495_sendlinkdata_leader.o"
         "${C_BUILD_DIR}/pokemon_jump_b6495_shouldplayagain.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6497_updatebonus.o"
     VERBATIM)

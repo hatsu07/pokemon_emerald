@@ -180,6 +180,15 @@ add_agbcc_module(B6495_PARTY_MENU_RETURNGIVEITEMTOBAGORPC party_menu_b6495_retur
 add_agbcc_module(B6495_PARTY_MENU_GETPARTYLAYOUTFROMBATTLETYPE party_menu_b6495_getpartylayoutfrombattletype NO_APPEND
     SOURCE party_menu DEFINES B6495_PARTY_MENU_GETPARTYLAYOUTFROMBATTLETYPE
     SYMBOL_SIZES "GetPartyLayoutFromBattleType=40")
+add_agbcc_module(B6497_PARTY_MENU_TASK_CLOSEPARTYMENU party_menu_b6497_task_closepartymenu NO_APPEND
+    SOURCE party_menu DEFINES B6497_PARTY_MENU_TASK_CLOSEPARTYMENU
+    SYMBOL_SIZES "Task_ClosePartyMenu=56")
+add_agbcc_module(B6497_PARTY_MENU_TASK_CANCELCHOOSEMONYESNO party_menu_b6497_task_cancelchoosemonyesno NO_APPEND
+    SOURCE party_menu DEFINES B6497_PARTY_MENU_TASK_CANCELCHOOSEMONYESNO
+    SYMBOL_SIZES "Task_CancelChooseMonYesNo=52")
+add_agbcc_module(B6497_PARTY_MENU_TASK_CANCELPARTICIPATIONYESNO party_menu_b6497_task_cancelparticipationyesno NO_APPEND
+    SOURCE party_menu DEFINES B6497_PARTY_MENU_TASK_CANCELPARTICIPATIONYESNO
+    SYMBOL_SIZES "Task_CancelParticipationYesNo=52")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -191,6 +200,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymiscgraphicstile)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6490_ismultibattle.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6490_after_ismultibattle)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6497_task_closepartymenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6497_after_task_closepartymenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getcursorselectionmonid)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymenutype.o\"(.text)\n"
@@ -199,6 +210,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6400_after_getcurrentpartyslotptr)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6480_isselectedmonnotegg.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6480_after_isselectedmonnotegg)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6497_task_cancelchoosemonyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6497_after_task_cancelchoosemonyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6430_getmonnickname.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6430_after_getmonnickname)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6451_ispartymenutextprinteractive.o\"(.text)\n"
@@ -207,6 +220,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_pokemon_item_not_removed)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6480_ismonallowedindodrioberrypicking.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6480_after_ismonallowedindodrioberrypicking)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6497_task_cancelparticipationyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6497_after_task_cancelparticipationyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_gettutormove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_gettutormove)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o\"(.text)\n"
@@ -378,6 +393,9 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6490_removeitemtogivefrombag.o"
         "${C_BUILD_DIR}/party_menu_b6495_returngiveitemtobagorpc.o"
         "${C_BUILD_DIR}/party_menu_b6495_getpartylayoutfrombattletype.o"
+        "${C_BUILD_DIR}/party_menu_b6497_task_closepartymenu.o"
+        "${C_BUILD_DIR}/party_menu_b6497_task_cancelchoosemonyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6497_task_cancelparticipationyesno.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -442,4 +460,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6490_removeitemtogivefrombag.o"
         "${C_BUILD_DIR}/party_menu_b6495_returngiveitemtobagorpc.o"
         "${C_BUILD_DIR}/party_menu_b6495_getpartylayoutfrombattletype.o"
+        "${C_BUILD_DIR}/party_menu_b6497_task_closepartymenu.o"
+        "${C_BUILD_DIR}/party_menu_b6497_task_cancelchoosemonyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6497_task_cancelparticipationyesno.o"
     VERBATIM)

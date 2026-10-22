@@ -6564,38 +6564,7 @@ _0802DD48: .4byte sPokemonJumpGfx
 _0802DD4C: .4byte Task_UpdateBonus
 	thumb_func_end ShowBonus
 
-	thumb_func_start UpdateBonus
-UpdateBonus:
-	push {r4, lr}
-	ldr r4, _0802DD60
-	ldr r0, [r4]
-	ldr r0, [r0, #0x18]
-	cmp r0, #0x1f
-	bls _0802DD64
-	movs r0, #0
-	b _0802DD82
-	.align 2, 0
-_0802DD60: .4byte sPokemonJumpGfx
-_0802DD64:
-	movs r0, #1
-	movs r1, #0x80
-	movs r2, #1
-	bl ChangeBgY
-	ldr r1, [r4]
-	ldr r0, [r1, #0x18]
-	adds r0, #1
-	str r0, [r1, #0x18]
-	cmp r0, #0x1f
-	bls _0802DD80
-	movs r0, #1
-	bl HideBg
-_0802DD80:
-	movs r0, #1
-_0802DD82:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end UpdateBonus
+	.section .text.b6497_after_updatebonus, "ax", %progbits
 
 	.section .text.b6451_after_task_updatebonus, "ax", %progbits
 

@@ -1,3 +1,15 @@
+#if defined(B6497_TV_TV_SORTPURCHASESBYQUANTITY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gMartPurchaseHistory[];
+void TV_SortPurchasesByQuantity(void){u8 i,j;for(i=0;i<=1;i++){for(j=i+1;j<=2;j++){u16 *history=gMartPurchaseHistory;u16 *a=history+((u32)i<<1),*b=history+((u32)j<<1);if(a[1]<b[1]){u16 id=a[0],qty=a[1];a[0]=b[0];a[1]=b[1];b[0]=id;b[1]=qty;}}}}
+
+#else
 #if defined(B6490_TV_RESOLVEWORLDOFMASTERSSHOW)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -440,3 +452,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6482 proven ROM-exact pure-C slices */
 
 #endif /* Batch6490 proven ROM-exact pure-C slices */
+
+#endif /* Batch6497 proven ROM-exact pure-C slices */

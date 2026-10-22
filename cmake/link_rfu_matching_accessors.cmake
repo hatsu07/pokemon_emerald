@@ -211,6 +211,9 @@ add_agbcc_module(B6495_LINK_RFU_SENDREADYCLOSELINK link_rfu_b6495_sendreadyclose
 add_agbcc_module(B6495_LINK_RFU_LINKLEADERREADYTOEXITSTANDBY link_rfu_b6495_linkleaderreadytoexitstandby NO_APPEND
     SOURCE link_rfu DEFINES B6495_LINK_RFU_LINKLEADERREADYTOEXITSTANDBY
     SYMBOL_SIZES "LinkLeaderReadyToExitStandby=56")
+add_agbcc_module(B6497_LINK_RFU_CREATETASK_RFURECONNECTWITHPARENT link_rfu_b6497_createtask_rfureconnectwithparent NO_APPEND
+    SOURCE link_rfu DEFINES B6497_LINK_RFU_CREATETASK_RFURECONNECTWITHPARENT
+    SYMBOL_SIZES "CreateTask_RfuReconnectWithParent=68")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -350,6 +353,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6363_after_readu16)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6465_requestdisconnectslotbytrainernameandid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6465_after_requestdisconnectslotbytrainernameandid)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6497_createtask_rfureconnectwithparent.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6497_after_createtask_rfureconnectwithparent)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6428_isrfurecoveringfromlinkloss.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_isrfurecoveringfromlinkloss)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6414_debug_printempty.o\"(.text)\n"
@@ -436,6 +441,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6490_linkrfu_fatalerror.o"
         "${C_BUILD_DIR}/link_rfu_b6495_sendreadycloselink.o"
         "${C_BUILD_DIR}/link_rfu_b6495_linkleaderreadytoexitstandby.o"
+        "${C_BUILD_DIR}/link_rfu_b6497_createtask_rfureconnectwithparent.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -509,4 +515,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6490_linkrfu_fatalerror.o"
         "${C_BUILD_DIR}/link_rfu_b6495_sendreadycloselink.o"
         "${C_BUILD_DIR}/link_rfu_b6495_linkleaderreadytoexitstandby.o"
+        "${C_BUILD_DIR}/link_rfu_b6497_createtask_rfureconnectwithparent.o"
     VERBATIM)

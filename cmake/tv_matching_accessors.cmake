@@ -111,6 +111,9 @@ add_agbcc_module(B6490_TV_RESOLVEWORLDOFMASTERSSHOW tv_b6490_resolveworldofmaste
 add_agbcc_module(B6490_TV_GETTVCHANNELBYSHOWTYPE tv_b6490_gettvchannelbyshowtype NO_APPEND
     SOURCE tv DEFINES B6490_TV_GETTVCHANNELBYSHOWTYPE
     SYMBOL_SIZES "GetTVChannelByShowType=64")
+add_agbcc_module(B6497_TV_TV_SORTPURCHASESBYQUANTITY tv_b6497_tv_sortpurchasesbyquantity NO_APPEND
+    SOURCE tv DEFINES B6497_TV_TV_SORTPURCHASESBYQUANTITY
+    SYMBOL_SIZES "TV_SortPurchasesByQuantity=80")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -152,6 +155,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6435_after_clearpokemonnews)\n"
     "    \"${C_BUILD_DIR}/tv_b6477_tv_printinttostringvar.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6477_after_tv_printinttostringvar)\n"
+    "    \"${C_BUILD_DIR}/tv_b6497_tv_sortpurchasesbyquantity.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6497_after_tv_sortpurchasesbyquantity)\n"
     "    \"${C_BUILD_DIR}/tv_b6366_interviewbefore_dummy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6366_after_interviewbefore_dummy)\n"
     "    \"${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o\"(.text)\n"
@@ -237,6 +242,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6482_secretbasesecrets_getstateforflagnumber.o"
         "${C_BUILD_DIR}/tv_b6490_resolveworldofmastersshow.o"
         "${C_BUILD_DIR}/tv_b6490_gettvchannelbyshowtype.o"
+        "${C_BUILD_DIR}/tv_b6497_tv_sortpurchasesbyquantity.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -277,4 +283,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6482_secretbasesecrets_getstateforflagnumber.o"
         "${C_BUILD_DIR}/tv_b6490_resolveworldofmastersshow.o"
         "${C_BUILD_DIR}/tv_b6490_gettvchannelbyshowtype.o"
+        "${C_BUILD_DIR}/tv_b6497_tv_sortpurchasesbyquantity.o"
     VERBATIM)

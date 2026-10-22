@@ -1896,45 +1896,7 @@ _08009FAC: .4byte LinkCB_BlockSendEnd
 
 	.section .text.b6475_after_sendblock, "ax", %progbits
 
-	thumb_func_start SendBlockRequest
-SendBlockRequest:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	adds r2, r1, #0
-	ldr r0, _0800A0B8
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _0800A0BC
-	adds r0, r1, #0
-	bl Rfu_SendBlockRequest
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0800A0D8
-	.align 2, 0
-_0800A0B8: .4byte gWirelessCommType
-_0800A0BC:
-	ldr r0, _0800A0C8
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _0800A0CC
-	movs r0, #0
-	b _0800A0D8
-	.align 2, 0
-_0800A0C8: .4byte sLinkWork39
-_0800A0CC:
-	ldr r0, _0800A0DC
-	strb r2, [r0]
-	ldr r0, _0800A0E0
-	bl BuildSendCmd
-	movs r0, #1
-_0800A0D8:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0800A0DC: .4byte sLinkWork42
-_0800A0E0: .4byte 0x0000CCCC
-	thumb_func_end SendBlockRequest
+	.section .text.b6497_after_sendblockrequest, "ax", %progbits
 
 	.section .text.b6480_after_islinktaskfinished, "ax", %progbits
 
