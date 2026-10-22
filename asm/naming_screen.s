@@ -3409,56 +3409,7 @@ _080E4182:
 
 	.section .text.b6411_after_addtextcharacter, "ax", %progbits
 
-	thumb_func_start CanAddDakuten
-CanAddDakuten:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	movs r2, #0xfa
-	lsls r2, r2, #0x18
-	adds r0, r0, r2
-	lsrs r0, r0, #0x18
-	cmp r0, #0xe
-	bls _080E41FE
-	adds r0, r1, #0
-	subs r0, #0x1a
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #4
-	bls _080E41FE
-	adds r0, r1, #0
-	subs r0, #0x4b
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #4
-	bls _080E41FE
-	adds r0, r1, #0
-	subs r0, #0x56
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xe
-	bls _080E41FE
-	adds r0, r1, #0
-	subs r0, #0x6a
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #4
-	bls _080E41FE
-	adds r0, r1, #0
-	adds r0, #0x65
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #4
-	bhi _080E4202
-_080E41FE:
-	movs r0, #1
-	b _080E4204
-_080E4202:
-	movs r0, #0
-_080E4204:
-	pop {r1}
-	bx r1
-	thumb_func_end CanAddDakuten
+	.section .text.b6495_after_canadddakuten, "ax", %progbits
 
 	thumb_func_start CanAddHandakuten
 CanAddHandakuten:

@@ -167,6 +167,12 @@ add_agbcc_module(B6487_POKEMON_JUMP_GETVINESPEED pokemon_jump_b6487_getvinespeed
 add_agbcc_module(B6492_POKEMON_JUMP_CLEARMESSAGEWINDOW pokemon_jump_b6492_clearmessagewindow NO_APPEND
     SOURCE pokemon_jump DEFINES B6492_POKEMON_JUMP_CLEARMESSAGEWINDOW
     SYMBOL_SIZES "ClearMessageWindow=48")
+add_agbcc_module(B6495_POKEMON_JUMP_SENDLINKDATA_LEADER pokemon_jump_b6495_sendlinkdata_leader NO_APPEND
+    SOURCE pokemon_jump DEFINES B6495_POKEMON_JUMP_SENDLINKDATA_LEADER
+    SYMBOL_SIZES "SendLinkData_Leader=60")
+add_agbcc_module(B6495_POKEMON_JUMP_SHOULDPLAYAGAIN pokemon_jump_b6495_shouldplayagain NO_APPEND
+    SOURCE pokemon_jump DEFINES B6495_POKEMON_JUMP_SHOULDPLAYAGAIN
+    SYMBOL_SIZES "ShouldPlayAgain=56")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -178,6 +184,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6411_after_getpokemonjumpspeciesidx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6437_setpokejumptask.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6437_after_setpokejumptask)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6495_sendlinkdata_leader.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6495_after_sendlinkdata_leader)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_settaskwithpokejumpstruct.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_settaskwithpokejumpstruct)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6487_getvinespeed.o\"(.text)\n"
@@ -198,6 +206,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_disallowvineupdates)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_allowvineupdates.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_allowvineupdates)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6495_shouldplayagain.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6495_after_shouldplayagain)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6400_addjumpscore.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6400_after_addjumpscore)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6480_arelinkqueuesempty.o\"(.text)\n"
@@ -350,6 +360,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6485_getquantitylimitedbybag.o"
         "${C_BUILD_DIR}/pokemon_jump_b6487_getvinespeed.o"
         "${C_BUILD_DIR}/pokemon_jump_b6492_clearmessagewindow.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6495_sendlinkdata_leader.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6495_shouldplayagain.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -409,4 +421,6 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6485_getquantitylimitedbybag.o"
         "${C_BUILD_DIR}/pokemon_jump_b6487_getvinespeed.o"
         "${C_BUILD_DIR}/pokemon_jump_b6492_clearmessagewindow.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6495_sendlinkdata_leader.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6495_shouldplayagain.o"
     VERBATIM)

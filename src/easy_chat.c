@@ -1,3 +1,26 @@
+#if defined(B6495_EASY_CHAT_CREATERECTANGLECURSORSPRITES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sSpriteTemplate_RectangleCursor[],*sScreenControl,gSprites[];extern u8 CreateSprite(const void*,s16,s16,u8);extern void UpdateRectangleCursorPos(void);
+void CreateRectangleCursorSprites(void){u8 spriteId=CreateSprite(sSpriteTemplate_RectangleCursor,0,0,3);*(u8**)(sScreenControl+0x2dc)=gSprites+(u32)spriteId*68;UpdateRectangleCursorPos();}
+
+#elif defined(B6495_EASY_CHAT_COPYEASYCHATWORDPADDED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *CopyEasyChatWord(u8*,u16);
+u8 *CopyEasyChatWordPadded(u8 *dst,u16 word,u16 count){u8 *p=CopyEasyChatWord(dst,word);u16 i=(u16)(p-dst);while(i<count){*p++=0;i++;}*p=0xff;return p;}
+
+#else
 #if defined(B6492_EASY_CHAT_DELETESELECTEDWORD)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -584,3 +607,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6485 proven ROM-exact pure-C slices */
 
 #endif /* Batch6492 proven ROM-exact pure-C slices */
+
+#endif /* Batch6495 proven ROM-exact pure-C slices */

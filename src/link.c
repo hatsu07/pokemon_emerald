@@ -1,3 +1,37 @@
+#if defined(B6495_LINK_LINKTEST_PRNTHEX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void LinkTest_prnthexchar(u8,u8,u8);
+void LinkTest_prnthex(u32 value,u8 col,u8 row,u8 digits){u8 scratch[16];s32 i;for(i=0;i<digits;i++){scratch[i]=value&15;value>>=4;}for(i=digits-1;i>=0;i--){LinkTest_prnthexchar(scratch[i],col,row);col++;}}
+
+#elif defined(B6495_LINK_SETCLOSELINKCALLBACKANDTYPE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gWirelessCommType,sLinkWork27;extern u16 sLinkWork31;extern BFn sLinkWork39;extern void LinkCB_ReadyCloseLink(void),task_add_05_task_del_08FA224_when_no_RfuFunc(void);
+void SetCloseLinkCallbackAndType(u16 type){if(gWirelessCommType==1){task_add_05_task_del_08FA224_when_no_RfuFunc();}else if(!sLinkWork39){sLinkWork39=LinkCB_ReadyCloseLink;sLinkWork27=0;sLinkWork31=type;}}
+
+#elif defined(B6495_LINK_SETCLOSELINKCALLBACK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gWirelessCommType,sLinkWork27;extern u16 sLinkWork31,sLinkErrorState;extern BFn sLinkWork39;extern void LinkCB_ReadyCloseLink(void),task_add_05_task_del_08FA224_when_no_RfuFunc(void);
+void SetCloseLinkCallback(void){if(gWirelessCommType==1){task_add_05_task_del_08FA224_when_no_RfuFunc();}else if(sLinkWork39){sLinkErrorState++;}else{sLinkWork39=LinkCB_ReadyCloseLink;sLinkWork27=0;sLinkWork31=0;}}
+
+#else
 #if defined(B6490_LINK_SETLINKSTANDBYCALLBACK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -604,3 +638,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6487 proven ROM-exact pure-C slices */
 
 #endif /* Batch6490 proven ROM-exact pure-C slices */
+
+#endif /* Batch6495 proven ROM-exact pure-C slices */

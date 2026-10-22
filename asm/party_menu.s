@@ -15699,31 +15699,7 @@ _081B808C: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 
 	.section .text.b6490_after_removeitemtogivefrombag, "ax", %progbits
 
-	thumb_func_start ReturnGiveItemToBagOrPC
-ReturnGiveItemToBagOrPC:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	ldr r0, _081B80D4
-	ldrb r0, [r0, #0xb]
-	cmp r0, #5
-	beq _081B80D8
-	adds r0, r1, #0
-	movs r1, #1
-	bl AddPCItem
-	b _081B80E0
-	.align 2, 0
-_081B80D4: .4byte gPartyMenu
-_081B80D8:
-	adds r0, r1, #0
-	movs r1, #1
-	bl AddBagItem
-_081B80E0:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	thumb_func_end ReturnGiveItemToBagOrPC
+	.section .text.b6495_after_returngiveitemtobagorpc, "ax", %progbits
 
 	.section .text.b6465_after_choosemontogivemailfrommailbox, "ax", %progbits
 
@@ -16307,30 +16283,7 @@ _081B85A0: .4byte gText_CancelChallenge
 
 	.section .text.b6470_after_choosemonforwirelessminigame, "ax", %progbits
 
-	thumb_func_start GetPartyLayoutFromBattleType
-GetPartyLayoutFromBattleType:
-	push {lr}
-	bl IsDoubleBattle
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _081B8634
-	movs r0, #0
-	b _081B8646
-_081B8634:
-	bl IsMultiBattle
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B8644
-	movs r0, #1
-	b _081B8646
-_081B8644:
-	movs r0, #2
-_081B8646:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetPartyLayoutFromBattleType
+	.section .text.b6495_after_getpartylayoutfrombattletype, "ax", %progbits
 
 	thumb_func_start OpenPartyMenuInBattle
 OpenPartyMenuInBattle:

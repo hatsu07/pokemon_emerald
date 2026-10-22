@@ -1,3 +1,26 @@
+#if defined(B6495_POKEMON_JUMP_SENDLINKDATA_LEADER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPokemonJump;extern void SendPacket_LeaderState(const void*,const void*);
+void SendLinkData_Leader(void){u8 *p=sPokemonJump;u32 flags=*(u32*)(p+0x2c);if(!flags)SendPacket_LeaderState(p+0x82e4,p+0x70);p=sPokemonJump;if(*(u32*)(p+0x30)!=0x1111) *(u32*)(p+0x2c)=(*(u32*)(p+0x2c)+1)&*(u32*)(p+0x30);}
+
+#elif defined(B6495_POKEMON_JUMP_SHOULDPLAYAGAIN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPokemonJump;
+u8 ShouldPlayAgain(void){u8 *p=sPokemonJump;s32 i;if(p[0x45]==1)return 0;for(i=1;i<p[5];i++){if(*(u16*)(p+0x92+(u32)(i-1)*2)==1)return 0;}return 1;}
+
+#else
 #if defined(B6492_POKEMON_JUMP_CLEARMESSAGEWINDOW)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -687,3 +710,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6487 proven ROM-exact pure-C slices */
 
 #endif /* Batch6492 proven ROM-exact pure-C slices */
+
+#endif /* Batch6495 proven ROM-exact pure-C slices */

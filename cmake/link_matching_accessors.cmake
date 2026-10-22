@@ -159,6 +159,15 @@ add_agbcc_module(B6487_LINK_GETBLOCKRECEIVEDSTATUS link_b6487_getblockreceivedst
 add_agbcc_module(B6490_LINK_SETLINKSTANDBYCALLBACK link_b6490_setlinkstandbycallback NO_APPEND
     SOURCE link DEFINES B6490_LINK_SETLINKSTANDBYCALLBACK
     SYMBOL_SIZES "SetLinkStandbyCallback=56")
+add_agbcc_module(B6495_LINK_LINKTEST_PRNTHEX link_b6495_linktest_prnthex NO_APPEND
+    SOURCE link DEFINES B6495_LINK_LINKTEST_PRNTHEX
+    SYMBOL_SIZES "LinkTest_prnthex=84")
+add_agbcc_module(B6495_LINK_SETCLOSELINKCALLBACKANDTYPE link_b6495_setcloselinkcallbackandtype NO_APPEND
+    SOURCE link DEFINES B6495_LINK_SETCLOSELINKCALLBACKANDTYPE
+    SYMBOL_SIZES "SetCloseLinkCallbackAndType=64")
+add_agbcc_module(B6495_LINK_SETCLOSELINKCALLBACK link_b6495_setcloselinkcallback NO_APPEND
+    SOURCE link DEFINES B6495_LINK_SETCLOSELINKCALLBACK
+    SYMBOL_SIZES "SetCloseLinkCallback=76")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -222,6 +231,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6411_after_checkshouldadvancelinkstate)\n"
     "    \"${C_BUILD_DIR}/link_b6397_linktestcalcblockchecksum.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6397_after_linktestcalcblockchecksum)\n"
+    "    \"${C_BUILD_DIR}/link_b6495_linktest_prnthex.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6495_after_linktest_prnthex)\n"
     "    \"${C_BUILD_DIR}/link_b6475_linkcb_requestplayerdataexchange.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6475_after_linkcb_requestplayerdataexchange)\n"
     "    \"${C_BUILD_DIR}/link_setlinkdebugvalues.o\"(.text)\n"
@@ -240,6 +251,10 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getlinkplayercount_2)\n"
     "    \"${C_BUILD_DIR}/link_getdummy2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getdummy2)\n"
+    "    \"${C_BUILD_DIR}/link_b6495_setcloselinkcallbackandtype.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6495_after_setcloselinkcallbackandtype)\n"
+    "    \"${C_BUILD_DIR}/link_b6495_setcloselinkcallback.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6495_after_setcloselinkcallback)\n"
     "    \"${C_BUILD_DIR}/link_b6480_linkcb_readycloselink.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6480_after_linkcb_readycloselink)\n"
     "    \"${C_BUILD_DIR}/link_b6490_setlinkstandbycallback.o\"(.text)\n"
@@ -345,6 +360,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6485_resetblockreceivedflag.o"
         "${C_BUILD_DIR}/link_b6487_getblockreceivedstatus.o"
         "${C_BUILD_DIR}/link_b6490_setlinkstandbycallback.o"
+        "${C_BUILD_DIR}/link_b6495_linktest_prnthex.o"
+        "${C_BUILD_DIR}/link_b6495_setcloselinkcallbackandtype.o"
+        "${C_BUILD_DIR}/link_b6495_setcloselinkcallback.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -405,4 +423,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6485_resetblockreceivedflag.o"
         "${C_BUILD_DIR}/link_b6487_getblockreceivedstatus.o"
         "${C_BUILD_DIR}/link_b6490_setlinkstandbycallback.o"
+        "${C_BUILD_DIR}/link_b6495_linktest_prnthex.o"
+        "${C_BUILD_DIR}/link_b6495_setcloselinkcallbackandtype.o"
+        "${C_BUILD_DIR}/link_b6495_setcloselinkcallback.o"
     VERBATIM)

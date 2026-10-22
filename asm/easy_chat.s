@@ -7588,35 +7588,7 @@ StartMainCursorAnim:
 _0811E7D4: .4byte sScreenControl
 	thumb_func_end StartMainCursorAnim
 
-	thumb_func_start CreateRectangleCursorSprites
-CreateRectangleCursorSprites:
-	push {lr}
-	ldr r0, _0811E808
-	movs r1, #0
-	movs r2, #0
-	movs r3, #3
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _0811E80C
-	ldr r2, [r1]
-	movs r1, #0xb7
-	lsls r1, r1, #2
-	adds r2, r2, r1
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	ldr r0, _0811E810
-	adds r1, r1, r0
-	str r1, [r2]
-	bl UpdateRectangleCursorPos
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811E808: .4byte sSpriteTemplate_RectangleCursor
-_0811E80C: .4byte sScreenControl
-_0811E810: .4byte gSprites
-	thumb_func_end CreateRectangleCursorSprites
+	.section .text.b6495_after_createrectanglecursorsprites, "ax", %progbits
 
 	.section .text.b6406_after_destroyrectanglecursorsprites, "ax", %progbits
 
@@ -9771,38 +9743,7 @@ GetEasyChatWordGroupName:
 _0811F98C: .4byte sEasyChatGroupNamePointers
 	thumb_func_end GetEasyChatWordGroupName
 
-	thumb_func_start CopyEasyChatWordPadded
-CopyEasyChatWordPadded:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	lsls r2, r2, #0x10
-	lsrs r5, r2, #0x10
-	bl CopyEasyChatWord
-	adds r1, r0, #0
-	subs r4, r1, r4
-	lsls r4, r4, #0x10
-	lsrs r0, r4, #0x10
-	cmp r0, r5
-	bhs _0811F9BC
-	movs r2, #0
-_0811F9AE:
-	strb r2, [r1]
-	adds r1, #1
-	adds r0, #1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, r5
-	blo _0811F9AE
-_0811F9BC:
-	movs r0, #0xff
-	strb r0, [r1]
-	adds r0, r1, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end CopyEasyChatWordPadded
+	.section .text.b6495_after_copyeasychatwordpadded, "ax", %progbits
 
 	thumb_func_start SetUnlockedWordsByAlphabet
 SetUnlockedWordsByAlphabet:

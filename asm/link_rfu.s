@@ -8307,34 +8307,7 @@ _0800FD20:
 _0800FD28: .4byte TryDisconnectRfu
 	thumb_func_end WaitAllReadyToCloseLink
 
-	thumb_func_start SendReadyCloseLink
-SendReadyCloseLink:
-	push {r4, lr}
-	ldr r0, _0800FD58
-	ldrh r0, [r0]
-	cmp r0, #0
-	bne _0800FD50
-	ldr r4, _0800FD5C
-	movs r1, #0x9a
-	lsls r1, r1, #4
-	adds r0, r4, r1
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0800FD50
-	movs r0, #0xbe
-	lsls r0, r0, #7
-	bl RfuPrepareSendBuffer
-	ldr r0, _0800FD60
-	str r0, [r4]
-_0800FD50:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800FD58: .4byte sLinkWork35
-_0800FD5C: .4byte sRfuLinkWork8
-_0800FD60: .4byte WaitAllReadyToCloseLink
-	thumb_func_end SendReadyCloseLink
+	.section .text.b6495_after_sendreadycloselink, "ax", %progbits
 
 	.section .text.b6485_after_task_tryreadycloselink, "ax", %progbits
 
@@ -8424,34 +8397,7 @@ _0800FE50: .4byte sRfuLinkWork8
 _0800FE54: .4byte 0x0000069E
 	thumb_func_end SendReadyExitStandbyUntilAllReady
 
-	thumb_func_start LinkLeaderReadyToExitStandby
-LinkLeaderReadyToExitStandby:
-	push {r4, lr}
-	ldr r4, _0800FE80
-	ldr r1, _0800FE84
-	adds r0, r4, r1
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0800FE7A
-	ldr r0, _0800FE88
-	ldrh r0, [r0]
-	cmp r0, #0
-	bne _0800FE7A
-	movs r0, #0xcc
-	lsls r0, r0, #7
-	bl RfuPrepareSendBuffer
-	ldr r0, _0800FE8C
-	str r0, [r4]
-_0800FE7A:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800FE80: .4byte sRfuLinkWork8
-_0800FE84: .4byte 0x0000069E
-_0800FE88: .4byte sLinkWork35
-_0800FE8C: .4byte SendReadyExitStandbyUntilAllReady
-	thumb_func_end LinkLeaderReadyToExitStandby
+	.section .text.b6495_after_linkleaderreadytoexitstandby, "ax", %progbits
 
 	thumb_func_start Rfu_LinkStandby
 Rfu_LinkStandby:

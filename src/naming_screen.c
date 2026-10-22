@@ -1,3 +1,14 @@
+#if defined(B6495_NAMING_SCREEN_CANADDDAKUTEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+u8 CanAddDakuten(u8 chr){if((u8)(chr-6)<=14 || (u8)(chr-0x1a)<=4 || (u8)(chr-0x4b)<=4 || (u8)(chr-0x56)<=14 || (u8)(chr-0x6a)<=4 || (u8)(chr+0x65)<=4)return 1;return 0;}
+
+#else
 #if defined(B6492_NAMING_SCREEN_MAINSTATE_WAITSENTTOPCMESSAGE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -491,3 +502,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6490 proven ROM-exact pure-C slices */
 
 #endif /* Batch6492 proven ROM-exact pure-C slices */
+
+#endif /* Batch6495 proven ROM-exact pure-C slices */

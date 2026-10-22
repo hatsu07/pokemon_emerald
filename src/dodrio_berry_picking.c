@@ -1,3 +1,14 @@
+#if defined(B6495_DODRIO_BERRY_PICKING_GETACTIVEBERRYCOLUMNS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+void GetActiveBerryColumns(u8 players,u8 *left,u8 *right){switch(players){case 1:*left=4;*right=7;break;case 2:*left=3;*right=8;break;case 3:*left=2;*right=9;break;case 4:*left=1;*right=10;break;case 5:*left=0;*right=11;break;}}
+
+#else
 #if defined(B6490_DODRIO_BERRY_PICKING_FREEDODRIOSPRITES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -340,3 +351,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6485 proven ROM-exact pure-C slices */
 
 #endif /* Batch6490 proven ROM-exact pure-C slices */
+
+#endif /* Batch6495 proven ROM-exact pure-C slices */

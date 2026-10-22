@@ -2046,54 +2046,7 @@ LinkTest_prntchar:
 _0800A2A8: .4byte sLinkWork38
 	thumb_func_end LinkTest_prntchar
 
-	thumb_func_start LinkTest_prnthex
-LinkTest_prnthex:
-	push {r4, r5, r6, r7, lr}
-	sub sp, #0x10
-	adds r5, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r6, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r7, r2, #0x18
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	movs r4, #0
-	cmp r4, r3
-	bge _0800A2D8
-	movs r2, #0xf
-_0800A2C6:
-	mov r0, sp
-	adds r1, r0, r4
-	adds r0, r5, #0
-	ands r0, r2
-	strb r0, [r1]
-	lsrs r5, r5, #4
-	adds r4, #1
-	cmp r4, r3
-	blt _0800A2C6
-_0800A2D8:
-	subs r4, r3, #1
-	cmp r4, #0
-	blt _0800A2F8
-_0800A2DE:
-	mov r1, sp
-	adds r0, r1, r4
-	ldrb r0, [r0]
-	adds r1, r6, #0
-	adds r2, r7, #0
-	bl LinkTest_prnthexchar
-	adds r0, r6, #1
-	lsls r0, r0, #0x18
-	lsrs r6, r0, #0x18
-	subs r4, #1
-	cmp r4, #0
-	bge _0800A2DE
-_0800A2F8:
-	add sp, #0x10
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	thumb_func_end LinkTest_prnthex
+	.section .text.b6495_after_linktest_prnthex, "ax", %progbits
 
 	thumb_func_start LinkTest_prntint
 LinkTest_prntint:
@@ -2613,79 +2566,9 @@ _0800A7A8:
 
 	.section .text.link_after_getdummy2, "ax", %progbits
 
-	thumb_func_start SetCloseLinkCallbackAndType
-SetCloseLinkCallbackAndType:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	ldr r0, _0800A7CC
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _0800A7D0
-	bl task_add_05_task_del_08FA224_when_no_RfuFunc
-	b _0800A7E4
-	.align 2, 0
-_0800A7CC: .4byte gWirelessCommType
-_0800A7D0:
-	ldr r2, _0800A7E8
-	ldr r1, [r2]
-	cmp r1, #0
-	bne _0800A7E4
-	ldr r0, _0800A7EC
-	str r0, [r2]
-	ldr r0, _0800A7F0
-	strb r1, [r0]
-	ldr r0, _0800A7F4
-	strh r3, [r0]
-_0800A7E4:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A7E8: .4byte sLinkWork39
-_0800A7EC: .4byte LinkCB_ReadyCloseLink
-_0800A7F0: .4byte sLinkWork27
-_0800A7F4: .4byte sLinkWork31
-	thumb_func_end SetCloseLinkCallbackAndType
+	.section .text.b6495_after_setcloselinkcallbackandtype, "ax", %progbits
 
-	thumb_func_start SetCloseLinkCallback
-SetCloseLinkCallback:
-	push {lr}
-	ldr r0, _0800A808
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _0800A80C
-	bl task_add_05_task_del_08FA224_when_no_RfuFunc
-	b _0800A834
-	.align 2, 0
-_0800A808: .4byte gWirelessCommType
-_0800A80C:
-	ldr r2, _0800A820
-	ldr r1, [r2]
-	cmp r1, #0
-	beq _0800A828
-	ldr r1, _0800A824
-	ldrh r0, [r1]
-	adds r0, #1
-	strh r0, [r1]
-	b _0800A834
-	.align 2, 0
-_0800A820: .4byte sLinkWork39
-_0800A824: .4byte sLinkErrorState
-_0800A828:
-	ldr r0, _0800A838
-	str r0, [r2]
-	ldr r0, _0800A83C
-	strb r1, [r0]
-	ldr r0, _0800A840
-	strh r1, [r0]
-_0800A834:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A838: .4byte LinkCB_ReadyCloseLink
-_0800A83C: .4byte sLinkWork27
-_0800A840: .4byte sLinkWork31
-	thumb_func_end SetCloseLinkCallback
+	.section .text.b6495_after_setcloselinkcallback, "ax", %progbits
 
 	.section .text.b6480_after_linkcb_readycloselink, "ax", %progbits
 

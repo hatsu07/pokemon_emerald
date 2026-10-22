@@ -140,6 +140,9 @@ add_agbcc_module(B6490_NAMING_SCREEN_PAGESWAPSPRITE_INIT naming_screen_b6490_pag
 add_agbcc_module(B6492_NAMING_SCREEN_MAINSTATE_WAITSENTTOPCMESSAGE naming_screen_b6492_mainstate_waitsenttopcmessage NO_APPEND
     SOURCE naming_screen DEFINES B6492_NAMING_SCREEN_MAINSTATE_WAITSENTTOPCMESSAGE
     SYMBOL_SIZES "MainState_WaitSentToPCMessage=60")
+add_agbcc_module(B6495_NAMING_SCREEN_CANADDDAKUTEN naming_screen_b6495_canadddakuten NO_APPEND
+    SOURCE naming_screen DEFINES B6495_NAMING_SCREEN_CANADDDAKUTEN
+    SYMBOL_SIZES "CanAddDakuten=88")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -213,6 +216,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_dummygendericon)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6411_addtextcharacter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6411_after_addtextcharacter)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6495_canadddakuten.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6495_after_canadddakuten)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6451_createhelpertasks.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6451_after_createhelpertasks)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6460_drawbgtilemap.o\"(.text)\n"
@@ -281,6 +286,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6485_namingscreen_createpcicon.o"
         "${C_BUILD_DIR}/naming_screen_b6490_pageswapsprite_init.o"
         "${C_BUILD_DIR}/naming_screen_b6492_mainstate_waitsenttopcmessage.o"
+        "${C_BUILD_DIR}/naming_screen_b6495_canadddakuten.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -326,4 +332,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6485_namingscreen_createpcicon.o"
         "${C_BUILD_DIR}/naming_screen_b6490_pageswapsprite_init.o"
         "${C_BUILD_DIR}/naming_screen_b6492_mainstate_waitsenttopcmessage.o"
+        "${C_BUILD_DIR}/naming_screen_b6495_canadddakuten.o"
     VERBATIM)

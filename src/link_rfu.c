@@ -1,3 +1,26 @@
+#if defined(B6495_LINK_RFU_SENDREADYCLOSELINK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 sLinkWork35;extern u8 sRfuLinkWork8[];extern void RfuPrepareSendBuffer(u16),WaitAllReadyToCloseLink(void);
+void SendReadyCloseLink(void){if(!sLinkWork35 && !sRfuLinkWork8[0x9a0]){RfuPrepareSendBuffer(0x5f00);*(BFn*)sRfuLinkWork8=WaitAllReadyToCloseLink;}}
+
+#elif defined(B6495_LINK_RFU_LINKLEADERREADYTOEXITSTANDBY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 sLinkWork35;extern u8 sRfuLinkWork8[];extern void RfuPrepareSendBuffer(u16),SendReadyExitStandbyUntilAllReady(void);
+void LinkLeaderReadyToExitStandby(void){if(!sRfuLinkWork8[0x69e] && !sLinkWork35){RfuPrepareSendBuffer(0x6600);*(BFn*)sRfuLinkWork8=SendReadyExitStandbyUntilAllReady;}}
+
+#else
 #if defined(B6490_LINK_RFU_STARTSENDINGKEYSTORFU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -762,3 +785,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6487 proven ROM-exact pure-C slices */
 
 #endif /* Batch6490 proven ROM-exact pure-C slices */
+
+#endif /* Batch6495 proven ROM-exact pure-C slices */

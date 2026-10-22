@@ -758,37 +758,7 @@ _0802ACF4: .4byte sPokeJumpLeaderFuncs
 _0802ACF8: .4byte 0x000082FC
 	thumb_func_end Task_PokemonJump_Leader
 
-	thumb_func_start SendLinkData_Leader
-SendLinkData_Leader:
-	push {r4, lr}
-	ldr r4, _0802AD2C
-	ldr r1, [r4]
-	ldr r0, [r1, #0x2c]
-	cmp r0, #0
-	bne _0802AD12
-	ldr r2, _0802AD30
-	adds r0, r1, r2
-	adds r1, #0x70
-	bl SendPacket_LeaderState
-_0802AD12:
-	ldr r1, [r4]
-	ldr r2, [r1, #0x30]
-	ldr r0, _0802AD34
-	cmp r2, r0
-	beq _0802AD24
-	ldr r0, [r1, #0x2c]
-	adds r0, #1
-	ands r0, r2
-	str r0, [r1, #0x2c]
-_0802AD24:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802AD2C: .4byte sPokemonJump
-_0802AD30: .4byte 0x000082E4
-_0802AD34: .4byte 0x1111
-	thumb_func_end SendLinkData_Leader
+	.section .text.b6495_after_sendlinkdata_leader, "ax", %progbits
 
 	thumb_func_start SetFunc_Member
 SetFunc_Member:
@@ -3592,42 +3562,7 @@ _0802C33E:
 	bx r1
 	thumb_func_end DidAllPlayersClearVine
 
-	thumb_func_start ShouldPlayAgain
-ShouldPlayAgain:
-	push {lr}
-	ldr r0, _0802C358
-	ldr r1, [r0]
-	adds r0, r1, #0
-	adds r0, #0x45
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _0802C35C
-_0802C354:
-	movs r0, #0
-	b _0802C378
-	.align 2, 0
-_0802C358: .4byte sPokemonJump
-_0802C35C:
-	movs r2, #1
-	ldrb r0, [r1, #5]
-	cmp r2, r0
-	bge _0802C376
-	adds r3, r0, #0
-	adds r1, #0x92
-_0802C368:
-	ldrh r0, [r1]
-	cmp r0, #1
-	beq _0802C354
-	adds r1, #2
-	adds r2, #1
-	cmp r2, r3
-	blt _0802C368
-_0802C376:
-	movs r0, #1
-_0802C378:
-	pop {r1}
-	bx r1
-	thumb_func_end ShouldPlayAgain
+	.section .text.b6495_after_shouldplayagain, "ax", %progbits
 
 	.section .text.b6400_after_addjumpscore, "ax", %progbits
 

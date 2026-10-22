@@ -174,6 +174,12 @@ add_agbcc_module(B6490_PARTY_MENU_TASK_SHOWSUMMARYSCREENTOFORGETMOVE party_menu_
 add_agbcc_module(B6490_PARTY_MENU_REMOVEITEMTOGIVEFROMBAG party_menu_b6490_removeitemtogivefrombag NO_APPEND
     SOURCE party_menu DEFINES B6490_PARTY_MENU_REMOVEITEMTOGIVEFROMBAG
     SYMBOL_SIZES "RemoveItemToGiveFromBag=44")
+add_agbcc_module(B6495_PARTY_MENU_RETURNGIVEITEMTOBAGORPC party_menu_b6495_returngiveitemtobagorpc NO_APPEND
+    SOURCE party_menu DEFINES B6495_PARTY_MENU_RETURNGIVEITEMTOBAGORPC
+    SYMBOL_SIZES "ReturnGiveItemToBagOrPC=44")
+add_agbcc_module(B6495_PARTY_MENU_GETPARTYLAYOUTFROMBATTLETYPE party_menu_b6495_getpartylayoutfrombattletype NO_APPEND
+    SOURCE party_menu DEFINES B6495_PARTY_MENU_GETPARTYLAYOUTFROMBATTLETYPE
+    SYMBOL_SIZES "GetPartyLayoutFromBattleType=40")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -273,6 +279,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_cb2_partymenufromstartmenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6490_removeitemtogivefrombag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6490_after_removeitemtogivefrombag)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6495_returngiveitemtobagorpc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6495_after_returngiveitemtobagorpc)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6465_choosemontogivemailfrommailbox.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_choosemontogivemailfrommailbox)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6453_clearselectedpartyorder.o\"(.text)\n"
@@ -285,6 +293,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_choosemonformovetutor)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6470_choosemonforwirelessminigame.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6470_after_choosemonforwirelessminigame)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6495_getpartylayoutfrombattletype.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6495_after_getpartylayoutfrombattletype)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6453_bufferbattlepartycurrentorder.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6453_after_bufferbattlepartycurrentorder)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_cb2_setupexittobattlescreen.o\"(.text)\n"
@@ -366,6 +376,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6490_createlevelupstatswindow.o"
         "${C_BUILD_DIR}/party_menu_b6490_task_showsummaryscreentoforgetmove.o"
         "${C_BUILD_DIR}/party_menu_b6490_removeitemtogivefrombag.o"
+        "${C_BUILD_DIR}/party_menu_b6495_returngiveitemtobagorpc.o"
+        "${C_BUILD_DIR}/party_menu_b6495_getpartylayoutfrombattletype.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -428,4 +440,6 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6490_createlevelupstatswindow.o"
         "${C_BUILD_DIR}/party_menu_b6490_task_showsummaryscreentoforgetmove.o"
         "${C_BUILD_DIR}/party_menu_b6490_removeitemtogivefrombag.o"
+        "${C_BUILD_DIR}/party_menu_b6495_returngiveitemtobagorpc.o"
+        "${C_BUILD_DIR}/party_menu_b6495_getpartylayoutfrombattletype.o"
     VERBATIM)

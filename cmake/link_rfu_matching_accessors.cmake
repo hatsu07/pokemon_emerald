@@ -205,6 +205,12 @@ add_agbcc_module(B6490_LINK_RFU_TRYDISCONNECTRFU link_rfu_b6490_trydisconnectrfu
 add_agbcc_module(B6490_LINK_RFU_LINKRFU_FATALERROR link_rfu_b6490_linkrfu_fatalerror NO_APPEND
     SOURCE link_rfu DEFINES B6490_LINK_RFU_LINKRFU_FATALERROR
     SYMBOL_SIZES "LinkRfu_FatalError=52")
+add_agbcc_module(B6495_LINK_RFU_SENDREADYCLOSELINK link_rfu_b6495_sendreadycloselink NO_APPEND
+    SOURCE link_rfu DEFINES B6495_LINK_RFU_SENDREADYCLOSELINK
+    SYMBOL_SIZES "SendReadyCloseLink=56")
+add_agbcc_module(B6495_LINK_RFU_LINKLEADERREADYTOEXITSTANDBY link_rfu_b6495_linkleaderreadytoexitstandby NO_APPEND
+    SOURCE link_rfu DEFINES B6495_LINK_RFU_LINKLEADERREADYTOEXITSTANDBY
+    SYMBOL_SIZES "LinkLeaderReadyToExitStandby=56")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -280,10 +286,14 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6490_after_trydisconnectrfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6490_linkrfu_fatalerror.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6490_after_linkrfu_fatalerror)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6495_sendreadycloselink.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6495_after_sendreadycloselink)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6485_task_tryreadycloselink.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6485_after_task_tryreadycloselink)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6470_task_add_05_task_del_08fa224_when_no_rfufunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_task_add_05_task_del_08fa224_when_no_rfufunc)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6495_linkleaderreadytoexitstandby.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6495_after_linkleaderreadytoexitstandby)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6397_after_rfu_setlinkstandbycallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6472_rfu_setlinkrecovery.o\"(.text)\n"
@@ -424,6 +434,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6490_startsendingkeystorfu.o"
         "${C_BUILD_DIR}/link_rfu_b6490_trydisconnectrfu.o"
         "${C_BUILD_DIR}/link_rfu_b6490_linkrfu_fatalerror.o"
+        "${C_BUILD_DIR}/link_rfu_b6495_sendreadycloselink.o"
+        "${C_BUILD_DIR}/link_rfu_b6495_linkleaderreadytoexitstandby.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -495,4 +507,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6490_startsendingkeystorfu.o"
         "${C_BUILD_DIR}/link_rfu_b6490_trydisconnectrfu.o"
         "${C_BUILD_DIR}/link_rfu_b6490_linkrfu_fatalerror.o"
+        "${C_BUILD_DIR}/link_rfu_b6495_sendreadycloselink.o"
+        "${C_BUILD_DIR}/link_rfu_b6495_linkleaderreadytoexitstandby.o"
     VERBATIM)

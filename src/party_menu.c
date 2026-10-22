@@ -1,3 +1,26 @@
+#if defined(B6495_PARTY_MENU_RETURNGIVEITEMTOBAGORPC)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPartyMenu[];extern u8 AddPCItem(u16,u16),AddBagItem(u16,u16);
+u8 ReturnGiveItemToBagOrPC(u16 id){if(gPartyMenu[11]==5)return AddBagItem(id,1);return AddPCItem(id,1);}
+
+#elif defined(B6495_PARTY_MENU_GETPARTYLAYOUTFROMBATTLETYPE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 IsDoubleBattle(void),IsMultiBattle(void);
+u8 GetPartyLayoutFromBattleType(void){if(!IsDoubleBattle())return 0;if(IsMultiBattle()==1)return 2;return 1;}
+
+#else
 #if defined(B6490_PARTY_MENU_ISMULTIBATTLE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -687,3 +710,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6487 proven ROM-exact pure-C slices */
 
 #endif /* Batch6490 proven ROM-exact pure-C slices */
+
+#endif /* Batch6495 proven ROM-exact pure-C slices */
