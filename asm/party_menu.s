@@ -3414,45 +3414,7 @@ _081B1A84: .4byte gText_SwitchedPkmnItem
 
 	.section .text.b6531_after_giveitemtomon, "ax", %progbits
 
-	thumb_func_start TryTakeMonItem
-TryTakeMonItem:
-	push {r4, lr}
-	sub sp, #4
-	adds r4, r0, #0
-	movs r1, #0xc
-	bl GetMonData
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	mov r1, sp
-	strh r0, [r1]
-	cmp r0, #0
-	bne _081B1AEC
-	movs r0, #0
-	b _081B1B0E
-_081B1AEC:
-	movs r1, #1
-	bl AddBagItem
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _081B1B0C
-	movs r1, #0
-	mov r0, sp
-	strh r1, [r0]
-	adds r0, r4, #0
-	movs r1, #0xc
-	mov r2, sp
-	bl SetMonData
-	movs r0, #2
-	b _081B1B0E
-_081B1B0C:
-	movs r0, #1
-_081B1B0E:
-	add sp, #4
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end TryTakeMonItem
+	.section .text.b6536_after_trytakemonitem, "ax", %progbits
 
 	.section .text.b6426_after_pokemon_item_not_removed, "ax", %progbits
 
@@ -16156,140 +16118,15 @@ _081B927C: .4byte CB2_ReturnToField
 
 	.section .text.b6520_after_battlepyramidchoosemonhelditems, "ax", %progbits
 
-	thumb_func_start Task_BattlePyramidChooseMonHeldItems
-Task_BattlePyramidChooseMonHeldItems:
-	push {r4, r5, lr}
-	sub sp, #0xc
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r0, _081B9320
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #0
-	bne _081B9318
-	bl CleanupOverworldWindowsAndTilemaps
-	str r4, [sp]
-	ldr r0, _081B9324
-	str r0, [sp, #4]
-	ldr r0, _081B9328
-	str r0, [sp, #8]
-	movs r0, #0xc
-	movs r1, #0
-	movs r2, #0
-	movs r3, #0
-	bl InitPartyMenu
-	adds r0, r5, #0
-	bl DestroyTask
-_081B9318:
-	add sp, #0xc
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B9320: .4byte gPaletteFade
-_081B9324: .4byte Task_HandleChooseMonInput
-_081B9328: .4byte BufferMonSelection
-	thumb_func_end Task_BattlePyramidChooseMonHeldItems
+	.section .text.b6536_after_task_battlepyramidchoosemonhelditems, "ax", %progbits
 
 	.section .text.b6510_after_movedeleterchoosemovetoforget, "ax", %progbits
 
 	.section .text.b6510_after_getnummovesselectedmonhas, "ax", %progbits
 
-	thumb_func_start BufferMoveDeleterNicknameAndMove
-BufferMoveDeleterNicknameAndMove:
-	push {r4, r5, lr}
-	ldr r0, _081B93F8
-	ldrh r1, [r0]
-	movs r0, #0x64
-	adds r5, r1, #0
-	muls r5, r0, r5
-	ldr r0, _081B93FC
-	adds r5, r5, r0
-	ldr r0, _081B9400
-	ldrh r1, [r0]
-	adds r1, #0xd
-	adds r0, r5, #0
-	bl GetMonData
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	ldr r1, _081B9404
-	adds r0, r5, #0
-	bl GetMonNickname
-	ldr r0, _081B9408
-	lsls r4, r4, #3
-	ldr r1, _081B940C
-	adds r4, r4, r1
-	adds r1, r4, #0
-	bl StringCopy
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B93F8: .4byte gSpecialVar_0x8004
-_081B93FC: .4byte gPlayerParty
-_081B9400: .4byte gSpecialVar_0x8005
-_081B9404: .4byte gStringVar1
-_081B9408: .4byte gStringVar2
-_081B940C: .4byte gMoveNames
-	thumb_func_end BufferMoveDeleterNicknameAndMove
+	.section .text.b6536_after_buffermovedeleternicknameandmove, "ax", %progbits
 
-	thumb_func_start MoveDeleterForgetMove
-MoveDeleterForgetMove:
-	push {r4, r5, r6, lr}
-	mov r6, r8
-	push {r6}
-	ldr r0, _081B9470
-	mov r8, r0
-	ldrh r0, [r0]
-	movs r6, #0x64
-	muls r0, r6, r0
-	ldr r5, _081B9474
-	adds r0, r0, r5
-	ldr r4, _081B9478
-	ldrb r2, [r4]
-	movs r1, #0
-	bl SetMonMoveSlot
-	mov r1, r8
-	ldrh r0, [r1]
-	muls r0, r6, r0
-	adds r0, r0, r5
-	ldrb r1, [r4]
-	bl RemoveMonPPBonus
-	ldrh r4, [r4]
-	cmp r4, #2
-	bhi _081B9464
-_081B9442:
-	ldr r0, _081B9470
-	ldrh r1, [r0]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _081B9474
-	adds r0, r0, r1
-	lsls r1, r4, #0x18
-	lsrs r1, r1, #0x18
-	adds r4, #1
-	lsls r2, r4, #0x18
-	lsrs r2, r2, #0x18
-	bl ShiftMoveSlot
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	cmp r4, #2
-	bls _081B9442
-_081B9464:
-	pop {r3}
-	mov r8, r3
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B9470: .4byte gSpecialVar_0x8004
-_081B9474: .4byte gPlayerParty
-_081B9478: .4byte gSpecialVar_0x8005
-	thumb_func_end MoveDeleterForgetMove
+	.section .text.b6536_after_movedeleterforgetmove, "ax", %progbits
 
 	thumb_func_start ShiftMoveSlot
 ShiftMoveSlot:

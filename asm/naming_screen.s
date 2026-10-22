@@ -1219,66 +1219,7 @@ _080E2E30: .4byte 0x00001E21
 
 	.section .text.b6460_after_movecursortookbutton, "ax", %progbits
 
-	thumb_func_start TryStartButtonFlash
-TryStartButtonFlash:
-	push {r4, r5, r6, r7, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r7, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r6, r2, #0x18
-	ldr r0, _080E2EB0
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	ldr r0, _080E2EB4
-	adds r4, r1, r0
-	movs r1, #8
-	ldrsh r0, [r4, r1]
-	cmp r5, r0
-	bne _080E2EB8
-	cmp r6, #0
-	bne _080E2EB8
-	strh r7, [r4, #0xa]
-	movs r0, #1
-	strh r0, [r4, #0xc]
-	b _080E2EE4
-	.align 2, 0
-_080E2EB0: .4byte Task_UpdateButtonFlash
-_080E2EB4: .4byte gTasks
-_080E2EB8:
-	cmp r5, #3
-	bne _080E2EC8
-	movs r2, #0xa
-	ldrsh r0, [r4, r2]
-	cmp r0, #0
-	bne _080E2EC8
-	cmp r6, #0
-	beq _080E2EE4
-_080E2EC8:
-	ldrh r1, [r4, #8]
-	movs r2, #8
-	ldrsh r0, [r4, r2]
-	cmp r0, #3
-	beq _080E2EDA
-	lsls r0, r1, #0x18
-	lsrs r0, r0, #0x18
-	bl RestoreButtonColor
-_080E2EDA:
-	adds r0, r4, #0
-	adds r1, r5, #0
-	adds r2, r7, #0
-	bl StartButtonFlash
-_080E2EE4:
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end TryStartButtonFlash
+	.section .text.b6536_after_trystartbuttonflash, "ax", %progbits
 
 	thumb_func_start Task_UpdateButtonFlash
 Task_UpdateButtonFlash:

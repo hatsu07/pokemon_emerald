@@ -366,6 +366,18 @@ add_agbcc_module(B6531_PARTY_MENU_TASK_PARTYMENUCHOOSEMONFORMOVERELEARNER party_
 add_agbcc_module(B6533_PARTY_MENU_DISPLAYPARTYPOKEMONSELECTFORRELEARNER party_menu_b6533_displaypartypokemonselectforrelearner NO_APPEND
     SOURCE party_menu DEFINES B6533_PARTY_MENU_DISPLAYPARTYPOKEMONSELECTFORRELEARNER
     SYMBOL_SIZES "DisplayPartyPokemonSelectForRelearner=56")
+add_agbcc_module(B6536_PARTY_MENU_TRYTAKEMONITEM party_menu_b6536_trytakemonitem NO_APPEND
+    SOURCE party_menu DEFINES B6536_PARTY_MENU_TRYTAKEMONITEM
+    SYMBOL_SIZES "TryTakeMonItem=72")
+add_agbcc_module(B6536_PARTY_MENU_TASK_BATTLEPYRAMIDCHOOSEMONHELDITEMS party_menu_b6536_task_battlepyramidchoosemonhelditems NO_APPEND
+    SOURCE party_menu DEFINES B6536_PARTY_MENU_TASK_BATTLEPYRAMIDCHOOSEMONHELDITEMS
+    SYMBOL_SIZES "Task_BattlePyramidChooseMonHeldItems=76")
+add_agbcc_module(B6536_PARTY_MENU_BUFFERMOVEDELETERNICKNAMEANDMOVE party_menu_b6536_buffermovedeleternicknameandmove NO_APPEND
+    SOURCE party_menu DEFINES B6536_PARTY_MENU_BUFFERMOVEDELETERNICKNAMEANDMOVE
+    SYMBOL_SIZES "BufferMoveDeleterNicknameAndMove=88")
+add_agbcc_module(B6536_PARTY_MENU_MOVEDELETERFORGETMOVE party_menu_b6536_movedeleterforgetmove NO_APPEND
+    SOURCE party_menu DEFINES B6536_PARTY_MENU_MOVEDELETERFORGETMOVE
+    SYMBOL_SIZES "MoveDeleterForgetMove=108")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -411,6 +423,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6507_after_task_waitforlinkandreturntochoosemon)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6531_giveitemtomon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6531_after_giveitemtomon)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6536_trytakemonitem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6536_after_trytakemonitem)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_pokemon_item_not_removed)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6515_pokemon_ailments_get_primary.o\"(.text)\n"
@@ -613,10 +627,16 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_dobattlepyramidmonshavehelditem)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6520_battlepyramidchoosemonhelditems.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6520_after_battlepyramidchoosemonhelditems)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6536_task_battlepyramidchoosemonhelditems.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6536_after_task_battlepyramidchoosemonhelditems)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6510_movedeleterchoosemovetoforget.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_movedeleterchoosemovetoforget)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6510_getnummovesselectedmonhas.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_getnummovesselectedmonhas)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6536_buffermovedeleternicknameandmove.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6536_after_buffermovedeleternicknameandmove)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6536_movedeleterforgetmove.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6536_after_movedeleterforgetmove)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6510_isselectedmonegg.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_isselectedmonegg)\n"
     "  }\n"
@@ -750,6 +770,10 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosecontestmon.o"
         "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosemonformoverelearner.o"
         "${C_BUILD_DIR}/party_menu_b6533_displaypartypokemonselectforrelearner.o"
+        "${C_BUILD_DIR}/party_menu_b6536_trytakemonitem.o"
+        "${C_BUILD_DIR}/party_menu_b6536_task_battlepyramidchoosemonhelditems.o"
+        "${C_BUILD_DIR}/party_menu_b6536_buffermovedeleternicknameandmove.o"
+        "${C_BUILD_DIR}/party_menu_b6536_movedeleterforgetmove.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -876,4 +900,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosecontestmon.o"
         "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosemonformoverelearner.o"
         "${C_BUILD_DIR}/party_menu_b6533_displaypartypokemonselectforrelearner.o"
+        "${C_BUILD_DIR}/party_menu_b6536_trytakemonitem.o"
+        "${C_BUILD_DIR}/party_menu_b6536_task_battlepyramidchoosemonhelditems.o"
+        "${C_BUILD_DIR}/party_menu_b6536_buffermovedeleternicknameandmove.o"
+        "${C_BUILD_DIR}/party_menu_b6536_movedeleterforgetmove.o"
     VERBATIM)

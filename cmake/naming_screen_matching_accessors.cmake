@@ -149,6 +149,9 @@ add_agbcc_module(B6520_NAMING_SCREEN_MAINSTATE_MOVETOOKBUTTON naming_screen_b652
 add_agbcc_module(B6531_NAMING_SCREEN_DRAWGENDERICON naming_screen_b6531_drawgendericon NO_APPEND
     SOURCE naming_screen DEFINES B6531_NAMING_SCREEN_DRAWGENDERICON
     SYMBOL_SIZES "DrawGenderIcon=112")
+add_agbcc_module(B6536_NAMING_SCREEN_TRYSTARTBUTTONFLASH naming_screen_b6536_trystartbuttonflash NO_APPEND
+    SOURCE naming_screen DEFINES B6536_NAMING_SCREEN_TRYSTARTBUTTONFLASH
+    SYMBOL_SIZES "TryStartButtonFlash=116")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -180,6 +183,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6435_after_pageswapanimstate_done)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6460_movecursortookbutton.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6460_after_movecursortookbutton)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6536_trystartbuttonflash.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6536_after_trystartbuttonflash)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6414_restorebuttoncolor.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6414_after_restorebuttoncolor)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6386_startbuttonflash.o\"(.text)\n"
@@ -299,6 +304,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6495_canadddakuten.o"
         "${C_BUILD_DIR}/naming_screen_b6520_mainstate_movetookbutton.o"
         "${C_BUILD_DIR}/naming_screen_b6531_drawgendericon.o"
+        "${C_BUILD_DIR}/naming_screen_b6536_trystartbuttonflash.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -347,4 +353,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6495_canadddakuten.o"
         "${C_BUILD_DIR}/naming_screen_b6520_mainstate_movetookbutton.o"
         "${C_BUILD_DIR}/naming_screen_b6531_drawgendericon.o"
+        "${C_BUILD_DIR}/naming_screen_b6536_trystartbuttonflash.o"
     VERBATIM)

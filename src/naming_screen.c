@@ -1,3 +1,15 @@
+#if defined(B6536_NAMING_SCREEN_TRYSTARTBUTTONFLASH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern void Task_UpdateButtonFlash(u8),RestoreButtonColor(u8),StartButtonFlash(void*,u8,u8);extern u8 FindTaskIdByFunc(void (*)(u8));
+void TryStartButtonFlash(u8 button,u8 value,u8 force){u8 *task=gTasks+40*FindTaskIdByFunc(Task_UpdateButtonFlash);if(button==*(s16*)(task+8)&&force==0){*(u16*)(task+0xa)=value;*(u16*)(task+0xc)=1;return;}if(button==3&&*(s16*)(task+0xa)==0&&force==0)return;if(*(s16*)(task+8)!=3)RestoreButtonColor(*(u16*)(task+8));StartButtonFlash(task,button,value);}
+
+#else
 #if defined(B6531_NAMING_SCREEN_DRAWGENDERICON)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -532,3 +544,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6531 proven ROM-exact pure-C slices */
+
+#endif /* Batch6536 proven ROM-exact pure-C slices */

@@ -1,3 +1,50 @@
+#if defined(B6536_PARTY_MENU_TRYTAKEMONITEM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetMonData(void*,s32);extern u8 AddBagItem(u16,u16);extern void SetMonData(void*,s32,const void*);
+u8 TryTakeMonItem(void *mon){u16 item=GetMonData(mon,12);if(!item)return 0;if(!AddBagItem(item,1))return 1;item=0;SetMonData(mon,12,&item);return 2;}
+
+#elif defined(B6536_PARTY_MENU_TASK_BATTLEPYRAMIDCHOOSEMONHELDITEMS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPaletteFade[];extern void CleanupOverworldWindowsAndTilemaps(void),DestroyTask(u8),Task_HandleChooseMonInput(u8),BufferMonSelection(void);
+extern void InitPartyMenu(u8,u8,u8,u8,u32,void (*)(u8),void (*)(void));
+void Task_BattlePyramidChooseMonHeldItems(u8 id){if(!(gPaletteFade[7]&0x80)){CleanupOverworldWindowsAndTilemaps();InitPartyMenu(12,0,0,0,0,Task_HandleChooseMonInput,BufferMonSelection);DestroyTask(id);}}
+
+#elif defined(B6536_PARTY_MENU_BUFFERMOVEDELETERNICKNAMEANDMOVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_0x8004,gSpecialVar_0x8005;extern u8 gPlayerParty[],gStringVar1[],gStringVar2[],gMoveNames[];
+extern u32 GetMonData(void*,s32);extern u8 *GetMonNickname(void*,u8*),*StringCopy(u8*,const u8*);
+void BufferMoveDeleterNicknameAndMove(void){u8 *mon=gPlayerParty+100*gSpecialVar_0x8004;u16 move=GetMonData(mon,gSpecialVar_0x8005+13);GetMonNickname(mon,gStringVar1);StringCopy(gStringVar2,gMoveNames+move*8);}
+
+#elif defined(B6536_PARTY_MENU_MOVEDELETERFORGETMOVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_0x8004,gSpecialVar_0x8005;extern u8 gPlayerParty[];extern void SetMonMoveSlot(void*,u16,u8),RemoveMonPPBonus(void*,u8),ShiftMoveSlot(void*,u8,u8);
+void MoveDeleterForgetMove(void){u16 i;SetMonMoveSlot(gPlayerParty+100*gSpecialVar_0x8004,0,(u8)gSpecialVar_0x8005);RemoveMonPPBonus(gPlayerParty+100*gSpecialVar_0x8004,(u8)gSpecialVar_0x8005);for(i=gSpecialVar_0x8005;i<=2;i++)ShiftMoveSlot(gPlayerParty+100*gSpecialVar_0x8004,(u8)i,(u8)(i+1));}
+
+#else
 #if defined(B6533_PARTY_MENU_DISPLAYPARTYPOKEMONSELECTFORRELEARNER)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1436,3 +1483,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6531 proven ROM-exact pure-C slices */
 
 #endif /* Batch6533 proven ROM-exact pure-C slices */
+
+#endif /* Batch6536 proven ROM-exact pure-C slices */
