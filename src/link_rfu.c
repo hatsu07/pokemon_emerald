@@ -1,3 +1,14 @@
+#if defined(B6455_LINK_RFU_WAITRFUSTATE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern struct {u16 pad[2];u16 state;} sRfuLinkWork8;
+u32 WaitRfuState(u32 flag){if(sRfuLinkWork8.state==0x11||flag!=0){sRfuLinkWork8.state=0x12;return 1;}return 0;}
+#else
 #if defined(B6453_LINK_RFU_CLEARSELECTEDLINKPLAYERIDS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -501,3 +512,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6453 proven ROM-exact pure-C slices */
+
+#endif /* Batch6455 proven ROM-exact pure-C slices */

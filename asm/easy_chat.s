@@ -10538,32 +10538,7 @@ _0811FD80:
 _0811FD88: .4byte gEasyChatGroups
 	thumb_func_end IsEasyChatIndexAndGroupUnlocked
 
-	thumb_func_start GetFooterOptionXOffset
-GetFooterOptionXOffset:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	movs r2, #0
-	ldr r1, _0811FDA0
-_0811FD96:
-	ldrh r0, [r1]
-	cmp r0, r3
-	bne _0811FDA4
-	movs r0, #1
-	b _0811FDAE
-	.align 2, 0
-_0811FDA0: .4byte sRestrictedWordSpecies
-_0811FDA4:
-	adds r1, #2
-	adds r2, #1
-	cmp r2, #0
-	beq _0811FD96
-	movs r0, #0
-_0811FDAE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetFooterOptionXOffset
+	.section .text.b6455_after_getfooteroptionxoffset, "ax", %progbits
 
 	thumb_func_start IsEasyChatWordUnlocked
 IsEasyChatWordUnlocked:

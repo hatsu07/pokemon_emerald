@@ -1,3 +1,24 @@
+#if defined(B6455_LINK_RESETLINKPLAYERS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gLinkPlayers[];extern void *memset(void *,int,unsigned long);
+void ResetLinkPlayers(void){u8 *p=gLinkPlayers;s32 n=4;for(;n>=0;p+=28,n--)memset(p,0,28);}
+#elif defined(B6455_LINK_GETSAVEDLINKPLAYERCOUNTASBITFLAGS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sLinkWork34;
+u8 GetSavedLinkPlayerCountAsBitFlags(void){u8 mask=0;s32 index=0;s32 count=sLinkWork34;if(mask<count){u32 bit=1;s32 end=count;do{u32 temp=bit<<index;mask=(u8)(mask|temp);index++;}while(index<end);}return mask;}
+#else
 #if defined(B6451_LINK_CLEARSAVEDLINKPLAYERS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -354,3 +375,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6455 proven ROM-exact pure-C slices */

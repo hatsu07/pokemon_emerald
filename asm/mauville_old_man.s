@@ -1303,30 +1303,7 @@ _081210C2:
 	bx r1
 	thumb_func_end HasTrainerStatIncreased
 
-	thumb_func_start GetStoryByStattellerPlayerName
-GetStoryByStattellerPlayerName:
-	push {r4, r5, lr}
-	adds r5, r1, #0
-	ldr r2, _081210F4
-	lsls r1, r0, #3
-	subs r1, r1, r0
-	adds r1, #8
-	ldr r4, [r2]
-	adds r4, r4, r1
-	adds r0, r5, #0
-	movs r1, #0xff
-	movs r2, #8
-	bl memset
-	adds r0, r5, #0
-	adds r1, r4, #0
-	movs r2, #7
-	bl memcpy
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081210F4: .4byte sStorytellerPtr
-	thumb_func_end GetStoryByStattellerPlayerName
+	.section .text.b6455_after_getstorybystattellerplayername, "ax", %progbits
 
 	thumb_func_start StorytellerSetPlayerName
 StorytellerSetPlayerName:
@@ -1805,31 +1782,7 @@ _0812150E:
 	bx r1
 	thumb_func_end ScrSpecial_StorytellerUpdateStat
 
-	thumb_func_start ScrSpecial_HasStorytellerAlreadyRecorded
-ScrSpecial_HasStorytellerAlreadyRecorded:
-	push {lr}
-	ldr r1, _0812152C
-	ldr r0, _08121530
-	ldr r0, [r0]
-	ldr r2, _08121534
-	adds r0, r0, r2
-	str r0, [r1]
-	ldrb r0, [r0, #1]
-	cmp r0, #0
-	beq _08121538
-	movs r0, #1
-	b _0812153A
-	.align 2, 0
-_0812152C: .4byte sStorytellerPtr
-_08121530: .4byte gSaveBlock1Ptr
-_08121534: .4byte 0x00002E28
-_08121538:
-	movs r0, #0
-_0812153A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrSpecial_HasStorytellerAlreadyRecorded
+	.section .text.b6455_after_scrspecial_hasstorytelleralreadyrecorded, "ax", %progbits
 
 	.section .text.b6417_after_sanitizereceivedemeraldoldman, "ax", %progbits
 

@@ -134,6 +134,9 @@ add_agbcc_module(B6451_EASY_CHAT_FREEEASYCHATSCREENWORDDATA easy_chat_b6451_free
 add_agbcc_module(B6453_EASY_CHAT_ISSELECTEDWORDINDEXINVALID easy_chat_b6453_isselectedwordindexinvalid NO_APPEND
     SOURCE easy_chat DEFINES B6453_EASY_CHAT_ISSELECTEDWORDINDEXINVALID
     SYMBOL_SIZES "IsSelectedWordIndexInvalid=32")
+add_agbcc_module(B6455_EASY_CHAT_GETFOOTEROPTIONXOFFSET easy_chat_b6455_getfooteroptionxoffset NO_APPEND
+    SOURCE easy_chat DEFINES B6455_EASY_CHAT_GETFOOTEROPTIONXOFFSET
+    SYMBOL_SIZES "GetFooterOptionXOffset=40")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -231,6 +234,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6451_after_freeeasychatscreenworddata)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6444_getunlockedeasychatgroupid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6444_after_getunlockedeasychatgroupid)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6455_getfooteroptionxoffset.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6455_after_getfooteroptionxoffset)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -284,6 +289,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreencontrol.o"
         "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o"
         "${C_BUILD_DIR}/easy_chat_b6453_isselectedwordindexinvalid.o"
+        "${C_BUILD_DIR}/easy_chat_b6455_getfooteroptionxoffset.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -332,4 +338,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreencontrol.o"
         "${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o"
         "${C_BUILD_DIR}/easy_chat_b6453_isselectedwordindexinvalid.o"
+        "${C_BUILD_DIR}/easy_chat_b6455_getfooteroptionxoffset.o"
     VERBATIM)

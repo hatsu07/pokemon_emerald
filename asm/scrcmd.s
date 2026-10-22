@@ -1696,30 +1696,7 @@ _0809A5C0: .4byte gTextFlags
 	.section .text.scrcmd_after_bulk_0809a600, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a614, "ax", %progbits
 
-	thumb_func_start WaitForAorBPress
-WaitForAorBPress:
-	push {lr}
-	ldr r0, _0809A63C
-	ldrh r1, [r0, #0x2e]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	bne _0809A640
-	movs r0, #2
-	ands r0, r1
-	cmp r0, #0
-	bne _0809A640
-	movs r0, #0
-	b _0809A642
-	.align 2, 0
-_0809A63C: .4byte gMain
-_0809A640:
-	movs r0, #1
-_0809A642:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end WaitForAorBPress
+	.section .text.b6455_after_waitforaorbpress, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809a648, "ax", %progbits
 	thumb_func_start ScrCmd_yesnobox

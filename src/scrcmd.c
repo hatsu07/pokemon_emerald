@@ -1,3 +1,14 @@
+#if defined(B6455_SCRCMD_WAITFORAORBPRESS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern struct {u8 pad[46];u16 newKeys;} gMain;
+u32 WaitForAorBPress(void){u16 keys=gMain.newKeys;u32 value=1;value&=keys;if(value)return 1;value=2;value&=keys;if(value)return 1;return 0;}
+#else
 #if defined(B6453_SCRCMD_SCRCMD_LOADBYTEFROMADDR)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -967,3 +978,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6453 proven ROM-exact pure-C slices */
+
+#endif /* Batch6455 proven ROM-exact pure-C slices */

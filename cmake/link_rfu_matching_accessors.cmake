@@ -142,6 +142,9 @@ add_agbcc_module(B6453_LINK_RFU_CLEARSELECTEDLINKPLAYERIDS link_rfu_b6453_clears
 add_agbcc_module(B6453_LINK_RFU_RESETHOSTRFUGAMEDATA link_rfu_b6453_resethostrfugamedata NO_APPEND
     SOURCE link_rfu DEFINES B6453_LINK_RFU_RESETHOSTRFUGAMEDATA
     SYMBOL_SIZES "ResetHostRfuGameData=36")
+add_agbcc_module(B6455_LINK_RFU_WAITRFUSTATE link_rfu_b6455_waitrfustate NO_APPEND
+    SOURCE link_rfu DEFINES B6455_LINK_RFU_WAITRFUSTATE
+    SYMBOL_SIZES "WaitRfuState=36")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -177,6 +180,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_createtask_childsearchforparent)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6428_lmanacceptslotflagisnotzero.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_lmanacceptslotflagisnotzero)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6455_waitrfustate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6455_after_waitrfustate)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_stopunionroomlinkmanager.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_stopunionroomlinkmanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o\"(.text)\n"
@@ -298,6 +303,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6451_copytrainerrecord.o"
         "${C_BUILD_DIR}/link_rfu_b6453_clearselectedlinkplayerids.o"
         "${C_BUILD_DIR}/link_rfu_b6453_resethostrfugamedata.o"
+        "${C_BUILD_DIR}/link_rfu_b6455_waitrfustate.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -348,4 +354,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6451_copytrainerrecord.o"
         "${C_BUILD_DIR}/link_rfu_b6453_clearselectedlinkplayerids.o"
         "${C_BUILD_DIR}/link_rfu_b6453_resethostrfugamedata.o"
+        "${C_BUILD_DIR}/link_rfu_b6455_waitrfustate.o"
     VERBATIM)

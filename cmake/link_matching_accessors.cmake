@@ -99,6 +99,12 @@ add_agbcc_module(B6451_LINK_CLEARSAVEDLINKPLAYERS link_b6451_clearsavedlinkplaye
 add_agbcc_module(B6451_LINK_TIMER3INTR link_b6451_timer3intr NO_APPEND
     SOURCE link DEFINES B6451_LINK_TIMER3INTR
     SYMBOL_SIZES "Timer3Intr=16")
+add_agbcc_module(B6455_LINK_RESETLINKPLAYERS link_b6455_resetlinkplayers NO_APPEND
+    SOURCE link DEFINES B6455_LINK_RESETLINKPLAYERS
+    SYMBOL_SIZES "ResetLinkPlayers=36")
+add_agbcc_module(B6455_LINK_GETSAVEDLINKPLAYERCOUNTASBITFLAGS link_b6455_getsavedlinkplayercountasbitflags NO_APPEND
+    SOURCE link DEFINES B6455_LINK_GETSAVEDLINKPLAYERCOUNTASBITFLAGS
+    SYMBOL_SIZES "GetSavedLinkPlayerCountAsBitFlags=48")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -120,6 +126,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_openlinktimed)\n"
     "    \"${C_BUILD_DIR}/link_getlinkplayertrainerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getlinkplayertrainerid)\n"
+    "    \"${C_BUILD_DIR}/link_b6455_resetlinkplayers.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6455_after_resetlinkplayers)\n"
     "    \"${C_BUILD_DIR}/link_b6371_resetblocksend.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6371_after_resetblocksend)\n"
     "    \"${C_BUILD_DIR}/link_b6400_linkcb_blocksendbegin.o\"(.text)\n"
@@ -140,6 +148,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6397_after_linktestcalcblockchecksum)\n"
     "    \"${C_BUILD_DIR}/link_setlinkdebugvalues.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlinkdebugvalues)\n"
+    "    \"${C_BUILD_DIR}/link_b6455_getsavedlinkplayercountasbitflags.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6455_after_getsavedlinkplayercountasbitflags)\n"
     "    \"${C_BUILD_DIR}/link_getsavedplayercount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getsavedplayercount)\n"
     "    \"${C_BUILD_DIR}/link_getsavedmultiplayerid.o\"(.text)\n"
@@ -225,6 +235,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6442_resetserial.o"
         "${C_BUILD_DIR}/link_b6451_clearsavedlinkplayers.o"
         "${C_BUILD_DIR}/link_b6451_timer3intr.o"
+        "${C_BUILD_DIR}/link_b6455_resetlinkplayers.o"
+        "${C_BUILD_DIR}/link_b6455_getsavedlinkplayercountasbitflags.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -265,4 +277,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6442_resetserial.o"
         "${C_BUILD_DIR}/link_b6451_clearsavedlinkplayers.o"
         "${C_BUILD_DIR}/link_b6451_timer3intr.o"
+        "${C_BUILD_DIR}/link_b6455_resetlinkplayers.o"
+        "${C_BUILD_DIR}/link_b6455_getsavedlinkplayercountasbitflags.o"
     VERBATIM)

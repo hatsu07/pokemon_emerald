@@ -1,3 +1,14 @@
+#if defined(B6455_EASY_CHAT_GETFOOTEROPTIONXOFFSET)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 sRestrictedWordSpecies[];
+u32 GetFooterOptionXOffset(u16 species){u32 count=0;u16 *p=sRestrictedWordSpecies;do{u32 n=*p;if(n==species)goto yes;p++;count++;}while(count==0);return 0;yes:return 1;}
+#else
 #if defined(B6453_EASY_CHAT_ISSELECTEDWORDINDEXINVALID)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -434,3 +445,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6453 proven ROM-exact pure-C slices */
+
+#endif /* Batch6455 proven ROM-exact pure-C slices */

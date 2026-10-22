@@ -6153,30 +6153,7 @@ _0800EA10: .4byte sRfuLinkWork5
 _0800EA14: .4byte 0x0000099F
 	thumb_func_end LinkRfu_StopManagerAndFinalizeSlots
 
-	thumb_func_start WaitRfuState
-WaitRfuState:
-	push {lr}
-	adds r1, r0, #0
-	ldr r2, _0800EA30
-	ldrh r0, [r2, #4]
-	cmp r0, #0x11
-	beq _0800EA28
-	cmp r1, #0
-	beq _0800EA34
-_0800EA28:
-	movs r0, #0x12
-	strh r0, [r2, #4]
-	movs r0, #1
-	b _0800EA36
-	.align 2, 0
-_0800EA30: .4byte sRfuLinkWork8
-_0800EA34:
-	movs r0, #0
-_0800EA36:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end WaitRfuState
+	.section .text.b6455_after_waitrfustate, "ax", %progbits
 
 	.section .text.b6359_after_stopunionroomlinkmanager, "ax", %progbits
 

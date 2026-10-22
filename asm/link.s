@@ -1850,26 +1850,7 @@ _08009E64: .4byte sLinkWork6
 
 	.section .text.link_after_getlinkplayertrainerid, "ax", %progbits
 
-	thumb_func_start ResetLinkPlayers
-ResetLinkPlayers:
-	push {r4, r5, lr}
-	ldr r5, _08009EA0
-	movs r4, #4
-_08009E86:
-	adds r0, r5, #0
-	movs r1, #0
-	movs r2, #0x1c
-	bl memset
-	adds r5, #0x1c
-	subs r4, #1
-	cmp r4, #0
-	bge _08009E86
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08009EA0: .4byte gLinkPlayers
-	thumb_func_end ResetLinkPlayers
+	.section .text.b6455_after_resetlinkplayers, "ax", %progbits
 
 	.section .text.b6371_after_resetblocksend, "ax", %progbits
 
@@ -2668,34 +2649,7 @@ _0800A554: .4byte sLinkWork41
 
 	.section .text.link_after_setlinkdebugvalues, "ax", %progbits
 
-	thumb_func_start GetSavedLinkPlayerCountAsBitFlags
-GetSavedLinkPlayerCountAsBitFlags:
-	push {r4, lr}
-	movs r1, #0
-	movs r2, #0
-	ldr r0, _0800A598
-	ldrb r0, [r0]
-	cmp r1, r0
-	bge _0800A58E
-	movs r4, #1
-	adds r3, r0, #0
-_0800A57E:
-	adds r0, r4, #0
-	lsls r0, r2
-	orrs r1, r0
-	lsls r0, r1, #0x18
-	lsrs r1, r0, #0x18
-	adds r2, #1
-	cmp r2, r3
-	blt _0800A57E
-_0800A58E:
-	adds r0, r1, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0800A598: .4byte sLinkWork34
-	thumb_func_end GetSavedLinkPlayerCountAsBitFlags
+	.section .text.b6455_after_getsavedlinkplayercountasbitflags, "ax", %progbits
 
 	thumb_func_start GetLinkPlayerCountAsBitFlags
 GetLinkPlayerCountAsBitFlags:
