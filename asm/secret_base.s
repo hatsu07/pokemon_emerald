@@ -2207,44 +2207,7 @@ _080EAA9C: .4byte sTaskWork1
 _080EAAA0: .4byte sSaveAndFrontendWork24
 	thumb_func_end FinalizeRegistryMenu
 
-	thumb_func_start AddRegistryMenuScrollArrows
-AddRegistryMenuScrollArrows:
-	push {r4, lr}
-	sub sp, #0x10
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r4, r0, #2
-	adds r4, r4, r0
-	lsls r4, r4, #3
-	ldr r0, _080EAAE8
-	adds r4, r4, r0
-	movs r1, #0
-	ldrsh r0, [r4, r1]
-	movs r2, #6
-	ldrsh r1, [r4, r2]
-	subs r0, r0, r1
-	str r0, [sp]
-	ldr r0, _080EAAEC
-	str r0, [sp, #4]
-	str r0, [sp, #8]
-	adds r0, r4, #4
-	str r0, [sp, #0xc]
-	movs r0, #2
-	movs r1, #0xbc
-	movs r2, #0xc
-	movs r3, #0x94
-	bl AddScrollIndicatorArrowPairParameterized
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4, #0x10]
-	add sp, #0x10
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EAAE8: .4byte sTaskWork1
-_080EAAEC: .4byte 0x000013F8
-	thumb_func_end AddRegistryMenuScrollArrows
+	.section .text.b6482_after_addregistrymenuscrollarrows, "ax", %progbits
 
 	thumb_func_start HandleRegistryMenuInput
 HandleRegistryMenuInput:

@@ -4062,40 +4062,7 @@ _081ACBE8:
 _081ACBF0: .4byte sItemMenuActions
 	thumb_func_end Task_HandleOutOfBattleItemMenuInput
 
-	thumb_func_start IsValidContextMenuPos
-IsValidContextMenuPos:
-	push {lr}
-	lsls r0, r0, #0x18
-	asrs r1, r0, #0x18
-	cmp r1, #0
-	blt _081ACC28
-	ldr r0, _081ACC20
-	ldr r2, [r0]
-	ldr r3, _081ACC24
-	adds r0, r2, r3
-	ldrb r0, [r0]
-	cmp r1, r0
-	bgt _081ACC28
-	movs r3, #0x82
-	lsls r3, r3, #4
-	adds r0, r2, r3
-	ldr r0, [r0]
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #0xe
-	beq _081ACC28
-	movs r0, #1
-	b _081ACC2A
-	.align 2, 0
-_081ACC20: .4byte gBagMenu
-_081ACC24: .4byte 0x828
-_081ACC28:
-	movs r0, #0
-_081ACC2A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsValidContextMenuPos
+	.section .text.b6482_after_isvalidcontextmenupos, "ax", %progbits
 
 	thumb_func_start BagMenu_RemoveSomeWindow
 BagMenu_RemoveSomeWindow:

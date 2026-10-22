@@ -1,3 +1,15 @@
+#if defined(B6482_SECRET_BASE_ADDREGISTRYMENUSCROLLARROWS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sTaskWork1[];extern u8 AddScrollIndicatorArrowPairParameterized(u8,u8,u8,u8,s32,u32,u32,void*);
+void AddRegistryMenuScrollArrows(u8 taskId){u8 *p=sTaskWork1+(u32)taskId*40;s32 max=(s32)*(s16*)p-(s32)*(s16*)(p+6);u8 id=AddScrollIndicatorArrowPairParameterized(2,188,12,148,max,0x13f8,0x13f8,p+4);*(u16*)(p+16)=id;}
+
+#else
 #if defined(B6475_SECRET_BASE_ISCURSECRETBASEOWNEDBYANOTHERPLAYER)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -300,3 +312,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
+
+#endif /* Batch6482 proven ROM-exact pure-C slices */

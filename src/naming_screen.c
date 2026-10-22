@@ -1,3 +1,26 @@
+#if defined(B6482_NAMING_SCREEN_GETKEYROLEATCURSORPOS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void GetCursorPos(s16*,s16*);extern u8 sNamingScreenButtonKeyRoles[];
+u8 GetKeyRoleAtCursorPos(void){s16 x,y;GetCursorPos(&x,&y);if(x<=18)return 0;return sNamingScreenButtonKeyRoles[y];}
+
+#elif defined(B6482_NAMING_SCREEN_KEYBOARDKEYHANDLER_OK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void TryStartButtonFlash(u8,u8,u8),PlaySE(u16);extern u8 *sNamingScreen;
+u8 KeyboardKeyHandler_OK(u8 value){TryStartButtonFlash(2,1,0);if(value==5){PlaySE(5);sNamingScreen[0x1e10]=6;return 1;}return 0;}
+
+#else
 #if defined(B6475_NAMING_SCREEN_MAINSTATE_BEGINFADEINOUT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -413,3 +436,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6470 proven ROM-exact pure-C slices */
 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
+
+#endif /* Batch6482 proven ROM-exact pure-C slices */

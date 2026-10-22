@@ -2990,35 +2990,7 @@ _0802BE1C: .4byte sPokemonJump
 _0802BE20: .4byte 0x8398
 	thumb_func_end ResetPlayersMonState
 
-	thumb_func_start IsPlayersMonState
-IsPlayersMonState:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r1, _0802BE48
-	ldr r2, [r1]
-	ldrb r3, [r2, #6]
-	lsls r1, r3, #3
-	adds r1, r1, r3
-	lsls r1, r1, #2
-	adds r2, r2, r1
-	ldr r1, _0802BE4C
-	adds r2, r2, r1
-	ldrh r1, [r2]
-	cmp r1, r0
-	beq _0802BE50
-	movs r0, #0
-	b _0802BE52
-	.align 2, 0
-_0802BE48: .4byte sPokemonJump
-_0802BE4C: .4byte 0x000082F4
-_0802BE50:
-	movs r0, #1
-_0802BE52:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsPlayersMonState
+	.section .text.b6482_after_isplayersmonstate, "ax", %progbits
 
 	thumb_func_start SetMonStateJump
 SetMonStateJump:

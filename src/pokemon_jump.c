@@ -1,3 +1,15 @@
+#if defined(B6482_POKEMON_JUMP_ISPLAYERSMONSTATE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPokemonJump;
+u8 IsPlayersMonState(u16 state){u8 *p=sPokemonJump;u32 player=p[6];u16 s=*(u16*)(p+(((player<<3)+player)<<2)+0x82f4);if(s==state)return 1;return 0;}
+
+#else
 #if defined(B6480_POKEMON_JUMP_ARELINKQUEUESEMPTY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -631,3 +643,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6475 proven ROM-exact pure-C slices */
 
 #endif /* Batch6480 proven ROM-exact pure-C slices */
+
+#endif /* Batch6482 proven ROM-exact pure-C slices */

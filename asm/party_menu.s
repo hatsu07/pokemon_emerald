@@ -6777,33 +6777,7 @@ _081B338C:
 _081B3398: .4byte gStringVar2
 	thumb_func_end CreateSelectionWindow
 
-	thumb_func_start Task_TryCreateSelectionWindow
-Task_TryCreateSelectionWindow:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	adds r0, r4, #0
-	bl CreateSelectionWindow
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _081B33C0
-	ldr r1, _081B33C8
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	movs r1, #0xff
-	strh r1, [r0, #8]
-	ldr r1, _081B33CC
-	str r1, [r0]
-_081B33C0:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B33C8: .4byte gTasks
-_081B33CC: .4byte HandleMenuInput
-	thumb_func_end Task_TryCreateSelectionWindow
+	.section .text.b6482_after_task_trycreateselectionwindow, "ax", %progbits
 
 	thumb_func_start HandleMenuInput
 HandleMenuInput:

@@ -99,6 +99,12 @@ add_agbcc_module(B6477_TV_TV_PRINTINTTOSTRINGVAR tv_b6477_tv_printinttostringvar
 add_agbcc_module(B6480_TV_TV_GETSOMEOTHERSPECIESALREADYSEENBYPLAYER_ANDPRINTNAME tv_b6480_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname NO_APPEND
     SOURCE tv DEFINES B6480_TV_TV_GETSOMEOTHERSPECIESALREADYSEENBYPLAYER_ANDPRINTNAME
     SYMBOL_SIZES "TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName=64")
+add_agbcc_module(B6482_TV_FINDINACTIVESHOWINARRAY tv_b6482_findinactiveshowinarray NO_APPEND
+    SOURCE tv DEFINES B6482_TV_FINDINACTIVESHOWINARRAY
+    SYMBOL_SIZES "FindInactiveShowInArray=56")
+add_agbcc_module(B6482_TV_SECRETBASESECRETS_GETSTATEFORFLAGNUMBER tv_b6482_secretbasesecrets_getstateforflagnumber NO_APPEND
+    SOURCE tv DEFINES B6482_TV_SECRETBASESECRETS_GETSTATEFORFLAGNUMBER
+    SYMBOL_SIZES "SecretBaseSecrets_GetStateForFlagNumber=64")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -160,6 +166,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6475_after_tv_copynicknametostringvar1andensureterminated)\n"
     "    \"${C_BUILD_DIR}/tv_b6386_getplayeridasu32.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6386_after_getplayeridasu32)\n"
+    "    \"${C_BUILD_DIR}/tv_b6482_findinactiveshowinarray.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6482_after_findinactiveshowinarray)\n"
     "    \"${C_BUILD_DIR}/tv_b6389_settvshowinactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6389_after_settvshowinactive)\n"
     "    \"${C_BUILD_DIR}/tv_b6417_inittrymixpokenewsshow.o\"(.text)\n"
@@ -170,6 +178,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6085_tv_after_dummied)\n"
     "    \"${C_BUILD_DIR}/tv_b6442_secretbasesecrets_getnumactionstaken.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6442_after_secretbasesecrets_getnumactionstaken)\n"
+    "    \"${C_BUILD_DIR}/tv_b6482_secretbasesecrets_getstateforflagnumber.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6482_after_secretbasesecrets_getstateforflagnumber)\n"
     "    \"${C_BUILD_DIR}/tv_b6366_resettvshowstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6366_after_resettvshowstate)\n"
     "  }\n"
@@ -213,6 +223,8 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6475_tv_copynicknametostringvar1andensureterminated.o"
         "${C_BUILD_DIR}/tv_b6477_tv_printinttostringvar.o"
         "${C_BUILD_DIR}/tv_b6480_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname.o"
+        "${C_BUILD_DIR}/tv_b6482_findinactiveshowinarray.o"
+        "${C_BUILD_DIR}/tv_b6482_secretbasesecrets_getstateforflagnumber.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -249,4 +261,6 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6475_tv_copynicknametostringvar1andensureterminated.o"
         "${C_BUILD_DIR}/tv_b6477_tv_printinttostringvar.o"
         "${C_BUILD_DIR}/tv_b6480_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname.o"
+        "${C_BUILD_DIR}/tv_b6482_findinactiveshowinarray.o"
+        "${C_BUILD_DIR}/tv_b6482_secretbasesecrets_getstateforflagnumber.o"
     VERBATIM)

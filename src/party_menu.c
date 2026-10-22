@@ -1,3 +1,15 @@
+#if defined(B6482_PARTY_MENU_TASK_TRYCREATESELECTIONWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 CreateSelectionWindow(u8);extern u8 gTasks[];extern void HandleMenuInput(u8);
+void Task_TryCreateSelectionWindow(u8 id){u8 *p;u8 *base;if(CreateSelectionWindow(id)){base=gTasks;p=base+((((u32)id<<2)+id)<<3);*(u16*)(p+8)=0xff;*(BFn*)p=(BFn)HandleMenuInput;}}
+
+#else
 #if defined(B6480_PARTY_MENU_ISSELECTEDMONNOTEGG)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -565,3 +577,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6475 proven ROM-exact pure-C slices */
 
 #endif /* Batch6480 proven ROM-exact pure-C slices */
+
+#endif /* Batch6482 proven ROM-exact pure-C slices */

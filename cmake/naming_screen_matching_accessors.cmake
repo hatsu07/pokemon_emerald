@@ -122,6 +122,12 @@ add_agbcc_module(B6470_NAMING_SCREEN_SQUISHCURSOR naming_screen_b6470_squishcurs
 add_agbcc_module(B6475_NAMING_SCREEN_MAINSTATE_BEGINFADEINOUT naming_screen_b6475_mainstate_beginfadeinout NO_APPEND
     SOURCE naming_screen DEFINES B6475_NAMING_SCREEN_MAINSTATE_BEGINFADEINOUT
     SYMBOL_SIZES "MainState_BeginFadeInOut=52")
+add_agbcc_module(B6482_NAMING_SCREEN_GETKEYROLEATCURSORPOS naming_screen_b6482_getkeyroleatcursorpos NO_APPEND
+    SOURCE naming_screen DEFINES B6482_NAMING_SCREEN_GETKEYROLEATCURSORPOS
+    SYMBOL_SIZES "GetKeyRoleAtCursorPos=56")
+add_agbcc_module(B6482_NAMING_SCREEN_KEYBOARDKEYHANDLER_OK naming_screen_b6482_keyboardkeyhandler_ok NO_APPEND
+    SOURCE naming_screen DEFINES B6482_NAMING_SCREEN_KEYBOARDKEYHANDLER_OK
+    SYMBOL_SIZES "KeyboardKeyHandler_OK=60")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -157,6 +163,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6442_after_namingscreen_movecursortookbutton)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6470_squishcursor.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6470_after_squishcursor)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6482_getkeyroleatcursorpos.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6482_after_getkeyroleatcursorpos)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6392_startpageswapbuttonanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6392_after_startpageswapbuttonanim)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6465_spritecb_pageswap.o\"(.text)\n"
@@ -169,6 +177,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6465_after_keyboardkeyhandler_page)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6458_keyboardkeyhandler_backspace.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6458_after_keyboardkeyhandler_backspace)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6482_keyboardkeyhandler_ok.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6482_after_keyboardkeyhandler_ok)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6442_inputinit.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6442_after_inputinit)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6444_getinputevent.o\"(.text)\n"
@@ -245,6 +255,8 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6465_keyboardkeyhandler_page.o"
         "${C_BUILD_DIR}/naming_screen_b6470_squishcursor.o"
         "${C_BUILD_DIR}/naming_screen_b6475_mainstate_beginfadeinout.o"
+        "${C_BUILD_DIR}/naming_screen_b6482_getkeyroleatcursorpos.o"
+        "${C_BUILD_DIR}/naming_screen_b6482_keyboardkeyhandler_ok.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -284,4 +296,6 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6465_keyboardkeyhandler_page.o"
         "${C_BUILD_DIR}/naming_screen_b6470_squishcursor.o"
         "${C_BUILD_DIR}/naming_screen_b6475_mainstate_beginfadeinout.o"
+        "${C_BUILD_DIR}/naming_screen_b6482_getkeyroleatcursorpos.o"
+        "${C_BUILD_DIR}/naming_screen_b6482_keyboardkeyhandler_ok.o"
     VERBATIM)

@@ -88,6 +88,9 @@ add_agbcc_module(B6475_ITEM_MENU_ITEMMENU_SHOW item_menu_b6475_itemmenu_show NO_
 add_agbcc_module(B6480_ITEM_MENU_ADDITEMMESSAGEWINDOW item_menu_b6480_additemmessagewindow NO_APPEND
     SOURCE item_menu DEFINES B6480_ITEM_MENU_ADDITEMMESSAGEWINDOW
     SYMBOL_SIZES "AddItemMessageWindow=52")
+add_agbcc_module(B6482_ITEM_MENU_ISVALIDCONTEXTMENUPOS item_menu_b6482_isvalidcontextmenupos NO_APPEND
+    SOURCE item_menu DEFINES B6482_ITEM_MENU_ISVALIDCONTEXTMENUPOS
+    SYMBOL_SIZES "IsValidContextMenuPos=60")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -123,6 +126,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.item_menu_after_setpocketlistpositions)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_canswapitems.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_canswapitems)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6482_isvalidcontextmenupos.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6482_after_isvalidcontextmenupos)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6426_bagmenu_printthereisnopokemon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_bagmenu_printthereisnopokemon)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6467_handleerrormessage.o\"(.text)\n"
@@ -187,6 +192,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o"
         "${C_BUILD_DIR}/item_menu_b6475_itemmenu_show.o"
         "${C_BUILD_DIR}/item_menu_b6480_additemmessagewindow.o"
+        "${C_BUILD_DIR}/item_menu_b6482_isvalidcontextmenupos.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -218,4 +224,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o"
         "${C_BUILD_DIR}/item_menu_b6475_itemmenu_show.o"
         "${C_BUILD_DIR}/item_menu_b6480_additemmessagewindow.o"
+        "${C_BUILD_DIR}/item_menu_b6482_isvalidcontextmenupos.o"
     VERBATIM)

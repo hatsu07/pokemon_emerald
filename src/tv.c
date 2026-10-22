@@ -1,3 +1,25 @@
+#if defined(B6482_TV_FINDINACTIVESHOWINARRAY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+s8 FindInactiveShowInArray(u8 *shows){u8 i=0;for(i=0;i<=23;i++){u32 off=((u32)i<<3)+i;u8 *p=(u8*)((off<<2)+(u32)shows);if(p[1]==0 && (u8)(p[0]-1)<=59)return (s8)i;}return -1;}
+
+#elif defined(B6482_TV_SECRETBASESECRETS_GETSTATEFORFLAGNUMBER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sTVSecretBaseSecretsActions[];
+u8 SecretBaseSecrets_GetStateForFlagNumber(u8 *record,u8 position){u8 *p=record;u8 i=0;u8 flag=0;u32 mask=*(u32*)(p+12);for(i=0;i<=31;i++){if((mask>>i)&1){if(flag==position)return sTVSecretBaseSecretsActions[i];flag++;}}return 0;}
+
+#else
 #if defined(B6480_TV_TV_GETSOMEOTHERSPECIESALREADYSEENBYPLAYER_ANDPRINTNAME)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -392,3 +414,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6477 proven ROM-exact pure-C slices */
 
 #endif /* Batch6480 proven ROM-exact pure-C slices */
+
+#endif /* Batch6482 proven ROM-exact pure-C slices */

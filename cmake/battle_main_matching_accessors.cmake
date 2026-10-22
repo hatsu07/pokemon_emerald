@@ -93,6 +93,9 @@ add_agbcc_module(B6458_BATTLE_MAIN_HANDLEACTION_SAFARIZONERUN battle_main_b6458_
 add_agbcc_module(B6465_BATTLE_MAIN_BATTLEMAINCB1 battle_main_b6465_battlemaincb1 NO_APPEND
     SOURCE battle_main DEFINES B6465_BATTLE_MAIN_BATTLEMAINCB1
     SYMBOL_SIZES "BattleMainCB1=80")
+add_agbcc_module(B6482_BATTLE_MAIN_RUNTURNACTIONSFUNCTIONS battle_main_b6482_runturnactionsfunctions NO_APPEND
+    SOURCE battle_main DEFINES B6482_BATTLE_MAIN_RUNTURNACTIONSFUNCTIONS
+    SYMBOL_SIZES "RunTurnActionsFunctions=168")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -146,6 +149,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6451_after_battleintroprintwildmonattacked)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6397_battleintroskiprecordmonstodex.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6397_after_battleintroskiprecordmonstodex)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6482_runturnactionsfunctions.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6482_after_runturnactionsfunctions)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleendturn_monfled.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleendturn_monfled)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6435_waitforevoscenetofinish.o\"(.text)\n"
@@ -204,6 +209,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6458_battleintroprinttrainerwantstobattle.o"
         "${C_BUILD_DIR}/battle_main_b6458_handleaction_safarizonerun.o"
         "${C_BUILD_DIR}/battle_main_b6465_battlemaincb1.o"
+        "${C_BUILD_DIR}/battle_main_b6482_runturnactionsfunctions.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -239,4 +245,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6458_battleintroprinttrainerwantstobattle.o"
         "${C_BUILD_DIR}/battle_main_b6458_handleaction_safarizonerun.o"
         "${C_BUILD_DIR}/battle_main_b6465_battlemaincb1.o"
+        "${C_BUILD_DIR}/battle_main_b6482_runturnactionsfunctions.o"
     VERBATIM)

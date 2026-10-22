@@ -1,3 +1,15 @@
+#if defined(B6482_BATTLE_MAIN_RUNTURNACTIONSFUNCTIONS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gBattleOutcome,gCurrentActionFuncId,gCurrentTurnActionNumber,gBattlersCount;extern u8 *gBattleStruct;extern u32 gHitMarker;extern BFn sTurnActionsFuncsTable[],sEndTurnFuncsTable[];extern BFn sRuntimeWork2;
+void RunTurnActionsFunctions(void){if(gBattleOutcome)gCurrentActionFuncId=12;gBattleStruct[0x4b]=gCurrentTurnActionNumber;sTurnActionsFuncsTable[gCurrentActionFuncId]();if(gCurrentTurnActionNumber>=gBattlersCount){gHitMarker&=0xffefffff;sRuntimeWork2=sEndTurnFuncsTable[gBattleOutcome&0x7f];}else if(gBattleStruct[0x4b]!=gCurrentTurnActionNumber){gHitMarker&=~0x200;gHitMarker&=~0x80000;}}
+
+#else
 #if defined(B6465_BATTLE_MAIN_BATTLEMAINCB1)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -316,3 +328,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6482 proven ROM-exact pure-C slices */

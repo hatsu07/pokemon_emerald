@@ -144,6 +144,9 @@ add_agbcc_module(B6480_PARTY_MENU_ISSELECTEDMONNOTEGG party_menu_b6480_isselecte
 add_agbcc_module(B6480_PARTY_MENU_ISMONALLOWEDINDODRIOBERRYPICKING party_menu_b6480_ismonallowedindodrioberrypicking NO_APPEND
     SOURCE party_menu DEFINES B6480_PARTY_MENU_ISMONALLOWEDINDODRIOBERRYPICKING
     SYMBOL_SIZES "IsMonAllowedInDodrioBerryPicking=40")
+add_agbcc_module(B6482_PARTY_MENU_TASK_TRYCREATESELECTIONWINDOW party_menu_b6482_task_trycreateselectionwindow NO_APPEND
+    SOURCE party_menu DEFINES B6482_PARTY_MENU_TASK_TRYCREATESELECTIONWINDOW
+    SYMBOL_SIZES "Task_TryCreateSelectionWindow=52")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -179,6 +182,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6465_removelevelupstatswindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_removelevelupstatswindow)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6482_task_trycreateselectionwindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6482_after_task_trycreateselectionwindow)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_give.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_give)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_summary.o\"(.text)\n"
@@ -306,6 +311,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6475_cursorcb_read.o"
         "${C_BUILD_DIR}/party_menu_b6480_isselectedmonnotegg.o"
         "${C_BUILD_DIR}/party_menu_b6480_ismonallowedindodrioberrypicking.o"
+        "${C_BUILD_DIR}/party_menu_b6482_task_trycreateselectionwindow.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -358,4 +364,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6475_cursorcb_read.o"
         "${C_BUILD_DIR}/party_menu_b6480_isselectedmonnotegg.o"
         "${C_BUILD_DIR}/party_menu_b6480_ismonallowedindodrioberrypicking.o"
+        "${C_BUILD_DIR}/party_menu_b6482_task_trycreateselectionwindow.o"
     VERBATIM)

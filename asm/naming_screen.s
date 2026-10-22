@@ -1967,37 +1967,7 @@ _080E340C: .4byte sNamingScreen
 _080E3410: .4byte 0x00001E23
 	thumb_func_end IsCursorAnimFinished
 
-	thumb_func_start GetKeyRoleAtCursorPos
-GetKeyRoleAtCursorPos:
-	push {r4, lr}
-	sub sp, #4
-	mov r4, sp
-	adds r4, #2
-	mov r0, sp
-	adds r1, r4, #0
-	bl GetCursorPos
-	mov r0, sp
-	movs r1, #0
-	ldrsh r0, [r0, r1]
-	cmp r0, #0x12
-	ble _080E3440
-	ldr r0, _080E343C
-	movs r2, #0
-	ldrsh r1, [r4, r2]
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	b _080E3442
-	.align 2, 0
-_080E343C: .4byte sNamingScreenButtonKeyRoles
-_080E3440:
-	movs r0, #0
-_080E3442:
-	add sp, #4
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetKeyRoleAtCursorPos
+	.section .text.b6482_after_getkeyroleatcursorpos, "ax", %progbits
 
 	thumb_func_start CreatePageSwitcherSprites
 CreatePageSwitcherSprites:
@@ -2710,38 +2680,7 @@ _080E3A2C: .4byte 0x00001E10
 
 	.section .text.b6458_after_keyboardkeyhandler_backspace, "ax", %progbits
 
-	thumb_func_start KeyboardKeyHandler_OK
-KeyboardKeyHandler_OK:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #2
-	movs r1, #1
-	movs r2, #0
-	bl TryStartButtonFlash
-	cmp r4, #5
-	beq _080E3A96
-	movs r0, #0
-	b _080E3AAA
-_080E3A96:
-	movs r0, #5
-	bl PlaySE
-	ldr r0, _080E3AB0
-	ldr r0, [r0]
-	ldr r1, _080E3AB4
-	adds r0, r0, r1
-	movs r1, #6
-	strb r1, [r0]
-	movs r0, #1
-_080E3AAA:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080E3AB0: .4byte sNamingScreen
-_080E3AB4: .4byte 0x00001E10
-	thumb_func_end KeyboardKeyHandler_OK
+	.section .text.b6482_after_keyboardkeyhandler_ok, "ax", %progbits
 
 	thumb_func_start SwapKeyboardPage
 SwapKeyboardPage:

@@ -155,6 +155,9 @@ add_agbcc_module(B6480_POKEMON_JUMP_SETUPPOKEJUMPGFXFUNCBYID pokemon_jump_b6480_
 add_agbcc_module(B6480_POKEMON_JUMP_TASK_RUNPOKEJUMPGFXFUNC pokemon_jump_b6480_task_runpokejumpgfxfunc NO_APPEND
     SOURCE pokemon_jump DEFINES B6480_POKEMON_JUMP_TASK_RUNPOKEJUMPGFXFUNC
     SYMBOL_SIZES "Task_RunPokeJumpGfxFunc=36")
+add_agbcc_module(B6482_POKEMON_JUMP_ISPLAYERSMONSTATE pokemon_jump_b6482_isplayersmonstate NO_APPEND
+    SOURCE pokemon_jump DEFINES B6482_POKEMON_JUMP_ISPLAYERSMONSTATE
+    SYMBOL_SIZES "IsPlayersMonState=52")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -176,6 +179,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_isgameover)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6448_resetplayersjumpstates.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6448_after_resetplayersjumpstates)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6482_after_isplayersmonstate)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6414_after_tryupdatevineswing)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_disallowvineupdates.o\"(.text)\n"
@@ -326,6 +331,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6480_arelinkqueuesempty.o"
         "${C_BUILD_DIR}/pokemon_jump_b6480_setuppokejumpgfxfuncbyid.o"
         "${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -381,4 +387,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6480_arelinkqueuesempty.o"
         "${C_BUILD_DIR}/pokemon_jump_b6480_setuppokejumpgfxfuncbyid.o"
         "${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o"
     VERBATIM)

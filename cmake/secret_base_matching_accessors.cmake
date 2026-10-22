@@ -66,6 +66,9 @@ add_agbcc_module(B6465_SECRET_BASE_CLEARANDLEAVESECRETBASE secret_base_b6465_cle
 add_agbcc_module(B6475_SECRET_BASE_ISCURSECRETBASEOWNEDBYANOTHERPLAYER secret_base_b6475_iscursecretbaseownedbyanotherplayer NO_APPEND
     SOURCE secret_base DEFINES B6475_SECRET_BASE_ISCURSECRETBASEOWNEDBYANOTHERPLAYER
     SYMBOL_SIZES "IsCurSecretBaseOwnedByAnotherPlayer=60")
+add_agbcc_module(B6482_SECRET_BASE_ADDREGISTRYMENUSCROLLARROWS secret_base_b6482_addregistrymenuscrollarrows NO_APPEND
+    SOURCE secret_base DEFINES B6482_SECRET_BASE_ADDREGISTRYMENUSCROLLARROWS
+    SYMBOL_SIZES "AddRegistryMenuScrollArrows=76")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -105,6 +108,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6442_after_showsecretbaseregistrymenu)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6458_registrymenu_oncursormove_jp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6458_after_registrymenu_oncursormove_jp)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6482_addregistrymenuscrollarrows.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6482_after_addregistrymenuscrollarrows)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6435_showregistrymenudeleteyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6435_after_showregistrymenudeleteyesno)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6426_deleteregistry_yes_showdeletedmessage.o\"(.text)\n"
@@ -147,6 +152,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6465_secretbasemappopupenabled.o"
         "${C_BUILD_DIR}/secret_base_b6465_clearandleavesecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6475_iscursecretbaseownedbyanotherplayer.o"
+        "${C_BUILD_DIR}/secret_base_b6482_addregistrymenuscrollarrows.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -172,4 +178,5 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6465_secretbasemappopupenabled.o"
         "${C_BUILD_DIR}/secret_base_b6465_clearandleavesecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6475_iscursecretbaseownedbyanotherplayer.o"
+        "${C_BUILD_DIR}/secret_base_b6482_addregistrymenuscrollarrows.o"
     VERBATIM)
