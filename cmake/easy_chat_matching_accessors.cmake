@@ -230,11 +230,22 @@ add_agbcc_module(B6533_EASY_CHAT_SHOWCOMBINETWOWORDSMSG easy_chat_b6533_showcomb
 add_agbcc_module(B6533_EASY_CHAT_SHOWCANTEXITMSG easy_chat_b6533_showcantexitmsg NO_APPEND
     SOURCE easy_chat DEFINES B6533_EASY_CHAT_SHOWCANTEXITMSG
     SYMBOL_SIZES "ShowCantExitMsg=64")
+add_agbcc_module(B6550_EASY_CHAT_MAINCALLBACK_EASYCHATSCREEN easy_chat_b6550_maincallback_easychatscreen NO_APPEND
+    SOURCE easy_chat DEFINES B6550_EASY_CHAT_MAINCALLBACK_EASYCHATSCREEN
+    SYMBOL_SIZES "MainCallback_EasyChatScreen=24")
+add_agbcc_module(B6550_EASY_CHAT_CLOSEPROMPTAFTERDELETEALL easy_chat_b6550_closepromptafterdeleteall NO_APPEND
+    SOURCE easy_chat DEFINES B6550_EASY_CHAT_CLOSEPROMPTAFTERDELETEALL
+    SYMBOL_SIZES "ClosePromptAfterDeleteAll=60")
+add_agbcc_module(B6550_EASY_CHAT_PRINTWORDSELECTROWSPAGEUP easy_chat_b6550_printwordselectrowspageup NO_APPEND
+    SOURCE easy_chat DEFINES B6550_EASY_CHAT_PRINTWORDSELECTROWSPAGEUP
+    SYMBOL_SIZES "PrintWordSelectRowsPageUp=52")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6550_maincallback_easychatscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6550_after_maincallback_easychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6520_vblankcallback_easychatscreen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6520_after_vblankcallback_easychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6451_quizladyshowquizquestion.o\"(.text)\n"
@@ -317,6 +328,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6502_after_reprintphrase)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6472_updatemaincursoronbuttons.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6472_after_updatemaincursoronbuttons)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6550_closepromptafterdeleteall.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6550_after_closepromptafterdeleteall)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6533_showcreatequizmsg.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6533_after_showcreatequizmsg)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6533_showselectanswermsg.o\"(.text)\n"
@@ -341,6 +354,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6520_after_printwordselectnextrowdown)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowup.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6520_after_printwordselectnextrowup)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6550_printwordselectrowspageup.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6550_after_printwordselectrowspageup)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6426_clearwordselectwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6426_after_clearwordselectwindow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_resetlowerwindowscroll.o\"(.text)\n"
@@ -476,6 +491,9 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6533_showcantdeletelyricsmsg.o"
         "${C_BUILD_DIR}/easy_chat_b6533_showcombinetwowordsmsg.o"
         "${C_BUILD_DIR}/easy_chat_b6533_showcantexitmsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6550_maincallback_easychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6550_closepromptafterdeleteall.o"
+        "${C_BUILD_DIR}/easy_chat_b6550_printwordselectrowspageup.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -556,4 +574,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6533_showcantdeletelyricsmsg.o"
         "${C_BUILD_DIR}/easy_chat_b6533_showcombinetwowordsmsg.o"
         "${C_BUILD_DIR}/easy_chat_b6533_showcantexitmsg.o"
+        "${C_BUILD_DIR}/easy_chat_b6550_maincallback_easychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6550_closepromptafterdeleteall.o"
+        "${C_BUILD_DIR}/easy_chat_b6550_printwordselectrowspageup.o"
     VERBATIM)

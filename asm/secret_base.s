@@ -654,36 +654,7 @@ _080E9CF0: .4byte CB2_LoadMap
 
 	.section .text.b6465_after_secretbasemappopupenabled, "ax", %progbits
 
-	thumb_func_start EnterNewlyCreatedSecretBase_WaitFadeIn
-EnterNewlyCreatedSecretBase_WaitFadeIn:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _080E9D8C
-	ldrb r1, [r0, #5]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _080E9D90
-	adds r0, r0, r1
-	movs r1, #2
-	bl EventObjectTurn
-	bl IsWeatherNotFadingIn
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _080E9D84
-	bl EnableBothScriptContexts
-	adds r0, r4, #0
-	bl DestroyTask
-_080E9D84:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E9D8C: .4byte gPlayerAvatar
-_080E9D90: .4byte gObjectEvents
-	thumb_func_end EnterNewlyCreatedSecretBase_WaitFadeIn
+	.section .text.b6550_after_enternewlycreatedsecretbase_waitfadein, "ax", %progbits
 
 	thumb_func_start EnterNewlyCreatedSecretBase_StartFadeIn
 EnterNewlyCreatedSecretBase_StartFadeIn:
@@ -2076,38 +2047,7 @@ _080EAA48: .4byte sRegistryListMenuTemplate
 
 	.section .text.b6458_after_registrymenu_oncursormove_jp, "ax", %progbits
 
-	thumb_func_start FinalizeRegistryMenu
-FinalizeRegistryMenu:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r4, r5, #2
-	adds r4, r4, r5
-	lsls r4, r4, #3
-	ldr r0, _080EAA9C
-	adds r4, r4, r0
-	ldrb r0, [r4, #0xc]
-	movs r1, #0
-	bl SetStandardWindowBorderStyle
-	ldr r0, _080EAAA0
-	ldrh r1, [r4, #4]
-	ldrh r2, [r4, #2]
-	bl ListMenuInit
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4, #0xa]
-	adds r0, r5, #0
-	bl AddRegistryMenuScrollArrows
-	movs r0, #0
-	bl ScheduleBgCopyTilemapToVram
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EAA9C: .4byte sTaskWork1
-_080EAAA0: .4byte sSaveAndFrontendWork24
-	thumb_func_end FinalizeRegistryMenu
+	.section .text.b6550_after_finalizeregistrymenu, "ax", %progbits
 
 	.section .text.b6482_after_addregistrymenuscrollarrows, "ax", %progbits
 
@@ -2463,34 +2403,7 @@ _080EAE10: .4byte sTaskWork1
 _080EAE14: .4byte HandleRegistryMenuInput
 	thumb_func_end ReturnToMainRegistryMenu
 
-	thumb_func_start GoToSecretBasePCMainMenu
-GoToSecretBasePCMainMenu:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _080EAE34
-	bl VarGet
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _080EAE3C
-	ldr r0, _080EAE38
-	bl ScriptContext1_SetupScript
-	b _080EAE42
-	.align 2, 0
-_080EAE34: .4byte 0x4054
-_080EAE38: .4byte SecretBase_EventScript_OpenPCMainMenu
-_080EAE3C:
-	ldr r0, _080EAE50
-	bl ScriptContext1_SetupScript
-_080EAE42:
-	adds r0, r4, #0
-	bl DestroyTask
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EAE50: .4byte SecretBase_EventScript_OpenRecordMixingPCMenu
-	thumb_func_end GoToSecretBasePCMainMenu
+	.section .text.b6550_after_gotosecretbasepcmainmenu, "ax", %progbits
 
 	thumb_func_start GetSecretBaseOwnerType
 GetSecretBaseOwnerType:

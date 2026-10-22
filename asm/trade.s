@@ -3930,36 +3930,7 @@ _08078D5E:
 	.align 2, 0
 	thumb_func_end CB_ProcessCancelTradeInput
 
-	thumb_func_start CB_SetSelectedMons
-CB_SetSelectedMons:
-	push {r4, lr}
-	bl GetMultiplayerId
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _08078D8C
-	movs r0, #0
-	bl rbox_fill_rectangle
-	ldr r4, _08078D9C
-	ldr r0, [r4]
-	adds r0, #0x35
-	ldrb r0, [r0]
-	bl SetSelectedMon
-	ldr r0, [r4]
-	adds r0, #0x7e
-	ldrb r0, [r0]
-	bl SetSelectedMon
-_08078D8C:
-	ldr r0, _08078D9C
-	ldr r0, [r0]
-	adds r0, #0x6f
-	movs r1, #7
-	strb r1, [r0]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08078D9C: .4byte sTradeMenu
-	thumb_func_end CB_SetSelectedMons
+	.section .text.b6550_after_cb_setselectedmons, "ax", %progbits
 
 	.section .text.b6458_after_cb_printisthistradeokay, "ax", %progbits
 
@@ -6897,17 +6868,7 @@ _0807A678:
 	.align 2, 0
 	thumb_func_end SetTradeGpuRegs
 
-	thumb_func_start VBlankCB_TradeAnim
-VBlankCB_TradeAnim:
-	push {lr}
-	bl SetTradeGpuRegs
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	bl TransferPlttBuffer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end VBlankCB_TradeAnim
+	.section .text.b6550_after_vblankcb_tradeanim, "ax", %progbits
 
 	.section .text.b6430_after_clearlinktimeouttimer, "ax", %progbits
 

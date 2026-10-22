@@ -1,3 +1,15 @@
+#if defined(B6550_LINK_RFU_CB2_RFUIDLE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void RunTasks(void),AnimateSprites(void),BuildOamBuffer(void),UpdatePaletteFade(void);
+void CB2_RfuIdle(void){RunTasks();AnimateSprites();BuildOamBuffer();UpdatePaletteFade();}
+
+#else
 #if defined(B6526_LINK_RFU_INITRFU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -943,3 +955,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6525 proven ROM-exact pure-C slices */
 
 #endif /* Batch6526 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

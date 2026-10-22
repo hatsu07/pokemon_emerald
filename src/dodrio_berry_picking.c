@@ -1,3 +1,48 @@
+#if defined(B6550_DODRIO_BERRY_PICKING_CB2_DODRIOGAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void RunTasks(void),AnimateSprites(void),BuildOamBuffer(void),UpdatePaletteFade(void);
+void CB2_DodrioGame(void){RunTasks();AnimateSprites();BuildOamBuffer();UpdatePaletteFade();}
+
+#elif defined(B6550_DODRIO_BERRY_PICKING_UPDATEGAME_LEADER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sDodrioGame;extern void UpdateBerrySprites(void),SetAllDodrioDisabled(void),UpdateAllDodrioAnims(void),UpdateStatusBarAnim(u8);
+void UpdateGame_Leader(void){UpdateBerrySprites();if(sDodrioGame[0x40]>9)SetAllDodrioDisabled();else UpdateAllDodrioAnims();UpdateStatusBarAnim(sDodrioGame[0x40]);}
+
+#elif defined(B6550_DODRIO_BERRY_PICKING_UPDATEGAME_MEMBER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sDodrioGame;extern void UpdateBerrySprites(void),SetAllDodrioDisabled(void),UpdateAllDodrioAnims(void),UpdateStatusBarAnim(u8);
+void UpdateGame_Member(void){UpdateBerrySprites();if(sDodrioGame[0x40]>9)SetAllDodrioDisabled();else UpdateAllDodrioAnims();UpdateStatusBarAnim(sDodrioGame[0x40]);}
+
+#elif defined(B6550_DODRIO_BERRY_PICKING_LOADWINDOWFRAMEGFX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern const u32 *GetWindowFrameTilesPal(u8);extern void LoadBgTiles(u8,const void*,u16,u16),LoadPalette(const void*,u16,u16);
+void LoadWindowFrameGfx(u8 id){const u32 *p=GetWindowFrameTilesPal(id);LoadBgTiles(0,(const void*)p[0],0x120,1);p=GetWindowFrameTilesPal(id);LoadPalette((const void*)p[1],0xa0,0x20);}
+
+#else
 #if defined(B6525_DODRIO_BERRY_PICKING_GETHIGHESTSCORE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -418,3 +463,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6522 proven ROM-exact pure-C slices */
 
 #endif /* Batch6525 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

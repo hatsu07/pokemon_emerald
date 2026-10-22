@@ -11001,17 +11001,7 @@ _08011678: .4byte CB2_RfuIdle
 
 	.section .text.b6470_after_destroytask_rfuidle, "ax", %progbits
 
-	thumb_func_start CB2_RfuIdle
-CB2_RfuIdle:
-	push {lr}
-	bl RunTasks
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl UpdatePaletteFade
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_RfuIdle
+	.section .text.b6550_after_cb2_rfuidle, "ax", %progbits
 
 	thumb_func_start InitializeRfuLinkManager_LinkLeader
 InitializeRfuLinkManager_LinkLeader:

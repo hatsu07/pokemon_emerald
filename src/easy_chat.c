@@ -1,3 +1,37 @@
+#if defined(B6550_EASY_CHAT_MAINCALLBACK_EASYCHATSCREEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void RunTasks(void),AnimateSprites(void),BuildOamBuffer(void),UpdatePaletteFade(void);
+void MainCallback_EasyChatScreen(void){RunTasks();AnimateSprites();BuildOamBuffer();UpdatePaletteFade();}
+
+#elif defined(B6550_EASY_CHAT_CLOSEPROMPTAFTERDELETEALL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sScreenControl;extern void StartMainCursorAnim(void),PrintEasyChatStdMessage(u8),PrintCurrentPhrase(void);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 ClosePromptAfterDeleteAll(void){u16 state=*(u16*)sScreenControl;if(state==0){StartMainCursorAnim();PrintEasyChatStdMessage(0);PrintCurrentPhrase();++*(u16*)sScreenControl;}else if(state!=1)return 1;return IsDma3ManagerBusyWithBgCopy();}
+
+#elif defined(B6550_EASY_CHAT_PRINTWORDSELECTROWSPAGEUP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetWordSelectScrollOffset(void),GetLowerWindowScrollOffset(void);extern void EraseWordSelectRows(u8,u8),PrintWordSelectText(u8,u8);
+void PrintWordSelectRowsPageUp(void){u8 a=GetWordSelectScrollOffset(),b=GetLowerWindowScrollOffset();if(a<b){u8 n=(u8)(b-a);EraseWordSelectRows(a,n);PrintWordSelectText(a,n);}}
+
+#else
 #if defined(B6533_EASY_CHAT_SHOWCREATEQUIZMSG)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -836,3 +870,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6531 proven ROM-exact pure-C slices */
 
 #endif /* Batch6533 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

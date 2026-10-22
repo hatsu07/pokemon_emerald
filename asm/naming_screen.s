@@ -2334,42 +2334,7 @@ _080E39DE:
 	bx r1
 	thumb_func_end HandleKeyboardEvent
 
-	thumb_func_start KeyboardKeyHandler_Character
-KeyboardKeyHandler_Character:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #3
-	movs r1, #0
-	movs r2, #0
-	bl TryStartButtonFlash
-	cmp r4, #5
-	bne _080E3A1E
-	bl NamingScreen_AddTextCharacter
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	bl SquishCursor
-	cmp r4, #0
-	beq _080E3A1E
-	movs r0, #2
-	bl SetInputState
-	ldr r0, _080E3A28
-	ldr r0, [r0]
-	ldr r1, _080E3A2C
-	adds r0, r0, r1
-	movs r1, #3
-	strb r1, [r0]
-_080E3A1E:
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080E3A28: .4byte sNamingScreen
-_080E3A2C: .4byte 0x00001E10
-	thumb_func_end KeyboardKeyHandler_Character
+	.section .text.b6550_after_keyboardkeyhandler_character, "ax", %progbits
 
 	.section .text.b6465_after_keyboardkeyhandler_page, "ax", %progbits
 
@@ -3502,28 +3467,7 @@ _080E444C: .4byte sNamingScreenSpritePalettes
 
 	.section .text.b6451_after_createhelpertasks, "ax", %progbits
 
-	thumb_func_start choose_name_or_words_screen_apply_bg_pals
-choose_name_or_words_screen_apply_bg_pals:
-	push {lr}
-	ldr r0, _080E4488
-	movs r1, #0
-	movs r2, #0xc0
-	bl LoadPalette
-	ldr r0, _080E448C
-	movs r1, #0xa0
-	movs r2, #0x20
-	bl LoadPalette
-	movs r0, #2
-	bl stdpal_get
-	movs r1, #0xb0
-	movs r2, #0x20
-	bl LoadPalette
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E4488: .4byte gNamingScreenMenu_Pal
-_080E448C: .4byte sKeyboard_Pal
-	thumb_func_end choose_name_or_words_screen_apply_bg_pals
+	.section .text.b6550_after_choose_name_or_words_screen_apply_bg_pals, "ax", %progbits
 
 	.section .text.b6460_after_drawbgtilemap, "ax", %progbits
 
@@ -3854,17 +3798,7 @@ _080E4744: .4byte 0x00001E15
 _080E4748: .4byte sText_NamingScreenControls
 	thumb_func_end PrintControls
 
-	thumb_func_start CB2_NamingScreen
-CB2_NamingScreen:
-	push {lr}
-	bl RunTasks
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl UpdatePaletteFade
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_NamingScreen
+	.section .text.b6550_after_cb2_namingscreen, "ax", %progbits
 
 	.section .text.b6458_after_namingscreen_turnoffscreen, "ax", %progbits
 

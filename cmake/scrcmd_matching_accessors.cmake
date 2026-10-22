@@ -473,6 +473,12 @@ add_agbcc_module(B6531_SCRCMD_SCRCMD_WAITMOVEMENT scrcmd_b6531_scrcmd_waitmoveme
 add_agbcc_module(B6533_SCRCMD_SCRCMD_WAITMOVEMENT_AT scrcmd_b6533_scrcmd_waitmovement_at NO_APPEND
     SOURCE scrcmd DEFINES B6533_SCRCMD_SCRCMD_WAITMOVEMENT_AT
     SYMBOL_SIZES "ScrCmd_waitmovement_at=84")
+add_agbcc_module(B6550_SCRCMD_SCRCMD_COMPARE_VAR_TO_VALUE scrcmd_b6550_scrcmd_compare_var_to_value NO_APPEND
+    SOURCE scrcmd DEFINES B6550_SCRCMD_SCRCMD_COMPARE_VAR_TO_VALUE
+    SYMBOL_SIZES "ScrCmd_compare_var_to_value=48")
+add_agbcc_module(B6550_SCRCMD_SCRCMD_APPLYMOVEMENT_AT scrcmd_b6550_scrcmd_applymovement_at NO_APPEND
+    SOURCE scrcmd DEFINES B6550_SCRCMD_SCRCMD_APPLYMOVEMENT_AT
+    SYMBOL_SIZES "ScrCmd_applymovement_at=68")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -552,6 +558,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6442_after_scrcmd_compare_addr_to_value)\n"
     "    \"${C_BUILD_DIR}/scrcmd_b6520_scrcmd_compare_addr_to_addr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6520_after_scrcmd_compare_addr_to_addr)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6550_scrcmd_compare_var_to_value.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6550_after_scrcmd_compare_var_to_value)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809929c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809929c)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_080992c4.o\"(.text)\n"
@@ -648,6 +656,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099f4c)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099f70.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099f70)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6550_scrcmd_applymovement_at.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6550_after_scrcmd_applymovement_at)\n"
     "    \"${C_BUILD_DIR}/scrcmd_b6417_waitformovementfinish.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6417_after_waitformovementfinish)\n"
     "    \"${C_BUILD_DIR}/scrcmd_b6531_scrcmd_waitmovement.o\"(.text)\n"
@@ -1058,6 +1068,8 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6522_scrcmd_lockall.o"
         "${C_BUILD_DIR}/scrcmd_b6531_scrcmd_waitmovement.o"
         "${C_BUILD_DIR}/scrcmd_b6533_scrcmd_waitmovement_at.o"
+        "${C_BUILD_DIR}/scrcmd_b6550_scrcmd_compare_var_to_value.o"
+        "${C_BUILD_DIR}/scrcmd_b6550_scrcmd_applymovement_at.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1251,4 +1263,6 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6522_scrcmd_lockall.o"
         "${C_BUILD_DIR}/scrcmd_b6531_scrcmd_waitmovement.o"
         "${C_BUILD_DIR}/scrcmd_b6533_scrcmd_waitmovement_at.o"
+        "${C_BUILD_DIR}/scrcmd_b6550_scrcmd_compare_var_to_value.o"
+        "${C_BUILD_DIR}/scrcmd_b6550_scrcmd_applymovement_at.o"
     VERBATIM)

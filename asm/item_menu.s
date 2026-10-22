@@ -1400,26 +1400,7 @@ _081AB5FC: .4byte 0x0000081E
 
 	.section .text.b6472_after_destroypocketswitcharrowpair, "ax", %progbits
 
-	thumb_func_start FreeBagItemListBuffers
-FreeBagItemListBuffers:
-	push {lr}
-	ldr r0, _081AB698
-	ldr r0, [r0]
-	bl Free
-	ldr r0, _081AB69C
-	ldr r0, [r0]
-	bl Free
-	bl FreeAllWindowBuffers
-	ldr r0, _081AB6A0
-	ldr r0, [r0]
-	bl Free
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AB698: .4byte sBagListBuffer2
-_081AB69C: .4byte sBagListBuffer1
-_081AB6A0: .4byte gBagMenu
-	thumb_func_end FreeBagItemListBuffers
+	.section .text.b6550_after_freebagitemlistbuffers, "ax", %progbits
 
 	thumb_func_start Task_FadeAndCloseBagMenu
 Task_FadeAndCloseBagMenu:
@@ -4786,31 +4767,7 @@ _081AD4D8: .4byte AskSellItems
 
 	.section .text.b6426_after_asksellitems, "ax", %progbits
 
-	thumb_func_start BagMenu_CancelSell
-BagMenu_CancelSell:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r4, r5, #2
-	adds r4, r4, r5
-	lsls r4, r4, #3
-	ldr r0, _081AD524
-	adds r4, r4, r0
-	bl bag_menu_remove_money_window
-	movs r0, #4
-	bl bag_menu_RemoveBagItem_message_window
-	ldrb r0, [r4]
-	movs r1, #0
-	bl BagMenu_PrintCursor_
-	adds r0, r5, #0
-	bl set_callback3_to_bag
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AD524: .4byte sTaskWork1
-	thumb_func_end BagMenu_CancelSell
+	.section .text.b6550_after_bagmenu_cancelsell, "ax", %progbits
 
 	thumb_func_start InitSellHowManyInput
 InitSellHowManyInput:
@@ -5530,25 +5487,7 @@ _081ADB74: .4byte sTempWallyBag
 _081ADB78: .4byte gBagPosition
 	thumb_func_end RestoreBagAfterWallyTutorial
 
-	thumb_func_start DoWallyTutorialBagMenu
-DoWallyTutorialBagMenu:
-	push {lr}
-	bl PrepareBagForWallyTutorial
-	movs r0, #0xd
-	movs r1, #1
-	bl AddBagItem
-	movs r0, #4
-	movs r1, #1
-	bl AddBagItem
-	ldr r2, _081ADBA0
-	movs r0, #0xa
-	movs r1, #0
-	bl GoToBagMenu
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ADBA0: .4byte CB2_SetUpReshowBattleScreenAfterMenu
-	thumb_func_end DoWallyTutorialBagMenu
+	.section .text.b6550_after_dowallytutorialbagmenu, "ax", %progbits
 
 	thumb_func_start Task_WallyTutorialBagMenu
 Task_WallyTutorialBagMenu:
@@ -5758,102 +5697,15 @@ _081ADE10: .4byte gBagMenu
 
 	.section .text.b6531_after_bagmenu_addwindow, "ax", %progbits
 
-	thumb_func_start BagMenu_RemoveWindow
-BagMenu_RemoveWindow:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _081ADE98
-	movs r2, #0x81
-	lsls r2, r2, #4
-	adds r0, r0, r2
-	ldr r1, [r1]
-	adds r4, r1, r0
-	ldrb r0, [r4]
-	cmp r0, #0xff
-	beq _081ADE90
-	movs r1, #0
-	bl ClearStdWindowAndFrameToTransparent
-	ldrb r0, [r4]
-	bl ClearWindowTilemap
-	ldrb r0, [r4]
-	bl RemoveWindow
-	movs r0, #1
-	bl ScheduleBgCopyTilemapToVram
-	movs r0, #0xff
-	strb r0, [r4]
-_081ADE90:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ADE98: .4byte gBagMenu
-	thumb_func_end BagMenu_RemoveWindow
+	.section .text.b6550_after_bagmenu_removewindow, "ax", %progbits
 
 	.section .text.b6480_after_additemmessagewindow, "ax", %progbits
 
-	thumb_func_start bag_menu_RemoveBagItem_message_window
-bag_menu_RemoveBagItem_message_window:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _081ADF0C
-	movs r2, #0x81
-	lsls r2, r2, #4
-	adds r0, r0, r2
-	ldr r1, [r1]
-	adds r4, r1, r0
-	ldrb r0, [r4]
-	cmp r0, #0xff
-	beq _081ADF04
-	movs r1, #0
-	bl ClearDialogWindowAndFrameToTransparent
-	ldrb r0, [r4]
-	bl ClearWindowTilemap
-	ldrb r0, [r4]
-	bl RemoveWindow
-	movs r0, #1
-	bl ScheduleBgCopyTilemapToVram
-	movs r0, #0xff
-	strb r0, [r4]
-_081ADF04:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ADF0C: .4byte gBagMenu
-	thumb_func_end bag_menu_RemoveBagItem_message_window
+	.section .text.b6550_after_bag_menu_removebagitem_message_window, "ax", %progbits
 
 	.section .text.b6470_after_bagmenu_yesno, "ax", %progbits
 
-	thumb_func_start bag_menu_AddMoney_window
-bag_menu_AddMoney_window:
-	push {r4, lr}
-	movs r0, #9
-	bl BagMenu_AddWindow
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081ADF78
-	ldr r0, [r0]
-	movs r1, #0x92
-	lsls r1, r1, #3
-	adds r0, r0, r1
-	bl GetMoney
-	adds r3, r0, #0
-	adds r0, r4, #0
-	movs r1, #1
-	movs r2, #0xe
-	bl PrintMoneyAmount
-	movs r0, #0x13
-	movs r1, #0xb
-	bl AddMoneyLabelObject
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ADF78: .4byte gSaveBlock1Ptr
-	thumb_func_end bag_menu_AddMoney_window
+	.section .text.b6550_after_bag_menu_addmoney_window, "ax", %progbits
 
 	.section .text.b6442_after_bag_menu_remove_money_window, "ax", %progbits
 

@@ -381,6 +381,27 @@ add_agbcc_module(B6536_PARTY_MENU_MOVEDELETERFORGETMOVE party_menu_b6536_movedel
 add_agbcc_module(B6543_PARTY_MENU_CB2_WRITEMAILTOGIVEMONFROMBAG party_menu_b6543_cb2_writemailtogivemonfrombag NO_APPEND
     SOURCE party_menu DEFINES B6543_PARTY_MENU_CB2_WRITEMAILTOGIVEMONFROMBAG
     SYMBOL_SIZES "CB2_WriteMailToGiveMonFromBag=92")
+add_agbcc_module(B6550_PARTY_MENU_PARTYMENUEXIT party_menu_b6550_partymenuexit NO_APPEND
+    SOURCE party_menu DEFINES B6550_PARTY_MENU_PARTYMENUEXIT
+    SYMBOL_SIZES "PartyMenuExit=60")
+add_agbcc_module(B6550_PARTY_MENU_DISPLAYPARTYPOKEMONHPBARCHECK party_menu_b6550_displaypartypokemonhpbarcheck NO_APPEND
+    SOURCE party_menu DEFINES B6550_PARTY_MENU_DISPLAYPARTYPOKEMONHPBARCHECK
+    SYMBOL_SIZES "DisplayPartyPokemonHPBarCheck=60")
+add_agbcc_module(B6550_PARTY_MENU_TASK_LAUNCH_HM_PHASE_2 party_menu_b6550_task_launch_hm_phase_2 NO_APPEND
+    SOURCE party_menu DEFINES B6550_PARTY_MENU_TASK_LAUNCH_HM_PHASE_2
+    SYMBOL_SIZES "task_launch_hm_phase_2=60")
+add_agbcc_module(B6550_PARTY_MENU_OPENPARTYMENUINBATTLE party_menu_b6550_openpartymenuinbattle NO_APPEND
+    SOURCE party_menu DEFINES B6550_PARTY_MENU_OPENPARTYMENUINBATTLE
+    SYMBOL_SIZES "OpenPartyMenuInBattle=68")
+add_agbcc_module(B6550_PARTY_MENU_CHOOSEMONFORINBATTLEITEM party_menu_b6550_choosemonforinbattleitem NO_APPEND
+    SOURCE party_menu DEFINES B6550_PARTY_MENU_CHOOSEMONFORINBATTLEITEM
+    SYMBOL_SIZES "ChooseMonForInBattleItem=60")
+add_agbcc_module(B6550_PARTY_MENU_SWITCHPARTYMONSLOTS party_menu_b6550_switchpartymonslots NO_APPEND
+    SOURCE party_menu DEFINES B6550_PARTY_MENU_SWITCHPARTYMONSLOTS
+    SYMBOL_SIZES "SwitchPartyMonSlots=60")
+add_agbcc_module(B6550_PARTY_MENU_TASK_HM_WITHOUT_PHASE_2 party_menu_b6550_task_hm_without_phase_2 NO_APPEND
+    SOURCE party_menu DEFINES B6550_PARTY_MENU_TASK_HM_WITHOUT_PHASE_2
+    SYMBOL_SIZES "task_hm_without_phase_2=36")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -390,6 +411,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6520_after_partymenuvblankcallback)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6525_partymenuinitcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6525_after_partymenuinitcallback)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6550_partymenuexit.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6550_after_partymenuexit)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6525_partymenuexittask.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6525_after_partymenuexittask)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6389_reset_brm.o\"(.text)\n"
@@ -452,6 +475,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6485_after_displaypartypokemonbardetail)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6487_displaypartypokemonhp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6487_after_displaypartypokemonhp)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6550_displaypartypokemonhpbarcheck.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6550_after_displaypartypokemonhpbarcheck)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6525_partymenuremovewindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6525_after_partymenuremovewindow)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o\"(.text)\n"
@@ -496,6 +521,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_fieldmoveexitareayesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6426_fieldcallback_preparefadeinfrommenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_fieldcallback_preparefadeinfrommenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6550_task_launch_hm_phase_2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6550_after_task_launch_hm_phase_2)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6414_after_brm_get_selected_species)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6525_displaycantuseflashmessage.o\"(.text)\n"
@@ -596,8 +623,14 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6470_after_choosemonforwirelessminigame)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6495_getpartylayoutfrombattletype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6495_after_getpartylayoutfrombattletype)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6550_openpartymenuinbattle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6550_after_openpartymenuinbattle)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6550_choosemonforinbattleitem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6550_after_choosemonforinbattleitem)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6453_bufferbattlepartycurrentorder.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6453_after_bufferbattlepartycurrentorder)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6550_switchpartymonslots.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6550_after_switchpartymonslots)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_cb2_setupexittobattlescreen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_cb2_setupexittobattlescreen)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6472_showpartymenutoshowcasemultibattleparty.o\"(.text)\n"
@@ -614,6 +647,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_buffermonselection)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_hm_add_c3_without_phase_2)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6550_task_hm_without_phase_2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6550_after_task_hm_without_phase_2)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6520_choosecontestmon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6520_after_choosecontestmon)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6531_task_choosecontestmon.o\"(.text)\n"
@@ -780,6 +815,13 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6536_buffermovedeleternicknameandmove.o"
         "${C_BUILD_DIR}/party_menu_b6536_movedeleterforgetmove.o"
         "${C_BUILD_DIR}/party_menu_b6543_cb2_writemailtogivemonfrombag.o"
+        "${C_BUILD_DIR}/party_menu_b6550_partymenuexit.o"
+        "${C_BUILD_DIR}/party_menu_b6550_displaypartypokemonhpbarcheck.o"
+        "${C_BUILD_DIR}/party_menu_b6550_task_launch_hm_phase_2.o"
+        "${C_BUILD_DIR}/party_menu_b6550_openpartymenuinbattle.o"
+        "${C_BUILD_DIR}/party_menu_b6550_choosemonforinbattleitem.o"
+        "${C_BUILD_DIR}/party_menu_b6550_switchpartymonslots.o"
+        "${C_BUILD_DIR}/party_menu_b6550_task_hm_without_phase_2.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -911,4 +953,11 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6536_buffermovedeleternicknameandmove.o"
         "${C_BUILD_DIR}/party_menu_b6536_movedeleterforgetmove.o"
         "${C_BUILD_DIR}/party_menu_b6543_cb2_writemailtogivemonfrombag.o"
+        "${C_BUILD_DIR}/party_menu_b6550_partymenuexit.o"
+        "${C_BUILD_DIR}/party_menu_b6550_displaypartypokemonhpbarcheck.o"
+        "${C_BUILD_DIR}/party_menu_b6550_task_launch_hm_phase_2.o"
+        "${C_BUILD_DIR}/party_menu_b6550_openpartymenuinbattle.o"
+        "${C_BUILD_DIR}/party_menu_b6550_choosemonforinbattleitem.o"
+        "${C_BUILD_DIR}/party_menu_b6550_switchpartymonslots.o"
+        "${C_BUILD_DIR}/party_menu_b6550_task_hm_without_phase_2.o"
     VERBATIM)

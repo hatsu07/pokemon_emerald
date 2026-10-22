@@ -528,32 +528,7 @@ _081B018A:
 	.align 2, 0
 	thumb_func_end PartyMenuSetup
 
-	thumb_func_start PartyMenuExit
-PartyMenuExit:
-	push {lr}
-	sub sp, #4
-	movs r0, #1
-	rsbs r0, r0, #0
-	movs r1, #0
-	str r1, [sp]
-	movs r2, #0
-	movs r3, #0x10
-	bl BeginNormalPaletteFade
-	ldr r0, _081B01C4
-	movs r1, #0
-	bl CreateTask
-	ldr r0, _081B01C8
-	bl SetVBlankCallback
-	ldr r0, _081B01CC
-	bl SetMainCallback2
-	add sp, #4
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B01C4: .4byte PartyMenuExitTask
-_081B01C8: .4byte PartyMenuVBlankCallback
-_081B01CC: .4byte PartyMenuCallback
-	thumb_func_end PartyMenuExit
+	.section .text.b6550_after_partymenuexit, "ax", %progbits
 
 	.section .text.b6525_after_partymenuexittask, "ax", %progbits
 
@@ -5086,36 +5061,7 @@ _081B2AB4: .4byte gStringVar1
 _081B2AB8: .4byte gText_Slash
 	thumb_func_end DisplayPartyPokemonMaxHP
 
-	thumb_func_start DisplayPartyPokemonHPBarCheck
-DisplayPartyPokemonHPBarCheck:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	adds r6, r1, #0
-	movs r1, #0xb
-	bl GetMonData
-	cmp r0, #0
-	beq _081B2AF0
-	adds r0, r5, #0
-	movs r1, #0x39
-	bl GetMonData
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	movs r1, #0x3a
-	bl GetMonData
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	adds r2, r6, #0
-	bl DisplayPartyPokemonHPBar
-_081B2AF0:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DisplayPartyPokemonHPBarCheck
+	.section .text.b6550_after_displaypartypokemonhpbarcheck, "ax", %progbits
 
 	thumb_func_start DisplayPartyPokemonHPBar
 DisplayPartyPokemonHPBar:
@@ -9604,34 +9550,7 @@ _081B53D4: .4byte gPostMenuFieldCallback
 
 	.section .text.b6426_after_fieldcallback_preparefadeinfrommenu, "ax", %progbits
 
-	thumb_func_start task_launch_hm_phase_2
-task_launch_hm_phase_2:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsWeatherNotFadingIn
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _081B541C
-	bl brm_get_selected_species
-	ldr r1, _081B5424
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	str r0, [r1]
-	ldr r0, _081B5428
-	ldr r0, [r0]
-	bl _call_via_r0
-	adds r0, r4, #0
-	bl DestroyTask
-_081B541C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B5424: .4byte gFieldEffectArguments
-_081B5428: .4byte gPostMenuFieldCallback
-	thumb_func_end task_launch_hm_phase_2
+	.section .text.b6550_after_task_launch_hm_phase_2, "ax", %progbits
 
 	.section .text.b6414_after_brm_get_selected_species, "ax", %progbits
 
@@ -14840,65 +14759,9 @@ _081B8558: .4byte gSpecialVar_0x8004
 
 	.section .text.b6495_after_getpartylayoutfrombattletype, "ax", %progbits
 
-	thumb_func_start OpenPartyMenuInBattle
-OpenPartyMenuInBattle:
-	push {r4, lr}
-	sub sp, #0xc
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	bl GetPartyLayoutFromBattleType
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r0, #0
-	str r0, [sp]
-	ldr r0, _081B8688
-	str r0, [sp, #4]
-	ldr r0, _081B868C
-	str r0, [sp, #8]
-	movs r0, #1
-	adds r2, r4, #0
-	movs r3, #0
-	bl InitPartyMenu
-	bl nullsub_35
-	bl pokemon_change_order
-	add sp, #0xc
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B8688: .4byte Task_HandleChooseMonInput
-_081B868C: .4byte SetCB2ToReshowScreenAfterMenu2
-	thumb_func_end OpenPartyMenuInBattle
+	.section .text.b6550_after_openpartymenuinbattle, "ax", %progbits
 
-	thumb_func_start ChooseMonForInBattleItem
-ChooseMonForInBattleItem:
-	push {lr}
-	sub sp, #0xc
-	bl GetPartyLayoutFromBattleType
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	movs r0, #5
-	str r0, [sp]
-	ldr r0, _081B86C4
-	str r0, [sp, #4]
-	ldr r0, _081B86C8
-	str r0, [sp, #8]
-	movs r0, #1
-	movs r2, #3
-	movs r3, #0
-	bl InitPartyMenu
-	bl nullsub_35
-	bl pokemon_change_order
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B86C4: .4byte Task_HandleChooseMonInput
-_081B86C8: .4byte CB2_ReturnToBagMenu
-	thumb_func_end ChooseMonForInBattleItem
+	.section .text.b6550_after_choosemonforinbattleitem, "ax", %progbits
 
 	thumb_func_start GetPartyMenuActionsTypeInBattle
 GetPartyMenuActionsTypeInBattle:
@@ -15602,35 +15465,7 @@ _081B8C44:
 _081B8C4C: .4byte gBattlePartyCurrentOrder
 	thumb_func_end SetPartyIdAtBattleSlot
 
-	thumb_func_start SwitchPartyMonSlots
-SwitchPartyMonSlots:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	adds r6, r1, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r6, r6, #0x18
-	lsrs r6, r6, #0x18
-	adds r0, r5, #0
-	bl GetPartyIdFromBattleSlot
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	adds r0, r6, #0
-	bl GetPartyIdFromBattleSlot
-	adds r1, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r0, r5, #0
-	bl SetPartyIdAtBattleSlot
-	adds r0, r6, #0
-	adds r1, r4, #0
-	bl SetPartyIdAtBattleSlot
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SwitchPartyMonSlots
+	.section .text.b6550_after_switchpartymonslots, "ax", %progbits
 
 	thumb_func_start pokemon_order_func
 pokemon_order_func:
@@ -15997,24 +15832,7 @@ _081B8FC4: .4byte gMultiPartnerParty
 
 	.section .text.b6435_after_hm_add_c3_without_phase_2, "ax", %progbits
 
-	thumb_func_start task_hm_without_phase_2
-task_hm_without_phase_2:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsWeatherNotFadingIn
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _081B909E
-	adds r0, r4, #0
-	bl DestroyTask
-	bl ScriptContext2_Disable
-	bl EnableBothScriptContexts
-_081B909E:
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end task_hm_without_phase_2
+	.section .text.b6550_after_task_hm_without_phase_2, "ax", %progbits
 
 	.section .text.b6520_after_choosecontestmon, "ax", %progbits
 

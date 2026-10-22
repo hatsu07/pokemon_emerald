@@ -53,17 +53,7 @@ _0811AAC0: .4byte gTasks
 _0811AAC4: .4byte MainCallback_EasyChatScreen
 	thumb_func_end DoEasyChatScreen
 
-	thumb_func_start MainCallback_EasyChatScreen
-MainCallback_EasyChatScreen:
-	push {lr}
-	bl RunTasks
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl UpdatePaletteFade
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end MainCallback_EasyChatScreen
+	.section .text.b6550_after_maincallback_easychatscreen, "ax", %progbits
 
 	.section .text.b6520_after_vblankcallback_easychatscreen, "ax", %progbits
 
@@ -4225,38 +4215,7 @@ _0811CDC6:
 	bx r1
 	thumb_func_end ClosePrompt
 
-	thumb_func_start ClosePromptAfterDeleteAll
-ClosePromptAfterDeleteAll:
-	push {r4, lr}
-	ldr r4, _0811CDE0
-	ldr r0, [r4]
-	ldrh r0, [r0]
-	cmp r0, #0
-	beq _0811CDE4
-	cmp r0, #1
-	beq _0811CDFA
-	movs r0, #1
-	b _0811CE02
-	.align 2, 0
-_0811CDE0: .4byte sScreenControl
-_0811CDE4:
-	bl StartMainCursorAnim
-	movs r0, #0
-	bl PrintEasyChatStdMessage
-	bl PrintCurrentPhrase
-	ldr r1, [r4]
-	ldrh r0, [r1]
-	adds r0, #1
-	strh r0, [r1]
-_0811CDFA:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-_0811CE02:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ClosePromptAfterDeleteAll
+	.section .text.b6550_after_closepromptafterdeleteall, "ax", %progbits
 
 	thumb_func_start OpenKeyboard
 OpenKeyboard:
@@ -6306,32 +6265,7 @@ _0811E040:
 	.align 2, 0
 	thumb_func_end PrintWordSelectRowsPageDown
 
-	thumb_func_start PrintWordSelectRowsPageUp
-PrintWordSelectRowsPageUp:
-	push {r4, r5, lr}
-	bl GetWordSelectScrollOffset
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	bl GetLowerWindowScrollOffset
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r5, r0
-	bhs _0811E074
-	subs r4, r0, r5
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl EraseWordSelectRows
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl PrintWordSelectText
-_0811E074:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PrintWordSelectRowsPageUp
+	.section .text.b6550_after_printwordselectrowspageup, "ax", %progbits
 
 	thumb_func_start PrintWordSelectText
 PrintWordSelectText:

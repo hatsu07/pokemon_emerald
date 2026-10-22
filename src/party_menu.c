@@ -1,3 +1,81 @@
+#if defined(B6550_PARTY_MENU_PARTYMENUEXIT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void PartyMenuExitTask(u8),PartyMenuVBlankCallback(void),PartyMenuCallback(void);extern void BeginNormalPaletteFade(u32,s8,u8,u8,u16),SetVBlankCallback(void(*)(void)),SetMainCallback2(void(*)(void));extern u8 CreateTask(void(*)(u8),u8);
+void PartyMenuExit(void){BeginNormalPaletteFade(0xffffffff,0,0,16,0);CreateTask(PartyMenuExitTask,0);SetVBlankCallback(PartyMenuVBlankCallback);SetMainCallback2(PartyMenuCallback);}
+
+#elif defined(B6550_PARTY_MENU_DISPLAYPARTYPOKEMONHPBARCHECK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetMonData(void*,s32);extern void DisplayPartyPokemonHPBar(u16,u16,u32);
+void DisplayPartyPokemonHPBarCheck(void *mon,u32 slot){if(GetMonData(mon,11)!=0){u16 hp=GetMonData(mon,0x39);u16 maxhp=GetMonData(mon,0x3a);DisplayPartyPokemonHPBar(hp,maxhp,slot);}}
+
+#elif defined(B6550_PARTY_MENU_TASK_LAUNCH_HM_PHASE_2)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 IsWeatherNotFadingIn(void);extern u16 brm_get_selected_species(void);extern u32 gFieldEffectArguments[];extern void (*gPostMenuFieldCallback)(void);extern void DestroyTask(u8);
+void task_launch_hm_phase_2(u8 id){if(IsWeatherNotFadingIn()==1){gFieldEffectArguments[0]=brm_get_selected_species();gPostMenuFieldCallback();DestroyTask(id);}}
+
+#elif defined(B6550_PARTY_MENU_OPENPARTYMENUINBATTLE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetPartyLayoutFromBattleType(void);extern void InitPartyMenu(u8,u8,u8,u8,u32,void(*)(u8),void(*)(void)),nullsub_35(void),pokemon_change_order(void),Task_HandleChooseMonInput(u8),SetCB2ToReshowScreenAfterMenu2(void);
+void OpenPartyMenuInBattle(u8 id){u8 layout=GetPartyLayoutFromBattleType();InitPartyMenu(1,layout,id,0,0,Task_HandleChooseMonInput,SetCB2ToReshowScreenAfterMenu2);nullsub_35();pokemon_change_order();}
+
+#elif defined(B6550_PARTY_MENU_CHOOSEMONFORINBATTLEITEM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetPartyLayoutFromBattleType(void);extern void InitPartyMenu(u8,u8,u8,u8,u32,void(*)(u8),void(*)(void)),nullsub_35(void),pokemon_change_order(void),Task_HandleChooseMonInput(u8),CB2_ReturnToBagMenu(void);
+void ChooseMonForInBattleItem(void){u8 layout=GetPartyLayoutFromBattleType();InitPartyMenu(1,layout,3,0,5,Task_HandleChooseMonInput,CB2_ReturnToBagMenu);nullsub_35();pokemon_change_order();}
+
+#elif defined(B6550_PARTY_MENU_SWITCHPARTYMONSLOTS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetPartyIdFromBattleSlot(u8);extern void SetPartyIdAtBattleSlot(u8,u8);
+void SwitchPartyMonSlots(u8 a,u8 b){u8 old=GetPartyIdFromBattleSlot(a);u8 newpos=GetPartyIdFromBattleSlot(b);SetPartyIdAtBattleSlot(a,newpos);SetPartyIdAtBattleSlot(b,old);}
+
+#elif defined(B6550_PARTY_MENU_TASK_HM_WITHOUT_PHASE_2)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 IsWeatherNotFadingIn(void);extern void DestroyTask(u8),ScriptContext2_Disable(void),EnableBothScriptContexts(void);
+void task_hm_without_phase_2(u8 id){if(IsWeatherNotFadingIn()){DestroyTask(id);ScriptContext2_Disable();EnableBothScriptContexts();}}
+
+#else
 #if defined(B6543_PARTY_MENU_CB2_WRITEMAILTOGIVEMONFROMBAG)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1510,3 +1588,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6536 proven ROM-exact pure-C slices */
 
 #endif /* Batch6543 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

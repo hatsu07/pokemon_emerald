@@ -1,3 +1,26 @@
+#if defined(B6550_SCRCMD_SCRCMD_COMPARE_VAR_TO_VALUE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 ScriptReadHalfword(void*),*GetVarPointer(u16);extern u8 compare_012(u16,u16);
+u8 ScrCmd_compare_var_to_value(u8 *s){u16 a=*GetVarPointer(ScriptReadHalfword(s));u16 b=ScriptReadHalfword(s);s[2]=compare_012(a,b);return 0;}
+
+#elif defined(B6550_SCRCMD_SCRCMD_APPLYMOVEMENT_AT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 ScriptReadHalfword(void*),VarGet(u16),sMovingNpcId;extern u32 ScriptReadWord(void*);extern void ScriptMovement_StartObjectMovementScript(u8,u8,u8,u32);
+u8 ScrCmd_applymovement_at(u8 *s){u16 id=VarGet(ScriptReadHalfword(s));u32 addr=ScriptReadWord(s);u8 *ptr=*(u8**)(s+8);u8 x,y;x=*ptr++;*(u8**)(s+8)=ptr;y=*ptr++;*(u8**)(s+8)=ptr;ScriptMovement_StartObjectMovementScript((u8)id,y,x,addr);sMovingNpcId=id;return 0;}
+
+#else
 #if defined(B6533_SCRCMD_SCRCMD_WAITMOVEMENT_AT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1216,3 +1239,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6531 proven ROM-exact pure-C slices */
 
 #endif /* Batch6533 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

@@ -1872,34 +1872,7 @@ _08070678: .4byte gStringVar3
 _0807067C: .4byte gStringVar2
 	thumb_func_end _GetDaycareMonNicknames
 
-	thumb_func_start GetSelectedMonNickAndSpecies
-GetSelectedMonNickAndSpecies:
-	push {r4, r5, lr}
-	bl GetCursorSelectionMonId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r5, #0x64
-	muls r0, r5, r0
-	ldr r4, _080706B4
-	adds r0, r0, r4
-	ldr r1, _080706B8
-	bl GetMonNick
-	bl GetCursorSelectionMonId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	muls r0, r5, r0
-	adds r0, r0, r4
-	movs r1, #0xb
-	bl GetBoxMonData
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080706B4: .4byte gPlayerParty
-_080706B8: .4byte gStringVar1
-	thumb_func_end GetSelectedMonNickAndSpecies
+	.section .text.b6550_after_getselectedmonnickandspecies, "ax", %progbits
 
 
 	.section .text.daycare_after_getdaycaremonnicknames, "ax", %progbits

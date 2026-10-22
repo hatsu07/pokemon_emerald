@@ -1,3 +1,16 @@
+#if defined(B6550_BATTLE_MAIN_SPRITECB_WILDMONSHOWHEALTHBOX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRuntimeWork7[];extern void SpriteCb_WildMonAnimate(void);extern void StartHealthboxSlideIn(u8),SetHealthboxSpriteVisible(u8),StartSpriteAnimIfDifferent(void*,u8);
+extern void BeginNormalPaletteFade(u32,s8,u8,u8,u16);
+void SpriteCb_WildMonShowHealthbox(u8 *s){if(s[0x3f]&0x10){StartHealthboxSlideIn((u8)*(u16*)(s+0x2e));SetHealthboxSpriteVisible(sRuntimeWork7[*(s16*)(s+0x2e)]);*(BFn*)(s+0x1c)=SpriteCb_WildMonAnimate;StartSpriteAnimIfDifferent(s,0);BeginNormalPaletteFade(0x20000,0,10,0,0x2108);}}
+
+#else
 #if defined(B6531_BATTLE_MAIN_HANDLEACTION_ACTIONFINISHED)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -376,3 +389,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* Batch6525 proven ROM-exact pure-C slices */
 
 #endif /* Batch6531 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

@@ -2707,55 +2707,7 @@ _080EE074: .4byte sTaskWork10
 _080EE078: .4byte 0x000027CC
 	thumb_func_end PutLilycoveContestLadyShowOnTheAir
 
-	thumb_func_start InterviewAfter_FanClubLetter
-InterviewAfter_FanClubLetter:
-	push {r4, lr}
-	ldr r2, _080EE0D4
-	ldr r0, _080EE0D8
-	movs r1, #0
-	ldrsb r1, [r0, r1]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _080EE0DC
-	adds r0, r0, r1
-	ldr r4, [r2]
-	adds r4, r4, r0
-	movs r0, #1
-	strb r0, [r4]
-	strb r0, [r4, #1]
-	adds r0, r4, #0
-	adds r0, #0x10
-	ldr r1, _080EE0E0
-	ldr r1, [r1]
-	bl StringCopy
-	bl GetLeadMonIndex
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0x64
-	muls r0, r1, r0
-	ldr r1, _080EE0E4
-	adds r0, r0, r1
-	movs r1, #0xb
-	movs r2, #0
-	bl GetMonData
-	strh r0, [r4, #2]
-	adds r0, r4, #0
-	bl tv_store_id_2x
-	ldr r0, _080EE0E8
-	ldrb r0, [r0]
-	strb r0, [r4, #0x18]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EE0D4: .4byte gSaveBlock1Ptr
-_080EE0D8: .4byte sTaskWork10
-_080EE0DC: .4byte 0x000027CC
-_080EE0E0: .4byte gSaveBlock2Ptr
-_080EE0E4: .4byte gPlayerParty
-_080EE0E8: .4byte gGameLanguage
-	thumb_func_end InterviewAfter_FanClubLetter
+	.section .text.b6550_after_interviewafter_fanclubletter, "ax", %progbits
 
 	thumb_func_start InterviewAfter_RecentHappenings
 InterviewAfter_RecentHappenings:

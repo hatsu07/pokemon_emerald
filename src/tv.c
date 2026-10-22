@@ -1,3 +1,15 @@
+#if defined(B6550_TV_INTERVIEWAFTER_FANCLUBLETTER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr,*gSaveBlock2Ptr,gPlayerParty[],gGameLanguage,sTaskWork10;extern u8 *StringCopy(u8*,const u8*);extern u8 GetLeadMonIndex(void);extern u32 GetMonData(void*,s32,u8*);extern void tv_store_id_2x(void*);
+void InterviewAfter_FanClubLetter(void){u8 *p=gSaveBlock1Ptr+0x27cc+(s8)sTaskWork10*36;p[0]=1;p[1]=1;StringCopy(p+0x10,gSaveBlock2Ptr);*(u16*)(p+2)=GetMonData(gPlayerParty+GetLeadMonIndex()*100,11,0);tv_store_id_2x(p);p[0x18]=gGameLanguage;}
+
+#else
 #if defined(B6522_TV_ISPARTYMONNICKNAMED)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -493,3 +505,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6522 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

@@ -1,3 +1,37 @@
+#if defined(B6550_SECRET_BASE_ENTERNEWLYCREATEDSECRETBASE_WAITFADEIN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPlayerAvatar[],gObjectEvents[];extern void EventObjectTurn(void*,u8),EnableBothScriptContexts(void),DestroyTask(u8);extern u8 IsWeatherNotFadingIn(void);
+void EnterNewlyCreatedSecretBase_WaitFadeIn(u8 task){u8 obj=gPlayerAvatar[5];EventObjectTurn(gObjectEvents+obj*36,2);if(IsWeatherNotFadingIn()==1){EnableBothScriptContexts();DestroyTask(task);}}
+
+#elif defined(B6550_SECRET_BASE_FINALIZEREGISTRYMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sTaskWork1[],sSaveAndFrontendWork24[];extern void SetStandardWindowBorderStyle(u8,u8),AddRegistryMenuScrollArrows(u8),ScheduleBgCopyTilemapToVram(u8);extern u8 ListMenuInit(void*,u16,u16);
+void FinalizeRegistryMenu(u8 task){u8 *t=sTaskWork1+task*40;SetStandardWindowBorderStyle(t[12],0);*(u16*)(t+10)=ListMenuInit(sSaveAndFrontendWork24,*(u16*)(t+4),*(u16*)(t+2));AddRegistryMenuScrollArrows(task);ScheduleBgCopyTilemapToVram(0);}
+
+#elif defined(B6550_SECRET_BASE_GOTOSECRETBASEPCMAINMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 VarGet(u16);extern u8 SecretBase_EventScript_OpenPCMainMenu[],SecretBase_EventScript_OpenRecordMixingPCMenu[];extern void ScriptContext1_SetupScript(const u8*),DestroyTask(u8);
+void GoToSecretBasePCMainMenu(u8 task){if(VarGet(0x4054)==0)ScriptContext1_SetupScript(SecretBase_EventScript_OpenPCMainMenu);else ScriptContext1_SetupScript(SecretBase_EventScript_OpenRecordMixingPCMenu);DestroyTask(task);}
+
+#else
 #if defined(B6531_SECRET_BASE_GETCURSECRETBASEREGISTRATIONVALIDITY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -418,3 +452,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6525 proven ROM-exact pure-C slices */
 
 #endif /* Batch6531 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

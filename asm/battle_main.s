@@ -5531,50 +5531,7 @@ _0803941C: .4byte gBattleCommunication
 
 	.section .text.b6417_after_spritecb_movewildmontoright, "ax", %progbits
 
-	thumb_func_start SpriteCb_WildMonShowHealthbox
-SpriteCb_WildMonShowHealthbox:
-	push {r4, lr}
-	sub sp, #4
-	adds r4, r0, #0
-	adds r0, #0x3f
-	ldrb r1, [r0]
-	movs r0, #0x10
-	ands r0, r1
-	cmp r0, #0
-	beq _080394C4
-	ldrh r0, [r4, #0x2e]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl StartHealthboxSlideIn
-	ldr r1, _080394CC
-	movs r2, #0x2e
-	ldrsh r0, [r4, r2]
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bl SetHealthboxSpriteVisible
-	ldr r0, _080394D0
-	str r0, [r4, #0x1c]
-	adds r0, r4, #0
-	movs r1, #0
-	bl StartSpriteAnimIfDifferent
-	movs r0, #0x80
-	lsls r0, r0, #0xa
-	ldr r1, _080394D4
-	str r1, [sp]
-	movs r1, #0
-	movs r2, #0xa
-	movs r3, #0
-	bl BeginNormalPaletteFade
-_080394C4:
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080394CC: .4byte sRuntimeWork7
-_080394D0: .4byte SpriteCb_WildMonAnimate
-_080394D4: .4byte 0x2108
-	thumb_func_end SpriteCb_WildMonShowHealthbox
+	.section .text.b6550_after_spritecb_wildmonshowhealthbox, "ax", %progbits
 
 	.section .text.b6417_after_spritecb_wildmonanimate, "ax", %progbits
 

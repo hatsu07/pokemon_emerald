@@ -123,6 +123,9 @@ add_agbcc_module(B6522_TV_ISPARTYMONNICKNAMED tv_b6522_ispartymonnicknamed NO_AP
 add_agbcc_module(B6522_TV_TV_PUTNAMERATERSHOWONTHEAIRIFNICKNAMECHANGED tv_b6522_tv_putnameratershowontheairifnicknamechanged NO_APPEND
     SOURCE tv DEFINES B6522_TV_TV_PUTNAMERATERSHOWONTHEAIRIFNICKNAMECHANGED
     SYMBOL_SIZES "TV_PutNameRaterShowOnTheAirIfNicknameChanged=68")
+add_agbcc_module(B6550_TV_INTERVIEWAFTER_FANCLUBLETTER tv_b6550_interviewafter_fanclubletter NO_APPEND
+    SOURCE tv DEFINES B6550_TV_INTERVIEWAFTER_FANCLUBLETTER
+    SYMBOL_SIZES "InterviewAfter_FanClubLetter=112")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -136,6 +139,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6406_after_tv_store_id_3x)\n"
     "    \"${C_BUILD_DIR}/tv_b6462_tv_store_id_2x.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6462_after_tv_store_id_2x)\n"
+    "    \"${C_BUILD_DIR}/tv_b6550_interviewafter_fanclubletter.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6550_after_interviewafter_fanclubletter)\n"
     "    \"${C_BUILD_DIR}/tv_noop_interview_b6085.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6085_tv_after_interview)\n"
     "    \"${C_BUILD_DIR}/tv_b6465_updatemassoutbreaktimeleft.o\"(.text)\n"
@@ -261,6 +266,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6520_hidebattletowerreporter.o"
         "${C_BUILD_DIR}/tv_b6522_ispartymonnicknamed.o"
         "${C_BUILD_DIR}/tv_b6522_tv_putnameratershowontheairifnicknamechanged.o"
+        "${C_BUILD_DIR}/tv_b6550_interviewafter_fanclubletter.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -305,4 +311,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6520_hidebattletowerreporter.o"
         "${C_BUILD_DIR}/tv_b6522_ispartymonnicknamed.o"
         "${C_BUILD_DIR}/tv_b6522_tv_putnameratershowontheairifnicknamechanged.o"
+        "${C_BUILD_DIR}/tv_b6550_interviewafter_fanclubletter.o"
     VERBATIM)

@@ -124,6 +124,24 @@ add_agbcc_module(B6531_ITEM_MENU_BAGMENU_ADDWINDOW item_menu_b6531_bagmenu_addwi
 add_agbcc_module(B6538_ITEM_MENU_GETSWITCHBAGPOCKETDIRECTION item_menu_b6538_getswitchbagpocketdirection NO_APPEND
     SOURCE item_menu DEFINES B6538_ITEM_MENU_GETSWITCHBAGPOCKETDIRECTION
     SYMBOL_SIZES "GetSwitchBagPocketDirection=96")
+add_agbcc_module(B6550_ITEM_MENU_FREEBAGITEMLISTBUFFERS item_menu_b6550_freebagitemlistbuffers NO_APPEND
+    SOURCE item_menu DEFINES B6550_ITEM_MENU_FREEBAGITEMLISTBUFFERS
+    SYMBOL_SIZES "FreeBagItemListBuffers=48")
+add_agbcc_module(B6550_ITEM_MENU_BAGMENU_CANCELSELL item_menu_b6550_bagmenu_cancelsell NO_APPEND
+    SOURCE item_menu DEFINES B6550_ITEM_MENU_BAGMENU_CANCELSELL
+    SYMBOL_SIZES "BagMenu_CancelSell=52")
+add_agbcc_module(B6550_ITEM_MENU_DOWALLYTUTORIALBAGMENU item_menu_b6550_dowallytutorialbagmenu NO_APPEND
+    SOURCE item_menu DEFINES B6550_ITEM_MENU_DOWALLYTUTORIALBAGMENU
+    SYMBOL_SIZES "DoWallyTutorialBagMenu=40")
+add_agbcc_module(B6550_ITEM_MENU_BAGMENU_REMOVEWINDOW item_menu_b6550_bagmenu_removewindow NO_APPEND
+    SOURCE item_menu DEFINES B6550_ITEM_MENU_BAGMENU_REMOVEWINDOW
+    SYMBOL_SIZES "BagMenu_RemoveWindow=64")
+add_agbcc_module(B6550_ITEM_MENU_BAG_MENU_REMOVEBAGITEM_MESSAGE_WINDOW item_menu_b6550_bag_menu_removebagitem_message_window NO_APPEND
+    SOURCE item_menu DEFINES B6550_ITEM_MENU_BAG_MENU_REMOVEBAGITEM_MESSAGE_WINDOW
+    SYMBOL_SIZES "bag_menu_RemoveBagItem_message_window=64")
+add_agbcc_module(B6550_ITEM_MENU_BAG_MENU_ADDMONEY_WINDOW item_menu_b6550_bag_menu_addmoney_window NO_APPEND
+    SOURCE item_menu DEFINES B6550_ITEM_MENU_BAG_MENU_ADDMONEY_WINDOW
+    SYMBOL_SIZES "bag_menu_AddMoney_window=60")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -161,6 +179,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6485_after_bag_menu_add_list_scroll_arrow_indicators_maybe)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6472_after_destroypocketswitcharrowpair)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6550_freebagitemlistbuffers.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6550_after_freebagitemlistbuffers)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6435_updatepocketitemlists.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_updatepocketitemlists)\n"
     "    \"${C_BUILD_DIR}/item_menu_setpocketlistpositions.o\"(.text)\n"
@@ -187,10 +207,14 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bag_menu_mail_related)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6426_asksellitems.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_asksellitems)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6550_bagmenu_cancelsell.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6550_after_bagmenu_cancelsell)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6522_waitafteritemsell.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6522_after_waitafteritemsell)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6428_iswallysbag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6428_after_iswallysbag)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6550_dowallytutorialbagmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6550_after_dowallytutorialbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6475_itemmenu_show.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6475_after_itemmenu_show)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_bag_menu_leave_maybe_3.o\"(.text)\n"
@@ -205,10 +229,16 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_cb2_quizladyexitbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6531_bagmenu_addwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6531_after_bagmenu_addwindow)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6550_bagmenu_removewindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6550_after_bagmenu_removewindow)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6480_additemmessagewindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6480_after_additemmessagewindow)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6550_bag_menu_removebagitem_message_window.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6550_after_bag_menu_removebagitem_message_window)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6470_after_bagmenu_yesno)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6550_bag_menu_addmoney_window.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6550_after_bag_menu_addmoney_window)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6442_bag_menu_remove_money_window.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bag_menu_remove_money_window)\n"
     "  }\n"
@@ -259,6 +289,12 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6531_bagmenu_printitemcantbeheld.o"
         "${C_BUILD_DIR}/item_menu_b6531_bagmenu_addwindow.o"
         "${C_BUILD_DIR}/item_menu_b6538_getswitchbagpocketdirection.o"
+        "${C_BUILD_DIR}/item_menu_b6550_freebagitemlistbuffers.o"
+        "${C_BUILD_DIR}/item_menu_b6550_bagmenu_cancelsell.o"
+        "${C_BUILD_DIR}/item_menu_b6550_dowallytutorialbagmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6550_bagmenu_removewindow.o"
+        "${C_BUILD_DIR}/item_menu_b6550_bag_menu_removebagitem_message_window.o"
+        "${C_BUILD_DIR}/item_menu_b6550_bag_menu_addmoney_window.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -302,4 +338,10 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6531_bagmenu_printitemcantbeheld.o"
         "${C_BUILD_DIR}/item_menu_b6531_bagmenu_addwindow.o"
         "${C_BUILD_DIR}/item_menu_b6538_getswitchbagpocketdirection.o"
+        "${C_BUILD_DIR}/item_menu_b6550_freebagitemlistbuffers.o"
+        "${C_BUILD_DIR}/item_menu_b6550_bagmenu_cancelsell.o"
+        "${C_BUILD_DIR}/item_menu_b6550_dowallytutorialbagmenu.o"
+        "${C_BUILD_DIR}/item_menu_b6550_bagmenu_removewindow.o"
+        "${C_BUILD_DIR}/item_menu_b6550_bag_menu_removebagitem_message_window.o"
+        "${C_BUILD_DIR}/item_menu_b6550_bag_menu_addmoney_window.o"
     VERBATIM)

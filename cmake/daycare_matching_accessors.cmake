@@ -95,6 +95,9 @@ add_agbcc_module(B6520_DAYCARE_GETNUMLEVELSGAINEDFORDAYCAREMON daycare_b6520_get
 add_agbcc_module(B6520_DAYCARE_GETDAYCARECOSTFORSELECTEDMON daycare_b6520_getdaycarecostforselectedmon NO_APPEND
     SOURCE daycare DEFINES B6520_DAYCARE_GETDAYCARECOSTFORSELECTEDMON
     SYMBOL_SIZES "GetDaycareCostForSelectedMon=56")
+add_agbcc_module(B6550_DAYCARE_GETSELECTEDMONNICKANDSPECIES daycare_b6550_getselectedmonnickandspecies NO_APPEND
+    SOURCE daycare DEFINES B6550_DAYCARE_GETSELECTEDMONNICKANDSPECIES
+    SYMBOL_SIZES "GetSelectedMonNickAndSpecies=60")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -148,6 +151,8 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6403_after_shouldegghatch)\n"
     "    \"${C_BUILD_DIR}/daycare_iseggpending.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_iseggpending)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6550_getselectedmonnickandspecies.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6550_after_getselectedmonnickandspecies)\n"
     "    \"${C_BUILD_DIR}/daycare_getdaycaremonnicknames.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getdaycaremonnicknames)\n"
     "    \"${C_BUILD_DIR}/daycare_b6477_getdaycarestate.o\"(.text)\n"
@@ -203,6 +208,7 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6480_altereggspecieswithincenseitem.o"
         "${C_BUILD_DIR}/daycare_b6520_getnumlevelsgainedfordaycaremon.o"
         "${C_BUILD_DIR}/daycare_b6520_getdaycarecostforselectedmon.o"
+        "${C_BUILD_DIR}/daycare_b6550_getselectedmonnickandspecies.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -237,4 +243,5 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6480_altereggspecieswithincenseitem.o"
         "${C_BUILD_DIR}/daycare_b6520_getnumlevelsgainedfordaycaremon.o"
         "${C_BUILD_DIR}/daycare_b6520_getdaycarecostforselectedmon.o"
+        "${C_BUILD_DIR}/daycare_b6550_getselectedmonnickandspecies.o"
     VERBATIM)

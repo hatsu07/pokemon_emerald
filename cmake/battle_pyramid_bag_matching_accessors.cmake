@@ -94,6 +94,12 @@ add_agbcc_module(B6531_BATTLE_PYRAMID_BAG_CLOSEMENUACTIONWINDOW battle_pyramid_b
 add_agbcc_module(B6531_BATTLE_PYRAMID_BAG_OPENMENUACTIONWINDOWBYID battle_pyramid_bag_b6531_openmenuactionwindowbyid NO_APPEND
     SOURCE battle_pyramid_bag DEFINES B6531_BATTLE_PYRAMID_BAG_OPENMENUACTIONWINDOWBYID
     SYMBOL_SIZES "OpenMenuActionWindowById=72")
+add_agbcc_module(B6550_BATTLE_PYRAMID_BAG_TASK_CLOSEBATTLEPYRAMIDBAGMESSAGE battle_pyramid_bag_b6550_task_closebattlepyramidbagmessage NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6550_BATTLE_PYRAMID_BAG_TASK_CLOSEBATTLEPYRAMIDBAGMESSAGE
+    SYMBOL_SIZES "Task_CloseBattlePyramidBagMessage=56")
+add_agbcc_module(B6550_BATTLE_PYRAMID_BAG_DISPLAYITEMMESSAGEINBATTLEPYRAMID battle_pyramid_bag_b6550_displayitemmessageinbattlepyramid NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6550_BATTLE_PYRAMID_BAG_DISPLAYITEMMESSAGEINBATTLEPYRAMID
+    SYMBOL_SIZES "DisplayItemMessageInBattlePyramid=68")
 set(B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pyramid_bag_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -139,6 +145,8 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6525_after_showcantholdmessage)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6453_task_waitcloseerrormessage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6453_after_task_waitcloseerrormessage)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6550_task_closebattlepyramidbagmessage.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6550_after_task_closebattlepyramidbagmessage)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6470_printonwindow_font1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6470_after_printonwindow_font1)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6426_drawtossnumberwindow.o\"(.text)\n"
@@ -149,6 +157,8 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6531_after_openmenuactionwindowbyid)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6417_createpyramidbagyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6417_after_createpyramidbagyesno)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6550_displayitemmessageinbattlepyramid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6550_after_displayitemmessageinbattlepyramid)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6520_closebattlepyramidbagtextwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6520_after_closebattlepyramidbagtextwindow)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6458_createpyramidbagsprite.o\"(.text)\n"
@@ -202,6 +212,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6531_task_chooseitemstotossfrompyramidbag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6531_closemenuactionwindow.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6531_openmenuactionwindowbyid.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6550_task_closebattlepyramidbagmessage.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6550_displayitemmessageinbattlepyramid.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pyramid_bag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
         "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
@@ -236,4 +248,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6531_task_chooseitemstotossfrompyramidbag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6531_closemenuactionwindow.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6531_openmenuactionwindowbyid.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6550_task_closebattlepyramidbagmessage.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6550_displayitemmessageinbattlepyramid.o"
     VERBATIM)

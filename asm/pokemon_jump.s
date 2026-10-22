@@ -291,17 +291,7 @@ _0802A8F0: .4byte 0x000082F8
 
 	.section .text.b6520_after_vblankcb_pokemonjump, "ax", %progbits
 
-	thumb_func_start CB2_PokemonJump
-CB2_PokemonJump:
-	push {lr}
-	bl RunTasks
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl UpdatePaletteFade
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_PokemonJump
+	.section .text.b6550_after_cb2_pokemonjump, "ax", %progbits
 
 	.section .text.b6437_after_setpokejumptask, "ax", %progbits
 

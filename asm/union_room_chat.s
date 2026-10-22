@@ -171,17 +171,7 @@ _0801DD3C: .4byte sWork
 _0801DD40: .4byte Task_ReceiveChatMessage
 	thumb_func_end CB2_LoadInterface
 
-	thumb_func_start VBlankCB_UnionRoomChatMain
-VBlankCB_UnionRoomChatMain:
-	push {lr}
-	bl TransferPlttBuffer
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	bl ScanlineEffect_InitHBlankDmaTransfer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end VBlankCB_UnionRoomChatMain
+	.section .text.b6550_after_vblankcb_unionroomchatmain, "ax", %progbits
 
 	thumb_func_start CB2_UnionRoomChatMain
 CB2_UnionRoomChatMain:
@@ -4589,26 +4579,7 @@ _08020398: .4byte gUnionRoomChat_Background_Tilemap
 
 	.section .text.b6442_after_loadchatunusedpaletteandclearbg3tile, "ax", %progbits
 
-	thumb_func_start LoadChatMessagesWindow
-LoadChatMessagesWindow:
-	push {lr}
-	ldr r0, _080203E8
-	movs r1, #0xf0
-	movs r2, #0x20
-	bl LoadPalette
-	movs r0, #0
-	bl PutWindowTilemap
-	movs r0, #0
-	movs r1, #0x11
-	bl FillWindowPixelBuffer
-	movs r0, #0
-	movs r1, #3
-	bl CopyWindowToVram
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080203E8: .4byte sUnionRoomChatMessagesWindowPal
-	thumb_func_end LoadChatMessagesWindow
+	.section .text.b6550_after_loadchatmessageswindow, "ax", %progbits
 
 	.section .text.b6520_after_drawkeyboardwindow, "ax", %progbits
 
@@ -4656,29 +4627,7 @@ _08020454: .4byte sDisplayWork
 _08020458: .4byte 0x2128
 	thumb_func_end LoadTextEntryWindow
 
-	thumb_func_start LoadKeyboardSwapWindow
-LoadKeyboardSwapWindow:
-	push {lr}
-	movs r0, #3
-	movs r1, #0x11
-	bl FillWindowPixelBuffer
-	movs r0, #3
-	movs r1, #1
-	movs r2, #0xd0
-	bl LoadUserWindowBorderGfx
-	movs r0, #3
-	movs r1, #0xa
-	movs r2, #0x20
-	bl LoadUserWindowBorderGfx_
-	ldr r0, _08020488
-	movs r1, #0xe0
-	movs r2, #0x20
-	bl LoadPalette
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08020488: .4byte gStandardMenuPalette
-	thumb_func_end LoadKeyboardSwapWindow
+	.section .text.b6550_after_loadkeyboardswapwindow, "ax", %progbits
 
 	thumb_func_start InitScanlineEffect
 InitScanlineEffect:

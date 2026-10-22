@@ -247,6 +247,9 @@ add_agbcc_module(B6525_LINK_RFU_RFU_BERRYBLENDERSENDHELDKEYS link_rfu_b6525_rfu_
 add_agbcc_module(B6526_LINK_RFU_INITRFU link_rfu_b6526_initrfu NO_APPEND
     SOURCE link_rfu DEFINES B6526_LINK_RFU_INITRFU
     SYMBOL_SIZES "InitRFU=48")
+add_agbcc_module(B6550_LINK_RFU_CB2_RFUIDLE link_rfu_b6550_cb2_rfuidle NO_APPEND
+    SOURCE link_rfu DEFINES B6550_LINK_RFU_CB2_RFUIDLE
+    SYMBOL_SIZES "CB2_RfuIdle=24")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -402,6 +405,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6475_after_createtask_rfuidle)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6470_destroytask_rfuidle.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_destroytask_rfuidle)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6550_cb2_rfuidle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6550_after_cb2_rfuidle)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6520_initializerfulinkmanager_joingroup.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6520_after_initializerfulinkmanager_joingroup)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6363_readu16.o\"(.text)\n"
@@ -508,6 +513,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6520_initializerfulinkmanager_joingroup.o"
         "${C_BUILD_DIR}/link_rfu_b6525_rfu_berryblendersendheldkeys.o"
         "${C_BUILD_DIR}/link_rfu_b6526_initrfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6550_cb2_rfuidle.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -593,4 +599,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6520_initializerfulinkmanager_joingroup.o"
         "${C_BUILD_DIR}/link_rfu_b6525_rfu_berryblendersendheldkeys.o"
         "${C_BUILD_DIR}/link_rfu_b6526_initrfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6550_cb2_rfuidle.o"
     VERBATIM)

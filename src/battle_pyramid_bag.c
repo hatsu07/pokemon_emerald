@@ -1,3 +1,26 @@
+#if defined(B6550_BATTLE_PYRAMID_BAG_TASK_CLOSEBATTLEPYRAMIDBAGMESSAGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sTaskWork1[];extern void CloseBattlePyramidBagTextWindow(void),PrintItemDescription(s16),PrintSelectorArrow(u8,u8),SetTaskToMainPyramidBagInputHandler(u8);
+void Task_CloseBattlePyramidBagMessage(u8 task){u8 *t=sTaskWork1+task*40;CloseBattlePyramidBagTextWindow();PrintItemDescription(*(s16*)(t+2));PrintSelectorArrow(t[0],0);SetTaskToMainPyramidBagInputHandler(task);}
+
+#elif defined(B6550_BATTLE_PYRAMID_BAG_DISPLAYITEMMESSAGEINBATTLEPYRAMID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void FillWindowPixelBuffer(u8,u8),DisplayMessageAndContinueTask(u8,u8,u8,u8,u32,u32,const u8*,void(*)(u8)),ScheduleBgCopyTilemapToVram(u8);extern u8 GetPlayerTextSpeedDelay(void);
+void DisplayItemMessageInBattlePyramid(u8 task,const u8 *msg,void(*cb)(u8)){FillWindowPixelBuffer(2,0x11);DisplayMessageAndContinueTask(task,2,10,13,1,GetPlayerTextSpeedDelay(),msg,cb);ScheduleBgCopyTilemapToVram(1);}
+
+#else
 #if defined(B6531_BATTLE_PYRAMID_BAG_TASK_CHOOSEITEMSTOTOSSFROMPYRAMIDBAG)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -417,3 +440,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6525 proven ROM-exact pure-C slices */
 
 #endif /* Batch6531 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

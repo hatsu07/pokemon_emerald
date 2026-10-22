@@ -2549,32 +2549,7 @@ _081C5EB6:
 
 	.section .text.b6453_after_task_waitcloseerrormessage, "ax", %progbits
 
-	thumb_func_start Task_CloseBattlePyramidBagMessage
-Task_CloseBattlePyramidBagMessage:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r4, r5, #2
-	adds r4, r4, r5
-	lsls r4, r4, #3
-	ldr r0, _081C5F58
-	adds r4, r4, r0
-	bl CloseBattlePyramidBagTextWindow
-	movs r1, #2
-	ldrsh r0, [r4, r1]
-	bl PrintItemDescription
-	ldrb r0, [r4]
-	movs r1, #0
-	bl PrintSelectorArrow
-	adds r0, r5, #0
-	bl SetTaskToMainPyramidBagInputHandler
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C5F58: .4byte sTaskWork1
-	thumb_func_end Task_CloseBattlePyramidBagMessage
+	.section .text.b6550_after_task_closebattlepyramidbagmessage, "ax", %progbits
 
 	thumb_func_start TryCloseBagToGiveItem
 TryCloseBagToGiveItem:
@@ -3210,39 +3185,7 @@ _081C6568: .4byte 0x0000080F
 
 	.section .text.b6417_after_createpyramidbagyesno, "ax", %progbits
 
-	thumb_func_start DisplayItemMessageInBattlePyramid
-DisplayItemMessageInBattlePyramid:
-	push {r4, r5, r6, lr}
-	sub sp, #0x10
-	adds r4, r0, #0
-	adds r5, r1, #0
-	adds r6, r2, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #2
-	movs r1, #0x11
-	bl FillWindowPixelBuffer
-	bl GetPlayerTextSpeedDelay
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #1
-	str r1, [sp]
-	str r0, [sp, #4]
-	str r5, [sp, #8]
-	str r6, [sp, #0xc]
-	adds r0, r4, #0
-	movs r1, #2
-	movs r2, #0xa
-	movs r3, #0xd
-	bl DisplayMessageAndContinueTask
-	movs r0, #1
-	bl ScheduleBgCopyTilemapToVram
-	add sp, #0x10
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DisplayItemMessageInBattlePyramid
+	.section .text.b6550_after_displayitemmessageinbattlepyramid, "ax", %progbits
 
 	.section .text.b6520_after_closebattlepyramidbagtextwindow, "ax", %progbits
 

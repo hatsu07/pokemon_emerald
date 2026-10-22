@@ -1,3 +1,15 @@
+#if defined(B6550_DAYCARE_GETSELECTEDMONNICKANDSPECIES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetCursorSelectionMonId(void);extern u8 gPlayerParty[],gStringVar1[];extern void GetMonNick(void*,u8*);extern u32 GetBoxMonData(void*,s32);
+u16 GetSelectedMonNickAndSpecies(void){u8 idx=GetCursorSelectionMonId();GetMonNick(gPlayerParty+idx*100,gStringVar1);idx=GetCursorSelectionMonId();return GetBoxMonData(gPlayerParty+idx*100,11);}
+
+#else
 #if defined(B6520_DAYCARE_GETNUMLEVELSGAINEDFORDAYCAREMON)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -384,3 +396,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6480 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

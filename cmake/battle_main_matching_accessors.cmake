@@ -105,6 +105,9 @@ add_agbcc_module(B6525_BATTLE_MAIN_BATTLEINTROSWITCHINPLAYERMONS battle_main_b65
 add_agbcc_module(B6531_BATTLE_MAIN_HANDLEACTION_ACTIONFINISHED battle_main_b6531_handleaction_actionfinished NO_APPEND
     SOURCE battle_main DEFINES B6531_BATTLE_MAIN_HANDLEACTION_ACTIONFINISHED
     SYMBOL_SIZES "HandleAction_ActionFinished=204")
+add_agbcc_module(B6550_BATTLE_MAIN_SPRITECB_WILDMONSHOWHEALTHBOX battle_main_b6550_spritecb_wildmonshowhealthbox NO_APPEND
+    SOURCE battle_main DEFINES B6550_BATTLE_MAIN_SPRITECB_WILDMONSHOWHEALTHBOX
+    SYMBOL_SIZES "SpriteCb_WildMonShowHealthbox=92")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -122,6 +125,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6451_after_spritecb_wildmon)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6417_spritecb_movewildmontoright.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6417_after_spritecb_movewildmontoright)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6550_spritecb_wildmonshowhealthbox.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6550_after_spritecb_wildmonshowhealthbox)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6417_spritecb_wildmonanimate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6417_after_spritecb_wildmonanimate)\n"
     "    \"${C_BUILD_DIR}/battle_main_noop_2_b6074.o\"(.text)\n"
@@ -228,6 +233,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6520_battleintropreparebackgroundslide.o"
         "${C_BUILD_DIR}/battle_main_b6525_battleintroswitchinplayermons.o"
         "${C_BUILD_DIR}/battle_main_b6531_handleaction_actionfinished.o"
+        "${C_BUILD_DIR}/battle_main_b6550_spritecb_wildmonshowhealthbox.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -267,4 +273,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6520_battleintropreparebackgroundslide.o"
         "${C_BUILD_DIR}/battle_main_b6525_battleintroswitchinplayermons.o"
         "${C_BUILD_DIR}/battle_main_b6531_handleaction_actionfinished.o"
+        "${C_BUILD_DIR}/battle_main_b6550_spritecb_wildmonshowhealthbox.o"
     VERBATIM)

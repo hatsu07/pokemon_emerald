@@ -1,3 +1,26 @@
+#if defined(B6550_TRADE_CB_SETSELECTEDMONS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetMultiplayerId(void);extern void rbox_fill_rectangle(u8),SetSelectedMon(u8);extern u8 *sTradeMenu;
+void CB_SetSelectedMons(void){if(GetMultiplayerId()==0){rbox_fill_rectangle(0);SetSelectedMon(sTradeMenu[0x35]);SetSelectedMon(sTradeMenu[0x7e]);}sTradeMenu[0x6f]=7;}
+
+#elif defined(B6550_TRADE_VBLANKCB_TRADEANIM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void SetTradeGpuRegs(void),LoadOam(void),ProcessSpriteCopyRequests(void),TransferPlttBuffer(void);
+void VBlankCB_TradeAnim(void){SetTradeGpuRegs();LoadOam();ProcessSpriteCopyRequests();TransferPlttBuffer();}
+
+#else
 #if defined(B6540_TRADE_BUFFERINGAMETRADEMONNAME)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -494,3 +517,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6531 proven ROM-exact pure-C slices */
 
 #endif /* Batch6540 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

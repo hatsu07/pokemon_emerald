@@ -1,3 +1,15 @@
+#if defined(B6550_FRONTIER_UTIL_GIVEFACILITYSYMBOL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 VarGet(u16);extern u8 GetPlayerSymbolCountForFacility(u8);extern void FlagSet(u16);
+void GiveFacilitySymbol(void){u16 fac=VarGet(0x40cf);if(GetPlayerSymbolCountForFacility((u8)fac)==0)FlagSet((u16)(0x8c4+fac*2));else FlagSet((u16)(0x8c5+fac*2));}
+
+#else
 #if defined(B6520_FRONTIER_UTIL_SCROLLRANKINGHALLRECORDSWINDOW)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -290,3 +302,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* Batch6480 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

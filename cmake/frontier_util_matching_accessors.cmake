@@ -65,6 +65,9 @@ add_agbcc_module(B6480_FRONTIER_UTIL_GETFRONTIERBRAINTRAINERCLASS frontier_util_
 add_agbcc_module(B6520_FRONTIER_UTIL_SCROLLRANKINGHALLRECORDSWINDOW frontier_util_b6520_scrollrankinghallrecordswindow NO_APPEND
     SOURCE frontier_util DEFINES B6520_FRONTIER_UTIL_SCROLLRANKINGHALLRECORDSWINDOW
     SYMBOL_SIZES "ScrollRankingHallRecordsWindow=44")
+add_agbcc_module(B6550_FRONTIER_UTIL_GIVEFACILITYSYMBOL frontier_util_b6550_givefacilitysymbol NO_APPEND
+    SOURCE frontier_util DEFINES B6550_FRONTIER_UTIL_GIVEFACILITYSYMBOL
+    SYMBOL_SIZES "GiveFacilitySymbol=72")
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -102,6 +105,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6460_after_getplayersymbolcountforfacility)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6444_getfacilitysymbolcount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6444_after_getfacilitysymbolcount)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6550_givefacilitysymbol.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6550_after_givefacilitysymbol)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6417_checkbattletypeflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6417_after_checkbattletypeflag)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6465_printaligned.o\"(.text)\n"
@@ -146,6 +151,7 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6465_setfrontierbraineventobjgfx.o"
         "${C_BUILD_DIR}/frontier_util_b6480_getfrontierbraintrainerclass.o"
         "${C_BUILD_DIR}/frontier_util_b6520_scrollrankinghallrecordswindow.o"
+        "${C_BUILD_DIR}/frontier_util_b6550_givefacilitysymbol.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -171,4 +177,5 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6465_setfrontierbraineventobjgfx.o"
         "${C_BUILD_DIR}/frontier_util_b6480_getfrontierbraintrainerclass.o"
         "${C_BUILD_DIR}/frontier_util_b6520_scrollrankinghallrecordswindow.o"
+        "${C_BUILD_DIR}/frontier_util_b6550_givefacilitysymbol.o"
     VERBATIM)

@@ -1,3 +1,70 @@
+#if defined(B6550_ITEM_MENU_FREEBAGITEMLISTBUFFERS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void *sBagListBuffer2,*sBagListBuffer1,*gBagMenu;extern void Free(void*),FreeAllWindowBuffers(void);
+void FreeBagItemListBuffers(void){Free(sBagListBuffer2);Free(sBagListBuffer1);FreeAllWindowBuffers();Free(gBagMenu);}
+
+#elif defined(B6550_ITEM_MENU_BAGMENU_CANCELSELL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sTaskWork1[];extern void bag_menu_remove_money_window(void),bag_menu_RemoveBagItem_message_window(u8),BagMenu_PrintCursor_(u8,u8),set_callback3_to_bag(u8);
+void BagMenu_CancelSell(u8 task){u8 *t=sTaskWork1+task*40;bag_menu_remove_money_window();bag_menu_RemoveBagItem_message_window(4);BagMenu_PrintCursor_(t[0],0);set_callback3_to_bag(task);}
+
+#elif defined(B6550_ITEM_MENU_DOWALLYTUTORIALBAGMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void PrepareBagForWallyTutorial(void),GoToBagMenu(u8,u8,void(*)(void)),CB2_SetUpReshowBattleScreenAfterMenu(void);extern u8 AddBagItem(u16,u16);
+void DoWallyTutorialBagMenu(void){PrepareBagForWallyTutorial();AddBagItem(13,1);AddBagItem(4,1);GoToBagMenu(10,0,CB2_SetUpReshowBattleScreenAfterMenu);}
+
+#elif defined(B6550_ITEM_MENU_BAGMENU_REMOVEWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gBagMenu;extern void ClearStdWindowAndFrameToTransparent(u8,u8),ClearWindowTilemap(u8),RemoveWindow(u8),ScheduleBgCopyTilemapToVram(u8);
+void BagMenu_RemoveWindow(u8 id){u8 *slot=gBagMenu+0x810+id;if(*slot!=0xff){ClearStdWindowAndFrameToTransparent(*slot,0);ClearWindowTilemap(*slot);RemoveWindow(*slot);ScheduleBgCopyTilemapToVram(1);*slot=0xff;}}
+
+#elif defined(B6550_ITEM_MENU_BAG_MENU_REMOVEBAGITEM_MESSAGE_WINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gBagMenu;extern void ClearDialogWindowAndFrameToTransparent(u8,u8),ClearWindowTilemap(u8),RemoveWindow(u8),ScheduleBgCopyTilemapToVram(u8);
+void bag_menu_RemoveBagItem_message_window(u8 id){u8 *slot=gBagMenu+0x810+id;if(*slot!=0xff){ClearDialogWindowAndFrameToTransparent(*slot,0);ClearWindowTilemap(*slot);RemoveWindow(*slot);ScheduleBgCopyTilemapToVram(1);*slot=0xff;}}
+
+#elif defined(B6550_ITEM_MENU_BAG_MENU_ADDMONEY_WINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr;extern u8 BagMenu_AddWindow(u8);extern u32 GetMoney(u32*);extern void PrintMoneyAmount(u8,u8,u8,u32),AddMoneyLabelObject(u8,u8);
+void bag_menu_AddMoney_window(void){u8 id=BagMenu_AddWindow(9);u32 cash=GetMoney((u32*)(gSaveBlock1Ptr+0x490));PrintMoneyAmount(id,1,14,cash);AddMoneyLabelObject(19,11);}
+
+#else
 #if defined(B6538_ITEM_MENU_GETSWITCHBAGPOCKETDIRECTION)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -495,3 +562,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6531 proven ROM-exact pure-C slices */
 
 #endif /* Batch6538 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

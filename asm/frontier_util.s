@@ -4171,41 +4171,7 @@ _081A3AC4: .4byte 0x0000FFFF
 
 	.section .text.b6444_after_getfacilitysymbolcount, "ax", %progbits
 
-	thumb_func_start GiveFacilitySymbol
-GiveFacilitySymbol:
-	push {r4, lr}
-	ldr r0, _081A3B18
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	lsls r0, r4, #0x18
-	lsrs r0, r0, #0x18
-	bl GetPlayerSymbolCountForFacility
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _081A3B20
-	lsls r0, r4, #0x11
-	ldr r1, _081A3B1C
-	adds r0, r0, r1
-	lsrs r0, r0, #0x10
-	bl FlagSet
-	b _081A3B2C
-	.align 2, 0
-_081A3B18: .4byte 0x000040CF
-_081A3B1C: .4byte (0x08C4 << 16) @ FLAG_SYS_TOWER_SILVER base; high-half form used by original Thumb code
-_081A3B20:
-	lsls r0, r4, #0x11
-	ldr r1, _081A3B34
-	adds r0, r0, r1
-	lsrs r0, r0, #0x10
-	bl FlagSet
-_081A3B2C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A3B34: .4byte (0x08C5 << 16) @ FLAG_SYS_TOWER_GOLD base; high-half form used by original Thumb code
-	thumb_func_end GiveFacilitySymbol
+	.section .text.b6550_after_givefacilitysymbol, "ax", %progbits
 
 	.section .text.b6417_after_checkbattletypeflag, "ax", %progbits
 

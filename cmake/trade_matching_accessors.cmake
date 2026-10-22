@@ -128,6 +128,12 @@ add_agbcc_module(B6531_TRADE_SETREADYTOTRADE trade_b6531_setreadytotrade NO_APPE
 add_agbcc_module(B6540_TRADE_BUFFERINGAMETRADEMONNAME trade_b6540_bufferingametrademonname NO_APPEND
     SOURCE trade DEFINES B6540_TRADE_BUFFERINGAMETRADEMONNAME
     SYMBOL_SIZES "BufferInGameTradeMonName=100")
+add_agbcc_module(B6550_TRADE_CB_SETSELECTEDMONS trade_b6550_cb_setselectedmons NO_APPEND
+    SOURCE trade DEFINES B6550_TRADE_CB_SETSELECTEDMONS
+    SYMBOL_SIZES "CB_SetSelectedMons=60")
+add_agbcc_module(B6550_TRADE_VBLANKCB_TRADEANIM trade_b6550_vblankcb_tradeanim NO_APPEND
+    SOURCE trade DEFINES B6550_TRADE_VBLANKCB_TRADEANIM
+    SYMBOL_SIZES "VBlankCB_TradeAnim=24")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -159,6 +165,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6403_after_setlinkdata)\n"
     "    \"${C_BUILD_DIR}/trade_b6531_setreadytotrade.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6531_after_setreadytotrade)\n"
+    "    \"${C_BUILD_DIR}/trade_b6550_cb_setselectedmons.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6550_after_cb_setselectedmons)\n"
     "    \"${C_BUILD_DIR}/trade_b6458_cb_printisthistradeokay.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6458_after_cb_printisthistradeokay)\n"
     "    \"${C_BUILD_DIR}/trade_b6480_cb_initexitcanceledtrade.o\"(.text)\n"
@@ -187,6 +195,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6414_after_spritecb_cableendreceiving)\n"
     "    \"${C_BUILD_DIR}/trade_b6417_spritecb_gbascreen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6417_after_spritecb_gbascreen)\n"
+    "    \"${C_BUILD_DIR}/trade_b6550_vblankcb_tradeanim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6550_after_vblankcb_tradeanim)\n"
     "    \"${C_BUILD_DIR}/trade_b6430_clearlinktimeouttimer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6430_after_clearlinktimeouttimer)\n"
     "    \"${C_BUILD_DIR}/trade_b6444_tradegetmultiplayerid.o\"(.text)\n"
@@ -263,6 +273,8 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6525_printpartymonnickname.o"
         "${C_BUILD_DIR}/trade_b6531_setreadytotrade.o"
         "${C_BUILD_DIR}/trade_b6540_bufferingametrademonname.o"
+        "${C_BUILD_DIR}/trade_b6550_cb_setselectedmons.o"
+        "${C_BUILD_DIR}/trade_b6550_vblankcb_tradeanim.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -306,4 +318,6 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6525_printpartymonnickname.o"
         "${C_BUILD_DIR}/trade_b6531_setreadytotrade.o"
         "${C_BUILD_DIR}/trade_b6540_bufferingametrademonname.o"
+        "${C_BUILD_DIR}/trade_b6550_cb_setselectedmons.o"
+        "${C_BUILD_DIR}/trade_b6550_vblankcb_tradeanim.o"
     VERBATIM)

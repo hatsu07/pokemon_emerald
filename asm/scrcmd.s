@@ -176,29 +176,7 @@ ScrCmd_compare_local_to_addr:
 
 	.section .text.b6520_after_scrcmd_compare_addr_to_addr, "ax", %progbits
 
-	thumb_func_start ScrCmd_compare_var_to_value
-ScrCmd_compare_var_to_value:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl GetVarPointer
-	ldrh r5, [r0]
-	adds r0, r4, #0
-	bl ScriptReadHalfword
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	adds r0, r5, #0
-	bl compare_012
-	strb r0, [r4, #2]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_compare_var_to_value
+	.section .text.b6550_after_scrcmd_compare_var_to_value, "ax", %progbits
 
 	thumb_func_start ScrCmd_compare_var_to_var
 ScrCmd_compare_var_to_var:
@@ -1049,39 +1027,7 @@ ScrCmd_setescapewarp:
 	.section .text.scrcmd_after_bulk_08099f18, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099f4c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099f70, "ax", %progbits
-	thumb_func_start ScrCmd_applymovement_at
-ScrCmd_applymovement_at:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	bl ScriptReadWord
-	adds r3, r0, #0
-	ldr r0, [r5, #8]
-	ldrb r2, [r0]
-	adds r0, #1
-	str r0, [r5, #8]
-	ldrb r1, [r0]
-	adds r0, #1
-	str r0, [r5, #8]
-	lsls r0, r4, #0x18
-	lsrs r0, r0, #0x18
-	bl ScriptMovement_StartObjectMovementScript
-	ldr r0, _08099FF4
-	strh r4, [r0]
-	movs r0, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08099FF4: .4byte sMovingNpcId
-	thumb_func_end ScrCmd_applymovement_at
+	.section .text.b6550_after_scrcmd_applymovement_at, "ax", %progbits
 
 	.section .text.b6417_after_waitformovementfinish, "ax", %progbits
 

@@ -155,6 +155,15 @@ add_agbcc_module(B6536_NAMING_SCREEN_TRYSTARTBUTTONFLASH naming_screen_b6536_try
 add_agbcc_module(B6547_NAMING_SCREEN_TASK_UPDATEBUTTONFLASH naming_screen_b6547_task_updatebuttonflash NO_APPEND
     SOURCE naming_screen DEFINES B6547_NAMING_SCREEN_TASK_UPDATEBUTTONFLASH
     SYMBOL_SIZES "Task_UpdateButtonFlash=184")
+add_agbcc_module(B6550_NAMING_SCREEN_KEYBOARDKEYHANDLER_CHARACTER naming_screen_b6550_keyboardkeyhandler_character NO_APPEND
+    SOURCE naming_screen DEFINES B6550_NAMING_SCREEN_KEYBOARDKEYHANDLER_CHARACTER
+    SYMBOL_SIZES "KeyboardKeyHandler_Character=76")
+add_agbcc_module(B6550_NAMING_SCREEN_CHOOSE_NAME_OR_WORDS_SCREEN_APPLY_BG_PALS naming_screen_b6550_choose_name_or_words_screen_apply_bg_pals NO_APPEND
+    SOURCE naming_screen DEFINES B6550_NAMING_SCREEN_CHOOSE_NAME_OR_WORDS_SCREEN_APPLY_BG_PALS
+    SYMBOL_SIZES "choose_name_or_words_screen_apply_bg_pals=48")
+add_agbcc_module(B6550_NAMING_SCREEN_CB2_NAMINGSCREEN naming_screen_b6550_cb2_namingscreen NO_APPEND
+    SOURCE naming_screen DEFINES B6550_NAMING_SCREEN_CB2_NAMINGSCREEN
+    SYMBOL_SIZES "CB2_NamingScreen=24")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -214,6 +223,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_taskdummy2)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6485_namingscreen_createpcicon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6485_after_namingscreen_createpcicon)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6550_keyboardkeyhandler_character.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6550_after_keyboardkeyhandler_character)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6465_keyboardkeyhandler_page.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6465_after_keyboardkeyhandler_page)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6458_keyboardkeyhandler_backspace.o\"(.text)\n"
@@ -240,8 +251,12 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6495_after_canadddakuten)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6451_createhelpertasks.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6451_after_createhelpertasks)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6550_choose_name_or_words_screen_apply_bg_pals.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6550_after_choose_name_or_words_screen_apply_bg_pals)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6460_drawbgtilemap.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6460_after_drawbgtilemap)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6550_cb2_namingscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6550_after_cb2_namingscreen)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6458_namingscreen_turnoffscreen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6458_after_namingscreen_turnoffscreen)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6435_namingscreen_initdisplaymode.o\"(.text)\n"
@@ -311,6 +326,9 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6531_drawgendericon.o"
         "${C_BUILD_DIR}/naming_screen_b6536_trystartbuttonflash.o"
         "${C_BUILD_DIR}/naming_screen_b6547_task_updatebuttonflash.o"
+        "${C_BUILD_DIR}/naming_screen_b6550_keyboardkeyhandler_character.o"
+        "${C_BUILD_DIR}/naming_screen_b6550_choose_name_or_words_screen_apply_bg_pals.o"
+        "${C_BUILD_DIR}/naming_screen_b6550_cb2_namingscreen.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -361,4 +379,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6531_drawgendericon.o"
         "${C_BUILD_DIR}/naming_screen_b6536_trystartbuttonflash.o"
         "${C_BUILD_DIR}/naming_screen_b6547_task_updatebuttonflash.o"
+        "${C_BUILD_DIR}/naming_screen_b6550_keyboardkeyhandler_character.o"
+        "${C_BUILD_DIR}/naming_screen_b6550_choose_name_or_words_screen_apply_bg_pals.o"
+        "${C_BUILD_DIR}/naming_screen_b6550_cb2_namingscreen.o"
     VERBATIM)

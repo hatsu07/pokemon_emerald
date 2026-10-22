@@ -1,3 +1,37 @@
+#if defined(B6550_NAMING_SCREEN_KEYBOARDKEYHANDLER_CHARACTER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void TryStartButtonFlash(u8,u8,u8),SquishCursor(void),SetInputState(u8);extern u8 NamingScreen_AddTextCharacter(void);extern u8 *sNamingScreen;
+u8 KeyboardKeyHandler_Character(u8 key){TryStartButtonFlash(3,0,0);if(key==5){u8 ok=NamingScreen_AddTextCharacter();SquishCursor();if(ok){SetInputState(2);sNamingScreen[0x1e10]=3;}}return 0;}
+
+#elif defined(B6550_NAMING_SCREEN_CHOOSE_NAME_OR_WORDS_SCREEN_APPLY_BG_PALS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gNamingScreenMenu_Pal[],sKeyboard_Pal[];extern const void *stdpal_get(u8);extern void LoadPalette(const void*,u16,u16);
+void choose_name_or_words_screen_apply_bg_pals(void){LoadPalette(gNamingScreenMenu_Pal,0,0xc0);LoadPalette(sKeyboard_Pal,0xa0,0x20);LoadPalette(stdpal_get(2),0xb0,0x20);}
+
+#elif defined(B6550_NAMING_SCREEN_CB2_NAMINGSCREEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void RunTasks(void),AnimateSprites(void),BuildOamBuffer(void),UpdatePaletteFade(void);
+void CB2_NamingScreen(void){RunTasks();AnimateSprites();BuildOamBuffer();UpdatePaletteFade();}
+
+#else
 #if defined(B6547_NAMING_SCREEN_TASK_UPDATEBUTTONFLASH)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -571,3 +605,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6536 proven ROM-exact pure-C slices */
 
 #endif /* Batch6547 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

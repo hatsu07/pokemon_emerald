@@ -93,6 +93,15 @@ add_agbcc_module(B6525_SECRET_BASE_CHECKINTERACTEDWITHFRIENDSCUSHIONDECOR secret
 add_agbcc_module(B6531_SECRET_BASE_GETCURSECRETBASEREGISTRATIONVALIDITY secret_base_b6531_getcursecretbaseregistrationvalidity NO_APPEND
     SOURCE secret_base DEFINES B6531_SECRET_BASE_GETCURSECRETBASEREGISTRATIONVALIDITY
     SYMBOL_SIZES "GetCurSecretBaseRegistrationValidity=80")
+add_agbcc_module(B6550_SECRET_BASE_ENTERNEWLYCREATEDSECRETBASE_WAITFADEIN secret_base_b6550_enternewlycreatedsecretbase_waitfadein NO_APPEND
+    SOURCE secret_base DEFINES B6550_SECRET_BASE_ENTERNEWLYCREATEDSECRETBASE_WAITFADEIN
+    SYMBOL_SIZES "EnterNewlyCreatedSecretBase_WaitFadeIn=64")
+add_agbcc_module(B6550_SECRET_BASE_FINALIZEREGISTRYMENU secret_base_b6550_finalizeregistrymenu NO_APPEND
+    SOURCE secret_base DEFINES B6550_SECRET_BASE_FINALIZEREGISTRYMENU
+    SYMBOL_SIZES "FinalizeRegistryMenu=68")
+add_agbcc_module(B6550_SECRET_BASE_GOTOSECRETBASEPCMAINMENU secret_base_b6550_gotosecretbasepcmainmenu NO_APPEND
+    SOURCE secret_base DEFINES B6550_SECRET_BASE_GOTOSECRETBASEPCMAINMENU
+    SYMBOL_SIZES "GoToSecretBasePCMainMenu=60")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -112,6 +121,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6520_after_entersecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6465_secretbasemappopupenabled.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6465_after_secretbasemappopupenabled)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6550_enternewlycreatedsecretbase_waitfadein.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6550_after_enternewlycreatedsecretbase_waitfadein)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6426_enternewlycreatedsecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6426_after_enternewlycreatedsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o\"(.text)\n"
@@ -140,12 +151,16 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6442_after_showsecretbaseregistrymenu)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6458_registrymenu_oncursormove_jp.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6458_after_registrymenu_oncursormove_jp)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6550_finalizeregistrymenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6550_after_finalizeregistrymenu)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6482_addregistrymenuscrollarrows.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6482_after_addregistrymenuscrollarrows)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6435_showregistrymenudeleteyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6435_after_showregistrymenudeleteyesno)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6426_deleteregistry_yes_showdeletedmessage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6426_after_deleteregistry_yes_showdeletedmessage)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6550_gotosecretbasepcmainmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6550_after_gotosecretbasepcmainmenu)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6421_prepsecretbasebattleflags.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6421_after_prepsecretbasebattleflags)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6460_secretbaseshavesametrainerid.o\"(.text)\n"
@@ -201,6 +216,9 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendsdolldecor.o"
         "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendscushiondecor.o"
         "${C_BUILD_DIR}/secret_base_b6531_getcursecretbaseregistrationvalidity.o"
+        "${C_BUILD_DIR}/secret_base_b6550_enternewlycreatedsecretbase_waitfadein.o"
+        "${C_BUILD_DIR}/secret_base_b6550_finalizeregistrymenu.o"
+        "${C_BUILD_DIR}/secret_base_b6550_gotosecretbasepcmainmenu.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -235,4 +253,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendsdolldecor.o"
         "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendscushiondecor.o"
         "${C_BUILD_DIR}/secret_base_b6531_getcursecretbaseregistrationvalidity.o"
+        "${C_BUILD_DIR}/secret_base_b6550_enternewlycreatedsecretbase_waitfadein.o"
+        "${C_BUILD_DIR}/secret_base_b6550_finalizeregistrymenu.o"
+        "${C_BUILD_DIR}/secret_base_b6550_gotosecretbasepcmainmenu.o"
     VERBATIM)

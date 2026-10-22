@@ -102,6 +102,18 @@ add_agbcc_module(B6522_DODRIO_BERRY_PICKING_WAITENDGAME_MEMBER dodrio_berry_pick
 add_agbcc_module(B6525_DODRIO_BERRY_PICKING_GETHIGHESTSCORE dodrio_berry_picking_b6525_gethighestscore NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6525_DODRIO_BERRY_PICKING_GETHIGHESTSCORE
     SYMBOL_SIZES "GetHighestScore=68")
+add_agbcc_module(B6550_DODRIO_BERRY_PICKING_CB2_DODRIOGAME dodrio_berry_picking_b6550_cb2_dodriogame NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6550_DODRIO_BERRY_PICKING_CB2_DODRIOGAME
+    SYMBOL_SIZES "CB2_DodrioGame=24")
+add_agbcc_module(B6550_DODRIO_BERRY_PICKING_UPDATEGAME_LEADER dodrio_berry_picking_b6550_updategame_leader NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6550_DODRIO_BERRY_PICKING_UPDATEGAME_LEADER
+    SYMBOL_SIZES "UpdateGame_Leader=52")
+add_agbcc_module(B6550_DODRIO_BERRY_PICKING_UPDATEGAME_MEMBER dodrio_berry_picking_b6550_updategame_member NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6550_DODRIO_BERRY_PICKING_UPDATEGAME_MEMBER
+    SYMBOL_SIZES "UpdateGame_Member=52")
+add_agbcc_module(B6550_DODRIO_BERRY_PICKING_LOADWINDOWFRAMEGFX dodrio_berry_picking_b6550_loadwindowframegfx NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6550_DODRIO_BERRY_PICKING_LOADWINDOWFRAMEGFX
+    SYMBOL_SIZES "LoadWindowFrameGfx=52")
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -115,6 +127,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6465_after_waitgamestart)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6522_waitendgame_member.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6522_after_waitendgame_member)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6550_cb2_dodriogame.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6550_after_cb2_dodriogame)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6520_vblankcb_dodriogame.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6520_after_vblankcb_dodriogame)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6442_initmoninfo.o\"(.text)\n"
@@ -127,6 +141,10 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6430_after_setgamefunc)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6414_setalldodriodisabled.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6414_after_setalldodriodisabled)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6550_updategame_leader.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6550_after_updategame_leader)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6550_updategame_member.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6550_after_updategame_member)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6495_getactiveberrycolumns.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6495_after_getactiveberrycolumns)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6437_resetreadytostart.o\"(.text)\n"
@@ -163,6 +181,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6417_after_setberryanim)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6520_resetberryandstatusbarsprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6520_after_resetberryandstatusbarsprites)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6550_loadwindowframegfx.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6550_after_loadwindowframegfx)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6451_loaduserwindowframegfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6451_after_loaduserwindowframegfx)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_freeallwindowbuffers_.o\"(.text)\n"
@@ -222,6 +242,10 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6520_resetberryandstatusbarsprites.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6522_waitendgame_member.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6525_gethighestscore.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6550_cb2_dodriogame.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6550_updategame_leader.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6550_updategame_member.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6550_loadwindowframegfx.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -260,4 +284,8 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6520_resetberryandstatusbarsprites.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6522_waitendgame_member.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6525_gethighestscore.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6550_cb2_dodriogame.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6550_updategame_leader.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6550_updategame_member.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6550_loadwindowframegfx.o"
     VERBATIM)

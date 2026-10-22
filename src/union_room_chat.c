@@ -1,3 +1,37 @@
+#if defined(B6550_UNION_ROOM_CHAT_VBLANKCB_UNIONROOMCHATMAIN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void TransferPlttBuffer(void),LoadOam(void),ProcessSpriteCopyRequests(void),ScanlineEffect_InitHBlankDmaTransfer(void);
+void VBlankCB_UnionRoomChatMain(void){TransferPlttBuffer();LoadOam();ProcessSpriteCopyRequests();ScanlineEffect_InitHBlankDmaTransfer();}
+
+#elif defined(B6550_UNION_ROOM_CHAT_LOADCHATMESSAGESWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern const u8 sUnionRoomChatMessagesWindowPal[];extern void LoadPalette(const void*,u16,u16),PutWindowTilemap(u8),FillWindowPixelBuffer(u8,u8),CopyWindowToVram(u8,u8);
+void LoadChatMessagesWindow(void){LoadPalette(sUnionRoomChatMessagesWindowPal,0xf0,0x20);PutWindowTilemap(0);FillWindowPixelBuffer(0,0x11);CopyWindowToVram(0,3);}
+
+#elif defined(B6550_UNION_ROOM_CHAT_LOADKEYBOARDSWAPWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gStandardMenuPalette[];extern void FillWindowPixelBuffer(u8,u8),LoadUserWindowBorderGfx(u8,u8,u16),LoadUserWindowBorderGfx_(u8,u8,u16),LoadPalette(const void*,u16,u16);
+void LoadKeyboardSwapWindow(void){FillWindowPixelBuffer(3,0x11);LoadUserWindowBorderGfx(3,1,0xd0);LoadUserWindowBorderGfx_(3,10,0x20);LoadPalette(gStandardMenuPalette,0xe0,0x20);}
+
+#else
 #if defined(B6531_UNION_ROOM_CHAT_DISPLAY_SHOWKEYBOARDSWAPMENU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -504,3 +538,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6525 proven ROM-exact pure-C slices */
 
 #endif /* Batch6531 proven ROM-exact pure-C slices */
+
+#endif /* Batch6550 proven ROM-exact pure-C slices */

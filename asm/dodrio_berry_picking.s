@@ -3064,17 +3064,7 @@ _08025F88:
 	.align 2, 0
 	thumb_func_end HandleSound_Member
 
-	thumb_func_start CB2_DodrioGame
-CB2_DodrioGame:
-	push {lr}
-	bl RunTasks
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl UpdatePaletteFade
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_DodrioGame
+	.section .text.b6550_after_cb2_dodriogame, "ax", %progbits
 
 	.section .text.b6520_after_vblankcb_dodriogame, "ax", %progbits
 
@@ -4185,61 +4175,9 @@ _08026884: .4byte 0x000031CC
 
 	.section .text.b6414_after_setalldodriodisabled, "ax", %progbits
 
-	thumb_func_start UpdateGame_Leader
-UpdateGame_Leader:
-	push {lr}
-	bl UpdateBerrySprites
-	ldr r0, _080268CC
-	ldr r0, [r0]
-	adds r0, #0x40
-	ldrb r0, [r0]
-	cmp r0, #9
-	bls _080268D0
-	bl SetAllDodrioDisabled
-	b _080268D4
-	.align 2, 0
-_080268CC: .4byte sDodrioGame
-_080268D0:
-	bl UpdateAllDodrioAnims
-_080268D4:
-	ldr r0, _080268E4
-	ldr r0, [r0]
-	adds r0, #0x40
-	ldrb r0, [r0]
-	bl UpdateStatusBarAnim
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080268E4: .4byte sDodrioGame
-	thumb_func_end UpdateGame_Leader
+	.section .text.b6550_after_updategame_leader, "ax", %progbits
 
-	thumb_func_start UpdateGame_Member
-UpdateGame_Member:
-	push {lr}
-	bl UpdateBerrySprites
-	ldr r0, _08026900
-	ldr r0, [r0]
-	adds r0, #0x40
-	ldrb r0, [r0]
-	cmp r0, #9
-	bls _08026904
-	bl SetAllDodrioDisabled
-	b _08026908
-	.align 2, 0
-_08026900: .4byte sDodrioGame
-_08026904:
-	bl UpdateAllDodrioAnims
-_08026908:
-	ldr r0, _08026918
-	ldr r0, [r0]
-	adds r0, #0x40
-	ldrb r0, [r0]
-	bl UpdateStatusBarAnim
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08026918: .4byte sDodrioGame
-	thumb_func_end UpdateGame_Member
+	.section .text.b6550_after_updategame_member, "ax", %progbits
 
 	.section .text.b6495_after_getactiveberrycolumns, "ax", %progbits
 
@@ -8745,31 +8683,7 @@ _08028CF2:
 
 	.section .text.b6520_after_resetberryandstatusbarsprites, "ax", %progbits
 
-	thumb_func_start LoadWindowFrameGfx
-LoadWindowFrameGfx:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	adds r0, r4, #0
-	bl GetWindowFrameTilesPal
-	ldr r1, [r0]
-	movs r2, #0x90
-	lsls r2, r2, #1
-	movs r0, #0
-	movs r3, #1
-	bl LoadBgTiles
-	adds r0, r4, #0
-	bl GetWindowFrameTilesPal
-	ldr r0, [r0, #4]
-	movs r1, #0xa0
-	movs r2, #0x20
-	bl LoadPalette
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end LoadWindowFrameGfx
+	.section .text.b6550_after_loadwindowframegfx, "ax", %progbits
 
 	.section .text.b6451_after_loaduserwindowframegfx, "ax", %progbits
 
