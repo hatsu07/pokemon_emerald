@@ -57,6 +57,9 @@ add_agbcc_module(B6417_LINK_CLEARLINKCALLBACK link_b6417_clearlinkcallback NO_AP
 add_agbcc_module(B6417_LINK_CLEARLINKCALLBACK_2 link_b6417_clearlinkcallback_2 NO_APPEND
     SOURCE link DEFINES B6417_LINK_CLEARLINKCALLBACK_2
     SYMBOL_SIZES "ClearLinkCallback_2=32")
+add_agbcc_module(B6421_LINK_CHECKMASTERORSLAVE link_b6421_checkmasterorslave NO_APPEND
+    SOURCE link DEFINES B6421_LINK_CHECKMASTERORSLAVE
+    SYMBOL_SIZES "CheckMasterOrSlave=44")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -110,6 +113,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_islinkrecvqueueatoverworldmax)\n"
     "    \"${C_BUILD_DIR}/link_getwirelesscommtype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getwirelesscommtype)\n"
+    "    \"${C_BUILD_DIR}/link_b6421_checkmasterorslave.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6421_after_checkmasterorslave)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -141,6 +146,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o"
         "${C_BUILD_DIR}/link_b6417_clearlinkcallback.o"
         "${C_BUILD_DIR}/link_b6417_clearlinkcallback_2.o"
+        "${C_BUILD_DIR}/link_b6421_checkmasterorslave.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -167,4 +173,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o"
         "${C_BUILD_DIR}/link_b6417_clearlinkcallback.o"
         "${C_BUILD_DIR}/link_b6417_clearlinkcallback_2.o"
+        "${C_BUILD_DIR}/link_b6421_checkmasterorslave.o"
     VERBATIM)

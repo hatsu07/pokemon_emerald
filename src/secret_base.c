@@ -1,3 +1,20 @@
+#if defined(B6421_SECRET_BASE_PREPSECRETBASEBATTLEFLAGS)
+typedef unsigned char B6421_u8;
+typedef unsigned short B6421_u16;
+typedef unsigned int B6421_u32;
+
+extern B6421_u16 gTrainerBattleOpponent_A;
+extern B6421_u32 gBattleTypeFlags;
+extern void TryGainNewFanFromCounter(B6421_u8);
+/* Japanese Emerald secret-base battle: (1 << 27) | (1 << 3). */
+#define B6421_SECRET_BASE_BATTLE_FLAGS 0x08000008u
+void PrepSecretBaseBattleFlags(void)
+{
+    TryGainNewFanFromCounter(1);
+    gTrainerBattleOpponent_A = 0x400;
+    gBattleTypeFlags = (B6421_u32)B6421_SECRET_BASE_BATTLE_FLAGS;
+}
+#else
 #if defined(B6417_SECRET_BASE_CHECKPLAYERHASSECRETBASE)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -55,3 +72,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* B6403 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* B6421 ROM-exact matching-C slices */

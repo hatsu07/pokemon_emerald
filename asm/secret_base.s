@@ -2973,26 +2973,7 @@ _080EAF22:
 _080EAF28: .4byte SecretBase_Text_Trainer8Defeated
 	thumb_func_end GetSecretBaseTrainerLoseText
 
-	thumb_func_start PrepSecretBaseBattleFlags
-PrepSecretBaseBattleFlags:
-	push {lr}
-	movs r0, #1
-	bl TryGainNewFanFromCounter
-	ldr r1, _080EAF48
-	movs r2, #0x80
-	lsls r2, r2, #3
-	adds r0, r2, #0
-	strh r0, [r1]
-	ldr r1, _080EAF4C
-	ldr r0, _080EAF50
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EAF48: .4byte gTrainerBattleOpponent_A
-_080EAF4C: .4byte gBattleTypeFlags
-_080EAF50: .4byte SECRET_BASE_BATTLE_TYPE_FLAGS
-	thumb_func_end PrepSecretBaseBattleFlags
+	.section .text.b6421_after_prepsecretbasebattleflags, "ax", %progbits
 
 	thumb_func_start SetBattledOwnerFromResult
 SetBattledOwnerFromResult:

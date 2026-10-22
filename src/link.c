@@ -1,3 +1,18 @@
+#if defined(B6421_LINK_CHECKMASTERORSLAVE)
+typedef unsigned char B6421_u8;
+typedef unsigned short B6421_u16;
+typedef unsigned int B6421_u32;
+
+extern B6421_u8 sLinkWork44[];
+#define B6421_SIOCNT (*(volatile B6421_u32 *)0x04000128u)
+void CheckMasterOrSlave(void)
+{
+    if ((B6421_SIOCNT & 12) == 8 && sLinkWork44[2] == 0)
+        sLinkWork44[0] = 8;
+    else
+        sLinkWork44[0] = 0;
+}
+#else
 #if defined(B6417_LINK_CLEARLINKCALLBACK) || defined(B6417_LINK_CLEARLINKCALLBACK_2)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -169,3 +184,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* B6411 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* B6421 ROM-exact matching-C slices */

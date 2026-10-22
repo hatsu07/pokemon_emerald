@@ -1,3 +1,17 @@
+#if defined(B6421_BATTLE_MAIN_HBLANKCB_BATTLE)
+typedef unsigned char B6421_u8;
+typedef unsigned short B6421_u16;
+typedef unsigned int B6421_u32;
+
+extern void SetGpuReg(B6421_u8, B6421_u16);
+#define B6421_VCOUNT (*(volatile B6421_u16 *)0x04000006u)
+void HBlankCB_Battle(void)
+{
+    B6421_u16 v = (B6421_u16)(B6421_VCOUNT - 111);
+    if (v <= 48)
+        SetGpuReg(8, 0x9800);
+}
+#else
 #if defined(B6417_BATTLE_MAIN_SPRITECB_MOVEWILDMONTORIGHT) || defined(B6417_BATTLE_MAIN_SPRITECB_WILDMONANIMATE) || defined(B6417_BATTLE_MAIN_SPRITECB_TRAINERTHROWOBJECT_MAIN)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -132,3 +146,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* B6411 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* B6421 ROM-exact matching-C slices */

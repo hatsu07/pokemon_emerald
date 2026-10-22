@@ -4270,31 +4270,7 @@ _0800B216:
 	.align 2, 0
 	thumb_func_end LinkMain1
 
-	thumb_func_start CheckMasterOrSlave
-CheckMasterOrSlave:
-	push {lr}
-	ldr r0, _0800B23C
-	ldr r1, [r0]
-	movs r0, #0xc
-	ands r1, r0
-	ldr r2, _0800B240
-	cmp r1, #8
-	bne _0800B244
-	ldrb r0, [r2, #2]
-	cmp r0, #0
-	bne _0800B244
-	strb r1, [r2]
-	b _0800B248
-	.align 2, 0
-_0800B23C: .4byte REG_SIOCNT
-_0800B240: .4byte sLinkWork44
-_0800B244:
-	movs r0, #0
-	strb r0, [r2]
-_0800B248:
-	pop {r0}
-	bx r0
-	thumb_func_end CheckMasterOrSlave
+	.section .text.b6421_after_checkmasterorslave, "ax", %progbits
 
 	thumb_func_start InitTimer
 InitTimer:

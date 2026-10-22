@@ -12,6 +12,9 @@ add_agbcc_module(B6403_SECRET_BASE_CURMAPISSECRETBASE secret_base_b6403_curmapis
 add_agbcc_module(B6417_SECRET_BASE_CHECKPLAYERHASSECRETBASE secret_base_b6417_checkplayerhassecretbase NO_APPEND
     SOURCE secret_base DEFINES B6417_SECRET_BASE_CHECKPLAYERHASSECRETBASE
     SYMBOL_SIZES "CheckPlayerHasSecretBase=48")
+add_agbcc_module(B6421_SECRET_BASE_PREPSECRETBASEBATTLEFLAGS secret_base_b6421_prepsecretbasebattleflags NO_APPEND
+    SOURCE secret_base DEFINES B6421_SECRET_BASE_PREPSECRETBASEBATTLEFLAGS
+    SYMBOL_SIZES "PrepSecretBaseBattleFlags=40")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -27,6 +30,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6400_after_getnamelength)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6403_after_curmapissecretbase)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6421_prepsecretbasebattleflags.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6421_after_prepsecretbasebattleflags)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -39,6 +44,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6400_getnamelength.o"
         "${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6417_checkplayerhassecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6421_prepsecretbasebattleflags.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -46,4 +52,5 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6400_getnamelength.o"
         "${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6417_checkplayerhassecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6421_prepsecretbasebattleflags.o"
     VERBATIM)

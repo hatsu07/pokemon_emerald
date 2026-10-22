@@ -54,6 +54,9 @@ add_agbcc_module(B6417_BATTLE_MAIN_SPRITECB_WILDMONANIMATE battle_main_b6417_spr
 add_agbcc_module(B6417_BATTLE_MAIN_SPRITECB_TRAINERTHROWOBJECT_MAIN battle_main_b6417_spritecb_trainerthrowobject_main NO_APPEND
     SOURCE battle_main DEFINES B6417_BATTLE_MAIN_SPRITECB_TRAINERTHROWOBJECT_MAIN
     SYMBOL_SIZES "SpriteCB_TrainerThrowObject_Main=36")
+add_agbcc_module(B6421_BATTLE_MAIN_HBLANKCB_BATTLE battle_main_b6421_hblankcb_battle NO_APPEND
+    SOURCE battle_main DEFINES B6421_BATTLE_MAIN_HBLANKCB_BATTLE
+    SYMBOL_SIZES "HBlankCB_Battle=36")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -61,6 +64,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6371_spritecb_unusedbattleinit.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6371_after_spritecb_unusedbattleinit)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6421_hblankcb_battle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6421_after_hblankcb_battle)\n"
     "    \"${C_BUILD_DIR}/battle_main_noop_1_b6074.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6074_main_after_1)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6417_spritecb_movewildmontoright.o\"(.text)\n"
@@ -126,6 +131,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6417_spritecb_movewildmontoright.o"
         "${C_BUILD_DIR}/battle_main_b6417_spritecb_wildmonanimate.o"
         "${C_BUILD_DIR}/battle_main_b6417_spritecb_trainerthrowobject_main.o"
+        "${C_BUILD_DIR}/battle_main_b6421_hblankcb_battle.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -148,4 +154,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6417_spritecb_movewildmontoright.o"
         "${C_BUILD_DIR}/battle_main_b6417_spritecb_wildmonanimate.o"
         "${C_BUILD_DIR}/battle_main_b6417_spritecb_trainerthrowobject_main.o"
+        "${C_BUILD_DIR}/battle_main_b6421_hblankcb_battle.o"
     VERBATIM)

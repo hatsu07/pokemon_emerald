@@ -3999,26 +3999,7 @@ _080386B0: .4byte gTrainers
 _080386B4: .4byte gBattleTypeFlags
 	thumb_func_end CreateNPCTrainerParty
 
-	thumb_func_start HBlankCB_Battle
-HBlankCB_Battle:
-	push {lr}
-	ldr r0, _080386D8
-	ldrh r0, [r0]
-	subs r0, #0x6f
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #0x30
-	bhi _080386D2
-	movs r1, #0x98
-	lsls r1, r1, #8
-	movs r0, #8
-	bl SetGpuReg
-_080386D2:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080386D8: .4byte REG_VCOUNT
-	thumb_func_end HBlankCB_Battle
+	.section .text.b6421_after_hblankcb_battle, "ax", %progbits
 
 	thumb_func_start VBlankCB_Battle
 VBlankCB_Battle:
