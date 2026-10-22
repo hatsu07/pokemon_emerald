@@ -1196,25 +1196,7 @@ _0802B0A0:
 _0802B0A4: .4byte sPokemonJump
 	thumb_func_end GameRound_Leader
 
-	thumb_func_start GameRound_Member
-GameRound_Member:
-	push {lr}
-	bl HandleSwingRound
-	cmp r0, #0
-	beq _0802B0C2
-	bl UpdateVineHitStates
-	cmp r0, #0
-	beq _0802B0BE
-	movs r0, #1
-	b _0802B0C4
-_0802B0BE:
-	bl ResetVineAfterHit
-_0802B0C2:
-	movs r0, #0
-_0802B0C4:
-	pop {r1}
-	bx r1
-	thumb_func_end GameRound_Member
+	.section .text.b6522_after_gameround_member, "ax", %progbits
 
 	thumb_func_start GameOver_Leader
 GameOver_Leader:

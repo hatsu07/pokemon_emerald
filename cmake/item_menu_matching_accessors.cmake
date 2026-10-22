@@ -103,6 +103,9 @@ add_agbcc_module(B6520_ITEM_MENU_VBLANK_CB_BAG_MENU item_menu_b6520_vblank_cb_ba
 add_agbcc_module(B6520_ITEM_MENU_ITEMMENU_GIVEFAVORLADY item_menu_b6520_itemmenu_givefavorlady NO_APPEND
     SOURCE item_menu DEFINES B6520_ITEM_MENU_ITEMMENU_GIVEFAVORLADY
     SYMBOL_SIZES "ItemMenu_GiveFavorLady=48")
+add_agbcc_module(B6522_ITEM_MENU_WAITAFTERITEMSELL item_menu_b6522_waitafteritemsell NO_APPEND
+    SOURCE item_menu DEFINES B6522_ITEM_MENU_WAITAFTERITEMSELL
+    SYMBOL_SIZES "WaitAfterItemSell=44")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -156,6 +159,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bag_menu_mail_related)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6426_asksellitems.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_asksellitems)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6522_waitafteritemsell.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6522_after_waitafteritemsell)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6428_iswallysbag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6428_after_iswallysbag)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6475_itemmenu_show.o\"(.text)\n"
@@ -217,6 +222,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6490_printcontextmenuitemgrid.o"
         "${C_BUILD_DIR}/item_menu_b6520_vblank_cb_bag_menu.o"
         "${C_BUILD_DIR}/item_menu_b6520_itemmenu_givefavorlady.o"
+        "${C_BUILD_DIR}/item_menu_b6522_waitafteritemsell.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -253,4 +259,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6490_printcontextmenuitemgrid.o"
         "${C_BUILD_DIR}/item_menu_b6520_vblank_cb_bag_menu.o"
         "${C_BUILD_DIR}/item_menu_b6520_itemmenu_givefavorlady.o"
+        "${C_BUILD_DIR}/item_menu_b6522_waitafteritemsell.o"
     VERBATIM)

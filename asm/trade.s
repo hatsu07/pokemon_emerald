@@ -78,25 +78,7 @@ _08076C00:
 
 	.section .text.b6435_after__getblockreceivedstatus, "ax", %progbits
 
-	thumb_func_start TradeResetReceivedFlags
-TradeResetReceivedFlags:
-	push {lr}
-	bl IsWirelessTrade
-	cmp r0, #0
-	beq _08076C34
-	ldr r0, _08076C30
-	ldrb r1, [r0]
-	movs r0, #0xc
-	bl rfu_clearSlot
-	b _08076C38
-	.align 2, 0
-_08076C30: .4byte sRfuLinkWork5
-_08076C34:
-	bl ResetBlockReceivedFlags
-_08076C38:
-	pop {r0}
-	bx r0
-	thumb_func_end TradeResetReceivedFlags
+	.section .text.b6522_after_traderesetreceivedflags, "ax", %progbits
 
 	thumb_func_start TradeResetReceivedFlag
 TradeResetReceivedFlag:

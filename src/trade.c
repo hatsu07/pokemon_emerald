@@ -1,3 +1,15 @@
+#if defined(B6522_TRADE_TRADERESETRECEIVEDFLAGS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork5[];extern u32 IsWirelessTrade(void);extern void rfu_clearSlot(u8,u8),ResetBlockReceivedFlags(void);
+void TradeResetReceivedFlags(void){if(IsWirelessTrade())rfu_clearSlot(12,sRfuLinkWork5[0]);else ResetBlockReceivedFlags();}
+
+#else
 #if defined(B6520_TRADE_VBLANKCB_TRADEMENU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -432,3 +444,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6490 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6522 proven ROM-exact pure-C slices */

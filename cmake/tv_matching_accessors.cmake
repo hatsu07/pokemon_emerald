@@ -117,6 +117,12 @@ add_agbcc_module(B6497_TV_TV_SORTPURCHASESBYQUANTITY tv_b6497_tv_sortpurchasesby
 add_agbcc_module(B6520_TV_HIDEBATTLETOWERREPORTER tv_b6520_hidebattletowerreporter NO_APPEND
     SOURCE tv DEFINES B6520_TV_HIDEBATTLETOWERREPORTER
     SYMBOL_SIZES "HideBattleTowerReporter=48")
+add_agbcc_module(B6522_TV_ISPARTYMONNICKNAMED tv_b6522_ispartymonnicknamed NO_APPEND
+    SOURCE tv DEFINES B6522_TV_ISPARTYMONNICKNAMED
+    SYMBOL_SIZES "IsPartyMonNicknamed=84")
+add_agbcc_module(B6522_TV_TV_PUTNAMERATERSHOWONTHEAIRIFNICKNAMECHANGED tv_b6522_tv_putnameratershowontheairifnicknamechanged NO_APPEND
+    SOURCE tv DEFINES B6522_TV_TV_PUTNAMERATERSHOWONTHEAIRIFNICKNAMECHANGED
+    SYMBOL_SIZES "TV_PutNameRaterShowOnTheAirIfNicknameChanged=68")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -162,6 +168,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6497_after_tv_sortpurchasesbyquantity)\n"
     "    \"${C_BUILD_DIR}/tv_b6366_interviewbefore_dummy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6366_after_interviewbefore_dummy)\n"
+    "    \"${C_BUILD_DIR}/tv_b6522_ispartymonnicknamed.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6522_after_ispartymonnicknamed)\n"
     "    \"${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6426_after_isleadmonnicknamedornotenglish)\n"
     "    \"${C_BUILD_DIR}/tv_b6448_deletetvshowinarraybyidx.o\"(.text)\n"
@@ -174,6 +182,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_tv_bernoullitrial)\n"
     "    \"${C_BUILD_DIR}/tv_b6470_tv_getnicknamesummod8.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6470_after_tv_getnicknamesummod8)\n"
+    "    \"${C_BUILD_DIR}/tv_b6522_tv_putnameratershowontheairifnicknamechanged.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6522_after_tv_putnameratershowontheairifnicknamechanged)\n"
     "    \"${C_BUILD_DIR}/tv_b6470_changepokemonnickname_cb.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6470_after_changepokemonnickname_cb)\n"
     "    \"${C_BUILD_DIR}/tv_b6465_changeboxpokemonnickname_cb.o\"(.text)\n"
@@ -249,6 +259,8 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6490_gettvchannelbyshowtype.o"
         "${C_BUILD_DIR}/tv_b6497_tv_sortpurchasesbyquantity.o"
         "${C_BUILD_DIR}/tv_b6520_hidebattletowerreporter.o"
+        "${C_BUILD_DIR}/tv_b6522_ispartymonnicknamed.o"
+        "${C_BUILD_DIR}/tv_b6522_tv_putnameratershowontheairifnicknamechanged.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -291,4 +303,6 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6490_gettvchannelbyshowtype.o"
         "${C_BUILD_DIR}/tv_b6497_tv_sortpurchasesbyquantity.o"
         "${C_BUILD_DIR}/tv_b6520_hidebattletowerreporter.o"
+        "${C_BUILD_DIR}/tv_b6522_ispartymonnicknamed.o"
+        "${C_BUILD_DIR}/tv_b6522_tv_putnameratershowontheairifnicknamechanged.o"
     VERBATIM)

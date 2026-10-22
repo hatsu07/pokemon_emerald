@@ -464,6 +464,9 @@ add_agbcc_module(B6487_SCRCMD_SCRCMD_CALLSTD_IF scrcmd_b6487_scrcmd_callstd_if N
 add_agbcc_module(B6520_SCRCMD_SCRCMD_COMPARE_ADDR_TO_ADDR scrcmd_b6520_scrcmd_compare_addr_to_addr NO_APPEND
     SOURCE scrcmd DEFINES B6520_SCRCMD_SCRCMD_COMPARE_ADDR_TO_ADDR
     SYMBOL_SIZES "ScrCmd_compare_addr_to_addr=36")
+add_agbcc_module(B6522_SCRCMD_SCRCMD_LOCKALL scrcmd_b6522_scrcmd_lockall NO_APPEND
+    SOURCE scrcmd DEFINES B6522_SCRCMD_SCRCMD_LOCKALL
+    SYMBOL_SIZES "ScrCmd_lockall=40")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -665,6 +668,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a398)\n"
     "    \"${C_BUILD_DIR}/scrcmd_b6435_scrcmd_turnvobject.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6435_after_scrcmd_turnvobject)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6522_scrcmd_lockall.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6522_after_scrcmd_lockall)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a4cc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a4cc)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a55c.o\"(.text)\n"
@@ -1040,6 +1045,7 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_gotostd_if.o"
         "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_callstd_if.o"
         "${C_BUILD_DIR}/scrcmd_b6520_scrcmd_compare_addr_to_addr.o"
+        "${C_BUILD_DIR}/scrcmd_b6522_scrcmd_lockall.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1230,4 +1236,5 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_gotostd_if.o"
         "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_callstd_if.o"
         "${C_BUILD_DIR}/scrcmd_b6520_scrcmd_compare_addr_to_addr.o"
+        "${C_BUILD_DIR}/scrcmd_b6522_scrcmd_lockall.o"
     VERBATIM)

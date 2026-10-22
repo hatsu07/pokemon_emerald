@@ -1,3 +1,15 @@
+#if defined(B6522_DODRIO_BERRY_PICKING_WAITENDGAME_MEMBER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void HandleSound_Member(void),SetGameFunc(u8);extern u32 ReadyToEndGame_Member(void);
+void WaitEndGame_Member(void){HandleSound_Member();if(ReadyToEndGame_Member()==1)SetGameFunc(5);}
+
+#else
 #if defined(B6520_DODRIO_BERRY_PICKING_RESETTASKSANDSPRITES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -389,3 +401,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6495 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6522 proven ROM-exact pure-C slices */

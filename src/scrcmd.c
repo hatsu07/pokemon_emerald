@@ -1,3 +1,15 @@
+#if defined(B6522_SCRCMD_SCRCMD_LOCKALL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 IsUpdateLinkStateCBActive(void);extern void ScriptFreezeEventObjects(void),SetupNativeScript(void*,void (*)(void)),IsFreezePlayerFinished(void);
+u8 ScrCmd_lockall(void *ctx){if(IsUpdateLinkStateCBActive())return 0;ScriptFreezeEventObjects();SetupNativeScript(ctx,IsFreezePlayerFinished);return 1;}
+
+#else
 #if defined(B6520_SCRCMD_SCRCMD_COMPARE_ADDR_TO_ADDR)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1174,3 +1186,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6487 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6522 proven ROM-exact pure-C slices */

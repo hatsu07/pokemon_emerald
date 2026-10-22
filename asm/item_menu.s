@@ -5278,29 +5278,7 @@ _081AD7CC: .4byte 0x819
 _081AD7D0: .4byte WaitAfterItemSell
 	thumb_func_end SellItem
 
-	thumb_func_start WaitAfterItemSell
-WaitAfterItemSell:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _081AD7FC
-	ldrh r1, [r0, #0x2e]
-	movs r0, #3
-	ands r0, r1
-	cmp r0, #0
-	beq _081AD7F6
-	movs r0, #5
-	bl PlaySE
-	bl bag_menu_remove_money_window
-	adds r0, r4, #0
-	bl BagMenu_InitListsMenu
-_081AD7F6:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AD7FC: .4byte gMain
-	thumb_func_end WaitAfterItemSell
+	.section .text.b6522_after_waitafteritemsell, "ax", %progbits
 
 	thumb_func_start DisplayDepositItemAskString
 DisplayDepositItemAskString:

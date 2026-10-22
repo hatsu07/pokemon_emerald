@@ -1,3 +1,15 @@
+#if defined(B6522_EASY_CHAT_PRINTKEYBOARDTEXT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetInAlphabetMode(void);extern void InitLowerWindowText(u8);
+void PrintKeyboardText(void){if(!GetInAlphabetMode())InitLowerWindowText(0);else InitLowerWindowText(1);}
+
+#else
 #if defined(B6520_EASY_CHAT_VBLANKCALLBACK_EASYCHATSCREEN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -712,3 +724,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6510 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6522 proven ROM-exact pure-C slices */

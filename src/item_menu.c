@@ -1,3 +1,15 @@
+#if defined(B6522_ITEM_MENU_WAITAFTERITEMSELL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern struct {u8 unused[0x2e];u16 heldKeys;} gMain;extern void PlaySE(u16),bag_menu_remove_money_window(void),BagMenu_InitListsMenu(u8);
+void WaitAfterItemSell(u8 id){if(gMain.heldKeys&3){PlaySE(5);bag_menu_remove_money_window();BagMenu_InitListsMenu(id);}}
+
+#else
 #if defined(B6520_ITEM_MENU_VBLANK_CB_BAG_MENU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -401,3 +413,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6490 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6522 proven ROM-exact pure-C slices */

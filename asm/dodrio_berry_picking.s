@@ -969,19 +969,7 @@ _08024F18:
 	.align 2, 0
 	thumb_func_end WaitEndGame_Leader
 
-	thumb_func_start WaitEndGame_Member
-WaitEndGame_Member:
-	push {lr}
-	bl HandleSound_Member
-	bl ReadyToEndGame_Member
-	cmp r0, #1
-	bne _08024F34
-	movs r0, #5
-	bl SetGameFunc
-_08024F34:
-	pop {r0}
-	bx r0
-	thumb_func_end WaitEndGame_Member
+	.section .text.b6522_after_waitendgame_member, "ax", %progbits
 
 	thumb_func_start AllLinkBlocksReceived
 AllLinkBlocksReceived:

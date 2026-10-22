@@ -1,3 +1,15 @@
+#if defined(B6522_POKEMON_JUMP_GAMEROUND_MEMBER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 HandleSwingRound(void),UpdateVineHitStates(void);extern void ResetVineAfterHit(void);
+u8 GameRound_Member(void){if(HandleSwingRound()){if(UpdateVineHitStates())return 1;ResetVineAfterHit();}return 0;}
+
+#else
 #if defined(B6520_POKEMON_JUMP_INITJUMPMONINFO)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -790,3 +802,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6505 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6522 proven ROM-exact pure-C slices */

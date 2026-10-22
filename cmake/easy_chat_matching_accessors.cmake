@@ -200,6 +200,9 @@ add_agbcc_module(B6520_EASY_CHAT_PRINTWORDSELECTNEXTROWDOWN easy_chat_b6520_prin
 add_agbcc_module(B6520_EASY_CHAT_PRINTWORDSELECTNEXTROWUP easy_chat_b6520_printwordselectnextrowup NO_APPEND
     SOURCE easy_chat DEFINES B6520_EASY_CHAT_PRINTWORDSELECTNEXTROWUP
     SYMBOL_SIZES "PrintWordSelectNextRowUp=36")
+add_agbcc_module(B6522_EASY_CHAT_PRINTKEYBOARDTEXT easy_chat_b6522_printkeyboardtext NO_APPEND
+    SOURCE easy_chat DEFINES B6522_EASY_CHAT_PRINTKEYBOARDTEXT
+    SYMBOL_SIZES "PrintKeyboardText=32")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -291,6 +294,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_createeasychatyesnomenu)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6458_drawlowerwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6458_after_drawlowerwindow)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6522_printkeyboardtext.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6522_after_printkeyboardtext)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6442_printinitialwordselecttext.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_printinitialwordselecttext)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowdown.o\"(.text)\n"
@@ -416,6 +421,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6520_vblankcallback_easychatscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowdown.o"
         "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowup.o"
+        "${C_BUILD_DIR}/easy_chat_b6522_printkeyboardtext.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -486,4 +492,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6520_vblankcallback_easychatscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowdown.o"
         "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowup.o"
+        "${C_BUILD_DIR}/easy_chat_b6522_printkeyboardtext.o"
     VERBATIM)

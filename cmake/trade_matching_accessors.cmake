@@ -116,6 +116,9 @@ add_agbcc_module(B6520_TRADE_LINKTRADEDRAWWINDOW trade_b6520_linktradedrawwindow
 add_agbcc_module(B6520_TRADE_DOINGAMETRADESCENE trade_b6520_doingametradescene NO_APPEND
     SOURCE trade DEFINES B6520_TRADE_DOINGAMETRADESCENE
     SYMBOL_SIZES "DoInGameTradeScene=44")
+add_agbcc_module(B6522_TRADE_TRADERESETRECEIVEDFLAGS trade_b6522_traderesetreceivedflags NO_APPEND
+    SOURCE trade DEFINES B6522_TRADE_TRADERESETRECEIVEDFLAGS
+    SYMBOL_SIZES "TradeResetReceivedFlags=36")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -125,6 +128,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6442_after_requestlinkdata)\n"
     "    \"${C_BUILD_DIR}/trade_b6435__getblockreceivedstatus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6435_after__getblockreceivedstatus)\n"
+    "    \"${C_BUILD_DIR}/trade_b6522_traderesetreceivedflags.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6522_after_traderesetreceivedflags)\n"
     "    \"${C_BUILD_DIR}/trade_b6411_iswirelesstrade.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6411_after_iswirelesstrade)\n"
     "    \"${C_BUILD_DIR}/trade_settradelinkstandbycallback.o\"(.text)\n"
@@ -239,6 +244,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6520_vblankcb_trademenu.o"
         "${C_BUILD_DIR}/trade_b6520_linktradedrawwindow.o"
         "${C_BUILD_DIR}/trade_b6520_doingametradescene.o"
+        "${C_BUILD_DIR}/trade_b6522_traderesetreceivedflags.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -278,4 +284,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6520_vblankcb_trademenu.o"
         "${C_BUILD_DIR}/trade_b6520_linktradedrawwindow.o"
         "${C_BUILD_DIR}/trade_b6520_doingametradescene.o"
+        "${C_BUILD_DIR}/trade_b6522_traderesetreceivedflags.o"
     VERBATIM)

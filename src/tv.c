@@ -1,3 +1,26 @@
+#if defined(B6522_TV_ISPARTYMONNICKNAMED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPlayerParty[],gStringVar1[],gSpeciesNames[];extern u32 GetMonData(void*,u32,u8*);extern s32 StringCompare(const u8*,const u8*);
+u8 IsPartyMonNicknamed(u8 slot){u8 *mon=gPlayerParty+(u32)slot*100;u32 species;u8 *name=gStringVar1;GetMonData(mon,2,name);species=GetMonData(mon,11,0);if(StringCompare(gSpeciesNames+species*6,name)==0)return 0;return 1;}
+
+#elif defined(B6522_TV_TV_PUTNAMERATERSHOWONTHEAIRIFNICKNAMECHANGED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_0x8004;extern u8 gPlayerParty[],gStringVar1[],gStringVar3[];extern u32 GetMonData(void*,u32,u8*);extern s32 StringCompare(const u8*,const u8*);extern void PutNameRaterShowOnTheAir(void);
+u8 TV_PutNameRaterShowOnTheAirIfNicknameChanged(void){GetMonData(gPlayerParty+gSpecialVar_0x8004*100,2,gStringVar1);if(StringCompare(gStringVar3,gStringVar1)==0)return 0;PutNameRaterShowOnTheAir();return 1;}
+
+#else
 #if defined(B6520_TV_HIDEBATTLETOWERREPORTER)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -468,3 +491,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6497 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6522 proven ROM-exact pure-C slices */

@@ -6855,48 +6855,7 @@ _080F0388: .4byte sTaskWork10
 _080F038C: .4byte 0x000027E0
 	thumb_func_end InterviewBefore_FanClubSpecial
 
-	thumb_func_start IsPartyMonNicknamed
-IsPartyMonNicknamed:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0x64
-	adds r4, r0, #0
-	muls r4, r1, r4
-	ldr r0, _080F03D0
-	adds r4, r4, r0
-	ldr r5, _080F03D4
-	adds r0, r4, #0
-	movs r1, #2
-	adds r2, r5, #0
-	bl GetMonData
-	adds r0, r4, #0
-	movs r1, #0xb
-	movs r2, #0
-	bl GetMonData
-	adds r1, r0, #0
-	lsls r0, r1, #1
-	adds r0, r0, r1
-	lsls r0, r0, #1
-	ldr r1, _080F03D8
-	adds r0, r0, r1
-	adds r1, r5, #0
-	bl StringCompare
-	cmp r0, #0
-	beq _080F03DC
-	movs r0, #1
-	b _080F03DE
-	.align 2, 0
-_080F03D0: .4byte gPlayerParty
-_080F03D4: .4byte gStringVar1
-_080F03D8: .4byte gSpeciesNames
-_080F03DC:
-	movs r0, #0
-_080F03DE:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end IsPartyMonNicknamed
+	.section .text.b6522_after_ispartymonnicknamed, "ax", %progbits
 
 	.section .text.b6426_after_isleadmonnicknamedornotenglish, "ax", %progbits
 
@@ -7401,39 +7360,7 @@ _080F085C:
 	.align 2, 0
 	thumb_func_end TV_IsScriptShowKindAlreadyInQueue
 
-	thumb_func_start TV_PutNameRaterShowOnTheAirIfNicknameChanged
-TV_PutNameRaterShowOnTheAirIfNicknameChanged:
-	push {r4, lr}
-	ldr r0, _080F0890
-	ldrh r1, [r0]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _080F0894
-	adds r0, r0, r1
-	ldr r4, _080F0898
-	movs r1, #2
-	adds r2, r4, #0
-	bl GetMonData
-	ldr r0, _080F089C
-	adds r1, r4, #0
-	bl StringCompare
-	cmp r0, #0
-	beq _080F08A0
-	bl PutNameRaterShowOnTheAir
-	movs r0, #1
-	b _080F08A2
-	.align 2, 0
-_080F0890: .4byte gSpecialVar_0x8004
-_080F0894: .4byte gPlayerParty
-_080F0898: .4byte gStringVar1
-_080F089C: .4byte gStringVar3
-_080F08A0:
-	movs r0, #0
-_080F08A2:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end TV_PutNameRaterShowOnTheAirIfNicknameChanged
+	.section .text.b6522_after_tv_putnameratershowontheairifnicknamechanged, "ax", %progbits
 
 	thumb_func_start ChangePokemonNickname
 ChangePokemonNickname:

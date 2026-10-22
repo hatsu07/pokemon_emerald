@@ -6372,24 +6372,7 @@ _0811DECE:
 	bx r0
 	thumb_func_end InitLowerWindowText
 
-	thumb_func_start PrintKeyboardText
-PrintKeyboardText:
-	push {lr}
-	bl GetInAlphabetMode
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0811DEF0
-	movs r0, #0
-	bl InitLowerWindowText
-	b _0811DEF6
-_0811DEF0:
-	movs r0, #1
-	bl InitLowerWindowText
-_0811DEF6:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PrintKeyboardText
+	.section .text.b6522_after_printkeyboardtext, "ax", %progbits
 
 	thumb_func_start PrintKeyboardGroupNames
 PrintKeyboardGroupNames:

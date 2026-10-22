@@ -1319,28 +1319,7 @@ ScrCmd_createvobject:
 
 	.section .text.b6435_after_scrcmd_turnvobject, "ax", %progbits
 
-	thumb_func_start ScrCmd_lockall
-ScrCmd_lockall:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl IsUpdateLinkStateCBActive
-	cmp r0, #0
-	bne _0809A46C
-	bl ScriptFreezeEventObjects
-	ldr r1, _0809A468
-	adds r0, r4, #0
-	bl SetupNativeScript
-	movs r0, #1
-	b _0809A46E
-	.align 2, 0
-_0809A468: .4byte IsFreezePlayerFinished
-_0809A46C:
-	movs r0, #0
-_0809A46E:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_lockall
+	.section .text.b6522_after_scrcmd_lockall, "ax", %progbits
 
 	thumb_func_start ScrCmd_lock
 ScrCmd_lock:

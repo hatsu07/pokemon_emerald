@@ -191,6 +191,9 @@ add_agbcc_module(B6520_POKEMON_JUMP_INITJUMPMONINFO pokemon_jump_b6520_initjumpm
 add_agbcc_module(B6520_POKEMON_JUMP_VBLANKCB_POKEMONJUMP pokemon_jump_b6520_vblankcb_pokemonjump NO_APPEND
     SOURCE pokemon_jump DEFINES B6520_POKEMON_JUMP_VBLANKCB_POKEMONJUMP
     SYMBOL_SIZES "VBlankCB_PokemonJump=20")
+add_agbcc_module(B6522_POKEMON_JUMP_GAMEROUND_MEMBER pokemon_jump_b6522_gameround_member NO_APPEND
+    SOURCE pokemon_jump DEFINES B6522_POKEMON_JUMP_GAMEROUND_MEMBER
+    SYMBOL_SIZES "GameRound_Member=32")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -208,6 +211,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6437_after_setpokejumptask)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6495_sendlinkdata_leader.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6495_after_sendlinkdata_leader)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6522_gameround_member.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6522_after_gameround_member)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_settaskwithpokejumpstruct.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_settaskwithpokejumpstruct)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6487_getvinespeed.o\"(.text)\n"
@@ -398,6 +403,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6505_tryupdaterecords.o"
         "${C_BUILD_DIR}/pokemon_jump_b6520_initjumpmoninfo.o"
         "${C_BUILD_DIR}/pokemon_jump_b6520_vblankcb_pokemonjump.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6522_gameround_member.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -465,4 +471,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6505_tryupdaterecords.o"
         "${C_BUILD_DIR}/pokemon_jump_b6520_initjumpmoninfo.o"
         "${C_BUILD_DIR}/pokemon_jump_b6520_vblankcb_pokemonjump.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6522_gameround_member.o"
     VERBATIM)
