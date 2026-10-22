@@ -1,3 +1,26 @@
+#if defined(B6543_PARTY_MENU_CB2_WRITEMAILTOGIVEMONFROMBAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPartyMenu[], gPlayerParty[];
+extern u8 *gSaveBlock1Ptr;
+extern void CB2_ReturnToPartyOrBagMenuFromWritingMail(void);
+extern void GiveItemToMon(void*,u16),DoEasyChatScreen(u8,u8*,void (*)(void),u8);
+extern u32 GetMonData(void*,s32);
+void CB2_WriteMailToGiveMonFromBag(void) {
+    u8 *mon=gPlayerParty+(s8)gPartyMenu[9]*100;
+    u8 monId;
+    GiveItemToMon(mon,*(u16*)(gPartyMenu+12));
+    mon=gPlayerParty+(s8)gPartyMenu[9]*100;
+    monId=(u8)GetMonData(mon,0x40);
+    DoEasyChatScreen(4,gSaveBlock1Ptr+0x2be0+(u32)monId*36,CB2_ReturnToPartyOrBagMenuFromWritingMail,3);
+}
+
+#else
 #if defined(B6536_PARTY_MENU_TRYTAKEMONITEM)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1485,3 +1508,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6533 proven ROM-exact pure-C slices */
 
 #endif /* Batch6536 proven ROM-exact pure-C slices */
+
+#endif /* Batch6543 proven ROM-exact pure-C slices */

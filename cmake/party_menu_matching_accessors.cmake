@@ -378,6 +378,9 @@ add_agbcc_module(B6536_PARTY_MENU_BUFFERMOVEDELETERNICKNAMEANDMOVE party_menu_b6
 add_agbcc_module(B6536_PARTY_MENU_MOVEDELETERFORGETMOVE party_menu_b6536_movedeleterforgetmove NO_APPEND
     SOURCE party_menu DEFINES B6536_PARTY_MENU_MOVEDELETERFORGETMOVE
     SYMBOL_SIZES "MoveDeleterForgetMove=108")
+add_agbcc_module(B6543_PARTY_MENU_CB2_WRITEMAILTOGIVEMONFROMBAG party_menu_b6543_cb2_writemailtogivemonfrombag NO_APPEND
+    SOURCE party_menu DEFINES B6543_PARTY_MENU_CB2_WRITEMAILTOGIVEMONFROMBAG
+    SYMBOL_SIZES "CB2_WriteMailToGiveMonFromBag=92")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -565,6 +568,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_cb2_partymenufromstartmenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6531_task_updatehelditemspriteandclosepartymenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6531_after_task_updatehelditemspriteandclosepartymenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6543_cb2_writemailtogivemonfrombag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6543_after_cb2_writemailtogivemonfrombag)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6500_task_switchitemsfrombagyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_switchitemsfrombagyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6507_displayitemmustberemovedfirstmessage.o\"(.text)\n"
@@ -774,6 +779,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6536_task_battlepyramidchoosemonhelditems.o"
         "${C_BUILD_DIR}/party_menu_b6536_buffermovedeleternicknameandmove.o"
         "${C_BUILD_DIR}/party_menu_b6536_movedeleterforgetmove.o"
+        "${C_BUILD_DIR}/party_menu_b6543_cb2_writemailtogivemonfrombag.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -904,4 +910,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6536_task_battlepyramidchoosemonhelditems.o"
         "${C_BUILD_DIR}/party_menu_b6536_buffermovedeleternicknameandmove.o"
         "${C_BUILD_DIR}/party_menu_b6536_movedeleterforgetmove.o"
+        "${C_BUILD_DIR}/party_menu_b6543_cb2_writemailtogivemonfrombag.o"
     VERBATIM)

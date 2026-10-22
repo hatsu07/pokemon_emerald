@@ -14092,48 +14092,7 @@ _081B7DA0: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 
 	.section .text.b6531_after_task_updatehelditemspriteandclosepartymenu, "ax", %progbits
 
-	thumb_func_start CB2_WriteMailToGiveMonFromBag
-CB2_WriteMailToGiveMonFromBag:
-	push {r4, r5, r6, lr}
-	ldr r4, _081B7E34
-	movs r0, #9
-	ldrsb r0, [r4, r0]
-	movs r6, #0x64
-	muls r0, r6, r0
-	ldr r5, _081B7E38
-	adds r0, r0, r5
-	ldrh r1, [r4, #0xc]
-	bl GiveItemToMon
-	movs r0, #9
-	ldrsb r0, [r4, r0]
-	muls r0, r6, r0
-	adds r0, r0, r5
-	movs r1, #0x40
-	bl GetMonData
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _081B7E3C
-	lsls r2, r0, #3
-	adds r2, r2, r0
-	lsls r2, r2, #2
-	ldr r0, _081B7E40
-	adds r2, r2, r0
-	ldr r1, [r1]
-	adds r1, r1, r2
-	ldr r2, _081B7E44
-	movs r0, #4
-	movs r3, #3
-	bl DoEasyChatScreen
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B7E34: .4byte gPartyMenu
-_081B7E38: .4byte gPlayerParty
-_081B7E3C: .4byte gSaveBlock1Ptr
-_081B7E40: .4byte 0x00002BE0
-_081B7E44: .4byte CB2_ReturnToPartyOrBagMenuFromWritingMail
-	thumb_func_end CB2_WriteMailToGiveMonFromBag
+	.section .text.b6543_after_cb2_writemailtogivemonfrombag, "ax", %progbits
 
 	thumb_func_start CB2_ReturnToPartyOrBagMenuFromWritingMail
 CB2_ReturnToPartyOrBagMenuFromWritingMail:
