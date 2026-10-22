@@ -1,3 +1,20 @@
+#if defined(B6540_TRADE_BUFFERINGAMETRADEMONNAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_0x8004,gSpecialVar_0x8005;
+extern u8 sIngameTrades[],gPlayerParty[],gStringVar1[],gStringVar2[],gSpeciesNames[];
+extern u32 GetMonData(void*,s32,void*);
+extern u8 *StringCopy10(u8*,const u8*),*StringCopy(u8*,const u8*);
+void BufferInGameTradeMonName(void){u8 name[32];u8 *trade=sIngameTrades+(u32)gSpecialVar_0x8004*60;
+GetMonData(gPlayerParty+(u32)gSpecialVar_0x8005*100,2,name);
+StringCopy10(gStringVar1,name);StringCopy(gStringVar2,gSpeciesNames+(u32)*(u16*)(trade+0xc)*6);}
+
+#else
 #if defined(B6531_TRADE_SETREADYTOTRADE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -475,3 +492,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6525 proven ROM-exact pure-C slices */
 
 #endif /* Batch6531 proven ROM-exact pure-C slices */
+
+#endif /* Batch6540 proven ROM-exact pure-C slices */

@@ -125,6 +125,9 @@ add_agbcc_module(B6525_TRADE_PRINTPARTYMONNICKNAME trade_b6525_printpartymonnick
 add_agbcc_module(B6531_TRADE_SETREADYTOTRADE trade_b6531_setreadytotrade NO_APPEND
     SOURCE trade DEFINES B6531_TRADE_SETREADYTOTRADE
     SYMBOL_SIZES "SetReadyToTrade=68")
+add_agbcc_module(B6540_TRADE_BUFFERINGAMETRADEMONNAME trade_b6540_bufferingametrademonname NO_APPEND
+    SOURCE trade DEFINES B6540_TRADE_BUFFERINGAMETRADEMONNAME
+    SYMBOL_SIZES "BufferInGameTradeMonName=100")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -200,6 +203,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6490_after_spritecb_bouncingpokeballdepartend)\n"
     "    \"${C_BUILD_DIR}/trade_b6490_getingametradespeciesinfo.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6490_after_getingametradespeciesinfo)\n"
+    "    \"${C_BUILD_DIR}/trade_b6540_bufferingametrademonname.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6540_after_bufferingametrademonname)\n"
     "    \"${C_BUILD_DIR}/trade_b6475_gettradespecies.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6475_after_gettradespecies)\n"
     "    \"${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o\"(.text)\n"
@@ -257,6 +262,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6522_traderesetreceivedflags.o"
         "${C_BUILD_DIR}/trade_b6525_printpartymonnickname.o"
         "${C_BUILD_DIR}/trade_b6531_setreadytotrade.o"
+        "${C_BUILD_DIR}/trade_b6540_bufferingametrademonname.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -299,4 +305,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6522_traderesetreceivedflags.o"
         "${C_BUILD_DIR}/trade_b6525_printpartymonnickname.o"
         "${C_BUILD_DIR}/trade_b6531_setreadytotrade.o"
+        "${C_BUILD_DIR}/trade_b6540_bufferingametrademonname.o"
     VERBATIM)

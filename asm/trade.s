@@ -13368,50 +13368,7 @@ _0807E170: .4byte gPriorityABattleAnimSpriteCallbackDummy
 
 	.section .text.b6490_after_getingametradespeciesinfo, "ax", %progbits
 
-	thumb_func_start BufferInGameTradeMonName
-BufferInGameTradeMonName:
-	push {r4, lr}
-	sub sp, #0x20
-	ldr r0, _0807E20C
-	ldrh r0, [r0]
-	lsls r4, r0, #4
-	subs r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _0807E210
-	adds r4, r4, r0
-	ldr r0, _0807E214
-	ldrh r1, [r0]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _0807E218
-	adds r0, r0, r1
-	movs r1, #2
-	mov r2, sp
-	bl GetMonData
-	ldr r0, _0807E21C
-	mov r1, sp
-	bl StringCopy10
-	ldr r0, _0807E220
-	ldrh r2, [r4, #0xc]
-	lsls r1, r2, #1
-	adds r1, r1, r2
-	lsls r1, r1, #1
-	ldr r2, _0807E224
-	adds r1, r1, r2
-	bl StringCopy
-	add sp, #0x20
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0807E20C: .4byte gSpecialVar_0x8004
-_0807E210: .4byte sIngameTrades
-_0807E214: .4byte gSpecialVar_0x8005
-_0807E218: .4byte gPlayerParty
-_0807E21C: .4byte gStringVar1
-_0807E220: .4byte gStringVar2
-_0807E224: .4byte gSpeciesNames
-	thumb_func_end BufferInGameTradeMonName
+	.section .text.b6540_after_bufferingametrademonname, "ax", %progbits
 
 	thumb_func_start _CreateInGameTradePokemon
 _CreateInGameTradePokemon:
