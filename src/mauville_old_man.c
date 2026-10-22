@@ -1,3 +1,14 @@
+#if defined(B6462_MAUVILLE_OLD_MAN_HASTRAINERSTATINCREASED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sStorytellerPtr;extern u32 StorytellerGetGameStat(u8);extern u32 StorytellerGetRecordedTrainerStat(u32);
+u32 HasTrainerStatIncreased(u32 index){u32 i=index;u8 *base=sStorytellerPtr;base+=4;{u8 value=base[i];u32 current=StorytellerGetGameStat(value);u32 past=StorytellerGetRecordedTrainerStat(i);if(current>past)return 1;return 0;}}
+#else
 #if defined(B6458_MAUVILLE_OLD_MAN_SCRSPECIAL_GIDDYSHOULDTELLANOTHERTALE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -257,3 +268,5 @@ void SetupTrader(void) { Storyteller_ResetFlag(); }
 #endif /* Batch6455 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6462 proven ROM-exact pure-C slices */

@@ -1248,32 +1248,7 @@ _08121074: .4byte sStorytellerPtr
 
 	.section .text.b6386_after_storytellersetrecordedtrainerstat, "ax", %progbits
 
-	thumb_func_start HasTrainerStatIncreased
-HasTrainerStatIncreased:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	ldr r0, _081210BC
-	ldr r0, [r0]
-	adds r0, #4
-	adds r0, r0, r5
-	ldrb r0, [r0]
-	bl StorytellerGetGameStat
-	adds r4, r0, #0
-	adds r0, r5, #0
-	bl StorytellerGetRecordedTrainerStat
-	cmp r4, r0
-	bhi _081210C0
-	movs r0, #0
-	b _081210C2
-	.align 2, 0
-_081210BC: .4byte sStorytellerPtr
-_081210C0:
-	movs r0, #1
-_081210C2:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end HasTrainerStatIncreased
+	.section .text.b6462_after_hastrainerstatincreased, "ax", %progbits
 
 	.section .text.b6455_after_getstorybystattellerplayername, "ax", %progbits
 

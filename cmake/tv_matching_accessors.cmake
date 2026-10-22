@@ -75,6 +75,9 @@ add_agbcc_module(B6460_TV_INCREMENTDAILYPLANTEDBERRIES tv_b6460_incrementdailypl
 add_agbcc_module(B6460_TV_INCREMENTDAILYBATTLEPOINTS tv_b6460_incrementdailybattlepoints NO_APPEND
     SOURCE tv DEFINES B6460_TV_INCREMENTDAILYBATTLEPOINTS
     SYMBOL_SIZES "IncrementDailyBattlePoints=40")
+add_agbcc_module(B6462_TV_TV_STORE_ID_2X tv_b6462_tv_store_id_2x NO_APPEND
+    SOURCE tv DEFINES B6462_TV_TV_STORE_ID_2X
+    SYMBOL_SIZES "tv_store_id_2x=40")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -86,6 +89,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6435_after_turnontvscreen)\n"
     "    \"${C_BUILD_DIR}/tv_b6406_tv_store_id_3x.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6406_after_tv_store_id_3x)\n"
+    "    \"${C_BUILD_DIR}/tv_b6462_tv_store_id_2x.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6462_after_tv_store_id_2x)\n"
     "    \"${C_BUILD_DIR}/tv_noop_interview_b6085.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6085_tv_after_interview)\n"
     "    \"${C_BUILD_DIR}/tv_setpokemonanglerspecies.o\"(.text)\n"
@@ -165,6 +170,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6451_incrementdailyberryblender.o"
         "${C_BUILD_DIR}/tv_b6460_incrementdailyplantedberries.o"
         "${C_BUILD_DIR}/tv_b6460_incrementdailybattlepoints.o"
+        "${C_BUILD_DIR}/tv_b6462_tv_store_id_2x.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -193,4 +199,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6451_incrementdailyberryblender.o"
         "${C_BUILD_DIR}/tv_b6460_incrementdailyplantedberries.o"
         "${C_BUILD_DIR}/tv_b6460_incrementdailybattlepoints.o"
+        "${C_BUILD_DIR}/tv_b6462_tv_store_id_2x.o"
     VERBATIM)

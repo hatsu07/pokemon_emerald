@@ -65,6 +65,9 @@ add_agbcc_module(B6451_DAYCARE_GETNUMLEVELSGAINEDFROMSTEPS daycare_b6451_getnuml
 add_agbcc_module(B6458_DAYCARE_GETDAYCARECOST daycare_b6458_getdaycarecost NO_APPEND
     SOURCE daycare DEFINES B6458_DAYCARE_GETDAYCARECOST
     SYMBOL_SIZES "GetDaycareCost=44")
+add_agbcc_module(B6462_DAYCARE_EGGGROUPSOVERLAP daycare_b6462_egggroupsoverlap NO_APPEND
+    SOURCE daycare DEFINES B6462_DAYCARE_EGGGROUPSOVERLAP
+    SYMBOL_SIZES "EggGroupsOverlap=48")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -108,6 +111,8 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getdaycaremonnicknames)\n"
     "    \"${C_BUILD_DIR}/daycare_b6442_getdaycarepokemoncount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6442_after_getdaycarepokemoncount)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6462_egggroupsoverlap.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6462_after_egggroupsoverlap)\n"
     "    \"${C_BUILD_DIR}/daycare_getdaycarecompatibilityscorefromsave.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getdaycarecompatibilityscorefromsave)\n"
     "    \"${C_BUILD_DIR}/daycare_b6444_appendmongendersymbol.o\"(.text)\n"
@@ -143,6 +148,7 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6451_takeselectedpokemonmonfromdaycareshiftslots.o"
         "${C_BUILD_DIR}/daycare_b6451_getnumlevelsgainedfromsteps.o"
         "${C_BUILD_DIR}/daycare_b6458_getdaycarecost.o"
+        "${C_BUILD_DIR}/daycare_b6462_egggroupsoverlap.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -167,4 +173,5 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6451_takeselectedpokemonmonfromdaycareshiftslots.o"
         "${C_BUILD_DIR}/daycare_b6451_getnumlevelsgainedfromsteps.o"
         "${C_BUILD_DIR}/daycare_b6458_getdaycarecost.o"
+        "${C_BUILD_DIR}/daycare_b6462_egggroupsoverlap.o"
     VERBATIM)

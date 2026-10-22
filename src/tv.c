@@ -1,3 +1,14 @@
+#if defined(B6462_TV_TV_STORE_ID_2X)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetPlayerIDAsU32(void);
+void tv_store_id_2x(u8 *dest){u8 *p=dest;u32 id=GetPlayerIDAsU32();u8 *lo=p+32;*lo=id;{u32 upper=id>>8;u8 *hi=p+33;*hi=upper;hi++;*hi=id;{u8 *last=p+35;*last=upper;}}}
+#else
 #if defined(B6460_TV_INCREMENTDAILYPLANTEDBERRIES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -290,3 +301,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6460 proven ROM-exact pure-C slices */
+
+#endif /* Batch6462 proven ROM-exact pure-C slices */

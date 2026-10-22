@@ -293,28 +293,7 @@ ScrCmd_compare_local_to_local:
 	bx r1
 	thumb_func_end ScrCmd_compare_local_to_local
 
-	thumb_func_start ScrCmd_compare_local_to_value
-ScrCmd_compare_local_to_value:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r2, [r4, #8]
-	ldrb r1, [r2]
-	lsls r1, r1, #2
-	adds r0, #0x64
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	adds r2, #1
-	str r2, [r4, #8]
-	ldrb r1, [r2]
-	adds r2, #1
-	str r2, [r4, #8]
-	bl compare_012
-	strb r0, [r4, #2]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ScrCmd_compare_local_to_value
+	.section .text.b6462_after_scrcmd_compare_local_to_value, "ax", %progbits
 
 	thumb_func_start ScrCmd_compare_local_to_addr
 ScrCmd_compare_local_to_addr:

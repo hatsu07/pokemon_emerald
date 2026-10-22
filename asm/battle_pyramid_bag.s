@@ -914,30 +914,7 @@ _081C4EC0: .4byte 0x00000B5E
 _081C4EC4: .4byte gPyramidBagMenuState + 8
 	thumb_func_end AddScrollArrow
 
-	thumb_func_start RemoveScrollArrow
-RemoveScrollArrow:
-	push {r4, lr}
-	ldr r4, _081C4EEC
-	ldr r0, [r4]
-	ldr r2, _081C4EF0
-	adds r1, r0, r2
-	ldrb r0, [r1]
-	cmp r0, #0xff
-	beq _081C4EE6
-	bl RemoveScrollIndicatorArrowPair
-	ldr r0, [r4]
-	ldr r1, _081C4EF0
-	adds r0, r0, r1
-	movs r1, #0xff
-	strb r1, [r0]
-_081C4EE6:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C4EEC: .4byte gPyramidBagMenu
-_081C4EF0: .4byte 0x816
-	thumb_func_end RemoveScrollArrow
+	.section .text.b6462_after_removescrollarrow, "ax", %progbits
 
 	thumb_func_start CreatePyramidBagInputTask
 CreatePyramidBagInputTask:

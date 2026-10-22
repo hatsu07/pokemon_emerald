@@ -1,3 +1,13 @@
+#if defined(B6462_DAYCARE_EGGGROUPSOVERLAP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+u32 EggGroupsOverlap(u16 *first,u16 *second){u16 *b=second;s32 i=0;u16 *p=first;do{s32 j=0;u16 species=*p;u16 *q=b;do{u16 other=*q;if(species!=other){q++;j++;}else return 1;}while(j<=1);p++;i++;}while(i<=1);return 0;}
+#else
 #if defined(B6458_DAYCARE_GETDAYCARECOST)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -256,3 +266,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6462 proven ROM-exact pure-C slices */

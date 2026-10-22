@@ -111,6 +111,9 @@ add_agbcc_module(B6458_LINK_STARTSENDINGKEYSTOLINK link_b6458_startsendingkeysto
 add_agbcc_module(B6458_LINK_SETBLOCKRECEIVEDFLAG link_b6458_setblockreceivedflag NO_APPEND
     SOURCE link DEFINES B6458_LINK_SETBLOCKRECEIVEDFLAG
     SYMBOL_SIZES "SetBlockReceivedFlag=44")
+add_agbcc_module(B6462_LINK_INITLINK link_b6462_initlink NO_APPEND
+    SOURCE link DEFINES B6462_LINK_INITLINK
+    SYMBOL_SIZES "InitLink=44")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -120,6 +123,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_task_destroyself)\n"
     "    \"${C_BUILD_DIR}/link_setlocallinkplayerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlocallinkplayerid)\n"
+    "    \"${C_BUILD_DIR}/link_b6462_initlink.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6462_after_initlink)\n"
     "    \"${C_BUILD_DIR}/link_b6458_startsendingkeystolink.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6458_after_startsendingkeystolink)\n"
     "    \"${C_BUILD_DIR}/link_b6435_linkcb_sendheldkeys.o\"(.text)\n"
@@ -249,6 +254,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6455_getsavedlinkplayercountasbitflags.o"
         "${C_BUILD_DIR}/link_b6458_startsendingkeystolink.o"
         "${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o"
+        "${C_BUILD_DIR}/link_b6462_initlink.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -293,4 +299,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6455_getsavedlinkplayercountasbitflags.o"
         "${C_BUILD_DIR}/link_b6458_startsendingkeystolink.o"
         "${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o"
+        "${C_BUILD_DIR}/link_b6462_initlink.o"
     VERBATIM)

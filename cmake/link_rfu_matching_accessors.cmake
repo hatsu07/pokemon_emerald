@@ -151,6 +151,9 @@ add_agbcc_module(B6458_LINK_RFU_RFUHASERRORED link_rfu_b6458_rfuhaserrored NO_AP
 add_agbcc_module(B6460_LINK_RFU_RFU_LMAN_MANAGERCHANGEAGBCLOCKMASTER link_rfu_b6460_rfu_lman_managerchangeagbclockmaster NO_APPEND
     SOURCE link_rfu DEFINES B6460_LINK_RFU_RFU_LMAN_MANAGERCHANGEAGBCLOCKMASTER
     SYMBOL_SIZES "rfu_LMAN_managerChangeAgbClockMaster=32")
+add_agbcc_module(B6462_LINK_RFU_AREALLPLAYERSREADYTORECEIVE link_rfu_b6462_areallplayersreadytoreceive NO_APPEND
+    SOURCE link_rfu DEFINES B6462_LINK_RFU_AREALLPLAYERSREADYTORECEIVE
+    SYMBOL_SIZES "AreAllPlayersReadyToReceive=40")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -200,6 +203,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_set_zero)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6426_rfu_setberryblenderlinkcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6426_after_rfu_setberryblenderlinkcallback)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6462_areallplayersreadytoreceive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6462_after_areallplayersreadytoreceive)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6371_resetsenddatamanager.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_resetsenddatamanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6442_rfu_sendblockrequest.o\"(.text)\n"
@@ -316,6 +321,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6455_waitrfustate.o"
         "${C_BUILD_DIR}/link_rfu_b6458_rfuhaserrored.o"
         "${C_BUILD_DIR}/link_rfu_b6460_rfu_lman_managerchangeagbclockmaster.o"
+        "${C_BUILD_DIR}/link_rfu_b6462_areallplayersreadytoreceive.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -369,4 +375,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6455_waitrfustate.o"
         "${C_BUILD_DIR}/link_rfu_b6458_rfuhaserrored.o"
         "${C_BUILD_DIR}/link_rfu_b6460_rfu_lman_managerchangeagbclockmaster.o"
+        "${C_BUILD_DIR}/link_rfu_b6462_areallplayersreadytoreceive.o"
     VERBATIM)

@@ -1,3 +1,14 @@
+#if defined(B6462_BATTLE_PYRAMID_BAG_REMOVESCROLLARROW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gPyramidBagMenu; extern void RemoveScrollIndicatorArrowPair(u8);
+void RemoveScrollArrow(void){u8 **menu=&gPyramidBagMenu; u8 *p=*menu; u16 off=0x816; u8 *target=p+off; if(*target!=0xff){RemoveScrollIndicatorArrowPair(*target);*(gPyramidBagMenu+off)=0xff;}}
+#else
 #if defined(B6460_BATTLE_PYRAMID_BAG_CLOSEBATTLEPYRAMIDBAG)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -222,3 +233,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6460 proven ROM-exact pure-C slices */
+
+#endif /* Batch6462 proven ROM-exact pure-C slices */

@@ -1408,28 +1408,7 @@ _080ED578: .4byte gGameLanguage
 
 	.section .text.b6406_after_tv_store_id_3x, "ax", %progbits
 
-	thumb_func_start tv_store_id_2x
-tv_store_id_2x:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl GetPlayerIDAsU32
-	adds r1, r4, #0
-	adds r1, #0x20
-	strb r0, [r1]
-	lsrs r1, r0, #8
-	adds r2, r4, #0
-	adds r2, #0x21
-	strb r1, [r2]
-	adds r2, #1
-	strb r0, [r2]
-	adds r0, r4, #0
-	adds r0, #0x23
-	strb r1, [r0]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end tv_store_id_2x
+	.section .text.b6462_after_tv_store_id_2x, "ax", %progbits
 
 	thumb_func_start InterviewAfter_ContestLiveUpdates
 InterviewAfter_ContestLiveUpdates:

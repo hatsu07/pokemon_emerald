@@ -2149,37 +2149,7 @@ _0807071A:
 
 	.section .text.b6442_after_getdaycarepokemoncount, "ax", %progbits
 
-	thumb_func_start EggGroupsOverlap
-EggGroupsOverlap:
-	push {r4, r5, r6, lr}
-	adds r5, r1, #0
-	movs r4, #0
-	adds r1, r0, #0
-_0807074C:
-	movs r3, #0
-	ldrh r0, [r1]
-	adds r2, r5, #0
-_08070752:
-	ldrh r6, [r2]
-	cmp r0, r6
-	bne _0807075C
-	movs r0, #1
-	b _0807076E
-_0807075C:
-	adds r2, #2
-	adds r3, #1
-	cmp r3, #1
-	ble _08070752
-	adds r1, #2
-	adds r4, #1
-	cmp r4, #1
-	ble _0807074C
-	movs r0, #0
-_0807076E:
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	thumb_func_end EggGroupsOverlap
+	.section .text.b6462_after_egggroupsoverlap, "ax", %progbits
 
 	thumb_func_start GetDaycareCompatibilityScore
 GetDaycareCompatibilityScore:

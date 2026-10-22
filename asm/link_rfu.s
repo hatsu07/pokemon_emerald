@@ -7778,32 +7778,7 @@ _0800F734:
 	.align 2, 0
 	thumb_func_end RfuHandleReceiveCommand
 
-	thumb_func_start AreAllPlayersReadyToReceive
-AreAllPlayersReadyToReceive:
-	push {lr}
-	movs r2, #0
-	ldr r0, _0800F758
-	adds r1, r0, #0
-	adds r1, #0x92
-_0800F74E:
-	ldrb r0, [r1]
-	cmp r0, #0
-	beq _0800F75C
-	movs r0, #0
-	b _0800F766
-	.align 2, 0
-_0800F758: .4byte sRfuLinkWork8
-_0800F75C:
-	adds r1, #0x14
-	adds r2, #1
-	cmp r2, #4
-	ble _0800F74E
-	movs r0, #1
-_0800F766:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end AreAllPlayersReadyToReceive
+	.section .text.b6462_after_areallplayersreadytoreceive, "ax", %progbits
 
 	thumb_func_start AreAllPlayersFinishedReceiving
 AreAllPlayersFinishedReceiving:

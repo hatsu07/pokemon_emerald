@@ -348,29 +348,7 @@ VBlankCB_LinkError:
 	.align 2, 0
 	thumb_func_end VBlankCB_LinkError
 
-	thumb_func_start InitLink
-InitLink:
-	push {lr}
-	ldr r3, _0800928C
-	ldr r1, _08009290
-	ldr r2, _08009294
-	adds r0, r1, #0
-	adds r0, #0xe
-_08009278:
-	strh r2, [r0]
-	subs r0, #2
-	cmp r0, r1
-	bge _08009278
-	movs r0, #1
-	strb r0, [r3]
-	bl EnableSerial
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800928C: .4byte sLinkOpen
-_08009290: .4byte sLinkWork35
-_08009294: .4byte 0x0000EFFF
-	thumb_func_end InitLink
+	.section .text.b6462_after_initlink, "ax", %progbits
 
 	thumb_func_start Task_TriggerHandshake
 Task_TriggerHandshake:

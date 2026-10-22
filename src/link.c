@@ -1,3 +1,14 @@
+#if defined(B6462_LINK_INITLINK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sLinkOpen;extern u16 sLinkWork35[];extern void EnableSerial(void);
+void InitLink(void){u8 *open=&sLinkOpen;u16 *start=sLinkWork35;u16 fill=0xefff;u16 *cur=start+7;do{*cur=fill;--cur;}while((s32)cur>=(s32)start);*open=1;EnableSerial();}
+#else
 #if defined(B6458_LINK_STARTSENDINGKEYSTOLINK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -400,3 +411,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6455 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6462 proven ROM-exact pure-C slices */

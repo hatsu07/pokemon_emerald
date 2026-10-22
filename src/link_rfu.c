@@ -1,3 +1,14 @@
+#if defined(B6462_LINK_RFU_AREALLPLAYERSREADYTORECEIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork8[];
+u32 AreAllPlayersReadyToReceive(void){s32 i=0;u8 *base=sRfuLinkWork8;u8 *p=base+146;do{if(*p==0){p+=20;++i;}else{return 0;}}while(i<=4);return 1;}
+#else
 #if defined(B6460_LINK_RFU_RFU_LMAN_MANAGERCHANGEAGBCLOCKMASTER)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -540,3 +551,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6460 proven ROM-exact pure-C slices */
+
+#endif /* Batch6462 proven ROM-exact pure-C slices */
