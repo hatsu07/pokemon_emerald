@@ -3831,33 +3831,7 @@ _0802C568:
 	.align 2, 0
 	thumb_func_end GetPrizeQuantity
 
-	thumb_func_start GetQuantityLimitedByBag
-GetQuantityLimitedByBag:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-	lsls r1, r1, #0x10
-	lsrs r4, r1, #0x10
-	b _0802C586
-_0802C580:
-	subs r0, r4, #1
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-_0802C586:
-	cmp r4, #0
-	beq _0802C598
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl CheckBagHasSpace
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0802C580
-_0802C598:
-	adds r0, r4, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end GetQuantityLimitedByBag
+	.section .text.b6485_after_getquantitylimitedbybag, "ax", %progbits
 
 	.section .text.b6442_after_getnumpokejumpplayers, "ax", %progbits
 

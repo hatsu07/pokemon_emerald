@@ -128,6 +128,12 @@ add_agbcc_module(B6482_NAMING_SCREEN_GETKEYROLEATCURSORPOS naming_screen_b6482_g
 add_agbcc_module(B6482_NAMING_SCREEN_KEYBOARDKEYHANDLER_OK naming_screen_b6482_keyboardkeyhandler_ok NO_APPEND
     SOURCE naming_screen DEFINES B6482_NAMING_SCREEN_KEYBOARDKEYHANDLER_OK
     SYMBOL_SIZES "KeyboardKeyHandler_OK=60")
+add_agbcc_module(B6485_NAMING_SCREEN_MAINSTATE_WAITFADEIN naming_screen_b6485_mainstate_waitfadein NO_APPEND
+    SOURCE naming_screen DEFINES B6485_NAMING_SCREEN_MAINSTATE_WAITFADEIN
+    SYMBOL_SIZES "MainState_WaitFadeIn=60")
+add_agbcc_module(B6485_NAMING_SCREEN_NAMINGSCREEN_CREATEPCICON naming_screen_b6485_namingscreen_createpcicon NO_APPEND
+    SOURCE naming_screen DEFINES B6485_NAMING_SCREEN_NAMINGSCREEN_CREATEPCICON
+    SYMBOL_SIZES "NamingScreen_CreatePCIcon=64")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -139,6 +145,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6451_after_isplayerorwaldanamingscreen)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6453_namingscreen_pagetonextgfxid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6453_after_namingscreen_pagetonextgfxid)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6485_mainstate_waitfadein.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6485_after_mainstate_waitfadein)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6426_mainstate_handleinput.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6426_after_mainstate_handleinput)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6475_mainstate_beginfadeinout.o\"(.text)\n"
@@ -173,6 +181,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_pageswapspriteidle)\n"
     "    \"${C_BUILD_DIR}/naming_screen_taskdummy2_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_taskdummy2)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6485_namingscreen_createpcicon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6485_after_namingscreen_createpcicon)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6465_keyboardkeyhandler_page.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6465_after_keyboardkeyhandler_page)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6458_keyboardkeyhandler_backspace.o\"(.text)\n"
@@ -257,6 +267,8 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6475_mainstate_beginfadeinout.o"
         "${C_BUILD_DIR}/naming_screen_b6482_getkeyroleatcursorpos.o"
         "${C_BUILD_DIR}/naming_screen_b6482_keyboardkeyhandler_ok.o"
+        "${C_BUILD_DIR}/naming_screen_b6485_mainstate_waitfadein.o"
+        "${C_BUILD_DIR}/naming_screen_b6485_namingscreen_createpcicon.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -298,4 +310,6 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6475_mainstate_beginfadeinout.o"
         "${C_BUILD_DIR}/naming_screen_b6482_getkeyroleatcursorpos.o"
         "${C_BUILD_DIR}/naming_screen_b6482_keyboardkeyhandler_ok.o"
+        "${C_BUILD_DIR}/naming_screen_b6485_mainstate_waitfadein.o"
+        "${C_BUILD_DIR}/naming_screen_b6485_namingscreen_createpcicon.o"
     VERBATIM)

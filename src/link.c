@@ -1,3 +1,37 @@
+#if defined(B6485_LINK_CLOSELINK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sLinkWork37,gWirelessCommType,sLinkOpen;extern void LinkRfu_Shutdown(void),DisableSerial(void);
+void CloseLink(void){sLinkWork37=0;if(gWirelessCommType)LinkRfu_Shutdown();sLinkOpen=0;DisableSerial();}
+
+#elif defined(B6485_LINK_SETBERRYBLENDERLINKCALLBACK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 sBerryBlenderKeySendAttempts;extern u8 gWirelessCommType;extern BFn sLinkWork39;extern void Rfu_SetBerryBlenderLinkCallback(void),LinkCB_BerryBlenderSendHeldKeys(void);
+void SetBerryBlenderLinkCallback(void){sBerryBlenderKeySendAttempts=0;if(gWirelessCommType)Rfu_SetBerryBlenderLinkCallback();else sLinkWork39=LinkCB_BerryBlenderSendHeldKeys;}
+
+#elif defined(B6485_LINK_RESETBLOCKRECEIVEDFLAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gWirelessCommType,sLinkWork21[];extern void Rfu_ResetBlockReceivedFlag(u8);
+void ResetBlockReceivedFlag(u8 which){if(gWirelessCommType==1){Rfu_ResetBlockReceivedFlag(which);}else{u8 *p=&sLinkWork21[which];if(*p)*p=0;}}
+
+#else
 #if defined(B6480_LINK_ISLINKTASKFINISHED)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -540,3 +574,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6475 proven ROM-exact pure-C slices */
 
 #endif /* Batch6480 proven ROM-exact pure-C slices */
+
+#endif /* Batch6485 proven ROM-exact pure-C slices */

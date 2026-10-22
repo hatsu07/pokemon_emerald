@@ -732,35 +732,7 @@ _080E28E8: .4byte 0x00001E12
 _080E28EC: .4byte 0x00001E10
 	thumb_func_end MainState_BeginFadeIn
 
-	thumb_func_start MainState_WaitFadeIn
-MainState_WaitFadeIn:
-	push {lr}
-	ldr r0, _080E2920
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _080E2918
-	movs r0, #1
-	bl SetInputState
-	movs r0, #1
-	bl SetCursorFlashing
-	ldr r0, _080E2924
-	ldr r1, [r0]
-	ldr r0, _080E2928
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	adds r0, #1
-	strb r0, [r1]
-_080E2918:
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080E2920: .4byte gPaletteFade
-_080E2924: .4byte sNamingScreen
-_080E2928: .4byte 0x00001E10
-	thumb_func_end MainState_WaitFadeIn
+	.section .text.b6485_after_mainstate_waitfadein, "ax", %progbits
 
 	.section .text.b6426_after_mainstate_handleinput, "ax", %progbits
 
@@ -2482,36 +2454,7 @@ _080E38A4: .4byte gPriorityABattleAnimSpriteCallbackDummy
 _080E38A8: .4byte gSprites
 	thumb_func_end NamingScreen_CreatePlayerIcon
 
-	thumb_func_start NamingScreen_CreatePCIcon
-NamingScreen_CreatePCIcon:
-	push {r4, lr}
-	ldr r0, _080E38E0
-	movs r1, #0x38
-	movs r2, #0x29
-	movs r3, #0
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r4, r0, #4
-	adds r4, r4, r0
-	lsls r4, r4, #2
-	ldr r0, _080E38E4
-	adds r4, r4, r0
-	ldr r1, _080E38E8
-	adds r0, r4, #0
-	bl SetSubspriteTables
-	ldrb r0, [r4, #5]
-	movs r1, #0xc
-	orrs r0, r1
-	strb r0, [r4, #5]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E38E0: .4byte sSpriteTemplate_PCIcon
-_080E38E4: .4byte gSprites
-_080E38E8: .4byte sSubspriteTable_PCIcon
-	thumb_func_end NamingScreen_CreatePCIcon
+	.section .text.b6485_after_namingscreen_createpcicon, "ax", %progbits
 
 	thumb_func_start NamingScreen_CreateMonIcon
 NamingScreen_CreateMonIcon:

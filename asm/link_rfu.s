@@ -8459,31 +8459,7 @@ _0800FD5C: .4byte sRfuLinkWork8
 _0800FD60: .4byte WaitAllReadyToCloseLink
 	thumb_func_end SendReadyCloseLink
 
-	thumb_func_start Task_TryReadyCloseLink
-Task_TryReadyCloseLink:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r3, r0, #0x18
-	ldr r2, _0800FD88
-	ldr r0, [r2]
-	cmp r0, #0
-	bne _0800FD84
-	ldr r1, _0800FD8C
-	adds r0, r2, r1
-	movs r1, #1
-	strb r1, [r0]
-	ldr r0, _0800FD90
-	str r0, [r2]
-	adds r0, r3, #0
-	bl DestroyTask
-_0800FD84:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800FD88: .4byte sRfuLinkWork8
-_0800FD8C: .4byte 0x991
-_0800FD90: .4byte SendReadyCloseLink
-	thumb_func_end Task_TryReadyCloseLink
+	.section .text.b6485_after_task_tryreadycloselink, "ax", %progbits
 
 	.section .text.b6470_after_task_add_05_task_del_08fa224_when_no_rfufunc, "ax", %progbits
 

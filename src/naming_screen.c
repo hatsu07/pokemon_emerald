@@ -1,3 +1,26 @@
+#if defined(B6485_NAMING_SCREEN_MAINSTATE_WAITFADEIN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPaletteFade[],*sNamingScreen;extern void SetInputState(u8),SetCursorFlashing(u8);
+u8 MainState_WaitFadeIn(void){if(!(gPaletteFade[7]&0x80)){SetInputState(1);SetCursorFlashing(1);sNamingScreen[0x1e10]++;}return 0;}
+
+#elif defined(B6485_NAMING_SCREEN_NAMINGSCREEN_CREATEPCICON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sSpriteTemplate_PCIcon[],gSprites[],sSubspriteTable_PCIcon[];extern u8 CreateSprite(const void*,s16,s16,u8);extern void SetSubspriteTables(void*,const void*);
+void NamingScreen_CreatePCIcon(void){u8 id=CreateSprite(sSpriteTemplate_PCIcon,0x38,0x29,0);u8 *p=gSprites+(u32)id*68;SetSubspriteTables(p,sSubspriteTable_PCIcon);p[5]|=12;}
+
+#else
 #if defined(B6482_NAMING_SCREEN_GETKEYROLEATCURSORPOS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -438,3 +461,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6475 proven ROM-exact pure-C slices */
 
 #endif /* Batch6482 proven ROM-exact pure-C slices */
+
+#endif /* Batch6485 proven ROM-exact pure-C slices */

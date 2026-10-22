@@ -456,29 +456,7 @@ _0800937C: .4byte sLinkWork30
 _08009380: .4byte sLinkWork29
 	thumb_func_end OpenLink
 
-	thumb_func_start CloseLink
-CloseLink:
-	push {r4, lr}
-	ldr r0, _080093A8
-	movs r4, #0
-	strb r4, [r0]
-	ldr r0, _080093AC
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _08009398
-	bl LinkRfu_Shutdown
-_08009398:
-	ldr r0, _080093B0
-	strb r4, [r0]
-	bl DisableSerial
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080093A8: .4byte sLinkWork37
-_080093AC: .4byte gWirelessCommType
-_080093B0: .4byte sLinkOpen
-	thumb_func_end CloseLink
+	.section .text.b6485_after_closelink, "ax", %progbits
 
 	thumb_func_start TestBlockTransfer
 TestBlockTransfer:
@@ -1905,32 +1883,7 @@ _08009FAC: .4byte LinkCB_BlockSendEnd
 
 	.section .text.b6442_after_linkcb_berryblendersendheldkeys, "ax", %progbits
 
-	thumb_func_start SetBerryBlenderLinkCallback
-SetBerryBlenderLinkCallback:
-	push {lr}
-	ldr r1, _08009FF4
-	movs r0, #0
-	str r0, [r1]
-	ldr r0, _08009FF8
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _08009FFC
-	bl Rfu_SetBerryBlenderLinkCallback
-	b _0800A002
-	.align 2, 0
-_08009FF4: .4byte sBerryBlenderKeySendAttempts
-_08009FF8: .4byte gWirelessCommType
-_08009FFC:
-	ldr r1, _0800A008
-	ldr r0, _0800A00C
-	str r0, [r1]
-_0800A002:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A008: .4byte sLinkWork39
-_0800A00C: .4byte LinkCB_BerryBlenderSendHeldKeys
-	thumb_func_end SetBerryBlenderLinkCallback
+	.section .text.b6485_after_setberryblenderlinkcallback, "ax", %progbits
 
 
 	.section .text.link_after_getberryblenderkeysendattempts, "ax", %progbits
@@ -2053,34 +2006,7 @@ _0800A1A6:
 _0800A1AC: .4byte sLinkWork21
 	thumb_func_end ResetBlockReceivedFlags
 
-	thumb_func_start ResetBlockReceivedFlag
-ResetBlockReceivedFlag:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	ldr r0, _0800A1C8
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _0800A1CC
-	adds r0, r1, #0
-	bl Rfu_ResetBlockReceivedFlag
-	b _0800A1DA
-	.align 2, 0
-_0800A1C8: .4byte gWirelessCommType
-_0800A1CC:
-	ldr r0, _0800A1E0
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	cmp r0, #0
-	beq _0800A1DA
-	movs r0, #0
-	strb r0, [r1]
-_0800A1DA:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A1E0: .4byte sLinkWork21
-	thumb_func_end ResetBlockReceivedFlag
+	.section .text.b6485_after_resetblockreceivedflag, "ax", %progbits
 
 	.section .text.b6411_after_checkshouldadvancelinkstate, "ax", %progbits
 

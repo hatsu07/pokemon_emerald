@@ -1,3 +1,15 @@
+#if defined(B6485_ITEM_MENU_BAG_MENU_ADD_LIST_SCROLL_ARROW_INDICATORS_MAYBE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gBagMenu,gBagPosition[],sBagScrollArrowsTemplate[];extern u8 AddScrollIndicatorArrowPair(const void*,void*);
+void bag_menu_add_list_scroll_arrow_indicators_maybe(void){u8 *p=gBagMenu;if((p[0x81b]&15)!=1 && p[0x81f]==0xff){u8 id=AddScrollIndicatorArrowPair(sBagScrollArrowsTemplate,gBagPosition+6);gBagMenu[0x81f]=id;}}
+
+#else
 #if defined(B6482_ITEM_MENU_ISVALIDCONTEXTMENUPOS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -348,3 +360,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6480 proven ROM-exact pure-C slices */
 
 #endif /* Batch6482 proven ROM-exact pure-C slices */
+
+#endif /* Batch6485 proven ROM-exact pure-C slices */

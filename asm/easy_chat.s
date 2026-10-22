@@ -2604,30 +2604,7 @@ _0811BF10: .4byte sEasyChatScreen
 
 	.section .text.b6437_after_setkeyboardcursorinbuttonwindow, "ax", %progbits
 
-	thumb_func_start SetKeyboardCursorToLastColumn
-SetKeyboardCursorToLastColumn:
-	push {r4, lr}
-	ldr r4, _0811BF50
-	ldr r1, [r4]
-	ldrb r0, [r1, #9]
-	cmp r0, #0
-	bne _0811BF54
-	movs r0, #2
-	strb r0, [r1, #0xa]
-	bl ReduceToValidKeyboardColumn
-	b _0811BF5E
-	.align 2, 0
-_0811BF50: .4byte sEasyChatScreen
-_0811BF54:
-	ldrb r0, [r1, #0xb]
-	bl GetLastAlphabetColumn
-	ldr r1, [r4]
-	strb r0, [r1, #0xa]
-_0811BF5E:
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end SetKeyboardCursorToLastColumn
+	.section .text.b6485_after_setkeyboardcursortolastcolumn, "ax", %progbits
 
 	thumb_func_start MoveWordSelectCursor
 MoveWordSelectCursor:
@@ -3745,33 +3722,7 @@ _0811C814:
 _0811C81C: .4byte sEasyChatScreen
 	thumb_func_end UpdateWordSelectLengthRestriction
 
-	thumb_func_start IsEasyChatWordLengthRestricted
-IsEasyChatWordLengthRestricted:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	ldr r0, _0811C844
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x13]
-	cmp r0, #0
-	beq _0811C848
-	adds r0, r1, #0
-	bl GetEasyChatWordStringLength
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #6
-	bls _0811C848
-	movs r0, #1
-	b _0811C84A
-	.align 2, 0
-_0811C844: .4byte sEasyChatScreen
-_0811C848:
-	movs r0, #0
-_0811C84A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsEasyChatWordLengthRestricted
+	.section .text.b6485_after_iseasychatwordlengthrestricted, "ax", %progbits
 
 	.section .text.b6435_after_initeasychatscreencontrol, "ax", %progbits
 

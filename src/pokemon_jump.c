@@ -1,3 +1,15 @@
+#if defined(B6485_POKEMON_JUMP_GETQUANTITYLIMITEDBYBAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 CheckBagHasSpace(u16,u16);
+u16 GetQuantityLimitedByBag(u16 item,u16 n){while(n && !CheckBagHasSpace(item,n))n--;return n;}
+
+#else
 #if defined(B6482_POKEMON_JUMP_ISPLAYERSMONSTATE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -645,3 +657,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6480 proven ROM-exact pure-C slices */
 
 #endif /* Batch6482 proven ROM-exact pure-C slices */
+
+#endif /* Batch6485 proven ROM-exact pure-C slices */

@@ -596,36 +596,7 @@ _08024BC0:
 	.align 2, 0
 	thumb_func_end DoGameIntro
 
-	thumb_func_start InitCountdown
-InitCountdown:
-	push {r4, lr}
-	ldr r4, _08024BE4
-	ldr r1, [r4]
-	ldrb r0, [r1, #0x10]
-	cmp r0, #0
-	bne _08024BE8
-	bl InitFirstWaveOfBerries
-	ldr r1, [r4]
-	ldrb r0, [r1, #0x10]
-	adds r0, #1
-	strb r0, [r1, #0x10]
-	b _08024BF8
-	.align 2, 0
-_08024BE4: .4byte sDodrioGame
-_08024BE8:
-	movs r0, #0x8c
-	lsls r0, r0, #1
-	adds r1, r1, r0
-	movs r0, #1
-	str r0, [r1]
-	movs r0, #2
-	bl SetGameFunc
-_08024BF8:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end InitCountdown
+	.section .text.b6485_after_initcountdown, "ax", %progbits
 
 	thumb_func_start DoCountdown
 DoCountdown:
@@ -4420,42 +4391,7 @@ _080269E0:
 
 	.section .text.b6437_after_resetreadytostart, "ax", %progbits
 
-	thumb_func_start ReadyToEndGame_Leader
-ReadyToEndGame_Leader:
-	push {r4, lr}
-	ldr r3, _08026A44
-	ldr r1, [r3]
-	adds r2, r1, #0
-	adds r2, #0x40
-	ldrb r0, [r2]
-	cmp r0, #9
-	bls _08026A48
-	movs r4, #0x90
-	lsls r4, r4, #1
-	adds r0, r1, r4
-	ldr r0, [r0]
-	cmp r0, #0
-	bne _08026A48
-	movs r0, #0xa
-	strb r0, [r2]
-	ldr r0, [r3]
-	movs r1, #0x96
-	lsls r1, r1, #1
-	adds r0, r0, r1
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _08026A48
-	movs r0, #1
-	b _08026A4A
-	.align 2, 0
-_08026A44: .4byte sDodrioGame
-_08026A48:
-	movs r0, #0
-_08026A4A:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end ReadyToEndGame_Leader
+	.section .text.b6485_after_readytoendgame_leader, "ax", %progbits
 
 	thumb_func_start ReadyToEndGame_Member
 ReadyToEndGame_Member:

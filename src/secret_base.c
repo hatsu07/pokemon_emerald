@@ -1,3 +1,15 @@
+#if defined(B6485_SECRET_BASE_SECRETBASESBELONGTOSAMEPLAYER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 SecretBasesHaveSameTrainerId(const void*,const void*),SecretBasesHaveSameTrainerName(const void*,const void*);
+u8 SecretBasesBelongToSamePlayer(const u8 *a,const u8 *b){if((a[1]&16)!=(b[1]&16))return 0;if(!SecretBasesHaveSameTrainerId(a,b))return 0;if(!SecretBasesHaveSameTrainerName(a,b))return 0;return 1;}
+
+#else
 #if defined(B6482_SECRET_BASE_ADDREGISTRYMENUSCROLLARROWS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -314,3 +326,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6475 proven ROM-exact pure-C slices */
 
 #endif /* Batch6482 proven ROM-exact pure-C slices */
+
+#endif /* Batch6485 proven ROM-exact pure-C slices */

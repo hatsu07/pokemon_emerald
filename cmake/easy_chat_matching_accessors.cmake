@@ -158,6 +158,12 @@ add_agbcc_module(B6475_EASY_CHAT_SETWINDOWDIMENSIONS easy_chat_b6475_setwindowdi
 add_agbcc_module(B6480_EASY_CHAT_DESTROYWORDSELECTCURSORSPRITE easy_chat_b6480_destroywordselectcursorsprite NO_APPEND
     SOURCE easy_chat DEFINES B6480_EASY_CHAT_DESTROYWORDSELECTCURSORSPRITE
     SYMBOL_SIZES "DestroyWordSelectCursorSprite=44")
+add_agbcc_module(B6485_EASY_CHAT_SETKEYBOARDCURSORTOLASTCOLUMN easy_chat_b6485_setkeyboardcursortolastcolumn NO_APPEND
+    SOURCE easy_chat DEFINES B6485_EASY_CHAT_SETKEYBOARDCURSORTOLASTCOLUMN
+    SYMBOL_SIZES "SetKeyboardCursorToLastColumn=44")
+add_agbcc_module(B6485_EASY_CHAT_ISEASYCHATWORDLENGTHRESTRICTED easy_chat_b6485_iseasychatwordlengthrestricted NO_APPEND
+    SOURCE easy_chat DEFINES B6485_EASY_CHAT_ISEASYCHATWORDLENGTHRESTRICTED
+    SYMBOL_SIZES "IsEasyChatWordLengthRestricted=48")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -189,6 +195,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6444_after_setselectedword)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6437_setkeyboardcursorinbuttonwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6437_after_setkeyboardcursorinbuttonwindow)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6485_setkeyboardcursortolastcolumn.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6485_after_setkeyboardcursortolastcolumn)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6386_getwordindextoreplace.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6386_after_getwordindextoreplace)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6386_getselectedgroupindex.o\"(.text)\n"
@@ -225,6 +233,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_didplayerinputquestionnairephrase1)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_didplayerinputquestionnairephrase2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_didplayerinputquestionnairephrase2)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6485_iseasychatwordlengthrestricted.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6485_after_iseasychatwordlengthrestricted)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6435_initeasychatscreencontrol.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6435_after_initeasychatscreencontrol)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreencontrol.o\"(.text)\n"
@@ -332,6 +342,8 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6472_updatemaincursoronbuttons.o"
         "${C_BUILD_DIR}/easy_chat_b6475_setwindowdimensions.o"
         "${C_BUILD_DIR}/easy_chat_b6480_destroywordselectcursorsprite.o"
+        "${C_BUILD_DIR}/easy_chat_b6485_setkeyboardcursortolastcolumn.o"
+        "${C_BUILD_DIR}/easy_chat_b6485_iseasychatwordlengthrestricted.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -388,4 +400,6 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6472_updatemaincursoronbuttons.o"
         "${C_BUILD_DIR}/easy_chat_b6475_setwindowdimensions.o"
         "${C_BUILD_DIR}/easy_chat_b6480_destroywordselectcursorsprite.o"
+        "${C_BUILD_DIR}/easy_chat_b6485_setkeyboardcursortolastcolumn.o"
+        "${C_BUILD_DIR}/easy_chat_b6485_iseasychatwordlengthrestricted.o"
     VERBATIM)

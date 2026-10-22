@@ -3433,41 +3433,7 @@ _080EB540:
 	.align 2, 0
 	thumb_func_end SecretBasesHaveSameTrainerName
 
-	thumb_func_start SecretBasesBelongToSamePlayer
-SecretBasesBelongToSamePlayer:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	ldrb r2, [r4, #1]
-	movs r0, #0x10
-	adds r1, r0, #0
-	ands r1, r2
-	ldrb r2, [r5, #1]
-	ands r0, r2
-	cmp r1, r0
-	bne _080EB57E
-	adds r0, r4, #0
-	adds r1, r5, #0
-	bl SecretBasesHaveSameTrainerId
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _080EB57E
-	adds r0, r4, #0
-	adds r1, r5, #0
-	bl SecretBasesHaveSameTrainerName
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _080EB57E
-	movs r0, #1
-	b _080EB580
-_080EB57E:
-	movs r0, #0
-_080EB580:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end SecretBasesBelongToSamePlayer
+	.section .text.b6485_after_secretbasesbelongtosameplayer, "ax", %progbits
 
 	thumb_func_start GetSecretBaseIndexFromId
 GetSecretBaseIndexFromId:

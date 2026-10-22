@@ -147,6 +147,15 @@ add_agbcc_module(B6480_PARTY_MENU_ISMONALLOWEDINDODRIOBERRYPICKING party_menu_b6
 add_agbcc_module(B6482_PARTY_MENU_TASK_TRYCREATESELECTIONWINDOW party_menu_b6482_task_trycreateselectionwindow NO_APPEND
     SOURCE party_menu DEFINES B6482_PARTY_MENU_TASK_TRYCREATESELECTIONWINDOW
     SYMBOL_SIZES "Task_TryCreateSelectionWindow=52")
+add_agbcc_module(B6485_PARTY_MENU_DISPLAYPARTYPOKEMONBARDETAIL party_menu_b6485_displaypartypokemonbardetail NO_APPEND
+    SOURCE party_menu DEFINES B6485_PARTY_MENU_DISPLAYPARTYPOKEMONBARDETAIL
+    SYMBOL_SIZES "DisplayPartyPokemonBarDetail=52")
+add_agbcc_module(B6485_PARTY_MENU_TASK_WRITEMAILTOGIVEMONAFTERTEXT party_menu_b6485_task_writemailtogivemonaftertext NO_APPEND
+    SOURCE party_menu DEFINES B6485_PARTY_MENU_TASK_WRITEMAILTOGIVEMONAFTERTEXT
+    SYMBOL_SIZES "Task_WriteMailToGiveMonAfterText=48")
+add_agbcc_module(B6485_PARTY_MENU_TASK_WAITAFTERMULTIPARTNERPARTYSLIDEIN party_menu_b6485_task_waitaftermultipartnerpartyslidein NO_APPEND
+    SOURCE party_menu DEFINES B6485_PARTY_MENU_TASK_WAITAFTERMULTIPARTNERPARTYSLIDEIN
+    SYMBOL_SIZES "Task_WaitAfterMultiPartnerPartySlideIn=48")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -178,6 +187,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymenupalettefrombuffer)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_drawemptyslot.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_drawemptyslot)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6485_displaypartypokemonbardetail.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6485_after_displaypartypokemonbardetail)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6465_removelevelupstatswindow.o\"(.text)\n"
@@ -188,6 +199,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_give)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_summary.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_summary)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6485_task_writemailtogivemonaftertext.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6485_after_task_writemailtogivemonaftertext)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_read.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_read)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6460_movecursortoconfirm.o\"(.text)\n"
@@ -248,6 +261,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_cb2_setupexittobattlescreen)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6472_showpartymenutoshowcasemultibattleparty.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6472_after_showpartymenutoshowcasemultibattleparty)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6485_task_waitaftermultipartnerpartyslidein.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6485_after_task_waitaftermultipartnerpartyslidein)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6439_movemultipartymenuboxsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6439_after_movemultipartymenuboxsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6470_choosemonfordaycare.o\"(.text)\n"
@@ -312,6 +327,9 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6480_isselectedmonnotegg.o"
         "${C_BUILD_DIR}/party_menu_b6480_ismonallowedindodrioberrypicking.o"
         "${C_BUILD_DIR}/party_menu_b6482_task_trycreateselectionwindow.o"
+        "${C_BUILD_DIR}/party_menu_b6485_displaypartypokemonbardetail.o"
+        "${C_BUILD_DIR}/party_menu_b6485_task_writemailtogivemonaftertext.o"
+        "${C_BUILD_DIR}/party_menu_b6485_task_waitaftermultipartnerpartyslidein.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -365,4 +383,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6480_isselectedmonnotegg.o"
         "${C_BUILD_DIR}/party_menu_b6480_ismonallowedindodrioberrypicking.o"
         "${C_BUILD_DIR}/party_menu_b6482_task_trycreateselectionwindow.o"
+        "${C_BUILD_DIR}/party_menu_b6485_displaypartypokemonbardetail.o"
+        "${C_BUILD_DIR}/party_menu_b6485_task_writemailtogivemonaftertext.o"
+        "${C_BUILD_DIR}/party_menu_b6485_task_waitaftermultipartnerpartyslidein.o"
     VERBATIM)

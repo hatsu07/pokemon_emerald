@@ -1,3 +1,26 @@
+#if defined(B6485_DODRIO_BERRY_PICKING_INITCOUNTDOWN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sDodrioGame;extern void InitFirstWaveOfBerries(void),SetGameFunc(u8);
+void InitCountdown(void){u8 **p=&sDodrioGame;u8 *d=*p;if(d[0x10]==0){InitFirstWaveOfBerries();d=*p;d[0x10]++;}else{*(u32*)(d+0x118)=1;SetGameFunc(2);}}
+
+#elif defined(B6485_DODRIO_BERRY_PICKING_READYTOENDGAME_LEADER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sDodrioGame;
+u8 ReadyToEndGame_Leader(void){u8 *d=sDodrioGame;if(d[0x40]>9 && *(u32*)(d+0x120)==0){d[0x40]=10;if(*(u32*)(sDodrioGame+0x12c))return 1;}return 0;}
+
+#else
 #if defined(B6467_DODRIO_BERRY_PICKING_STOPGFXFUNCS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -301,3 +324,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6467 proven ROM-exact pure-C slices */
+
+#endif /* Batch6485 proven ROM-exact pure-C slices */

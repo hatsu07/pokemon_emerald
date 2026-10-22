@@ -69,6 +69,9 @@ add_agbcc_module(B6475_SECRET_BASE_ISCURSECRETBASEOWNEDBYANOTHERPLAYER secret_ba
 add_agbcc_module(B6482_SECRET_BASE_ADDREGISTRYMENUSCROLLARROWS secret_base_b6482_addregistrymenuscrollarrows NO_APPEND
     SOURCE secret_base DEFINES B6482_SECRET_BASE_ADDREGISTRYMENUSCROLLARROWS
     SYMBOL_SIZES "AddRegistryMenuScrollArrows=76")
+add_agbcc_module(B6485_SECRET_BASE_SECRETBASESBELONGTOSAMEPLAYER secret_base_b6485_secretbasesbelongtosameplayer NO_APPEND
+    SOURCE secret_base DEFINES B6485_SECRET_BASE_SECRETBASESBELONGTOSAMEPLAYER
+    SYMBOL_SIZES "SecretBasesBelongToSamePlayer=64")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -118,6 +121,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6421_after_prepsecretbasebattleflags)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6460_secretbaseshavesametrainerid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6460_after_secretbaseshavesametrainerid)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6485_secretbasesbelongtosameplayer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6485_after_secretbasesbelongtosameplayer)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_trysaveregisteredduplicate)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6446_clearjapanesesecretbases.o\"(.text)\n"
@@ -153,6 +158,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6465_clearandleavesecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6475_iscursecretbaseownedbyanotherplayer.o"
         "${C_BUILD_DIR}/secret_base_b6482_addregistrymenuscrollarrows.o"
+        "${C_BUILD_DIR}/secret_base_b6485_secretbasesbelongtosameplayer.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -179,4 +185,5 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6465_clearandleavesecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6475_iscursecretbaseownedbyanotherplayer.o"
         "${C_BUILD_DIR}/secret_base_b6482_addregistrymenuscrollarrows.o"
+        "${C_BUILD_DIR}/secret_base_b6485_secretbasesbelongtosameplayer.o"
     VERBATIM)

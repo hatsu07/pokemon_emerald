@@ -5188,34 +5188,7 @@ _081B26D0: .4byte sPartyBoxEmptySlotPalIds2
 _081B26D4: .4byte sPartyBoxPalOffsets2
 	thumb_func_end UpdateSelectedPartyBox
 
-	thumb_func_start DisplayPartyPokemonBarDetail
-DisplayPartyPokemonBarDetail:
-	push {r4, r5, lr}
-	sub sp, #0xc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	ldrb r5, [r3]
-	ldrb r3, [r3, #1]
-	lsls r4, r2, #1
-	adds r4, r4, r2
-	ldr r2, _081B2708
-	adds r4, r4, r2
-	str r4, [sp]
-	movs r2, #0
-	str r2, [sp, #4]
-	str r1, [sp, #8]
-	movs r1, #0
-	adds r2, r5, #0
-	bl AddTextPrinterParameterized3
-	add sp, #0xc
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B2708: .4byte gPartyMenuFontColorTable
-	thumb_func_end DisplayPartyPokemonBarDetail
+	.section .text.b6485_after_displaypartypokemonbardetail, "ax", %progbits
 
 	thumb_func_start DisplayPartyPokemonNickname
 DisplayPartyPokemonNickname:
@@ -8434,30 +8407,7 @@ _081B4194: .4byte gTasks
 _081B4198: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end Task_HandleSwitchItemsYesNoInput
 
-	thumb_func_start Task_WriteMailToGiveMonAfterText
-Task_WriteMailToGiveMonAfterText:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B41BC
-	ldr r0, _081B41C4
-	ldr r1, [r0]
-	ldr r0, _081B41C8
-	str r0, [r1, #4]
-	adds r0, r4, #0
-	bl Task_ClosePartyMenu
-_081B41BC:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B41C4: .4byte sPartyMenuInternal
-_081B41C8: .4byte CB2_WriteMailToGiveMon
-	thumb_func_end Task_WriteMailToGiveMonAfterText
+	.section .text.b6485_after_task_writemailtogivemonaftertext, "ax", %progbits
 
 	thumb_func_start CB2_WriteMailToGiveMon
 CB2_WriteMailToGiveMon:
@@ -17596,32 +17546,7 @@ _081B8ED8: .4byte gTasks
 _081B8EDC: .4byte Task_WaitAfterMultiPartnerPartySlideIn
 	thumb_func_end Task_MultiPartnerPartySlideIn
 
-	thumb_func_start Task_WaitAfterMultiPartnerPartySlideIn
-Task_WaitAfterMultiPartnerPartySlideIn:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	lsls r0, r2, #2
-	adds r0, r0, r2
-	lsls r0, r0, #3
-	ldr r1, _081B8F0C
-	adds r0, r0, r1
-	ldrh r1, [r0]
-	adds r1, #1
-	strh r1, [r0]
-	lsls r1, r1, #0x10
-	movs r0, #0x80
-	lsls r0, r0, #0x11
-	cmp r1, r0
-	bne _081B8F06
-	adds r0, r2, #0
-	bl Task_ClosePartyMenu
-_081B8F06:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B8F0C: .4byte sTaskWork1
-	thumb_func_end Task_WaitAfterMultiPartnerPartySlideIn
+	.section .text.b6485_after_task_waitaftermultipartnerpartyslidein, "ax", %progbits
 
 	.section .text.b6439_after_movemultipartymenuboxsprite, "ax", %progbits
 

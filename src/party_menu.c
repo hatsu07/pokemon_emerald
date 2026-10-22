@@ -1,3 +1,37 @@
+#if defined(B6485_PARTY_MENU_DISPLAYPARTYPOKEMONBARDETAIL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPartyMenuFontColorTable[];extern void AddTextPrinterParameterized3(u8,u8,u8,u8,const u8*,s32,const u8*);
+void DisplayPartyPokemonBarDetail(u8 window,const u8 *text,u8 color,u8 *coloridx){AddTextPrinterParameterized3(window,0,coloridx[0],coloridx[1],(const u8*)(gPartyMenuFontColorTable+(u32)color*3),0,text);}
+
+#elif defined(B6485_PARTY_MENU_TASK_WRITEMAILTOGIVEMONAFTERTEXT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPartyMenuInternal;extern u8 IsPartyMenuTextPrinterActive(void);extern void Task_ClosePartyMenu(u8),CB2_WriteMailToGiveMon(void);
+void Task_WriteMailToGiveMonAfterText(u8 task){if(IsPartyMenuTextPrinterActive()!=1){*(BFn*)(sPartyMenuInternal+4)=CB2_WriteMailToGiveMon;Task_ClosePartyMenu(task);}}
+
+#elif defined(B6485_PARTY_MENU_TASK_WAITAFTERMULTIPARTNERPARTYSLIDEIN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sTaskWork1[];extern void Task_ClosePartyMenu(u8);
+void Task_WaitAfterMultiPartnerPartySlideIn(u8 id){u16 *p=(u16*)(sTaskWork1+(u32)id*40);u16 v=++*p;if(v==0x100)Task_ClosePartyMenu(id);}
+
+#else
 #if defined(B6482_PARTY_MENU_TASK_TRYCREATESELECTIONWINDOW)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -579,3 +613,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6480 proven ROM-exact pure-C slices */
 
 #endif /* Batch6482 proven ROM-exact pure-C slices */
+
+#endif /* Batch6485 proven ROM-exact pure-C slices */

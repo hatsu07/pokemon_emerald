@@ -158,6 +158,9 @@ add_agbcc_module(B6480_POKEMON_JUMP_TASK_RUNPOKEJUMPGFXFUNC pokemon_jump_b6480_t
 add_agbcc_module(B6482_POKEMON_JUMP_ISPLAYERSMONSTATE pokemon_jump_b6482_isplayersmonstate NO_APPEND
     SOURCE pokemon_jump DEFINES B6482_POKEMON_JUMP_ISPLAYERSMONSTATE
     SYMBOL_SIZES "IsPlayersMonState=52")
+add_agbcc_module(B6485_POKEMON_JUMP_GETQUANTITYLIMITEDBYBAG pokemon_jump_b6485_getquantitylimitedbybag NO_APPEND
+    SOURCE pokemon_jump DEFINES B6485_POKEMON_JUMP_GETQUANTITYLIMITEDBYBAG
+    SYMBOL_SIZES "GetQuantityLimitedByBag=44")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -203,6 +206,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_unpackprizedata)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6446_getprizeitemid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6446_after_getprizeitemid)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6485_getquantitylimitedbybag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6485_after_getquantitylimitedbybag)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6442_getnumpokejumpplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6442_after_getnumpokejumpplayers)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o\"(.text)\n"
@@ -332,6 +337,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6480_setuppokejumpgfxfuncbyid.o"
         "${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o"
         "${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6485_getquantitylimitedbybag.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -388,4 +394,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6480_setuppokejumpgfxfuncbyid.o"
         "${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o"
         "${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6485_getquantitylimitedbybag.o"
     VERBATIM)

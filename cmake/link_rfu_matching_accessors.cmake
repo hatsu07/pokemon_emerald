@@ -187,6 +187,9 @@ add_agbcc_module(B6475_LINK_RFU_CREATETASK_RFUIDLE link_rfu_b6475_createtask_rfu
 add_agbcc_module(B6480_LINK_RFU_READYSENDDATAFORSLOTS link_rfu_b6480_readysenddataforslots NO_APPEND
     SOURCE link_rfu DEFINES B6480_LINK_RFU_READYSENDDATAFORSLOTS
     SYMBOL_SIZES "ReadySendDataForSlots=40")
+add_agbcc_module(B6485_LINK_RFU_TASK_TRYREADYCLOSELINK link_rfu_b6485_task_tryreadycloselink NO_APPEND
+    SOURCE link_rfu DEFINES B6485_LINK_RFU_TASK_TRYREADYCLOSELINK
+    SYMBOL_SIZES "Task_TryReadyCloseLink=48")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -252,6 +255,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_rfu_sendblockrequest)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6475_rfushutdownafterdisconnect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6475_after_rfushutdownafterdisconnect)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6485_task_tryreadycloselink.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6485_after_task_tryreadycloselink)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6470_task_add_05_task_del_08fa224_when_no_rfufunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_task_add_05_task_del_08fa224_when_no_rfufunc)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o\"(.text)\n"
@@ -388,6 +393,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6475_rfushutdownafterdisconnect.o"
         "${C_BUILD_DIR}/link_rfu_b6475_createtask_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6480_readysenddataforslots.o"
+        "${C_BUILD_DIR}/link_rfu_b6485_task_tryreadycloselink.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -453,4 +459,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6475_rfushutdownafterdisconnect.o"
         "${C_BUILD_DIR}/link_rfu_b6475_createtask_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6480_readysenddataforslots.o"
+        "${C_BUILD_DIR}/link_rfu_b6485_task_tryreadycloselink.o"
     VERBATIM)

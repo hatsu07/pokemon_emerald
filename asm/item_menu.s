@@ -1463,41 +1463,7 @@ _081AB5F8: .4byte gBagMenu
 _081AB5FC: .4byte 0x0000081E
 	thumb_func_end BagDestroyPocketScrollArrowPair
 
-	thumb_func_start bag_menu_add_list_scroll_arrow_indicators_maybe
-bag_menu_add_list_scroll_arrow_indicators_maybe:
-	push {r4, lr}
-	ldr r4, _081AB634
-	ldr r2, [r4]
-	ldr r1, _081AB638
-	adds r0, r2, r1
-	ldrb r1, [r0]
-	movs r0, #0xf
-	ands r0, r1
-	cmp r0, #1
-	beq _081AB62E
-	ldr r1, _081AB63C
-	adds r0, r2, r1
-	ldrb r0, [r0]
-	cmp r0, #0xff
-	bne _081AB62E
-	ldr r0, _081AB640
-	ldr r1, _081AB644
-	bl AddScrollIndicatorArrowPair
-	ldr r1, [r4]
-	ldr r2, _081AB63C
-	adds r1, r1, r2
-	strb r0, [r1]
-_081AB62E:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AB634: .4byte gBagMenu
-_081AB638: .4byte 0x0000081B
-_081AB63C: .4byte 0x0000081F
-_081AB640: .4byte sBagScrollArrowsTemplate
-_081AB644: .4byte gBagPosition + 6
-	thumb_func_end bag_menu_add_list_scroll_arrow_indicators_maybe
+	.section .text.b6485_after_bag_menu_add_list_scroll_arrow_indicators_maybe, "ax", %progbits
 
 	.section .text.b6472_after_destroypocketswitcharrowpair, "ax", %progbits
 

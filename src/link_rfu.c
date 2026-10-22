@@ -1,3 +1,15 @@
+#if defined(B6485_LINK_RFU_TASK_TRYREADYCLOSELINK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork8[];extern void SendReadyCloseLink(void),DestroyTask(u8);
+void Task_TryReadyCloseLink(u8 task){u8 *p=sRfuLinkWork8;if(*(u32*)p==0){p[0x991]=1;*(BFn*)p=SendReadyCloseLink;DestroyTask(task);}}
+
+#else
 #if defined(B6480_LINK_RFU_READYSENDDATAFORSLOTS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -687,3 +699,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6475 proven ROM-exact pure-C slices */
 
 #endif /* Batch6480 proven ROM-exact pure-C slices */
+
+#endif /* Batch6485 proven ROM-exact pure-C slices */

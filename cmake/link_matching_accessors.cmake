@@ -144,6 +144,15 @@ add_agbcc_module(B6480_LINK_LINKCB_READYCLOSELINK link_b6480_linkcb_readycloseli
 add_agbcc_module(B6480_LINK_LINKCB_STANDBY link_b6480_linkcb_standby NO_APPEND
     SOURCE link DEFINES B6480_LINK_LINKCB_STANDBY
     SYMBOL_SIZES "LinkCB_Standby=44")
+add_agbcc_module(B6485_LINK_CLOSELINK link_b6485_closelink NO_APPEND
+    SOURCE link DEFINES B6485_LINK_CLOSELINK
+    SYMBOL_SIZES "CloseLink=48")
+add_agbcc_module(B6485_LINK_SETBERRYBLENDERLINKCALLBACK link_b6485_setberryblenderlinkcallback NO_APPEND
+    SOURCE link DEFINES B6485_LINK_SETBERRYBLENDERLINKCALLBACK
+    SYMBOL_SIZES "SetBerryBlenderLinkCallback=52")
+add_agbcc_module(B6485_LINK_RESETBLOCKRECEIVEDFLAG link_b6485_resetblockreceivedflag NO_APPEND
+    SOURCE link DEFINES B6485_LINK_RESETBLOCKRECEIVEDFLAG
+    SYMBOL_SIZES "ResetBlockReceivedFlag=52")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -155,6 +164,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlocallinkplayerid)\n"
     "    \"${C_BUILD_DIR}/link_b6462_initlink.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6462_after_initlink)\n"
+    "    \"${C_BUILD_DIR}/link_b6485_closelink.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6485_after_closelink)\n"
     "    \"${C_BUILD_DIR}/link_b6458_startsendingkeystolink.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6458_after_startsendingkeystolink)\n"
     "    \"${C_BUILD_DIR}/link_b6435_linkcb_sendheldkeys.o\"(.text)\n"
@@ -181,6 +192,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6359_after_linkcb_blocksendend)\n"
     "    \"${C_BUILD_DIR}/link_b6442_linkcb_berryblendersendheldkeys.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6442_after_linkcb_berryblendersendheldkeys)\n"
+    "    \"${C_BUILD_DIR}/link_b6485_setberryblenderlinkcallback.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6485_after_setberryblenderlinkcallback)\n"
     "    \"${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getberryblenderkeysendattempts)\n"
     "    \"${C_BUILD_DIR}/link_b6442_sendberryblendernospaceforpokeblocks.o\"(.text)\n"
@@ -195,6 +208,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6480_after_islinktaskfinished)\n"
     "    \"${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6458_after_setblockreceivedflag)\n"
+    "    \"${C_BUILD_DIR}/link_b6485_resetblockreceivedflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6485_after_resetblockreceivedflag)\n"
     "    \"${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6411_after_checkshouldadvancelinkstate)\n"
     "    \"${C_BUILD_DIR}/link_b6397_linktestcalcblockchecksum.o\"(.text)\n"
@@ -315,6 +330,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6480_islinktaskfinished.o"
         "${C_BUILD_DIR}/link_b6480_linkcb_readycloselink.o"
         "${C_BUILD_DIR}/link_b6480_linkcb_standby.o"
+        "${C_BUILD_DIR}/link_b6485_closelink.o"
+        "${C_BUILD_DIR}/link_b6485_setberryblenderlinkcallback.o"
+        "${C_BUILD_DIR}/link_b6485_resetblockreceivedflag.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -370,4 +388,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6480_islinktaskfinished.o"
         "${C_BUILD_DIR}/link_b6480_linkcb_readycloselink.o"
         "${C_BUILD_DIR}/link_b6480_linkcb_standby.o"
+        "${C_BUILD_DIR}/link_b6485_closelink.o"
+        "${C_BUILD_DIR}/link_b6485_setberryblenderlinkcallback.o"
+        "${C_BUILD_DIR}/link_b6485_resetblockreceivedflag.o"
     VERBATIM)

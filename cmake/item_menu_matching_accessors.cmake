@@ -91,6 +91,9 @@ add_agbcc_module(B6480_ITEM_MENU_ADDITEMMESSAGEWINDOW item_menu_b6480_additemmes
 add_agbcc_module(B6482_ITEM_MENU_ISVALIDCONTEXTMENUPOS item_menu_b6482_isvalidcontextmenupos NO_APPEND
     SOURCE item_menu DEFINES B6482_ITEM_MENU_ISVALIDCONTEXTMENUPOS
     SYMBOL_SIZES "IsValidContextMenuPos=60")
+add_agbcc_module(B6485_ITEM_MENU_BAG_MENU_ADD_LIST_SCROLL_ARROW_INDICATORS_MAYBE item_menu_b6485_bag_menu_add_list_scroll_arrow_indicators_maybe NO_APPEND
+    SOURCE item_menu DEFINES B6485_ITEM_MENU_BAG_MENU_ADD_LIST_SCROLL_ARROW_INDICATORS_MAYBE
+    SYMBOL_SIZES "bag_menu_add_list_scroll_arrow_indicators_maybe=72")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -118,6 +121,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6465_after_allocatebagitemlistbuffers)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6442_bagmenu_printcursor_.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bagmenu_printcursor_)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6485_bag_menu_add_list_scroll_arrow_indicators_maybe.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6485_after_bag_menu_add_list_scroll_arrow_indicators_maybe)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6472_after_destroypocketswitcharrowpair)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6435_updatepocketitemlists.o\"(.text)\n"
@@ -193,6 +198,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6475_itemmenu_show.o"
         "${C_BUILD_DIR}/item_menu_b6480_additemmessagewindow.o"
         "${C_BUILD_DIR}/item_menu_b6482_isvalidcontextmenupos.o"
+        "${C_BUILD_DIR}/item_menu_b6485_bag_menu_add_list_scroll_arrow_indicators_maybe.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -225,4 +231,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6475_itemmenu_show.o"
         "${C_BUILD_DIR}/item_menu_b6480_additemmessagewindow.o"
         "${C_BUILD_DIR}/item_menu_b6482_isvalidcontextmenupos.o"
+        "${C_BUILD_DIR}/item_menu_b6485_bag_menu_add_list_scroll_arrow_indicators_maybe.o"
     VERBATIM)
