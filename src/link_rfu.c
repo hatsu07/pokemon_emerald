@@ -1,3 +1,15 @@
+#if defined(B6500_LINK_RFU_INITCHILDRECVBUFFERS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork5[],sRfuLinkWork9[];extern void rfu_setRecvBuffer(u8,u8,void*,u8),rfu_clearSlot(u8,u8);
+void InitChildRecvBuffers(void){u8 i;u8 mask=sRfuLinkWork5[0];for(i=0;i<=3;i++){if(mask&1){rfu_setRecvBuffer(0x10,i,sRfuLinkWork9+i*14,14);rfu_clearSlot(3,i);}mask>>=1;}}
+
+#else
 #if defined(B6497_LINK_RFU_CREATETASK_RFURECONNECTWITHPARENT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -801,3 +813,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6495 proven ROM-exact pure-C slices */
 
 #endif /* Batch6497 proven ROM-exact pure-C slices */
+
+#endif /* Batch6500 proven ROM-exact pure-C slices */

@@ -1,3 +1,15 @@
+#if defined(B6500_EASY_CHAT_BUFFEREASYCHATWORDGROUPNAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern const u8 *sEasyChatGroupNamePointers[];extern u8 *StringCopy(u8*,const u8*);
+u8 *BufferEasyChatWordGroupName(u8 *dest,u8 group,u16 width){u8 *p=StringCopy(dest,sEasyChatGroupNamePointers[group]);u16 i=(u16)(p-dest);while(i<width){*p++=0;i++;}*p=0xff;return p;}
+
+#else
 #if defined(B6495_EASY_CHAT_CREATERECTANGLECURSORSPRITES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -609,3 +621,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6492 proven ROM-exact pure-C slices */
 
 #endif /* Batch6495 proven ROM-exact pure-C slices */
+
+#endif /* Batch6500 proven ROM-exact pure-C slices */

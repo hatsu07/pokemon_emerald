@@ -5545,43 +5545,7 @@ _0800E570: .4byte sRfuChildRecvBuffers
 _0800E574: .4byte Task_PlayerExchange
 	thumb_func_end Task_ChildSearchForParent
 
-	thumb_func_start InitChildRecvBuffers
-InitChildRecvBuffers:
-	push {r4, r5, lr}
-	ldr r0, _0800E5B8
-	ldrb r5, [r0]
-	movs r4, #0
-_0800E580:
-	movs r0, #1
-	ands r0, r5
-	cmp r0, #0
-	beq _0800E5A4
-	lsls r2, r4, #3
-	subs r2, r2, r4
-	lsls r2, r2, #1
-	ldr r0, _0800E5BC
-	adds r2, r2, r0
-	movs r0, #0x10
-	adds r1, r4, #0
-	movs r3, #0xe
-	bl rfu_setRecvBuffer
-	movs r0, #3
-	adds r1, r4, #0
-	bl rfu_clearSlot
-_0800E5A4:
-	lsrs r5, r5, #1
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #3
-	bls _0800E580
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800E5B8: .4byte sRfuLinkWork5
-_0800E5BC: .4byte sRfuLinkWork9
-	thumb_func_end InitChildRecvBuffers
+	.section .text.b6500_after_initchildrecvbuffers, "ax", %progbits
 
 	thumb_func_start InitParentSendData
 InitParentSendData:

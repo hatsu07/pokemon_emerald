@@ -176,6 +176,12 @@ add_agbcc_module(B6495_POKEMON_JUMP_SHOULDPLAYAGAIN pokemon_jump_b6495_shouldpla
 add_agbcc_module(B6497_POKEMON_JUMP_UPDATEBONUS pokemon_jump_b6497_updatebonus NO_APPEND
     SOURCE pokemon_jump DEFINES B6497_POKEMON_JUMP_UPDATEBONUS
     SYMBOL_SIZES "UpdateBonus=56")
+add_agbcc_module(B6500_POKEMON_JUMP_GFX_ISMONINTROBOUNCEACTIVE pokemon_jump_b6500_gfx_ismonintrobounceactive NO_APPEND
+    SOURCE pokemon_jump DEFINES B6500_POKEMON_JUMP_GFX_ISMONINTROBOUNCEACTIVE
+    SYMBOL_SIZES "Gfx_IsMonIntroBounceActive=60")
+add_agbcc_module(B6500_POKEMON_JUMP_CREATESTATICCOUNTDOWNTASK pokemon_jump_b6500_createstaticcountdowntask NO_APPEND
+    SOURCE pokemon_jump DEFINES B6500_POKEMON_JUMP_CREATESTATICCOUNTDOWNTASK
+    SYMBOL_SIZES "CreateStaticCountdownTask=76")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -241,6 +247,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6430_after_resetpokejumpspritedata)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6444_gfx_ismonhitshakeactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6444_after_gfx_ismonhitshakeactive)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6500_gfx_ismonintrobounceactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6500_after_gfx_ismonintrobounceactive)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6470_startpokejumpcountdown.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6470_after_startpokejumpcountdown)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6470_freewindowsanddigitobj.o\"(.text)\n"
@@ -295,6 +303,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6465_after_showpokemonjumprecords)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6435_truncatetofirstwordonly.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6435_after_truncatetofirstwordonly)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6500_createstaticcountdowntask.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6500_after_createstaticcountdowntask)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6465_isstaticcountdownrunning.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6465_after_isstaticcountdownrunning)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6465_isminigamecountdownrunning.o\"(.text)\n"
@@ -368,6 +378,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6495_sendlinkdata_leader.o"
         "${C_BUILD_DIR}/pokemon_jump_b6495_shouldplayagain.o"
         "${C_BUILD_DIR}/pokemon_jump_b6497_updatebonus.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6500_gfx_ismonintrobounceactive.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6500_createstaticcountdowntask.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -430,4 +442,6 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6495_sendlinkdata_leader.o"
         "${C_BUILD_DIR}/pokemon_jump_b6495_shouldplayagain.o"
         "${C_BUILD_DIR}/pokemon_jump_b6497_updatebonus.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6500_gfx_ismonintrobounceactive.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6500_createstaticcountdowntask.o"
     VERBATIM)

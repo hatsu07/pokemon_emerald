@@ -9692,44 +9692,7 @@ _0811F910: .4byte sWordData
 
 	.section .text.b6444_after_getunlockedeasychatgroupid, "ax", %progbits
 
-	thumb_func_start BufferEasyChatWordGroupName
-BufferEasyChatWordGroupName:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r1, r1, #0x18
-	lsls r2, r2, #0x10
-	lsrs r5, r2, #0x10
-	ldr r0, _0811F97C
-	lsrs r1, r1, #0x16
-	adds r1, r1, r0
-	ldr r1, [r1]
-	adds r0, r4, #0
-	bl StringCopy
-	adds r1, r0, #0
-	subs r4, r1, r4
-	lsls r4, r4, #0x10
-	lsrs r0, r4, #0x10
-	cmp r0, r5
-	bhs _0811F970
-	movs r2, #0
-_0811F962:
-	strb r2, [r1]
-	adds r1, #1
-	adds r0, #1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, r5
-	blo _0811F962
-_0811F970:
-	movs r0, #0xff
-	strb r0, [r1]
-	adds r0, r1, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0811F97C: .4byte sEasyChatGroupNamePointers
-	thumb_func_end BufferEasyChatWordGroupName
+	.section .text.b6500_after_buffereasychatwordgroupname, "ax", %progbits
 
 	thumb_func_start GetEasyChatWordGroupName
 GetEasyChatWordGroupName:

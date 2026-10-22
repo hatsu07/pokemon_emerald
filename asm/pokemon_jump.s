@@ -4335,41 +4335,7 @@ _0802CA84: .4byte 0x000081A8
 _0802CA88: .4byte SpriteCB_MonIntroBounce
 	thumb_func_end Gfx_StartMonIntroBounce
 
-	thumb_func_start Gfx_IsMonIntroBounceActive
-Gfx_IsMonIntroBounceActive:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	bl GetNumPokeJumpPlayers
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	movs r2, #0
-	cmp r2, r3
-	bge _0802CAC0
-	ldr r5, _0802CAB0
-	ldr r0, _0802CAB4
-	adds r1, r4, r0
-_0802CAA4:
-	ldr r0, [r1]
-	ldr r0, [r0, #0x1c]
-	cmp r0, r5
-	bne _0802CAB8
-	movs r0, #1
-	b _0802CAC2
-	.align 2, 0
-_0802CAB0: .4byte SpriteCB_MonIntroBounce
-_0802CAB4: .4byte 0x000081A8
-_0802CAB8:
-	adds r1, #4
-	adds r2, #1
-	cmp r2, r3
-	blt _0802CAA4
-_0802CAC0:
-	movs r0, #0
-_0802CAC2:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end Gfx_IsMonIntroBounceActive
+	.section .text.b6500_after_gfx_ismonintrobounceactive, "ax", %progbits
 
 	thumb_func_start SpriteCB_MonIntroBounce
 SpriteCB_MonIntroBounce:
@@ -7124,42 +7090,7 @@ _0802E280: .4byte sRecordsTexts
 
 	.section .text.b6435_after_truncatetofirstwordonly, "ax", %progbits
 
-	thumb_func_start CreateStaticCountdownTask
-CreateStaticCountdownTask:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r0, _0802E2E0
-	bl CreateTask
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	ldr r1, _0802E2E4
-	adds r0, r0, r1
-	movs r1, #1
-	strh r1, [r0, #8]
-	strh r5, [r0, #0xa]
-	ldr r0, _0802E2E8
-	lsls r5, r5, #4
-	adds r5, r5, r0
-	ldr r1, [r5]
-	adds r0, r4, #0
-	bl _call_via_r1
-	adds r0, r4, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0802E2E0: .4byte Task_StaticCountdown
-_0802E2E4: .4byte gTasks
-_0802E2E8: .4byte sStaticCountdownFuncs
-	thumb_func_end CreateStaticCountdownTask
+	.section .text.b6500_after_createstaticcountdowntask, "ax", %progbits
 
 	thumb_func_start StartStaticCountdown
 StartStaticCountdown:

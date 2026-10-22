@@ -214,6 +214,9 @@ add_agbcc_module(B6495_LINK_RFU_LINKLEADERREADYTOEXITSTANDBY link_rfu_b6495_link
 add_agbcc_module(B6497_LINK_RFU_CREATETASK_RFURECONNECTWITHPARENT link_rfu_b6497_createtask_rfureconnectwithparent NO_APPEND
     SOURCE link_rfu DEFINES B6497_LINK_RFU_CREATETASK_RFURECONNECTWITHPARENT
     SYMBOL_SIZES "CreateTask_RfuReconnectWithParent=68")
+add_agbcc_module(B6500_LINK_RFU_INITCHILDRECVBUFFERS link_rfu_b6500_initchildrecvbuffers NO_APPEND
+    SOURCE link_rfu DEFINES B6500_LINK_RFU_INITCHILDRECVBUFFERS
+    SYMBOL_SIZES "InitChildRecvBuffers=72")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -251,6 +254,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6082_link_rfu_after_debug_noops)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6366_rfu_getindexofnewestchild.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6366_after_rfu_getindexofnewestchild)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6500_initchildrecvbuffers.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6500_after_initchildrecvbuffers)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6435_linkrfu_createconnectionasparent.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_linkrfu_createconnectionasparent)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6442_createtask_parentsearchforchildren.o\"(.text)\n"
@@ -442,6 +447,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6495_sendreadycloselink.o"
         "${C_BUILD_DIR}/link_rfu_b6495_linkleaderreadytoexitstandby.o"
         "${C_BUILD_DIR}/link_rfu_b6497_createtask_rfureconnectwithparent.o"
+        "${C_BUILD_DIR}/link_rfu_b6500_initchildrecvbuffers.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -516,4 +522,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6495_sendreadycloselink.o"
         "${C_BUILD_DIR}/link_rfu_b6495_linkleaderreadytoexitstandby.o"
         "${C_BUILD_DIR}/link_rfu_b6497_createtask_rfureconnectwithparent.o"
+        "${C_BUILD_DIR}/link_rfu_b6500_initchildrecvbuffers.o"
     VERBATIM)

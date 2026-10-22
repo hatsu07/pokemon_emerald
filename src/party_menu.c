@@ -1,3 +1,103 @@
+#if defined(B6500_PARTY_MENU_TASK_SWITCHITEMSYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PartyMenuDisplayYesNoMenu(void);extern void Task_HandleSwitchItemsYesNoInput(u8);
+void Task_SwitchItemsYesNo(u8 task){u8 *base;if(IsPartyMenuTextPrinterActive()!=1){PartyMenuDisplayYesNoMenu();base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_HandleSwitchItemsYesNoInput;}}
+
+#elif defined(B6500_PARTY_MENU_TASK_TOSSHELDITEMYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PartyMenuDisplayYesNoMenu(void);extern void Task_HandleTossHeldItemYesNoInput(u8);
+void Task_TossHeldItemYesNo(u8 task){u8 *base;if(IsPartyMenuTextPrinterActive()!=1){PartyMenuDisplayYesNoMenu();base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_HandleTossHeldItemYesNoInput;}}
+
+#elif defined(B6500_PARTY_MENU_TASK_SENDMAILTOPCYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PartyMenuDisplayYesNoMenu(void);extern void Task_HandleSendMailToPCYesNoInput(u8);
+void Task_SendMailToPCYesNo(u8 task){u8 *base;if(IsPartyMenuTextPrinterActive()!=1){PartyMenuDisplayYesNoMenu();base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_HandleSendMailToPCYesNoInput;}}
+
+#elif defined(B6500_PARTY_MENU_TASK_LOSEMAILMESSAGEYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PartyMenuDisplayYesNoMenu(void);extern void Task_HandleLoseMailMessageYesNoInput(u8);
+void Task_LoseMailMessageYesNo(u8 task){u8 *base;if(IsPartyMenuTextPrinterActive()!=1){PartyMenuDisplayYesNoMenu();base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_HandleLoseMailMessageYesNoInput;}}
+
+#elif defined(B6500_PARTY_MENU_TASK_SPINTRADEYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PartyMenuDisplayYesNoMenu(void);extern void Task_HandleSpinTradeYesNoInput(u8);
+void Task_SpinTradeYesNo(u8 task){u8 *base;if(IsPartyMenuTextPrinterActive()!=1){PartyMenuDisplayYesNoMenu();base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_HandleSpinTradeYesNoInput;}}
+
+#elif defined(B6500_PARTY_MENU_TASK_FIELDMOVEEXITAREAYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PartyMenuDisplayYesNoMenu(void);extern void Task_HandleFieldMoveExitAreaYesNoInput(u8);
+void Task_FieldMoveExitAreaYesNo(u8 task){u8 *base;if(IsPartyMenuTextPrinterActive()!=1){PartyMenuDisplayYesNoMenu();base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_HandleFieldMoveExitAreaYesNoInput;}}
+
+#elif defined(B6500_PARTY_MENU_TASK_REPLACEMOVEYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PartyMenuDisplayYesNoMenu(void);extern void Task_HandleReplaceMoveYesNoInput(u8);
+void Task_ReplaceMoveYesNo(u8 task){u8 *base;if(IsPartyMenuTextPrinterActive()!=1){PartyMenuDisplayYesNoMenu();base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_HandleReplaceMoveYesNoInput;}}
+
+#elif defined(B6500_PARTY_MENU_TASK_STOPLEARNINGMOVEYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PartyMenuDisplayYesNoMenu(void);extern void Task_HandleStopLearningMoveYesNoInput(u8);
+void Task_StopLearningMoveYesNo(u8 task){u8 *base;if(IsPartyMenuTextPrinterActive()!=1){PartyMenuDisplayYesNoMenu();base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_HandleStopLearningMoveYesNoInput;}}
+
+#elif defined(B6500_PARTY_MENU_TASK_SWITCHITEMSFROMBAGYESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PartyMenuDisplayYesNoMenu(void);extern void Task_HandleSwitchItemsFromBagYesNoInput(u8);
+void Task_SwitchItemsFromBagYesNo(u8 task){u8 *base;if(IsPartyMenuTextPrinterActive()!=1){PartyMenuDisplayYesNoMenu();base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_HandleSwitchItemsFromBagYesNoInput;}}
+
+#else
 #if defined(B6497_PARTY_MENU_TASK_CLOSEPARTYMENU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -748,3 +848,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6495 proven ROM-exact pure-C slices */
 
 #endif /* Batch6497 proven ROM-exact pure-C slices */
+
+#endif /* Batch6500 proven ROM-exact pure-C slices */

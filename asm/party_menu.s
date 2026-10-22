@@ -8097,32 +8097,7 @@ _081B4040: .4byte gTasks
 _081B4044: .4byte Task_SwitchItemsYesNo
 	thumb_func_end Task_SwitchHoldItemsPrompt
 
-	thumb_func_start Task_SwitchItemsYesNo
-Task_SwitchItemsYesNo:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B406C
-	bl PartyMenuDisplayYesNoMenu
-	ldr r0, _081B4074
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B4078
-	str r0, [r1]
-_081B406C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B4074: .4byte gTasks
-_081B4078: .4byte Task_HandleSwitchItemsYesNoInput
-	thumb_func_end Task_SwitchItemsYesNo
+	.section .text.b6500_after_task_switchitemsyesno, "ax", %progbits
 
 	thumb_func_start Task_HandleSwitchItemsYesNoInput
 Task_HandleSwitchItemsYesNoInput:
@@ -8664,32 +8639,7 @@ _081B4540: .4byte gTasks
 _081B4544: .4byte Task_TossHeldItemYesNo
 	thumb_func_end CursorCb_Toss
 
-	thumb_func_start Task_TossHeldItemYesNo
-Task_TossHeldItemYesNo:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B456C
-	bl PartyMenuDisplayYesNoMenu
-	ldr r0, _081B4574
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B4578
-	str r0, [r1]
-_081B456C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B4574: .4byte gTasks
-_081B4578: .4byte Task_HandleTossHeldItemYesNoInput
-	thumb_func_end Task_TossHeldItemYesNo
+	.section .text.b6500_after_task_tosshelditemyesno, "ax", %progbits
 
 	thumb_func_start Task_HandleTossHeldItemYesNoInput
 Task_HandleTossHeldItemYesNoInput:
@@ -8978,32 +8928,7 @@ _081B4804: .4byte gTasks
 _081B4808: .4byte Task_SendMailToPCYesNo
 	thumb_func_end CursorCb_TakeMail
 
-	thumb_func_start Task_SendMailToPCYesNo
-Task_SendMailToPCYesNo:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B4830
-	bl PartyMenuDisplayYesNoMenu
-	ldr r0, _081B4838
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B483C
-	str r0, [r1]
-_081B4830:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B4838: .4byte gTasks
-_081B483C: .4byte Task_HandleSendMailToPCYesNoInput
-	thumb_func_end Task_SendMailToPCYesNo
+	.section .text.b6500_after_task_sendmailtopcyesno, "ax", %progbits
 
 	thumb_func_start Task_HandleSendMailToPCYesNoInput
 Task_HandleSendMailToPCYesNoInput:
@@ -9095,32 +9020,7 @@ _081B48F8: .4byte gTasks
 _081B48FC: .4byte Task_LoseMailMessageYesNo
 	thumb_func_end Task_HandleSendMailToPCYesNoInput
 
-	thumb_func_start Task_LoseMailMessageYesNo
-Task_LoseMailMessageYesNo:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B4924
-	bl PartyMenuDisplayYesNoMenu
-	ldr r0, _081B492C
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B4930
-	str r0, [r1]
-_081B4924:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B492C: .4byte gTasks
-_081B4930: .4byte Task_HandleLoseMailMessageYesNoInput
-	thumb_func_end Task_LoseMailMessageYesNo
+	.section .text.b6500_after_task_losemailmessageyesno, "ax", %progbits
 
 	thumb_func_start Task_HandleLoseMailMessageYesNoInput
 Task_HandleLoseMailMessageYesNoInput:
@@ -9960,32 +9860,7 @@ _081B5094: .4byte gTasks
 _081B5098: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end CursorCb_Trade2
 
-	thumb_func_start Task_SpinTradeYesNo
-Task_SpinTradeYesNo:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B50C0
-	bl PartyMenuDisplayYesNoMenu
-	ldr r0, _081B50C8
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B50CC
-	str r0, [r1]
-_081B50C0:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B50C8: .4byte gTasks
-_081B50CC: .4byte Task_HandleSpinTradeYesNoInput
-	thumb_func_end Task_SpinTradeYesNo
+	.section .text.b6500_after_task_spintradeyesno, "ax", %progbits
 
 	thumb_func_start Task_HandleSpinTradeYesNoInput
 Task_HandleSpinTradeYesNoInput:
@@ -10281,32 +10156,7 @@ _081B533C: .4byte gTasks
 _081B5340: .4byte Task_FieldMoveExitAreaYesNo
 	thumb_func_end DisplayFieldMoveExitAreaMessage
 
-	thumb_func_start Task_FieldMoveExitAreaYesNo
-Task_FieldMoveExitAreaYesNo:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B5368
-	bl PartyMenuDisplayYesNoMenu
-	ldr r0, _081B5370
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B5374
-	str r0, [r1]
-_081B5368:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B5370: .4byte gTasks
-_081B5374: .4byte Task_HandleFieldMoveExitAreaYesNoInput
-	thumb_func_end Task_FieldMoveExitAreaYesNo
+	.section .text.b6500_after_task_fieldmoveexitareayesno, "ax", %progbits
 
 	thumb_func_start Task_HandleFieldMoveExitAreaYesNoInput
 Task_HandleFieldMoveExitAreaYesNoInput:
@@ -13255,32 +13105,7 @@ _081B6C9A:
 _081B6CA0: .4byte gSpecialVar_Result
 	thumb_func_end Task_LearnNextMoveOrClosePartyMenu
 
-	thumb_func_start Task_ReplaceMoveYesNo
-Task_ReplaceMoveYesNo:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B6CC8
-	bl PartyMenuDisplayYesNoMenu
-	ldr r0, _081B6CD0
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B6CD4
-	str r0, [r1]
-_081B6CC8:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B6CD0: .4byte gTasks
-_081B6CD4: .4byte Task_HandleReplaceMoveYesNoInput
-	thumb_func_end Task_ReplaceMoveYesNo
+	.section .text.b6500_after_task_replacemoveyesno, "ax", %progbits
 
 	thumb_func_start Task_HandleReplaceMoveYesNoInput
 Task_HandleReplaceMoveYesNoInput:
@@ -13536,32 +13361,7 @@ _081B6F3C: .4byte gTasks
 _081B6F40: .4byte Task_StopLearningMoveYesNo
 	thumb_func_end StopLearningMovePrompt
 
-	thumb_func_start Task_StopLearningMoveYesNo
-Task_StopLearningMoveYesNo:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B6F68
-	bl PartyMenuDisplayYesNoMenu
-	ldr r0, _081B6F70
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B6F74
-	str r0, [r1]
-_081B6F68:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B6F70: .4byte gTasks
-_081B6F74: .4byte Task_HandleStopLearningMoveYesNoInput
-	thumb_func_end Task_StopLearningMoveYesNo
+	.section .text.b6500_after_task_stoplearningmoveyesno, "ax", %progbits
 
 	thumb_func_start Task_HandleStopLearningMoveYesNoInput
 Task_HandleStopLearningMoveYesNoInput:
@@ -15458,32 +15258,7 @@ _081B7F38: .4byte gTasks
 _081B7F3C: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 	thumb_func_end Task_DisplayGaveMailFromBagMessage
 
-	thumb_func_start Task_SwitchItemsFromBagYesNo
-Task_SwitchItemsFromBagYesNo:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B7F64
-	bl PartyMenuDisplayYesNoMenu
-	ldr r0, _081B7F6C
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B7F70
-	str r0, [r1]
-_081B7F64:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B7F6C: .4byte gTasks
-_081B7F70: .4byte Task_HandleSwitchItemsFromBagYesNoInput
-	thumb_func_end Task_SwitchItemsFromBagYesNo
+	.section .text.b6500_after_task_switchitemsfrombagyesno, "ax", %progbits
 
 	thumb_func_start Task_HandleSwitchItemsFromBagYesNoInput
 Task_HandleSwitchItemsFromBagYesNoInput:

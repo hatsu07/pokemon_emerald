@@ -1,3 +1,26 @@
+#if defined(B6500_POKEMON_JUMP_GFX_ISMONINTROBOUNCEACTIVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 GetNumPokeJumpPlayers(void);extern void SpriteCB_MonIntroBounce(void*);
+u8 Gfx_IsMonIntroBounceActive(u8 *p){s32 i;u16 n=GetNumPokeJumpPlayers();for(i=0;i<n;i++){u8 *spr=*(u8**)(p+0x81a8+i*4);if(*(BFn*)(spr+0x1c)==(BFn)SpriteCB_MonIntroBounce)return 1;}return 0;}
+
+#elif defined(B6500_POKEMON_JUMP_CREATESTATICCOUNTDOWNTASK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Task_StaticCountdown(u8);extern u8 gTasks[];extern BFn sStaticCountdownFuncs[];extern u8 CreateTask(void(*)(u8),u8);
+u8 CreateStaticCountdownTask(u8 state,u8 priority){u8 task=CreateTask(Task_StaticCountdown,priority);u8 *p=gTasks+(u32)task*40;*(u16*)(p+8)=1;*(u16*)(p+10)=state;((void (*)(u8))sStaticCountdownFuncs[state*4])(task);return task;}
+
+#else
 #if defined(B6497_POKEMON_JUMP_UPDATEBONUS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -726,3 +749,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6495 proven ROM-exact pure-C slices */
 
 #endif /* Batch6497 proven ROM-exact pure-C slices */
+
+#endif /* Batch6500 proven ROM-exact pure-C slices */

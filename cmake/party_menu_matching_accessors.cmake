@@ -189,6 +189,33 @@ add_agbcc_module(B6497_PARTY_MENU_TASK_CANCELCHOOSEMONYESNO party_menu_b6497_tas
 add_agbcc_module(B6497_PARTY_MENU_TASK_CANCELPARTICIPATIONYESNO party_menu_b6497_task_cancelparticipationyesno NO_APPEND
     SOURCE party_menu DEFINES B6497_PARTY_MENU_TASK_CANCELPARTICIPATIONYESNO
     SYMBOL_SIZES "Task_CancelParticipationYesNo=52")
+add_agbcc_module(B6500_PARTY_MENU_TASK_SWITCHITEMSYESNO party_menu_b6500_task_switchitemsyesno NO_APPEND
+    SOURCE party_menu DEFINES B6500_PARTY_MENU_TASK_SWITCHITEMSYESNO
+    SYMBOL_SIZES "Task_SwitchItemsYesNo=52")
+add_agbcc_module(B6500_PARTY_MENU_TASK_TOSSHELDITEMYESNO party_menu_b6500_task_tosshelditemyesno NO_APPEND
+    SOURCE party_menu DEFINES B6500_PARTY_MENU_TASK_TOSSHELDITEMYESNO
+    SYMBOL_SIZES "Task_TossHeldItemYesNo=52")
+add_agbcc_module(B6500_PARTY_MENU_TASK_SENDMAILTOPCYESNO party_menu_b6500_task_sendmailtopcyesno NO_APPEND
+    SOURCE party_menu DEFINES B6500_PARTY_MENU_TASK_SENDMAILTOPCYESNO
+    SYMBOL_SIZES "Task_SendMailToPCYesNo=52")
+add_agbcc_module(B6500_PARTY_MENU_TASK_LOSEMAILMESSAGEYESNO party_menu_b6500_task_losemailmessageyesno NO_APPEND
+    SOURCE party_menu DEFINES B6500_PARTY_MENU_TASK_LOSEMAILMESSAGEYESNO
+    SYMBOL_SIZES "Task_LoseMailMessageYesNo=52")
+add_agbcc_module(B6500_PARTY_MENU_TASK_SPINTRADEYESNO party_menu_b6500_task_spintradeyesno NO_APPEND
+    SOURCE party_menu DEFINES B6500_PARTY_MENU_TASK_SPINTRADEYESNO
+    SYMBOL_SIZES "Task_SpinTradeYesNo=52")
+add_agbcc_module(B6500_PARTY_MENU_TASK_FIELDMOVEEXITAREAYESNO party_menu_b6500_task_fieldmoveexitareayesno NO_APPEND
+    SOURCE party_menu DEFINES B6500_PARTY_MENU_TASK_FIELDMOVEEXITAREAYESNO
+    SYMBOL_SIZES "Task_FieldMoveExitAreaYesNo=52")
+add_agbcc_module(B6500_PARTY_MENU_TASK_REPLACEMOVEYESNO party_menu_b6500_task_replacemoveyesno NO_APPEND
+    SOURCE party_menu DEFINES B6500_PARTY_MENU_TASK_REPLACEMOVEYESNO
+    SYMBOL_SIZES "Task_ReplaceMoveYesNo=52")
+add_agbcc_module(B6500_PARTY_MENU_TASK_STOPLEARNINGMOVEYESNO party_menu_b6500_task_stoplearningmoveyesno NO_APPEND
+    SOURCE party_menu DEFINES B6500_PARTY_MENU_TASK_STOPLEARNINGMOVEYESNO
+    SYMBOL_SIZES "Task_StopLearningMoveYesNo=52")
+add_agbcc_module(B6500_PARTY_MENU_TASK_SWITCHITEMSFROMBAGYESNO party_menu_b6500_task_switchitemsfrombagyesno NO_APPEND
+    SOURCE party_menu DEFINES B6500_PARTY_MENU_TASK_SWITCHITEMSFROMBAGYESNO
+    SYMBOL_SIZES "Task_SwitchItemsFromBagYesNo=52")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -244,14 +271,26 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_give)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_summary.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_summary)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6500_task_switchitemsyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_switchitemsyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6485_task_writemailtogivemonaftertext.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6485_after_task_writemailtogivemonaftertext)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6500_task_tosshelditemyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_tosshelditemyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_read.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_read)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6500_task_sendmailtopcyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_sendmailtopcyesno)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6500_task_losemailmessageyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_losemailmessageyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6460_movecursortoconfirm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6460_after_movecursortoconfirm)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_cursorcb_store.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_cursorcb_store)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6500_task_spintradeyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_spintradeyesno)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6500_task_fieldmoveexitareayesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_fieldmoveexitareayesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6426_fieldcallback_preparefadeinfrommenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_fieldcallback_preparefadeinfrommenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6414_brm_get_selected_species.o\"(.text)\n"
@@ -284,14 +323,20 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_isitemflute)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_ismovehm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_ismovehm)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6500_task_replacemoveyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_replacemoveyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6490_task_showsummaryscreentoforgetmove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6490_after_task_showsummaryscreentoforgetmove)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6470_cb2_returntopartymenuwhilelearningmove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6470_after_cb2_returntopartymenuwhilelearningmove)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6500_task_stoplearningmoveyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_stoplearningmoveyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6458_task_trylearningnextmoveaftertext.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_task_trylearningnextmoveaftertext)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_cb2_partymenufromstartmenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6500_task_switchitemsfrombagyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_switchitemsfrombagyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6490_removeitemtogivefrombag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6490_after_removeitemtogivefrombag)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6495_returngiveitemtobagorpc.o\"(.text)\n"
@@ -396,6 +441,15 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6497_task_closepartymenu.o"
         "${C_BUILD_DIR}/party_menu_b6497_task_cancelchoosemonyesno.o"
         "${C_BUILD_DIR}/party_menu_b6497_task_cancelparticipationyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_switchitemsyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_tosshelditemyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_sendmailtopcyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_losemailmessageyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_spintradeyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_fieldmoveexitareayesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_replacemoveyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_stoplearningmoveyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_switchitemsfrombagyesno.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -463,4 +517,13 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6497_task_closepartymenu.o"
         "${C_BUILD_DIR}/party_menu_b6497_task_cancelchoosemonyesno.o"
         "${C_BUILD_DIR}/party_menu_b6497_task_cancelparticipationyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_switchitemsyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_tosshelditemyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_sendmailtopcyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_losemailmessageyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_spintradeyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_fieldmoveexitareayesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_replacemoveyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_stoplearningmoveyesno.o"
+        "${C_BUILD_DIR}/party_menu_b6500_task_switchitemsfrombagyesno.o"
     VERBATIM)

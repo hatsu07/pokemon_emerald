@@ -176,6 +176,9 @@ add_agbcc_module(B6495_EASY_CHAT_CREATERECTANGLECURSORSPRITES easy_chat_b6495_cr
 add_agbcc_module(B6495_EASY_CHAT_COPYEASYCHATWORDPADDED easy_chat_b6495_copyeasychatwordpadded NO_APPEND
     SOURCE easy_chat DEFINES B6495_EASY_CHAT_COPYEASYCHATWORDPADDED
     SYMBOL_SIZES "CopyEasyChatWordPadded=56")
+add_agbcc_module(B6500_EASY_CHAT_BUFFEREASYCHATWORDGROUPNAME easy_chat_b6500_buffereasychatwordgroupname NO_APPEND
+    SOURCE easy_chat DEFINES B6500_EASY_CHAT_BUFFEREASYCHATWORDGROUPNAME
+    SYMBOL_SIZES "BufferEasyChatWordGroupName=68")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -295,6 +298,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6451_after_freeeasychatscreenworddata)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6444_getunlockedeasychatgroupid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6444_after_getunlockedeasychatgroupid)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6500_buffereasychatwordgroupname.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6500_after_buffereasychatwordgroupname)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6495_copyeasychatwordpadded.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6495_after_copyeasychatwordpadded)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6455_getfooteroptionxoffset.o\"(.text)\n"
@@ -368,6 +373,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6492_updatewordselectcursorpos.o"
         "${C_BUILD_DIR}/easy_chat_b6495_createrectanglecursorsprites.o"
         "${C_BUILD_DIR}/easy_chat_b6495_copyeasychatwordpadded.o"
+        "${C_BUILD_DIR}/easy_chat_b6500_buffereasychatwordgroupname.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -430,4 +436,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6492_updatewordselectcursorpos.o"
         "${C_BUILD_DIR}/easy_chat_b6495_createrectanglecursorsprites.o"
         "${C_BUILD_DIR}/easy_chat_b6495_copyeasychatwordpadded.o"
+        "${C_BUILD_DIR}/easy_chat_b6500_buffereasychatwordgroupname.o"
     VERBATIM)
