@@ -1,3 +1,24 @@
+#if defined(B6460_TV_INCREMENTDAILYPLANTEDBERRIES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 VarGet(u16);extern void VarSet(u16,u16);
+void IncrementDailyPlantedBerries(void){u16 id=0x40e9;u32 n=VarGet(id);u32 next=n+1;VarSet(id,(u16)next);}
+#elif defined(B6460_TV_INCREMENTDAILYBATTLEPOINTS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 VarGet(u16);extern void VarSet(u16,u16);
+void IncrementDailyBattlePoints(u16 points){u16 id=0x40f1;u32 sum=points+VarGet(id);VarSet(id,(u16)sum);}
+#else
 #if defined(B6451_TV_INCREMENTDAILYROULETTEUSES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -267,3 +288,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6448 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6460 proven ROM-exact pure-C slices */

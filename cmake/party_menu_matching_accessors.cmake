@@ -102,6 +102,9 @@ add_agbcc_module(B6458_PARTY_MENU_TASK_TRYLEARNINGNEXTMOVEAFTERTEXT party_menu_b
 add_agbcc_module(B6458_PARTY_MENU_CB2_PARTYMENUFROMSTARTMENU party_menu_b6458_cb2_partymenufromstartmenu NO_APPEND
     SOURCE party_menu DEFINES B6458_PARTY_MENU_CB2_PARTYMENUFROMSTARTMENU
     SYMBOL_SIZES "CB2_PartyMenuFromStartMenu=44")
+add_agbcc_module(B6460_PARTY_MENU_MOVECURSORTOCONFIRM party_menu_b6460_movecursortoconfirm NO_APPEND
+    SOURCE party_menu DEFINES B6460_PARTY_MENU_MOVECURSORTOCONFIRM
+    SYMBOL_SIZES "MoveCursorToConfirm=32")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -131,6 +134,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_drawemptyslot)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6460_movecursortoconfirm.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6460_after_movecursortoconfirm)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_cursorcb_store.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_cursorcb_store)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6426_fieldcallback_preparefadeinfrommenu.o\"(.text)\n"
@@ -222,6 +227,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6453_bufferbattlepartycurrentorder.o"
         "${C_BUILD_DIR}/party_menu_b6458_task_trylearningnextmoveaftertext.o"
         "${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o"
+        "${C_BUILD_DIR}/party_menu_b6460_movecursortoconfirm.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -260,4 +266,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6453_bufferbattlepartycurrentorder.o"
         "${C_BUILD_DIR}/party_menu_b6458_task_trylearningnextmoveaftertext.o"
         "${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o"
+        "${C_BUILD_DIR}/party_menu_b6460_movecursortoconfirm.o"
     VERBATIM)

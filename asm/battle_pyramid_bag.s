@@ -1472,35 +1472,7 @@ _081C5304:
 _081C530C: .4byte gText_MenuSelectorArrow
 	thumb_func_end PrintSelectorArrowAtPos
 
-	thumb_func_start CloseBattlePyramidBag
-CloseBattlePyramidBag:
-	push {r4, lr}
-	sub sp, #4
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #1
-	rsbs r0, r0, #0
-	movs r1, #0
-	str r1, [sp]
-	movs r2, #0
-	movs r3, #0x10
-	bl BeginNormalPaletteFade
-	ldr r1, _081C5340
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	ldr r1, _081C5344
-	str r1, [r0]
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C5340: .4byte gTasks
-_081C5344: .4byte Task_ClosePyramidBag
-	thumb_func_end CloseBattlePyramidBag
+	.section .text.b6460_after_closebattlepyramidbag, "ax", %progbits
 
 	thumb_func_start Task_ClosePyramidBag
 Task_ClosePyramidBag:

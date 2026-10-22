@@ -51,6 +51,9 @@ add_agbcc_module(B6451_SECRET_BASE_TRYSAVEREGISTEREDDUPLICATE secret_base_b6451_
 add_agbcc_module(B6458_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE_JP secret_base_b6458_registrymenu_oncursormove_jp NO_APPEND
     SOURCE secret_base DEFINES B6458_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE_JP
     SYMBOL_SIZES "RegistryMenu_OnCursorMove_JP=20")
+add_agbcc_module(B6460_SECRET_BASE_SECRETBASESHAVESAMETRAINERID secret_base_b6460_secretbaseshavesametrainerid NO_APPEND
+    SOURCE secret_base DEFINES B6460_SECRET_BASE_SECRETBASESHAVESAMETRAINERID
+    SYMBOL_SIZES "SecretBasesHaveSameTrainerId=48")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -88,6 +91,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6426_after_deleteregistry_yes_showdeletedmessage)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6421_prepsecretbasebattleflags.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6421_after_prepsecretbasebattleflags)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6460_secretbaseshavesametrainerid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6460_after_secretbaseshavesametrainerid)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_trysaveregisteredduplicate)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6446_clearjapanesesecretbases.o\"(.text)\n"
@@ -117,6 +122,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6451_moveoutofsecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o"
         "${C_BUILD_DIR}/secret_base_b6458_registrymenu_oncursormove_jp.o"
+        "${C_BUILD_DIR}/secret_base_b6460_secretbaseshavesametrainerid.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -137,4 +143,5 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6451_moveoutofsecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o"
         "${C_BUILD_DIR}/secret_base_b6458_registrymenu_oncursormove_jp.o"
+        "${C_BUILD_DIR}/secret_base_b6460_secretbaseshavesametrainerid.o"
     VERBATIM)

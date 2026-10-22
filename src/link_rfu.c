@@ -1,3 +1,14 @@
+#if defined(B6460_LINK_RFU_RFU_LMAN_MANAGERCHANGEAGBCLOCKMASTER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern volatile u8 sRfuLinkWork5[];extern void rfu_LMAN_occureCallback(u8,u8);
+void rfu_LMAN_managerChangeAgbClockMaster(void){volatile u8 *p=sRfuLinkWork5;if(p[2]!=0){(void)p[2];p[2]=0;rfu_LMAN_occureCallback(0x45,0);}}
+#else
 #if defined(B6458_LINK_RFU_RFUHASERRORED)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -527,3 +538,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6455 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6460 proven ROM-exact pure-C slices */

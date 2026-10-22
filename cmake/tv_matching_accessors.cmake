@@ -69,6 +69,12 @@ add_agbcc_module(B6451_TV_INCREMENTDAILYWILDBATTLES tv_b6451_incrementdailywildb
 add_agbcc_module(B6451_TV_INCREMENTDAILYBERRYBLENDER tv_b6451_incrementdailyberryblender NO_APPEND
     SOURCE tv DEFINES B6451_TV_INCREMENTDAILYBERRYBLENDER
     SYMBOL_SIZES "IncrementDailyBerryBlender=36")
+add_agbcc_module(B6460_TV_INCREMENTDAILYPLANTEDBERRIES tv_b6460_incrementdailyplantedberries NO_APPEND
+    SOURCE tv DEFINES B6460_TV_INCREMENTDAILYPLANTEDBERRIES
+    SYMBOL_SIZES "IncrementDailyPlantedBerries=36")
+add_agbcc_module(B6460_TV_INCREMENTDAILYBATTLEPOINTS tv_b6460_incrementdailybattlepoints NO_APPEND
+    SOURCE tv DEFINES B6460_TV_INCREMENTDAILYBATTLEPOINTS
+    SYMBOL_SIZES "IncrementDailyBattlePoints=40")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -94,6 +100,10 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6451_after_incrementdailywildbattles)\n"
     "    \"${C_BUILD_DIR}/tv_b6451_incrementdailyberryblender.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6451_after_incrementdailyberryblender)\n"
+    "    \"${C_BUILD_DIR}/tv_b6460_incrementdailyplantedberries.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6460_after_incrementdailyplantedberries)\n"
+    "    \"${C_BUILD_DIR}/tv_b6460_incrementdailybattlepoints.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6460_after_incrementdailybattlepoints)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_getfirstemptypokenewsslot.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_getfirstemptypokenewsslot)\n"
     "    \"${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o\"(.text)\n"
@@ -153,6 +163,8 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6451_incrementdailyrouletteuses.o"
         "${C_BUILD_DIR}/tv_b6451_incrementdailywildbattles.o"
         "${C_BUILD_DIR}/tv_b6451_incrementdailyberryblender.o"
+        "${C_BUILD_DIR}/tv_b6460_incrementdailyplantedberries.o"
+        "${C_BUILD_DIR}/tv_b6460_incrementdailybattlepoints.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -179,4 +191,6 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6451_incrementdailyrouletteuses.o"
         "${C_BUILD_DIR}/tv_b6451_incrementdailywildbattles.o"
         "${C_BUILD_DIR}/tv_b6451_incrementdailyberryblender.o"
+        "${C_BUILD_DIR}/tv_b6460_incrementdailyplantedberries.o"
+        "${C_BUILD_DIR}/tv_b6460_incrementdailybattlepoints.o"
     VERBATIM)

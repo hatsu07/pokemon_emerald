@@ -9818,23 +9818,7 @@ _081B4C20: .4byte gTasks
 _081B4C24: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end CursorCb_Enter
 
-	thumb_func_start MoveCursorToConfirm
-MoveCursorToConfirm:
-	push {r4, lr}
-	ldr r4, _081B4C44
-	ldrb r0, [r4, #9]
-	movs r1, #0
-	bl AnimatePartySlot
-	movs r0, #6
-	strb r0, [r4, #9]
-	movs r1, #1
-	bl AnimatePartySlot
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B4C44: .4byte gPartyMenu
-	thumb_func_end MoveCursorToConfirm
+	.section .text.b6460_after_movecursortoconfirm, "ax", %progbits
 
 	thumb_func_start CursorCb_NoEntry
 CursorCb_NoEntry:

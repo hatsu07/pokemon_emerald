@@ -113,6 +113,12 @@ add_agbcc_module(B6458_POKEMON_JUMP_RESETMONSPRITESUBPRIORITIES pokemon_jump_b64
 add_agbcc_module(B6458_POKEMON_JUMP_ISMONINTROBOUNCEACTIVE pokemon_jump_b6458_ismonintrobounceactive NO_APPEND
     SOURCE pokemon_jump DEFINES B6458_POKEMON_JUMP_ISMONINTROBOUNCEACTIVE
     SYMBOL_SIZES "IsMonIntroBounceActive=20")
+add_agbcc_module(B6460_POKEMON_JUMP_ISMONHITSHAKEACTIVE pokemon_jump_b6460_ismonhitshakeactive NO_APPEND
+    SOURCE pokemon_jump DEFINES B6460_POKEMON_JUMP_ISMONHITSHAKEACTIVE
+    SYMBOL_SIZES "IsMonHitShakeActive=20")
+add_agbcc_module(B6460_POKEMON_JUMP_STARTMONINTROBOUNCE pokemon_jump_b6460_startmonintrobounce NO_APPEND
+    SOURCE pokemon_jump DEFINES B6460_POKEMON_JUMP_STARTMONINTROBOUNCE
+    SYMBOL_SIZES "StartMonIntroBounce=20")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -174,8 +180,12 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_startmonhitshake)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitflash.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_startmonhitflash)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6460_ismonhitshakeactive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6460_after_ismonhitshakeactive)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6458_resetmonspritesubpriorities.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6458_after_resetmonspritesubpriorities)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6460_startmonintrobounce.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6460_after_startmonintrobounce)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6458_ismonintrobounceactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6458_after_ismonintrobounceactive)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_task_updatebonus.o\"(.text)\n"
@@ -242,6 +252,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6453_resetvineafterhit.o"
         "${C_BUILD_DIR}/pokemon_jump_b6458_resetmonspritesubpriorities.o"
         "${C_BUILD_DIR}/pokemon_jump_b6458_ismonintrobounceactive.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6460_ismonhitshakeactive.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6460_startmonintrobounce.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -283,4 +295,6 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6453_resetvineafterhit.o"
         "${C_BUILD_DIR}/pokemon_jump_b6458_resetmonspritesubpriorities.o"
         "${C_BUILD_DIR}/pokemon_jump_b6458_ismonintrobounceactive.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6460_ismonhitshakeactive.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6460_startmonintrobounce.o"
     VERBATIM)

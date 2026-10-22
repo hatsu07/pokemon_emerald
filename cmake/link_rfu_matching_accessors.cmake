@@ -148,6 +148,9 @@ add_agbcc_module(B6455_LINK_RFU_WAITRFUSTATE link_rfu_b6455_waitrfustate NO_APPE
 add_agbcc_module(B6458_LINK_RFU_RFUHASERRORED link_rfu_b6458_rfuhaserrored NO_APPEND
     SOURCE link_rfu DEFINES B6458_LINK_RFU_RFUHASERRORED
     SYMBOL_SIZES "RfuHasErrored=28")
+add_agbcc_module(B6460_LINK_RFU_RFU_LMAN_MANAGERCHANGEAGBCLOCKMASTER link_rfu_b6460_rfu_lman_managerchangeagbclockmaster NO_APPEND
+    SOURCE link_rfu DEFINES B6460_LINK_RFU_RFU_LMAN_MANAGERCHANGEAGBCLOCKMASTER
+    SYMBOL_SIZES "rfu_LMAN_managerChangeAgbClockMaster=32")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -163,6 +166,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_rfu_lman_setmsccallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6361_after_rfu_lman_setlmancallback)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6460_rfu_lman_managerchangeagbclockmaster.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6460_after_rfu_lman_managerchangeagbclockmaster)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6430_setwirelessstatusindicatoranim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6430_after_setwirelessstatusindicatoranim)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6451_copytrainerrecord.o\"(.text)\n"
@@ -310,6 +315,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6453_resethostrfugamedata.o"
         "${C_BUILD_DIR}/link_rfu_b6455_waitrfustate.o"
         "${C_BUILD_DIR}/link_rfu_b6458_rfuhaserrored.o"
+        "${C_BUILD_DIR}/link_rfu_b6460_rfu_lman_managerchangeagbclockmaster.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -362,4 +368,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6453_resethostrfugamedata.o"
         "${C_BUILD_DIR}/link_rfu_b6455_waitrfustate.o"
         "${C_BUILD_DIR}/link_rfu_b6458_rfuhaserrored.o"
+        "${C_BUILD_DIR}/link_rfu_b6460_rfu_lman_managerchangeagbclockmaster.o"
     VERBATIM)

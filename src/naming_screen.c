@@ -1,3 +1,34 @@
+#if defined(B6460_NAMING_SCREEN_MOVECURSORTOOKBUTTON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 CreateTask(BFn,u8);extern void Task_UpdateButtonFlash(u8);
+void MoveCursorToOKButton(void){u32 id=(u8)CreateTask((BFn)Task_UpdateButtonFlash,3);u8 *tasks=gTasks;u32 offset=(id<<2)+id;offset<<=3;*(u16 *)(tasks+offset+8)=3;}
+#elif defined(B6460_NAMING_SCREEN_SETINPUTSTATE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 FindTaskIdByFunc(BFn);extern void NamingScreen_Task_HandleInput(u8);
+void SetInputState(u8 state){u8 v=state;u32 id=(u8)FindTaskIdByFunc((BFn)NamingScreen_Task_HandleInput);u8 *tasks=gTasks;u32 offset=(id<<2)+id;offset<<=3;*(u16 *)(tasks+offset+8)=v;}
+#elif defined(B6460_NAMING_SCREEN_DRAWBGTILEMAP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void CopyToBgTilemapBuffer(u8,const void *,u32,u32);
+void DrawBgTilemap(u8 bg,const void *tilemap){CopyToBgTilemapBuffer(bg,tilemap,0,0);}
+#else
 #if defined(B6458_NAMING_SCREEN_KEYBOARDKEYHANDLER_BACKSPACE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -329,3 +360,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6453 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6460 proven ROM-exact pure-C slices */

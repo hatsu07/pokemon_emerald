@@ -3521,36 +3521,7 @@ _080EB4C4: .4byte 0x00001A9D
 _080EB4C8: .4byte 0x00001AA9
 	thumb_func_end SetSecretBaseDataAndLanguage
 
-	thumb_func_start SecretBasesHaveSameTrainerId
-SecretBasesHaveSameTrainerId:
-	push {r4, lr}
-	movs r2, #0
-	adds r4, r0, #0
-	adds r4, #9
-	adds r3, r1, #0
-	adds r3, #9
-_080EB4D8:
-	adds r0, r4, r2
-	adds r1, r3, r2
-	ldrb r0, [r0]
-	ldrb r1, [r1]
-	cmp r0, r1
-	beq _080EB4E8
-	movs r0, #0
-	b _080EB4F4
-_080EB4E8:
-	adds r0, r2, #1
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	cmp r2, #3
-	bls _080EB4D8
-	movs r0, #1
-_080EB4F4:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end SecretBasesHaveSameTrainerId
+	.section .text.b6460_after_secretbaseshavesametrainerid, "ax", %progbits
 
 	thumb_func_start SecretBasesHaveSameTrainerName
 SecretBasesHaveSameTrainerName:

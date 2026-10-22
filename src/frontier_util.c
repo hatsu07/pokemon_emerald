@@ -1,3 +1,14 @@
+#if defined(B6460_FRONTIER_UTIL_GETPLAYERSYMBOLCOUNTFORFACILITY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 FlagGet(u16);
+u8 GetPlayerSymbolCountForFacility(u8 facility){u8 x=facility;u32 offset=((u32)x<<1);u32 count=FlagGet(offset+0x8c4);offset+=0x8c5;count+=FlagGet(offset);return (u8)count;}
+#else
 #if defined(B6458_FRONTIER_UTIL_SETFRONTIERBRAINEVENTOBJGFX_2)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -226,3 +237,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6460 proven ROM-exact pure-C slices */

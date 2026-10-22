@@ -1,3 +1,14 @@
+#if defined(B6460_SCRCMD_WAITFORFIELDEFFECTFINISH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sFieldEffectScriptId;extern u8 FieldEffectActiveListContains(u8);
+u8 WaitForFieldEffectFinish(void){u32 found=(u8)FieldEffectActiveListContains(sFieldEffectScriptId);if(found==0)return 1;else return 0;}
+#else
 #if defined(B6458_SCRCMD_SCRCMD_CMDD8)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -993,3 +1004,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6455 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6460 proven ROM-exact pure-C slices */

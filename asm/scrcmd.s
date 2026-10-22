@@ -2305,26 +2305,7 @@ _0809AE4C: .4byte gSaveBlock1Ptr
 	.section .text.scrcmd_after_bulk_0809b08c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b0a4, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b0cc, "ax", %progbits
-	thumb_func_start WaitForFieldEffectFinish
-WaitForFieldEffectFinish:
-	push {lr}
-	ldr r0, _0809B110
-	ldrb r0, [r0]
-	bl FieldEffectActiveListContains
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0809B114
-	movs r0, #0
-	b _0809B116
-	.align 2, 0
-_0809B110: .4byte sFieldEffectScriptId
-_0809B114:
-	movs r0, #1
-_0809B116:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end WaitForFieldEffectFinish
+	.section .text.b6460_after_waitforfieldeffectfinish, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809b11c, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b148, "ax", %progbits

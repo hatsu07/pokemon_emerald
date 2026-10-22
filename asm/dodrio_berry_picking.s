@@ -3162,26 +3162,7 @@ VBlankCB_DodrioGame:
 
 	.section .text.b6442_after_createtask_, "ax", %progbits
 
-	thumb_func_start CreateDodrioGameTask
-CreateDodrioGameTask:
-	push {lr}
-	movs r1, #1
-	bl CreateTask
-	ldr r1, _08026004
-	ldr r3, [r1]
-	movs r2, #0
-	strb r0, [r3, #4]
-	ldr r0, [r1]
-	strb r2, [r0, #0x10]
-	ldr r0, [r1]
-	strb r2, [r0, #0xc]
-	ldr r0, [r1]
-	strb r2, [r0, #0x14]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08026004: .4byte sDodrioGame
-	thumb_func_end CreateDodrioGameTask
+	.section .text.b6460_after_createdodriogametask, "ax", %progbits
 
 	.section .text.b6430_after_setgamefunc, "ax", %progbits
 

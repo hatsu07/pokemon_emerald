@@ -1322,27 +1322,7 @@ _080E2E30: .4byte 0x00001E21
 
 	.section .text.b6435_after_pageswapanimstate_done, "ax", %progbits
 
-	thumb_func_start MoveCursorToOKButton
-MoveCursorToOKButton:
-	push {lr}
-	ldr r0, _080E2E70
-	movs r1, #3
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080E2E74
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	movs r0, #3
-	strh r0, [r1, #8]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E2E70: .4byte Task_UpdateButtonFlash
-_080E2E74: .4byte gTasks
-	thumb_func_end MoveCursorToOKButton
+	.section .text.b6460_after_movecursortookbutton, "ax", %progbits
 
 	thumb_func_start TryStartButtonFlash
 TryStartButtonFlash:
@@ -2871,29 +2851,7 @@ _080E3ACC: .4byte 0x00001E10
 
 	.section .text.b6444_after_getinputevent, "ax", %progbits
 
-	thumb_func_start SetInputState
-SetInputState:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _080E3B2C
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _080E3B30
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	strh r4, [r1, #8]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E3B2C: .4byte NamingScreen_Task_HandleInput
-_080E3B30: .4byte gTasks
-	thumb_func_end SetInputState
+	.section .text.b6460_after_setinputstate, "ax", %progbits
 
 	thumb_func_start NamingScreen_Task_HandleInput
 NamingScreen_Task_HandleInput:
@@ -4122,18 +4080,7 @@ _080E4488: .4byte gNamingScreenMenu_Pal
 _080E448C: .4byte sKeyboard_Pal
 	thumb_func_end choose_name_or_words_screen_apply_bg_pals
 
-	thumb_func_start DrawBgTilemap
-DrawBgTilemap:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r2, #0
-	movs r3, #0
-	bl CopyToBgTilemapBuffer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DrawBgTilemap
+	.section .text.b6460_after_drawbgtilemap, "ax", %progbits
 
 	thumb_func_start DrawKeyboardPageBackground
 DrawKeyboardPageBackground:

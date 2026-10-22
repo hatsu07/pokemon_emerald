@@ -1,3 +1,14 @@
+#if defined(B6460_PARTY_MENU_MOVECURSORTOCONFIRM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPartyMenu[];extern void AnimatePartySlot(u8,u8);
+void MoveCursorToConfirm(void){u8 *p=gPartyMenu;u8 id=p[9];AnimatePartySlot(id,0);id=6;p[9]=id;AnimatePartySlot(id,1);}
+#else
 #if defined(B6458_PARTY_MENU_TASK_TRYLEARNINGNEXTMOVEAFTERTEXT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -399,3 +410,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6453 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6460 proven ROM-exact pure-C slices */

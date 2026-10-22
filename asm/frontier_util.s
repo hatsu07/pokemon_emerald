@@ -3952,31 +3952,7 @@ _081A3894: .4byte 0x0000FFFF
 
 	.section .text.b6417_after_istrainerfrontierbrain, "ax", %progbits
 
-	thumb_func_start GetPlayerSymbolCountForFacility
-GetPlayerSymbolCountForFacility:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x17
-	ldr r1, _081A38F4
-	adds r0, r4, r1
-	bl FlagGet
-	adds r5, r0, #0
-	ldr r0, _081A38F8
-	adds r4, r4, r0
-	adds r0, r4, #0
-	bl FlagGet
-	adds r5, r5, r0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	adds r0, r5, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A38F4: .4byte 0x000008C4
-_081A38F8: .4byte 0x000008C5
-	thumb_func_end GetPlayerSymbolCountForFacility
+	.section .text.b6460_after_getplayersymbolcountforfacility, "ax", %progbits
 
 	thumb_func_start GiveBattlePoints
 GiveBattlePoints:

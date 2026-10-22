@@ -1,3 +1,14 @@
+#if defined(B6460_DODRIO_BERRY_PICKING_CREATEDODRIOGAMETASK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sDodrioGame;extern u8 CreateTask(BFn,u8);
+void CreateDodrioGameTask(BFn fn){u8 i=CreateTask(fn,1);u8 **ptr=&sDodrioGame;u8 *p=*ptr;u8 clear=0;p[4]=i;(*ptr)[16]=clear;(*ptr)[12]=clear;(*ptr)[20]=clear;}
+#else
 #if defined(B6451_DODRIO_BERRY_PICKING_LOADUSERWINDOWFRAMEGFX)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -252,3 +263,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6442 proven ROM-exact pure-C slices */
 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
+
+#endif /* Batch6460 proven ROM-exact pure-C slices */

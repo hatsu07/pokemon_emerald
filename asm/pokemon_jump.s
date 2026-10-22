@@ -6575,18 +6575,7 @@ PrintJumpsInRow:
 
 	.section .text.b6426_after_startmonhitflash, "ax", %progbits
 
-	thumb_func_start IsMonHitShakeActive
-IsMonHitShakeActive:
-	push {lr}
-	adds r1, r0, #0
-	ldr r0, _0802DAC0
-	ldr r0, [r0]
-	bl Gfx_IsMonHitShakeActive
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0802DAC0: .4byte sPokemonJumpGfx
-	thumb_func_end IsMonHitShakeActive
+	.section .text.b6460_after_ismonhitshakeactive, "ax", %progbits
 
 	thumb_func_start StopMonHitFlash
 StopMonHitFlash:
@@ -6602,18 +6591,7 @@ _0802DAD4: .4byte sPokemonJumpGfx
 
 	.section .text.b6458_after_resetmonspritesubpriorities, "ax", %progbits
 
-	thumb_func_start StartMonIntroBounce
-StartMonIntroBounce:
-	push {lr}
-	adds r1, r0, #0
-	ldr r0, _0802DAFC
-	ldr r0, [r0]
-	bl Gfx_StartMonIntroBounce
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802DAFC: .4byte sPokemonJumpGfx
-	thumb_func_end StartMonIntroBounce
+	.section .text.b6460_after_startmonintrobounce, "ax", %progbits
 
 	.section .text.b6458_after_ismonintrobounceactive, "ax", %progbits
 

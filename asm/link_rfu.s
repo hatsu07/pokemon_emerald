@@ -2994,25 +2994,7 @@ _0800D0C6:
 	.align 2, 0
 	thumb_func_end rfu_LMAN_setFastSearchParent
 
-	thumb_func_start rfu_LMAN_managerChangeAgbClockMaster
-rfu_LMAN_managerChangeAgbClockMaster:
-	push {lr}
-	ldr r1, _0800D0E8
-	ldrb r0, [r1, #2]
-	cmp r0, #0
-	beq _0800D0E4
-	ldrb r0, [r1, #2]
-	movs r0, #0
-	strb r0, [r1, #2]
-	movs r0, #0x45
-	movs r1, #0
-	bl rfu_LMAN_occureCallback
-_0800D0E4:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800D0E8: .4byte sRfuLinkWork5
-	thumb_func_end rfu_LMAN_managerChangeAgbClockMaster
+	.section .text.b6460_after_rfu_lman_managerchangeagbclockmaster, "ax", %progbits
 
 	thumb_func_start rfu_LMAN_requestChangeAgbClockMaster
 rfu_LMAN_requestChangeAgbClockMaster:

@@ -5579,24 +5579,7 @@ _080EF780: .4byte gGameLanguage
 
 	.section .text.b6451_after_incrementdailyberryblender, "ax", %progbits
 
-	thumb_func_start IncrementDailyPlantedBerries
-IncrementDailyPlantedBerries:
-	push {r4, lr}
-	ldr r4, _080EF834
-	adds r0, r4, #0
-	bl VarGet
-	adds r1, r0, #0
-	adds r1, #1
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	bl VarSet
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EF834: .4byte 0x000040E9
-	thumb_func_end IncrementDailyPlantedBerries
+	.section .text.b6460_after_incrementdailyplantedberries, "ax", %progbits
 
 	thumb_func_start IncrementDailyPickedBerries
 IncrementDailyPickedBerries:
@@ -5620,27 +5603,7 @@ _080EF85C: .4byte 0x000040EA
 _080EF860: .4byte gSpecialVar_0x8006
 	thumb_func_end IncrementDailyPickedBerries
 
-	thumb_func_start IncrementDailyBattlePoints
-IncrementDailyBattlePoints:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	ldr r5, _080EF888
-	adds r0, r5, #0
-	bl VarGet
-	adds r4, r4, r0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl VarSet
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EF888: .4byte 0x000040F1
-	thumb_func_end IncrementDailyBattlePoints
+	.section .text.b6460_after_incrementdailybattlepoints, "ax", %progbits
 
 	thumb_func_start TryPutRandomPokeNewsOnAir
 TryPutRandomPokeNewsOnAir:

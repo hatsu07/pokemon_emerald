@@ -1,3 +1,14 @@
+#if defined(B6460_BATTLE_PYRAMID_BAG_CLOSEBATTLEPYRAMIDBAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern void Task_ClosePyramidBag(u8);extern void BeginNormalPaletteFade(u32,u8,u8,u16,u8);
+void CloseBattlePyramidBag(u8 taskId){u8 idx=taskId;BeginNormalPaletteFade((u32)-1,0,0,0x10,0);{u8 *base=gTasks;u32 off=(u32)idx<<2;off+=idx;off<<=3;*(BFn *)(base+off)= (BFn)Task_ClosePyramidBag;}}
+#else
 #if defined(B6458_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGSPRITE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -209,3 +220,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6453 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6460 proven ROM-exact pure-C slices */

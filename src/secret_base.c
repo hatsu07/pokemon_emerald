@@ -1,3 +1,13 @@
+#if defined(B6460_SECRET_BASE_SECRETBASESHAVESAMETRAINERID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+u32 SecretBasesHaveSameTrainerId(u8 *a,u8 *b){u8 count=0;u8 *p=a+9;u8 *q=b+9;do{if(p[count]==q[count]){count=(u8)(count+1);}else return 0;}while(count<=3);return 1;}
+#else
 #if defined(B6458_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE_JP)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -240,3 +250,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6460 proven ROM-exact pure-C slices */

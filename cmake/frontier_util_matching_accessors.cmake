@@ -50,6 +50,9 @@ add_agbcc_module(B6451_FRONTIER_UTIL_PALACEGETWINSTREAK frontier_util_b6451_pala
 add_agbcc_module(B6458_FRONTIER_UTIL_SETFRONTIERBRAINEVENTOBJGFX_2 frontier_util_b6458_setfrontierbraineventobjgfx_2 NO_APPEND
     SOURCE frontier_util DEFINES B6458_FRONTIER_UTIL_SETFRONTIERBRAINEVENTOBJGFX_2
     SYMBOL_SIZES "SetFrontierBrainEventObjGfx_2=44")
+add_agbcc_module(B6460_FRONTIER_UTIL_GETPLAYERSYMBOLCOUNTFORFACILITY frontier_util_b6460_getplayersymbolcountforfacility NO_APPEND
+    SOURCE frontier_util DEFINES B6460_FRONTIER_UTIL_GETPLAYERSYMBOLCOUNTFORFACILITY
+    SYMBOL_SIZES "GetPlayerSymbolCountForFacility=52")
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -83,6 +86,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6435_after_script_getfrontierbrainstatus)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6417_istrainerfrontierbrain.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6417_after_istrainerfrontierbrain)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6460_getplayersymbolcountforfacility.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6460_after_getplayersymbolcountforfacility)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6444_getfacilitysymbolcount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6444_after_getfacilitysymbolcount)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6417_checkbattletypeflag.o\"(.text)\n"
@@ -116,6 +121,7 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6451_factorygetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6451_palacegetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o"
+        "${C_BUILD_DIR}/frontier_util_b6460_getplayersymbolcountforfacility.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -136,4 +142,5 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6451_factorygetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6451_palacegetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o"
+        "${C_BUILD_DIR}/frontier_util_b6460_getplayersymbolcountforfacility.o"
     VERBATIM)
