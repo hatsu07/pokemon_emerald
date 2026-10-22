@@ -1,3 +1,15 @@
+#if defined(B6512_PARTY_MENU_ISHPRECOVERYITEM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr;extern u8 *gItemEffectTable[];
+u8 IsHPRecoveryItem(u16 item){const u8 *p;if(item==0xaf)p=gSaveBlock1Ptr+0x3214;else p=gItemEffectTable[item-13];if(p[4]&4)return 1;return 0;}
+
+#else
 #if defined(B6510_PARTY_MENU_USINGHPEVITEMONSHEDINJA)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1024,3 +1036,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6507 proven ROM-exact pure-C slices */
 
 #endif /* Batch6510 proven ROM-exact pure-C slices */
+
+#endif /* Batch6512 proven ROM-exact pure-C slices */

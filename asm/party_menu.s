@@ -11486,44 +11486,7 @@ _081B5F68: .4byte sSaveAndFrontendWork25
 _081B5F6C: .4byte Task_ClosePartyMenuAfterText
 	thumb_func_end Task_SetSacredAshCB
 
-	thumb_func_start IsHPRecoveryItem
-IsHPRecoveryItem:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #0xaf
-	bne _081B5F8C
-	ldr r0, _081B5F84
-	ldr r0, [r0]
-	ldr r1, _081B5F88
-	adds r0, r0, r1
-	b _081B5F96
-	.align 2, 0
-_081B5F84: .4byte gSaveBlock1Ptr
-_081B5F88: .4byte 0x3214
-_081B5F8C:
-	ldr r1, _081B5FA4
-	subs r0, #0xd
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-_081B5F96:
-	ldrb r1, [r0, #4]
-	movs r0, #4
-	ands r0, r1
-	cmp r0, #0
-	bne _081B5FA8
-	movs r0, #0
-	b _081B5FAA
-	.align 2, 0
-_081B5FA4: .4byte gItemEffectTable
-_081B5FA8:
-	movs r0, #1
-_081B5FAA:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsHPRecoveryItem
+	.section .text.b6512_after_ishprecoveryitem, "ax", %progbits
 
 	thumb_func_start GetMedicineItemEffectMessage
 GetMedicineItemEffectMessage:

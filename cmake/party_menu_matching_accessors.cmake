@@ -261,6 +261,9 @@ add_agbcc_module(B6510_PARTY_MENU_GETNUMMOVESSELECTEDMONHAS party_menu_b6510_get
 add_agbcc_module(B6510_PARTY_MENU_ISSELECTEDMONEGG party_menu_b6510_isselectedmonegg NO_APPEND
     SOURCE party_menu DEFINES B6510_PARTY_MENU_ISSELECTEDMONEGG
     SYMBOL_SIZES "IsSelectedMonEgg=60")
+add_agbcc_module(B6512_PARTY_MENU_ISHPRECOVERYITEM party_menu_b6512_ishprecoveryitem NO_APPEND
+    SOURCE party_menu DEFINES B6512_PARTY_MENU_ISHPRECOVERYITEM
+    SYMBOL_SIZES "IsHPRecoveryItem=64")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -368,6 +371,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_party_menu_get_status_condition_and_update_object)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_loadpartymenuailmentgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_loadpartymenuailmentgfx)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6512_ishprecoveryitem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6512_after_ishprecoveryitem)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6510_usinghpevitemonshedinja.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_usinghpevitemonshedinja)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6435_isitemflute.o\"(.text)\n"
@@ -540,6 +545,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6510_movedeleterchoosemovetoforget.o"
         "${C_BUILD_DIR}/party_menu_b6510_getnummovesselectedmonhas.o"
         "${C_BUILD_DIR}/party_menu_b6510_isselectedmonegg.o"
+        "${C_BUILD_DIR}/party_menu_b6512_ishprecoveryitem.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -631,4 +637,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6510_movedeleterchoosemovetoforget.o"
         "${C_BUILD_DIR}/party_menu_b6510_getnummovesselectedmonhas.o"
         "${C_BUILD_DIR}/party_menu_b6510_isselectedmonegg.o"
+        "${C_BUILD_DIR}/party_menu_b6512_ishprecoveryitem.o"
     VERBATIM)
