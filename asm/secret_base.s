@@ -4711,26 +4711,7 @@ _080EBD24: .4byte 0x00001AAA
 _080EBD28: .4byte 0x0000FFFF
 	thumb_func_end ReceiveSecretBasesData
 
-	thumb_func_start ClearJapaneseSecretBases
-ClearJapaneseSecretBases:
-	push {r4, r5, lr}
-	movs r5, #0
-	adds r4, r0, #0
-_080EBD32:
-	ldrb r0, [r4, #0xd]
-	cmp r0, #1
-	beq _080EBD3E
-	adds r0, r4, #0
-	bl ClearSecretBase
-_080EBD3E:
-	adds r4, #0xa0
-	adds r5, #1
-	cmp r5, #0x13
-	bls _080EBD32
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	thumb_func_end ClearJapaneseSecretBases
+	.section .text.b6446_after_clearjapanesesecretbases, "ax", %progbits
 
 	thumb_func_start InitSecretBaseVars
 InitSecretBaseVars:

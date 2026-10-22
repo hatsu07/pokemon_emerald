@@ -5998,33 +5998,7 @@ _080397F4: .4byte sHeapHeaderFlags
 
     .section .text.battle_main_after_spritecb_battlespritestartslideleft, "ax", %progbits
 
-	thumb_func_start oac_poke_ally_
-oac_poke_ally_:
-	push {lr}
-	adds r2, r0, #0
-	ldr r0, _0803982C
-	ldrh r1, [r0]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	bne _08039828
-	ldrh r0, [r2, #0x24]
-	subs r0, #2
-	strh r0, [r2, #0x24]
-	lsls r0, r0, #0x10
-	asrs r1, r0, #0x10
-	cmp r1, #0
-	bne _08039828
-	ldr r0, _08039830
-	str r0, [r2, #0x1c]
-	strh r1, [r2, #0x30]
-_08039828:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0803982C: .4byte gIntroSlideFlags
-_08039830: .4byte SpriteCallbackDummy_3
-	thumb_func_end oac_poke_ally_
+	.section .text.b6446_after_oac_poke_ally_, "ax", %progbits
 
 
 	.section .text.battle_main_after_setidlespritecallback, "ax", %progbits

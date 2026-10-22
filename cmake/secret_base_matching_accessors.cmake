@@ -36,6 +36,9 @@ add_agbcc_module(B6442_SECRET_BASE_SHOWSECRETBASEDECORATIONMENU secret_base_b644
 add_agbcc_module(B6442_SECRET_BASE_SHOWSECRETBASEREGISTRYMENU secret_base_b6442_showsecretbaseregistrymenu NO_APPEND
     SOURCE secret_base DEFINES B6442_SECRET_BASE_SHOWSECRETBASEREGISTRYMENU
     SYMBOL_SIZES "ShowSecretBaseRegistryMenu=20")
+add_agbcc_module(B6446_SECRET_BASE_CLEARJAPANESESECRETBASES secret_base_b6446_clearjapanesesecretbases NO_APPEND
+    SOURCE secret_base DEFINES B6446_SECRET_BASE_CLEARJAPANESESECRETBASES
+    SYMBOL_SIZES "ClearJapaneseSecretBases=32")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -67,6 +70,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6426_after_deleteregistry_yes_showdeletedmessage)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6421_prepsecretbasebattleflags.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6421_after_prepsecretbasebattleflags)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6446_clearjapanesesecretbases.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6446_after_clearjapanesesecretbases)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -87,6 +92,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6439_registrymenu_oncursormove.o"
         "${C_BUILD_DIR}/secret_base_b6442_showsecretbasedecorationmenu.o"
         "${C_BUILD_DIR}/secret_base_b6442_showsecretbaseregistrymenu.o"
+        "${C_BUILD_DIR}/secret_base_b6446_clearjapanesesecretbases.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -102,4 +108,5 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6439_registrymenu_oncursormove.o"
         "${C_BUILD_DIR}/secret_base_b6442_showsecretbasedecorationmenu.o"
         "${C_BUILD_DIR}/secret_base_b6442_showsecretbaseregistrymenu.o"
+        "${C_BUILD_DIR}/secret_base_b6446_clearjapanesesecretbases.o"
     VERBATIM)

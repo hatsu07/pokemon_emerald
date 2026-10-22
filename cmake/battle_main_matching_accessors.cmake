@@ -72,6 +72,9 @@ add_agbcc_module(B6435_BATTLE_MAIN_HANDLEACTION_TRYFINISH battle_main_b6435_hand
 add_agbcc_module(B6437_BATTLE_MAIN_SPRITECB_PLAYERMONFROMBALL battle_main_b6437_spritecb_playermonfromball NO_APPEND
     SOURCE battle_main DEFINES B6437_BATTLE_MAIN_SPRITECB_PLAYERMONFROMBALL
     SYMBOL_SIZES "SpriteCB_PlayerMonFromBall=28")
+add_agbcc_module(B6446_BATTLE_MAIN_OAC_POKE_ALLY_ battle_main_b6446_oac_poke_ally_ NO_APPEND
+    SOURCE battle_main DEFINES B6446_BATTLE_MAIN_OAC_POKE_ALLY_
+    SYMBOL_SIZES "oac_poke_ally_=48")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -95,6 +98,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6371_after_spritecb_initflicker)\n"
     "    \"${C_BUILD_DIR}/battle_main_spritecb_battlespritestartslideleft.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.battle_main_after_spritecb_battlespritestartslideleft)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6446_oac_poke_ally_.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6446_after_oac_poke_ally_)\n"
     "    \"${C_BUILD_DIR}/battle_main_setidlespritecallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.battle_main_after_setidlespritecallback)\n"
     "    \"${C_BUILD_DIR}/battle_main_noop_3_b6074.o\"(.text)\n"
@@ -162,6 +167,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6435_waitforevoscenetofinish.o"
         "${C_BUILD_DIR}/battle_main_b6435_handleaction_tryfinish.o"
         "${C_BUILD_DIR}/battle_main_b6437_spritecb_playermonfromball.o"
+        "${C_BUILD_DIR}/battle_main_b6446_oac_poke_ally_.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -190,4 +196,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6435_waitforevoscenetofinish.o"
         "${C_BUILD_DIR}/battle_main_b6435_handleaction_tryfinish.o"
         "${C_BUILD_DIR}/battle_main_b6437_spritecb_playermonfromball.o"
+        "${C_BUILD_DIR}/battle_main_b6446_oac_poke_ally_.o"
     VERBATIM)

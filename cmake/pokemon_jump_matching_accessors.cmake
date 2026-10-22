@@ -83,6 +83,9 @@ add_agbcc_module(B6442_POKEMON_JUMP_GETNUMPOKEJUMPPLAYERS pokemon_jump_b6442_get
 add_agbcc_module(B6444_POKEMON_JUMP_GFX_ISMONHITSHAKEACTIVE pokemon_jump_b6444_gfx_ismonhitshakeactive NO_APPEND
     SOURCE pokemon_jump DEFINES B6444_POKEMON_JUMP_GFX_ISMONHITSHAKEACTIVE
     SYMBOL_SIZES "Gfx_IsMonHitShakeActive=40")
+add_agbcc_module(B6446_POKEMON_JUMP_GETPRIZEITEMID pokemon_jump_b6446_getprizeitemid NO_APPEND
+    SOURCE pokemon_jump DEFINES B6446_POKEMON_JUMP_GETPRIZEITEMID
+    SYMBOL_SIZES "GetPrizeItemId=32")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -114,6 +117,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_tryupdateexcellentsrecord)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_unpackprizedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_unpackprizedata)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6446_getprizeitemid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6446_after_getprizeitemid)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6442_getnumpokejumpplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6442_after_getnumpokejumpplayers)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o\"(.text)\n"
@@ -182,6 +187,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6437_setpokejumptask.o"
         "${C_BUILD_DIR}/pokemon_jump_b6442_getnumpokejumpplayers.o"
         "${C_BUILD_DIR}/pokemon_jump_b6444_gfx_ismonhitshakeactive.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6446_getprizeitemid.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -213,4 +219,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6437_setpokejumptask.o"
         "${C_BUILD_DIR}/pokemon_jump_b6442_getnumpokejumpplayers.o"
         "${C_BUILD_DIR}/pokemon_jump_b6444_gfx_ismonhitshakeactive.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6446_getprizeitemid.o"
     VERBATIM)

@@ -1,3 +1,14 @@
+#if defined(B6446_SECRET_BASE_CLEARJAPANESESECRETBASES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void ClearSecretBase(void *);void ClearJapaneseSecretBases(u8 *p){u32 n;u8 *ptr;n=0;ptr=p;do{if(ptr[13]!=1)ClearSecretBase(ptr);ptr+=0xa0;n++;}while(n<=19);}
+#else
 #if defined(B6442_SECRET_BASE_SHOWSECRETBASEDECORATIONMENU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -181,3 +192,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6439 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6446 proven ROM-exact pure-C slices */

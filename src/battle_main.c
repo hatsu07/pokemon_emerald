@@ -1,3 +1,14 @@
+#if defined(B6446_BATTLE_MAIN_OAC_POKE_ALLY_)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 gIntroSlideFlags;extern void SpriteCallbackDummy_3(void);void oac_poke_ally_(u8 *s){if((gIntroSlideFlags&1)==0){u32 n=*(u16 *)(s+0x24)-2;*(u16 *)(s+0x24)=n;{s32 v=(s32)(n<<16)>>16;if(v==0){*(BFn *)(s+0x1c)=SpriteCallbackDummy_3;*(u16 *)(s+0x30)=v;}}}}
+#else
 #if defined(B6437_BATTLE_MAIN_SPRITECB_PLAYERMONFROMBALL)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -234,3 +245,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6437 proven ROM-exact pure-C slices */
+
+#endif /* Batch6446 proven ROM-exact pure-C slices */
