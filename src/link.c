@@ -1,3 +1,37 @@
+#if defined(B6480_LINK_ISLINKTASKFINISHED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gWirelessCommType;extern u32 sLinkWork39;extern u8 IsLinkRfuTaskFinished(void);
+u8 IsLinkTaskFinished(void){if(gWirelessCommType==1)return IsLinkRfuTaskFinished();return sLinkWork39==0;}
+
+#elif defined(B6480_LINK_LINKCB_READYCLOSELINK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sLinkWork46;extern BFn sLinkWork39;extern void BuildSendCmd(u32),LinkCB_WaitCloseLink(void);
+void LinkCB_ReadyCloseLink(void){if(sLinkWork46==0){BuildSendCmd(0x5fff);sLinkWork39=LinkCB_WaitCloseLink;}}
+
+#elif defined(B6480_LINK_LINKCB_STANDBY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sLinkWork46;extern BFn sLinkWork39;extern void BuildSendCmd(u32),LinkCB_StandbyForAll(void);
+void LinkCB_Standby(void){if(sLinkWork46==0){BuildSendCmd(0x2ffe);sLinkWork39=LinkCB_StandbyForAll;}}
+
+#else
 #if defined(B6475_LINK_SENDBLOCK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -504,3 +538,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6472 proven ROM-exact pure-C slices */
 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */

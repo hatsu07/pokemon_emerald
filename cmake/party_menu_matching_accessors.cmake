@@ -138,6 +138,12 @@ add_agbcc_module(B6475_PARTY_MENU_CURSORCB_SUMMARY party_menu_b6475_cursorcb_sum
 add_agbcc_module(B6475_PARTY_MENU_CURSORCB_READ party_menu_b6475_cursorcb_read NO_APPEND
     SOURCE party_menu DEFINES B6475_PARTY_MENU_CURSORCB_READ
     SYMBOL_SIZES "CursorCb_Read=44")
+add_agbcc_module(B6480_PARTY_MENU_ISSELECTEDMONNOTEGG party_menu_b6480_isselectedmonnotegg NO_APPEND
+    SOURCE party_menu DEFINES B6480_PARTY_MENU_ISSELECTEDMONNOTEGG
+    SYMBOL_SIZES "IsSelectedMonNotEgg=44")
+add_agbcc_module(B6480_PARTY_MENU_ISMONALLOWEDINDODRIOBERRYPICKING party_menu_b6480_ismonallowedindodrioberrypicking NO_APPEND
+    SOURCE party_menu DEFINES B6480_PARTY_MENU_ISMONALLOWEDINDODRIOBERRYPICKING
+    SYMBOL_SIZES "IsMonAllowedInDodrioBerryPicking=40")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -153,12 +159,16 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymenutype)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6400_getcurrentpartyslotptr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6400_after_getcurrentpartyslotptr)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6480_isselectedmonnotegg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6480_after_isselectedmonnotegg)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6430_getmonnickname.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6430_after_getmonnickname)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6451_ispartymenutextprinteractive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6451_after_ispartymenutextprinteractive)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_pokemon_item_not_removed)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6480_ismonallowedindodrioberrypicking.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6480_after_ismonallowedindodrioberrypicking)\n"
     "    \"${C_BUILD_DIR}/party_menu_gettutormove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_gettutormove)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymenupalettefrombuffer.o\"(.text)\n"
@@ -294,6 +304,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6475_cursorcb_give.o"
         "${C_BUILD_DIR}/party_menu_b6475_cursorcb_summary.o"
         "${C_BUILD_DIR}/party_menu_b6475_cursorcb_read.o"
+        "${C_BUILD_DIR}/party_menu_b6480_isselectedmonnotegg.o"
+        "${C_BUILD_DIR}/party_menu_b6480_ismonallowedindodrioberrypicking.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -344,4 +356,6 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6475_cursorcb_give.o"
         "${C_BUILD_DIR}/party_menu_b6475_cursorcb_summary.o"
         "${C_BUILD_DIR}/party_menu_b6475_cursorcb_read.o"
+        "${C_BUILD_DIR}/party_menu_b6480_isselectedmonnotegg.o"
+        "${C_BUILD_DIR}/party_menu_b6480_ismonallowedindodrioberrypicking.o"
     VERBATIM)

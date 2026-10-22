@@ -1,3 +1,15 @@
+#if defined(B6480_ITEM_MENU_ADDITEMMESSAGEWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gBagMenu;extern u8 sContextMenuWindowTemplates[];extern u8 AddWindow(void *);
+u8 AddItemMessageWindow(u8 id){u8 *p=gBagMenu+0x810+id;if(*p==0xff)*p=AddWindow(sContextMenuWindowTemplates+(u32)id*8);return *p;}
+
+#else
 #if defined(B6475_ITEM_MENU_ITEMMENU_SHOW)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -320,3 +332,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6472 proven ROM-exact pure-C slices */
 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */

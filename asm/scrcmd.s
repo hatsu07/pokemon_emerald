@@ -407,32 +407,7 @@ _08099718: .4byte IsPaletteNotActive
 	.section .text.scrcmd_after_bulk_08099760, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099798, "ax", %progbits
 
-	thumb_func_start ScrCmd_gettime
-ScrCmd_gettime:
-	push {lr}
-	bl RtcCalcLocalTime
-	ldr r2, _080997CC
-	ldr r1, _080997D0
-	movs r0, #2
-	ldrsb r0, [r1, r0]
-	strh r0, [r2]
-	ldr r2, _080997D4
-	movs r0, #3
-	ldrsb r0, [r1, r0]
-	strh r0, [r2]
-	ldr r2, _080997D8
-	movs r0, #4
-	ldrsb r0, [r1, r0]
-	strh r0, [r2]
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080997CC: .4byte gSpecialVar_0x8000
-_080997D0: .4byte gLocalTime
-_080997D4: .4byte gSpecialVar_0x8001
-_080997D8: .4byte gSpecialVar_0x8002
-	thumb_func_end ScrCmd_gettime
+	.section .text.b6480_after_scrcmd_gettime, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_080997dc, "ax", %progbits
 

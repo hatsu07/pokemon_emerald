@@ -6157,34 +6157,7 @@ _081ADE90:
 _081ADE98: .4byte gBagMenu
 	thumb_func_end BagMenu_RemoveWindow
 
-	thumb_func_start AddItemMessageWindow
-AddItemMessageWindow:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	ldr r0, _081ADEC8
-	movs r3, #0x81
-	lsls r3, r3, #4
-	adds r1, r2, r3
-	ldr r0, [r0]
-	adds r4, r0, r1
-	ldrb r0, [r4]
-	cmp r0, #0xff
-	bne _081ADEC0
-	lsls r0, r2, #3
-	ldr r1, _081ADECC
-	adds r0, r0, r1
-	bl AddWindow
-	strb r0, [r4]
-_081ADEC0:
-	ldrb r0, [r4]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081ADEC8: .4byte gBagMenu
-_081ADECC: .4byte sContextMenuWindowTemplates
-	thumb_func_end AddItemMessageWindow
+	.section .text.b6480_after_additemmessagewindow, "ax", %progbits
 
 	thumb_func_start bag_menu_RemoveBagItem_message_window
 bag_menu_RemoveBagItem_message_window:

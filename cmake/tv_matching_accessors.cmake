@@ -96,6 +96,9 @@ add_agbcc_module(B6475_TV_TV_COPYNICKNAMETOSTRINGVAR1ANDENSURETERMINATED tv_b647
 add_agbcc_module(B6477_TV_TV_PRINTINTTOSTRINGVAR tv_b6477_tv_printinttostringvar NO_APPEND
     SOURCE tv DEFINES B6477_TV_TV_PRINTINTTOSTRINGVAR
     SYMBOL_SIZES "TV_PrintIntToStringVar=48")
+add_agbcc_module(B6480_TV_TV_GETSOMEOTHERSPECIESALREADYSEENBYPLAYER_ANDPRINTNAME tv_b6480_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname NO_APPEND
+    SOURCE tv DEFINES B6480_TV_TV_GETSOMEOTHERSPECIESALREADYSEENBYPLAYER_ANDPRINTNAME
+    SYMBOL_SIZES "TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName=64")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -141,6 +144,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6426_after_isleadmonnicknamedornotenglish)\n"
     "    \"${C_BUILD_DIR}/tv_b6448_deletetvshowinarraybyidx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6448_after_deletetvshowinarraybyidx)\n"
+    "    \"${C_BUILD_DIR}/tv_b6480_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6480_after_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_findemptytvslotwithinfirstfiveshowsofarray.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_findemptytvslotwithinfirstfiveshowsofarray)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_tv_bernoullitrial.o\"(.text)\n"
@@ -207,6 +212,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6470_changepokemonnickname_cb.o"
         "${C_BUILD_DIR}/tv_b6475_tv_copynicknametostringvar1andensureterminated.o"
         "${C_BUILD_DIR}/tv_b6477_tv_printinttostringvar.o"
+        "${C_BUILD_DIR}/tv_b6480_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -242,4 +248,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6470_changepokemonnickname_cb.o"
         "${C_BUILD_DIR}/tv_b6475_tv_copynicknametostringvar1andensureterminated.o"
         "${C_BUILD_DIR}/tv_b6477_tv_printinttostringvar.o"
+        "${C_BUILD_DIR}/tv_b6480_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname.o"
     VERBATIM)

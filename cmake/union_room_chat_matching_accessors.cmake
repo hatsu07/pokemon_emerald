@@ -91,6 +91,9 @@ add_agbcc_module(B6465_UNION_ROOM_CHAT_PREPARESENDBUFFER_CHAT union_room_chat_b6
 add_agbcc_module(B6470_UNION_ROOM_CHAT_CREATEKEYBOARDCURSORSPRITE union_room_chat_b6470_createkeyboardcursorsprite NO_APPEND
     SOURCE union_room_chat DEFINES B6470_UNION_ROOM_CHAT_CREATEKEYBOARDCURSORSPRITE
     SYMBOL_SIZES "CreateKeyboardCursorSprite=52")
+add_agbcc_module(B6480_UNION_ROOM_CHAT_SAVEREGISTEREDTEXTS union_room_chat_b6480_saveregisteredtexts NO_APPEND
+    SOURCE union_room_chat DEFINES B6480_UNION_ROOM_CHAT_SAVEREGISTEREDTEXTS
+    SYMBOL_SIZES "SaveRegisteredTexts=64")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -100,6 +103,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6368_after_setchatfunction)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6428_chatmessageisnotempty.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6428_after_chatmessageisnotempty)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6480_saveregisteredtexts.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6480_after_saveregisteredtexts)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6403_getendofmessageptr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6403_after_getendofmessageptr)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6451_getlastcharofmessageptr.o\"(.text)\n"
@@ -199,6 +204,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6458_setregisteredtextpalette.o"
         "${C_BUILD_DIR}/union_room_chat_b6465_preparesendbuffer_chat.o"
         "${C_BUILD_DIR}/union_room_chat_b6470_createkeyboardcursorsprite.o"
+        "${C_BUILD_DIR}/union_room_chat_b6480_saveregisteredtexts.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -233,4 +239,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6458_setregisteredtextpalette.o"
         "${C_BUILD_DIR}/union_room_chat_b6465_preparesendbuffer_chat.o"
         "${C_BUILD_DIR}/union_room_chat_b6470_createkeyboardcursorsprite.o"
+        "${C_BUILD_DIR}/union_room_chat_b6480_saveregisteredtexts.o"
     VERBATIM)

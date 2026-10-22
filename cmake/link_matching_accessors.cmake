@@ -135,6 +135,15 @@ add_agbcc_module(B6475_LINK_INITTIMER link_b6475_inittimer NO_APPEND
 add_agbcc_module(B6475_LINK_STOPTIMER link_b6475_stoptimer NO_APPEND
     SOURCE link DEFINES B6475_LINK_STOPTIMER
     SYMBOL_SIZES "StopTimer=52")
+add_agbcc_module(B6480_LINK_ISLINKTASKFINISHED link_b6480_islinktaskfinished NO_APPEND
+    SOURCE link DEFINES B6480_LINK_ISLINKTASKFINISHED
+    SYMBOL_SIZES "IsLinkTaskFinished=48")
+add_agbcc_module(B6480_LINK_LINKCB_READYCLOSELINK link_b6480_linkcb_readycloselink NO_APPEND
+    SOURCE link DEFINES B6480_LINK_LINKCB_READYCLOSELINK
+    SYMBOL_SIZES "LinkCB_ReadyCloseLink=44")
+add_agbcc_module(B6480_LINK_LINKCB_STANDBY link_b6480_linkcb_standby NO_APPEND
+    SOURCE link DEFINES B6480_LINK_LINKCB_STANDBY
+    SYMBOL_SIZES "LinkCB_Standby=44")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -182,6 +191,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6435_after_bitmask_all_link_players_but_self)\n"
     "    \"${C_BUILD_DIR}/link_b6475_sendblock.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6475_after_sendblock)\n"
+    "    \"${C_BUILD_DIR}/link_b6480_islinktaskfinished.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6480_after_islinktaskfinished)\n"
     "    \"${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6458_after_setblockreceivedflag)\n"
     "    \"${C_BUILD_DIR}/link_b6411_checkshouldadvancelinkstate.o\"(.text)\n"
@@ -206,6 +217,10 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getlinkplayercount_2)\n"
     "    \"${C_BUILD_DIR}/link_getdummy2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_getdummy2)\n"
+    "    \"${C_BUILD_DIR}/link_b6480_linkcb_readycloselink.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6480_after_linkcb_readycloselink)\n"
+    "    \"${C_BUILD_DIR}/link_b6480_linkcb_standby.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6480_after_linkcb_standby)\n"
     "    \"${C_BUILD_DIR}/link_setlinkerrorbuffer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.link_after_setlinkerrorbuffer)\n"
     "    \"${C_BUILD_DIR}/link_getsiomultisi.o\"(.text)\n"
@@ -297,6 +312,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6475_linkcb_requestplayerdataexchange.o"
         "${C_BUILD_DIR}/link_b6475_inittimer.o"
         "${C_BUILD_DIR}/link_b6475_stoptimer.o"
+        "${C_BUILD_DIR}/link_b6480_islinktaskfinished.o"
+        "${C_BUILD_DIR}/link_b6480_linkcb_readycloselink.o"
+        "${C_BUILD_DIR}/link_b6480_linkcb_standby.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -349,4 +367,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6475_linkcb_requestplayerdataexchange.o"
         "${C_BUILD_DIR}/link_b6475_inittimer.o"
         "${C_BUILD_DIR}/link_b6475_stoptimer.o"
+        "${C_BUILD_DIR}/link_b6480_islinktaskfinished.o"
+        "${C_BUILD_DIR}/link_b6480_linkcb_readycloselink.o"
+        "${C_BUILD_DIR}/link_b6480_linkcb_standby.o"
     VERBATIM)

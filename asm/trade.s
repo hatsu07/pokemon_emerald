@@ -4131,39 +4131,7 @@ _08078E9C: .4byte sTradeMenu
 _08078EA0: .4byte gSprites
 	thumb_func_end CB_HandleTradeCanceled
 
-	thumb_func_start CB_InitExitCanceledTrade
-CB_InitExitCanceledTrade:
-	push {lr}
-	ldr r0, _08078EC0
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _08078ED8
-	ldr r0, _08078EC4
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _08078EC8
-	bl SetLinkStandbyCallback
-	b _08078ECE
-	.align 2, 0
-_08078EC0: .4byte gPaletteFade
-_08078EC4: .4byte gWirelessCommType
-_08078EC8:
-	movs r0, #0xc
-	bl SetCloseLinkCallbackAndType
-_08078ECE:
-	ldr r0, _08078EDC
-	ldr r0, [r0]
-	adds r0, #0x6f
-	movs r1, #0xc
-	strb r1, [r0]
-_08078ED8:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08078EDC: .4byte sTradeMenu
-	thumb_func_end CB_InitExitCanceledTrade
+	.section .text.b6480_after_cb_initexitcanceledtrade, "ax", %progbits
 
 	thumb_func_start CB_ExitCanceledTrade
 CB_ExitCanceledTrade:
@@ -14596,34 +14564,7 @@ DoInGameTradeScene:
 _0807EB44: .4byte Task_InGameTrade
 	thumb_func_end DoInGameTradeScene
 
-	thumb_func_start Task_InGameTrade
-Task_InGameTrade:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _0807EB74
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _0807EB6C
-	ldr r0, _0807EB78
-	bl SetMainCallback2
-	ldr r1, _0807EB7C
-	ldr r0, _0807EB80
-	str r0, [r1]
-	adds r0, r4, #0
-	bl DestroyTask
-_0807EB6C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0807EB74: .4byte gPaletteFade
-_0807EB78: .4byte CB2_InitInGameTrade
-_0807EB7C: .4byte gFieldCallback
-_0807EB80: .4byte FieldCallback_ReturnToEventScript2
-	thumb_func_end Task_InGameTrade
+	.section .text.b6480_after_task_ingametrade, "ax", %progbits
 
 	thumb_func_start CheckPartnersMonForRibbons
 CheckPartnersMonForRibbons:

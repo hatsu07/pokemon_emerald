@@ -1382,58 +1382,7 @@ _08070164: .4byte sHatchedEggFinalMoves
 
 	.section .text.b6435_after_rejecteggfromdaycare, "ax", %progbits
 
-	thumb_func_start AlterEggSpeciesWithIncenseItem
-AlterEggSpeciesWithIncenseItem:
-	push {r4, r5, r6, r7, lr}
-	adds r4, r0, #0
-	adds r5, r1, #0
-	ldrh r1, [r4]
-	movs r7, #0xb4
-	lsls r7, r7, #1
-	cmp r1, r7
-	beq _080701B4
-	movs r0, #0xaf
-	lsls r0, r0, #1
-	cmp r1, r0
-	bne _080701F6
-_080701B4:
-	adds r0, r5, #0
-	movs r1, #0xc
-	bl GetBoxMonData
-	lsls r0, r0, #0x10
-	lsrs r6, r0, #0x10
-	adds r0, r5, #0
-	adds r0, #0x8c
-	movs r1, #0xc
-	bl GetBoxMonData
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	ldrh r0, [r4]
-	cmp r0, r7
-	bne _080701E0
-	cmp r6, #0xdd
-	beq _080701E0
-	cmp r2, #0xdd
-	beq _080701E0
-	movs r0, #0xca
-	strh r0, [r4]
-_080701E0:
-	ldrh r1, [r4]
-	movs r0, #0xaf
-	lsls r0, r0, #1
-	cmp r1, r0
-	bne _080701F6
-	cmp r6, #0xdc
-	beq _080701F6
-	cmp r2, #0xdc
-	beq _080701F6
-	movs r0, #0xb7
-	strh r0, [r4]
-_080701F6:
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	thumb_func_end AlterEggSpeciesWithIncenseItem
+	.section .text.b6480_after_altereggspecieswithincenseitem, "ax", %progbits
 
 	thumb_func_start GiveVoltTackleIfLightBall
 GiveVoltTackleIfLightBall:

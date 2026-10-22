@@ -6084,31 +6084,7 @@ _0800EA14: .4byte 0x0000099F
 
 	.section .text.b6359_after_stopunionroomlinkmanager, "ax", %progbits
 
-	thumb_func_start ReadySendDataForSlots
-ReadySendDataForSlots:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	movs r2, #0
-	b _0800EA5A
-_0800EA52:
-	lsrs r1, r1, #1
-	adds r0, r2, #1
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-_0800EA5A:
-	cmp r2, #3
-	bhi _0800EA6C
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _0800EA52
-	adds r0, r2, #0
-	bl rfu_UNI_readySendData
-_0800EA6C:
-	pop {r0}
-	bx r0
-	thumb_func_end ReadySendDataForSlots
+	.section .text.b6480_after_readysenddataforslots, "ax", %progbits
 
 	thumb_func_start ReadAllPlayerRecvCmds
 ReadAllPlayerRecvCmds:

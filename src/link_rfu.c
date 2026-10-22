@@ -1,3 +1,15 @@
+#if defined(B6480_LINK_RFU_READYSENDDATAFORSLOTS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void rfu_UNI_readySendData(u8);
+void ReadySendDataForSlots(u8 slots){u8 i=0;while(i<=3){if(slots&1){rfu_UNI_readySendData(i);break;}slots>>=1;i++;}}
+
+#else
 #if defined(B6475_LINK_RFU_RFUSHUTDOWNAFTERDISCONNECT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -673,3 +685,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6472 proven ROM-exact pure-C slices */
 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */

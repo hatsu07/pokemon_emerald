@@ -1,3 +1,26 @@
+#if defined(B6480_TRADE_CB_INITEXITCANCELEDTRADE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPaletteFade[],gWirelessCommType,*sTradeMenu;extern void SetLinkStandbyCallback(void),SetCloseLinkCallbackAndType(u32);
+void CB_InitExitCanceledTrade(void){if(!(gPaletteFade[7]&0x80)){if(gWirelessCommType)SetLinkStandbyCallback();else SetCloseLinkCallbackAndType(12);sTradeMenu[0x6f]=12;}}
+
+#elif defined(B6480_TRADE_TASK_INGAMETRADE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPaletteFade[];extern BFn gFieldCallback;extern void CB2_InitInGameTrade(void),FieldCallback_ReturnToEventScript2(void),SetMainCallback2(BFn),DestroyTask(u8);
+void Task_InGameTrade(u8 task){if(!(gPaletteFade[7]&0x80)){SetMainCallback2(CB2_InitInGameTrade);gFieldCallback=FieldCallback_ReturnToEventScript2;DestroyTask(task);}}
+
+#else
 #if defined(B6475_TRADE_GETTRADESPECIES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -346,3 +369,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6472 proven ROM-exact pure-C slices */
 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */

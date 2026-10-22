@@ -1,3 +1,15 @@
+#if defined(B6480_UNION_ROOM_CHAT_SAVEREGISTEREDTEXTS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr,*sWork;extern u8 *StringCopy(u8*,const u8*);
+void SaveRegisteredTexts(void){s32 i;for(i=0;i<10;i++)StringCopy(gSaveBlock1Ptr+0x3c88+(u32)i*21,sWork+0xb9+(u32)i*21);}
+
+#else
 #if defined(B6470_UNION_ROOM_CHAT_CREATEKEYBOARDCURSORSPRITE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -355,3 +367,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */

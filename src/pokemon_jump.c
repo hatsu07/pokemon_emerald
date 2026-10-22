@@ -1,3 +1,37 @@
+#if defined(B6480_POKEMON_JUMP_ARELINKQUEUESEMPTY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork8[];
+u8 AreLinkQueuesEmpty(void){u8 value=0;if(sRfuLinkWork8[0x69e]==0 && sRfuLinkWork8[0x8d2]==0)value=1;return value;}
+
+#elif defined(B6480_POKEMON_JUMP_SETUPPOKEJUMPGFXFUNCBYID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sPokeJumpGfxFuncs[];extern void SetUpPokeJumpGfxFunc(BFn);
+void SetUpPokeJumpGfxFuncById(BFn fn){u32 i=0;u8 *p=sPokeJumpGfxFuncs;for(i=0;i<=9;i++){if(*(BFn*)p==fn)SetUpPokeJumpGfxFunc(*(BFn*)(p+4));p+=8;}}
+
+#elif defined(B6480_POKEMON_JUMP_TASK_RUNPOKEJUMPGFXFUNC)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPokemonJumpGfx;extern BFn GetWordTaskArg(u8,u8);
+void Task_RunPokeJumpGfxFunc(u8 id){if(*(u32*)sPokemonJumpGfx==0){BFn fn=GetWordTaskArg(id,0);fn();}}
+
+#else
 #if defined(B6475_POKEMON_JUMP_GETPRIZEDATA)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -595,3 +629,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6470 proven ROM-exact pure-C slices */
 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */

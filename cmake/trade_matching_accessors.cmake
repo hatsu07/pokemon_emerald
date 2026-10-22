@@ -95,6 +95,12 @@ add_agbcc_module(B6472_TRADE_CB_FADETOSTARTTRADE trade_b6472_cb_fadetostarttrade
 add_agbcc_module(B6475_TRADE_GETTRADESPECIES trade_b6475_gettradespecies NO_APPEND
     SOURCE trade DEFINES B6475_TRADE_GETTRADESPECIES
     SYMBOL_SIZES "GetTradeSpecies=60")
+add_agbcc_module(B6480_TRADE_CB_INITEXITCANCELEDTRADE trade_b6480_cb_initexitcanceledtrade NO_APPEND
+    SOURCE trade DEFINES B6480_TRADE_CB_INITEXITCANCELEDTRADE
+    SYMBOL_SIZES "CB_InitExitCanceledTrade=60")
+add_agbcc_module(B6480_TRADE_TASK_INGAMETRADE trade_b6480_task_ingametrade NO_APPEND
+    SOURCE trade DEFINES B6480_TRADE_TASK_INGAMETRADE
+    SYMBOL_SIZES "Task_InGameTrade=60")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -122,6 +128,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6403_after_setlinkdata)\n"
     "    \"${C_BUILD_DIR}/trade_b6458_cb_printisthistradeokay.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6458_after_cb_printisthistradeokay)\n"
+    "    \"${C_BUILD_DIR}/trade_b6480_cb_initexitcanceledtrade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6480_after_cb_initexitcanceledtrade)\n"
     "    \"${C_BUILD_DIR}/trade_b6467_cb_partnersmonwasinvalid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6467_after_cb_partnersmonwasinvalid)\n"
     "    \"${C_BUILD_DIR}/trade_b6458_printtradepartnerpartynicknames.o\"(.text)\n"
@@ -158,6 +166,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6475_after_gettradespecies)\n"
     "    \"${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6435_after_createingametradepokemon)\n"
+    "    \"${C_BUILD_DIR}/trade_b6480_task_ingametrade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6480_after_task_ingametrade)\n"
     "    \"${C_BUILD_DIR}/trade_loadtradeanimgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_loadtradeanimgfx)\n"
     "  }\n"
@@ -197,6 +207,8 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6467_cb_partnersmonwasinvalid.o"
         "${C_BUILD_DIR}/trade_b6472_cb_fadetostarttrade.o"
         "${C_BUILD_DIR}/trade_b6475_gettradespecies.o"
+        "${C_BUILD_DIR}/trade_b6480_cb_initexitcanceledtrade.o"
+        "${C_BUILD_DIR}/trade_b6480_task_ingametrade.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -229,4 +241,6 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6467_cb_partnersmonwasinvalid.o"
         "${C_BUILD_DIR}/trade_b6472_cb_fadetostarttrade.o"
         "${C_BUILD_DIR}/trade_b6475_gettradespecies.o"
+        "${C_BUILD_DIR}/trade_b6480_cb_initexitcanceledtrade.o"
+        "${C_BUILD_DIR}/trade_b6480_task_ingametrade.o"
     VERBATIM)

@@ -8039,31 +8039,7 @@ _0811EAC2:
 _0811EAC8: .4byte sScreenControl
 	thumb_func_end SetWordSelectCursorPos
 
-	thumb_func_start DestroyWordSelectCursorSprite
-DestroyWordSelectCursorSprite:
-	push {r4, lr}
-	ldr r4, _0811EAF4
-	ldr r0, [r4]
-	movs r1, #0xb8
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _0811EAEE
-	bl DestroySprite
-	ldr r0, [r4]
-	movs r1, #0xb8
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	movs r1, #0
-	str r1, [r0]
-_0811EAEE:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811EAF4: .4byte sScreenControl
-	thumb_func_end DestroyWordSelectCursorSprite
+	.section .text.b6480_after_destroywordselectcursorsprite, "ax", %progbits
 
 	thumb_func_start CreateSideWindowSprites
 CreateSideWindowSprites:

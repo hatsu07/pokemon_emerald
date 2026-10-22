@@ -2653,30 +2653,7 @@ _081B126E:
 	bx r0
 	thumb_func_end HandleChooseMonSelection
 
-	thumb_func_start IsSelectedMonNotEgg
-IsSelectedMonNotEgg:
-	push {lr}
-	ldrb r1, [r0]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _081B1290
-	adds r0, r0, r1
-	movs r1, #0x2d
-	bl GetMonData
-	cmp r0, #1
-	beq _081B1294
-	movs r0, #1
-	b _081B129C
-	.align 2, 0
-_081B1290: .4byte gPlayerParty
-_081B1294:
-	movs r0, #0x20
-	bl PlaySE
-	movs r0, #0
-_081B129C:
-	pop {r1}
-	bx r1
-	thumb_func_end IsSelectedMonNotEgg
+	.section .text.b6480_after_isselectedmonnotegg, "ax", %progbits
 
 	thumb_func_start HandleChooseMonCancel
 HandleChooseMonCancel:
@@ -4196,29 +4173,7 @@ _081B1E2C:
 	.align 2, 0
 	thumb_func_end IsMonAllowedInPokemonJump
 
-	thumb_func_start IsMonAllowedInDodrioBerryPicking
-IsMonAllowedInDodrioBerryPicking:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r1, #0x2d
-	bl GetMonData
-	cmp r0, #1
-	beq _081B1E52
-	adds r0, r4, #0
-	movs r1, #0xb
-	bl GetMonData
-	cmp r0, #0x55
-	bne _081B1E52
-	movs r0, #1
-	b _081B1E54
-_081B1E52:
-	movs r0, #0
-_081B1E54:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsMonAllowedInDodrioBerryPicking
+	.section .text.b6480_after_ismonallowedindodrioberrypicking, "ax", %progbits
 
 	thumb_func_start IsMonAllowedInMinigame
 IsMonAllowedInMinigame:

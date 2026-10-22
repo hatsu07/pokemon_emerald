@@ -4873,39 +4873,7 @@ _081A4098: .4byte gPlayerParty
 
 	.section .text.b6465_after_printaligned, "ax", %progbits
 
-	thumb_func_start GetFrontierBrainTrainerClass
-GetFrontierBrainTrainerClass:
-	push {lr}
-	ldr r0, _081A40D8
-	ldrh r0, [r0]
-	cmp r0, #0
-	beq _081A40DC
-	cmp r0, #1
-	beq _081A40F0
-	b _081A40FA
-	.align 2, 0
-_081A40D8: .4byte gSpecialVar_0x8005
-_081A40DC:
-	ldr r0, _081A40E8
-	ldr r1, _081A40EC
-	ldrh r1, [r1]
-	bl GetFrontierTrainerName
-	b _081A40FA
-	.align 2, 0
-_081A40E8: .4byte gStringVar1
-_081A40EC: .4byte gTrainerBattleOpponent_A
-_081A40F0:
-	ldr r0, _081A4100
-	ldr r1, _081A4104
-	ldrh r1, [r1]
-	bl GetFrontierTrainerName
-_081A40FA:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A4100: .4byte gStringVar2
-_081A4104: .4byte gTrainerBattleOpponent_A
-	thumb_func_end GetFrontierBrainTrainerClass
+	.section .text.b6480_after_getfrontierbraintrainerclass, "ax", %progbits
 
 	thumb_func_start ResetSketchedMoves
 ResetSketchedMoves:

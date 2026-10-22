@@ -85,6 +85,9 @@ add_agbcc_module(B6472_ITEM_MENU_DESTROYPOCKETSWITCHARROWPAIR item_menu_b6472_de
 add_agbcc_module(B6475_ITEM_MENU_ITEMMENU_SHOW item_menu_b6475_itemmenu_show NO_APPEND
     SOURCE item_menu DEFINES B6475_ITEM_MENU_ITEMMENU_SHOW
     SYMBOL_SIZES "ItemMenu_Show=52")
+add_agbcc_module(B6480_ITEM_MENU_ADDITEMMESSAGEWINDOW item_menu_b6480_additemmessagewindow NO_APPEND
+    SOURCE item_menu DEFINES B6480_ITEM_MENU_ADDITEMMESSAGEWINDOW
+    SYMBOL_SIZES "AddItemMessageWindow=52")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -142,6 +145,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6458_after_itemmenu_confirmquizlady)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_cb2_quizladyexitbagmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6480_additemmessagewindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6480_after_additemmessagewindow)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6470_after_bagmenu_yesno)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6442_bag_menu_remove_money_window.o\"(.text)\n"
@@ -181,6 +186,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o"
         "${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o"
         "${C_BUILD_DIR}/item_menu_b6475_itemmenu_show.o"
+        "${C_BUILD_DIR}/item_menu_b6480_additemmessagewindow.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -211,4 +217,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o"
         "${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o"
         "${C_BUILD_DIR}/item_menu_b6475_itemmenu_show.o"
+        "${C_BUILD_DIR}/item_menu_b6480_additemmessagewindow.o"
     VERBATIM)

@@ -146,6 +146,15 @@ add_agbcc_module(B6470_POKEMON_JUMP_STOPMONHITFLASH pokemon_jump_b6470_stopmonhi
 add_agbcc_module(B6475_POKEMON_JUMP_GETPRIZEDATA pokemon_jump_b6475_getprizedata NO_APPEND
     SOURCE pokemon_jump DEFINES B6475_POKEMON_JUMP_GETPRIZEDATA
     SYMBOL_SIZES "GetPrizeData=40")
+add_agbcc_module(B6480_POKEMON_JUMP_ARELINKQUEUESEMPTY pokemon_jump_b6480_arelinkqueuesempty NO_APPEND
+    SOURCE pokemon_jump DEFINES B6480_POKEMON_JUMP_ARELINKQUEUESEMPTY
+    SYMBOL_SIZES "AreLinkQueuesEmpty=48")
+add_agbcc_module(B6480_POKEMON_JUMP_SETUPPOKEJUMPGFXFUNCBYID pokemon_jump_b6480_setuppokejumpgfxfuncbyid NO_APPEND
+    SOURCE pokemon_jump DEFINES B6480_POKEMON_JUMP_SETUPPOKEJUMPGFXFUNCBYID
+    SYMBOL_SIZES "SetUpPokeJumpGfxFuncById=40")
+add_agbcc_module(B6480_POKEMON_JUMP_TASK_RUNPOKEJUMPGFXFUNC pokemon_jump_b6480_task_runpokejumpgfxfunc NO_APPEND
+    SOURCE pokemon_jump DEFINES B6480_POKEMON_JUMP_TASK_RUNPOKEJUMPGFXFUNC
+    SYMBOL_SIZES "Task_RunPokeJumpGfxFunc=36")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -175,6 +184,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_allowvineupdates)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6400_addjumpscore.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6400_after_addjumpscore)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6480_arelinkqueuesempty.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6480_after_arelinkqueuesempty)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_clearunreadfield.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_clearunreadfield)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_getscorebonus.o\"(.text)\n"
@@ -205,6 +216,10 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6470_after_freewindowsanddigitobj)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_initpokejumpgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_initpokejumpgfx)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6480_setuppokejumpgfxfuncbyid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6480_after_setuppokejumpgfxfuncbyid)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6480_after_task_runpokejumpgfxfunc)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6406_after_setupresetvinegfx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_handleplayagaininput.o\"(.text)\n"
@@ -308,6 +323,9 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6470_printjumpsinrow.o"
         "${C_BUILD_DIR}/pokemon_jump_b6470_stopmonhitflash.o"
         "${C_BUILD_DIR}/pokemon_jump_b6475_getprizedata.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6480_arelinkqueuesempty.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6480_setuppokejumpgfxfuncbyid.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -360,4 +378,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6470_printjumpsinrow.o"
         "${C_BUILD_DIR}/pokemon_jump_b6470_stopmonhitflash.o"
         "${C_BUILD_DIR}/pokemon_jump_b6475_getprizedata.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6480_arelinkqueuesempty.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6480_setuppokejumpgfxfuncbyid.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o"
     VERBATIM)

@@ -1,3 +1,15 @@
+#if defined(B6480_DAYCARE_ALTEREGGSPECIESWITHINCENSEITEM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetBoxMonData(void *,u32);
+void AlterEggSpeciesWithIncenseItem(u16 *species,u8 *mons){u16 a,b;if(*species==0x168 || *species==0x15e){a=(u16)GetBoxMonData(mons,12);b=(u16)GetBoxMonData(mons+0x8c,12);if(*species==0x168 && a!=0xdd && b!=0xdd)*species=0xca;if(*species==0x15e && a!=0xdc && b!=0xdc)*species=0xb7;}}
+
+#else
 #if defined(B6477_DAYCARE_GETDAYCARESTATE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -345,3 +357,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6472 proven ROM-exact pure-C slices */
 
 #endif /* Batch6477 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */

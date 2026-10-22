@@ -1983,34 +1983,7 @@ _0800A0DC: .4byte sLinkWork42
 _0800A0E0: .4byte 0x0000CCCC
 	thumb_func_end SendBlockRequest
 
-	thumb_func_start IsLinkTaskFinished
-IsLinkTaskFinished:
-	push {lr}
-	ldr r0, _0800A0F8
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _0800A0FC
-	bl IsLinkRfuTaskFinished
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0800A10A
-	.align 2, 0
-_0800A0F8: .4byte gWirelessCommType
-_0800A0FC:
-	movs r1, #0
-	ldr r0, _0800A110
-	ldr r0, [r0]
-	cmp r0, #0
-	bne _0800A108
-	movs r1, #1
-_0800A108:
-	adds r0, r1, #0
-_0800A10A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0800A110: .4byte sLinkWork39
-	thumb_func_end IsLinkTaskFinished
+	.section .text.b6480_after_islinktaskfinished, "ax", %progbits
 
 	thumb_func_start GetBlockReceivedStatus
 GetBlockReceivedStatus:
@@ -2817,27 +2790,7 @@ _0800A83C: .4byte sLinkWork27
 _0800A840: .4byte sLinkWork31
 	thumb_func_end SetCloseLinkCallback
 
-	thumb_func_start LinkCB_ReadyCloseLink
-LinkCB_ReadyCloseLink:
-	push {lr}
-	ldr r0, _0800A860
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0800A85A
-	ldr r0, _0800A864
-	bl BuildSendCmd
-	ldr r1, _0800A868
-	ldr r0, _0800A86C
-	str r0, [r1]
-_0800A85A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A860: .4byte sLinkWork46
-_0800A864: .4byte 0x00005FFF
-_0800A868: .4byte sLinkWork39
-_0800A86C: .4byte LinkCB_WaitCloseLink
-	thumb_func_end LinkCB_ReadyCloseLink
+	.section .text.b6480_after_linkcb_readycloselink, "ax", %progbits
 
 	thumb_func_start LinkCB_WaitCloseLink
 LinkCB_WaitCloseLink:
@@ -2921,27 +2874,7 @@ _0800A904: .4byte LinkCB_Standby
 _0800A908: .4byte sLinkWork27
 	thumb_func_end SetLinkStandbyCallback
 
-	thumb_func_start LinkCB_Standby
-LinkCB_Standby:
-	push {lr}
-	ldr r0, _0800A928
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0800A922
-	ldr r0, _0800A92C
-	bl BuildSendCmd
-	ldr r1, _0800A930
-	ldr r0, _0800A934
-	str r0, [r1]
-_0800A922:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800A928: .4byte sLinkWork46
-_0800A92C: .4byte 0x00002FFE
-_0800A930: .4byte sLinkWork39
-_0800A934: .4byte LinkCB_StandbyForAll
-	thumb_func_end LinkCB_Standby
+	.section .text.b6480_after_linkcb_standby, "ax", %progbits
 
 	thumb_func_start LinkCB_StandbyForAll
 LinkCB_StandbyForAll:

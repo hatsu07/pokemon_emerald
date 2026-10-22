@@ -7073,37 +7073,7 @@ _080F04C4:
 	.align 2, 0
 	thumb_func_end CompactTVShowArray
 
-	thumb_func_start TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName
-TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r0, r1, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl TV_GetSomeOtherSpeciesAlreadySeenByPlayer
-	adds r5, r0, #0
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	ldr r0, _080F050C
-	lsls r4, r4, #2
-	adds r4, r4, r0
-	ldr r0, [r4]
-	lsls r1, r5, #1
-	adds r1, r1, r5
-	lsls r1, r1, #1
-	ldr r2, _080F0510
-	adds r1, r1, r2
-	bl StringCopy
-	adds r0, r5, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080F050C: .4byte gTVStringVarPtrs
-_080F0510: .4byte gSpeciesNames
-	thumb_func_end TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName
+	.section .text.b6480_after_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname, "ax", %progbits
 
 	thumb_func_start TV_GetSomeOtherSpeciesAlreadySeenByPlayer
 TV_GetSomeOtherSpeciesAlreadySeenByPlayer:

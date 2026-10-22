@@ -1,3 +1,15 @@
+#if defined(B6480_SCRCMD_SCRCMD_GETTIME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void RtcCalcLocalTime(void);extern u8 gLocalTime[];extern u16 gSpecialVar_0x8000,gSpecialVar_0x8001,gSpecialVar_0x8002;
+u8 ScrCmd_gettime(void){RtcCalcLocalTime();gSpecialVar_0x8000=(s8)gLocalTime[2];gSpecialVar_0x8001=(s8)gLocalTime[3];gSpecialVar_0x8002=(s8)gLocalTime[4];return 0;}
+
+#else
 #if defined(B6477_SCRCMD_SCRCMD_YESNOBOX)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1121,3 +1133,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
 
 #endif /* Batch6477 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */

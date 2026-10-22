@@ -1,3 +1,26 @@
+#if defined(B6480_PARTY_MENU_ISSELECTEDMONNOTEGG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPlayerParty[];extern u32 GetMonData(void*,u32);extern void PlaySE(u16);
+u8 IsSelectedMonNotEgg(u8 *selected){if(GetMonData(gPlayerParty+(u32)(*selected)*100,45)==1){PlaySE(32);return 0;}return 1;}
+
+#elif defined(B6480_PARTY_MENU_ISMONALLOWEDINDODRIOBERRYPICKING)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetMonData(void*,u32);
+u8 IsMonAllowedInDodrioBerryPicking(void *mon){if(GetMonData(mon,45)!=1){if(GetMonData(mon,11)==85)return 1;}return 0;}
+
+#else
 #if defined(B6475_PARTY_MENU_CURSORCB_GIVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -540,3 +563,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6472 proven ROM-exact pure-C slices */
 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */

@@ -1,3 +1,15 @@
+#if defined(B6480_FRONTIER_UTIL_GETFRONTIERBRAINTRAINERCLASS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_0x8005,gTrainerBattleOpponent_A;extern u8 gStringVar1[],gStringVar2[];extern void GetFrontierTrainerName(u8*,u16);
+void GetFrontierBrainTrainerClass(void){switch(gSpecialVar_0x8005){case 0:GetFrontierTrainerName(gStringVar1,gTrainerBattleOpponent_A);break;case 1:GetFrontierTrainerName(gStringVar2,gTrainerBattleOpponent_A);break;}}
+
+#else
 #if defined(B6465_FRONTIER_UTIL_PRINTALIGNED)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -262,3 +274,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* Batch6460 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */

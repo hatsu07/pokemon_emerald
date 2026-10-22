@@ -3741,31 +3741,7 @@ _0802C3F6:
 	.align 2, 0
 	thumb_func_end GetPlayersAtJumpPeak
 
-	thumb_func_start AreLinkQueuesEmpty
-AreLinkQueuesEmpty:
-	push {lr}
-	movs r2, #0
-	ldr r1, _0802C424
-	ldr r3, _0802C428
-	adds r0, r1, r3
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0802C41C
-	ldr r3, _0802C42C
-	adds r0, r1, r3
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0802C41C
-	movs r2, #1
-_0802C41C:
-	adds r0, r2, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0802C424: .4byte sRfuLinkWork8
-_0802C428: .4byte 0x0000069E
-_0802C42C: .4byte 0x000008D2
-	thumb_func_end AreLinkQueuesEmpty
+	.section .text.b6480_after_arelinkqueuesempty, "ax", %progbits
 
 	thumb_func_start GetNumPlayersForBonus
 GetNumPlayersForBonus:
@@ -4909,29 +4885,7 @@ _0802CD9C: .4byte LoadPokeJumpGfx
 
 	.section .text.b6363_after_initpokejumpgfx, "ax", %progbits
 
-	thumb_func_start SetUpPokeJumpGfxFuncById
-SetUpPokeJumpGfxFuncById:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	movs r5, #0
-	ldr r4, _0802CDE0
-_0802CDC4:
-	ldr r0, [r4]
-	cmp r0, r6
-	bne _0802CDD0
-	ldr r0, [r4, #4]
-	bl SetUpPokeJumpGfxFunc
-_0802CDD0:
-	adds r4, #8
-	adds r5, #1
-	cmp r5, #9
-	bls _0802CDC4
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802CDE0: .4byte sPokeJumpGfxFuncs
-	thumb_func_end SetUpPokeJumpGfxFuncById
+	.section .text.b6480_after_setuppokejumpgfxfuncbyid, "ax", %progbits
 
 	thumb_func_start IsPokeJumpGfxFuncFinished
 IsPokeJumpGfxFuncFinished:
@@ -4968,26 +4922,7 @@ SetUpPokeJumpGfxFunc:
 _0802CE1C: .4byte sPokemonJumpGfx
 	thumb_func_end SetUpPokeJumpGfxFunc
 
-	thumb_func_start Task_RunPokeJumpGfxFunc
-Task_RunPokeJumpGfxFunc:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	ldr r0, _0802CE40
-	ldr r0, [r0]
-	ldr r0, [r0]
-	cmp r0, #0
-	bne _0802CE3C
-	adds r0, r1, #0
-	movs r1, #0
-	bl GetWordTaskArg
-	bl _call_via_r0
-_0802CE3C:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802CE40: .4byte sPokemonJumpGfx
-	thumb_func_end Task_RunPokeJumpGfxFunc
+	.section .text.b6480_after_task_runpokejumpgfxfunc, "ax", %progbits
 
 	thumb_func_start LoadPokeJumpGfx
 LoadPokeJumpGfx:

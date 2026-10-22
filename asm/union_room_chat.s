@@ -2083,39 +2083,7 @@ ResetMessageEntryBuffer:
 _0801EC38: .4byte sWork
 	thumb_func_end ResetMessageEntryBuffer
 
-	thumb_func_start SaveRegisteredTexts
-SaveRegisteredTexts:
-	push {r4, r5, r6, r7, lr}
-	mov r7, r8
-	push {r7}
-	ldr r0, _0801EC70
-	mov r8, r0
-	ldr r7, _0801EC74
-	movs r6, #0xb9
-	ldr r5, _0801EC78
-	movs r4, #9
-_0801EC4E:
-	mov r1, r8
-	ldr r0, [r1]
-	adds r0, r0, r5
-	ldr r1, [r7]
-	adds r1, r1, r6
-	bl StringCopy
-	adds r6, #0x15
-	adds r5, #0x15
-	subs r4, #1
-	cmp r4, #0
-	bge _0801EC4E
-	pop {r3}
-	mov r8, r3
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801EC70: .4byte gSaveBlock1Ptr
-_0801EC74: .4byte sWork
-_0801EC78: .4byte 0x00003C88
-	thumb_func_end SaveRegisteredTexts
+	.section .text.b6480_after_saveregisteredtexts, "ax", %progbits
 
 	thumb_func_start GetRegisteredTextByRow
 GetRegisteredTextByRow:

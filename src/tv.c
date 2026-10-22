@@ -1,3 +1,15 @@
+#if defined(B6480_TV_TV_GETSOMEOTHERSPECIESALREADYSEENBYPLAYER_ANDPRINTNAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 TV_GetSomeOtherSpeciesAlreadySeenByPlayer(u16);extern u8 *gTVStringVarPtrs[],gSpeciesNames[];extern u8 *StringCopy(u8*,const u8*);
+u16 TV_GetSomeOtherSpeciesAlreadySeenByPlayer_AndPrintName(u8 which,u16 species){u16 n=TV_GetSomeOtherSpeciesAlreadySeenByPlayer(species);StringCopy(gTVStringVarPtrs[which],gSpeciesNames+(u32)n*6);return n;}
+
+#else
 #if defined(B6477_TV_TV_PRINTINTTOSTRINGVAR)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -378,3 +390,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
 
 #endif /* Batch6477 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */

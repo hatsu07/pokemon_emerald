@@ -1,3 +1,15 @@
+#if defined(B6480_EASY_CHAT_DESTROYWORDSELECTCURSORSPRITE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sScreenControl;extern void DestroySprite(void *);
+void DestroyWordSelectCursorSprite(void){u8 **p=&sScreenControl;u8 *sprite=*(u8**)(*p+0x2e0);if(sprite){DestroySprite(sprite);*(u32*)(*p+0x2e0)=0;}}
+
+#else
 #if defined(B6475_EASY_CHAT_SETWINDOWDIMENSIONS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -520,3 +532,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6472 proven ROM-exact pure-C slices */
 
 #endif /* Batch6475 proven ROM-exact pure-C slices */
+
+#endif /* Batch6480 proven ROM-exact pure-C slices */
