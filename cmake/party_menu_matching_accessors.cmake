@@ -342,6 +342,27 @@ add_agbcc_module(B6525_PARTY_MENU_UPDATEPARTYMONHPBAR party_menu_b6525_updatepar
 add_agbcc_module(B6525_PARTY_MENU_DISPLAYLEVELUPSTATSPG2 party_menu_b6525_displaylevelupstatspg2 NO_APPEND
     SOURCE party_menu DEFINES B6525_PARTY_MENU_DISPLAYLEVELUPSTATSPG2
     SYMBOL_SIZES "DisplayLevelUpStatsPg2=60")
+add_agbcc_module(B6531_PARTY_MENU_DISPLAYPARTYPOKEMONSELECTHELDITEMRELATED party_menu_b6531_displaypartypokemonselecthelditemrelated NO_APPEND
+    SOURCE party_menu DEFINES B6531_PARTY_MENU_DISPLAYPARTYPOKEMONSELECTHELDITEMRELATED
+    SYMBOL_SIZES "DisplayPartyPokemonSelectHeldItemRelated=56")
+add_agbcc_module(B6531_PARTY_MENU_DRAWCANCELCONFIRMBUTTONS party_menu_b6531_drawcancelconfirmbuttons NO_APPEND
+    SOURCE party_menu DEFINES B6531_PARTY_MENU_DRAWCANCELCONFIRMBUTTONS
+    SYMBOL_SIZES "DrawCancelConfirmButtons=68")
+add_agbcc_module(B6531_PARTY_MENU_GIVEITEMTOMON party_menu_b6531_giveitemtomon NO_APPEND
+    SOURCE party_menu DEFINES B6531_PARTY_MENU_GIVEITEMTOMON
+    SYMBOL_SIZES "GiveItemToMon=72")
+add_agbcc_module(B6531_PARTY_MENU_TASK_UPDATEHELDITEMSPRITEANDCLOSEPARTYMENU party_menu_b6531_task_updatehelditemspriteandclosepartymenu NO_APPEND
+    SOURCE party_menu DEFINES B6531_PARTY_MENU_TASK_UPDATEHELDITEMSPRITEANDCLOSEPARTYMENU
+    SYMBOL_SIZES "Task_UpdateHeldItemSpriteAndClosePartyMenu=72")
+add_agbcc_module(B6531_PARTY_MENU_TASK_CHOOSECONTESTMON party_menu_b6531_task_choosecontestmon NO_APPEND
+    SOURCE party_menu DEFINES B6531_PARTY_MENU_TASK_CHOOSECONTESTMON
+    SYMBOL_SIZES "Task_ChooseContestMon=76")
+add_agbcc_module(B6531_PARTY_MENU_TASK_PARTYMENUCHOOSECONTESTMON party_menu_b6531_task_partymenuchoosecontestmon NO_APPEND
+    SOURCE party_menu DEFINES B6531_PARTY_MENU_TASK_PARTYMENUCHOOSECONTESTMON
+    SYMBOL_SIZES "Task_PartyMenuChooseContestMon=76")
+add_agbcc_module(B6531_PARTY_MENU_TASK_PARTYMENUCHOOSEMONFORMOVERELEARNER party_menu_b6531_task_partymenuchoosemonformoverelearner NO_APPEND
+    SOURCE party_menu DEFINES B6531_PARTY_MENU_TASK_PARTYMENUCHOOSEMONFORMOVERELEARNER
+    SYMBOL_SIZES "Task_PartyMenuChooseMonForMoveRelearner=76")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -357,8 +378,12 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6389_after_reset_brm)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6525_displaypartypokemondataforwirelessminigame.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6525_after_displaypartypokemondataforwirelessminigame)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6531_displaypartypokemonselecthelditemrelated.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6531_after_displaypartypokemonselecthelditemrelated)\n"
     "    \"${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.party_menu_after_getpartymiscgraphicstile)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6531_drawcancelconfirmbuttons.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6531_after_drawcancelconfirmbuttons)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6490_ismultibattle.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6490_after_ismultibattle)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6497_task_closepartymenu.o\"(.text)\n"
@@ -379,6 +404,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6451_after_ispartymenutextprinteractive)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6507_task_waitforlinkandreturntochoosemon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6507_after_task_waitforlinkandreturntochoosemon)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6531_giveitemtomon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6531_after_giveitemtomon)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_pokemon_item_not_removed)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6515_pokemon_ailments_get_primary.o\"(.text)\n"
@@ -517,6 +544,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6525_after_displaylevelupstatspg2)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_cb2_partymenufromstartmenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6531_task_updatehelditemspriteandclosepartymenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6531_after_task_updatehelditemspriteandclosepartymenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6500_task_switchitemsfrombagyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_switchitemsfrombagyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6507_displayitemmustberemovedfirstmessage.o\"(.text)\n"
@@ -563,12 +592,18 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_hm_add_c3_without_phase_2)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6520_choosecontestmon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6520_after_choosecontestmon)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6531_task_choosecontestmon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6531_after_task_choosecontestmon)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6515_cb2_choosecontestmon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_cb2_choosecontestmon)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6520_partymenuchoosecontestmon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6520_after_partymenuchoosecontestmon)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosecontestmon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6531_after_task_partymenuchoosecontestmon)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6520_partymenuchoosemonformoverelearner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6520_after_partymenuchoosemonformoverelearner)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosemonformoverelearner.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6531_after_task_partymenuchoosemonformoverelearner)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6510_dobattlepyramidmonshavehelditem.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_dobattlepyramidmonshavehelditem)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6520_battlepyramidchoosemonhelditems.o\"(.text)\n"
@@ -702,6 +737,13 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6525_displaycantuseflashmessage.o"
         "${C_BUILD_DIR}/party_menu_b6525_updatepartymonhpbar.o"
         "${C_BUILD_DIR}/party_menu_b6525_displaylevelupstatspg2.o"
+        "${C_BUILD_DIR}/party_menu_b6531_displaypartypokemonselecthelditemrelated.o"
+        "${C_BUILD_DIR}/party_menu_b6531_drawcancelconfirmbuttons.o"
+        "${C_BUILD_DIR}/party_menu_b6531_giveitemtomon.o"
+        "${C_BUILD_DIR}/party_menu_b6531_task_updatehelditemspriteandclosepartymenu.o"
+        "${C_BUILD_DIR}/party_menu_b6531_task_choosecontestmon.o"
+        "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosecontestmon.o"
+        "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosemonformoverelearner.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -820,4 +862,11 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6525_displaycantuseflashmessage.o"
         "${C_BUILD_DIR}/party_menu_b6525_updatepartymonhpbar.o"
         "${C_BUILD_DIR}/party_menu_b6525_displaylevelupstatspg2.o"
+        "${C_BUILD_DIR}/party_menu_b6531_displaypartypokemonselecthelditemrelated.o"
+        "${C_BUILD_DIR}/party_menu_b6531_drawcancelconfirmbuttons.o"
+        "${C_BUILD_DIR}/party_menu_b6531_giveitemtomon.o"
+        "${C_BUILD_DIR}/party_menu_b6531_task_updatehelditemspriteandclosepartymenu.o"
+        "${C_BUILD_DIR}/party_menu_b6531_task_choosecontestmon.o"
+        "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosecontestmon.o"
+        "${C_BUILD_DIR}/party_menu_b6531_task_partymenuchoosemonformoverelearner.o"
     VERBATIM)

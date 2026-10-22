@@ -102,6 +102,9 @@ add_agbcc_module(B6520_BATTLE_MAIN_BATTLEINTROPREPAREBACKGROUNDSLIDE battle_main
 add_agbcc_module(B6525_BATTLE_MAIN_BATTLEINTROSWITCHINPLAYERMONS battle_main_b6525_battleintroswitchinplayermons NO_APPEND
     SOURCE battle_main DEFINES B6525_BATTLE_MAIN_BATTLEINTROSWITCHINPLAYERMONS
     SYMBOL_SIZES "BattleIntroSwitchInPlayerMons=144")
+add_agbcc_module(B6531_BATTLE_MAIN_HANDLEACTION_ACTIONFINISHED battle_main_b6531_handleaction_actionfinished NO_APPEND
+    SOURCE battle_main DEFINES B6531_BATTLE_MAIN_HANDLEACTION_ACTIONFINISHED
+    SYMBOL_SIZES "HandleAction_ActionFinished=204")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -179,6 +182,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6435_after_handleaction_tryfinish)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleaction_nothingisfainted.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleaction_nothingisfainted)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6531_handleaction_actionfinished.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6531_after_handleaction_actionfinished)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -222,6 +227,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6482_runturnactionsfunctions.o"
         "${C_BUILD_DIR}/battle_main_b6520_battleintropreparebackgroundslide.o"
         "${C_BUILD_DIR}/battle_main_b6525_battleintroswitchinplayermons.o"
+        "${C_BUILD_DIR}/battle_main_b6531_handleaction_actionfinished.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -260,4 +266,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6482_runturnactionsfunctions.o"
         "${C_BUILD_DIR}/battle_main_b6520_battleintropreparebackgroundslide.o"
         "${C_BUILD_DIR}/battle_main_b6525_battleintroswitchinplayermons.o"
+        "${C_BUILD_DIR}/battle_main_b6531_handleaction_actionfinished.o"
     VERBATIM)

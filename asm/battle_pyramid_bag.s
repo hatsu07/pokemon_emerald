@@ -11,36 +11,7 @@
 
 	.section .text.b6520_after_chooseitemstotossfrompyramidbag, "ax", %progbits
 
-	thumb_func_start Task_ChooseItemsToTossFromPyramidBag
-Task_ChooseItemsToTossFromPyramidBag:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _081C477C
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _081C4776
-	bl CleanupOverworldWindowsAndTilemaps
-	ldr r0, _081C4780
-	ldr r1, _081C4784
-	str r1, [r0]
-	ldr r1, _081C4788
-	movs r0, #3
-	bl GoToBattlePyramidBagMenu
-	adds r0, r4, #0
-	bl DestroyTask
-_081C4776:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C477C: .4byte gPaletteFade
-_081C4780: .4byte gFieldCallback2
-_081C4784: .4byte hm_add_c3_without_phase_2
-_081C4788: .4byte CB2_ReturnToField
-	thumb_func_end Task_ChooseItemsToTossFromPyramidBag
+	.section .text.b6531_after_task_chooseitemstotossfrompyramidbag, "ax", %progbits
 
 	.section .text.b6442_after_cb2_returntopyramidbagmenu, "ax", %progbits
 
@@ -2098,36 +2069,7 @@ _081C5994: .4byte sPyramidBagMenuActions
 
 	.section .text.b6465_after_isvalidmenuaction, "ax", %progbits
 
-	thumb_func_start CloseMenuActionWindow
-CloseMenuActionWindow:
-	push {lr}
-	ldr r0, _081C59F0
-	ldr r0, [r0]
-	movs r1, #0x82
-	lsls r1, r1, #4
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _081C59F4
-	movs r0, #0
-	bl CloseMenuActionWindowById
-	b _081C5A06
-	.align 2, 0
-_081C59F0: .4byte gPyramidBagMenu
-_081C59F4:
-	cmp r0, #2
-	bne _081C5A00
-	movs r0, #1
-	bl CloseMenuActionWindowById
-	b _081C5A06
-_081C5A00:
-	movs r0, #2
-	bl CloseMenuActionWindowById
-_081C5A06:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CloseMenuActionWindow
+	.section .text.b6531_after_closemenuactionwindow, "ax", %progbits
 
 	thumb_func_start BagAction_UseOnField
 BagAction_UseOnField:
@@ -3232,41 +3174,7 @@ _081C6450: .4byte gStandardMenuPalette
 
 	.section .text.battle_pyramid_bag_after_getmenuactionwindowid, "ax", %progbits
 
-	thumb_func_start OpenMenuActionWindowById
-OpenMenuActionWindowById:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	ldr r0, _081C6520
-	ldr r3, _081C6524
-	adds r1, r2, r3
-	ldr r0, [r0]
-	adds r4, r0, r1
-	ldrb r0, [r4]
-	cmp r0, #0xff
-	bne _081C6518
-	lsls r0, r2, #3
-	ldr r1, _081C6528
-	adds r0, r0, r1
-	bl AddWindow
-	strb r0, [r4]
-	ldrb r0, [r4]
-	movs r1, #0
-	movs r2, #1
-	movs r3, #0xe
-	bl DrawStdFrameWithCustomTileAndPalette
-	movs r0, #1
-	bl ScheduleBgCopyTilemapToVram
-_081C6518:
-	ldrb r0, [r4]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081C6520: .4byte gPyramidBagMenu
-_081C6524: .4byte 0x0000080F
-_081C6528: .4byte sBattlePyramidBagMenuActionWindowTemplates
-	thumb_func_end OpenMenuActionWindowById
+	.section .text.b6531_after_openmenuactionwindowbyid, "ax", %progbits
 
 	thumb_func_start CloseMenuActionWindowById
 CloseMenuActionWindowById:

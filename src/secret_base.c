@@ -1,3 +1,15 @@
+#if defined(B6531_SECRET_BASE_GETCURSECRETBASEREGISTRATIONVALIDITY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_Result;extern u16 VarGet(u16);extern u8 IsSecretBaseRegistered(u8),GetNumRegisteredSecretBases(void);
+void GetCurSecretBaseRegistrationValidity(void){if(IsSecretBaseRegistered((u8)VarGet(0x4054))==1)gSpecialVar_Result=1;else if(GetNumRegisteredSecretBases()>9)gSpecialVar_Result=2;else gSpecialVar_Result=0;}
+
+#else
 #if defined(B6525_SECRET_BASE_MOVEOUTOFSECRETBASEFROMOUTSIDE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -404,3 +416,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6525 proven ROM-exact pure-C slices */
+
+#endif /* Batch6531 proven ROM-exact pure-C slices */

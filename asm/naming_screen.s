@@ -2979,58 +2979,7 @@ _080E3E74: .4byte 0x00001E28
 
 	.section .text.b6100_naming_after_dummygendericon, "ax", %progbits
 
-	thumb_func_start DrawGenderIcon
-DrawGenderIcon:
-	push {r4, r5, lr}
-	sub sp, #0x10
-	movs r4, #0
-	ldr r1, _080E3ED4
-	add r0, sp, #0xc
-	bl StringCopy
-	ldr r5, _080E3ED8
-	ldr r0, [r5]
-	ldr r1, _080E3EDC
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	cmp r0, #0xff
-	beq _080E3ECA
-	cmp r0, #0xfe
-	bne _080E3EA6
-	ldr r1, _080E3EE0
-	add r0, sp, #0xc
-	bl StringCopy
-	movs r4, #1
-_080E3EA6:
-	ldr r0, [r5]
-	ldr r1, _080E3EE4
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	lsls r1, r4, #1
-	adds r1, r1, r4
-	ldr r2, _080E3EE8
-	adds r1, r1, r2
-	str r1, [sp]
-	movs r1, #0
-	str r1, [sp, #4]
-	add r1, sp, #0xc
-	str r1, [sp, #8]
-	movs r1, #1
-	movs r2, #0x5b
-	movs r3, #1
-	bl AddTextPrinterParameterized3
-_080E3ECA:
-	add sp, #0x10
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E3ED4: .4byte gText_MaleSymbol
-_080E3ED8: .4byte sNamingScreen
-_080E3EDC: .4byte 0x00001E36
-_080E3EE0: .4byte gText_FemaleSymbol
-_080E3EE4: .4byte 0x00001E13
-_080E3EE8: .4byte sNamingScreenGenderColors
-	thumb_func_end DrawGenderIcon
+	.section .text.b6531_after_drawgendericon, "ax", %progbits
 
 	thumb_func_start GetCharAtKeyboardPos
 GetCharAtKeyboardPos:

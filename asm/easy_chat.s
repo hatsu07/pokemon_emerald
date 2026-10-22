@@ -8717,39 +8717,7 @@ _0811F368: .4byte gEasyChatGroups
 _0811F36C: .4byte 0x000001FF
 	thumb_func_end GetRandomEasyChatWordFromGroup
 
-	thumb_func_start GetRandomEasyChatWordFromUnlockedGroup
-GetRandomEasyChatWordFromUnlockedGroup:
-	push {r4, lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	adds r4, r0, #0
-	lsls r0, r4, #0x18
-	lsrs r0, r0, #0x18
-	bl IsEasyChatGroupUnlocked
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0811F390
-	ldr r0, _0811F38C
-	b _0811F3A4
-	.align 2, 0
-_0811F38C: .4byte 0x0000FFFF
-_0811F390:
-	cmp r4, #0
-	beq _0811F39C
-	adds r0, r4, #0
-	bl GetRandomEasyChatWordFromGroup
-	b _0811F3A0
-_0811F39C:
-	bl GetRandomUnlockedEasyChatPokemon
-_0811F3A0:
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-_0811F3A4:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetRandomEasyChatWordFromUnlockedGroup
+	.section .text.b6531_after_getrandomeasychatwordfromunlockedgroup, "ax", %progbits
 
 	thumb_func_start ShowEasyChatProfile
 ShowEasyChatProfile:

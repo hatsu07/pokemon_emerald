@@ -146,6 +146,9 @@ add_agbcc_module(B6495_NAMING_SCREEN_CANADDDAKUTEN naming_screen_b6495_canadddak
 add_agbcc_module(B6520_NAMING_SCREEN_MAINSTATE_MOVETOOKBUTTON naming_screen_b6520_mainstate_movetookbutton NO_APPEND
     SOURCE naming_screen DEFINES B6520_NAMING_SCREEN_MAINSTATE_MOVETOOKBUTTON
     SYMBOL_SIZES "MainState_MoveToOKButton=48")
+add_agbcc_module(B6531_NAMING_SCREEN_DRAWGENDERICON naming_screen_b6531_drawgendericon NO_APPEND
+    SOURCE naming_screen DEFINES B6531_NAMING_SCREEN_DRAWGENDERICON
+    SYMBOL_SIZES "DrawGenderIcon=112")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -219,6 +222,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6428_after_namingscreen_inputstate_override)\n"
     "    \"${C_BUILD_DIR}/naming_screen_dummygendericon_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_dummygendericon)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6531_drawgendericon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6531_after_drawgendericon)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6411_addtextcharacter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6411_after_addtextcharacter)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6495_canadddakuten.o\"(.text)\n"
@@ -293,6 +298,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6492_mainstate_waitsenttopcmessage.o"
         "${C_BUILD_DIR}/naming_screen_b6495_canadddakuten.o"
         "${C_BUILD_DIR}/naming_screen_b6520_mainstate_movetookbutton.o"
+        "${C_BUILD_DIR}/naming_screen_b6531_drawgendericon.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -340,4 +346,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6492_mainstate_waitsenttopcmessage.o"
         "${C_BUILD_DIR}/naming_screen_b6495_canadddakuten.o"
         "${C_BUILD_DIR}/naming_screen_b6520_mainstate_movetookbutton.o"
+        "${C_BUILD_DIR}/naming_screen_b6531_drawgendericon.o"
     VERBATIM)

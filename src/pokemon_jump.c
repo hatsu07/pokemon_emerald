@@ -1,3 +1,15 @@
+#if defined(B6531_POKEMON_JUMP_ISPOKEMONJUMPSPECIESINPARTY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPlayerParty[];extern u16 gSpecialVar_Result;extern u32 GetMonData(void*,s32),IsSpeciesAllowedInPokemonJump(u16);
+void IsPokemonJumpSpeciesInParty(void){s32 i;for(i=0;i<6;i++){u8 *p=gPlayerParty+i*100;if(GetMonData(p,5)!=0 && IsSpeciesAllowedInPokemonJump((u16)GetMonData(p,65))){gSpecialVar_Result=1;return;}}gSpecialVar_Result=0;}
+
+#else
 #if defined(B6522_POKEMON_JUMP_GAMEROUND_MEMBER)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -804,3 +816,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6522 proven ROM-exact pure-C slices */
+
+#endif /* Batch6531 proven ROM-exact pure-C slices */

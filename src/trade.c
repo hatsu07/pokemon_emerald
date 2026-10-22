@@ -1,3 +1,15 @@
+#if defined(B6531_TRADE_SETREADYTOTRADE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sTradeMenu;extern void PrintTradeMessage(u8),SetLinkData(u32,u8);extern u8 GetMultiplayerId(void);
+void SetReadyToTrade(void){PrintTradeMessage(0);sTradeMenu[0x6f]=100;if(GetMultiplayerId()==1)SetLinkData(0xaabb,sTradeMenu[0x35]);else sTradeMenu[0x78]=1;}
+
+#else
 #if defined(B6525_TRADE_PRINTPARTYMONNICKNAME)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -461,3 +473,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6522 proven ROM-exact pure-C slices */
 
 #endif /* Batch6525 proven ROM-exact pure-C slices */
+
+#endif /* Batch6531 proven ROM-exact pure-C slices */

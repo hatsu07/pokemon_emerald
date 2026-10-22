@@ -1,3 +1,15 @@
+#if defined(B6531_EASY_CHAT_GETRANDOMEASYCHATWORDFROMUNLOCKEDGROUP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 IsEasyChatGroupUnlocked(u8);extern u16 GetRandomEasyChatWordFromGroup(u16),GetRandomUnlockedEasyChatPokemon(void);
+u16 GetRandomEasyChatWordFromUnlockedGroup(u16 group){if(!IsEasyChatGroupUnlocked((u8)group))return 0xffff;if(group==0)return GetRandomUnlockedEasyChatPokemon();return GetRandomEasyChatWordFromGroup(group);}
+
+#else
 #if defined(B6525_EASY_CHAT_UPDATEMODEWINDOWANIM)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -753,3 +765,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6522 proven ROM-exact pure-C slices */
 
 #endif /* Batch6525 proven ROM-exact pure-C slices */
+
+#endif /* Batch6531 proven ROM-exact pure-C slices */

@@ -4445,35 +4445,7 @@ _081AD0E2:
 
 	.section .text.b6426_after_bagmenu_printthereisnopokemon, "ax", %progbits
 
-	thumb_func_start BagMenu_PrintItemCantBeHeld
-BagMenu_PrintItemCantBeHeld:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081AD134
-	ldrh r0, [r0]
-	ldr r1, _081AD138
-	bl CopyItemName
-	ldr r5, _081AD13C
-	ldr r1, _081AD140
-	adds r0, r5, #0
-	bl StringExpandPlaceholders
-	ldr r3, _081AD144
-	adds r0, r4, #0
-	movs r1, #1
-	adds r2, r5, #0
-	bl DisplayItemMessage
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AD134: .4byte gSpecialVar_ItemId
-_081AD138: .4byte gStringVar1
-_081AD13C: .4byte gStringVar4
-_081AD140: .4byte gText_Var1CantBeHeld
-_081AD144: .4byte HandleErrorMessage
-	thumb_func_end BagMenu_PrintItemCantBeHeld
+	.section .text.b6531_after_bagmenu_printitemcantbeheld, "ax", %progbits
 
 	.section .text.b6467_after_handleerrormessage, "ax", %progbits
 
@@ -5833,41 +5805,7 @@ BagMenu_GetWindowId:
 _081ADE10: .4byte gBagMenu
 	thumb_func_end BagMenu_GetWindowId
 
-	thumb_func_start BagMenu_AddWindow
-BagMenu_AddWindow:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	ldr r0, _081ADE54
-	movs r3, #0x81
-	lsls r3, r3, #4
-	adds r1, r2, r3
-	ldr r0, [r0]
-	adds r4, r0, r1
-	ldrb r0, [r4]
-	cmp r0, #0xff
-	bne _081ADE4A
-	lsls r0, r2, #3
-	ldr r1, _081ADE58
-	adds r0, r0, r1
-	bl AddWindow
-	strb r0, [r4]
-	ldrb r0, [r4]
-	movs r1, #0
-	movs r2, #1
-	movs r3, #0xe
-	bl DrawStdFrameWithCustomTileAndPalette
-	movs r0, #1
-	bl ScheduleBgCopyTilemapToVram
-_081ADE4A:
-	ldrb r0, [r4]
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081ADE54: .4byte gBagMenu
-_081ADE58: .4byte sContextMenuWindowTemplates
-	thumb_func_end BagMenu_AddWindow
+	.section .text.b6531_after_bagmenu_addwindow, "ax", %progbits
 
 	thumb_func_start BagMenu_RemoveWindow
 BagMenu_RemoveWindow:

@@ -3189,41 +3189,7 @@ _08078754: .4byte gSprites
 _08078758: .4byte sTradeMonSpriteCoords
 	thumb_func_end TradeMenuMoveCursor
 
-	thumb_func_start SetReadyToTrade
-SetReadyToTrade:
-	push {r4, lr}
-	movs r0, #0
-	bl PrintTradeMessage
-	ldr r4, _08078788
-	ldr r0, [r4]
-	adds r0, #0x6f
-	movs r1, #0x64
-	strb r1, [r0]
-	bl GetMultiplayerId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _08078790
-	ldr r0, _0807878C
-	ldr r1, [r4]
-	adds r1, #0x35
-	ldrb r1, [r1]
-	bl SetLinkData
-	b _08078798
-	.align 2, 0
-_08078788: .4byte sTradeMenu
-_0807878C: .4byte 0x0000AABB
-_08078790:
-	ldr r0, [r4]
-	adds r0, #0x78
-	movs r1, #1
-	strb r1, [r0]
-_08078798:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SetReadyToTrade
+	.section .text.b6531_after_setreadytotrade, "ax", %progbits
 
 	thumb_func_start CB_ProcessMenuInput
 CB_ProcessMenuInput:

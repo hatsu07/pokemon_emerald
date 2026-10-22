@@ -1,3 +1,81 @@
+#if defined(B6531_PARTY_MENU_DISPLAYPARTYPOKEMONSELECTHELDITEMRELATED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPlayerParty[];extern u32 GetMonData(void*,s32);extern void DisplayPartyPokemonSelectData(u8,u8);
+void DisplayPartyPokemonSelectHeldItemRelated(u8 party){if(GetMonData(gPlayerParty+100*party,12))DisplayPartyPokemonSelectData(party,11);else DisplayPartyPokemonSelectData(party,12);}
+
+#elif defined(B6531_PARTY_MENU_DRAWCANCELCONFIRMBUTTONS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gPartyMenuConfirmButtonTilemap[],gPartyMenuCancelButtonTilemap[];extern void CopyToBgTilemapBufferRect_ChangePalette(u8,const void*,u8,u8,u8,u8,u8),ScheduleBgCopyTilemapToVram(u8);
+void DrawCancelConfirmButtons(void){CopyToBgTilemapBufferRect_ChangePalette(1,gPartyMenuConfirmButtonTilemap,23,16,7,2,17);CopyToBgTilemapBufferRect_ChangePalette(1,gPartyMenuCancelButtonTilemap,23,18,7,2,17);ScheduleBgCopyTilemapToVram(1);}
+
+#elif defined(B6531_PARTY_MENU_GIVEITEMTOMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 ItemIsMail(u16),GiveMailToMon(void*,u16);extern void SetMonData(void*,s32,const void*);
+void GiveItemToMon(void *mon,u16 item){u8 b[2];if(ItemIsMail(item)==1 && GiveMailToMon(mon,item)==0xff)return;b[0]=item;b[1]=item>>8;SetMonData(mon,12,b);}
+
+#elif defined(B6531_PARTY_MENU_TASK_UPDATEHELDITEMSPRITEANDCLOSEPARTYMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPartyMenu[],gPlayerParty[],*sPartyMenuBoxes;extern u8 IsPartyMenuTextPrinterActive(void);extern void UpdatePartyMonHeldItemSprite(void*,void*),Task_ClosePartyMenu(u8);
+void Task_UpdateHeldItemSpriteAndClosePartyMenu(u8 task){s8 p=(s8)gPartyMenu[9];if(IsPartyMenuTextPrinterActive()!=1){UpdatePartyMonHeldItemSprite(gPlayerParty+100*p,sPartyMenuBoxes+16*p);Task_ClosePartyMenu(task);}}
+
+#elif defined(B6531_PARTY_MENU_TASK_CHOOSECONTESTMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPaletteFade[];extern void CleanupOverworldWindowsAndTilemaps(void),DestroyTask(u8),InitPartyMenu(u8,u8,u8,u8,u32,void(*)(u8),void(*)(void)),Task_HandleChooseMonInput(u8),CB2_ChooseContestMon(void);
+void Task_ChooseContestMon(u8 id){if(!(gPaletteFade[7]&0x80)){CleanupOverworldWindowsAndTilemaps();InitPartyMenu(2,0,11,0,0,Task_HandleChooseMonInput,CB2_ChooseContestMon);DestroyTask(id);}}
+
+#elif defined(B6531_PARTY_MENU_TASK_PARTYMENUCHOOSECONTESTMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPaletteFade[];extern void CleanupOverworldWindowsAndTilemaps(void),DestroyTask(u8),InitPartyMenu(u8,u8,u8,u8,u32,void(*)(u8),void(*)(void)),Task_HandleChooseMonInput(u8),BufferMonSelection(void);
+void Task_PartyMenuChooseContestMon(u8 id){if(!(gPaletteFade[7]&0x80)){CleanupOverworldWindowsAndTilemaps();InitPartyMenu(3,0,11,0,0,Task_HandleChooseMonInput,BufferMonSelection);DestroyTask(id);}}
+
+#elif defined(B6531_PARTY_MENU_TASK_PARTYMENUCHOOSEMONFORMOVERELEARNER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPaletteFade[];extern void CleanupOverworldWindowsAndTilemaps(void),DestroyTask(u8),InitPartyMenu(u8,u8,u8,u8,u32,void(*)(u8),void(*)(void)),Task_HandleChooseMonInput(u8),CB2_ChooseMonForMoveRelearner(void);
+void Task_PartyMenuChooseMonForMoveRelearner(u8 id){if(!(gPaletteFade[7]&0x80)){CleanupOverworldWindowsAndTilemaps();InitPartyMenu(7,0,11,0,0,Task_HandleChooseMonInput,CB2_ChooseMonForMoveRelearner);DestroyTask(id);}}
+
+#else
 #if defined(B6525_PARTY_MENU_PARTYMENUINITCALLBACK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1342,3 +1420,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6525 proven ROM-exact pure-C slices */
+
+#endif /* Batch6531 proven ROM-exact pure-C slices */

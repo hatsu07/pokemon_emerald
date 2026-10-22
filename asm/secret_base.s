@@ -1869,46 +1869,7 @@ _080EA824:
 	bx r1
 	thumb_func_end GetNumRegisteredSecretBases
 
-	thumb_func_start GetCurSecretBaseRegistrationValidity
-GetCurSecretBaseRegistrationValidity:
-	push {lr}
-	ldr r0, _080EA85C
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl IsSecretBaseRegistered
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #1
-	bne _080EA864
-	ldr r0, _080EA860
-	strh r1, [r0]
-	b _080EA882
-	.align 2, 0
-_080EA85C: .4byte 0x4054
-_080EA860: .4byte gSpecialVar_Result
-_080EA864:
-	bl GetNumRegisteredSecretBases
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #9
-	bls _080EA87C
-	ldr r1, _080EA878
-	movs r0, #2
-	b _080EA880
-	.align 2, 0
-_080EA878: .4byte gSpecialVar_Result
-_080EA87C:
-	ldr r1, _080EA888
-	movs r0, #0
-_080EA880:
-	strh r0, [r1]
-_080EA882:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EA888: .4byte gSpecialVar_Result
-	thumb_func_end GetCurSecretBaseRegistrationValidity
+	.section .text.b6531_after_getcursecretbaseregistrationvalidity, "ax", %progbits
 
 	thumb_func_start ToggleCurSecretBaseRegistry
 ToggleCurSecretBaseRegistry:

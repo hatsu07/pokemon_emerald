@@ -90,6 +90,9 @@ add_agbcc_module(B6525_SECRET_BASE_CHECKINTERACTEDWITHFRIENDSDOLLDECOR secret_ba
 add_agbcc_module(B6525_SECRET_BASE_CHECKINTERACTEDWITHFRIENDSCUSHIONDECOR secret_base_b6525_checkinteractedwithfriendscushiondecor NO_APPEND
     SOURCE secret_base DEFINES B6525_SECRET_BASE_CHECKINTERACTEDWITHFRIENDSCUSHIONDECOR
     SYMBOL_SIZES "CheckInteractedWithFriendsCushionDecor=56")
+add_agbcc_module(B6531_SECRET_BASE_GETCURSECRETBASEREGISTRATIONVALIDITY secret_base_b6531_getcursecretbaseregistrationvalidity NO_APPEND
+    SOURCE secret_base DEFINES B6531_SECRET_BASE_GETCURSECRETBASEREGISTRATIONVALIDITY
+    SYMBOL_SIZES "GetCurSecretBaseRegistrationValidity=80")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -129,6 +132,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_moveoutofsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6525_moveoutofsecretbasefromoutside.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6525_after_moveoutofsecretbasefromoutside)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6531_getcursecretbaseregistrationvalidity.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6531_after_getcursecretbaseregistrationvalidity)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6442_showsecretbasedecorationmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6442_after_showsecretbasedecorationmenu)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6442_showsecretbaseregistrymenu.o\"(.text)\n"
@@ -195,6 +200,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6525_trysaveregisteredduplicates.o"
         "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendsdolldecor.o"
         "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendscushiondecor.o"
+        "${C_BUILD_DIR}/secret_base_b6531_getcursecretbaseregistrationvalidity.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -228,4 +234,5 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6525_trysaveregisteredduplicates.o"
         "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendsdolldecor.o"
         "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendscushiondecor.o"
+        "${C_BUILD_DIR}/secret_base_b6531_getcursecretbaseregistrationvalidity.o"
     VERBATIM)

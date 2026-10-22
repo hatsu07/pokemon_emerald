@@ -1,3 +1,15 @@
+#if defined(B6531_SCRCMD_SCRCMD_WAITMOVEMENT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 sMovingNpcId,sMovingNpcMapGroup,sMovingNpcMapNum;extern u8 *gSaveBlock1Ptr;extern u16 ScriptReadHalfword(void*),VarGet(u16);extern void WaitForMovementFinish(void),SetupNativeScript(void*,void(*)(void));
+u8 ScrCmd_waitmovement(void*ctx){u16 id=VarGet(ScriptReadHalfword(ctx));if(id)sMovingNpcId=id;sMovingNpcMapGroup=(s8)gSaveBlock1Ptr[4];sMovingNpcMapNum=(s8)gSaveBlock1Ptr[5];SetupNativeScript(ctx,WaitForMovementFinish);return 1;}
+
+#else
 #if defined(B6522_SCRCMD_SCRCMD_LOCKALL)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1188,3 +1200,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6522 proven ROM-exact pure-C slices */
+
+#endif /* Batch6531 proven ROM-exact pure-C slices */

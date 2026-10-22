@@ -1,3 +1,38 @@
+#if defined(B6531_BATTLE_PYRAMID_BAG_TASK_CHOOSEITEMSTOTOSSFROMPYRAMIDBAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPaletteFade[];extern void (*gFieldCallback2)(void),hm_add_c3_without_phase_2(void),CB2_ReturnToField(void);
+extern void CleanupOverworldWindowsAndTilemaps(void),GoToBattlePyramidBagMenu(u8,void(*)(void)),DestroyTask(u8);
+void Task_ChooseItemsToTossFromPyramidBag(u8 task){if(!(gPaletteFade[7]&0x80)){CleanupOverworldWindowsAndTilemaps();gFieldCallback2=hm_add_c3_without_phase_2;GoToBattlePyramidBagMenu(3,CB2_ReturnToField);DestroyTask(task);}}
+
+#elif defined(B6531_BATTLE_PYRAMID_BAG_CLOSEMENUACTIONWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gPyramidBagMenu;extern void CloseMenuActionWindowById(u8);
+void CloseMenuActionWindow(void){u8 id=gPyramidBagMenu[0x820];if(id==1)CloseMenuActionWindowById(0);else if(id==2)CloseMenuActionWindowById(1);else CloseMenuActionWindowById(2);}
+
+#elif defined(B6531_BATTLE_PYRAMID_BAG_OPENMENUACTIONWINDOWBYID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gPyramidBagMenu;extern u8 sBattlePyramidBagMenuActionWindowTemplates[];extern u8 AddWindow(const void*);extern void DrawStdFrameWithCustomTileAndPalette(u8,u8,u16,u8),ScheduleBgCopyTilemapToVram(u8);
+u8 OpenMenuActionWindowById(u8 id){u8 *p=gPyramidBagMenu+0x80f+id;if(*p==0xff){*p=AddWindow(sBattlePyramidBagMenuActionWindowTemplates+id*8);DrawStdFrameWithCustomTileAndPalette(*p,0,1,14);ScheduleBgCopyTilemapToVram(1);}return *p;}
+
+#else
 #if defined(B6525_BATTLE_PYRAMID_BAG_CB2_LOADPYRAMIDBAGMENU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -380,3 +415,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6525 proven ROM-exact pure-C slices */
+
+#endif /* Batch6531 proven ROM-exact pure-C slices */

@@ -1,3 +1,17 @@
+#if defined(B6531_BATTLE_MAIN_HANDLEACTION_ACTIONFINISHED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gBattlerByTurnOrder[],gCurrentTurnActionNumber,*gBattleStruct,gCurrentActionFuncId,gActionsByTurnOrder[],gMoveResultFlags,gBattleScripting[],gBattlerAttacker,gBattleCommunication[];
+extern u32 gHitMarker;extern u16 gCurrentMove,gLastLandedMoves[],gLastHitByType[],gDynamicBasePower;extern s32 gBattleMoveDamage;extern u8 *gBattleResources;
+extern void SpecialStatusesClear(void);
+void HandleAction_ActionFinished(void){gBattleStruct[gBattlerByTurnOrder[gCurrentTurnActionNumber]+0x5c]=6;gCurrentTurnActionNumber++;gCurrentActionFuncId=gActionsByTurnOrder[gCurrentTurnActionNumber];SpecialStatusesClear();gHitMarker&=0xf1e892af;gCurrentMove=0;gBattleMoveDamage=0;gMoveResultFlags=0;gBattleScripting[0x18]=0;gBattleScripting[0x19]=0;gLastLandedMoves[gBattlerAttacker]=0;gLastHitByType[gBattlerAttacker]=0;gBattleStruct[0x13]=0;gDynamicBasePower=0;gBattleScripting[0x14]=0;gBattleCommunication[3]=0;gBattleCommunication[4]=0;gBattleScripting[0x16]=0;(*(u8**)(gBattleResources+8))[0x20]=0;}
+
+#else
 #if defined(B6525_BATTLE_MAIN_BATTLEINTROSWITCHINPLAYERMONS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -360,3 +374,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6525 proven ROM-exact pure-C slices */
+
+#endif /* Batch6531 proven ROM-exact pure-C slices */

@@ -1,3 +1,59 @@
+#if defined(B6531_UNION_ROOM_CHAT_DISPLAY_SHOWKEYBOARDSWAPMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void ShowKeyboardSwapMenu(void),CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 Display_ShowKeyboardSwapMenu(u8 *state){switch(*state){case 0:ShowKeyboardSwapMenu();CopyWindowToVram(3,3);break;case 1:return IsDma3ManagerBusyWithBgCopy();}(*state)++;return 1;}
+
+#elif defined(B6531_UNION_ROOM_CHAT_DISPLAY_HIDEKEYBOARDSWAPMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void HideKeyboardSwapMenu(void),CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 Display_HideKeyboardSwapMenu(u8 *state){switch(*state){case 0:HideKeyboardSwapMenu();CopyWindowToVram(3,3);break;case 1:return IsDma3ManagerBusyWithBgCopy();}(*state)++;return 1;}
+
+#elif defined(B6531_UNION_ROOM_CHAT_DISPLAY_RETURNTOKEYBOARD)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void PrintCurrentKeyboardPage(void),CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 Display_ReturnToKeyboard(u8 *state){switch(*state){case 0:PrintCurrentKeyboardPage();CopyWindowToVram(2,2);(*state)++;break;case 1:if(!IsDma3ManagerBusyWithBgCopy())return 0;break;}return 1;}
+
+#elif defined(B6531_UNION_ROOM_CHAT_DISPLAY_PRINTINPUTTEXT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sDisplayWork;extern void AddStdMessageWindow(u8,u8),CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 Display_PrintInputText(u8 *state){switch(*state){case 0:AddStdMessageWindow(3,16);CopyWindowToVram(sDisplayWork[0x1e],3);(*state)++;break;case 1:return IsDma3ManagerBusyWithBgCopy();}return 1;}
+
+#elif defined(B6531_UNION_ROOM_CHAT_DISPLAY_PRINTEXITINGCHAT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sDisplayWork;extern void AddStdMessageWindow(u8,u8),CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 Display_PrintExitingChat(u8 *state){switch(*state){case 0:AddStdMessageWindow(4,0);CopyWindowToVram(sDisplayWork[0x1e],3);(*state)++;break;case 1:return IsDma3ManagerBusyWithBgCopy();}return 1;}
+
+#else
 #if defined(B6525_UNION_ROOM_CHAT_FREEDISPLAY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -446,3 +502,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6525 proven ROM-exact pure-C slices */
+
+#endif /* Batch6531 proven ROM-exact pure-C slices */

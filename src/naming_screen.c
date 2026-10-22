@@ -1,3 +1,15 @@
+#if defined(B6531_NAMING_SCREEN_DRAWGENDERICON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sNamingScreen;extern u8 gText_MaleSymbol[],gText_FemaleSymbol[],sNamingScreenGenderColors[];extern u8 *StringCopy(u8*,const u8*);extern void AddTextPrinterParameterized3(u8,u8,u8,u8,const u8*,s8,const u8*);
+void DrawGenderIcon(void){u8 text[4];u8 gender=0;StringCopy(text,gText_MaleSymbol);if(*(u16*)(sNamingScreen+0x1e36)==0xff)return;if(*(u16*)(sNamingScreen+0x1e36)==0xfe){StringCopy(text,gText_FemaleSymbol);gender=1;}AddTextPrinterParameterized3(sNamingScreen[0x1e13],1,0x5b,1,sNamingScreenGenderColors+3*gender,0,text);}
+
+#else
 #if defined(B6520_NAMING_SCREEN_MAINSTATE_MOVETOOKBUTTON)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -518,3 +530,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6495 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6531 proven ROM-exact pure-C slices */

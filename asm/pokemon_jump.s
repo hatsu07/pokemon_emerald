@@ -3718,49 +3718,7 @@ _0802C5F8: .4byte sPokemonJump
 
 	.section .text.b6426_after_isspeciesallowedinpokemonjump, "ax", %progbits
 
-	thumb_func_start IsPokemonJumpSpeciesInParty
-IsPokemonJumpSpeciesInParty:
-	push {r4, r5, lr}
-	movs r5, #0
-_0802C618:
-	movs r0, #0x64
-	adds r1, r5, #0
-	muls r1, r0, r1
-	ldr r0, _0802C648
-	adds r4, r1, r0
-	adds r0, r4, #0
-	movs r1, #5
-	bl GetMonData
-	cmp r0, #0
-	beq _0802C650
-	adds r0, r4, #0
-	movs r1, #0x41
-	bl GetMonData
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl IsSpeciesAllowedInPokemonJump
-	cmp r0, #0
-	beq _0802C650
-	ldr r1, _0802C64C
-	movs r0, #1
-	b _0802C65A
-	.align 2, 0
-_0802C648: .4byte gPlayerParty
-_0802C64C: .4byte gSpecialVar_Result
-_0802C650:
-	adds r5, #1
-	cmp r5, #5
-	ble _0802C618
-	ldr r1, _0802C664
-	movs r0, #0
-_0802C65A:
-	strh r0, [r1]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802C664: .4byte gSpecialVar_Result
-	thumb_func_end IsPokemonJumpSpeciesInParty
+	.section .text.b6531_after_ispokemonjumpspeciesinparty, "ax", %progbits
 
 	thumb_func_start LoadSpriteSheetsAndPalettes
 LoadSpriteSheetsAndPalettes:

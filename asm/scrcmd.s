@@ -1085,45 +1085,7 @@ _08099FF4: .4byte sMovingNpcId
 
 	.section .text.b6417_after_waitformovementfinish, "ax", %progbits
 
-	thumb_func_start ScrCmd_waitmovement
-ScrCmd_waitmovement:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadHalfword
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	cmp r1, #0
-	beq _0809A03C
-	ldr r0, _0809A060
-	strh r1, [r0]
-_0809A03C:
-	ldr r1, _0809A064
-	ldr r0, _0809A068
-	ldr r2, [r0]
-	movs r0, #4
-	ldrsb r0, [r2, r0]
-	strh r0, [r1]
-	ldr r1, _0809A06C
-	movs r0, #5
-	ldrsb r0, [r2, r0]
-	strh r0, [r1]
-	ldr r1, _0809A070
-	adds r0, r4, #0
-	bl SetupNativeScript
-	movs r0, #1
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A060: .4byte sMovingNpcId
-_0809A064: .4byte sMovingNpcMapGroup
-_0809A068: .4byte gSaveBlock1Ptr
-_0809A06C: .4byte sMovingNpcMapNum
-_0809A070: .4byte WaitForMovementFinish
-	thumb_func_end ScrCmd_waitmovement
+	.section .text.b6531_after_scrcmd_waitmovement, "ax", %progbits
 
 	thumb_func_start ScrCmd_waitmovement_at
 ScrCmd_waitmovement_at:

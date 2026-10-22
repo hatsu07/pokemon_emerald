@@ -122,6 +122,9 @@ add_agbcc_module(B6522_TRADE_TRADERESETRECEIVEDFLAGS trade_b6522_traderesetrecei
 add_agbcc_module(B6525_TRADE_PRINTPARTYMONNICKNAME trade_b6525_printpartymonnickname NO_APPEND
     SOURCE trade DEFINES B6525_TRADE_PRINTPARTYMONNICKNAME
     SYMBOL_SIZES "PrintPartyMonNickname=76")
+add_agbcc_module(B6531_TRADE_SETREADYTOTRADE trade_b6531_setreadytotrade NO_APPEND
+    SOURCE trade DEFINES B6531_TRADE_SETREADYTOTRADE
+    SYMBOL_SIZES "SetReadyToTrade=68")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -151,6 +154,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6442_after__setlinkdata)\n"
     "    \"${C_BUILD_DIR}/trade_b6403_setlinkdata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6403_after_setlinkdata)\n"
+    "    \"${C_BUILD_DIR}/trade_b6531_setreadytotrade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6531_after_setreadytotrade)\n"
     "    \"${C_BUILD_DIR}/trade_b6458_cb_printisthistradeokay.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6458_after_cb_printisthistradeokay)\n"
     "    \"${C_BUILD_DIR}/trade_b6480_cb_initexitcanceledtrade.o\"(.text)\n"
@@ -251,6 +256,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6520_doingametradescene.o"
         "${C_BUILD_DIR}/trade_b6522_traderesetreceivedflags.o"
         "${C_BUILD_DIR}/trade_b6525_printpartymonnickname.o"
+        "${C_BUILD_DIR}/trade_b6531_setreadytotrade.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -292,4 +298,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6520_doingametradescene.o"
         "${C_BUILD_DIR}/trade_b6522_traderesetreceivedflags.o"
         "${C_BUILD_DIR}/trade_b6525_printpartymonnickname.o"
+        "${C_BUILD_DIR}/trade_b6531_setreadytotrade.o"
     VERBATIM)

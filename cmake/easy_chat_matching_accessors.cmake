@@ -209,6 +209,9 @@ add_agbcc_module(B6525_EASY_CHAT_UPDATEMODEWINDOWANIM easy_chat_b6525_updatemode
 add_agbcc_module(B6525_EASY_CHAT_INITEASYCHATSCREENWORDDATA easy_chat_b6525_initeasychatscreenworddata NO_APPEND
     SOURCE easy_chat DEFINES B6525_EASY_CHAT_INITEASYCHATSCREENWORDDATA
     SYMBOL_SIZES "InitEasyChatScreenWordData=44")
+add_agbcc_module(B6531_EASY_CHAT_GETRANDOMEASYCHATWORDFROMUNLOCKEDGROUP easy_chat_b6531_getrandomeasychatwordfromunlockedgroup NO_APPEND
+    SOURCE easy_chat DEFINES B6531_EASY_CHAT_GETRANDOMEASYCHATWORDFROMUNLOCKEDGROUP
+    SYMBOL_SIZES "GetRandomEasyChatWordFromUnlockedGroup=60")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -338,6 +341,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6389_after_hidestartselectbuttons)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6510_canphrasefitinxrowsycols.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6510_after_canphrasefitinxrowsycols)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6531_getrandomeasychatwordfromunlockedgroup.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6531_after_getrandomeasychatwordfromunlockedgroup)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6470_getnumtrendysayingsunlocked.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6470_after_getnumtrendysayingsunlocked)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o\"(.text)\n"
@@ -434,6 +439,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6522_printkeyboardtext.o"
         "${C_BUILD_DIR}/easy_chat_b6525_updatemodewindowanim.o"
         "${C_BUILD_DIR}/easy_chat_b6525_initeasychatscreenworddata.o"
+        "${C_BUILD_DIR}/easy_chat_b6531_getrandomeasychatwordfromunlockedgroup.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -507,4 +513,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6522_printkeyboardtext.o"
         "${C_BUILD_DIR}/easy_chat_b6525_updatemodewindowanim.o"
         "${C_BUILD_DIR}/easy_chat_b6525_initeasychatscreenworddata.o"
+        "${C_BUILD_DIR}/easy_chat_b6531_getrandomeasychatwordfromunlockedgroup.o"
     VERBATIM)

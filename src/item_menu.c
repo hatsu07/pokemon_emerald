@@ -1,3 +1,27 @@
+#if defined(B6531_ITEM_MENU_BAGMENU_PRINTITEMCANTBEHELD)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_ItemId;extern u8 gStringVar1[],gStringVar4[],gText_Var1CantBeHeld[];
+extern void HandleErrorMessage(u8),CopyItemName(u16,u8*),DisplayItemMessage(u8,u8,const u8*,void(*)(u8));extern u8 *StringExpandPlaceholders(u8*,const u8*);
+void BagMenu_PrintItemCantBeHeld(u8 id){CopyItemName(gSpecialVar_ItemId,gStringVar1);StringExpandPlaceholders(gStringVar4,gText_Var1CantBeHeld);DisplayItemMessage(id,1,gStringVar4,HandleErrorMessage);}
+
+#elif defined(B6531_ITEM_MENU_BAGMENU_ADDWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gBagMenu;extern u8 sContextMenuWindowTemplates[];extern u8 AddWindow(const void*);extern void DrawStdFrameWithCustomTileAndPalette(u8,u8,u16,u8),ScheduleBgCopyTilemapToVram(u8);
+u8 BagMenu_AddWindow(u8 id){u8 *p=gBagMenu+0x810+id;if(*p==0xff){*p=AddWindow(sContextMenuWindowTemplates+8*id);DrawStdFrameWithCustomTileAndPalette(*p,0,1,14);ScheduleBgCopyTilemapToVram(1);}return *p;}
+
+#else
 #if defined(B6525_ITEM_MENU_CB2_BAG)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -454,3 +478,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6522 proven ROM-exact pure-C slices */
 
 #endif /* Batch6525 proven ROM-exact pure-C slices */
+
+#endif /* Batch6531 proven ROM-exact pure-C slices */

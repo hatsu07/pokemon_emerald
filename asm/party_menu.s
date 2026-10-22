@@ -1346,35 +1346,7 @@ _081B0868:
 
 	.section .text.b6525_after_displaypartypokemondataforwirelessminigame, "ax", %progbits
 
-	thumb_func_start DisplayPartyPokemonSelectHeldItemRelated
-DisplayPartyPokemonSelectHeldItemRelated:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	movs r0, #0x64
-	muls r0, r4, r0
-	ldr r1, _081B08C0
-	adds r0, r0, r1
-	movs r1, #0xc
-	bl GetMonData
-	cmp r0, #0
-	beq _081B08C4
-	adds r0, r4, #0
-	movs r1, #0xb
-	bl DisplayPartyPokemonSelectData
-	b _081B08CC
-	.align 2, 0
-_081B08C0: .4byte gPlayerParty
-_081B08C4:
-	adds r0, r4, #0
-	movs r1, #0xc
-	bl DisplayPartyPokemonSelectData
-_081B08CC:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DisplayPartyPokemonSelectHeldItemRelated
+	.section .text.b6531_after_displaypartypokemonselecthelditemrelated, "ax", %progbits
 
 	thumb_func_start DisplayPartyPokemonDataForMoveTutorOrEvolutionItem
 DisplayPartyPokemonDataForMoveTutorOrEvolutionItem:
@@ -2156,39 +2128,7 @@ _081B0ED4: .4byte 0x439
 _081B0ED8: .4byte gBattleStruct
 	thumb_func_end PartyBoxPal_ParnterOrDisqualifiedInArena
 
-	thumb_func_start DrawCancelConfirmButtons
-DrawCancelConfirmButtons:
-	push {r4, r5, r6, lr}
-	sub sp, #0xc
-	ldr r1, _081B0F18
-	movs r6, #7
-	str r6, [sp]
-	movs r5, #2
-	str r5, [sp, #4]
-	movs r4, #0x11
-	str r4, [sp, #8]
-	movs r0, #1
-	movs r2, #0x17
-	movs r3, #0x10
-	bl CopyToBgTilemapBufferRect_ChangePalette
-	ldr r1, _081B0F1C
-	str r6, [sp]
-	str r5, [sp, #4]
-	str r4, [sp, #8]
-	movs r0, #1
-	movs r2, #0x17
-	movs r3, #0x12
-	bl CopyToBgTilemapBufferRect_ChangePalette
-	movs r0, #1
-	bl ScheduleBgCopyTilemapToVram
-	add sp, #0xc
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B0F18: .4byte gPartyMenuConfirmButtonTilemap
-_081B0F1C: .4byte gPartyMenuCancelButtonTilemap
-	thumb_func_end DrawCancelConfirmButtons
+	.section .text.b6531_after_drawcancelconfirmbuttons, "ax", %progbits
 
 	.section .text.b6490_after_ismultibattle, "ax", %progbits
 
@@ -3500,44 +3440,7 @@ _081B1A80: .4byte gStringVar4
 _081B1A84: .4byte gText_SwitchedPkmnItem
 	thumb_func_end DisplaySwitchedHeldItemMessage
 
-	thumb_func_start GiveItemToMon
-GiveItemToMon:
-	push {r4, r5, r6, r7, lr}
-	sub sp, #4
-	adds r6, r0, #0
-	lsls r5, r1, #0x10
-	lsrs r4, r5, #0x10
-	adds r7, r4, #0
-	adds r0, r4, #0
-	bl ItemIsMail
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _081B1AB2
-	adds r0, r6, #0
-	adds r1, r4, #0
-	bl GiveMailToMon
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	beq _081B1AC6
-_081B1AB2:
-	mov r0, sp
-	strb r7, [r0]
-	mov r1, sp
-	lsrs r0, r5, #0x18
-	strb r0, [r1, #1]
-	adds r0, r6, #0
-	movs r1, #0xc
-	mov r2, sp
-	bl SetMonData
-_081B1AC6:
-	add sp, #4
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end GiveItemToMon
+	.section .text.b6531_after_giveitemtomon, "ax", %progbits
 
 	thumb_func_start TryTakeMonItem
 TryTakeMonItem:
@@ -14253,40 +14156,7 @@ _081B7D9C: .4byte gTasks
 _081B7DA0: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 	thumb_func_end GiveItemToSelectedMon
 
-	thumb_func_start Task_UpdateHeldItemSpriteAndClosePartyMenu
-Task_UpdateHeldItemSpriteAndClosePartyMenu:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r0, _081B7DE0
-	ldrb r4, [r0, #9]
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B7DD8
-	lsls r2, r4, #0x18
-	asrs r2, r2, #0x18
-	movs r0, #0x64
-	muls r0, r2, r0
-	ldr r1, _081B7DE4
-	adds r0, r0, r1
-	ldr r1, _081B7DE8
-	lsls r2, r2, #4
-	ldr r1, [r1]
-	adds r1, r1, r2
-	bl UpdatePartyMonHeldItemSprite
-	adds r0, r5, #0
-	bl Task_ClosePartyMenu
-_081B7DD8:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B7DE0: .4byte gPartyMenu
-_081B7DE4: .4byte gPlayerParty
-_081B7DE8: .4byte sPartyMenuBoxes
-	thumb_func_end Task_UpdateHeldItemSpriteAndClosePartyMenu
+	.section .text.b6531_after_task_updatehelditemspriteandclosepartymenu, "ax", %progbits
 
 	thumb_func_start CB2_WriteMailToGiveMonFromBag
 CB2_WriteMailToGiveMonFromBag:
@@ -16255,125 +16125,17 @@ _081B909E:
 
 	.section .text.b6520_after_choosecontestmon, "ax", %progbits
 
-	thumb_func_start Task_ChooseContestMon
-Task_ChooseContestMon:
-	push {r4, r5, lr}
-	sub sp, #0xc
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r0, _081B9104
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #0
-	bne _081B90FC
-	bl CleanupOverworldWindowsAndTilemaps
-	str r4, [sp]
-	ldr r0, _081B9108
-	str r0, [sp, #4]
-	ldr r0, _081B910C
-	str r0, [sp, #8]
-	movs r0, #2
-	movs r1, #0
-	movs r2, #0xb
-	movs r3, #0
-	bl InitPartyMenu
-	adds r0, r5, #0
-	bl DestroyTask
-_081B90FC:
-	add sp, #0xc
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B9104: .4byte gPaletteFade
-_081B9108: .4byte Task_HandleChooseMonInput
-_081B910C: .4byte CB2_ChooseContestMon
-	thumb_func_end Task_ChooseContestMon
+	.section .text.b6531_after_task_choosecontestmon, "ax", %progbits
 
 	.section .text.b6515_after_cb2_choosecontestmon, "ax", %progbits
 
 	.section .text.b6520_after_partymenuchoosecontestmon, "ax", %progbits
 
-	thumb_func_start Task_PartyMenuChooseContestMon
-Task_PartyMenuChooseContestMon:
-	push {r4, r5, lr}
-	sub sp, #0xc
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r0, _081B91B0
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #0
-	bne _081B91A8
-	bl CleanupOverworldWindowsAndTilemaps
-	str r4, [sp]
-	ldr r0, _081B91B4
-	str r0, [sp, #4]
-	ldr r0, _081B91B8
-	str r0, [sp, #8]
-	movs r0, #3
-	movs r1, #0
-	movs r2, #0xb
-	movs r3, #0
-	bl InitPartyMenu
-	adds r0, r5, #0
-	bl DestroyTask
-_081B91A8:
-	add sp, #0xc
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B91B0: .4byte gPaletteFade
-_081B91B4: .4byte Task_HandleChooseMonInput
-_081B91B8: .4byte BufferMonSelection
-	thumb_func_end Task_PartyMenuChooseContestMon
+	.section .text.b6531_after_task_partymenuchoosecontestmon, "ax", %progbits
 
 	.section .text.b6520_after_partymenuchoosemonformoverelearner, "ax", %progbits
 
-	thumb_func_start Task_PartyMenuChooseMonForMoveRelearner
-Task_PartyMenuChooseMonForMoveRelearner:
-	push {r4, r5, lr}
-	sub sp, #0xc
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r0, _081B921C
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #0
-	bne _081B9214
-	bl CleanupOverworldWindowsAndTilemaps
-	str r4, [sp]
-	ldr r0, _081B9220
-	str r0, [sp, #4]
-	ldr r0, _081B9224
-	str r0, [sp, #8]
-	movs r0, #7
-	movs r1, #0
-	movs r2, #0xb
-	movs r3, #0
-	bl InitPartyMenu
-	adds r0, r5, #0
-	bl DestroyTask
-_081B9214:
-	add sp, #0xc
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B921C: .4byte gPaletteFade
-_081B9220: .4byte Task_HandleChooseMonInput
-_081B9224: .4byte CB2_ChooseMonForMoveRelearner
-	thumb_func_end Task_PartyMenuChooseMonForMoveRelearner
+	.section .text.b6531_after_task_partymenuchoosemonformoverelearner, "ax", %progbits
 
 	thumb_func_start CB2_ChooseMonForMoveRelearner
 CB2_ChooseMonForMoveRelearner:

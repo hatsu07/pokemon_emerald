@@ -115,6 +115,12 @@ add_agbcc_module(B6525_ITEM_MENU_BAGMENU_PRINTPOCKETNAME item_menu_b6525_bagmenu
 add_agbcc_module(B6525_ITEM_MENU_BAGMENU_CANCELTOSS item_menu_b6525_bagmenu_canceltoss NO_APPEND
     SOURCE item_menu DEFINES B6525_ITEM_MENU_BAGMENU_CANCELTOSS
     SYMBOL_SIZES "BagMenu_CancelToss=52")
+add_agbcc_module(B6531_ITEM_MENU_BAGMENU_PRINTITEMCANTBEHELD item_menu_b6531_bagmenu_printitemcantbeheld NO_APPEND
+    SOURCE item_menu DEFINES B6531_ITEM_MENU_BAGMENU_PRINTITEMCANTBEHELD
+    SYMBOL_SIZES "BagMenu_PrintItemCantBeHeld=68")
+add_agbcc_module(B6531_ITEM_MENU_BAGMENU_ADDWINDOW item_menu_b6531_bagmenu_addwindow NO_APPEND
+    SOURCE item_menu DEFINES B6531_ITEM_MENU_BAGMENU_ADDWINDOW
+    SYMBOL_SIZES "BagMenu_AddWindow=72")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -166,6 +172,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6525_after_bagmenu_canceltoss)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6426_bagmenu_printthereisnopokemon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_bagmenu_printthereisnopokemon)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6531_bagmenu_printitemcantbeheld.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6531_after_bagmenu_printitemcantbeheld)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6467_handleerrormessage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6467_after_handleerrormessage)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_itemmenu_checktag.o\"(.text)\n"
@@ -190,6 +198,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6458_after_itemmenu_confirmquizlady)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_cb2_quizladyexitbagmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6531_bagmenu_addwindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6531_after_bagmenu_addwindow)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6480_additemmessagewindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6480_after_additemmessagewindow)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o\"(.text)\n"
@@ -241,6 +251,8 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6525_cb2_bag.o"
         "${C_BUILD_DIR}/item_menu_b6525_bagmenu_printpocketname.o"
         "${C_BUILD_DIR}/item_menu_b6525_bagmenu_canceltoss.o"
+        "${C_BUILD_DIR}/item_menu_b6531_bagmenu_printitemcantbeheld.o"
+        "${C_BUILD_DIR}/item_menu_b6531_bagmenu_addwindow.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -281,4 +293,6 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6525_cb2_bag.o"
         "${C_BUILD_DIR}/item_menu_b6525_bagmenu_printpocketname.o"
         "${C_BUILD_DIR}/item_menu_b6525_bagmenu_canceltoss.o"
+        "${C_BUILD_DIR}/item_menu_b6531_bagmenu_printitemcantbeheld.o"
+        "${C_BUILD_DIR}/item_menu_b6531_bagmenu_addwindow.o"
     VERBATIM)

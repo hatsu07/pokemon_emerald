@@ -2938,71 +2938,9 @@ _0801F500:
 	.align 2, 0
 	thumb_func_end Display_LoadGfx
 
-	thumb_func_start Display_ShowKeyboardSwapMenu
-Display_ShowKeyboardSwapMenu:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801F518
-	cmp r0, #1
-	beq _0801F526
-	b _0801F530
-_0801F518:
-	bl ShowKeyboardSwapMenu
-	movs r0, #3
-	movs r1, #3
-	bl CopyWindowToVram
-	b _0801F530
-_0801F526:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0801F538
-_0801F530:
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	movs r0, #1
-_0801F538:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_ShowKeyboardSwapMenu
+	.section .text.b6531_after_display_showkeyboardswapmenu, "ax", %progbits
 
-	thumb_func_start Display_HideKeyboardSwapMenu
-Display_HideKeyboardSwapMenu:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801F550
-	cmp r0, #1
-	beq _0801F55E
-	b _0801F568
-_0801F550:
-	bl HideKeyboardSwapMenu
-	movs r0, #3
-	movs r1, #3
-	bl CopyWindowToVram
-	b _0801F568
-_0801F55E:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0801F570
-_0801F568:
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	movs r0, #1
-_0801F570:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_HideKeyboardSwapMenu
+	.section .text.b6531_after_display_hidekeyboardswapmenu, "ax", %progbits
 
 	thumb_func_start Display_SwitchPages
 Display_SwitchPages:
@@ -3373,40 +3311,7 @@ _0801F832:
 	.align 2, 0
 	thumb_func_end Display_CancelRegister
 
-	thumb_func_start Display_ReturnToKeyboard
-Display_ReturnToKeyboard:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801F84C
-	cmp r0, #1
-	beq _0801F860
-	b _0801F86E
-_0801F84C:
-	bl PrintCurrentKeyboardPage
-	movs r0, #2
-	movs r1, #2
-	bl CopyWindowToVram
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	b _0801F86E
-_0801F860:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0801F86E
-	movs r0, #0
-	b _0801F870
-_0801F86E:
-	movs r0, #1
-_0801F870:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_ReturnToKeyboard
+	.section .text.b6531_after_display_returntokeyboard, "ax", %progbits
 
 	thumb_func_start Display_ScrollChat
 Display_ScrollChat:
@@ -3546,83 +3451,9 @@ _0801F978:
 	.align 2, 0
 	thumb_func_end Display_AnimateKeyboardCursor
 
-	thumb_func_start Display_PrintInputText
-Display_PrintInputText:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801F990
-	cmp r0, #1
-	beq _0801F9B0
-	b _0801F9BA
-_0801F990:
-	movs r0, #3
-	movs r1, #0x10
-	bl AddStdMessageWindow
-	ldr r0, _0801F9AC
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x1e]
-	movs r1, #3
-	bl CopyWindowToVram
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	b _0801F9BA
-	.align 2, 0
-_0801F9AC: .4byte sDisplayWork
-_0801F9B0:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0801F9BC
-_0801F9BA:
-	movs r0, #1
-_0801F9BC:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_PrintInputText
+	.section .text.b6531_after_display_printinputtext, "ax", %progbits
 
-	thumb_func_start Display_PrintExitingChat
-Display_PrintExitingChat:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801F9D4
-	cmp r0, #1
-	beq _0801F9F4
-	b _0801F9FE
-_0801F9D4:
-	movs r0, #4
-	movs r1, #0
-	bl AddStdMessageWindow
-	ldr r0, _0801F9F0
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x1e]
-	movs r1, #3
-	bl CopyWindowToVram
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	b _0801F9FE
-	.align 2, 0
-_0801F9F0: .4byte sDisplayWork
-_0801F9F4:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0801FA00
-_0801F9FE:
-	movs r0, #1
-_0801FA00:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_PrintExitingChat
+	.section .text.b6531_after_display_printexitingchat, "ax", %progbits
 
 	thumb_func_start Display_PrintLeaderLeft
 Display_PrintLeaderLeft:
