@@ -1338,22 +1338,7 @@ ScrCmd_setescapewarp:
 	.section .text.scrcmd_after_bulk_08099e20, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099e3c, "ax", %progbits
 
-	thumb_func_start WaitForSoundEffectFinish
-WaitForSoundEffectFinish:
-	push {lr}
-	bl IsSEPlaying
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _08099E60
-	movs r0, #0
-	b _08099E62
-_08099E60:
-	movs r0, #1
-_08099E62:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end WaitForSoundEffectFinish
+	.section .text.b6437_after_waitforsoundeffectfinish, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_08099e68, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08099e7c, "ax", %progbits
@@ -2471,22 +2456,7 @@ _0809B116:
 	.section .text.scrcmd_after_bulk_0809b1c8, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b248, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b2a0, "ax", %progbits
-	thumb_func_start IsDoorAnimationStopped
-IsDoorAnimationStopped:
-	push {lr}
-	bl FieldIsDoorAnimationRunning
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0809B2F4
-	movs r0, #0
-	b _0809B2F6
-_0809B2F4:
-	movs r0, #1
-_0809B2F6:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsDoorAnimationStopped
+	.section .text.b6437_after_isdooranimationstopped, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_0809b2fc, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809b310, "ax", %progbits

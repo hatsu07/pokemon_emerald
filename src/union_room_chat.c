@@ -1,3 +1,18 @@
+#if defined(B6437_UNION_ROOM_CHAT_GETLENGTHOFMESSAGEENTRY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *GetMessageEntryBuffer(void);
+extern u32 StringLength_Multibyte(u8 *);
+u32 GetLengthOfMessageEntry(void) {
+    return StringLength_Multibyte(GetMessageEntryBuffer());
+}
+#else
 #if defined(B6435_UNION_ROOM_CHAT_ISDISPLAYLOADGFXSUBTASKACTIVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -228,3 +243,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6437 proven ROM-exact pure-C slices */

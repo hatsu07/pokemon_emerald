@@ -768,29 +768,7 @@ QuizLadyShowQuizQuestion:
 _0811B0B4: .4byte CB2_QuizLadyQuestion
 	thumb_func_end QuizLadyShowQuizQuestion
 
-	thumb_func_start GetQuizLadyScreenByFuncId
-GetQuizLadyScreenByFuncId:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	movs r0, #0
-	ldr r1, _0811B0D8
-_0811B0C2:
-	ldrh r3, [r1]
-	cmp r2, r3
-	beq _0811B0D4
-	adds r1, #8
-	adds r0, #1
-	cmp r0, #3
-	bls _0811B0C2
-	movs r0, #1
-	rsbs r0, r0, #0
-_0811B0D4:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0811B0D8: .4byte sQuizLadyEasyChatScreens
-	thumb_func_end GetQuizLadyScreenByFuncId
+	.section .text.b6437_after_getquizladyscreenbyfuncid, "ax", %progbits
 
 	.section .text.b6426_after_isfuncidforquizladyscreen, "ax", %progbits
 
@@ -2698,27 +2676,7 @@ _0811BF0A:
 _0811BF10: .4byte sEasyChatScreen
 	thumb_func_end MoveKeyboardCursor_ButtonWindow
 
-	thumb_func_start SetKeyboardCursorInButtonWindow
-SetKeyboardCursorInButtonWindow:
-	push {lr}
-	ldr r2, _0811BF34
-	ldr r1, [r2]
-	movs r0, #0xff
-	strb r0, [r1, #0xa]
-	ldr r2, [r2]
-	ldrb r1, [r2, #0xb]
-	movs r0, #0xb
-	ldrsb r0, [r2, r0]
-	cmp r0, #0
-	beq _0811BF2E
-	subs r0, r1, #1
-	strb r0, [r2, #0xb]
-_0811BF2E:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811BF34: .4byte sEasyChatScreen
-	thumb_func_end SetKeyboardCursorInButtonWindow
+	.section .text.b6437_after_setkeyboardcursorinbuttonwindow, "ax", %progbits
 
 	thumb_func_start SetKeyboardCursorToLastColumn
 SetKeyboardCursorToLastColumn:
@@ -2983,26 +2941,7 @@ _0811C13C:
 
 	.section .text.b6389_after_getselectedwordindex, "ax", %progbits
 
-	thumb_func_start GetLastAlphabetColumn
-GetLastAlphabetColumn:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0
-	beq _0811C172
-	cmp r0, #1
-	beq _0811C176
-	movs r0, #9
-	b _0811C178
-_0811C172:
-	movs r0, #0xd
-	b _0811C178
-_0811C176:
-	movs r0, #0xa
-_0811C178:
-	pop {r1}
-	bx r1
-	thumb_func_end GetLastAlphabetColumn
+	.section .text.b6437_after_getlastalphabetcolumn, "ax", %progbits
 
 	thumb_func_start ReduceToValidKeyboardColumn
 ReduceToValidKeyboardColumn:

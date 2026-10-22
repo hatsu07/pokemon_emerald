@@ -2352,15 +2352,7 @@ _0801EEAA:
 
 	.section .text.union_room_chat_after_getmessageentrybuffer, "ax", %progbits
 
-	thumb_func_start GetLengthOfMessageEntry
-GetLengthOfMessageEntry:
-	push {lr}
-	bl GetMessageEntryBuffer
-	bl StringLength_Multibyte
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetLengthOfMessageEntry
+	.section .text.b6437_after_getlengthofmessageentry, "ax", %progbits
 
 	.section .text.b6397_after_getbufferselectionregion, "ax", %progbits
 

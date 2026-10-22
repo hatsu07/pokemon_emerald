@@ -1,3 +1,18 @@
+#if defined(B6437_DODRIO_BERRY_PICKING_RESETREADYTOSTART)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sDodrioGame;
+void ResetReadyToStart(void) {
+    u8 i=0;
+    do {u8 *ptr=sDodrioGame+0x158;ptr+=i;*ptr=0;i++;} while(i<=4);
+}
+#else
 #if defined(B6435_DODRIO_BERRY_PICKING_INCREMENTWITHLIMIT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -176,3 +191,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6430 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6437 proven ROM-exact pure-C slices */

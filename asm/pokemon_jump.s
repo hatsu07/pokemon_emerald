@@ -333,22 +333,7 @@ CB2_PokemonJump:
 	.align 2, 0
 	thumb_func_end CB2_PokemonJump
 
-	thumb_func_start SetPokeJumpTask
-SetPokeJumpTask:
-	push {lr}
-	movs r1, #1
-	bl CreateTask
-	ldr r2, _0802A990
-	ldr r1, [r2]
-	movs r3, #0
-	strb r0, [r1, #4]
-	ldr r0, [r2]
-	strh r3, [r0, #8]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802A990: .4byte sPokemonJump
-	thumb_func_end SetPokeJumpTask
+	.section .text.b6437_after_setpokejumptask, "ax", %progbits
 
 	thumb_func_start Task_StartPokemonJump
 Task_StartPokemonJump:

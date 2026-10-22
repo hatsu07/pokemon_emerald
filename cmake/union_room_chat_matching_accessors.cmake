@@ -61,6 +61,9 @@ add_agbcc_module(B6435_UNION_ROOM_CHAT_ISDISPLAYLOADGFXSUBTASKACTIVE union_room_
 add_agbcc_module(B6435_UNION_ROOM_CHAT_PROCESSMENUINPUT union_room_chat_b6435_processmenuinput NO_APPEND
     SOURCE union_room_chat DEFINES B6435_UNION_ROOM_CHAT_PROCESSMENUINPUT
     SYMBOL_SIZES "ProcessMenuInput=16")
+add_agbcc_module(B6437_UNION_ROOM_CHAT_GETLENGTHOFMESSAGEENTRY union_room_chat_b6437_getlengthofmessageentry NO_APPEND
+    SOURCE union_room_chat DEFINES B6437_UNION_ROOM_CHAT_GETLENGTHOFMESSAGEENTRY
+    SYMBOL_SIZES "GetLengthOfMessageEntry=16")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -86,6 +89,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6371_after_getcurrentkeyboardcolandrow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getmessageentrybuffer)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6437_getlengthofmessageentry.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6437_after_getlengthofmessageentry)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6397_getbufferselectionregion.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6397_after_getbufferselectionregion)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getlastreceivedmessage.o\"(.text)\n"
@@ -139,6 +144,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6428_chatmessageisnotempty.o"
         "${C_BUILD_DIR}/union_room_chat_b6435_isdisplayloadgfxsubtaskactive.o"
         "${C_BUILD_DIR}/union_room_chat_b6435_processmenuinput.o"
+        "${C_BUILD_DIR}/union_room_chat_b6437_getlengthofmessageentry.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -163,4 +169,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6428_chatmessageisnotempty.o"
         "${C_BUILD_DIR}/union_room_chat_b6435_isdisplayloadgfxsubtaskactive.o"
         "${C_BUILD_DIR}/union_room_chat_b6435_processmenuinput.o"
+        "${C_BUILD_DIR}/union_room_chat_b6437_getlengthofmessageentry.o"
     VERBATIM)

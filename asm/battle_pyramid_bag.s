@@ -2438,27 +2438,7 @@ BagAction_Cancel:
 _081C5AC4: .4byte sTaskWork1
 	thumb_func_end BagAction_Cancel
 
-	thumb_func_start SetTaskToMainPyramidBagInputHandler
-SetTaskToMainPyramidBagInputHandler:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	bl AddScrollArrow
-	ldr r1, _081C5AE8
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	ldr r1, _081C5AEC
-	str r1, [r0]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C5AE8: .4byte gTasks
-_081C5AEC: .4byte Task_HandlePyramidBagInput
-	thumb_func_end SetTaskToMainPyramidBagInputHandler
+	.section .text.b6437_after_settasktomainpyramidbaginputhandler, "ax", %progbits
 
 	thumb_func_start BagAction_Toss
 BagAction_Toss:

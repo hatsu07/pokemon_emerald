@@ -69,6 +69,9 @@ add_agbcc_module(B6435_BATTLE_MAIN_WAITFOREVOSCENETOFINISH battle_main_b6435_wai
 add_agbcc_module(B6435_BATTLE_MAIN_HANDLEACTION_TRYFINISH battle_main_b6435_handleaction_tryfinish NO_APPEND
     SOURCE battle_main DEFINES B6435_BATTLE_MAIN_HANDLEACTION_TRYFINISH
     SYMBOL_SIZES "HandleAction_TryFinish=40")
+add_agbcc_module(B6437_BATTLE_MAIN_SPRITECB_PLAYERMONFROMBALL battle_main_b6437_spritecb_playermonfromball NO_APPEND
+    SOURCE battle_main DEFINES B6437_BATTLE_MAIN_SPRITECB_PLAYERMONFROMBALL
+    SYMBOL_SIZES "SpriteCB_PlayerMonFromBall=28")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -98,6 +101,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6074_main_after_3)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6397_spritecb_faintslideanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6397_after_spritecb_faintslideanim)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6437_spritecb_playermonfromball.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6437_after_spritecb_playermonfromball)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6417_spritecb_trainerthrowobject_main.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6417_after_spritecb_trainerthrowobject_main)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6426_spritecb_trainerthrowobject.o\"(.text)\n"
@@ -156,6 +161,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6426_spritecb_trainerthrowobject.o"
         "${C_BUILD_DIR}/battle_main_b6435_waitforevoscenetofinish.o"
         "${C_BUILD_DIR}/battle_main_b6435_handleaction_tryfinish.o"
+        "${C_BUILD_DIR}/battle_main_b6437_spritecb_playermonfromball.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -183,4 +189,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6426_spritecb_trainerthrowobject.o"
         "${C_BUILD_DIR}/battle_main_b6435_waitforevoscenetofinish.o"
         "${C_BUILD_DIR}/battle_main_b6435_handleaction_tryfinish.o"
+        "${C_BUILD_DIR}/battle_main_b6437_spritecb_playermonfromball.o"
     VERBATIM)

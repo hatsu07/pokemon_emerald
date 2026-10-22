@@ -1,3 +1,22 @@
+#if defined(B6437_POKEMON_JUMP_SETPOKEJUMPTASK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sPokemonJump;
+extern u8 CreateTask(BFn,u8);
+void SetPokeJumpTask(BFn f) {
+    u8 id=CreateTask(f,1);
+    u8 *p=sPokemonJump;
+    u8 z=0;
+    p[4]=id;
+    *(u16 *)(sPokemonJump+8)=z;
+}
+#else
 #if defined(B6435_POKEMON_JUMP_FREEPOKEMONJUMP)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -308,3 +327,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6430 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6437 proven ROM-exact pure-C slices */

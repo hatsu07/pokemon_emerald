@@ -11404,21 +11404,7 @@ _081B592C: .4byte sSpriteTemplate_HeldItem
 _081B5930: .4byte gSprites
 	thumb_func_end party_menu_link_mon_held_item_object
 
-	thumb_func_start UpdatePartyMonHeldItemSprite
-UpdatePartyMonHeldItemSprite:
-	push {r4, lr}
-	adds r4, r1, #0
-	movs r1, #0xc
-	bl GetMonData
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	adds r1, r4, #0
-	bl ShowOrHideHeldItemSprite
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end UpdatePartyMonHeldItemSprite
+	.section .text.b6437_after_updatepartymonhelditemsprite, "ax", %progbits
 
 	thumb_func_start ShowOrHideHeldItemSprite
 ShowOrHideHeldItemSprite:

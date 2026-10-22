@@ -1,3 +1,19 @@
+#if defined(B6437_PARTY_MENU_UPDATEPARTYMONHELDITEMSPRITE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u32 GetMonData(void *,u32);
+extern void ShowOrHideHeldItemSprite(u16,void *);
+void UpdatePartyMonHeldItemSprite(void *mon,void *sprite) {
+    u16 item=GetMonData(mon,12);
+    ShowOrHideHeldItemSprite(item,sprite);
+}
+#else
 #if defined(B6435_PARTY_MENU_FIELDCALLBACK_DIVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -226,3 +242,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6430 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6437 proven ROM-exact pure-C slices */

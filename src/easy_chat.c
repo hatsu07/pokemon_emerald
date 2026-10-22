@@ -1,3 +1,45 @@
+#if defined(B6437_EASY_CHAT_GETQUIZLADYSCREENBYFUNCID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sQuizLadyEasyChatScreens[];
+s32 GetQuizLadyScreenByFuncId(u16 fun) {
+    u32 i=0;u8 *p=sQuizLadyEasyChatScreens;
+    do {if(fun==*(u16 *)p)return i;p+=8;i++;}while(i<=3);
+    return -1;
+}
+#elif defined(B6437_EASY_CHAT_SETKEYBOARDCURSORINBUTTONWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sEasyChatScreen;
+void SetKeyboardCursorInButtonWindow(void) {
+    sEasyChatScreen[10]=0xff;
+    {u8 *p=sEasyChatScreen;u8 old=p[11];if(*(s8 *)(p+11))p[11]=old-1;}
+}
+#elif defined(B6437_EASY_CHAT_GETLASTALPHABETCOLUMN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+u8 GetLastAlphabetColumn(u8 n) {
+    switch(n) {case 0: return 13;case 1:return 10;default:return 9;}
+}
+#else
 #if defined(B6435_EASY_CHAT_INITEASYCHATSCREENCONTROL)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -285,3 +327,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6437 proven ROM-exact pure-C slices */

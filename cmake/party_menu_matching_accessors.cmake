@@ -60,6 +60,9 @@ add_agbcc_module(B6435_PARTY_MENU_ISITEMFLUTE party_menu_b6435_isitemflute NO_AP
 add_agbcc_module(B6435_PARTY_MENU_HM_ADD_C3_WITHOUT_PHASE_2 party_menu_b6435_hm_add_c3_without_phase_2 NO_APPEND
     SOURCE party_menu DEFINES B6435_PARTY_MENU_HM_ADD_C3_WITHOUT_PHASE_2
     SYMBOL_SIZES "hm_add_c3_without_phase_2=24")
+add_agbcc_module(B6437_PARTY_MENU_UPDATEPARTYMONHELDITEMSPRITE party_menu_b6437_updatepartymonhelditemsprite NO_APPEND
+    SOURCE party_menu DEFINES B6437_PARTY_MENU_UPDATEPARTYMONHELDITEMSPRITE
+    SYMBOL_SIZES "UpdatePartyMonHeldItemSprite=28")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -95,6 +98,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_setupfieldmove_fly)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6435_fieldcallback_dive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_fieldcallback_dive)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6437_updatepartymonhelditemsprite.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6437_after_updatepartymonhelditemsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_createsmallpokeballbuttonsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o\"(.text)\n"
@@ -138,6 +143,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6435_fieldcallback_dive.o"
         "${C_BUILD_DIR}/party_menu_b6435_isitemflute.o"
         "${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o"
+        "${C_BUILD_DIR}/party_menu_b6437_updatepartymonhelditemsprite.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -162,4 +168,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6435_fieldcallback_dive.o"
         "${C_BUILD_DIR}/party_menu_b6435_isitemflute.o"
         "${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o"
+        "${C_BUILD_DIR}/party_menu_b6437_updatepartymonhelditemsprite.o"
     VERBATIM)

@@ -1,3 +1,34 @@
+#if defined(B6437_SCRCMD_WAITFORSOUNDEFFECTFINISH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 IsSEPlaying(void);
+u8 WaitForSoundEffectFinish(void) {
+    u8 v=IsSEPlaying();
+    if(v==0)return 1;
+    return 0;
+}
+#elif defined(B6437_SCRCMD_ISDOORANIMATIONSTOPPED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 FieldIsDoorAnimationRunning(void);
+u8 IsDoorAnimationStopped(void) {
+    u8 v=FieldIsDoorAnimationRunning();
+    if(v==0)return 1;
+    return 0;
+}
+#else
 #if defined(B6435_SCRCMD_SCRCMD_TURNVOBJECT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -860,3 +891,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6437 proven ROM-exact pure-C slices */

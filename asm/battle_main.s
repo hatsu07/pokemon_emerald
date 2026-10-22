@@ -6311,23 +6311,7 @@ _08039A58:
 _08039A84: .4byte gSprites
 	thumb_func_end SpriteCB_BounceEffect
 
-	thumb_func_start SpriteCB_PlayerMonFromBall
-SpriteCB_PlayerMonFromBall:
-	push {lr}
-	adds r2, r0, #0
-	adds r0, #0x3f
-	ldrb r1, [r0]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	beq _08039AA0
-	ldrh r1, [r2, #0x32]
-	adds r0, r2, #0
-	bl BattleAnimateBackSprite
-_08039AA0:
-	pop {r0}
-	bx r0
-	thumb_func_end SpriteCB_PlayerMonFromBall
+	.section .text.b6437_after_spritecb_playermonfromball, "ax", %progbits
 
 	.section .text.b6417_after_spritecb_trainerthrowobject_main, "ax", %progbits
 

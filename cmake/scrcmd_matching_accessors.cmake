@@ -392,6 +392,12 @@ add_agbcc_module(B6428_SCRCMD_RUNPAUSETIMER scrcmd_b6428_runpausetimer NO_APPEND
 add_agbcc_module(B6435_SCRCMD_SCRCMD_TURNVOBJECT scrcmd_b6435_scrcmd_turnvobject NO_APPEND
     SOURCE scrcmd DEFINES B6435_SCRCMD_SCRCMD_TURNVOBJECT
     SYMBOL_SIZES "ScrCmd_turnvobject=28")
+add_agbcc_module(B6437_SCRCMD_WAITFORSOUNDEFFECTFINISH scrcmd_b6437_waitforsoundeffectfinish NO_APPEND
+    SOURCE scrcmd DEFINES B6437_SCRCMD_WAITFORSOUNDEFFECTFINISH
+    SYMBOL_SIZES "WaitForSoundEffectFinish=24")
+add_agbcc_module(B6437_SCRCMD_ISDOORANIMATIONSTOPPED scrcmd_b6437_isdooranimationstopped NO_APPEND
+    SOURCE scrcmd DEFINES B6437_SCRCMD_ISDOORANIMATIONSTOPPED
+    SYMBOL_SIZES "IsDoorAnimationStopped=24")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -517,6 +523,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099e20)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099e3c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099e3c)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6437_waitforsoundeffectfinish.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6437_after_waitforsoundeffectfinish)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099e68.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08099e68)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08099e7c.o\"(.text)\n"
@@ -685,6 +693,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b248)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b2a0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b2a0)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6437_isdooranimationstopped.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6437_after_isdooranimationstopped)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b2fc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809b2fc)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809b310.o\"(.text)\n"
@@ -896,6 +906,8 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6428_ispalettenotactive.o"
         "${C_BUILD_DIR}/scrcmd_b6428_runpausetimer.o"
         "${C_BUILD_DIR}/scrcmd_b6435_scrcmd_turnvobject.o"
+        "${C_BUILD_DIR}/scrcmd_b6437_waitforsoundeffectfinish.o"
+        "${C_BUILD_DIR}/scrcmd_b6437_isdooranimationstopped.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1062,4 +1074,6 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6428_ispalettenotactive.o"
         "${C_BUILD_DIR}/scrcmd_b6428_runpausetimer.o"
         "${C_BUILD_DIR}/scrcmd_b6435_scrcmd_turnvobject.o"
+        "${C_BUILD_DIR}/scrcmd_b6437_waitforsoundeffectfinish.o"
+        "${C_BUILD_DIR}/scrcmd_b6437_isdooranimationstopped.o"
     VERBATIM)

@@ -4478,30 +4478,7 @@ _080269E0:
 	.align 2, 0
 	thumb_func_end AllPlayersReadyToStart
 
-	thumb_func_start ResetReadyToStart
-ResetReadyToStart:
-	push {r4, lr}
-	movs r1, #0
-	ldr r4, _08026A0C
-	movs r3, #0xac
-	lsls r3, r3, #1
-	movs r2, #0
-_080269F4:
-	ldr r0, [r4]
-	adds r0, r0, r3
-	adds r0, r0, r1
-	strb r2, [r0]
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #4
-	bls _080269F4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08026A0C: .4byte sDodrioGame
-	thumb_func_end ResetReadyToStart
+	.section .text.b6437_after_resetreadytostart, "ax", %progbits
 
 	thumb_func_start ReadyToEndGame_Leader
 ReadyToEndGame_Leader:

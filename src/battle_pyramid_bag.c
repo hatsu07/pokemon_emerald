@@ -1,3 +1,20 @@
+#if defined(B6437_BATTLE_PYRAMID_BAG_SETTASKTOMAINPYRAMIDBAGINPUTHANDLER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void AddScrollArrow(void);
+extern u8 gTasks[];
+extern void Task_HandlePyramidBagInput(u8);
+void SetTaskToMainPyramidBagInputHandler(u8 id) {
+    AddScrollArrow();
+    {u8 *p=gTasks;u32 n=(u32)id<<2;n+=id;n<<=3;*(BFn *)(p+n)=(BFn)Task_HandlePyramidBagInput;}
+}
+#else
 #if defined(B6435_BATTLE_PYRAMID_BAG_CB2_PYRAMIDBAGMENUFROMSTARTMENU)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -113,3 +130,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6437 proven ROM-exact pure-C slices */

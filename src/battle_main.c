@@ -1,3 +1,17 @@
+#if defined(B6437_BATTLE_MAIN_SPRITECB_PLAYERMONFROMBALL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void BattleAnimateBackSprite(void *,u16);
+void SpriteCB_PlayerMonFromBall(u8 *s) {
+    if ((s[0x3f] & 0x20) != 0) BattleAnimateBackSprite(s,*(u16 *)(s+0x32));
+}
+#else
 #if defined(B6435_BATTLE_MAIN_WAITFOREVOSCENETOFINISH)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -218,3 +232,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* Batch6426 proven ROM-exact pure-C slices */
 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
+
+#endif /* Batch6437 proven ROM-exact pure-C slices */
