@@ -646,32 +646,7 @@ _081A1BBC: .4byte gSaveBlock2Ptr
 _081A1BC0: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
 	thumb_func_end TowerPrintRecordStreak
 
-	thumb_func_start TowerGetWinStreak
-TowerGetWinStreak:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	ldr r2, _081A1BEC
-	ldr r2, [r2]
-	lsrs r1, r1, #0x17
-	lsrs r0, r0, #0x16
-	adds r1, r1, r0
-	movs r0, #0xce
-	lsls r0, r0, #4
-	adds r2, r2, r0
-	adds r2, r2, r1
-	ldrh r0, [r2]
-	ldr r1, _081A1BF0
-	cmp r0, r1
-	bls _081A1BE6
-	adds r0, r1, #0
-_081A1BE6:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A1BEC: .4byte gSaveBlock2Ptr
-_081A1BF0: .4byte 0x0000270F
-	thumb_func_end TowerGetWinStreak
+	.section .text.b6432_after_towergetwinstreak, "ax", %progbits
 
 	thumb_func_start TowerPrintPrevOrCurrentStreak
 TowerPrintPrevOrCurrentStreak:

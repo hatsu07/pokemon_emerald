@@ -1,3 +1,21 @@
+#if defined(B6432_FRONTIER_UTIL_TOWERGETWINSTREAK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*B6424_Fn)(void);
+
+extern u8 *gSaveBlock2Ptr;
+u16 TowerGetWinStreak(u8 a,u8 b){
+    u8 *p=gSaveBlock2Ptr;
+    u32 offset=((u32)b<<1)+((u32)a<<2);
+    p+=0xce0;
+    p+=offset;
+    {u16 n=*(u16 *)p;if(n>9999)n=9999;return n;}
+}
+#else
 #if defined(B6417_FRONTIER_UTIL_ISTRAINERFRONTIERBRAIN) || defined(B6417_FRONTIER_UTIL_CHECKBATTLETYPEFLAG)
 typedef unsigned char B6417_u8;
 typedef signed char B6417_s8;
@@ -65,3 +83,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* B6403 ROM-exact matching-C slices */
 
 #endif /* B6417 ROM-exact matching-C slices */
+
+#endif /* Batch6432 proven ROM-exact pure-C slice */

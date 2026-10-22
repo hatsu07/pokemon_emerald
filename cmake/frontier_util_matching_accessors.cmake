@@ -17,6 +17,9 @@ add_agbcc_module(B6417_FRONTIER_UTIL_ISTRAINERFRONTIERBRAIN frontier_util_b6417_
 add_agbcc_module(B6417_FRONTIER_UTIL_CHECKBATTLETYPEFLAG frontier_util_b6417_checkbattletypeflag NO_APPEND
     SOURCE frontier_util DEFINES B6417_FRONTIER_UTIL_CHECKBATTLETYPEFLAG
     SYMBOL_SIZES "CheckBattleTypeFlag=48")
+add_agbcc_module(B6432_FRONTIER_UTIL_TOWERGETWINSTREAK frontier_util_b6432_towergetwinstreak NO_APPEND
+    SOURCE frontier_util DEFINES B6432_FRONTIER_UTIL_TOWERGETWINSTREAK
+    SYMBOL_SIZES "TowerGetWinStreak=48")
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -30,6 +33,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_setfrontiertrainers)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6400_iswinstreakactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6400_after_iswinstreakactive)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6432_towergetwinstreak.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6432_after_towergetwinstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6417_istrainerfrontierbrain.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6417_after_istrainerfrontierbrain)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6417_checkbattletypeflag.o\"(.text)\n"
@@ -50,6 +55,7 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6403_callfrontierutilfunc.o"
         "${C_BUILD_DIR}/frontier_util_b6417_istrainerfrontierbrain.o"
         "${C_BUILD_DIR}/frontier_util_b6417_checkbattletypeflag.o"
+        "${C_BUILD_DIR}/frontier_util_b6432_towergetwinstreak.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -59,4 +65,5 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6403_callfrontierutilfunc.o"
         "${C_BUILD_DIR}/frontier_util_b6417_istrainerfrontierbrain.o"
         "${C_BUILD_DIR}/frontier_util_b6417_checkbattletypeflag.o"
+        "${C_BUILD_DIR}/frontier_util_b6432_towergetwinstreak.o"
     VERBATIM)
