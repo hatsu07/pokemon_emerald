@@ -1,3 +1,16 @@
+#if defined(B6525_TRADE_PRINTPARTYMONNICKNAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern const u8 sTradeTextColors[];extern void AddTextPrinterParameterized3(u8,u8,u8,u8,const u8*,s8,const u8*),PutWindowTilemap(u8),CopyWindowToVram(u8,u8);
+void PrintPartyMonNickname(u8 slot,s8 offset,const u8 *name){u8 id=(u8)(slot*6+2+offset);AddTextPrinterParameterized3(id,1,0,0,sTradeTextColors,0,name);PutWindowTilemap(id);CopyWindowToVram(id,3);}
+
+#else
 #if defined(B6522_TRADE_TRADERESETRECEIVEDFLAGS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -446,3 +459,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6522 proven ROM-exact pure-C slices */
+
+#endif /* Batch6525 proven ROM-exact pure-C slices */

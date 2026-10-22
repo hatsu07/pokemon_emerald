@@ -210,30 +210,7 @@ PartyMenuCallback:
 
 	.section .text.b6520_after_partymenuvblankcallback, "ax", %progbits
 
-	thumb_func_start PartyMenuInitCallback
-PartyMenuInitCallback:
-	push {lr}
-_081AFEBA:
-	bl MenuHelpers_ShouldWaitForLinkRecv
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081AFEDE
-	bl PartyMenuSetup
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081AFEDE
-	bl MenuHelpers_IsLinkActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _081AFEBA
-_081AFEDE:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PartyMenuInitCallback
+	.section .text.b6525_after_partymenuinitcallback, "ax", %progbits
 
 	thumb_func_start PartyMenuSetup
 PartyMenuSetup:
@@ -578,31 +555,7 @@ _081B01C8: .4byte PartyMenuVBlankCallback
 _081B01CC: .4byte PartyMenuCallback
 	thumb_func_end PartyMenuExit
 
-	thumb_func_start PartyMenuExitTask
-PartyMenuExitTask:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	ldr r0, _081B01FC
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _081B01F4
-	ldr r0, _081B0200
-	ldr r0, [r0]
-	bl SetMainCallback2
-	bl FreePartyPointers
-	adds r0, r4, #0
-	bl DestroyTask
-_081B01F4:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B01FC: .4byte gPaletteFade
-_081B0200: .4byte gPartyMenu
-	thumb_func_end PartyMenuExitTask
+	.section .text.b6525_after_partymenuexittask, "ax", %progbits
 
 	.section .text.b6389_after_reset_brm, "ax", %progbits
 
@@ -1391,30 +1344,7 @@ _081B0868:
 	.align 2, 0
 	thumb_func_end DisplayPartyPokemonSelectForRelearner
 
-	thumb_func_start DisplayPartyPokemonDataForWirelessMinigame
-DisplayPartyPokemonDataForWirelessMinigame:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	adds r0, r4, #0
-	bl IsMonAllowedInMinigame
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _081B088E
-	adds r0, r4, #0
-	movs r1, #6
-	bl DisplayPartyPokemonSelectData
-	b _081B0896
-_081B088E:
-	adds r0, r4, #0
-	movs r1, #7
-	bl DisplayPartyPokemonSelectData
-_081B0896:
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end DisplayPartyPokemonDataForWirelessMinigame
+	.section .text.b6525_after_displaypartypokemondataforwirelessminigame, "ax", %progbits
 
 	thumb_func_start DisplayPartyPokemonSelectHeldItemRelated
 DisplayPartyPokemonSelectHeldItemRelated:
@@ -5562,27 +5492,7 @@ _081B2CA8: .4byte gPartyMenuFontColorTable
 _081B2CAC: .4byte sDescriptionStringTable
 	thumb_func_end DisplayPartyPokemonOtherText
 
-	thumb_func_start PartyMenuRemoveWindow
-PartyMenuRemoveWindow:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0xff
-	beq _081B2CD0
-	movs r1, #0
-	bl ClearStdWindowAndFrameToTransparent
-	ldrb r0, [r4]
-	bl RemoveWindow
-	movs r0, #0xff
-	strb r0, [r4]
-	movs r0, #2
-	bl ScheduleBgCopyTilemapToVram
-_081B2CD0:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PartyMenuRemoveWindow
+	.section .text.b6525_after_partymenuremovewindow, "ax", %progbits
 
 	thumb_func_start DisplayPartyMenuStdMessage
 DisplayPartyMenuStdMessage:
@@ -9913,28 +9823,7 @@ _081B5474:
 _081B5478: .4byte gMain
 	thumb_func_end task_brm_cancel_1_on_keypad_a_or_b
 
-	thumb_func_start DisplayCantUseFlashMessage
-DisplayCantUseFlashMessage:
-	push {lr}
-	ldr r0, _081B5494
-	bl FlagGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _081B5498
-	movs r0, #0xc
-	bl DisplayPartyMenuStdMessage
-	b _081B549E
-	.align 2, 0
-_081B5494: .4byte 0x888
-_081B5498:
-	movs r0, #0xd
-	bl DisplayPartyMenuStdMessage
-_081B549E:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end DisplayCantUseFlashMessage
+	.section .text.b6525_after_displaycantuseflashmessage, "ax", %progbits
 
 	.section .text.b6453_after_hm_surf_run_dp02scr, "ax", %progbits
 
@@ -10224,32 +10113,7 @@ _081B57CC:
 _081B57D4: .4byte gSprites
 	thumb_func_end UpdateHPBar
 
-	thumb_func_start UpdatePartyMonHPBar
-UpdatePartyMonHPBar:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	adds r6, r1, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	adds r0, r6, #0
-	movs r1, #0x39
-	bl GetMonData
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r6, #0
-	movs r1, #0x3a
-	bl GetMonData
-	adds r2, r0, #0
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl UpdateHPBar
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	thumb_func_end UpdatePartyMonHPBar
+	.section .text.b6525_after_updatepartymonhpbar, "ax", %progbits
 
 	thumb_func_start AnimateSelectedPartyIcon
 AnimateSelectedPartyIcon:
@@ -13171,36 +13035,7 @@ DisplayLevelUpStatsPg1:
 _081B7370: .4byte sPartyMenuInternal
 	thumb_func_end DisplayLevelUpStatsPg1
 
-	thumb_func_start DisplayLevelUpStatsPg2
-DisplayLevelUpStatsPg2:
-	push {r4, lr}
-	sub sp, #4
-	ldr r0, _081B73AC
-	ldr r1, [r0]
-	movs r0, #0x86
-	lsls r0, r0, #2
-	adds r4, r1, r0
-	ldrh r0, [r4, #0x18]
-	movs r2, #0x89
-	lsls r2, r2, #2
-	adds r1, r1, r2
-	movs r2, #3
-	str r2, [sp]
-	movs r2, #1
-	movs r3, #2
-	bl DrawLevelUpWindowPg2
-	ldrb r0, [r4, #0x18]
-	movs r1, #2
-	bl CopyWindowToVram
-	movs r0, #2
-	bl ScheduleBgCopyTilemapToVram
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B73AC: .4byte sPartyMenuInternal
-	thumb_func_end DisplayLevelUpStatsPg2
+	.section .text.b6525_after_displaylevelupstatspg2, "ax", %progbits
 
 	thumb_func_start Task_TryLearnNewMoves
 Task_TryLearnNewMoves:

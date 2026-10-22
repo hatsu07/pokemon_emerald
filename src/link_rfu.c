@@ -1,3 +1,17 @@
+#if defined(B6525_LINK_RFU_RFU_BERRYBLENDERSENDHELDKEYS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 sLinkWork35[];extern u32 sBerryBlenderKeySendAttempts;
+extern void RfuPrepareSendBuffer(u16);extern u8 GetMultiplayerId(void);extern u16 GetBlenderArrowPosition(void);
+void Rfu_BerryBlenderSendHeldKeys(void){RfuPrepareSendBuffer(0x4400);if(GetMultiplayerId()==0)sLinkWork35[6]=GetBlenderArrowPosition();sBerryBlenderKeySendAttempts++;}
+
+#else
 #if defined(B6520_LINK_RFU_RFU_SYNCVBLANK_)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -912,3 +926,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6507 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6525 proven ROM-exact pure-C slices */

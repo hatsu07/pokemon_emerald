@@ -1,3 +1,17 @@
+#if defined(B6525_BATTLE_MAIN_BATTLEINTROSWITCHINPLAYERMONS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u32 gBattleControllerExecFlags;extern u8 gActiveBattler,gBattlersCount,gBattlerPartyIndexes[],*gBattleStruct;extern void (*sRuntimeWork2)(void);extern void TryDoEventsBeforeFirstTurn(void);
+extern u8 GetBattlerSide(u8);extern void BtlController_EmitSwitchInAnim(u8,u8,u8),MarkBattlerForControllerExec(u8);
+void BattleIntroSwitchInPlayerMons(void){if(gBattleControllerExecFlags)return;gActiveBattler=0;while(gActiveBattler<gBattlersCount){if(!GetBattlerSide(gActiveBattler)){BtlController_EmitSwitchInAnim(0,gBattlerPartyIndexes[2*gActiveBattler],0);MarkBattlerForControllerExec(gActiveBattler);}gActiveBattler++;}gBattleStruct[0x4c]=0;gBattleStruct[0xd9]=0;gBattleStruct[0x1a2]=0;sRuntimeWork2=TryDoEventsBeforeFirstTurn;}
+
+#else
 #if defined(B6520_BATTLE_MAIN_BATTLEINTROPREPAREBACKGROUNDSLIDE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -344,3 +358,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* Batch6482 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6525 proven ROM-exact pure-C slices */

@@ -119,6 +119,9 @@ add_agbcc_module(B6520_TRADE_DOINGAMETRADESCENE trade_b6520_doingametradescene N
 add_agbcc_module(B6522_TRADE_TRADERESETRECEIVEDFLAGS trade_b6522_traderesetreceivedflags NO_APPEND
     SOURCE trade DEFINES B6522_TRADE_TRADERESETRECEIVEDFLAGS
     SYMBOL_SIZES "TradeResetReceivedFlags=36")
+add_agbcc_module(B6525_TRADE_PRINTPARTYMONNICKNAME trade_b6525_printpartymonnickname NO_APPEND
+    SOURCE trade DEFINES B6525_TRADE_PRINTPARTYMONNICKNAME
+    SYMBOL_SIZES "PrintPartyMonNickname=76")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -154,6 +157,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6480_after_cb_initexitcanceledtrade)\n"
     "    \"${C_BUILD_DIR}/trade_b6467_cb_partnersmonwasinvalid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6467_after_cb_partnersmonwasinvalid)\n"
+    "    \"${C_BUILD_DIR}/trade_b6525_printpartymonnickname.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6525_after_printpartymonnickname)\n"
     "    \"${C_BUILD_DIR}/trade_b6458_printtradepartnerpartynicknames.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6458_after_printtradepartnerpartynicknames)\n"
     "    \"${C_BUILD_DIR}/trade_b6451_task_drawselectionsummary.o\"(.text)\n"
@@ -245,6 +250,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6520_linktradedrawwindow.o"
         "${C_BUILD_DIR}/trade_b6520_doingametradescene.o"
         "${C_BUILD_DIR}/trade_b6522_traderesetreceivedflags.o"
+        "${C_BUILD_DIR}/trade_b6525_printpartymonnickname.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -285,4 +291,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6520_linktradedrawwindow.o"
         "${C_BUILD_DIR}/trade_b6520_doingametradescene.o"
         "${C_BUILD_DIR}/trade_b6522_traderesetreceivedflags.o"
+        "${C_BUILD_DIR}/trade_b6525_printpartymonnickname.o"
     VERBATIM)

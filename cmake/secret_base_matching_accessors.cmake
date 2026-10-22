@@ -78,6 +78,18 @@ add_agbcc_module(B6520_SECRET_BASE_ENTERSECRETBASE secret_base_b6520_entersecret
 add_agbcc_module(B6520_SECRET_BASE_WARPINTOSECRETBASE secret_base_b6520_warpintosecretbase NO_APPEND
     SOURCE secret_base DEFINES B6520_SECRET_BASE_WARPINTOSECRETBASE
     SYMBOL_SIZES "WarpIntoSecretBase=24")
+add_agbcc_module(B6525_SECRET_BASE_MOVEOUTOFSECRETBASEFROMOUTSIDE secret_base_b6525_moveoutofsecretbasefromoutside NO_APPEND
+    SOURCE secret_base DEFINES B6525_SECRET_BASE_MOVEOUTOFSECRETBASEFROMOUTSIDE
+    SYMBOL_SIZES "MoveOutOfSecretBaseFromOutside=56")
+add_agbcc_module(B6525_SECRET_BASE_TRYSAVEREGISTEREDDUPLICATES secret_base_b6525_trysaveregisteredduplicates NO_APPEND
+    SOURCE secret_base DEFINES B6525_SECRET_BASE_TRYSAVEREGISTEREDDUPLICATES
+    SYMBOL_SIZES "TrySaveRegisteredDuplicates=60")
+add_agbcc_module(B6525_SECRET_BASE_CHECKINTERACTEDWITHFRIENDSDOLLDECOR secret_base_b6525_checkinteractedwithfriendsdolldecor NO_APPEND
+    SOURCE secret_base DEFINES B6525_SECRET_BASE_CHECKINTERACTEDWITHFRIENDSDOLLDECOR
+    SYMBOL_SIZES "CheckInteractedWithFriendsDollDecor=56")
+add_agbcc_module(B6525_SECRET_BASE_CHECKINTERACTEDWITHFRIENDSCUSHIONDECOR secret_base_b6525_checkinteractedwithfriendscushiondecor NO_APPEND
+    SOURCE secret_base DEFINES B6525_SECRET_BASE_CHECKINTERACTEDWITHFRIENDSCUSHIONDECOR
+    SYMBOL_SIZES "CheckInteractedWithFriendsCushionDecor=56")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -115,6 +127,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6465_after_clearandleavesecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6451_moveoutofsecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_moveoutofsecretbase)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6525_moveoutofsecretbasefromoutside.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6525_after_moveoutofsecretbasefromoutside)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6442_showsecretbasedecorationmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6442_after_showsecretbasedecorationmenu)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6442_showsecretbaseregistrymenu.o\"(.text)\n"
@@ -135,8 +149,14 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6485_after_secretbasesbelongtosameplayer)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_trysaveregisteredduplicate)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6525_trysaveregisteredduplicates.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6525_after_trysaveregisteredduplicates)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6446_clearjapanesesecretbases.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6446_after_clearjapanesesecretbases)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendsdolldecor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6525_after_checkinteractedwithfriendsdolldecor)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendscushiondecor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6525_after_checkinteractedwithfriendscushiondecor)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -171,6 +191,10 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6485_secretbasesbelongtosameplayer.o"
         "${C_BUILD_DIR}/secret_base_b6520_entersecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6520_warpintosecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6525_moveoutofsecretbasefromoutside.o"
+        "${C_BUILD_DIR}/secret_base_b6525_trysaveregisteredduplicates.o"
+        "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendsdolldecor.o"
+        "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendscushiondecor.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -200,4 +224,8 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6485_secretbasesbelongtosameplayer.o"
         "${C_BUILD_DIR}/secret_base_b6520_entersecretbase.o"
         "${C_BUILD_DIR}/secret_base_b6520_warpintosecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6525_moveoutofsecretbasefromoutside.o"
+        "${C_BUILD_DIR}/secret_base_b6525_trysaveregisteredduplicates.o"
+        "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendsdolldecor.o"
+        "${C_BUILD_DIR}/secret_base_b6525_checkinteractedwithfriendscushiondecor.o"
     VERBATIM)

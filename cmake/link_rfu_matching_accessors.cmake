@@ -241,6 +241,9 @@ add_agbcc_module(B6520_LINK_RFU_VBLANK_RFUIDLE link_rfu_b6520_vblank_rfuidle NO_
 add_agbcc_module(B6520_LINK_RFU_INITIALIZERFULINKMANAGER_JOINGROUP link_rfu_b6520_initializerfulinkmanager_joingroup NO_APPEND
     SOURCE link_rfu DEFINES B6520_LINK_RFU_INITIALIZERFULINKMANAGER_JOINGROUP
     SYMBOL_SIZES "InitializeRfuLinkManager_JoinGroup=40")
+add_agbcc_module(B6525_LINK_RFU_RFU_BERRYBLENDERSENDHELDKEYS link_rfu_b6525_rfu_berryblendersendheldkeys NO_APPEND
+    SOURCE link_rfu DEFINES B6525_LINK_RFU_RFU_BERRYBLENDERSENDHELDKEYS
+    SYMBOL_SIZES "Rfu_BerryBlenderSendHeldKeys=48")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -312,6 +315,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6490_after_startsendingkeystorfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_set_zero.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_set_zero)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6525_rfu_berryblendersendheldkeys.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6525_after_rfu_berryblendersendheldkeys)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6426_rfu_setberryblenderlinkcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6426_after_rfu_setberryblenderlinkcallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6462_areallplayersreadytoreceive.o\"(.text)\n"
@@ -496,6 +501,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6520_rfu_req_recvdata_then_senddata.o"
         "${C_BUILD_DIR}/link_rfu_b6520_vblank_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6520_initializerfulinkmanager_joingroup.o"
+        "${C_BUILD_DIR}/link_rfu_b6525_rfu_berryblendersendheldkeys.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -579,4 +585,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6520_rfu_req_recvdata_then_senddata.o"
         "${C_BUILD_DIR}/link_rfu_b6520_vblank_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6520_initializerfulinkmanager_joingroup.o"
+        "${C_BUILD_DIR}/link_rfu_b6525_rfu_berryblendersendheldkeys.o"
     VERBATIM)

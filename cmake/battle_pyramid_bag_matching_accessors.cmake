@@ -73,6 +73,18 @@ add_agbcc_module(B6520_BATTLE_PYRAMID_BAG_VBLANKCB_PYRAMIDBAG battle_pyramid_bag
 add_agbcc_module(B6520_BATTLE_PYRAMID_BAG_CLOSEBATTLEPYRAMIDBAGTEXTWINDOW battle_pyramid_bag_b6520_closebattlepyramidbagtextwindow NO_APPEND
     SOURCE battle_pyramid_bag DEFINES B6520_BATTLE_PYRAMID_BAG_CLOSEBATTLEPYRAMIDBAGTEXTWINDOW
     SYMBOL_SIZES "CloseBattlePyramidBagTextWindow=28")
+add_agbcc_module(B6525_BATTLE_PYRAMID_BAG_CB2_LOADPYRAMIDBAGMENU battle_pyramid_bag_b6525_cb2_loadpyramidbagmenu NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6525_BATTLE_PYRAMID_BAG_CB2_LOADPYRAMIDBAGMENU
+    SYMBOL_SIZES "CB2_LoadPyramidBagMenu=44")
+add_agbcc_module(B6525_BATTLE_PYRAMID_BAG_DONTTOSSITEM battle_pyramid_bag_b6525_donttossitem NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6525_BATTLE_PYRAMID_BAG_DONTTOSSITEM
+    SYMBOL_SIZES "DontTossItem=52")
+add_agbcc_module(B6525_BATTLE_PYRAMID_BAG_UPDATENUMTOTOSS battle_pyramid_bag_b6525_updatenumtotoss NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6525_BATTLE_PYRAMID_BAG_UPDATENUMTOTOSS
+    SYMBOL_SIZES "UpdateNumToToss=72")
+add_agbcc_module(B6525_BATTLE_PYRAMID_BAG_SHOWCANTHOLDMESSAGE battle_pyramid_bag_b6525_showcantholdmessage NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6525_BATTLE_PYRAMID_BAG_SHOWCANTHOLDMESSAGE
+    SYMBOL_SIZES "ShowCantHoldMessage=64")
 set(B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pyramid_bag_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -90,6 +102,8 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6442_after_cb2_returntopyramidbagmenu)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6520_vblankcb_pyramidbag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6520_after_vblankcb_pyramidbag)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6525_cb2_loadpyramidbagmenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6525_after_cb2_loadpyramidbagmenu)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6470_addscrollarrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6470_after_addscrollarrow)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6462_removescrollarrow.o\"(.text)\n"
@@ -104,6 +118,12 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6465_after_isvalidmenuaction)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6437_settasktomainpyramidbaginputhandler.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6437_after_settasktomainpyramidbaginputhandler)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6525_donttossitem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6525_after_donttossitem)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6525_updatenumtotoss.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6525_after_updatenumtotoss)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6525_showcantholdmessage.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6525_after_showcantholdmessage)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6453_task_waitcloseerrormessage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6453_after_task_waitcloseerrormessage)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6470_printonwindow_font1.o\"(.text)\n"
@@ -160,6 +180,10 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6520_chooseitemstotossfrompyramidbag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6520_vblankcb_pyramidbag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6520_closebattlepyramidbagtextwindow.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6525_cb2_loadpyramidbagmenu.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6525_donttossitem.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6525_updatenumtotoss.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6525_showcantholdmessage.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pyramid_bag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
         "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
@@ -187,4 +211,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6520_chooseitemstotossfrompyramidbag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6520_vblankcb_pyramidbag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6520_closebattlepyramidbagtextwindow.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6525_cb2_loadpyramidbagmenu.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6525_donttossitem.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6525_updatenumtotoss.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6525_showcantholdmessage.o"
     VERBATIM)

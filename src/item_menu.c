@@ -1,3 +1,40 @@
+#if defined(B6525_ITEM_MENU_CB2_BAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 MenuHelpers_ShouldWaitForLinkRecv(void),SetupBagMenu(void),MenuHelpers_IsLinkActive(void);
+void CB2_Bag(void){while(MenuHelpers_ShouldWaitForLinkRecv()!=1){if(SetupBagMenu()==1)break;if(MenuHelpers_IsLinkActive()==1)break;}}
+
+#elif defined(B6525_ITEM_MENU_BAGMENU_PRINTPOCKETNAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *StringCopyN(u8*,const u8*,u32);extern void FillWindowPixelBuffer(u8,u8),BagMenu_Print(u8,u8,const u8*,u8,u8,u8,u8,u8,u8);
+void BagMenu_PrintPocketName(const u8 *name,u8 offset){u8 text[12];StringCopyN(text,name+offset,9);text[8]=0xff;FillWindowPixelBuffer(2,0);BagMenu_Print(2,1,text,0,2,0,0,0,1);}
+
+#elif defined(B6525_ITEM_MENU_BAGMENU_CANCELTOSS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sTaskWork1[];extern void BagMenu_PrintDescription(s16),BagMenu_PrintCursor_(u8,u8),set_callback3_to_bag(u8);
+void BagMenu_CancelToss(u8 task){u8 *p=sTaskWork1+(u32)task*40;BagMenu_PrintDescription(*(s16*)(p+2));BagMenu_PrintCursor_(p[0],0);set_callback3_to_bag(task);}
+
+#else
 #if defined(B6522_ITEM_MENU_WAITAFTERITEMSELL)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -415,3 +452,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6522 proven ROM-exact pure-C slices */
+
+#endif /* Batch6525 proven ROM-exact pure-C slices */

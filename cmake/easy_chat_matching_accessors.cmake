@@ -203,6 +203,12 @@ add_agbcc_module(B6520_EASY_CHAT_PRINTWORDSELECTNEXTROWUP easy_chat_b6520_printw
 add_agbcc_module(B6522_EASY_CHAT_PRINTKEYBOARDTEXT easy_chat_b6522_printkeyboardtext NO_APPEND
     SOURCE easy_chat DEFINES B6522_EASY_CHAT_PRINTKEYBOARDTEXT
     SYMBOL_SIZES "PrintKeyboardText=32")
+add_agbcc_module(B6525_EASY_CHAT_UPDATEMODEWINDOWANIM easy_chat_b6525_updatemodewindowanim NO_APPEND
+    SOURCE easy_chat DEFINES B6525_EASY_CHAT_UPDATEMODEWINDOWANIM
+    SYMBOL_SIZES "UpdateModeWindowAnim=64")
+add_agbcc_module(B6525_EASY_CHAT_INITEASYCHATSCREENWORDDATA easy_chat_b6525_initeasychatscreenworddata NO_APPEND
+    SOURCE easy_chat DEFINES B6525_EASY_CHAT_INITEASYCHATSCREENWORDDATA
+    SYMBOL_SIZES "InitEasyChatScreenWordData=44")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -322,6 +328,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6406_after_hidemodewindow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6426_setmodewindowtotransition.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6426_after_setmodewindowtotransition)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6525_updatemodewindowanim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6525_after_updatemodewindowanim)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6386_ismodewindowanimactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6386_after_ismodewindowanimactive)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6389_hidescrollindicators.o\"(.text)\n"
@@ -334,6 +342,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6470_after_getnumtrendysayingsunlocked)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_easychatisnationalpokedexenabled)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6525_initeasychatscreenworddata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6525_after_initeasychatscreenworddata)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6451_after_freeeasychatscreenworddata)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6444_getunlockedeasychatgroupid.o\"(.text)\n"
@@ -422,6 +432,8 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowdown.o"
         "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowup.o"
         "${C_BUILD_DIR}/easy_chat_b6522_printkeyboardtext.o"
+        "${C_BUILD_DIR}/easy_chat_b6525_updatemodewindowanim.o"
+        "${C_BUILD_DIR}/easy_chat_b6525_initeasychatscreenworddata.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -493,4 +505,6 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowdown.o"
         "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowup.o"
         "${C_BUILD_DIR}/easy_chat_b6522_printkeyboardtext.o"
+        "${C_BUILD_DIR}/easy_chat_b6525_updatemodewindowanim.o"
+        "${C_BUILD_DIR}/easy_chat_b6525_initeasychatscreenworddata.o"
     VERBATIM)

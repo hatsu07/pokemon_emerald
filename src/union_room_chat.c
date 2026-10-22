@@ -1,3 +1,28 @@
+#if defined(B6525_UNION_ROOM_CHAT_FREEDISPLAY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sDisplayWork,gScanlineEffect[];extern void FreeSprites(void),Free(void*),FreeAllWindowBuffers(void);
+void FreeDisplay(void){FreeSprites();if(sDisplayWork){Free(sDisplayWork);sDisplayWork=0;}FreeAllWindowBuffers();gScanlineEffect[0x15]=3;}
+
+#elif defined(B6525_UNION_ROOM_CHAT_STARTKEYBOARDCURSORANIM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sSpriteWork;extern u8 GetCurrentKeyboardPage(void);extern void StartSpriteAnim(void*,u8);
+void StartKeyboardCursorAnim(void){if(GetCurrentKeyboardPage()!=4)StartSpriteAnim(*(void**)sSpriteWork,1);else StartSpriteAnim(*(void**)sSpriteWork,3);*(u16*)(sSpriteWork+0x14)=0;}
+
+#else
 #if defined(B6520_UNION_ROOM_CHAT_FREEUNIONROOMCHAT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -419,3 +444,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6490 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6525 proven ROM-exact pure-C slices */

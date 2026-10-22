@@ -4985,44 +4985,7 @@ _0807963C: .4byte sTradeText_EmptyString
 _08079640: .4byte sText_FourQuestionMarks
 	thumb_func_end BufferMovesString
 
-	thumb_func_start PrintPartyMonNickname
-PrintPartyMonNickname:
-	push {r4, lr}
-	sub sp, #0xc
-	adds r4, r1, #0
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	lsls r1, r1, #1
-	adds r1, #2
-	lsls r4, r4, #0x18
-	asrs r4, r4, #0x18
-	adds r4, r4, r1
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _0807968C
-	str r0, [sp]
-	movs r0, #0
-	str r0, [sp, #4]
-	str r2, [sp, #8]
-	adds r0, r4, #0
-	movs r1, #1
-	movs r2, #0
-	movs r3, #0
-	bl AddTextPrinterParameterized3
-	adds r0, r4, #0
-	bl PutWindowTilemap
-	adds r0, r4, #0
-	movs r1, #3
-	bl CopyWindowToVram
-	add sp, #0xc
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0807968C: .4byte sTradeTextColors
-	thumb_func_end PrintPartyMonNickname
+	.section .text.b6525_after_printpartymonnickname, "ax", %progbits
 
 	thumb_func_start PrintPartyNicknames
 PrintPartyNicknames:

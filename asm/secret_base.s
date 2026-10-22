@@ -1836,31 +1836,7 @@ _080EA7C8:
 	.align 2, 0
 	thumb_func_end ClosePlayerSecretBaseEntrance
 
-	thumb_func_start MoveOutOfSecretBaseFromOutside
-MoveOutOfSecretBaseFromOutside:
-	push {r4, r5, r6, lr}
-	bl ClosePlayerSecretBaseEntrance
-	movs r0, #0x14
-	bl IncrementGameStat
-	ldr r5, _080EA7FC
-	ldr r0, [r5]
-	ldr r4, _080EA800
-	adds r1, r0, r4
-	ldrh r6, [r1]
-	ldr r1, _080EA804
-	adds r0, r0, r1
-	bl ClearSecretBase
-	ldr r0, [r5]
-	adds r0, r0, r4
-	strh r6, [r0]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EA7FC: .4byte gSaveBlock1Ptr
-_080EA800: .4byte 0x00001AAA
-_080EA804: .4byte 0x00001A9C
-	thumb_func_end MoveOutOfSecretBaseFromOutside
+	.section .text.b6525_after_moveoutofsecretbasefromoutside, "ax", %progbits
 
 	thumb_func_start GetNumRegisteredSecretBases
 GetNumRegisteredSecretBases:
@@ -4096,37 +4072,7 @@ _080EBA68:
 
 	.section .text.b6451_after_trysaveregisteredduplicate, "ax", %progbits
 
-	thumb_func_start TrySaveRegisteredDuplicates
-TrySaveRegisteredDuplicates:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	movs r6, #0
-_080EBAAA:
-	lsls r4, r6, #2
-	adds r4, r4, r6
-	lsls r4, r4, #5
-	ldr r0, [r5]
-	adds r0, r0, r4
-	ldr r1, [r5, #4]
-	bl TrySaveRegisteredDuplicate
-	ldr r0, [r5, #8]
-	adds r0, r0, r4
-	ldr r1, [r5, #0xc]
-	bl TrySaveRegisteredDuplicate
-	ldr r0, [r5, #0x10]
-	adds r0, r0, r4
-	ldr r1, [r5, #0x14]
-	bl TrySaveRegisteredDuplicate
-	adds r0, r6, #1
-	lsls r0, r0, #0x10
-	lsrs r6, r0, #0x10
-	cmp r6, #0x13
-	bls _080EBAAA
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end TrySaveRegisteredDuplicates
+	.section .text.b6525_after_trysaveregisteredduplicates, "ax", %progbits
 
 	thumb_func_start SaveRecordMixBases
 SaveRecordMixBases:
@@ -4518,63 +4464,9 @@ _080EBE28: .4byte 0x000040EE
 _080EBE2C: .4byte 0x000040EF
 	thumb_func_end CheckLeftFriendsSecretBase
 
-	thumb_func_start CheckInteractedWithFriendsDollDecor
-CheckInteractedWithFriendsDollDecor:
-	push {r4, lr}
-	ldr r0, _080EBE60
-	bl VarGet
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	beq _080EBE5A
-	ldr r4, _080EBE64
-	adds r0, r4, #0
-	bl VarGet
-	adds r1, r0, #0
-	movs r2, #0x80
-	lsls r2, r2, #4
-	adds r0, r2, #0
-	orrs r1, r0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	bl VarSet
-_080EBE5A:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EBE60: .4byte 0x4054
-_080EBE64: .4byte 0x000040EF
-	thumb_func_end CheckInteractedWithFriendsDollDecor
+	.section .text.b6525_after_checkinteractedwithfriendsdolldecor, "ax", %progbits
 
-	thumb_func_start CheckInteractedWithFriendsCushionDecor
-CheckInteractedWithFriendsCushionDecor:
-	push {r4, lr}
-	ldr r0, _080EBE98
-	bl VarGet
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	beq _080EBE92
-	ldr r4, _080EBE9C
-	adds r0, r4, #0
-	bl VarGet
-	adds r1, r0, #0
-	movs r2, #0x80
-	lsls r2, r2, #3
-	adds r0, r2, #0
-	orrs r1, r0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	bl VarSet
-_080EBE92:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EBE98: .4byte 0x4054
-_080EBE9C: .4byte 0x000040EE
-	thumb_func_end CheckInteractedWithFriendsCushionDecor
+	.section .text.b6525_after_checkinteractedwithfriendscushiondecor, "ax", %progbits
 
 	thumb_func_start DeclinedSecretBaseBattle
 DeclinedSecretBaseBattle:

@@ -7944,39 +7944,7 @@ _0811ECA0:
 
 	.section .text.b6426_after_setmodewindowtotransition, "ax", %progbits
 
-	thumb_func_start UpdateModeWindowAnim
-UpdateModeWindowAnim:
-	push {lr}
-	bl GetInAlphabetMode
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0811ECE8
-	ldr r0, _0811ECE4
-	ldr r0, [r0]
-	movs r1, #0xba
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	movs r1, #1
-	bl StartSpriteAnim
-	b _0811ECFA
-	.align 2, 0
-_0811ECE4: .4byte sScreenControl
-_0811ECE8:
-	ldr r0, _0811ED00
-	ldr r0, [r0]
-	movs r1, #0xba
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	movs r1, #2
-	bl StartSpriteAnim
-_0811ECFA:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0811ED00: .4byte sScreenControl
-	thumb_func_end UpdateModeWindowAnim
+	.section .text.b6525_after_updatemodewindowanim, "ax", %progbits
 
 	.section .text.b6386_after_ismodewindowanimactive, "ax", %progbits
 
@@ -9299,29 +9267,7 @@ _0811F7E0: .4byte 0x00002BE0
 _0811F7E4: .4byte 0x00002E20
 	thumb_func_end InitEasyChatPhrases
 
-	thumb_func_start InitEasyChatScreenWordData
-InitEasyChatScreenWordData:
-	push {r4, lr}
-	ldr r4, _0811F804
-	ldr r0, _0811F808
-	bl Alloc
-	str r0, [r4]
-	cmp r0, #0
-	beq _0811F80C
-	bl SetUnlockedEasyChatGroups
-	bl SetUnlockedWordsByAlphabet
-	movs r0, #1
-	b _0811F80E
-	.align 2, 0
-_0811F804: .4byte sWordData
-_0811F808: .4byte 0x00002CE8
-_0811F80C:
-	movs r0, #0
-_0811F80E:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end InitEasyChatScreenWordData
+	.section .text.b6525_after_initeasychatscreenworddata, "ax", %progbits
 
 	.section .text.b6451_after_freeeasychatscreenworddata, "ax", %progbits
 

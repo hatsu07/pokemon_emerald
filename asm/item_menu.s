@@ -160,30 +160,7 @@ c2_bag_3:
 
 	.section .text.b6520_after_vblank_cb_bag_menu, "ax", %progbits
 
-	thumb_func_start CB2_Bag
-CB2_Bag:
-	push {lr}
-_081AAB06:
-	bl MenuHelpers_ShouldWaitForLinkRecv
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081AAB2A
-	bl SetupBagMenu
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081AAB2A
-	bl MenuHelpers_IsLinkActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _081AAB06
-_081AAB2A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_Bag
+	.section .text.b6525_after_cb2_bag, "ax", %progbits
 
 	thumb_func_start SetupBagMenu
 SetupBagMenu:
@@ -1288,42 +1265,7 @@ _081AB498: .4byte gStringVar4
 _081AB49C: .4byte gText_ReturnToVar1
 	thumb_func_end BagMenu_PrintDescription
 
-	thumb_func_start BagMenu_PrintPocketName
-BagMenu_PrintPocketName:
-	push {lr}
-	sub sp, #0x20
-	adds r2, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	adds r2, r2, r1
-	add r0, sp, #0x14
-	adds r1, r2, #0
-	movs r2, #9
-	bl StringCopyN
-	add r1, sp, #0x14
-	movs r0, #0xff
-	strb r0, [r1, #8]
-	movs r0, #2
-	movs r1, #0
-	bl FillWindowPixelBuffer
-	movs r0, #2
-	str r0, [sp]
-	movs r0, #0
-	str r0, [sp, #4]
-	str r0, [sp, #8]
-	str r0, [sp, #0xc]
-	movs r0, #1
-	str r0, [sp, #0x10]
-	movs r0, #2
-	movs r1, #1
-	add r2, sp, #0x14
-	movs r3, #0
-	bl BagMenu_Print
-	add sp, #0x20
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end BagMenu_PrintPocketName
+	.section .text.b6525_after_bagmenu_printpocketname, "ax", %progbits
 
 	.section .text.b6442_after_bagmenu_printcursor_, "ax", %progbits
 
@@ -4185,31 +4127,7 @@ _081ACE00: .4byte gText_ConfirmTossItems
 _081ACE04: .4byte sYesNoTossFunctions
 	thumb_func_end BagMenu_TossItems
 
-	thumb_func_start BagMenu_CancelToss
-BagMenu_CancelToss:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r4, r5, #2
-	adds r4, r4, r5
-	lsls r4, r4, #3
-	ldr r0, _081ACE38
-	adds r4, r4, r0
-	movs r1, #2
-	ldrsh r0, [r4, r1]
-	bl BagMenu_PrintDescription
-	ldrb r0, [r4]
-	movs r1, #0
-	bl BagMenu_PrintCursor_
-	adds r0, r5, #0
-	bl set_callback3_to_bag
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ACE38: .4byte sTaskWork1
-	thumb_func_end BagMenu_CancelToss
+	.section .text.b6525_after_bagmenu_canceltoss, "ax", %progbits
 
 	thumb_func_start Task_ChooseHowManyToToss
 Task_ChooseHowManyToToss:

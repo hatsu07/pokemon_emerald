@@ -120,30 +120,7 @@ CB2_PyramidBag:
 
 	.section .text.b6520_after_vblankcb_pyramidbag, "ax", %progbits
 
-	thumb_func_start CB2_LoadPyramidBagMenu
-CB2_LoadPyramidBagMenu:
-	push {lr}
-_081C4856:
-	bl MenuHelpers_ShouldWaitForLinkRecv
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081C487A
-	bl LoadPyramidBagMenu
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081C487A
-	bl MenuHelpers_IsLinkActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _081C4856
-_081C487A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_LoadPyramidBagMenu
+	.section .text.b6525_after_cb2_loadpyramidbagmenu, "ax", %progbits
 
 	thumb_func_start LoadPyramidBagMenu
 LoadPyramidBagMenu:
@@ -2360,31 +2337,7 @@ _081C5BF4: .4byte gText_ConfirmTossItems
 _081C5BF8: .4byte sPyramidBagYesNoTossFunctions
 	thumb_func_end AskConfirmToss
 
-	thumb_func_start DontTossItem
-DontTossItem:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r4, r5, #2
-	adds r4, r4, r5
-	lsls r4, r4, #3
-	ldr r0, _081C5C2C
-	adds r4, r4, r0
-	movs r1, #2
-	ldrsh r0, [r4, r1]
-	bl PrintItemDescription
-	ldrb r0, [r4]
-	movs r1, #0
-	bl PrintSelectorArrow
-	adds r0, r5, #0
-	bl SetTaskToMainPyramidBagInputHandler
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C5C2C: .4byte sTaskWork1
-	thumb_func_end DontTossItem
+	.section .text.b6525_after_donttossitem, "ax", %progbits
 
 	thumb_func_start ShowNumToToss
 ShowNumToToss:
@@ -2421,40 +2374,7 @@ _081C5C74: .4byte gStringVar4
 _081C5C78: .4byte gText_xVar1
 	thumb_func_end ShowNumToToss
 
-	thumb_func_start UpdateNumToToss
-UpdateNumToToss:
-	push {r4, lr}
-	sub sp, #0xc
-	adds r1, r0, #0
-	ldr r0, _081C5CB8
-	lsls r1, r1, #0x10
-	asrs r1, r1, #0x10
-	movs r2, #2
-	movs r3, #2
-	bl ConvertIntToDecimalStringN
-	ldr r4, _081C5CBC
-	ldr r1, _081C5CC0
-	adds r0, r4, #0
-	bl StringExpandPlaceholders
-	movs r0, #2
-	str r0, [sp]
-	movs r0, #0
-	str r0, [sp, #4]
-	str r0, [sp, #8]
-	movs r0, #3
-	movs r1, #1
-	adds r2, r4, #0
-	movs r3, #8
-	bl AddTextPrinterParameterized
-	add sp, #0xc
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C5CB8: .4byte gStringVar1
-_081C5CBC: .4byte gStringVar4
-_081C5CC0: .4byte gText_xVar1
-	thumb_func_end UpdateNumToToss
+	.section .text.b6525_after_updatenumtotoss, "ax", %progbits
 
 	thumb_func_start PyramidBag_Task_ChooseHowManyToToss
 PyramidBag_Task_ChooseHowManyToToss:
@@ -2683,34 +2603,7 @@ _081C5EB6:
 	bx r0
 	thumb_func_end BagAction_Give
 
-	thumb_func_start ShowCantHoldMessage
-ShowCantHoldMessage:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081C5EE8
-	ldrh r0, [r0]
-	ldr r1, _081C5EEC
-	bl CopyItemName
-	ldr r5, _081C5EF0
-	ldr r1, _081C5EF4
-	adds r0, r5, #0
-	bl StringExpandPlaceholders
-	ldr r2, _081C5EF8
-	adds r0, r4, #0
-	adds r1, r5, #0
-	bl DisplayItemMessageInBattlePyramid
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C5EE8: .4byte gSpecialVar_ItemId
-_081C5EEC: .4byte gStringVar1
-_081C5EF0: .4byte gStringVar4
-_081C5EF4: .4byte gText_Var1CantBeHeld
-_081C5EF8: .4byte Task_WaitCloseErrorMessage
-	thumb_func_end ShowCantHoldMessage
+	.section .text.b6525_after_showcantholdmessage, "ax", %progbits
 
 	.section .text.b6453_after_task_waitcloseerrormessage, "ax", %progbits
 

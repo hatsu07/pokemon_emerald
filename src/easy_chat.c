@@ -1,3 +1,28 @@
+#if defined(B6525_EASY_CHAT_UPDATEMODEWINDOWANIM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sScreenControl;extern u8 GetInAlphabetMode(void);extern void StartSpriteAnim(void*,u8);
+void UpdateModeWindowAnim(void){if(!GetInAlphabetMode())StartSpriteAnim(*(void**)(sScreenControl+0x2e8),1);else StartSpriteAnim(*(void**)(sScreenControl+0x2e8),2);}
+
+#elif defined(B6525_EASY_CHAT_INITEASYCHATSCREENWORDDATA)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sWordData;extern void* Alloc(u32);extern void SetUnlockedEasyChatGroups(void),SetUnlockedWordsByAlphabet(void);
+u8 InitEasyChatScreenWordData(void){sWordData=Alloc(0x2ce8);if(!sWordData)return 0;SetUnlockedEasyChatGroups();SetUnlockedWordsByAlphabet();return 1;}
+
+#else
 #if defined(B6522_EASY_CHAT_PRINTKEYBOARDTEXT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -726,3 +751,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6522 proven ROM-exact pure-C slices */
+
+#endif /* Batch6525 proven ROM-exact pure-C slices */

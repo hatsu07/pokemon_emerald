@@ -1,3 +1,52 @@
+#if defined(B6525_SECRET_BASE_MOVEOUTOFSECRETBASEFROMOUTSIDE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *gSaveBlock1Ptr;extern void ClosePlayerSecretBaseEntrance(void),IncrementGameStat(u8),ClearSecretBase(u8*);
+void MoveOutOfSecretBaseFromOutside(void){u16 keep;ClosePlayerSecretBaseEntrance();IncrementGameStat(20);keep=*(u16*)(gSaveBlock1Ptr+0x1aaa);ClearSecretBase(gSaveBlock1Ptr+0x1a9c);*(u16*)(gSaveBlock1Ptr+0x1aaa)=keep;}
+
+#elif defined(B6525_SECRET_BASE_TRYSAVEREGISTEREDDUPLICATES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void TrySaveRegisteredDuplicate(void*,void*);
+void TrySaveRegisteredDuplicates(u8 *args){u16 i;for(i=0;i<=19;i++){u32 off=(u32)i*160;TrySaveRegisteredDuplicate(*(u8**)args+off,*(void**)(args+4));TrySaveRegisteredDuplicate(*(u8**)(args+8)+off,*(void**)(args+12));TrySaveRegisteredDuplicate(*(u8**)(args+16)+off,*(void**)(args+20));}}
+
+#elif defined(B6525_SECRET_BASE_CHECKINTERACTEDWITHFRIENDSDOLLDECOR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 VarGet(u16);extern void VarSet(u16,u16);
+void CheckInteractedWithFriendsDollDecor(void){if(VarGet(0x4054))VarSet(0x40ef,(u16)(VarGet(0x40ef)|0x800));}
+
+#elif defined(B6525_SECRET_BASE_CHECKINTERACTEDWITHFRIENDSCUSHIONDECOR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 VarGet(u16);extern void VarSet(u16,u16);
+void CheckInteractedWithFriendsCushionDecor(void){if(VarGet(0x4054))VarSet(0x40ee,(u16)(VarGet(0x40ee)|0x400));}
+
+#else
 #if defined(B6520_SECRET_BASE_ENTERSECRETBASE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -353,3 +402,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6485 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6525 proven ROM-exact pure-C slices */

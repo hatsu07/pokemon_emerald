@@ -1,3 +1,88 @@
+#if defined(B6525_PARTY_MENU_PARTYMENUINITCALLBACK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 MenuHelpers_ShouldWaitForLinkRecv(void),PartyMenuSetup(void),MenuHelpers_IsLinkActive(void);
+void PartyMenuInitCallback(void){while(MenuHelpers_ShouldWaitForLinkRecv()!=1){if(PartyMenuSetup()==1)break;if(MenuHelpers_IsLinkActive()==1)break;}}
+
+#elif defined(B6525_PARTY_MENU_PARTYMENUEXITTASK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 gPaletteFade[];extern void (*gPartyMenu[])(void);extern void SetMainCallback2(void (*)(void)),FreePartyPointers(void),DestroyTask(u8);
+void PartyMenuExitTask(u8 id){if(!(gPaletteFade[7]&0x80)){SetMainCallback2(gPartyMenu[0]);FreePartyPointers();DestroyTask(id);}}
+
+#elif defined(B6525_PARTY_MENU_DISPLAYPARTYPOKEMONDATAFORWIRELESSMINIGAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 IsMonAllowedInMinigame(u8);extern void DisplayPartyPokemonSelectData(u8,u8);
+void DisplayPartyPokemonDataForWirelessMinigame(u8 slot){if(IsMonAllowedInMinigame(slot)==1)DisplayPartyPokemonSelectData(slot,6);else DisplayPartyPokemonSelectData(slot,7);}
+
+#elif defined(B6525_PARTY_MENU_PARTYMENUREMOVEWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern void ClearStdWindowAndFrameToTransparent(u8,u8),RemoveWindow(u8),ScheduleBgCopyTilemapToVram(u8);
+void PartyMenuRemoveWindow(u8 *p){if(*p!=0xff){ClearStdWindowAndFrameToTransparent(*p,0);RemoveWindow(*p);*p=0xff;ScheduleBgCopyTilemapToVram(2);}}
+
+#elif defined(B6525_PARTY_MENU_DISPLAYCANTUSEFLASHMESSAGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 FlagGet(u16);extern void DisplayPartyMenuStdMessage(u8);
+void DisplayCantUseFlashMessage(void){if(FlagGet(0x888)==1)DisplayPartyMenuStdMessage(12);else DisplayPartyMenuStdMessage(13);}
+
+#elif defined(B6525_PARTY_MENU_UPDATEPARTYMONHPBAR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u32 GetMonData(void*,u32);extern void UpdateHPBar(u8,u16,u16);
+void UpdatePartyMonHPBar(u8 slot,void *mon){u16 hp=(u16)GetMonData(mon,0x39);u16 max=(u16)GetMonData(mon,0x3a);UpdateHPBar(slot,hp,max);}
+
+#elif defined(B6525_PARTY_MENU_DISPLAYLEVELUPSTATSPG2)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sPartyMenuInternal;extern void DrawLevelUpWindowPg2(u16,void*,u8,u8,u8),CopyWindowToVram(u8,u8),ScheduleBgCopyTilemapToVram(u8);
+void DisplayLevelUpStatsPg2(void){u8 *p=sPartyMenuInternal+0x218;DrawLevelUpWindowPg2(*(u16*)(p+0x18),sPartyMenuInternal+0x224,1,2,3);CopyWindowToVram(p[0x18],2);ScheduleBgCopyTilemapToVram(2);}
+
+#else
 #if defined(B6520_PARTY_MENU_PARTYMENUVBLANKCALLBACK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1255,3 +1340,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6517 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6525 proven ROM-exact pure-C slices */

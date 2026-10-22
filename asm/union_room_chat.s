@@ -2747,29 +2747,7 @@ _0801F33E:
 
 	.section .text.b6435_after_isdisplayloadgfxsubtaskactive, "ax", %progbits
 
-	thumb_func_start FreeDisplay
-FreeDisplay:
-	push {r4, lr}
-	bl FreeSprites
-	ldr r4, _0801F37C
-	ldr r0, [r4]
-	cmp r0, #0
-	beq _0801F36A
-	bl Free
-	movs r0, #0
-	str r0, [r4]
-_0801F36A:
-	bl FreeAllWindowBuffers
-	ldr r1, _0801F380
-	movs r0, #3
-	strb r0, [r1, #0x15]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801F37C: .4byte sDisplayWork
-_0801F380: .4byte gScanlineEffect
-	thumb_func_end FreeDisplay
+	.section .text.b6525_after_freedisplay, "ax", %progbits
 
 	.section .text.b6363_after_resetdisplaystatedata, "ax", %progbits
 
@@ -5125,38 +5103,7 @@ _080206C0: .4byte sSpriteWork
 
 	.section .text.b6458_after_setregisteredtextpalette, "ax", %progbits
 
-	thumb_func_start StartKeyboardCursorAnim
-StartKeyboardCursorAnim:
-	push {lr}
-	bl GetCurrentKeyboardPage
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #4
-	beq _08020718
-	ldr r0, _08020714
-	ldr r0, [r0]
-	ldr r0, [r0]
-	movs r1, #1
-	bl StartSpriteAnim
-	b _08020724
-	.align 2, 0
-_08020714: .4byte sSpriteWork
-_08020718:
-	ldr r0, _08020730
-	ldr r0, [r0]
-	ldr r0, [r0]
-	movs r1, #3
-	bl StartSpriteAnim
-_08020724:
-	ldr r0, _08020730
-	ldr r1, [r0]
-	movs r0, #0
-	strh r0, [r1, #0x14]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08020730: .4byte sSpriteWork
-	thumb_func_end StartKeyboardCursorAnim
+	.section .text.b6525_after_startkeyboardcursoranim, "ax", %progbits
 
 	thumb_func_start TryKeyboardCursorReopen
 TryKeyboardCursorReopen:

@@ -6929,30 +6929,7 @@ _0800F250: .4byte 0x000008F6
 
 	.section .text.b6359_after_rfu_set_zero, "ax", %progbits
 
-	thumb_func_start Rfu_BerryBlenderSendHeldKeys
-Rfu_BerryBlenderSendHeldKeys:
-	push {lr}
-	movs r0, #0x88
-	lsls r0, r0, #7
-	bl RfuPrepareSendBuffer
-	bl GetMultiplayerId
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0800F320
-	bl GetBlenderArrowPosition
-	ldr r1, _0800F32C
-	strh r0, [r1, #0xc]
-_0800F320:
-	ldr r1, _0800F330
-	ldr r0, [r1]
-	adds r0, #1
-	str r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800F32C: .4byte sLinkWork35
-_0800F330: .4byte sBerryBlenderKeySendAttempts
-	thumb_func_end Rfu_BerryBlenderSendHeldKeys
+	.section .text.b6525_after_rfu_berryblendersendheldkeys, "ax", %progbits
 
 	.section .text.b6426_after_rfu_setberryblenderlinkcallback, "ax", %progbits
 

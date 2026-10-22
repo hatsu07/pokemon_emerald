@@ -1,3 +1,16 @@
+#if defined(B6525_DODRIO_BERRY_PICKING_GETHIGHESTSCORE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sDodrioGame;extern u32 GetScore(u8),Min(u32,u32);
+u32 GetHighestScore(void){u8 i;u8 count=sDodrioGame[0x24];u32 best=GetScore(0);for(i=1;i<count;i++){u32 n=GetScore(i);if(n>best)best=n;}return Min(best,999990);}
+
+#else
 #if defined(B6522_DODRIO_BERRY_PICKING_WAITENDGAME_MEMBER)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -403,3 +416,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6522 proven ROM-exact pure-C slices */
+
+#endif /* Batch6525 proven ROM-exact pure-C slices */

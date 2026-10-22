@@ -1,3 +1,54 @@
+#if defined(B6525_BATTLE_PYRAMID_BAG_CB2_LOADPYRAMIDBAGMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 MenuHelpers_ShouldWaitForLinkRecv(void),LoadPyramidBagMenu(void),MenuHelpers_IsLinkActive(void);
+void CB2_LoadPyramidBagMenu(void){while(MenuHelpers_ShouldWaitForLinkRecv()!=1){if(LoadPyramidBagMenu()==1)break;if(MenuHelpers_IsLinkActive()==1)break;}}
+
+#elif defined(B6525_BATTLE_PYRAMID_BAG_DONTTOSSITEM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sTaskWork1[];extern void PrintItemDescription(s16),PrintSelectorArrow(u8,u8),SetTaskToMainPyramidBagInputHandler(u8);
+void DontTossItem(u8 task){u8 *p=sTaskWork1+(u32)task*40;PrintItemDescription(*(s16*)(p+2));PrintSelectorArrow(p[0],0);SetTaskToMainPyramidBagInputHandler(task);}
+
+#elif defined(B6525_BATTLE_PYRAMID_BAG_UPDATENUMTOTOSS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 gStringVar1[],gStringVar4[],gText_xVar1[];extern u8 *ConvertIntToDecimalStringN(u8 *,s32,u8,u8),*StringExpandPlaceholders(u8 *,const u8 *);
+extern void AddTextPrinterParameterized(u8,u8,const u8*,u8,u8,u8,u8);
+void UpdateNumToToss(s16 n){ConvertIntToDecimalStringN(gStringVar1,n,2,2);StringExpandPlaceholders(gStringVar4,gText_xVar1);AddTextPrinterParameterized(3,1,gStringVar4,8,2,0,0);}
+
+#elif defined(B6525_BATTLE_PYRAMID_BAG_SHOWCANTHOLDMESSAGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u16 gSpecialVar_ItemId;extern u8 gStringVar1[],gStringVar4[],gText_Var1CantBeHeld[];
+extern void Task_WaitCloseErrorMessage(u8),CopyItemName(u16,u8*),DisplayItemMessageInBattlePyramid(u8,u8*,void(*)(u8));extern u8* StringExpandPlaceholders(u8*,const u8*);
+void ShowCantHoldMessage(u8 task){CopyItemName(gSpecialVar_ItemId,gStringVar1);StringExpandPlaceholders(gStringVar4,gText_Var1CantBeHeld);DisplayItemMessageInBattlePyramid(task,gStringVar4,Task_WaitCloseErrorMessage);}
+
+#else
 #if defined(B6520_BATTLE_PYRAMID_BAG_CHOOSEITEMSTOTOSSFROMPYRAMIDBAG)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -327,3 +378,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6470 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6525 proven ROM-exact pure-C slices */
