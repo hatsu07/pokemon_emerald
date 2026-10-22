@@ -1,3 +1,103 @@
+#if defined(B6510_PARTY_MENU_USINGHPEVITEMONSHEDINJA)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetItemEffectType(u16);extern u32 GetMonData(const void*,s32);
+u8 UsingHPEVItemOnShedinja(void *mon,u16 item){if(GetItemEffectType(item)==13&&GetMonData(mon,11)==0x12f)return 0;return 1;}
+
+#elif defined(B6510_PARTY_MENU_TASK_CLOSEPARTYMENUAFTERTEXT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPartyMenuUseExitCallback,*sPartyMenuInternal;extern u8 IsPartyMenuTextPrinterActive(void);extern void Task_ClosePartyMenu(u8);
+void Task_ClosePartyMenuAfterText(u8 taskId){if(IsPartyMenuTextPrinterActive()==1)return;if(gPartyMenuUseExitCallback==0)*(u32*)(sPartyMenuInternal+4)=0;Task_ClosePartyMenu(taskId);}
+
+#elif defined(B6510_PARTY_MENU_GETPARTYSLOTENTRYSTATUS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPlayerParty[];extern u8 GetBattleEntryEligibility(const void*),HasPartySlotAlreadyBeenSelected(u8);
+u8 GetPartySlotEntryStatus(s8 index){u8 r=GetBattleEntryEligibility(gPlayerParty+index*100);if(r==0)return 2;if(HasPartySlotAlreadyBeenSelected((u8)(index+1))==1)return 1;return 0;}
+
+#elif defined(B6510_PARTY_MENU_CHOOSEPARTYMONBYMENUTYPE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern BFn gFieldCallback2;extern void hm_add_c3_without_phase_2(void),Task_HandleChooseMonInput(u8),CB2_ReturnToField(void);extern void InitPartyMenu(u8,u8,u8,u8,u8,BFn,BFn);
+void ChoosePartyMonByMenuType(u8 mode){gFieldCallback2=hm_add_c3_without_phase_2;InitPartyMenu(mode,0,11,0,0,(BFn)Task_HandleChooseMonInput,CB2_ReturnToField);}
+
+#elif defined(B6510_PARTY_MENU_BUFFERMONSELECTION)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_0x8004;extern BFn gFieldCallback2;extern u8 GetCursorSelectionMonId(void);extern void hm_add_c3_without_phase_2(void),CB2_ReturnToField(void),SetMainCallback2(BFn);
+void BufferMonSelection(void){gSpecialVar_0x8004=GetCursorSelectionMonId();if(gSpecialVar_0x8004>5)gSpecialVar_0x8004=255;gFieldCallback2=hm_add_c3_without_phase_2;SetMainCallback2(CB2_ReturnToField);}
+
+#elif defined(B6510_PARTY_MENU_DOBATTLEPYRAMIDMONSHAVEHELDITEM)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_Result;extern u8 gPlayerParty[];extern u32 GetMonData(const void*,s32);
+void DoBattlePyramidMonsHaveHeldItem(void){u8 i;gSpecialVar_Result=0;for(i=0;i<=2;i++){if(GetMonData(gPlayerParty+(u32)i*100,12)){gSpecialVar_Result=1;break;}}}
+
+#elif defined(B6510_PARTY_MENU_MOVEDELETERCHOOSEMOVETOFORGET)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gPlayerParty[],gPlayerPartyCount;extern u16 gSpecialVar_0x8004;extern BFn gFieldCallback;extern void CB2_ReturnToField(void),FieldCallback_ReturnToEventScript2(void),ShowPokemonSummaryScreen(u8,void*,u8,u8,BFn);
+void MoveDeleterChooseMoveToForget(void){ShowPokemonSummaryScreen(3,gPlayerParty,(u8)gSpecialVar_0x8004,(u8)(gPlayerPartyCount-1),CB2_ReturnToField);gFieldCallback=FieldCallback_ReturnToEventScript2;}
+
+#elif defined(B6510_PARTY_MENU_GETNUMMOVESSELECTEDMONHAS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_Result,gSpecialVar_0x8004;extern u8 gPlayerParty[];extern u32 GetMonData(const void*,s32);
+void GetNumMovesSelectedMonHas(void){u8 i;gSpecialVar_Result=0;for(i=0;i<=3;i++){if(GetMonData(gPlayerParty+gSpecialVar_0x8004*100,i+13))gSpecialVar_Result++;}}
+
+#elif defined(B6510_PARTY_MENU_ISSELECTEDMONEGG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_0x8004,gSpecialVar_Result;extern u8 gPlayerParty[];extern u32 GetMonData(const void*,s32);
+void IsSelectedMonEgg(void){u32 r=GetMonData(gPlayerParty+gSpecialVar_0x8004*100,0x2d);if(r!=0)gSpecialVar_Result=1;else gSpecialVar_Result=0;}
+
+#else
 #if defined(B6507_PARTY_MENU_TASK_WAITFORLINKANDRETURNTOCHOOSEMON)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -922,3 +1022,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6505 proven ROM-exact pure-C slices */
 
 #endif /* Batch6507 proven ROM-exact pure-C slices */
+
+#endif /* Batch6510 proven ROM-exact pure-C slices */

@@ -188,6 +188,9 @@ add_agbcc_module(B6502_EASY_CHAT_REPRINTPHRASE easy_chat_b6502_reprintphrase NO_
 add_agbcc_module(B6507_EASY_CHAT_INITLOWERWINDOWSCROLL easy_chat_b6507_initlowerwindowscroll NO_APPEND
     SOURCE easy_chat DEFINES B6507_EASY_CHAT_INITLOWERWINDOWSCROLL
     SYMBOL_SIZES "InitLowerWindowScroll=100")
+add_agbcc_module(B6510_EASY_CHAT_CANPHRASEFITINXROWSYCOLS easy_chat_b6510_canphrasefitinxrowsycols NO_APPEND
+    SOURCE easy_chat DEFINES B6510_EASY_CHAT_CANPHRASEFITINXROWSYCOLS
+    SYMBOL_SIZES "CanPhraseFitInXRowsYCols=116")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -305,6 +308,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6389_after_hidescrollindicators)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6389_hidestartselectbuttons.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6389_after_hidestartselectbuttons)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6510_canphrasefitinxrowsycols.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6510_after_canphrasefitinxrowsycols)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6470_getnumtrendysayingsunlocked.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6470_after_getnumtrendysayingsunlocked)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o\"(.text)\n"
@@ -392,6 +397,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6502_canscrolldown.o"
         "${C_BUILD_DIR}/easy_chat_b6502_reprintphrase.o"
         "${C_BUILD_DIR}/easy_chat_b6507_initlowerwindowscroll.o"
+        "${C_BUILD_DIR}/easy_chat_b6510_canphrasefitinxrowsycols.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -458,4 +464,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6502_canscrolldown.o"
         "${C_BUILD_DIR}/easy_chat_b6502_reprintphrase.o"
         "${C_BUILD_DIR}/easy_chat_b6507_initlowerwindowscroll.o"
+        "${C_BUILD_DIR}/easy_chat_b6510_canphrasefitinxrowsycols.o"
     VERBATIM)

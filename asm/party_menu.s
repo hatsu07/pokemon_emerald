@@ -11706,34 +11706,7 @@ _081B6168: .4byte gStringVar4
 _081B616C: .4byte gText_WontHaveEffect
 	thumb_func_end GetMedicineItemEffectMessage
 
-	thumb_func_start UsingHPEVItemOnShedinja
-UsingHPEVItemOnShedinja:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r0, r1, #0x10
-	lsrs r0, r0, #0x10
-	bl GetItemEffectType
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xd
-	bne _081B619C
-	adds r0, r4, #0
-	movs r1, #0xb
-	bl GetMonData
-	ldr r1, _081B6198
-	cmp r0, r1
-	bne _081B619C
-	movs r0, #0
-	b _081B619E
-	.align 2, 0
-_081B6198: .4byte 0x0000012F
-_081B619C:
-	movs r0, #1
-_081B619E:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end UsingHPEVItemOnShedinja
+	.section .text.b6510_after_usinghpevitemonshedinja, "ax", %progbits
 
 	.section .text.b6435_after_isitemflute, "ax", %progbits
 
@@ -12030,34 +12003,7 @@ _081B642C: .4byte gTasks
 _081B6430: .4byte Task_ClosePartyMenuAfterText
 	thumb_func_end Task_DisplayHPRestoredMessage
 
-	thumb_func_start Task_ClosePartyMenuAfterText
-Task_ClosePartyMenuAfterText:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B645A
-	ldr r0, _081B6460
-	ldrb r1, [r0]
-	cmp r1, #0
-	bne _081B6454
-	ldr r0, _081B6464
-	ldr r0, [r0]
-	str r1, [r0, #4]
-_081B6454:
-	adds r0, r4, #0
-	bl Task_ClosePartyMenu
-_081B645A:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B6460: .4byte gPartyMenuUseExitCallback
-_081B6464: .4byte sPartyMenuInternal
-	thumb_func_end Task_ClosePartyMenuAfterText
+	.section .text.b6510_after_task_closepartymenuaftertext, "ax", %progbits
 
 	thumb_func_start ItemUseCB_ReduceEV
 ItemUseCB_ReduceEV:
@@ -15349,42 +15295,7 @@ _081B81F4: .4byte Task_ValidateChosenHalfParty
 
 	.section .text.b6453_after_clearselectedpartyorder, "ax", %progbits
 
-	thumb_func_start GetPartySlotEntryStatus
-GetPartySlotEntryStatus:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	asrs r4, r0, #0x18
-	movs r0, #0x64
-	muls r0, r4, r0
-	ldr r1, _081B8228
-	adds r0, r0, r1
-	bl GetBattleEntryEligibility
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _081B822C
-	movs r0, #2
-	b _081B8244
-	.align 2, 0
-_081B8228: .4byte gPlayerParty
-_081B822C:
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl HasPartySlotAlreadyBeenSelected
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B8242
-	movs r0, #0
-	b _081B8244
-_081B8242:
-	movs r0, #1
-_081B8244:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetPartySlotEntryStatus
+	.section .text.b6510_after_getpartyslotentrystatus, "ax", %progbits
 
 	thumb_func_start GetBattleEntryEligibility
 GetBattleEntryEligibility:
@@ -16977,62 +16888,9 @@ _081B8FC4: .4byte gMultiPartnerParty
 
 	.section .text.b6470_after_choosemonfordaycare, "ax", %progbits
 
-	thumb_func_start ChoosePartyMonByMenuType
-ChoosePartyMonByMenuType:
-	push {lr}
-	sub sp, #0xc
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _081B9020
-	ldr r1, _081B9024
-	str r1, [r2]
-	movs r1, #0
-	str r1, [sp]
-	ldr r1, _081B9028
-	str r1, [sp, #4]
-	ldr r1, _081B902C
-	str r1, [sp, #8]
-	movs r1, #0
-	movs r2, #0xb
-	movs r3, #0
-	bl InitPartyMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B9020: .4byte gFieldCallback2
-_081B9024: .4byte hm_add_c3_without_phase_2
-_081B9028: .4byte Task_HandleChooseMonInput
-_081B902C: .4byte CB2_ReturnToField
-	thumb_func_end ChoosePartyMonByMenuType
+	.section .text.b6510_after_choosepartymonbymenutype, "ax", %progbits
 
-	thumb_func_start BufferMonSelection
-BufferMonSelection:
-	push {r4, lr}
-	ldr r4, _081B9058
-	bl GetCursorSelectionMonId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	cmp r0, #5
-	bls _081B9046
-	movs r0, #0xff
-	strh r0, [r4]
-_081B9046:
-	ldr r0, _081B905C
-	ldr r1, _081B9060
-	str r1, [r0]
-	ldr r0, _081B9064
-	bl SetMainCallback2
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B9058: .4byte gSpecialVar_0x8004
-_081B905C: .4byte gFieldCallback2
-_081B9060: .4byte hm_add_c3_without_phase_2
-_081B9064: .4byte CB2_ReturnToField
-	thumb_func_end BufferMonSelection
+	.section .text.b6510_after_buffermonselection, "ax", %progbits
 
 	.section .text.b6435_after_hm_add_c3_without_phase_2, "ax", %progbits
 
@@ -17291,41 +17149,7 @@ _081B9278: .4byte hm_add_c3_without_phase_2
 _081B927C: .4byte CB2_ReturnToField
 	thumb_func_end CB2_ChooseMonForMoveRelearner
 
-	thumb_func_start DoBattlePyramidMonsHaveHeldItem
-DoBattlePyramidMonsHaveHeldItem:
-	push {r4, r5, lr}
-	ldr r1, _081B9290
-	movs r0, #0
-	strh r0, [r1]
-	movs r4, #0
-	adds r5, r1, #0
-	b _081B929A
-	.align 2, 0
-_081B9290: .4byte gSpecialVar_Result
-_081B9294:
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-_081B929A:
-	cmp r4, #2
-	bhi _081B92B4
-	movs r0, #0x64
-	muls r0, r4, r0
-	ldr r1, _081B92BC
-	adds r0, r0, r1
-	movs r1, #0xc
-	bl GetMonData
-	cmp r0, #0
-	beq _081B9294
-	movs r0, #1
-	strh r0, [r5]
-_081B92B4:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B92BC: .4byte gPlayerParty
-	thumb_func_end DoBattlePyramidMonsHaveHeldItem
+	.section .text.b6510_after_dobattlepyramidmonshavehelditem, "ax", %progbits
 
 	thumb_func_start BattlePyramidChooseMonHeldItems
 BattlePyramidChooseMonHeldItems:
@@ -17381,74 +17205,9 @@ _081B9324: .4byte Task_HandleChooseMonInput
 _081B9328: .4byte BufferMonSelection
 	thumb_func_end Task_BattlePyramidChooseMonHeldItems
 
-	thumb_func_start MoveDeleterChooseMoveToForget
-MoveDeleterChooseMoveToForget:
-	push {lr}
-	sub sp, #4
-	ldr r1, _081B9358
-	ldr r0, _081B935C
-	ldrb r2, [r0]
-	ldr r0, _081B9360
-	ldrb r3, [r0]
-	subs r3, #1
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	ldr r0, _081B9364
-	str r0, [sp]
-	movs r0, #3
-	bl ShowPokemonSummaryScreen
-	ldr r1, _081B9368
-	ldr r0, _081B936C
-	str r0, [r1]
-	add sp, #4
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B9358: .4byte gPlayerParty
-_081B935C: .4byte gSpecialVar_0x8004
-_081B9360: .4byte gPlayerPartyCount
-_081B9364: .4byte CB2_ReturnToField
-_081B9368: .4byte gFieldCallback
-_081B936C: .4byte FieldCallback_ReturnToEventScript2
-	thumb_func_end MoveDeleterChooseMoveToForget
+	.section .text.b6510_after_movedeleterchoosemovetoforget, "ax", %progbits
 
-	thumb_func_start GetNumMovesSelectedMonHas
-GetNumMovesSelectedMonHas:
-	push {r4, r5, lr}
-	ldr r1, _081B93AC
-	movs r0, #0
-	strh r0, [r1]
-	movs r4, #0
-	adds r5, r1, #0
-_081B937C:
-	ldr r0, _081B93B0
-	ldrh r1, [r0]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _081B93B4
-	adds r0, r0, r1
-	adds r1, r4, #0
-	adds r1, #0xd
-	bl GetMonData
-	cmp r0, #0
-	beq _081B939A
-	ldrh r0, [r5]
-	adds r0, #1
-	strh r0, [r5]
-_081B939A:
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #3
-	bls _081B937C
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B93AC: .4byte gSpecialVar_Result
-_081B93B0: .4byte gSpecialVar_0x8004
-_081B93B4: .4byte gPlayerParty
-	thumb_func_end GetNumMovesSelectedMonHas
+	.section .text.b6510_after_getnummovesselectedmonhas, "ax", %progbits
 
 	thumb_func_start BufferMoveDeleterNicknameAndMove
 BufferMoveDeleterNicknameAndMove:
@@ -17665,37 +17424,7 @@ ShiftMoveSlot:
 _081B9578: .4byte gPPUpGetMask
 	thumb_func_end ShiftMoveSlot
 
-	thumb_func_start IsSelectedMonEgg
-IsSelectedMonEgg:
-	push {lr}
-	ldr r0, _081B95A0
-	ldrh r1, [r0]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _081B95A4
-	adds r0, r0, r1
-	movs r1, #0x2d
-	bl GetMonData
-	adds r1, r0, #0
-	cmp r1, #0
-	beq _081B95AC
-	ldr r1, _081B95A8
-	movs r0, #1
-	strh r0, [r1]
-	b _081B95B0
-	.align 2, 0
-_081B95A0: .4byte gSpecialVar_0x8004
-_081B95A4: .4byte gPlayerParty
-_081B95A8: .4byte gSpecialVar_Result
-_081B95AC:
-	ldr r0, _081B95B4
-	strh r1, [r0]
-_081B95B0:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B95B4: .4byte gSpecialVar_Result
-	thumb_func_end IsSelectedMonEgg
+	.section .text.b6510_after_isselectedmonegg, "ax", %progbits
 
 	thumb_func_start PartyMenuIsLastMonThatKnowsSurf
 PartyMenuIsLastMonThatKnowsSurf:

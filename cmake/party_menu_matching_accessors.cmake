@@ -234,6 +234,33 @@ add_agbcc_module(B6507_PARTY_MENU_TASK_DOLEARNEDMOVEFANFAREAFTERTEXT party_menu_
 add_agbcc_module(B6507_PARTY_MENU_DISPLAYITEMMUSTBEREMOVEDFIRSTMESSAGE party_menu_b6507_displayitemmustberemovedfirstmessage NO_APPEND
     SOURCE party_menu DEFINES B6507_PARTY_MENU_DISPLAYITEMMUSTBEREMOVEDFIRSTMESSAGE
     SYMBOL_SIZES "DisplayItemMustBeRemovedFirstMessage=56")
+add_agbcc_module(B6510_PARTY_MENU_USINGHPEVITEMONSHEDINJA party_menu_b6510_usinghpevitemonshedinja NO_APPEND
+    SOURCE party_menu DEFINES B6510_PARTY_MENU_USINGHPEVITEMONSHEDINJA
+    SYMBOL_SIZES "UsingHPEVItemOnShedinja=52")
+add_agbcc_module(B6510_PARTY_MENU_TASK_CLOSEPARTYMENUAFTERTEXT party_menu_b6510_task_closepartymenuaftertext NO_APPEND
+    SOURCE party_menu DEFINES B6510_PARTY_MENU_TASK_CLOSEPARTYMENUAFTERTEXT
+    SYMBOL_SIZES "Task_ClosePartyMenuAfterText=52")
+add_agbcc_module(B6510_PARTY_MENU_GETPARTYSLOTENTRYSTATUS party_menu_b6510_getpartyslotentrystatus NO_APPEND
+    SOURCE party_menu DEFINES B6510_PARTY_MENU_GETPARTYSLOTENTRYSTATUS
+    SYMBOL_SIZES "GetPartySlotEntryStatus=64")
+add_agbcc_module(B6510_PARTY_MENU_CHOOSEPARTYMONBYMENUTYPE party_menu_b6510_choosepartymonbymenutype NO_APPEND
+    SOURCE party_menu DEFINES B6510_PARTY_MENU_CHOOSEPARTYMONBYMENUTYPE
+    SYMBOL_SIZES "ChoosePartyMonByMenuType=60")
+add_agbcc_module(B6510_PARTY_MENU_BUFFERMONSELECTION party_menu_b6510_buffermonselection NO_APPEND
+    SOURCE party_menu DEFINES B6510_PARTY_MENU_BUFFERMONSELECTION
+    SYMBOL_SIZES "BufferMonSelection=56")
+add_agbcc_module(B6510_PARTY_MENU_DOBATTLEPYRAMIDMONSHAVEHELDITEM party_menu_b6510_dobattlepyramidmonshavehelditem NO_APPEND
+    SOURCE party_menu DEFINES B6510_PARTY_MENU_DOBATTLEPYRAMIDMONSHAVEHELDITEM
+    SYMBOL_SIZES "DoBattlePyramidMonsHaveHeldItem=64")
+add_agbcc_module(B6510_PARTY_MENU_MOVEDELETERCHOOSEMOVETOFORGET party_menu_b6510_movedeleterchoosemovetoforget NO_APPEND
+    SOURCE party_menu DEFINES B6510_PARTY_MENU_MOVEDELETERCHOOSEMOVETOFORGET
+    SYMBOL_SIZES "MoveDeleterChooseMoveToForget=68")
+add_agbcc_module(B6510_PARTY_MENU_GETNUMMOVESSELECTEDMONHAS party_menu_b6510_getnummovesselectedmonhas NO_APPEND
+    SOURCE party_menu DEFINES B6510_PARTY_MENU_GETNUMMOVESSELECTEDMONHAS
+    SYMBOL_SIZES "GetNumMovesSelectedMonHas=72")
+add_agbcc_module(B6510_PARTY_MENU_ISSELECTEDMONEGG party_menu_b6510_isselectedmonegg NO_APPEND
+    SOURCE party_menu DEFINES B6510_PARTY_MENU_ISSELECTEDMONEGG
+    SYMBOL_SIZES "IsSelectedMonEgg=60")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -341,8 +368,12 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_party_menu_get_status_condition_and_update_object)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_loadpartymenuailmentgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_loadpartymenuailmentgfx)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6510_usinghpevitemonshedinja.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_usinghpevitemonshedinja)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6435_isitemflute.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_isitemflute)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6510_task_closepartymenuaftertext.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_task_closepartymenuaftertext)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_ismovehm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_ismovehm)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6505_monknowsmove.o\"(.text)\n"
@@ -375,6 +406,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_choosemontogivemailfrommailbox)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6453_clearselectedpartyorder.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6453_after_clearselectedpartyorder)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6510_getpartyslotentrystatus.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_getpartyslotentrystatus)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_haspartyslotalreadybeenselected)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o\"(.text)\n"
@@ -397,8 +430,20 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6439_after_movemultipartymenuboxsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6470_choosemonfordaycare.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6470_after_choosemonfordaycare)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6510_choosepartymonbymenutype.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_choosepartymonbymenutype)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6510_buffermonselection.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_buffermonselection)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_hm_add_c3_without_phase_2)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6510_dobattlepyramidmonshavehelditem.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_dobattlepyramidmonshavehelditem)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6510_movedeleterchoosemovetoforget.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_movedeleterchoosemovetoforget)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6510_getnummovesselectedmonhas.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_getnummovesselectedmonhas)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6510_isselectedmonegg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_isselectedmonegg)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -486,6 +531,15 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6507_cancelparticipationprompt.o"
         "${C_BUILD_DIR}/party_menu_b6507_task_dolearnedmovefanfareaftertext.o"
         "${C_BUILD_DIR}/party_menu_b6507_displayitemmustberemovedfirstmessage.o"
+        "${C_BUILD_DIR}/party_menu_b6510_usinghpevitemonshedinja.o"
+        "${C_BUILD_DIR}/party_menu_b6510_task_closepartymenuaftertext.o"
+        "${C_BUILD_DIR}/party_menu_b6510_getpartyslotentrystatus.o"
+        "${C_BUILD_DIR}/party_menu_b6510_choosepartymonbymenutype.o"
+        "${C_BUILD_DIR}/party_menu_b6510_buffermonselection.o"
+        "${C_BUILD_DIR}/party_menu_b6510_dobattlepyramidmonshavehelditem.o"
+        "${C_BUILD_DIR}/party_menu_b6510_movedeleterchoosemovetoforget.o"
+        "${C_BUILD_DIR}/party_menu_b6510_getnummovesselectedmonhas.o"
+        "${C_BUILD_DIR}/party_menu_b6510_isselectedmonegg.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -568,4 +622,13 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6507_cancelparticipationprompt.o"
         "${C_BUILD_DIR}/party_menu_b6507_task_dolearnedmovefanfareaftertext.o"
         "${C_BUILD_DIR}/party_menu_b6507_displayitemmustberemovedfirstmessage.o"
+        "${C_BUILD_DIR}/party_menu_b6510_usinghpevitemonshedinja.o"
+        "${C_BUILD_DIR}/party_menu_b6510_task_closepartymenuaftertext.o"
+        "${C_BUILD_DIR}/party_menu_b6510_getpartyslotentrystatus.o"
+        "${C_BUILD_DIR}/party_menu_b6510_choosepartymonbymenutype.o"
+        "${C_BUILD_DIR}/party_menu_b6510_buffermonselection.o"
+        "${C_BUILD_DIR}/party_menu_b6510_dobattlepyramidmonshavehelditem.o"
+        "${C_BUILD_DIR}/party_menu_b6510_movedeleterchoosemovetoforget.o"
+        "${C_BUILD_DIR}/party_menu_b6510_getnummovesselectedmonhas.o"
+        "${C_BUILD_DIR}/party_menu_b6510_isselectedmonegg.o"
     VERBATIM)

@@ -1,3 +1,15 @@
+#if defined(B6510_EASY_CHAT_CANPHRASEFITINXROWSYCOLS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 GetEasyChatWordStringLength(u16);
+u8 CanPhraseFitInXRowsYCols(const u16 *words,u8 cols,u8 rows,u16 max){u8 i,j;u16 len;for(i=0;i<rows;i++){len=(u16)(cols-1);for(j=0;j<cols;j++){len=(u16)(len+GetEasyChatWordStringLength(*words++));}if(len>max)return 1;}return 0;}
+
+#else
 #if defined(B6507_EASY_CHAT_INITLOWERWINDOWSCROLL)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -662,3 +674,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6502 proven ROM-exact pure-C slices */
 
 #endif /* Batch6507 proven ROM-exact pure-C slices */
+
+#endif /* Batch6510 proven ROM-exact pure-C slices */

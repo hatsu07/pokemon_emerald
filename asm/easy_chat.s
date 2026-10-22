@@ -8761,72 +8761,7 @@ _0811F29A:
 _0811F2A0: .4byte gText_ThreeQuestionMarks_Copy_EasyChat
 	thumb_func_end GetEasyChatWordStringLength
 
-	thumb_func_start CanPhraseFitInXRowsYCols
-CanPhraseFitInXRowsYCols:
-	push {r4, r5, r6, r7, lr}
-	mov r7, sl
-	mov r6, sb
-	mov r5, r8
-	push {r5, r6, r7}
-	sub sp, #4
-	adds r6, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	mov r8, r2
-	lsls r3, r3, #0x10
-	lsrs r3, r3, #0x10
-	mov sl, r3
-	movs r7, #0
-	cmp r7, r8
-	bhs _0811F306
-	subs r0, r1, #1
-	lsls r0, r0, #0x10
-	mov sb, r0
-_0811F2CE:
-	mov r0, sb
-	lsrs r4, r0, #0x10
-	movs r5, #0
-	cmp r5, r1
-	bhs _0811F2F4
-_0811F2D8:
-	ldrh r0, [r6]
-	adds r6, #2
-	str r1, [sp]
-	bl GetEasyChatWordStringLength
-	adds r0, r4, r0
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	adds r0, r5, #1
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r1, [sp]
-	cmp r5, r1
-	blo _0811F2D8
-_0811F2F4:
-	cmp r4, sl
-	bls _0811F2FC
-	movs r0, #1
-	b _0811F308
-_0811F2FC:
-	adds r0, r7, #1
-	lsls r0, r0, #0x18
-	lsrs r7, r0, #0x18
-	cmp r7, r8
-	blo _0811F2CE
-_0811F306:
-	movs r0, #0
-_0811F308:
-	add sp, #4
-	pop {r3, r4, r5}
-	mov r8, r3
-	mov sb, r4
-	mov sl, r5
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	thumb_func_end CanPhraseFitInXRowsYCols
+	.section .text.b6510_after_canphrasefitinxrowsycols, "ax", %progbits
 
 	thumb_func_start GetRandomEasyChatWordFromGroup
 GetRandomEasyChatWordFromGroup:
