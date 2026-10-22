@@ -1814,37 +1814,7 @@ _0811B91A:
 	bx r1
 	thumb_func_end HandleEasyChatInput_ConfirmLyricsYesNo
 
-	thumb_func_start StartConfirmExitPrompt
-StartConfirmExitPrompt:
-	push {lr}
-	ldr r1, _0811B940
-	ldr r2, [r1]
-	ldrb r0, [r2]
-	cmp r0, #0x13
-	beq _0811B930
-	cmp r0, #0xb
-	bne _0811B944
-_0811B930:
-	ldrb r0, [r2, #4]
-	strb r0, [r2, #8]
-	ldr r1, [r1]
-	movs r0, #8
-	strb r0, [r1, #4]
-	movs r0, #0x22
-	b _0811B950
-	.align 2, 0
-_0811B940: .4byte sEasyChatScreen
-_0811B944:
-	ldrb r0, [r2, #4]
-	strb r0, [r2, #8]
-	ldr r1, [r1]
-	movs r0, #4
-	strb r0, [r1, #4]
-	movs r0, #5
-_0811B950:
-	pop {r1}
-	bx r1
-	thumb_func_end StartConfirmExitPrompt
+	.section .text.b6470_after_startconfirmexitprompt, "ax", %progbits
 
 	thumb_func_start DoDeleteAllButton
 DoDeleteAllButton:
@@ -9418,32 +9388,7 @@ _0811F4C8: .4byte gSaveBlock1Ptr
 _0811F4CC: .4byte 0x00002E20
 	thumb_func_end UnlockTrendySaying
 
-	thumb_func_start GetNumTrendySayingsUnlocked
-GetNumTrendySayingsUnlocked:
-	push {r4, r5, lr}
-	movs r4, #0
-	movs r5, #0
-_0811F4D6:
-	adds r0, r4, #0
-	bl IsTrendySayingUnlocked
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0811F4E8
-	adds r0, r5, #1
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-_0811F4E8:
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #0x20
-	bls _0811F4D6
-	adds r0, r5, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetNumTrendySayingsUnlocked
+	.section .text.b6470_after_getnumtrendysayingsunlocked, "ax", %progbits
 
 	thumb_func_start UnlockRandomTrendySaying
 UnlockRandomTrendySaying:

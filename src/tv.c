@@ -1,3 +1,23 @@
+#if defined(B6470_TV_TV_GETNICKNAMESUMMOD8)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+u8 TV_GetNicknameSumMod8(u8 *name){u16 sum=0;u8 n=0;if(name[4]!=255){u8 *s=name+4;do{sum=(u16)(sum+s[n]);n=(u8)(n+1);if(n>10)break;}while(s[n]!=255);}return sum&7;}
+#elif defined(B6470_TV_CHANGEPOKEMONNICKNAME_CB)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_0x8004;extern u8 gPlayerParty[];extern u8 gStringVar2[];extern void SetMonData(void*,u8,void*);extern void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
+void ChangePokemonNickname_CB(void){u32 i=gSpecialVar_0x8004;SetMonData(gPlayerParty+i*100,2,gStringVar2);CB2_ReturnToFieldContinueScriptPlayMapMusic();}
+#else
 #if defined(B6465_TV_UPDATEMASSOUTBREAKTIMELEFT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -326,3 +346,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6462 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */

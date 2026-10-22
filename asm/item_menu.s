@@ -6264,32 +6264,7 @@ _081ADF04:
 _081ADF0C: .4byte gBagMenu
 	thumb_func_end bag_menu_RemoveBagItem_message_window
 
-	thumb_func_start BagMenu_YesNo
-BagMenu_YesNo:
-	push {lr}
-	sub sp, #0x10
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x15
-	ldr r3, _081ADF3C
-	adds r1, r1, r3
-	movs r3, #2
-	str r3, [sp]
-	movs r3, #1
-	str r3, [sp, #4]
-	movs r3, #0xe
-	str r3, [sp, #8]
-	str r2, [sp, #0xc]
-	movs r2, #1
-	movs r3, #0
-	bl CreateYesNoMenuWithCallbacks
-	add sp, #0x10
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ADF3C: .4byte sContextMenuWindowTemplates
-	thumb_func_end BagMenu_YesNo
+	.section .text.b6470_after_bagmenu_yesno, "ax", %progbits
 
 	thumb_func_start bag_menu_AddMoney_window
 bag_menu_AddMoney_window:

@@ -13739,29 +13739,7 @@ _081B6D98: .4byte gPlayerPartyCount
 _081B6D9C: .4byte CB2_ReturnToPartyMenuWhileLearningMove
 	thumb_func_end CB2_ShowSummaryScreenToForgetMove
 
-	thumb_func_start CB2_ReturnToPartyMenuWhileLearningMove
-CB2_ReturnToPartyMenuWhileLearningMove:
-	push {lr}
-	sub sp, #0xc
-	movs r0, #0x7f
-	str r0, [sp]
-	ldr r0, _081B6DC4
-	str r0, [sp, #4]
-	ldr r0, _081B6DC8
-	ldr r0, [r0]
-	str r0, [sp, #8]
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	movs r3, #1
-	bl InitPartyMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B6DC4: .4byte Task_ReturnToPartyMenuWhileLearningMove
-_081B6DC8: .4byte gPartyMenu
-	thumb_func_end CB2_ReturnToPartyMenuWhileLearningMove
+	.section .text.b6470_after_cb2_returntopartymenuwhilelearningmove, "ax", %progbits
 
 	thumb_func_start Task_ReturnToPartyMenuWhileLearningMove
 Task_ReturnToPartyMenuWhileLearningMove:
@@ -16650,28 +16628,7 @@ _081B85A0: .4byte gText_CancelChallenge
 
 	.section .text.b6465_after_choosemonformovetutor, "ax", %progbits
 
-	thumb_func_start ChooseMonForWirelessMinigame
-ChooseMonForWirelessMinigame:
-	push {lr}
-	sub sp, #0xc
-	movs r0, #1
-	str r0, [sp]
-	ldr r0, _081B861C
-	str r0, [sp, #4]
-	ldr r0, _081B8620
-	str r0, [sp, #8]
-	movs r0, #0xb
-	movs r1, #0
-	movs r2, #0xd
-	movs r3, #0
-	bl InitPartyMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B861C: .4byte Task_HandleChooseMonInput
-_081B8620: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
-	thumb_func_end ChooseMonForWirelessMinigame
+	.section .text.b6470_after_choosemonforwirelessminigame, "ax", %progbits
 
 	thumb_func_start GetPartyLayoutFromBattleType
 GetPartyLayoutFromBattleType:
@@ -17894,28 +17851,7 @@ _081B8FC0: .4byte sPartyMenuBoxes
 _081B8FC4: .4byte gMultiPartnerParty
 	thumb_func_end SlideMultiPartyMenuBoxSpritesOneStep
 
-	thumb_func_start ChooseMonForDaycare
-ChooseMonForDaycare:
-	push {lr}
-	sub sp, #0xc
-	movs r0, #0xf
-	str r0, [sp]
-	ldr r0, _081B8FEC
-	str r0, [sp, #4]
-	ldr r0, _081B8FF0
-	str r0, [sp, #8]
-	movs r0, #6
-	movs r1, #0
-	movs r2, #0
-	movs r3, #0
-	bl InitPartyMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B8FEC: .4byte Task_HandleChooseMonInput
-_081B8FF0: .4byte BufferMonSelection
-	thumb_func_end ChooseMonForDaycare
+	.section .text.b6470_after_choosemonfordaycare, "ax", %progbits
 
 	thumb_func_start ChoosePartyMonByMenuType
 ChoosePartyMonByMenuType:

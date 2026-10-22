@@ -116,6 +116,9 @@ add_agbcc_module(B6465_NAMING_SCREEN_SPRITECB_PAGESWAP naming_screen_b6465_sprit
 add_agbcc_module(B6465_NAMING_SCREEN_KEYBOARDKEYHANDLER_PAGE naming_screen_b6465_keyboardkeyhandler_page NO_APPEND
     SOURCE naming_screen DEFINES B6465_NAMING_SCREEN_KEYBOARDKEYHANDLER_PAGE
     SYMBOL_SIZES "KeyboardKeyHandler_Page=40")
+add_agbcc_module(B6470_NAMING_SCREEN_SQUISHCURSOR naming_screen_b6470_squishcursor NO_APPEND
+    SOURCE naming_screen DEFINES B6470_NAMING_SCREEN_SQUISHCURSOR
+    SYMBOL_SIZES "SquishCursor=44")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -147,6 +150,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6389_after_getcursorpos)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6442_namingscreen_movecursortookbutton.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6442_after_namingscreen_movecursortookbutton)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6470_squishcursor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6470_after_squishcursor)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6392_startpageswapbuttonanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6392_after_startpageswapbuttonanim)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6465_spritecb_pageswap.o\"(.text)\n"
@@ -233,6 +238,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6460_drawbgtilemap.o"
         "${C_BUILD_DIR}/naming_screen_b6465_spritecb_pageswap.o"
         "${C_BUILD_DIR}/naming_screen_b6465_keyboardkeyhandler_page.o"
+        "${C_BUILD_DIR}/naming_screen_b6470_squishcursor.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -270,4 +276,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6460_drawbgtilemap.o"
         "${C_BUILD_DIR}/naming_screen_b6465_spritecb_pageswap.o"
         "${C_BUILD_DIR}/naming_screen_b6465_keyboardkeyhandler_page.o"
+        "${C_BUILD_DIR}/naming_screen_b6470_squishcursor.o"
     VERBATIM)

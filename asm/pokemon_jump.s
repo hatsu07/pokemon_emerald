@@ -4888,25 +4888,7 @@ _0802CD30: .4byte sPokemonJumpVineYCoords
 _0802CD34: .4byte 0x000081D0
 	thumb_func_end UpdateVineAnim
 
-	thumb_func_start StartPokeJumpCountdown
-StartPokeJumpCountdown:
-	push {r4, lr}
-	sub sp, #4
-	adds r4, r0, #0
-	movs r0, #0
-	str r0, [sp]
-	movs r0, #9
-	movs r1, #7
-	movs r2, #0x78
-	movs r3, #0x50
-	bl StartMinigameCountdown
-	adds r0, r4, #0
-	bl Gfx_ResetMonSpriteSubpriorities
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end StartPokeJumpCountdown
+	.section .text.b6470_after_startpokejumpcountdown, "ax", %progbits
 
 	thumb_func_start IsPokeJumpCountdownRunning
 IsPokeJumpCountdownRunning:
@@ -4943,15 +4925,7 @@ _0802CD98: .4byte Task_RunPokeJumpGfxFunc
 _0802CD9C: .4byte LoadPokeJumpGfx
 	thumb_func_end StartPokeJumpGfx
 
-	thumb_func_start FreeWindowsAndDigitObj
-FreeWindowsAndDigitObj:
-	push {lr}
-	bl FreeAllWindowBuffers
-	bl DigitObjUtil_Free
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end FreeWindowsAndDigitObj
+	.section .text.b6470_after_freewindowsanddigitobj, "ax", %progbits
 
 	.section .text.b6363_after_initpokejumpgfx, "ax", %progbits
 
@@ -6549,18 +6523,7 @@ _0802DA58: .4byte sSpritePalette_Digits
 
 	.section .text.b6465_after_printscore, "ax", %progbits
 
-	thumb_func_start PrintJumpsInRow
-PrintJumpsInRow:
-	push {lr}
-	adds r1, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	movs r0, #1
-	bl DigitObjUtil_PrintNumOn
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PrintJumpsInRow
+	.section .text.b6470_after_printjumpsinrow, "ax", %progbits
 
 	.section .text.b6426_after_startmonhitshake, "ax", %progbits
 
@@ -6568,17 +6531,7 @@ PrintJumpsInRow:
 
 	.section .text.b6460_after_ismonhitshakeactive, "ax", %progbits
 
-	thumb_func_start StopMonHitFlash
-StopMonHitFlash:
-	push {lr}
-	ldr r0, _0802DAD4
-	ldr r0, [r0]
-	bl Gfx_StopMonHitFlash
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802DAD4: .4byte sPokemonJumpGfx
-	thumb_func_end StopMonHitFlash
+	.section .text.b6470_after_stopmonhitflash, "ax", %progbits
 
 	.section .text.b6458_after_resetmonspritesubpriorities, "ax", %progbits
 

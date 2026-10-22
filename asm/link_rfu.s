@@ -8529,25 +8529,7 @@ _0800FD8C: .4byte 0x991
 _0800FD90: .4byte SendReadyCloseLink
 	thumb_func_end Task_TryReadyCloseLink
 
-	thumb_func_start task_add_05_task_del_08FA224_when_no_RfuFunc
-task_add_05_task_del_08FA224_when_no_RfuFunc:
-	push {r4, lr}
-	ldr r4, _0800FDB4
-	adds r0, r4, #0
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0800FDAC
-	adds r0, r4, #0
-	movs r1, #5
-	bl CreateTask
-_0800FDAC:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800FDB4: .4byte Task_TryReadyCloseLink
-	thumb_func_end task_add_05_task_del_08FA224_when_no_RfuFunc
+	.section .text.b6470_after_task_add_05_task_del_08fa224_when_no_rfufunc, "ax", %progbits
 
 	thumb_func_start SendReadyExitStandbyUntilAllReady
 SendReadyExitStandbyUntilAllReady:
@@ -10219,26 +10201,7 @@ _08010B78: .4byte gHostRfuGameData
 _08010B7C: .4byte gHostRfuUsername
 	thumb_func_end UpdateGameData_GroupLockedIn
 
-	thumb_func_start UpdateGameData_SetActivity
-UpdateGameData_SetActivity:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0
-	beq _08010B8E
-	bl SetHostRfuGameData
-_08010B8E:
-	ldr r2, _08010BA0
-	ldr r3, _08010BA4
-	movs r0, #0
-	movs r1, #2
-	bl rfu_REQ_configGameData
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08010BA0: .4byte gHostRfuGameData
-_08010BA4: .4byte gHostRfuUsername
-	thumb_func_end UpdateGameData_SetActivity
+	.section .text.b6470_after_updategamedata_setactivity, "ax", %progbits
 
 	thumb_func_start SetUnionRoomChatPlayerData
 SetUnionRoomChatPlayerData:
@@ -11576,26 +11539,7 @@ _080116B4: .4byte nullsub_14
 _080116B8: .4byte sRfuLinkWork8
 	thumb_func_end CreateTask_RfuIdle
 
-	thumb_func_start DestroyTask_RfuIdle
-DestroyTask_RfuIdle:
-	push {lr}
-	ldr r0, _080116DC
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	bne _080116D6
-	ldr r0, _080116E0
-	adds r0, #0x66
-	ldrb r0, [r0]
-	bl DestroyTask
-_080116D6:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080116DC: .4byte nullsub_14
-_080116E0: .4byte sRfuLinkWork8
-	thumb_func_end DestroyTask_RfuIdle
+	.section .text.b6470_after_destroytask_rfuidle, "ax", %progbits
 
 	thumb_func_start CB2_RfuIdle
 CB2_RfuIdle:

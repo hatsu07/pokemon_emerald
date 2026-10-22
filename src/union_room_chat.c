@@ -1,3 +1,14 @@
+#if defined(B6470_UNION_ROOM_CHAT_CREATEKEYBOARDCURSORSPRITE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sUnionRoomChatSpriteTemplate_KeyboardCursor[];extern u8 *sSpriteWork;extern u8 gSprites[];extern u8 CreateSprite(void*,s16,s16,u8);
+void CreateKeyboardCursorSprite(void){u8 n=CreateSprite(sUnionRoomChatSpriteTemplate_KeyboardCursor,10,24,0);*(u8**)sSpriteWork=gSprites+(u32)n*68;}
+#else
 #if defined(B6465_UNION_ROOM_CHAT_PREPARESENDBUFFER_CHAT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -342,3 +353,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */

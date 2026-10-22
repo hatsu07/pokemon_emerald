@@ -1,3 +1,14 @@
+#if defined(B6470_LINK_SENDRECVDONE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sLinkWork44[];
+void SendRecvDone(void){u8 *p=sLinkWork44;if(p[0x17]==8){p[0x16]=0;p[0x17]=0;}else if(p[0]){*(volatile u16*)0x0400010e|=0x80;}}
+#else
 #if defined(B6467_LINK_GETMULTIPLAYERID)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -427,3 +438,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6462 proven ROM-exact pure-C slices */
 
 #endif /* Batch6467 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */

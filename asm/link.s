@@ -4805,34 +4805,7 @@ _0800B880: .4byte REG_TM3CNT_L
 _0800B884: .4byte 0x0000FF3B
 	thumb_func_end StopTimer
 
-	thumb_func_start SendRecvDone
-SendRecvDone:
-	push {lr}
-	ldr r1, _0800B89C
-	ldrb r0, [r1, #0x17]
-	cmp r0, #8
-	bne _0800B8A0
-	movs r0, #0
-	strb r0, [r1, #0x16]
-	strb r0, [r1, #0x17]
-	b _0800B8B0
-	.align 2, 0
-_0800B89C: .4byte sLinkWork44
-_0800B8A0:
-	ldrb r0, [r1]
-	cmp r0, #0
-	beq _0800B8B0
-	ldr r0, _0800B8B4
-	ldrh r1, [r0]
-	movs r2, #0x80
-	orrs r1, r2
-	strh r1, [r0]
-_0800B8B0:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800B8B4: .4byte REG_TM3CNT_H
-	thumb_func_end SendRecvDone
+	.section .text.b6470_after_sendrecvdone, "ax", %progbits
 
 	thumb_func_start ResetSendBuffer
 ResetSendBuffer:

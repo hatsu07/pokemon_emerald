@@ -117,6 +117,15 @@ add_agbcc_module(B6465_PARTY_MENU_CHOOSEMONTOGIVEMAILFROMMAILBOX party_menu_b646
 add_agbcc_module(B6465_PARTY_MENU_CHOOSEMONFORMOVETUTOR party_menu_b6465_choosemonformovetutor NO_APPEND
     SOURCE party_menu DEFINES B6465_PARTY_MENU_CHOOSEMONFORMOVETUTOR
     SYMBOL_SIZES "ChooseMonForMoveTutor=44")
+add_agbcc_module(B6470_PARTY_MENU_CB2_RETURNTOPARTYMENUWHILELEARNINGMOVE party_menu_b6470_cb2_returntopartymenuwhilelearningmove NO_APPEND
+    SOURCE party_menu DEFINES B6470_PARTY_MENU_CB2_RETURNTOPARTYMENUWHILELEARNINGMOVE
+    SYMBOL_SIZES "CB2_ReturnToPartyMenuWhileLearningMove=44")
+add_agbcc_module(B6470_PARTY_MENU_CHOOSEMONFORWIRELESSMINIGAME party_menu_b6470_choosemonforwirelessminigame NO_APPEND
+    SOURCE party_menu DEFINES B6470_PARTY_MENU_CHOOSEMONFORWIRELESSMINIGAME
+    SYMBOL_SIZES "ChooseMonForWirelessMinigame=44")
+add_agbcc_module(B6470_PARTY_MENU_CHOOSEMONFORDAYCARE party_menu_b6470_choosemonfordaycare NO_APPEND
+    SOURCE party_menu DEFINES B6470_PARTY_MENU_CHOOSEMONFORDAYCARE
+    SYMBOL_SIZES "ChooseMonForDaycare=44")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -182,6 +191,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_isitemflute)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_ismovehm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_ismovehm)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6470_cb2_returntopartymenuwhilelearningmove.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6470_after_cb2_returntopartymenuwhilelearningmove)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6458_task_trylearningnextmoveaftertext.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_task_trylearningnextmoveaftertext)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o\"(.text)\n"
@@ -196,12 +207,16 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_choosemonfortradingboard)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6465_choosemonformovetutor.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_choosemonformovetutor)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6470_choosemonforwirelessminigame.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6470_after_choosemonforwirelessminigame)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6453_bufferbattlepartycurrentorder.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6453_after_bufferbattlepartycurrentorder)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_cb2_setupexittobattlescreen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_cb2_setupexittobattlescreen)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6439_movemultipartymenuboxsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6439_after_movemultipartymenuboxsprite)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6470_choosemonfordaycare.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6470_after_choosemonfordaycare)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6435_hm_add_c3_without_phase_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_hm_add_c3_without_phase_2)\n"
     "  }\n"
@@ -252,6 +267,9 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6465_cb2_returntopartymenufromflymap.o"
         "${C_BUILD_DIR}/party_menu_b6465_choosemontogivemailfrommailbox.o"
         "${C_BUILD_DIR}/party_menu_b6465_choosemonformovetutor.o"
+        "${C_BUILD_DIR}/party_menu_b6470_cb2_returntopartymenuwhilelearningmove.o"
+        "${C_BUILD_DIR}/party_menu_b6470_choosemonforwirelessminigame.o"
+        "${C_BUILD_DIR}/party_menu_b6470_choosemonfordaycare.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -295,4 +313,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6465_cb2_returntopartymenufromflymap.o"
         "${C_BUILD_DIR}/party_menu_b6465_choosemontogivemailfrommailbox.o"
         "${C_BUILD_DIR}/party_menu_b6465_choosemonformovetutor.o"
+        "${C_BUILD_DIR}/party_menu_b6470_cb2_returntopartymenuwhilelearningmove.o"
+        "${C_BUILD_DIR}/party_menu_b6470_choosemonforwirelessminigame.o"
+        "${C_BUILD_DIR}/party_menu_b6470_choosemonfordaycare.o"
     VERBATIM)

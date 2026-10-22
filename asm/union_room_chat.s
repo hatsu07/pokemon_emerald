@@ -5128,31 +5128,7 @@ _080205E6:
 
 	.section .text.b6426_after_freesprites, "ax", %progbits
 
-	thumb_func_start CreateKeyboardCursorSprite
-CreateKeyboardCursorSprite:
-	push {lr}
-	ldr r0, _0802062C
-	movs r1, #0xa
-	movs r2, #0x18
-	movs r3, #0
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _08020630
-	ldr r2, [r1]
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	ldr r0, _08020634
-	adds r1, r1, r0
-	str r1, [r2]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802062C: .4byte sUnionRoomChatSpriteTemplate_KeyboardCursor
-_08020630: .4byte sSpriteWork
-_08020634: .4byte gSprites
-	thumb_func_end CreateKeyboardCursorSprite
+	.section .text.b6470_after_createkeyboardcursorsprite, "ax", %progbits
 
 	thumb_func_start SetKeyboardCursorInvisibility
 SetKeyboardCursorInvisibility:

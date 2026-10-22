@@ -1,3 +1,14 @@
+#if defined(B6470_ITEM_MENU_BAGMENU_YESNO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sContextMenuWindowTemplates[];extern void CreateYesNoMenuWithCallbacks(u8,void*,u8,u8,u8,u8,u8,void*);
+void BagMenu_YesNo(u8 bg,u8 win,u8 *callbacks){CreateYesNoMenuWithCallbacks(bg,sContextMenuWindowTemplates+((u32)win<<3),1,0,2,1,14,callbacks);}
+#else
 #if defined(B6467_ITEM_MENU_HANDLEERRORMESSAGE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -279,3 +290,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6467 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */

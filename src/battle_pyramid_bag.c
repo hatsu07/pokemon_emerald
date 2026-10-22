@@ -1,3 +1,24 @@
+#if defined(B6470_BATTLE_PYRAMID_BAG_ADDSCROLLARROW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gPyramidBagMenu;extern u8 gPyramidBagMenuState[];extern u8 AddScrollIndicatorArrowPairParameterized(u32,u32,u32,u32,u32,u32,u32,void*);
+void AddScrollArrow(void){u8 *bag=gPyramidBagMenu;u8 id=bag[0x816];if(id==255){u32 max=(u32)bag[0x821]-bag[0x822];u8 newId=AddScrollIndicatorArrowPairParameterized(2,172,12,148,max,0xb5e,0xb5e,gPyramidBagMenuState+8);gPyramidBagMenu[0x816]=newId;}}
+#elif defined(B6470_BATTLE_PYRAMID_BAG_PRINTONWINDOW_FONT1)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sBattlePyramidBagTextColors[];extern void AddTextPrinterParameterized4(u8,u8,u8,u8,u8,u8,u8*,s8,const u8*);
+void PrintOnWindow_Font1(u8 window,const u8 *str,u8 x,u8 y,u8 speed,u8 advance,s8 space,u8 colors){AddTextPrinterParameterized4(window,1,x,y,speed,advance,sBattlePyramidBagTextColors+(u32)colors*3,space,str);}
+#else
 #if defined(B6465_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGINPUTTASK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -268,3 +289,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6462 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */

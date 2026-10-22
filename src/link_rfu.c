@@ -1,3 +1,34 @@
+#if defined(B6470_LINK_RFU_TASK_ADD_05_TASK_DEL_08FA224_WHEN_NO_RFUFUNC)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Task_TryReadyCloseLink(u8);extern u8 FuncIsActiveTask(BFn);extern u8 CreateTask(BFn,u8);
+void task_add_05_task_del_08FA224_when_no_RfuFunc(void){BFn fn=(BFn)Task_TryReadyCloseLink;if(!FuncIsActiveTask(fn))CreateTask(fn,5);}
+#elif defined(B6470_LINK_RFU_UPDATEGAMEDATA_SETACTIVITY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void SetHostRfuGameData(u8);extern u8 gHostRfuGameData[],gHostRfuUsername[];extern void rfu_REQ_configGameData(u8,u8,u8*,u8*);
+void UpdateGameData_SetActivity(u8 mode){if(mode)SetHostRfuGameData(mode);rfu_REQ_configGameData(0,2,gHostRfuGameData,gHostRfuUsername);}
+#elif defined(B6470_LINK_RFU_DESTROYTASK_RFUIDLE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void nullsub_14(u8);extern u8 FuncIsActiveTask(BFn);extern void DestroyTask(u8);extern u8 sRfuLinkWork8[];
+void DestroyTask_RfuIdle(void){if(FuncIsActiveTask((BFn)nullsub_14)==1)DestroyTask(sRfuLinkWork8[0x66]);}
+#else
 #if defined(B6467_LINK_RFU_COPYHOSTRFUGAMEDATAANDUSERNAME)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -600,3 +631,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6467 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */

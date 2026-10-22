@@ -1,3 +1,24 @@
+#if defined(B6470_SCRCMD_SCRCMD_GOTOSTD)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gStdScripts[];extern u8 PetalburgCity_MapScripts[];extern void ScriptJump(void*,u8*);
+u8 ScrCmd_gotostd(u8 *ctx){u8 *p=*(u8**)(ctx+8);u32 i=*p;*(u8**)(ctx+8)=p+1;if((u8*)(gStdScripts+i)<PetalburgCity_MapScripts){ScriptJump(ctx,gStdScripts[i]);}return 0;}
+#elif defined(B6470_SCRCMD_SCRCMD_CALLSTD)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gStdScripts[];extern u8 PetalburgCity_MapScripts[];extern void ScriptCall(void*,u8*);
+u8 ScrCmd_callstd(u8 *ctx){u8 *p=*(u8**)(ctx+8);u8 id=*p;u8 **dst;*(u8**)(ctx+8)=p+1;dst=gStdScripts+id;if((u8*)dst<PetalburgCity_MapScripts)ScriptCall(ctx,*dst);return 0;}
+#else
 #if defined(B6467_SCRCMD_SCRCMD_COMPARE_LOCAL_TO_LOCAL)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1045,3 +1066,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6467 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */

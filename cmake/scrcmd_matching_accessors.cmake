@@ -434,6 +434,12 @@ add_agbcc_module(B6465_SCRCMD_SCRCMD_COMPARE_ADDR_TO_LOCAL scrcmd_b6465_scrcmd_c
 add_agbcc_module(B6467_SCRCMD_SCRCMD_COMPARE_LOCAL_TO_LOCAL scrcmd_b6467_scrcmd_compare_local_to_local NO_APPEND
     SOURCE scrcmd DEFINES B6467_SCRCMD_SCRCMD_COMPARE_LOCAL_TO_LOCAL
     SYMBOL_SIZES "ScrCmd_compare_local_to_local=48")
+add_agbcc_module(B6470_SCRCMD_SCRCMD_GOTOSTD scrcmd_b6470_scrcmd_gotostd NO_APPEND
+    SOURCE scrcmd DEFINES B6470_SCRCMD_SCRCMD_GOTOSTD
+    SYMBOL_SIZES "ScrCmd_gotostd=48")
+add_agbcc_module(B6470_SCRCMD_SCRCMD_CALLSTD scrcmd_b6470_scrcmd_callstd NO_APPEND
+    SOURCE scrcmd DEFINES B6470_SCRCMD_SCRCMD_CALLSTD
+    SYMBOL_SIZES "ScrCmd_callstd=48")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -471,6 +477,10 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08098e08)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08098e4c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08098e4c)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6470_scrcmd_gotostd.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6470_after_scrcmd_gotostd)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6470_scrcmd_callstd.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6470_after_scrcmd_callstd)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08098f88.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08098f88)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08098f9c.o\"(.text)\n"
@@ -980,6 +990,8 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6462_scrcmd_compare_local_to_value.o"
         "${C_BUILD_DIR}/scrcmd_b6465_scrcmd_compare_addr_to_local.o"
         "${C_BUILD_DIR}/scrcmd_b6467_scrcmd_compare_local_to_local.o"
+        "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_gotostd.o"
+        "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_callstd.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1160,4 +1172,6 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6462_scrcmd_compare_local_to_value.o"
         "${C_BUILD_DIR}/scrcmd_b6465_scrcmd_compare_addr_to_local.o"
         "${C_BUILD_DIR}/scrcmd_b6467_scrcmd_compare_local_to_local.o"
+        "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_gotostd.o"
+        "${C_BUILD_DIR}/scrcmd_b6470_scrcmd_callstd.o"
     VERBATIM)

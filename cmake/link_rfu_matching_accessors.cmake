@@ -166,6 +166,15 @@ add_agbcc_module(B6465_LINK_RFU_REQUESTDISCONNECTSLOTBYTRAINERNAMEANDID link_rfu
 add_agbcc_module(B6467_LINK_RFU_COPYHOSTRFUGAMEDATAANDUSERNAME link_rfu_b6467_copyhostrfugamedataandusername NO_APPEND
     SOURCE link_rfu DEFINES B6467_LINK_RFU_COPYHOSTRFUGAMEDATAANDUSERNAME
     SYMBOL_SIZES "CopyHostRfuGameDataAndUsername=36")
+add_agbcc_module(B6470_LINK_RFU_TASK_ADD_05_TASK_DEL_08FA224_WHEN_NO_RFUFUNC link_rfu_b6470_task_add_05_task_del_08fa224_when_no_rfufunc NO_APPEND
+    SOURCE link_rfu DEFINES B6470_LINK_RFU_TASK_ADD_05_TASK_DEL_08FA224_WHEN_NO_RFUFUNC
+    SYMBOL_SIZES "task_add_05_task_del_08FA224_when_no_RfuFunc=36")
+add_agbcc_module(B6470_LINK_RFU_UPDATEGAMEDATA_SETACTIVITY link_rfu_b6470_updategamedata_setactivity NO_APPEND
+    SOURCE link_rfu DEFINES B6470_LINK_RFU_UPDATEGAMEDATA_SETACTIVITY
+    SYMBOL_SIZES "UpdateGameData_SetActivity=40")
+add_agbcc_module(B6470_LINK_RFU_DESTROYTASK_RFUIDLE link_rfu_b6470_destroytask_rfuidle NO_APPEND
+    SOURCE link_rfu DEFINES B6470_LINK_RFU_DESTROYTASK_RFUIDLE
+    SYMBOL_SIZES "DestroyTask_RfuIdle=40")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -227,6 +236,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_resetsenddatamanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6442_rfu_sendblockrequest.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_rfu_sendblockrequest)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6470_task_add_05_task_del_08fa224_when_no_rfufunc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_task_add_05_task_del_08fa224_when_no_rfufunc)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6397_rfu_setlinkstandbycallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6397_after_rfu_setlinkstandbycallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6403_rfu_stoppartnersearch.o\"(.text)\n"
@@ -247,6 +258,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6453_after_resethostrfugamedata)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6439_sethostrfugamedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6439_after_sethostrfugamedata)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6470_updategamedata_setactivity.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_updategamedata_setactivity)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6368_after_reseterrorstate)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6403_disconnectnewchild.o\"(.text)\n"
@@ -271,6 +284,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6408_after_clearrecvcommands)\n"
     "    \"${C_BUILD_DIR}/link_rfu_isunionroomlistentaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_isunionroomlistentaskactive)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6470_destroytask_rfuidle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_destroytask_rfuidle)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6363_readu16.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6363_after_readu16)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6465_requestdisconnectslotbytrainernameandid.o\"(.text)\n"
@@ -346,6 +361,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_disconnect.o"
         "${C_BUILD_DIR}/link_rfu_b6465_requestdisconnectslotbytrainernameandid.o"
         "${C_BUILD_DIR}/link_rfu_b6467_copyhostrfugamedataandusername.o"
+        "${C_BUILD_DIR}/link_rfu_b6470_task_add_05_task_del_08fa224_when_no_rfufunc.o"
+        "${C_BUILD_DIR}/link_rfu_b6470_updategamedata_setactivity.o"
+        "${C_BUILD_DIR}/link_rfu_b6470_destroytask_rfuidle.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -404,4 +422,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_disconnect.o"
         "${C_BUILD_DIR}/link_rfu_b6465_requestdisconnectslotbytrainernameandid.o"
         "${C_BUILD_DIR}/link_rfu_b6467_copyhostrfugamedataandusername.o"
+        "${C_BUILD_DIR}/link_rfu_b6470_task_add_05_task_del_08fa224_when_no_rfufunc.o"
+        "${C_BUILD_DIR}/link_rfu_b6470_updategamedata_setactivity.o"
+        "${C_BUILD_DIR}/link_rfu_b6470_destroytask_rfuidle.o"
     VERBATIM)

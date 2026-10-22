@@ -1,3 +1,44 @@
+#if defined(B6470_POKEMON_JUMP_STARTPOKEJUMPCOUNTDOWN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void StartMinigameCountdown(u32,u32,u32,u32,u32);extern void Gfx_ResetMonSpriteSubpriorities(void*);
+void StartPokeJumpCountdown(void *gfx){StartMinigameCountdown(9,7,120,80,0);Gfx_ResetMonSpriteSubpriorities(gfx);}
+#elif defined(B6470_POKEMON_JUMP_FREEWINDOWSANDDIGITOBJ)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void FreeAllWindowBuffers(void);extern void DigitObjUtil_Free(void);
+void FreeWindowsAndDigitObj(void){FreeAllWindowBuffers();DigitObjUtil_Free();}
+#elif defined(B6470_POKEMON_JUMP_PRINTJUMPSINROW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void DigitObjUtil_PrintNumOn(u8,u16);
+void PrintJumpsInRow(u16 num){DigitObjUtil_PrintNumOn(1,num);}
+#elif defined(B6470_POKEMON_JUMP_STOPMONHITFLASH)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPokemonJumpGfx;extern void Gfx_StopMonHitFlash(void *);
+void StopMonHitFlash(void){Gfx_StopMonHitFlash(sPokemonJumpGfx);}
+#else
 #if defined(B6465_POKEMON_JUMP_PRINTSCORE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -537,3 +578,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6460 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */

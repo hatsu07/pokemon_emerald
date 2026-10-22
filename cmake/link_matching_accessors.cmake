@@ -117,6 +117,9 @@ add_agbcc_module(B6462_LINK_INITLINK link_b6462_initlink NO_APPEND
 add_agbcc_module(B6467_LINK_GETMULTIPLAYERID link_b6467_getmultiplayerid NO_APPEND
     SOURCE link DEFINES B6467_LINK_GETMULTIPLAYERID
     SYMBOL_SIZES "GetMultiplayerId=40")
+add_agbcc_module(B6470_LINK_SENDRECVDONE link_b6470_sendrecvdone NO_APPEND
+    SOURCE link DEFINES B6470_LINK_SENDRECVDONE
+    SYMBOL_SIZES "SendRecvDone=48")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -210,6 +213,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6421_after_checkmasterorslave)\n"
     "    \"${C_BUILD_DIR}/link_b6451_timer3intr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6451_after_timer3intr)\n"
+    "    \"${C_BUILD_DIR}/link_b6470_sendrecvdone.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6470_after_sendrecvdone)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -261,6 +266,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o"
         "${C_BUILD_DIR}/link_b6462_initlink.o"
         "${C_BUILD_DIR}/link_b6467_getmultiplayerid.o"
+        "${C_BUILD_DIR}/link_b6470_sendrecvdone.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -307,4 +313,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6458_setblockreceivedflag.o"
         "${C_BUILD_DIR}/link_b6462_initlink.o"
         "${C_BUILD_DIR}/link_b6467_getmultiplayerid.o"
+        "${C_BUILD_DIR}/link_b6470_sendrecvdone.o"
     VERBATIM)

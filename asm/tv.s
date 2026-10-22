@@ -7301,39 +7301,7 @@ _080F0674:
 _080F0690: .4byte gStringVar3
 	thumb_func_end TV_FanClubLetter_RandomWordToStringVar3
 
-	thumb_func_start TV_GetNicknameSumMod8
-TV_GetNicknameSumMod8:
-	push {lr}
-	adds r2, r0, #0
-	movs r3, #0
-	movs r1, #0
-	ldrb r0, [r2, #4]
-	cmp r0, #0xff
-	beq _080F06C0
-	adds r2, #4
-_080F06A4:
-	adds r0, r2, r1
-	ldrb r0, [r0]
-	adds r0, r3, r0
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0xa
-	bhi _080F06C0
-	adds r0, r2, r1
-	ldrb r0, [r0]
-	cmp r0, #0xff
-	bne _080F06A4
-_080F06C0:
-	movs r0, #7
-	ands r3, r0
-	adds r0, r3, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end TV_GetNicknameSumMod8
+	.section .text.b6470_after_tv_getnicknamesummod8, "ax", %progbits
 
 	thumb_func_start TV_GetNicknameSubstring
 TV_GetNicknameSubstring:
@@ -7681,26 +7649,7 @@ _080F095C: .4byte gStringVar2
 _080F0960: .4byte ChangePokemonNickname_CB
 	thumb_func_end ChangePokemonNickname
 
-	thumb_func_start ChangePokemonNickname_CB
-ChangePokemonNickname_CB:
-	push {lr}
-	ldr r0, _080F0984
-	ldrh r1, [r0]
-	movs r0, #0x64
-	muls r0, r1, r0
-	ldr r1, _080F0988
-	adds r0, r0, r1
-	ldr r2, _080F098C
-	movs r1, #2
-	bl SetMonData
-	bl CB2_ReturnToFieldContinueScriptPlayMapMusic
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F0984: .4byte gSpecialVar_0x8004
-_080F0988: .4byte gPlayerParty
-_080F098C: .4byte gStringVar2
-	thumb_func_end ChangePokemonNickname_CB
+	.section .text.b6470_after_changepokemonnickname_cb, "ax", %progbits
 
 	thumb_func_start ChangeBoxPokemonNickname
 ChangeBoxPokemonNickname:

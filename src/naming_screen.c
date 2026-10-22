@@ -1,3 +1,14 @@
+#if defined(B6470_NAMING_SCREEN_SQUISHCURSOR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sNamingScreen;extern u8 gSprites[];extern void StartSpriteAnim(u8*,u8);
+void SquishCursor(void){u8 id=sNamingScreen[0x1e23];StartSpriteAnim(gSprites+(u32)id*68,1);}
+#else
 #if defined(B6465_NAMING_SCREEN_SPRITECB_PAGESWAP)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -385,3 +396,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6460 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */

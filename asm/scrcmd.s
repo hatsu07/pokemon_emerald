@@ -79,57 +79,9 @@ _08098CD0: .4byte gSpecials
 	.section .text.scrcmd_after_bulk_08098de4, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08098e08, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08098e4c, "ax", %progbits
-	thumb_func_start ScrCmd_gotostd
-ScrCmd_gotostd:
-	push {lr}
-	adds r2, r0, #0
-	ldr r0, [r2, #8]
-	ldrb r1, [r0]
-	adds r0, #1
-	str r0, [r2, #8]
-	lsls r1, r1, #2
-	ldr r0, _08098EB8
-	adds r1, r1, r0
-	ldr r0, _08098EBC
-	cmp r1, r0
-	bhs _08098EB0
-	ldr r1, [r1]
-	adds r0, r2, #0
-	bl ScriptJump
-_08098EB0:
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08098EB8: .4byte gStdScripts
-_08098EBC: .4byte PetalburgCity_MapScripts
-	thumb_func_end ScrCmd_gotostd
+	.section .text.b6470_after_scrcmd_gotostd, "ax", %progbits
 
-	thumb_func_start ScrCmd_callstd
-ScrCmd_callstd:
-	push {lr}
-	adds r2, r0, #0
-	ldr r0, [r2, #8]
-	ldrb r1, [r0]
-	adds r0, #1
-	str r0, [r2, #8]
-	lsls r1, r1, #2
-	ldr r0, _08098EE8
-	adds r1, r1, r0
-	ldr r0, _08098EEC
-	cmp r1, r0
-	bhs _08098EE0
-	ldr r1, [r1]
-	adds r0, r2, #0
-	bl ScriptCall
-_08098EE0:
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08098EE8: .4byte gStdScripts
-_08098EEC: .4byte PetalburgCity_MapScripts
-	thumb_func_end ScrCmd_callstd
+	.section .text.b6470_after_scrcmd_callstd, "ax", %progbits
 
 	thumb_func_start ScrCmd_gotostd_if
 ScrCmd_gotostd_if:

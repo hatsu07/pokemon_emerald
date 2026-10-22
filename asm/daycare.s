@@ -2230,42 +2230,7 @@ _08070884:
 
 	.section .text.daycare_after_getdaycarecompatibilityscorefromsave, "ax", %progbits
 
-	thumb_func_start SetDaycareCompatibilityString
-SetDaycareCompatibilityString:
-	push {lr}
-	bl GetDaycareCompatibilityScoreFromSave
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	adds r2, r0, #0
-	movs r1, #0
-	cmp r0, #0
-	bne _080708C8
-	movs r1, #3
-_080708C8:
-	cmp r0, #0x14
-	bne _080708CE
-	movs r1, #2
-_080708CE:
-	cmp r0, #0x32
-	bne _080708D4
-	movs r1, #1
-_080708D4:
-	cmp r2, #0x46
-	bne _080708DA
-	movs r1, #0
-_080708DA:
-	ldr r0, _080708EC
-	ldr r2, _080708F0
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldr r1, [r1]
-	bl StringCopy
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080708EC: .4byte gStringVar4
-_080708F0: .4byte sCompatibilityMessages
-	thumb_func_end SetDaycareCompatibilityString
+	.section .text.b6470_after_setdaycarecompatibilitystring, "ax", %progbits
 
 	thumb_func_start NameHasGenderSymbol
 NameHasGenderSymbol:

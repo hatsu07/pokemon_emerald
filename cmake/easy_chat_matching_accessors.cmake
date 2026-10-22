@@ -143,6 +143,12 @@ add_agbcc_module(B6458_EASY_CHAT_DRAWLOWERWINDOW easy_chat_b6458_drawlowerwindow
 add_agbcc_module(B6458_EASY_CHAT_INITIALIZEEASYCHATWORDARRAY easy_chat_b6458_initializeeasychatwordarray NO_APPEND
     SOURCE easy_chat DEFINES B6458_EASY_CHAT_INITIALIZEEASYCHATWORDARRAY
     SYMBOL_SIZES "InitializeEasyChatWordArray=48")
+add_agbcc_module(B6470_EASY_CHAT_STARTCONFIRMEXITPROMPT easy_chat_b6470_startconfirmexitprompt NO_APPEND
+    SOURCE easy_chat DEFINES B6470_EASY_CHAT_STARTCONFIRMEXITPROMPT
+    SYMBOL_SIZES "StartConfirmExitPrompt=52")
+add_agbcc_module(B6470_EASY_CHAT_GETNUMTRENDYSAYINGSUNLOCKED easy_chat_b6470_getnumtrendysayingsunlocked NO_APPEND
+    SOURCE easy_chat DEFINES B6470_EASY_CHAT_GETNUMTRENDYSAYINGSUNLOCKED
+    SYMBOL_SIZES "GetNumTrendySayingsUnlocked=44")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -164,6 +170,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_doquizsetquestioneasychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6442_easychat_freeresources.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_easychat_freeresources)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6470_startconfirmexitprompt.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6470_after_startconfirmexitprompt)\n"
     "    \"${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatbackupstate)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o\"(.text)\n"
@@ -236,6 +244,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6389_after_hidescrollindicators)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6389_hidestartselectbuttons.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6389_after_hidestartselectbuttons)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6470_getnumtrendysayingsunlocked.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6470_after_getnumtrendysayingsunlocked)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6442_easychatisnationalpokedexenabled.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_easychatisnationalpokedexenabled)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o\"(.text)\n"
@@ -302,6 +312,8 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6455_getfooteroptionxoffset.o"
         "${C_BUILD_DIR}/easy_chat_b6458_drawlowerwindow.o"
         "${C_BUILD_DIR}/easy_chat_b6458_initializeeasychatwordarray.o"
+        "${C_BUILD_DIR}/easy_chat_b6470_startconfirmexitprompt.o"
+        "${C_BUILD_DIR}/easy_chat_b6470_getnumtrendysayingsunlocked.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -353,4 +365,6 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6455_getfooteroptionxoffset.o"
         "${C_BUILD_DIR}/easy_chat_b6458_drawlowerwindow.o"
         "${C_BUILD_DIR}/easy_chat_b6458_initializeeasychatwordarray.o"
+        "${C_BUILD_DIR}/easy_chat_b6470_startconfirmexitprompt.o"
+        "${C_BUILD_DIR}/easy_chat_b6470_getnumtrendysayingsunlocked.o"
     VERBATIM)

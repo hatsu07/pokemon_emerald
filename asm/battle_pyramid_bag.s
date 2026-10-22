@@ -869,50 +869,7 @@ _081C4E68: .4byte gStringVar4
 _081C4E6C: .4byte gText_ReturnToVar1
 	thumb_func_end PrintItemDescription
 
-	thumb_func_start AddScrollArrow
-AddScrollArrow:
-	push {r4, lr}
-	sub sp, #0x10
-	ldr r4, _081C4EB8
-	ldr r1, [r4]
-	ldr r2, _081C4EBC
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #0xff
-	bne _081C4EB0
-	adds r2, #0xb
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	adds r2, #1
-	adds r1, r1, r2
-	ldrb r1, [r1]
-	subs r0, r0, r1
-	str r0, [sp]
-	ldr r0, _081C4EC0
-	str r0, [sp, #4]
-	str r0, [sp, #8]
-	ldr r0, _081C4EC4
-	str r0, [sp, #0xc]
-	movs r0, #2
-	movs r1, #0xac
-	movs r2, #0xc
-	movs r3, #0x94
-	bl AddScrollIndicatorArrowPairParameterized
-	ldr r1, [r4]
-	ldr r2, _081C4EBC
-	adds r1, r1, r2
-	strb r0, [r1]
-_081C4EB0:
-	add sp, #0x10
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C4EB8: .4byte gPyramidBagMenu
-_081C4EBC: .4byte 0x816
-_081C4EC0: .4byte 0x00000B5E
-_081C4EC4: .4byte gPyramidBagMenuState + 8
-	thumb_func_end AddScrollArrow
+	.section .text.b6470_after_addscrollarrow, "ax", %progbits
 
 	.section .text.b6462_after_removescrollarrow, "ax", %progbits
 
@@ -3398,52 +3355,7 @@ _081C644C: .4byte sBattlePyramidBagWindowTemplates
 _081C6450: .4byte gStandardMenuPalette
 	thumb_func_end InitPyramidBagWindows
 
-	thumb_func_start PrintOnWindow_Font1
-PrintOnWindow_Font1:
-	push {r4, r5, r6, lr}
-	mov r6, r8
-	push {r6}
-	sub sp, #0x14
-	ldr r4, [sp, #0x28]
-	ldr r6, [sp, #0x2c]
-	ldr r5, [sp, #0x30]
-	mov r8, r5
-	ldr r5, [sp, #0x34]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r6, r6, #0x18
-	lsrs r6, r6, #0x18
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	str r4, [sp]
-	str r6, [sp, #4]
-	lsls r4, r5, #1
-	adds r4, r4, r5
-	ldr r5, _081C64A8
-	adds r4, r4, r5
-	str r4, [sp, #8]
-	mov r4, r8
-	lsls r4, r4, #0x18
-	asrs r4, r4, #0x18
-	str r4, [sp, #0xc]
-	str r1, [sp, #0x10]
-	movs r1, #1
-	bl AddTextPrinterParameterized4
-	add sp, #0x14
-	pop {r3}
-	mov r8, r3
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C64A8: .4byte sBattlePyramidBagTextColors
-	thumb_func_end PrintOnWindow_Font1
+	.section .text.b6470_after_printonwindow_font1, "ax", %progbits
 
 	.section .text.b6426_after_drawtossnumberwindow, "ax", %progbits
 

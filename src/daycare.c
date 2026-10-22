@@ -1,3 +1,14 @@
+#if defined(B6470_DAYCARE_SETDAYCARECOMPATIBILITYSTRING)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetDaycareCompatibilityScoreFromSave(void);extern u8 gStringVar4[];extern const u8 *sCompatibilityMessages[];extern u8 *StringCopy(u8 *,const u8 *);
+void SetDaycareCompatibilityString(void){u8 score=GetDaycareCompatibilityScoreFromSave();u32 i=0;if(score==0)i=3;if(score==20)i=2;if(score==50)i=1;if(score==70)i=0;StringCopy(gStringVar4,sCompatibilityMessages[i]);}
+#else
 #if defined(B6467_DAYCARE_CLEARALLDAYCAREDATA)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -304,3 +315,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6467 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */

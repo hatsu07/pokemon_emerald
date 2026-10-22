@@ -1,3 +1,34 @@
+#if defined(B6470_PARTY_MENU_CB2_RETURNTOPARTYMENUWHILELEARNINGMOVE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Task_ReturnToPartyMenuWhileLearningMove(u8);extern u8 *gPartyMenu;extern void InitPartyMenu(u32,u32,u32,u32,u32,BFn,void*);
+void CB2_ReturnToPartyMenuWhileLearningMove(void){InitPartyMenu(0,0,0,1,127,(BFn)Task_ReturnToPartyMenuWhileLearningMove,gPartyMenu);}
+#elif defined(B6470_PARTY_MENU_CHOOSEMONFORWIRELESSMINIGAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Task_HandleChooseMonInput(u8);extern void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);extern void InitPartyMenu(u32,u32,u32,u32,u32,BFn,BFn);
+void ChooseMonForWirelessMinigame(void){InitPartyMenu(11,0,13,0,1,(BFn)Task_HandleChooseMonInput,CB2_ReturnToFieldContinueScriptPlayMapMusic);}
+#elif defined(B6470_PARTY_MENU_CHOOSEMONFORDAYCARE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Task_HandleChooseMonInput(u8);extern void BufferMonSelection(void);extern void InitPartyMenu(u32,u32,u32,u32,u32,BFn,BFn);
+void ChooseMonForDaycare(void){InitPartyMenu(6,0,0,0,15,(BFn)Task_HandleChooseMonInput,BufferMonSelection);}
+#else
 #if defined(B6465_PARTY_MENU_REMOVELEVELUPSTATSWINDOW)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -455,3 +486,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6460 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */

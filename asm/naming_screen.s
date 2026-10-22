@@ -1967,28 +1967,7 @@ _080E33B4: .4byte sNamingScreen
 _080E33B8: .4byte 0x00001E23
 	thumb_func_end SetCursorFlashing
 
-	thumb_func_start SquishCursor
-SquishCursor:
-	push {lr}
-	ldr r0, _080E33DC
-	ldr r0, [r0]
-	ldr r1, _080E33E0
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _080E33E4
-	adds r0, r0, r1
-	movs r1, #1
-	bl StartSpriteAnim
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E33DC: .4byte sNamingScreen
-_080E33E0: .4byte 0x00001E23
-_080E33E4: .4byte gSprites
-	thumb_func_end SquishCursor
+	.section .text.b6470_after_squishcursor, "ax", %progbits
 
 	thumb_func_start IsCursorAnimFinished
 IsCursorAnimFinished:

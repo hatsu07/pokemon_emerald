@@ -76,6 +76,9 @@ add_agbcc_module(B6465_ITEM_MENU_ALLOCATEBAGITEMLISTBUFFERS item_menu_b6465_allo
 add_agbcc_module(B6467_ITEM_MENU_HANDLEERRORMESSAGE item_menu_b6467_handleerrormessage NO_APPEND
     SOURCE item_menu DEFINES B6467_ITEM_MENU_HANDLEERRORMESSAGE
     SYMBOL_SIZES "HandleErrorMessage=40")
+add_agbcc_module(B6470_ITEM_MENU_BAGMENU_YESNO item_menu_b6470_bagmenu_yesno NO_APPEND
+    SOURCE item_menu DEFINES B6470_ITEM_MENU_BAGMENU_YESNO
+    SYMBOL_SIZES "BagMenu_YesNo=48")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -129,6 +132,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6458_after_itemmenu_confirmquizlady)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_cb2_quizladyexitbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_cb2_quizladyexitbagmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6470_after_bagmenu_yesno)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6442_bag_menu_remove_money_window.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bag_menu_remove_money_window)\n"
     "  }\n"
@@ -163,6 +168,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6458_itemmenu_confirmquizlady.o"
         "${C_BUILD_DIR}/item_menu_b6465_allocatebagitemlistbuffers.o"
         "${C_BUILD_DIR}/item_menu_b6467_handleerrormessage.o"
+        "${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -190,4 +196,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6458_itemmenu_confirmquizlady.o"
         "${C_BUILD_DIR}/item_menu_b6465_allocatebagitemlistbuffers.o"
         "${C_BUILD_DIR}/item_menu_b6467_handleerrormessage.o"
+        "${C_BUILD_DIR}/item_menu_b6470_bagmenu_yesno.o"
     VERBATIM)

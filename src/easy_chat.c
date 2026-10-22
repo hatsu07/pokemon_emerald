@@ -1,3 +1,24 @@
+#if defined(B6470_EASY_CHAT_STARTCONFIRMEXITPROMPT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sEasyChatScreen;
+u32 StartConfirmExitPrompt(void){u8 *p=sEasyChatScreen;u32 state=p[0];if(state==19||state==11){p[8]=p[4];sEasyChatScreen[4]=8;return 0x22;}p[8]=p[4];sEasyChatScreen[4]=4;return 5;}
+#elif defined(B6470_EASY_CHAT_GETNUMTRENDYSAYINGSUNLOCKED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 IsTrendySayingUnlocked(u8);
+u8 GetNumTrendySayingsUnlocked(void){u8 i=0;u8 count=0;do{if(IsTrendySayingUnlocked(i))count=(u8)(count+1);i=(u8)(i+1);}while(i<=32);return count;}
+#else
 #if defined(B6458_EASY_CHAT_DRAWLOWERWINDOW)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -469,3 +490,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6455 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6470 proven ROM-exact pure-C slices */
