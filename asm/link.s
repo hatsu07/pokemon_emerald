@@ -1938,36 +1938,7 @@ _0800A0E0: .4byte 0x0000CCCC
 
 	.section .text.b6480_after_islinktaskfinished, "ax", %progbits
 
-	thumb_func_start GetBlockReceivedStatus
-GetBlockReceivedStatus:
-	push {lr}
-	ldr r0, _0800A138
-	ldrb r0, [r0]
-	cmp r0, #1
-	beq _0800A140
-	ldr r2, _0800A13C
-	ldrb r0, [r2, #3]
-	lsls r0, r0, #3
-	ldrb r1, [r2, #2]
-	lsls r1, r1, #2
-	orrs r0, r1
-	ldrb r1, [r2, #1]
-	lsls r1, r1, #1
-	orrs r0, r1
-	ldrb r1, [r2]
-	orrs r0, r1
-	b _0800A144
-	.align 2, 0
-_0800A138: .4byte gWirelessCommType
-_0800A13C: .4byte sLinkWork21
-_0800A140:
-	bl Rfu_GetBlockReceivedStatus
-_0800A144:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	thumb_func_end GetBlockReceivedStatus
+	.section .text.b6487_after_getblockreceivedstatus, "ax", %progbits
 
 	.section .text.b6458_after_setblockreceivedflag, "ax", %progbits
 

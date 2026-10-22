@@ -1,3 +1,26 @@
+#if defined(B6487_SCRCMD_SCRCMD_GOTOSTD_IF)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gScriptConditionResultTable[];extern u32 gStdScripts[],PetalburgCity_MapScripts[];extern void ScriptJump(void*,const void*);
+u8 ScrCmd_gotostd_if(u8 *ctx){u8 *pc=*(u8**)(ctx+8);u8 condition=*pc++;u8 which;*(u8**)(ctx+8)=pc;which=*pc++;*(u8**)(ctx+8)=pc;if(gScriptConditionResultTable[condition*3+ctx[2]]==1){u32 *p=gStdScripts+which;if((u32)p<(u32)PetalburgCity_MapScripts)ScriptJump(ctx,(const void*)*p);}return 0;}
+
+#elif defined(B6487_SCRCMD_SCRCMD_CALLSTD_IF)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gScriptConditionResultTable[];extern u32 gStdScripts[],PetalburgCity_MapScripts[];extern void ScriptCall(void*,const void*);
+u8 ScrCmd_callstd_if(u8 *ctx){u8 *pc=*(u8**)(ctx+8);u8 condition=*pc++;u8 which;*(u8**)(ctx+8)=pc;which=*pc++;*(u8**)(ctx+8)=pc;if(gScriptConditionResultTable[condition*3+ctx[2]]==1){u32 *p=gStdScripts+which;if((u32)p<(u32)PetalburgCity_MapScripts)ScriptCall(ctx,(const void*)*p);}return 0;}
+
+#else
 #if defined(B6480_SCRCMD_SCRCMD_GETTIME)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1135,3 +1158,5 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6477 proven ROM-exact pure-C slices */
 
 #endif /* Batch6480 proven ROM-exact pure-C slices */
+
+#endif /* Batch6487 proven ROM-exact pure-C slices */

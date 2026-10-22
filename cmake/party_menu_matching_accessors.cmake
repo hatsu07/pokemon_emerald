@@ -156,6 +156,12 @@ add_agbcc_module(B6485_PARTY_MENU_TASK_WRITEMAILTOGIVEMONAFTERTEXT party_menu_b6
 add_agbcc_module(B6485_PARTY_MENU_TASK_WAITAFTERMULTIPARTNERPARTYSLIDEIN party_menu_b6485_task_waitaftermultipartnerpartyslidein NO_APPEND
     SOURCE party_menu DEFINES B6485_PARTY_MENU_TASK_WAITAFTERMULTIPARTNERPARTYSLIDEIN
     SYMBOL_SIZES "Task_WaitAfterMultiPartnerPartySlideIn=48")
+add_agbcc_module(B6487_PARTY_MENU_DISPLAYPARTYPOKEMONHP party_menu_b6487_displaypartypokemonhp NO_APPEND
+    SOURCE party_menu DEFINES B6487_PARTY_MENU_DISPLAYPARTYPOKEMONHP
+    SYMBOL_SIZES "DisplayPartyPokemonHP=48")
+add_agbcc_module(B6487_PARTY_MENU_PARTY_MENU_POKEBALL_OBJECT party_menu_b6487_party_menu_pokeball_object NO_APPEND
+    SOURCE party_menu DEFINES B6487_PARTY_MENU_PARTY_MENU_POKEBALL_OBJECT
+    SYMBOL_SIZES "party_menu_pokeball_object=40")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -189,6 +195,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_drawemptyslot)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6485_displaypartypokemonbardetail.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6485_after_displaypartypokemonbardetail)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6487_displaypartypokemonhp.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6487_after_displaypartypokemonhp)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6465_removelevelupstatswindow.o\"(.text)\n"
@@ -225,6 +233,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6437_after_updatepartymonhelditemsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_loadhelditemicons.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_loadhelditemicons)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6487_party_menu_pokeball_object.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6487_after_party_menu_pokeball_object)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_createsmallpokeballbuttonsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_createsmallpokeballbuttonsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6403_partymenustartspriteanim.o\"(.text)\n"
@@ -330,6 +340,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6485_displaypartypokemonbardetail.o"
         "${C_BUILD_DIR}/party_menu_b6485_task_writemailtogivemonaftertext.o"
         "${C_BUILD_DIR}/party_menu_b6485_task_waitaftermultipartnerpartyslidein.o"
+        "${C_BUILD_DIR}/party_menu_b6487_displaypartypokemonhp.o"
+        "${C_BUILD_DIR}/party_menu_b6487_party_menu_pokeball_object.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -386,4 +398,6 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6485_displaypartypokemonbardetail.o"
         "${C_BUILD_DIR}/party_menu_b6485_task_writemailtogivemonaftertext.o"
         "${C_BUILD_DIR}/party_menu_b6485_task_waitaftermultipartnerpartyslidein.o"
+        "${C_BUILD_DIR}/party_menu_b6487_displaypartypokemonhp.o"
+        "${C_BUILD_DIR}/party_menu_b6487_party_menu_pokeball_object.o"
     VERBATIM)

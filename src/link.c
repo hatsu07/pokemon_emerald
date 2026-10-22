@@ -1,3 +1,15 @@
+#if defined(B6487_LINK_GETBLOCKRECEIVEDSTATUS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gWirelessCommType,sLinkWork21[];extern u8 Rfu_GetBlockReceivedStatus(void);
+u8 GetBlockReceivedStatus(void){if(gWirelessCommType==1)return Rfu_GetBlockReceivedStatus();else{u8 *p=sLinkWork21;return (u8)((p[3]<<3)|(p[2]<<2)|(p[1]<<1)|p[0]);}}
+
+#else
 #if defined(B6485_LINK_CLOSELINK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -576,3 +588,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6480 proven ROM-exact pure-C slices */
 
 #endif /* Batch6485 proven ROM-exact pure-C slices */
+
+#endif /* Batch6487 proven ROM-exact pure-C slices */

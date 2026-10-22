@@ -455,6 +455,12 @@ add_agbcc_module(B6477_SCRCMD_SCRCMD_YESNOBOX scrcmd_b6477_scrcmd_yesnobox NO_AP
 add_agbcc_module(B6480_SCRCMD_SCRCMD_GETTIME scrcmd_b6480_scrcmd_gettime NO_APPEND
     SOURCE scrcmd DEFINES B6480_SCRCMD_SCRCMD_GETTIME
     SYMBOL_SIZES "ScrCmd_gettime=56")
+add_agbcc_module(B6487_SCRCMD_SCRCMD_GOTOSTD_IF scrcmd_b6487_scrcmd_gotostd_if NO_APPEND
+    SOURCE scrcmd DEFINES B6487_SCRCMD_SCRCMD_GOTOSTD_IF
+    SYMBOL_SIZES "ScrCmd_gotostd_if=76")
+add_agbcc_module(B6487_SCRCMD_SCRCMD_CALLSTD_IF scrcmd_b6487_scrcmd_callstd_if NO_APPEND
+    SOURCE scrcmd DEFINES B6487_SCRCMD_SCRCMD_CALLSTD_IF
+    SYMBOL_SIZES "ScrCmd_callstd_if=76")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -496,6 +502,10 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6470_after_scrcmd_gotostd)\n"
     "    \"${C_BUILD_DIR}/scrcmd_b6470_scrcmd_callstd.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6470_after_scrcmd_callstd)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6487_scrcmd_gotostd_if.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6487_after_scrcmd_gotostd_if)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6487_scrcmd_callstd_if.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6487_after_scrcmd_callstd_if)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08098f88.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_08098f88)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_08098f9c.o\"(.text)\n"
@@ -1022,6 +1032,8 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6475_scrcmd_updatemoneybox.o"
         "${C_BUILD_DIR}/scrcmd_b6477_scrcmd_yesnobox.o"
         "${C_BUILD_DIR}/scrcmd_b6480_scrcmd_gettime.o"
+        "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_gotostd_if.o"
+        "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_callstd_if.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1209,4 +1221,6 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6475_scrcmd_updatemoneybox.o"
         "${C_BUILD_DIR}/scrcmd_b6477_scrcmd_yesnobox.o"
         "${C_BUILD_DIR}/scrcmd_b6480_scrcmd_gettime.o"
+        "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_gotostd_if.o"
+        "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_callstd_if.o"
     VERBATIM)

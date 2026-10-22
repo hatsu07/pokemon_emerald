@@ -120,34 +120,7 @@ _0800BA52:
 
 	.section .text.b6417_after_rfu_lman_endmanager, "ax", %progbits
 
-	thumb_func_start rfu_LMAN_initializeRFU
-rfu_LMAN_initializeRFU:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl rfu_LMAN_clearVariables
-	ldr r1, _0800BAB8
-	movs r2, #1
-	strb r2, [r1, #4]
-	movs r0, #2
-	strb r0, [r1, #5]
-	str r4, [r1, #0x3c]
-	ldrb r0, [r4, #0x11]
-	strb r0, [r1, #9]
-	ldrh r0, [r4, #0x12]
-	strh r0, [r1, #0x32]
-	ldrh r0, [r4, #0x14]
-	strh r0, [r1, #0x18]
-	ldrb r0, [r4, #0x10]
-	cmp r0, #0
-	beq _0800BAB0
-	strb r2, [r1, #0xb]
-_0800BAB0:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800BAB8: .4byte sRfuLinkWork5
-	thumb_func_end rfu_LMAN_initializeRFU
+	.section .text.b6487_after_rfu_lman_initializerfu, "ax", %progbits
 
 	thumb_func_start rfu_LMAN_clearVariables
 rfu_LMAN_clearVariables:
@@ -2958,30 +2931,7 @@ _0800D0C6:
 
 	.section .text.b6460_after_rfu_lman_managerchangeagbclockmaster, "ax", %progbits
 
-	thumb_func_start rfu_LMAN_requestChangeAgbClockMaster
-rfu_LMAN_requestChangeAgbClockMaster:
-	push {lr}
-	ldr r1, _0800D100
-	ldrb r0, [r1, #2]
-	cmp r0, #0
-	bne _0800D104
-	movs r0, #0x45
-	movs r1, #0
-	bl rfu_LMAN_occureCallback
-	b _0800D110
-	.align 2, 0
-_0800D100: .4byte sRfuLinkWork5
-_0800D104:
-	ldrb r0, [r1, #2]
-	cmp r0, #1
-	bne _0800D110
-	ldrb r0, [r1, #2]
-	movs r0, #2
-	strb r0, [r1, #2]
-_0800D110:
-	pop {r0}
-	bx r0
-	thumb_func_end rfu_LMAN_requestChangeAgbClockMaster
+	.section .text.b6487_after_rfu_lman_requestchangeagbclockmaster, "ax", %progbits
 
 	thumb_func_start rfu_LMAN_forceChangeSP
 rfu_LMAN_forceChangeSP:

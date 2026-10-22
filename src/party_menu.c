@@ -1,3 +1,26 @@
+#if defined(B6487_PARTY_MENU_DISPLAYPARTYPOKEMONHP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gStringVar1[];extern u8 *ConvertIntToDecimalStringN(u8*,u32,u8,u8);extern void DisplayPartyPokemonBarDetail(u8,const u8*,u8,const u8*);
+void DisplayPartyPokemonHP(u16 hp,u8 *p){ConvertIntToDecimalStringN(gStringVar1,hp,1,3);DisplayPartyPokemonBarDetail(p[8],gStringVar1,0,*(u8**)p+0x10);}
+
+#elif defined(B6487_PARTY_MENU_PARTY_MENU_POKEBALL_OBJECT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetMonData(void*,u32);extern u8 CreateSprite(const void*,s16,s16,u8);extern u8 sSpriteTemplate_MenuPokeball[];
+void party_menu_pokeball_object(void *mon,u8 *p){if(GetMonData(mon,11)){const u8 *template=sSpriteTemplate_MenuPokeball;u8 *q=*(u8**)(p+4);p[11]=CreateSprite(template,q[6],q[7],8);}}
+
+#else
 #if defined(B6485_PARTY_MENU_DISPLAYPARTYPOKEMONBARDETAIL)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -615,3 +638,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6482 proven ROM-exact pure-C slices */
 
 #endif /* Batch6485 proven ROM-exact pure-C slices */
+
+#endif /* Batch6487 proven ROM-exact pure-C slices */

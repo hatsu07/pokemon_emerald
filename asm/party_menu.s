@@ -5543,31 +5543,7 @@ _081B29CA:
 	.align 2, 0
 	thumb_func_end DisplayPartyPokemonHPCheck
 
-	thumb_func_start DisplayPartyPokemonHP
-DisplayPartyPokemonHP:
-	push {r4, r5, lr}
-	adds r2, r0, #0
-	adds r4, r1, #0
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	ldr r5, _081B2A04
-	adds r0, r5, #0
-	adds r1, r2, #0
-	movs r2, #1
-	movs r3, #3
-	bl ConvertIntToDecimalStringN
-	ldrb r0, [r4, #8]
-	ldr r3, [r4]
-	adds r3, #0x10
-	adds r1, r5, #0
-	movs r2, #0
-	bl DisplayPartyPokemonBarDetail
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B2A04: .4byte gStringVar1
-	thumb_func_end DisplayPartyPokemonHP
+	.section .text.b6487_after_displaypartypokemonhp, "ax", %progbits
 
 	thumb_func_start DisplayPartyPokemonMaxHPCheck
 DisplayPartyPokemonMaxHPCheck:
@@ -11388,28 +11364,7 @@ _081B5B66:
 	bx r0
 	thumb_func_end SpriteCB_HeldItem
 
-	thumb_func_start party_menu_pokeball_object
-party_menu_pokeball_object:
-	push {r4, lr}
-	adds r4, r1, #0
-	movs r1, #0xb
-	bl GetMonData
-	cmp r0, #0
-	beq _081B5B8A
-	ldr r0, _081B5B90
-	ldr r2, [r4, #4]
-	ldrb r1, [r2, #6]
-	ldrb r2, [r2, #7]
-	movs r3, #8
-	bl CreateSprite
-	strb r0, [r4, #0xb]
-_081B5B8A:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B5B90: .4byte sSpriteTemplate_MenuPokeball
-	thumb_func_end party_menu_pokeball_object
+	.section .text.b6487_after_party_menu_pokeball_object, "ax", %progbits
 
 	thumb_func_start party_menu_link_mon_pokeball_object
 party_menu_link_mon_pokeball_object:

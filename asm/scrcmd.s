@@ -83,85 +83,9 @@ _08098CD0: .4byte gSpecials
 
 	.section .text.b6470_after_scrcmd_callstd, "ax", %progbits
 
-	thumb_func_start ScrCmd_gotostd_if
-ScrCmd_gotostd_if:
-	push {r4, lr}
-	adds r3, r0, #0
-	ldr r0, [r3, #8]
-	ldrb r2, [r0]
-	adds r0, #1
-	str r0, [r3, #8]
-	ldrb r4, [r0]
-	adds r0, #1
-	str r0, [r3, #8]
-	ldr r1, _08098F30
-	lsls r0, r2, #1
-	adds r0, r0, r2
-	ldrb r2, [r3, #2]
-	adds r0, r0, r2
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _08098F28
-	lsls r0, r4, #2
-	ldr r1, _08098F34
-	adds r1, r0, r1
-	ldr r0, _08098F38
-	cmp r1, r0
-	bhs _08098F28
-	ldr r1, [r1]
-	adds r0, r3, #0
-	bl ScriptJump
-_08098F28:
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08098F30: .4byte gScriptConditionResultTable
-_08098F34: .4byte gStdScripts
-_08098F38: .4byte PetalburgCity_MapScripts
-	thumb_func_end ScrCmd_gotostd_if
+	.section .text.b6487_after_scrcmd_gotostd_if, "ax", %progbits
 
-	thumb_func_start ScrCmd_callstd_if
-ScrCmd_callstd_if:
-	push {r4, lr}
-	adds r3, r0, #0
-	ldr r0, [r3, #8]
-	ldrb r2, [r0]
-	adds r0, #1
-	str r0, [r3, #8]
-	ldrb r4, [r0]
-	adds r0, #1
-	str r0, [r3, #8]
-	ldr r1, _08098F7C
-	lsls r0, r2, #1
-	adds r0, r0, r2
-	ldrb r2, [r3, #2]
-	adds r0, r0, r2
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #1
-	bne _08098F74
-	lsls r0, r4, #2
-	ldr r1, _08098F80
-	adds r1, r0, r1
-	ldr r0, _08098F84
-	cmp r1, r0
-	bhs _08098F74
-	ldr r1, [r1]
-	adds r0, r3, #0
-	bl ScriptCall
-_08098F74:
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08098F7C: .4byte gScriptConditionResultTable
-_08098F80: .4byte gStdScripts
-_08098F84: .4byte PetalburgCity_MapScripts
-	thumb_func_end ScrCmd_callstd_if
+	.section .text.b6487_after_scrcmd_callstd_if, "ax", %progbits
 
 	.section .text.scrcmd_after_bulk_08098f88, "ax", %progbits
 	.section .text.scrcmd_after_bulk_08098f9c, "ax", %progbits

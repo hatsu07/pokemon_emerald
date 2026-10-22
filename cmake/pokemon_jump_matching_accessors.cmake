@@ -161,6 +161,9 @@ add_agbcc_module(B6482_POKEMON_JUMP_ISPLAYERSMONSTATE pokemon_jump_b6482_isplaye
 add_agbcc_module(B6485_POKEMON_JUMP_GETQUANTITYLIMITEDBYBAG pokemon_jump_b6485_getquantitylimitedbybag NO_APPEND
     SOURCE pokemon_jump DEFINES B6485_POKEMON_JUMP_GETQUANTITYLIMITEDBYBAG
     SYMBOL_SIZES "GetQuantityLimitedByBag=44")
+add_agbcc_module(B6487_POKEMON_JUMP_GETVINESPEED pokemon_jump_b6487_getvinespeed NO_APPEND
+    SOURCE pokemon_jump DEFINES B6487_POKEMON_JUMP_GETVINESPEED
+    SYMBOL_SIZES "GetVineSpeed=52")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -174,6 +177,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6437_after_setpokejumptask)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_settaskwithpokejumpstruct.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_settaskwithpokejumpstruct)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6487_getvinespeed.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6487_after_getvinespeed)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6389_pokejumprandom.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6389_after_pokejumprandom)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6453_resetvineafterhit.o\"(.text)\n"
@@ -338,6 +343,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o"
         "${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o"
         "${C_BUILD_DIR}/pokemon_jump_b6485_getquantitylimitedbybag.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6487_getvinespeed.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -395,4 +401,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o"
         "${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o"
         "${C_BUILD_DIR}/pokemon_jump_b6485_getquantitylimitedbybag.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6487_getvinespeed.o"
     VERBATIM)

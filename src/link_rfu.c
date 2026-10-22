@@ -1,3 +1,26 @@
+#if defined(B6487_LINK_RFU_RFU_LMAN_INITIALIZERFU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork5[];extern void rfu_LMAN_clearVariables(void);
+void rfu_LMAN_initializeRFU(u8 *p){u8 *q;rfu_LMAN_clearVariables();q=sRfuLinkWork5;q[4]=1;q[5]=2;*(u8**)(q+0x3c)=p;q[9]=p[0x11];*(u16*)(q+0x32)=*(u16*)(p+0x12);*(u16*)(q+0x18)=*(u16*)(p+0x14);if(p[0x10])q[11]=1;}
+
+#elif defined(B6487_LINK_RFU_RFU_LMAN_REQUESTCHANGEAGBCLOCKMASTER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork5[];extern void rfu_LMAN_occureCallback(u8,u8);
+void rfu_LMAN_requestChangeAgbClockMaster(void){volatile u8 *p=sRfuLinkWork5;if(p[2]==0){rfu_LMAN_occureCallback(0x45,0);}else if(p[2]==1){(void)p[2];p[2]=2;}}
+
+#else
 #if defined(B6485_LINK_RFU_TASK_TRYREADYCLOSELINK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -701,3 +724,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6480 proven ROM-exact pure-C slices */
 
 #endif /* Batch6485 proven ROM-exact pure-C slices */
+
+#endif /* Batch6487 proven ROM-exact pure-C slices */
