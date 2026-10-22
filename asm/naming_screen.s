@@ -982,36 +982,7 @@ _080E2B90: .4byte sTransferredToPCMessages
 _080E2B94: .4byte gTextFlags
 	thumb_func_end DisplaySentToPCMessage
 
-	thumb_func_start MainState_WaitSentToPCMessage
-MainState_WaitSentToPCMessage:
-	push {lr}
-	bl RunTextPrinters
-	movs r0, #0
-	bl IsTextPrinterActive
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _080E2BC2
-	ldr r0, _080E2BC8
-	ldrh r1, [r0, #0x2e]
-	movs r0, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _080E2BC2
-	ldr r0, _080E2BCC
-	ldr r0, [r0]
-	ldr r1, _080E2BD0
-	adds r0, r0, r1
-	movs r1, #8
-	strb r1, [r0]
-_080E2BC2:
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080E2BC8: .4byte gMain
-_080E2BCC: .4byte sNamingScreen
-_080E2BD0: .4byte 0x00001E10
-	thumb_func_end MainState_WaitSentToPCMessage
+	.section .text.b6492_after_mainstate_waitsenttopcmessage, "ax", %progbits
 
 	thumb_func_start MainState_StartPageSwap
 MainState_StartPageSwap:

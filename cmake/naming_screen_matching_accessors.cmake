@@ -137,6 +137,9 @@ add_agbcc_module(B6485_NAMING_SCREEN_NAMINGSCREEN_CREATEPCICON naming_screen_b64
 add_agbcc_module(B6490_NAMING_SCREEN_PAGESWAPSPRITE_INIT naming_screen_b6490_pageswapsprite_init NO_APPEND
     SOURCE naming_screen DEFINES B6490_NAMING_SCREEN_PAGESWAPSPRITE_INIT
     SYMBOL_SIZES "PageSwapSprite_Init=84")
+add_agbcc_module(B6492_NAMING_SCREEN_MAINSTATE_WAITSENTTOPCMESSAGE naming_screen_b6492_mainstate_waitsenttopcmessage NO_APPEND
+    SOURCE naming_screen DEFINES B6492_NAMING_SCREEN_MAINSTATE_WAITSENTTOPCMESSAGE
+    SYMBOL_SIZES "MainState_WaitSentToPCMessage=60")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -154,6 +157,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6426_after_mainstate_handleinput)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6475_mainstate_beginfadeinout.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6475_after_mainstate_beginfadeinout)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6492_mainstate_waitsenttopcmessage.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6492_after_mainstate_waitsenttopcmessage)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6435_startpageswapanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6435_after_startpageswapanim)\n"
     "    \"${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o\"(.text)\n"
@@ -275,6 +280,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6485_mainstate_waitfadein.o"
         "${C_BUILD_DIR}/naming_screen_b6485_namingscreen_createpcicon.o"
         "${C_BUILD_DIR}/naming_screen_b6490_pageswapsprite_init.o"
+        "${C_BUILD_DIR}/naming_screen_b6492_mainstate_waitsenttopcmessage.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -319,4 +325,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6485_mainstate_waitfadein.o"
         "${C_BUILD_DIR}/naming_screen_b6485_namingscreen_createpcicon.o"
         "${C_BUILD_DIR}/naming_screen_b6490_pageswapsprite_init.o"
+        "${C_BUILD_DIR}/naming_screen_b6492_mainstate_waitsenttopcmessage.o"
     VERBATIM)

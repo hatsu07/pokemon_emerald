@@ -1,3 +1,15 @@
+#if defined(B6492_NAMING_SCREEN_MAINSTATE_WAITSENTTOPCMESSAGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern struct {u8 spare[0x2e];u16 keys;} gMain;extern u8 *sNamingScreen;extern void RunTextPrinters(void);extern u16 IsTextPrinterActive(u8);
+u8 MainState_WaitSentToPCMessage(void){RunTextPrinters();if(!IsTextPrinterActive(0) && (gMain.keys&1))sNamingScreen[0x1e10]=8;return 0;}
+
+#else
 #if defined(B6490_NAMING_SCREEN_PAGESWAPSPRITE_INIT)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -477,3 +489,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6485 proven ROM-exact pure-C slices */
 
 #endif /* Batch6490 proven ROM-exact pure-C slices */
+
+#endif /* Batch6492 proven ROM-exact pure-C slices */

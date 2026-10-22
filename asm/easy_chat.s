@@ -2061,29 +2061,7 @@ _0811BB08: .4byte sEasyChatScreen
 
 	.section .text.b6400_after_startswitchkeyboardmode, "ax", %progbits
 
-	thumb_func_start DeleteSelectedWord
-DeleteSelectedWord:
-	push {lr}
-	ldr r0, _0811BB50
-	ldr r0, [r0]
-	ldrb r0, [r0]
-	cmp r0, #6
-	beq _0811BB58
-	ldr r0, _0811BB54
-	bl SetSelectedWord
-	movs r0, #1
-	b _0811BB60
-	.align 2, 0
-_0811BB50: .4byte sEasyChatScreen
-_0811BB54: .4byte 0x0000FFFF
-_0811BB58:
-	movs r0, #0x20
-	bl PlaySE
-	movs r0, #0
-_0811BB60:
-	pop {r1}
-	bx r1
-	thumb_func_end DeleteSelectedWord
+	.section .text.b6492_after_deleteselectedword, "ax", %progbits
 
 	thumb_func_start SelectNewWord
 SelectNewWord:
@@ -7923,37 +7901,7 @@ _0811EA4A:
 _0811EA50: .4byte 0x0000FFFA
 	thumb_func_end SpriteCB_WordSelectCursor
 
-	thumb_func_start UpdateWordSelectCursorPos
-UpdateWordSelectCursorPos:
-	push {r4, lr}
-	sub sp, #4
-	mov r4, sp
-	adds r4, #1
-	mov r0, sp
-	adds r1, r4, #0
-	bl GetWordSelectColAndRow
-	mov r0, sp
-	movs r1, #0
-	ldrsb r1, [r0, r1]
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	adds r0, #2
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0
-	ldrsb r1, [r4, r1]
-	lsls r1, r1, #0x19
-	movs r2, #0xb0
-	lsls r2, r2, #0x14
-	adds r1, r1, r2
-	lsrs r1, r1, #0x18
-	bl SetWordSelectCursorPos
-	add sp, #4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end UpdateWordSelectCursorPos
+	.section .text.b6492_after_updatewordselectcursorpos, "ax", %progbits
 
 	thumb_func_start SetWordSelectCursorPos
 SetWordSelectCursorPos:

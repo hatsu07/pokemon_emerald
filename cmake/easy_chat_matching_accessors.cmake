@@ -164,6 +164,12 @@ add_agbcc_module(B6485_EASY_CHAT_SETKEYBOARDCURSORTOLASTCOLUMN easy_chat_b6485_s
 add_agbcc_module(B6485_EASY_CHAT_ISEASYCHATWORDLENGTHRESTRICTED easy_chat_b6485_iseasychatwordlengthrestricted NO_APPEND
     SOURCE easy_chat DEFINES B6485_EASY_CHAT_ISEASYCHATWORDLENGTHRESTRICTED
     SYMBOL_SIZES "IsEasyChatWordLengthRestricted=48")
+add_agbcc_module(B6492_EASY_CHAT_DELETESELECTEDWORD easy_chat_b6492_deleteselectedword NO_APPEND
+    SOURCE easy_chat DEFINES B6492_EASY_CHAT_DELETESELECTEDWORD
+    SYMBOL_SIZES "DeleteSelectedWord=44")
+add_agbcc_module(B6492_EASY_CHAT_UPDATEWORDSELECTCURSORPOS easy_chat_b6492_updatewordselectcursorpos NO_APPEND
+    SOURCE easy_chat DEFINES B6492_EASY_CHAT_UPDATEWORDSELECTCURSORPOS
+    SYMBOL_SIZES "UpdateWordSelectCursorPos=60")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -191,6 +197,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatbackupstate)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6400_after_startswitchkeyboardmode)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6492_deleteselectedword.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6492_after_deleteselectedword)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6444_setselectedword.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6444_after_setselectedword)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6437_setkeyboardcursorinbuttonwindow.o\"(.text)\n"
@@ -257,6 +265,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6475_after_setwindowdimensions)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6406_destroyrectanglecursorsprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6406_after_destroyrectanglecursorsprites)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6492_updatewordselectcursorpos.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6492_after_updatewordselectcursorpos)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6480_destroywordselectcursorsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6480_after_destroywordselectcursorsprite)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6406_hidemodewindow.o\"(.text)\n"
@@ -344,6 +354,8 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6480_destroywordselectcursorsprite.o"
         "${C_BUILD_DIR}/easy_chat_b6485_setkeyboardcursortolastcolumn.o"
         "${C_BUILD_DIR}/easy_chat_b6485_iseasychatwordlengthrestricted.o"
+        "${C_BUILD_DIR}/easy_chat_b6492_deleteselectedword.o"
+        "${C_BUILD_DIR}/easy_chat_b6492_updatewordselectcursorpos.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -402,4 +414,6 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6480_destroywordselectcursorsprite.o"
         "${C_BUILD_DIR}/easy_chat_b6485_setkeyboardcursortolastcolumn.o"
         "${C_BUILD_DIR}/easy_chat_b6485_iseasychatwordlengthrestricted.o"
+        "${C_BUILD_DIR}/easy_chat_b6492_deleteselectedword.o"
+        "${C_BUILD_DIR}/easy_chat_b6492_updatewordselectcursorpos.o"
     VERBATIM)

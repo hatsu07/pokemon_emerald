@@ -1,3 +1,26 @@
+#if defined(B6492_EASY_CHAT_DELETESELECTEDWORD)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sEasyChatScreen;extern void SetSelectedWord(u16),PlaySE(u16);
+u8 DeleteSelectedWord(void){if(sEasyChatScreen[0]==6){PlaySE(0x20);return 0;}SetSelectedWord(0xffff);return 1;}
+
+#elif defined(B6492_EASY_CHAT_UPDATEWORDSELECTCURSORPOS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void GetWordSelectColAndRow(s8*,s8*),SetWordSelectCursorPos(u8,u8);
+void UpdateWordSelectCursorPos(void){s8 col,row;u8 x,y;GetWordSelectColAndRow(&col,&row);x=(u8)(col*9+2);y=(u8)((((u32)(s32)row<<25)+(0xb0u<<20))>>24);SetWordSelectCursorPos(x,y);}
+
+#else
 #if defined(B6485_EASY_CHAT_SETKEYBOARDCURSORTOLASTCOLUMN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -559,3 +582,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6480 proven ROM-exact pure-C slices */
 
 #endif /* Batch6485 proven ROM-exact pure-C slices */
+
+#endif /* Batch6492 proven ROM-exact pure-C slices */

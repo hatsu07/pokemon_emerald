@@ -1,3 +1,15 @@
+#if defined(B6492_POKEMON_JUMP_CLEARMESSAGEWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPokemonJumpGfx;extern void rbox_fill_rectangle(u8),CopyWindowToVram(u8,u8);
+void ClearMessageWindow(void){u8 **owner=&sPokemonJumpGfx;u16 id=*(u16*)(*owner+0x12);if(id!=0xff){rbox_fill_rectangle((u8)id);CopyWindowToVram((*owner)[0x12],1);(*owner)[13]=0;}}
+
+#else
 #if defined(B6487_POKEMON_JUMP_GETVINESPEED)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -673,3 +685,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6485 proven ROM-exact pure-C slices */
 
 #endif /* Batch6487 proven ROM-exact pure-C slices */
+
+#endif /* Batch6492 proven ROM-exact pure-C slices */

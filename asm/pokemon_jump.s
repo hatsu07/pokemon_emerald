@@ -5925,31 +5925,7 @@ _0802D6FE:
 	bx r1
 	thumb_func_end DoPrizeMessageAndFanfare
 
-	thumb_func_start ClearMessageWindow
-ClearMessageWindow:
-	push {r4, lr}
-	ldr r4, _0802D730
-	ldr r0, [r4]
-	ldrh r0, [r0, #0x12]
-	cmp r0, #0xff
-	beq _0802D728
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl rbox_fill_rectangle
-	ldr r0, [r4]
-	ldrb r0, [r0, #0x12]
-	movs r1, #1
-	bl CopyWindowToVram
-	ldr r1, [r4]
-	movs r0, #0
-	strb r0, [r1, #0xd]
-_0802D728:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802D730: .4byte sPokemonJumpGfx
-	thumb_func_end ClearMessageWindow
+	.section .text.b6492_after_clearmessagewindow, "ax", %progbits
 
 	thumb_func_start RemoveMessageWindow
 RemoveMessageWindow:

@@ -164,6 +164,9 @@ add_agbcc_module(B6485_POKEMON_JUMP_GETQUANTITYLIMITEDBYBAG pokemon_jump_b6485_g
 add_agbcc_module(B6487_POKEMON_JUMP_GETVINESPEED pokemon_jump_b6487_getvinespeed NO_APPEND
     SOURCE pokemon_jump DEFINES B6487_POKEMON_JUMP_GETVINESPEED
     SYMBOL_SIZES "GetVineSpeed=52")
+add_agbcc_module(B6492_POKEMON_JUMP_CLEARMESSAGEWINDOW pokemon_jump_b6492_clearmessagewindow NO_APPEND
+    SOURCE pokemon_jump DEFINES B6492_POKEMON_JUMP_CLEARMESSAGEWINDOW
+    SYMBOL_SIZES "ClearMessageWindow=48")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -237,6 +240,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6480_after_task_runpokejumpgfxfunc)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6406_after_setupresetvinegfx)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6492_clearmessagewindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6492_after_clearmessagewindow)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_handleplayagaininput.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_handleplayagaininput)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6465_printscore.o\"(.text)\n"
@@ -344,6 +349,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o"
         "${C_BUILD_DIR}/pokemon_jump_b6485_getquantitylimitedbybag.o"
         "${C_BUILD_DIR}/pokemon_jump_b6487_getvinespeed.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6492_clearmessagewindow.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -402,4 +408,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o"
         "${C_BUILD_DIR}/pokemon_jump_b6485_getquantitylimitedbybag.o"
         "${C_BUILD_DIR}/pokemon_jump_b6487_getvinespeed.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6492_clearmessagewindow.o"
     VERBATIM)
