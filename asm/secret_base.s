@@ -37,32 +37,7 @@ _080E9796:
 _080E97B0: .4byte 0x1000028
 	thumb_func_end ClearSecretBase
 
-	thumb_func_start ClearSecretBases
-ClearSecretBases:
-	push {r4, r5, lr}
-	movs r4, #0
-	ldr r5, _080E97DC
-_080E97BA:
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #5
-	ldr r0, _080E97E0
-	adds r1, r1, r0
-	ldr r0, [r5]
-	adds r0, r0, r1
-	bl ClearSecretBase
-	adds r0, r4, #1
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	cmp r4, #0x13
-	bls _080E97BA
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E97DC: .4byte gSaveBlock1Ptr
-_080E97E0: .4byte 0x00001A9C
-	thumb_func_end ClearSecretBases
+	.section .text.b6465_after_clearsecretbases, "ax", %progbits
 
 
 	.section .text.secret_base_after_setcursecretbaseid, "ax", %progbits
@@ -701,30 +676,7 @@ _080E9D20: .4byte Task_EnterSecretBase
 _080E9D24: .4byte gSaveBlock1Ptr
 	thumb_func_end EnterSecretBase
 
-	thumb_func_start SecretBaseMapPopupEnabled
-SecretBaseMapPopupEnabled:
-	push {lr}
-	ldr r0, _080E9D44
-	ldrb r0, [r0, #0x17]
-	cmp r0, #9
-	bne _080E9D4C
-	ldr r0, _080E9D48
-	bl VarGet
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	bne _080E9D4C
-	movs r0, #0
-	b _080E9D4E
-	.align 2, 0
-_080E9D44: .4byte gMapHeader
-_080E9D48: .4byte 0x4097
-_080E9D4C:
-	movs r0, #1
-_080E9D4E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end SecretBaseMapPopupEnabled
+	.section .text.b6465_after_secretbasemappopupenabled, "ax", %progbits
 
 	thumb_func_start EnterNewlyCreatedSecretBase_WaitFadeIn
 EnterNewlyCreatedSecretBase_WaitFadeIn:
@@ -1859,29 +1811,7 @@ _080EA6E8: .4byte 0x00001B36
 _080EA6EC: .4byte gPlayerParty
 	thumb_func_end SetPlayerSecretBaseParty
 
-	thumb_func_start ClearAndLeaveSecretBase
-ClearAndLeaveSecretBase:
-	push {r4, r5, r6, lr}
-	ldr r5, _080EA714
-	ldr r0, [r5]
-	ldr r4, _080EA718
-	adds r1, r0, r4
-	ldrh r6, [r1]
-	ldr r1, _080EA71C
-	adds r0, r0, r1
-	bl ClearSecretBase
-	ldr r0, [r5]
-	adds r0, r0, r4
-	strh r6, [r0]
-	bl WarpOutOfSecretBase
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EA714: .4byte gSaveBlock1Ptr
-_080EA718: .4byte 0x00001AAA
-_080EA71C: .4byte 0x00001A9C
-	thumb_func_end ClearAndLeaveSecretBase
+	.section .text.b6465_after_clearandleavesecretbase, "ax", %progbits
 
 	.section .text.b6451_after_moveoutofsecretbase, "ax", %progbits
 

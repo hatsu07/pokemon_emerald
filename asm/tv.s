@@ -3168,30 +3168,7 @@ _080EE43C:
 	.align 2, 0
 	thumb_func_end UpdateTimeBeforeMassOutbreak
 
-	thumb_func_start UpdateMassOutbreakTimeLeft
-UpdateMassOutbreakTimeLeft:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	ldr r0, _080EE460
-	ldr r0, [r0]
-	ldr r3, _080EE464
-	adds r1, r0, r3
-	ldrh r0, [r1]
-	cmp r0, r2
-	bhi _080EE468
-	bl EndMassOutbreak
-	b _080EE46C
-	.align 2, 0
-_080EE460: .4byte gSaveBlock1Ptr
-_080EE464: .4byte 0x00002BA2
-_080EE468:
-	subs r0, r0, r2
-	strh r0, [r1]
-_080EE46C:
-	pop {r0}
-	bx r0
-	thumb_func_end UpdateMassOutbreakTimeLeft
+	.section .text.b6465_after_updatemassoutbreaktimeleft, "ax", %progbits
 
 	thumb_func_start RecordFishingAttemptForTV
 RecordFishingAttemptForTV:
@@ -7784,23 +7761,7 @@ _080F0A0C: .4byte gStringVar2
 _080F0A10: .4byte ChangeBoxPokemonNickname_CB
 	thumb_func_end ChangeBoxPokemonNickname
 
-	thumb_func_start ChangeBoxPokemonNickname_CB
-ChangeBoxPokemonNickname_CB:
-	push {lr}
-	ldr r0, _080F0A2C
-	ldrb r0, [r0]
-	ldr r1, _080F0A30
-	ldrb r1, [r1]
-	ldr r2, _080F0A34
-	bl SetBoxMonNickAt
-	bl CB2_ReturnToFieldContinueScriptPlayMapMusic
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F0A2C: .4byte gSpecialVar_MonBoxId
-_080F0A30: .4byte gSpecialVar_MonBoxPos
-_080F0A34: .4byte gStringVar2
-	thumb_func_end ChangeBoxPokemonNickname_CB
+	.section .text.b6465_after_changeboxpokemonnickname_cb, "ax", %progbits
 
 	thumb_func_start TV_CopyNicknameToStringVar1AndEnsureTerminated
 TV_CopyNicknameToStringVar1AndEnsureTerminated:

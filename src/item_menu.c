@@ -1,3 +1,14 @@
+#if defined(B6465_ITEM_MENU_ALLOCATEBAGITEMLISTBUFFERS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sBagListBuffer1;extern u8 *sBagListBuffer2;extern void *Alloc(u32);
+void AllocateBagItemListBuffers(void){sBagListBuffer1=Alloc(0x208);sBagListBuffer2=Alloc(0x618);}
+#else
 #if defined(B6458_ITEM_MENU_RESETBAGSCROLLPOSITIONS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -252,3 +263,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

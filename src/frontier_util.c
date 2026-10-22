@@ -1,3 +1,24 @@
+#if defined(B6465_FRONTIER_UTIL_PRINTALIGNED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_Result;extern u8 *gSaveBlock2Ptr;extern u16 MoveRecordedBattleToSaveData(void);
+void PrintAligned(void){u16 *result=&gSpecialVar_Result;*result=MoveRecordedBattleToSaveData();gSaveBlock2Ptr[0xca9]|=8;}
+#elif defined(B6465_FRONTIER_UTIL_SETFRONTIERBRAINEVENTOBJGFX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gTrainerBattleOpponent_A;extern u8 sFrontierBrainObjEventGfx[];extern void VarSet(u16,u16);
+void SetFrontierBrainEventObjGfx(u8 facility){gTrainerBattleOpponent_A=0x3fe;VarSet(0x4010,sFrontierBrainObjEventGfx[(u32)facility<<1]);}
+#else
 #if defined(B6460_FRONTIER_UTIL_GETPLAYERSYMBOLCOUNTFORFACILITY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -239,3 +260,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6460 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

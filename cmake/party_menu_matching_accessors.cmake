@@ -105,6 +105,18 @@ add_agbcc_module(B6458_PARTY_MENU_CB2_PARTYMENUFROMSTARTMENU party_menu_b6458_cb
 add_agbcc_module(B6460_PARTY_MENU_MOVECURSORTOCONFIRM party_menu_b6460_movecursortoconfirm NO_APPEND
     SOURCE party_menu DEFINES B6460_PARTY_MENU_MOVECURSORTOCONFIRM
     SYMBOL_SIZES "MoveCursorToConfirm=32")
+add_agbcc_module(B6465_PARTY_MENU_REMOVELEVELUPSTATSWINDOW party_menu_b6465_removelevelupstatswindow NO_APPEND
+    SOURCE party_menu DEFINES B6465_PARTY_MENU_REMOVELEVELUPSTATSWINDOW
+    SYMBOL_SIZES "RemoveLevelUpStatsWindow=32")
+add_agbcc_module(B6465_PARTY_MENU_CB2_RETURNTOPARTYMENUFROMFLYMAP party_menu_b6465_cb2_returntopartymenufromflymap NO_APPEND
+    SOURCE party_menu DEFINES B6465_PARTY_MENU_CB2_RETURNTOPARTYMENUFROMFLYMAP
+    SYMBOL_SIZES "CB2_ReturnToPartyMenuFromFlyMap=44")
+add_agbcc_module(B6465_PARTY_MENU_CHOOSEMONTOGIVEMAILFROMMAILBOX party_menu_b6465_choosemontogivemailfrommailbox NO_APPEND
+    SOURCE party_menu DEFINES B6465_PARTY_MENU_CHOOSEMONTOGIVEMAILFROMMAILBOX
+    SYMBOL_SIZES "ChooseMonToGiveMailFromMailbox=44")
+add_agbcc_module(B6465_PARTY_MENU_CHOOSEMONFORMOVETUTOR party_menu_b6465_choosemonformovetutor NO_APPEND
+    SOURCE party_menu DEFINES B6465_PARTY_MENU_CHOOSEMONFORMOVETUTOR
+    SYMBOL_SIZES "ChooseMonForMoveTutor=44")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -134,6 +146,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_drawemptyslot)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_partymenudisplayyesnomenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_partymenudisplayyesnomenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6465_removelevelupstatswindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_removelevelupstatswindow)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6460_movecursortoconfirm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6460_after_movecursortoconfirm)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_cursorcb_store.o\"(.text)\n"
@@ -146,6 +160,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6453_after_hm_surf_run_dp02scr)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_setupfieldmove_fly.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_setupfieldmove_fly)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6465_cb2_returntopartymenufromflymap.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_cb2_returntopartymenufromflymap)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6453_hm2_waterfall.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6453_after_hm2_waterfall)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6435_fieldcallback_dive.o\"(.text)\n"
@@ -170,12 +186,16 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_task_trylearningnextmoveaftertext)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_cb2_partymenufromstartmenu)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6465_choosemontogivemailfrommailbox.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_choosemontogivemailfrommailbox)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6453_clearselectedpartyorder.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6453_after_clearselectedpartyorder)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_haspartyslotalreadybeenselected.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_haspartyslotalreadybeenselected)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6411_choosemonfortradingboard.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6411_after_choosemonfortradingboard)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6465_choosemonformovetutor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6465_after_choosemonformovetutor)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6453_bufferbattlepartycurrentorder.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6453_after_bufferbattlepartycurrentorder)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_cb2_setupexittobattlescreen.o\"(.text)\n"
@@ -228,6 +248,10 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6458_task_trylearningnextmoveaftertext.o"
         "${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o"
         "${C_BUILD_DIR}/party_menu_b6460_movecursortoconfirm.o"
+        "${C_BUILD_DIR}/party_menu_b6465_removelevelupstatswindow.o"
+        "${C_BUILD_DIR}/party_menu_b6465_cb2_returntopartymenufromflymap.o"
+        "${C_BUILD_DIR}/party_menu_b6465_choosemontogivemailfrommailbox.o"
+        "${C_BUILD_DIR}/party_menu_b6465_choosemonformovetutor.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -267,4 +291,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6458_task_trylearningnextmoveaftertext.o"
         "${C_BUILD_DIR}/party_menu_b6458_cb2_partymenufromstartmenu.o"
         "${C_BUILD_DIR}/party_menu_b6460_movecursortoconfirm.o"
+        "${C_BUILD_DIR}/party_menu_b6465_removelevelupstatswindow.o"
+        "${C_BUILD_DIR}/party_menu_b6465_cb2_returntopartymenufromflymap.o"
+        "${C_BUILD_DIR}/party_menu_b6465_choosemontogivemailfrommailbox.o"
+        "${C_BUILD_DIR}/party_menu_b6465_choosemonformovetutor.o"
     VERBATIM)

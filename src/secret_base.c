@@ -1,3 +1,34 @@
+#if defined(B6465_SECRET_BASE_CLEARSECRETBASES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr;extern void ClearSecretBase(void *);
+void ClearSecretBases(void){u16 i=0;u8 **ref=&gSaveBlock1Ptr;do{u32 off=((u32)i*5)<<5;ClearSecretBase(*ref+0x1a9c+off);i=(u16)(i+1);}while(i<=19);}
+#elif defined(B6465_SECRET_BASE_SECRETBASEMAPPOPUPENABLED)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gMapHeader[];extern u16 VarGet(u16);
+u32 SecretBaseMapPopupEnabled(void){if(gMapHeader[0x17]==9 && VarGet(0x4097)==0)return 0;return 1;}
+#elif defined(B6465_SECRET_BASE_CLEARANDLEAVESECRETBASE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr;extern void ClearSecretBase(void*);extern void WarpOutOfSecretBase(void);
+void ClearAndLeaveSecretBase(void){u8 **s=&gSaveBlock1Ptr;u8 *p=*s;u16 old=*(u16 *)(p+0x1aaa);ClearSecretBase(p+0x1a9c);*(u16 *)(*s+0x1aaa)=old;WarpOutOfSecretBase();}
+#else
 #if defined(B6460_SECRET_BASE_SECRETBASESHAVESAMETRAINERID)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -252,3 +283,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6460 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

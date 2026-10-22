@@ -1,3 +1,14 @@
+#if defined(B6465_UNION_ROOM_CHAT_PREPARESENDBUFFER_CHAT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock2Ptr;extern u8 *sWork;extern u8 *StringCopy(u8*,const u8*);
+void PrepareSendBuffer_Chat(u8 *dest){u8 *p=dest;*p=1;StringCopy(p+1,gSaveBlock2Ptr);p+=9;StringCopy(p,sWork+0x1a);}
+#else
 #if defined(B6458_UNION_ROOM_CHAT_PREPARESENDBUFFER_LEAVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -329,3 +340,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

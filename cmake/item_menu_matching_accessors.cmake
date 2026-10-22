@@ -70,6 +70,9 @@ add_agbcc_module(B6458_ITEM_MENU_RESETBAGSCROLLPOSITIONS item_menu_b6458_resetba
 add_agbcc_module(B6458_ITEM_MENU_ITEMMENU_CONFIRMQUIZLADY item_menu_b6458_itemmenu_confirmquizlady NO_APPEND
     SOURCE item_menu DEFINES B6458_ITEM_MENU_ITEMMENU_CONFIRMQUIZLADY
     SYMBOL_SIZES "ItemMenu_ConfirmQuizLady=36")
+add_agbcc_module(B6465_ITEM_MENU_ALLOCATEBAGITEMLISTBUFFERS item_menu_b6465_allocatebagitemlistbuffers NO_APPEND
+    SOURCE item_menu DEFINES B6465_ITEM_MENU_ALLOCATEBAGITEMLISTBUFFERS
+    SYMBOL_SIZES "AllocateBagItemListBuffers=40")
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -93,6 +96,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_favorladyopenbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_quizladyopenbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_quizladyopenbagmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6465_allocatebagitemlistbuffers.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6465_after_allocatebagitemlistbuffers)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6442_bagmenu_printcursor_.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bagmenu_printcursor_)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6435_updatepocketitemlists.o\"(.text)\n"
@@ -151,6 +156,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6451_cb2_gotoitemdepositmenu.o"
         "${C_BUILD_DIR}/item_menu_b6458_resetbagscrollpositions.o"
         "${C_BUILD_DIR}/item_menu_b6458_itemmenu_confirmquizlady.o"
+        "${C_BUILD_DIR}/item_menu_b6465_allocatebagitemlistbuffers.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -176,4 +182,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6451_cb2_gotoitemdepositmenu.o"
         "${C_BUILD_DIR}/item_menu_b6458_resetbagscrollpositions.o"
         "${C_BUILD_DIR}/item_menu_b6458_itemmenu_confirmquizlady.o"
+        "${C_BUILD_DIR}/item_menu_b6465_allocatebagitemlistbuffers.o"
     VERBATIM)

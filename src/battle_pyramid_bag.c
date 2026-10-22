@@ -1,3 +1,34 @@
+#if defined(B6465_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGINPUTTASK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Task_HandlePyramidBagInput(u8);extern u8 CreateTask(BFn,u8);extern u8 ListMenuInit(void*,u16,u16);extern u8 sTaskWork1[];extern u8 sSaveAndFrontendWork24[];extern u16 gPyramidBagMenuState[];
+void CreatePyramidBagInputTask(void){u8 id=CreateTask((BFn)Task_HandlePyramidBagInput,0);u32 index=(u8)id;u8 *task=sTaskWork1+index*40;*(u16 *)task=ListMenuInit(sSaveAndFrontendWork24,gPyramidBagMenuState[4],gPyramidBagMenuState[3]);}
+#elif defined(B6465_BATTLE_PYRAMID_BAG_ISVALIDMENUACTION)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gPyramidBagMenu;
+u32 IsValidMenuAction(s8 action){s32 n=action;u8 *menu;if(n<0)return 0;menu=gPyramidBagMenu;if(n>menu[0x820])return 0;if(*(u8 *)(*(u8 **)(menu+0x818)+n)==5)return 0;return 1;}
+#elif defined(B6465_BATTLE_PYRAMID_BAG_SHAKEPYRAMIDBAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gPyramidBagMenu;extern u8 gSprites[];extern void StartSpriteAffineAnim(u8*,u8);extern void SpriteCB_BagWaitForShake(u8*);
+void ShakePyramidBag(void){u8 *menu=gPyramidBagMenu;u8 spriteId=menu[0x804];u8 *sprite=gSprites+((u32)spriteId*68);if(sprite[0x3f]&0x20){StartSpriteAffineAnim(sprite,1);*(BFn *)(sprite+0x1c)=(BFn)SpriteCB_BagWaitForShake;}}
+#else
 #if defined(B6462_BATTLE_PYRAMID_BAG_REMOVESCROLLARROW)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -235,3 +266,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6460 proven ROM-exact pure-C slices */
 
 #endif /* Batch6462 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

@@ -1,3 +1,14 @@
+#if defined(B6465_TRADE_SPRITECB_LINKMONGLOWWIRELESS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void PlaySE(u16);
+void SpriteCB_LinkMonGlowWireless(u8 *sprite){u8 *p=sprite;u8 disabled=p[0x3e]&4;if(disabled==0){u16 *timer=(u16 *)(p+0x2e);u32 n=*timer+1;*timer=n;if((s16)n==10){PlaySE(0xc2);*timer=disabled;}}}
+#else
 #if defined(B6458_TRADE_CB_PRINTISTHISTRADEOKAY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -291,3 +302,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

@@ -319,29 +319,7 @@ ScrCmd_compare_local_to_addr:
 	bx r1
 	thumb_func_end ScrCmd_compare_local_to_addr
 
-	thumb_func_start ScrCmd_compare_addr_to_local
-ScrCmd_compare_addr_to_local:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl ScriptReadWord
-	ldrb r0, [r0]
-	ldr r3, [r4, #8]
-	ldrb r2, [r3]
-	lsls r2, r2, #2
-	adds r1, r4, #0
-	adds r1, #0x64
-	adds r1, r1, r2
-	ldrb r1, [r1]
-	adds r3, #1
-	str r3, [r4, #8]
-	bl compare_012
-	strb r0, [r4, #2]
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end ScrCmd_compare_addr_to_local
+	.section .text.b6465_after_scrcmd_compare_addr_to_local, "ax", %progbits
 
 	.section .text.b6442_after_scrcmd_compare_addr_to_value, "ax", %progbits
 

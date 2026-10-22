@@ -1,3 +1,34 @@
+#if defined(B6465_LINK_RFU_RFU_LMAN_OCCURECALLBACK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork5[];
+void rfu_LMAN_occureCallback(u8 a,u8 b){u8 *work=sRfuLinkWork5;void (*callback)(u8,u8)=*(void (**)(u8,u8))(work+0x40);if(callback)callback(a,b);*(u16*)(work+0x16)=0;*(u16*)(work+0x14)=0;}
+#elif defined(B6465_LINK_RFU_RFU_LMAN_DISCONNECT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork5[];extern void rfu_REQ_disconnect(u8);extern void rfu_waitREQComplete(void);
+void rfu_LMAN_disconnect(u8 id){u8 *p=sRfuLinkWork5;u8 old=p[0xe];p[0xe]=1;rfu_REQ_disconnect(id);rfu_waitREQComplete();p[0xe]=old;}
+#elif defined(B6465_LINK_RFU_REQUESTDISCONNECTSLOTBYTRAINERNAMEANDID)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetPartnerIndexByNameAndTrainerID(u8*,u16);extern void RfuReqDisconnectSlot(u32);
+void RequestDisconnectSlotByTrainerNameAndId(u8 *name,u16 id){u32 i=(u8)GetPartnerIndexByNameAndTrainerID(name,id);if(i!=255){u32 mask=1<<i;RfuReqDisconnectSlot(mask);}}
+#else
 #if defined(B6462_LINK_RFU_AREALLPLAYERSREADYTORECEIVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -553,3 +584,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6460 proven ROM-exact pure-C slices */
 
 #endif /* Batch6462 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

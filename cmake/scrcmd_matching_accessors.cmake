@@ -428,6 +428,9 @@ add_agbcc_module(B6460_SCRCMD_WAITFORFIELDEFFECTFINISH scrcmd_b6460_waitforfield
 add_agbcc_module(B6462_SCRCMD_SCRCMD_COMPARE_LOCAL_TO_VALUE scrcmd_b6462_scrcmd_compare_local_to_value NO_APPEND
     SOURCE scrcmd DEFINES B6462_SCRCMD_SCRCMD_COMPARE_LOCAL_TO_VALUE
     SYMBOL_SIZES "ScrCmd_compare_local_to_value=40")
+add_agbcc_module(B6465_SCRCMD_SCRCMD_COMPARE_ADDR_TO_LOCAL scrcmd_b6465_scrcmd_compare_addr_to_local NO_APPEND
+    SOURCE scrcmd DEFINES B6465_SCRCMD_SCRCMD_COMPARE_ADDR_TO_LOCAL
+    SYMBOL_SIZES "ScrCmd_compare_addr_to_local=44")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -491,6 +494,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6397_after_compare_012)\n"
     "    \"${C_BUILD_DIR}/scrcmd_b6462_scrcmd_compare_local_to_value.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6462_after_scrcmd_compare_local_to_value)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6465_scrcmd_compare_addr_to_local.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6465_after_scrcmd_compare_addr_to_local)\n"
     "    \"${C_BUILD_DIR}/scrcmd_b6442_scrcmd_compare_addr_to_value.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6442_after_scrcmd_compare_addr_to_value)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809929c.o\"(.text)\n"
@@ -968,6 +973,7 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6458_scrcmd_cmdd8.o"
         "${C_BUILD_DIR}/scrcmd_b6460_waitforfieldeffectfinish.o"
         "${C_BUILD_DIR}/scrcmd_b6462_scrcmd_compare_local_to_value.o"
+        "${C_BUILD_DIR}/scrcmd_b6465_scrcmd_compare_addr_to_local.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1146,4 +1152,5 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6458_scrcmd_cmdd8.o"
         "${C_BUILD_DIR}/scrcmd_b6460_waitforfieldeffectfinish.o"
         "${C_BUILD_DIR}/scrcmd_b6462_scrcmd_compare_local_to_value.o"
+        "${C_BUILD_DIR}/scrcmd_b6465_scrcmd_compare_addr_to_local.o"
     VERBATIM)

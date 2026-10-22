@@ -1,3 +1,14 @@
+#if defined(B6465_BATTLE_MAIN_BATTLEMAINCB1)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern BFn sRuntimeWork2;extern BFn sRuntimeWork6[];extern u8 gActiveBattler;extern u8 gBattlersCount;
+void BattleMainCB1(void){BFn cb=sRuntimeWork2;cb();gActiveBattler=0;if(gBattlersCount!=0){BFn *table=sRuntimeWork6;u8 *cur=&gActiveBattler;do{table[*cur]();(*cur)++;}while(*cur<gBattlersCount);}}
+#else
 #if defined(B6458_BATTLE_MAIN_BATTLEINTROPRINTTRAINERWANTSTOBATTLE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -303,3 +314,5 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6458 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

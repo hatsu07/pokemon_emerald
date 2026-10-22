@@ -300,34 +300,7 @@ _08120864: .4byte gSaveBlock1Ptr
 _08120868: .4byte 0x00002E28
 	thumb_func_end ScrSpecial_SetHipsterSpokenFlag
 
-	thumb_func_start ScrSpecial_HipsterTeachWord
-ScrSpecial_HipsterTeachWord:
-	push {lr}
-	bl UnlockRandomTrendySaying
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	ldr r0, _08120884
-	cmp r1, r0
-	bne _0812088C
-	ldr r1, _08120888
-	movs r0, #0
-	b _08120896
-	.align 2, 0
-_08120884: .4byte 0x0000FFFF
-_08120888: .4byte gSpecialVar_Result
-_0812088C:
-	ldr r0, _0812089C
-	bl CopyEasyChatWord
-	ldr r1, _081208A0
-	movs r0, #1
-_08120896:
-	strh r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0812089C: .4byte gStringVar1
-_081208A0: .4byte gSpecialVar_Result
-	thumb_func_end ScrSpecial_HipsterTeachWord
+	.section .text.b6465_after_scrspecial_hipsterteachword, "ax", %progbits
 
 	.section .text.b6458_after_scrspecial_giddyshouldtellanothertale, "ax", %progbits
 

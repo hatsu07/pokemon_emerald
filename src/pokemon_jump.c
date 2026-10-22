@@ -1,3 +1,44 @@
+#if defined(B6465_POKEMON_JUMP_PRINTSCORE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void DigitObjUtil_PrintNumOn(u8,u32);
+void PrintScore(u32 score){DigitObjUtil_PrintNumOn(0,score);}
+#elif defined(B6465_POKEMON_JUMP_SHOWPOKEMONJUMPRECORDS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Task_ShowPokemonJumpRecords(u8);extern u8 CreateTask(BFn,u8);
+void ShowPokemonJumpRecords(void){u8 id=CreateTask((BFn)Task_ShowPokemonJumpRecords,0);Task_ShowPokemonJumpRecords(id);}
+#elif defined(B6465_POKEMON_JUMP_ISSTATICCOUNTDOWNRUNNING)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Task_StaticCountdown(u8);extern u8 FuncIsActiveTask(BFn);
+u8 IsStaticCountdownRunning(void){return (u8)FuncIsActiveTask((BFn)Task_StaticCountdown);}
+#elif defined(B6465_POKEMON_JUMP_ISMINIGAMECOUNTDOWNRUNNING)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Task_MinigameCountdown(u8);extern u8 FuncIsActiveTask(BFn);
+u8 IsMinigameCountdownRunning(void){return (u8)FuncIsActiveTask((BFn)Task_MinigameCountdown);}
+#else
 #if defined(B6460_POKEMON_JUMP_ISMONHITSHAKEACTIVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -494,3 +535,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6460 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

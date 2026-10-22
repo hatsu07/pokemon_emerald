@@ -1,3 +1,24 @@
+#if defined(B6465_TV_UPDATEMASSOUTBREAKTIMELEFT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr;extern void EndMassOutbreak(void);
+void UpdateMassOutbreakTimeLeft(u16 count){u8 *p=gSaveBlock1Ptr+0x2ba2;u16 n=*(u16*)p;if(n<=count)EndMassOutbreak();else *(u16*)p=n-count;}
+#elif defined(B6465_TV_CHANGEBOXPOKEMONNICKNAME_CB)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_MonBoxId;extern u16 gSpecialVar_MonBoxPos;extern u8 gStringVar2[];extern void SetBoxMonNickAt(u8,u8,u8*);extern void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
+void ChangeBoxPokemonNickname_CB(void){SetBoxMonNickAt((u8)gSpecialVar_MonBoxId,(u8)gSpecialVar_MonBoxPos,gStringVar2);CB2_ReturnToFieldContinueScriptPlayMapMusic();}
+#else
 #if defined(B6462_TV_TV_STORE_ID_2X)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -303,3 +324,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6460 proven ROM-exact pure-C slices */
 
 #endif /* Batch6462 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

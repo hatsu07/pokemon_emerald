@@ -2136,28 +2136,7 @@ _080E350C: .4byte sSpriteTemplate_PageSwapButton
 
 	.section .text.b6392_after_startpageswapbuttonanim, "ax", %progbits
 
-	thumb_func_start SpriteCB_PageSwap
-SpriteCB_PageSwap:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	ldr r5, _080E3568
-_080E354A:
-	movs r1, #0x2e
-	ldrsh r0, [r4, r1]
-	lsls r0, r0, #2
-	adds r0, r0, r5
-	ldr r1, [r0]
-	adds r0, r4, #0
-	bl _call_via_r1
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _080E354A
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E3568: .4byte sNamingScreenPageSwapSpriteFuncs
-	thumb_func_end SpriteCB_PageSwap
+	.section .text.b6465_after_spritecb_pageswap, "ax", %progbits
 
 	thumb_func_start PageSwapSprite_Init
 PageSwapSprite_Init:
@@ -2773,29 +2752,7 @@ _080E3A28: .4byte sNamingScreen
 _080E3A2C: .4byte 0x00001E10
 	thumb_func_end KeyboardKeyHandler_Character
 
-	thumb_func_start KeyboardKeyHandler_Page
-KeyboardKeyHandler_Page:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #0
-	movs r1, #1
-	movs r2, #0
-	bl TryStartButtonFlash
-	cmp r4, #5
-	beq _080E3A4A
-	movs r0, #0
-	b _080E3A52
-_080E3A4A:
-	bl SwapKeyboardPage
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-_080E3A52:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end KeyboardKeyHandler_Page
+	.section .text.b6465_after_keyboardkeyhandler_page, "ax", %progbits
 
 	.section .text.b6458_after_keyboardkeyhandler_backspace, "ax", %progbits
 

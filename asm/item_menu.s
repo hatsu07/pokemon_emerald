@@ -702,26 +702,7 @@ _081AAF76:
 _081AAF84: .4byte Task_BagMenu
 	thumb_func_end CreateBagInputHandlerTask
 
-	thumb_func_start AllocateBagItemListBuffers
-AllocateBagItemListBuffers:
-	push {r4, lr}
-	ldr r4, _081AAFA8
-	movs r0, #0x82
-	lsls r0, r0, #2
-	bl Alloc
-	str r0, [r4]
-	ldr r4, _081AAFAC
-	movs r0, #0xc3
-	lsls r0, r0, #3
-	bl Alloc
-	str r0, [r4]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AAFA8: .4byte sBagListBuffer1
-_081AAFAC: .4byte sBagListBuffer2
-	thumb_func_end AllocateBagItemListBuffers
+	.section .text.b6465_after_allocatebagitemlistbuffers, "ax", %progbits
 
 	thumb_func_start LoadBagItemListBuffers
 LoadBagItemListBuffers:

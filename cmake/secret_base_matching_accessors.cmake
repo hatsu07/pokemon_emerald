@@ -54,11 +54,22 @@ add_agbcc_module(B6458_SECRET_BASE_REGISTRYMENU_ONCURSORMOVE_JP secret_base_b645
 add_agbcc_module(B6460_SECRET_BASE_SECRETBASESHAVESAMETRAINERID secret_base_b6460_secretbaseshavesametrainerid NO_APPEND
     SOURCE secret_base DEFINES B6460_SECRET_BASE_SECRETBASESHAVESAMETRAINERID
     SYMBOL_SIZES "SecretBasesHaveSameTrainerId=48")
+add_agbcc_module(B6465_SECRET_BASE_CLEARSECRETBASES secret_base_b6465_clearsecretbases NO_APPEND
+    SOURCE secret_base DEFINES B6465_SECRET_BASE_CLEARSECRETBASES
+    SYMBOL_SIZES "ClearSecretBases=48")
+add_agbcc_module(B6465_SECRET_BASE_SECRETBASEMAPPOPUPENABLED secret_base_b6465_secretbasemappopupenabled NO_APPEND
+    SOURCE secret_base DEFINES B6465_SECRET_BASE_SECRETBASEMAPPOPUPENABLED
+    SYMBOL_SIZES "SecretBaseMapPopupEnabled=44")
+add_agbcc_module(B6465_SECRET_BASE_CLEARANDLEAVESECRETBASE secret_base_b6465_clearandleavesecretbase NO_APPEND
+    SOURCE secret_base DEFINES B6465_SECRET_BASE_CLEARANDLEAVESECRETBASE
+    SYMBOL_SIZES "ClearAndLeaveSecretBase=48")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6465_clearsecretbases.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6465_after_clearsecretbases)\n"
     "    \"${C_BUILD_DIR}/secret_base_setcursecretbaseid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.secret_base_after_setcursecretbaseid)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6417_checkplayerhassecretbase.o\"(.text)\n"
@@ -67,6 +78,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.secret_base_after_getsecretbasetypeinfrontofplayer)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6400_getnamelength.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6400_after_getnamelength)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6465_secretbasemappopupenabled.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6465_after_secretbasemappopupenabled)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6426_enternewlycreatedsecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6426_after_enternewlycreatedsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o\"(.text)\n"
@@ -77,6 +90,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6435_after_warpoutofsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6439_registrymenu_oncursormove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6439_after_registrymenu_oncursormove)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6465_clearandleavesecretbase.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6465_after_clearandleavesecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6451_moveoutofsecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_moveoutofsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6442_showsecretbasedecorationmenu.o\"(.text)\n"
@@ -123,6 +138,9 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o"
         "${C_BUILD_DIR}/secret_base_b6458_registrymenu_oncursormove_jp.o"
         "${C_BUILD_DIR}/secret_base_b6460_secretbaseshavesametrainerid.o"
+        "${C_BUILD_DIR}/secret_base_b6465_clearsecretbases.o"
+        "${C_BUILD_DIR}/secret_base_b6465_secretbasemappopupenabled.o"
+        "${C_BUILD_DIR}/secret_base_b6465_clearandleavesecretbase.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -144,4 +162,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o"
         "${C_BUILD_DIR}/secret_base_b6458_registrymenu_oncursormove_jp.o"
         "${C_BUILD_DIR}/secret_base_b6460_secretbaseshavesametrainerid.o"
+        "${C_BUILD_DIR}/secret_base_b6465_clearsecretbases.o"
+        "${C_BUILD_DIR}/secret_base_b6465_secretbasemappopupenabled.o"
+        "${C_BUILD_DIR}/secret_base_b6465_clearandleavesecretbase.o"
     VERBATIM)

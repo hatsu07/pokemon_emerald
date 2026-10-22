@@ -53,6 +53,12 @@ add_agbcc_module(B6458_FRONTIER_UTIL_SETFRONTIERBRAINEVENTOBJGFX_2 frontier_util
 add_agbcc_module(B6460_FRONTIER_UTIL_GETPLAYERSYMBOLCOUNTFORFACILITY frontier_util_b6460_getplayersymbolcountforfacility NO_APPEND
     SOURCE frontier_util DEFINES B6460_FRONTIER_UTIL_GETPLAYERSYMBOLCOUNTFORFACILITY
     SYMBOL_SIZES "GetPlayerSymbolCountForFacility=52")
+add_agbcc_module(B6465_FRONTIER_UTIL_PRINTALIGNED frontier_util_b6465_printaligned NO_APPEND
+    SOURCE frontier_util DEFINES B6465_FRONTIER_UTIL_PRINTALIGNED
+    SYMBOL_SIZES "PrintAligned=44")
+add_agbcc_module(B6465_FRONTIER_UTIL_SETFRONTIERBRAINEVENTOBJGFX frontier_util_b6465_setfrontierbraineventobjgfx NO_APPEND
+    SOURCE frontier_util DEFINES B6465_FRONTIER_UTIL_SETFRONTIERBRAINEVENTOBJGFX
+    SYMBOL_SIZES "SetFrontierBrainEventObjGfx=48")
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -92,10 +98,14 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6444_after_getfacilitysymbolcount)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6417_checkbattletypeflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6417_after_checkbattletypeflag)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6465_printaligned.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6465_after_printaligned)\n"
     "    \"${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_getfrontierbraintrainerpicindex)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6458_after_setfrontierbraineventobjgfx_2)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6465_setfrontierbraineventobjgfx.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6465_after_setfrontierbraineventobjgfx)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -122,6 +132,8 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6451_palacegetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o"
         "${C_BUILD_DIR}/frontier_util_b6460_getplayersymbolcountforfacility.o"
+        "${C_BUILD_DIR}/frontier_util_b6465_printaligned.o"
+        "${C_BUILD_DIR}/frontier_util_b6465_setfrontierbraineventobjgfx.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -143,4 +155,6 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6451_palacegetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o"
         "${C_BUILD_DIR}/frontier_util_b6460_getplayersymbolcountforfacility.o"
+        "${C_BUILD_DIR}/frontier_util_b6465_printaligned.o"
+        "${C_BUILD_DIR}/frontier_util_b6465_setfrontierbraineventobjgfx.o"
     VERBATIM)

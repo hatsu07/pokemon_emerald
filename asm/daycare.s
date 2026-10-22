@@ -9,34 +9,7 @@
 
 	.section .text.daycare_after_getmonnick, "ax", %progbits
 
-	thumb_func_start CountPokemonInDaycare
-CountPokemonInDaycare:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	movs r5, #0
-	movs r4, #0
-_0806F4F8:
-	movs r0, #0x8c
-	muls r0, r4, r0
-	adds r0, r6, r0
-	movs r1, #0xb
-	bl GetBoxMonData
-	cmp r0, #0
-	beq _0806F50E
-	adds r0, r5, #1
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-_0806F50E:
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #1
-	bls _0806F4F8
-	adds r0, r5, #0
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	thumb_func_end CountPokemonInDaycare
+	.section .text.b6465_after_countpokemonindaycare, "ax", %progbits
 
 	thumb_func_start InitDaycareMailRecordMixing
 InitDaycareMailRecordMixing:
@@ -194,28 +167,7 @@ _0806F648: .4byte 0x00002BE0
 
 	.section .text.b6442_after_storepokemoninemptydaycareslot, "ax", %progbits
 
-	thumb_func_start StoreSelectedPokemonInDaycare
-StoreSelectedPokemonInDaycare:
-	push {lr}
-	bl GetCursorSelectionMonId
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0x64
-	muls r0, r1, r0
-	ldr r1, _0806F694
-	adds r0, r0, r1
-	ldr r1, _0806F698
-	ldr r1, [r1]
-	ldr r2, _0806F69C
-	adds r1, r1, r2
-	bl StorePokemonInEmptyDaycareSlot
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0806F694: .4byte gPlayerParty
-_0806F698: .4byte gSaveBlock1Ptr
-_0806F69C: .4byte 0x3030
-	thumb_func_end StoreSelectedPokemonInDaycare
+	.section .text.b6465_after_storeselectedpokemonindaycare, "ax", %progbits
 
 	thumb_func_start ShiftDaycareSlots
 ShiftDaycareSlots:

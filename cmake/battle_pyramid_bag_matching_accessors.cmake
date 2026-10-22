@@ -49,6 +49,15 @@ add_agbcc_module(B6460_BATTLE_PYRAMID_BAG_CLOSEBATTLEPYRAMIDBAG battle_pyramid_b
 add_agbcc_module(B6462_BATTLE_PYRAMID_BAG_REMOVESCROLLARROW battle_pyramid_bag_b6462_removescrollarrow NO_APPEND
     SOURCE battle_pyramid_bag DEFINES B6462_BATTLE_PYRAMID_BAG_REMOVESCROLLARROW
     SYMBOL_SIZES "RemoveScrollArrow=44")
+add_agbcc_module(B6465_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGINPUTTASK battle_pyramid_bag_b6465_createpyramidbaginputtask NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6465_BATTLE_PYRAMID_BAG_CREATEPYRAMIDBAGINPUTTASK
+    SYMBOL_SIZES "CreatePyramidBagInputTask=64")
+add_agbcc_module(B6465_BATTLE_PYRAMID_BAG_ISVALIDMENUACTION battle_pyramid_bag_b6465_isvalidmenuaction NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6465_BATTLE_PYRAMID_BAG_ISVALIDMENUACTION
+    SYMBOL_SIZES "IsValidMenuAction=60")
+add_agbcc_module(B6465_BATTLE_PYRAMID_BAG_SHAKEPYRAMIDBAG battle_pyramid_bag_b6465_shakepyramidbag NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6465_BATTLE_PYRAMID_BAG_SHAKEPYRAMIDBAG
+    SYMBOL_SIZES "ShakePyramidBag=72")
 set(B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_pyramid_bag_matching_partial.ld")
 file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -64,10 +73,14 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6442_after_cb2_returntopyramidbagmenu)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6462_removescrollarrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6462_after_removescrollarrow)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6465_createpyramidbaginputtask.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6465_after_createpyramidbaginputtask)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6435_printselectorarrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6435_after_printselectorarrow)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6460_closebattlepyramidbag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6460_after_closebattlepyramidbag)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6465_isvalidmenuaction.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6465_after_isvalidmenuaction)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6437_settasktomainpyramidbaginputhandler.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6437_after_settasktomainpyramidbaginputhandler)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6453_task_waitcloseerrormessage.o\"(.text)\n"
@@ -80,6 +93,8 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6417_after_createpyramidbagyesno)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6458_createpyramidbagsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6458_after_createpyramidbagsprite)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6465_shakepyramidbag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6465_after_shakepyramidbag)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6442_freeitemiconspritebyaltid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6442_after_freeitemiconspritebyaltid)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6426_createswapline.o\"(.text)\n"
@@ -112,6 +127,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6458_createpyramidbagsprite.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6460_closebattlepyramidbag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6462_removescrollarrow.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6465_createpyramidbaginputtask.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6465_isvalidmenuaction.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6465_shakepyramidbag.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pyramid_bag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
         "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
@@ -131,4 +149,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6458_createpyramidbagsprite.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6460_closebattlepyramidbag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6462_removescrollarrow.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6465_createpyramidbaginputtask.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6465_isvalidmenuaction.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6465_shakepyramidbag.o"
     VERBATIM)

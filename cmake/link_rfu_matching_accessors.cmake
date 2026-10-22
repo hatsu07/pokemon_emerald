@@ -154,6 +154,15 @@ add_agbcc_module(B6460_LINK_RFU_RFU_LMAN_MANAGERCHANGEAGBCLOCKMASTER link_rfu_b6
 add_agbcc_module(B6462_LINK_RFU_AREALLPLAYERSREADYTORECEIVE link_rfu_b6462_areallplayersreadytoreceive NO_APPEND
     SOURCE link_rfu DEFINES B6462_LINK_RFU_AREALLPLAYERSREADYTORECEIVE
     SYMBOL_SIZES "AreAllPlayersReadyToReceive=40")
+add_agbcc_module(B6465_LINK_RFU_RFU_LMAN_OCCURECALLBACK link_rfu_b6465_rfu_lman_occurecallback NO_APPEND
+    SOURCE link_rfu DEFINES B6465_LINK_RFU_RFU_LMAN_OCCURECALLBACK
+    SYMBOL_SIZES "rfu_LMAN_occureCallback=40")
+add_agbcc_module(B6465_LINK_RFU_RFU_LMAN_DISCONNECT link_rfu_b6465_rfu_lman_disconnect NO_APPEND
+    SOURCE link_rfu DEFINES B6465_LINK_RFU_RFU_LMAN_DISCONNECT
+    SYMBOL_SIZES "rfu_LMAN_disconnect=36")
+add_agbcc_module(B6465_LINK_RFU_REQUESTDISCONNECTSLOTBYTRAINERNAMEANDID link_rfu_b6465_requestdisconnectslotbytrainernameandid NO_APPEND
+    SOURCE link_rfu DEFINES B6465_LINK_RFU_REQUESTDISCONNECTSLOTBYTRAINERNAMEANDID
+    SYMBOL_SIZES "RequestDisconnectSlotByTrainerNameAndId=32")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -165,6 +174,10 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_lman_powerdownrfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6411_rfu_lman_child_linkrecoveryprocess.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6411_after_rfu_lman_child_linkrecoveryprocess)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_occurecallback.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6465_after_rfu_lman_occurecallback)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_disconnect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6465_after_rfu_lman_disconnect)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6428_rfu_lman_setmsccallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_rfu_lman_setmsccallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o\"(.text)\n"
@@ -255,6 +268,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_isunionroomlistentaskactive)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6363_readu16.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6363_after_readu16)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6465_requestdisconnectslotbytrainernameandid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6465_after_requestdisconnectslotbytrainernameandid)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6428_isrfurecoveringfromlinkloss.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_isrfurecoveringfromlinkloss)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6414_debug_printempty.o\"(.text)\n"
@@ -322,6 +337,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6458_rfuhaserrored.o"
         "${C_BUILD_DIR}/link_rfu_b6460_rfu_lman_managerchangeagbclockmaster.o"
         "${C_BUILD_DIR}/link_rfu_b6462_areallplayersreadytoreceive.o"
+        "${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_occurecallback.o"
+        "${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_disconnect.o"
+        "${C_BUILD_DIR}/link_rfu_b6465_requestdisconnectslotbytrainernameandid.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -376,4 +394,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6458_rfuhaserrored.o"
         "${C_BUILD_DIR}/link_rfu_b6460_rfu_lman_managerchangeagbclockmaster.o"
         "${C_BUILD_DIR}/link_rfu_b6462_areallplayersreadytoreceive.o"
+        "${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_occurecallback.o"
+        "${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_disconnect.o"
+        "${C_BUILD_DIR}/link_rfu_b6465_requestdisconnectslotbytrainernameandid.o"
     VERBATIM)

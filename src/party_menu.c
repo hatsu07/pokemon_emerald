@@ -1,3 +1,44 @@
+#if defined(B6465_PARTY_MENU_REMOVELEVELUPSTATSWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sPartyMenuInternal;extern void ClearWindowTilemap(u8);extern void PartyMenuRemoveWindow(u8*);
+void RemoveLevelUpStatsWindow(void){u8 **ref=&sPartyMenuInternal;ClearWindowTilemap((*ref)[12]);PartyMenuRemoveWindow(*ref+12);}
+#elif defined(B6465_PARTY_MENU_CB2_RETURNTOPARTYMENUFROMFLYMAP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Task_HandleChooseMonInput(u8);extern void CB2_ReturnToFieldWithOpenMenu(void);extern void InitPartyMenu(u32,u32,u32,u32,u32,BFn,BFn);
+void CB2_ReturnToPartyMenuFromFlyMap(void){InitPartyMenu(0,0,0,1,0,(BFn)Task_HandleChooseMonInput,CB2_ReturnToFieldWithOpenMenu);}
+#elif defined(B6465_PARTY_MENU_CHOOSEMONTOGIVEMAILFROMMAILBOX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void InitPartyMenu(u32,u32,u32,u32,u32,BFn,BFn);extern void Task_HandleChooseMonInput(u8);extern void Mailbox_ReturnToMailListAfterDeposit(void);
+void ChooseMonToGiveMailFromMailbox(void){InitPartyMenu(0,0,7,0,6,(BFn)Task_HandleChooseMonInput,Mailbox_ReturnToMailListAfterDeposit);}
+#elif defined(B6465_PARTY_MENU_CHOOSEMONFORMOVETUTOR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void InitPartyMenu(u32,u32,u32,u32,u32,BFn,BFn);extern void Task_HandleChooseMonInput(u8);extern void CB2_ReturnToFieldContinueScriptPlayMapMusic(void);
+void ChooseMonForMoveTutor(void){InitPartyMenu(0,0,12,0,4,(BFn)Task_HandleChooseMonInput,CB2_ReturnToFieldContinueScriptPlayMapMusic);}
+#else
 #if defined(B6460_PARTY_MENU_MOVECURSORTOCONFIRM)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -412,3 +453,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6460 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

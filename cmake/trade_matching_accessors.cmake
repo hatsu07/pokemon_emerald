@@ -83,6 +83,9 @@ add_agbcc_module(B6458_TRADE_PRINTTRADEPARTNERPARTYNICKNAMES trade_b6458_printtr
 add_agbcc_module(B6458_TRADE_DOTRADEANIM trade_b6458_dotradeanim NO_APPEND
     SOURCE trade DEFINES B6458_TRADE_DOTRADEANIM
     SYMBOL_SIZES "DoTradeAnim=36")
+add_agbcc_module(B6465_TRADE_SPRITECB_LINKMONGLOWWIRELESS trade_b6465_spritecb_linkmonglowwireless NO_APPEND
+    SOURCE trade DEFINES B6465_TRADE_SPRITECB_LINKMONGLOWWIRELESS
+    SYMBOL_SIZES "SpriteCB_LinkMonGlowWireless=48")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -120,6 +123,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6411_after_isdeoxysormewuntradable)\n"
     "    \"${C_BUILD_DIR}/trade_b6414_spritecb_linkmonglow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6414_after_spritecb_linkmonglow)\n"
+    "    \"${C_BUILD_DIR}/trade_b6465_spritecb_linkmonglowwireless.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6465_after_spritecb_linkmonglowwireless)\n"
     "    \"${C_BUILD_DIR}/trade_b6414_spritecb_cableendsending.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6414_after_spritecb_cableendsending)\n"
     "    \"${C_BUILD_DIR}/trade_b6414_spritecb_cableendreceiving.o\"(.text)\n"
@@ -173,6 +178,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6458_cb_printisthistradeokay.o"
         "${C_BUILD_DIR}/trade_b6458_printtradepartnerpartynicknames.o"
         "${C_BUILD_DIR}/trade_b6458_dotradeanim.o"
+        "${C_BUILD_DIR}/trade_b6465_spritecb_linkmonglowwireless.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -201,4 +207,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6458_cb_printisthistradeokay.o"
         "${C_BUILD_DIR}/trade_b6458_printtradepartnerpartynicknames.o"
         "${C_BUILD_DIR}/trade_b6458_dotradeanim.o"
+        "${C_BUILD_DIR}/trade_b6465_spritecb_linkmonglowwireless.o"
     VERBATIM)

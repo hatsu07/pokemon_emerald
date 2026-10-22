@@ -916,36 +916,7 @@ _081C4EC4: .4byte gPyramidBagMenuState + 8
 
 	.section .text.b6462_after_removescrollarrow, "ax", %progbits
 
-	thumb_func_start CreatePyramidBagInputTask
-CreatePyramidBagInputTask:
-	push {r4, lr}
-	ldr r0, _081C4F24
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r4, r0, #2
-	adds r4, r4, r0
-	lsls r4, r4, #3
-	ldr r0, _081C4F28
-	adds r4, r4, r0
-	ldr r0, _081C4F2C
-	ldr r2, _081C4F30
-	ldrh r1, [r2, #8]
-	ldrh r2, [r2, #6]
-	bl ListMenuInit
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C4F24: .4byte Task_HandlePyramidBagInput
-_081C4F28: .4byte sTaskWork1
-_081C4F2C: .4byte sSaveAndFrontendWork24
-_081C4F30: .4byte gPyramidBagMenuState
-	thumb_func_end CreatePyramidBagInputTask
+	.section .text.b6465_after_createpyramidbaginputtask, "ax", %progbits
 
 	thumb_func_start SwapItems
 SwapItems:
@@ -2214,40 +2185,7 @@ _081C598C:
 _081C5994: .4byte sPyramidBagMenuActions
 	thumb_func_end HandleMenuActionInput
 
-	thumb_func_start IsValidMenuAction
-IsValidMenuAction:
-	push {lr}
-	lsls r0, r0, #0x18
-	asrs r1, r0, #0x18
-	cmp r1, #0
-	blt _081C59CC
-	ldr r0, _081C59C4
-	ldr r2, [r0]
-	movs r3, #0x82
-	lsls r3, r3, #4
-	adds r0, r2, r3
-	ldrb r0, [r0]
-	cmp r1, r0
-	bgt _081C59CC
-	ldr r3, _081C59C8
-	adds r0, r2, r3
-	ldr r0, [r0]
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #5
-	beq _081C59CC
-	movs r0, #1
-	b _081C59CE
-	.align 2, 0
-_081C59C4: .4byte gPyramidBagMenu
-_081C59C8: .4byte 0x818
-_081C59CC:
-	movs r0, #0
-_081C59CE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsValidMenuAction
+	.section .text.b6465_after_isvalidmenuaction, "ax", %progbits
 
 	thumb_func_start CloseMenuActionWindow
 CloseMenuActionWindow:
@@ -3719,41 +3657,7 @@ _081C66B0: .4byte 0x1024
 
 	.section .text.b6458_after_createpyramidbagsprite, "ax", %progbits
 
-	thumb_func_start ShakePyramidBag
-ShakePyramidBag:
-	push {r4, lr}
-	ldr r0, _081C6718
-	ldr r0, [r0]
-	ldr r1, _081C671C
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	lsls r0, r1, #4
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	ldr r1, _081C6720
-	adds r4, r0, r1
-	adds r0, r4, #0
-	adds r0, #0x3f
-	ldrb r1, [r0]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	beq _081C6710
-	adds r0, r4, #0
-	movs r1, #1
-	bl StartSpriteAffineAnim
-	ldr r0, _081C6724
-	str r0, [r4, #0x1c]
-_081C6710:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C6718: .4byte gPyramidBagMenu
-_081C671C: .4byte 0x804
-_081C6720: .4byte gSprites
-_081C6724: .4byte SpriteCB_BagWaitForShake
-	thumb_func_end ShakePyramidBag
+	.section .text.b6465_after_shakepyramidbag, "ax", %progbits
 
 	thumb_func_start SpriteCB_BagWaitForShake
 SpriteCB_BagWaitForShake:

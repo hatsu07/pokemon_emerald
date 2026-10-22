@@ -85,6 +85,9 @@ add_agbcc_module(B6458_UNION_ROOM_CHAT_HIDEYESNOMENUWINDOW union_room_chat_b6458
 add_agbcc_module(B6458_UNION_ROOM_CHAT_SETREGISTEREDTEXTPALETTE union_room_chat_b6458_setregisteredtextpalette NO_APPEND
     SOURCE union_room_chat DEFINES B6458_UNION_ROOM_CHAT_SETREGISTEREDTEXTPALETTE
     SYMBOL_SIZES "SetRegisteredTextPalette=52")
+add_agbcc_module(B6465_UNION_ROOM_CHAT_PREPARESENDBUFFER_CHAT union_room_chat_b6465_preparesendbuffer_chat NO_APPEND
+    SOURCE union_room_chat DEFINES B6465_UNION_ROOM_CHAT_PREPARESENDBUFFER_CHAT
+    SYMBOL_SIZES "PrepareSendBuffer_Chat=48")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -102,6 +105,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6366_after_preparesendbuffer_null)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_join.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6414_after_preparesendbuffer_join)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6465_preparesendbuffer_chat.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6465_after_preparesendbuffer_chat)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6458_preparesendbuffer_leave.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6458_after_preparesendbuffer_leave)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_drop.o\"(.text)\n"
@@ -187,6 +192,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6458_preparesendbuffer_leave.o"
         "${C_BUILD_DIR}/union_room_chat_b6458_hideyesnomenuwindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6458_setregisteredtextpalette.o"
+        "${C_BUILD_DIR}/union_room_chat_b6465_preparesendbuffer_chat.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -219,4 +225,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6458_preparesendbuffer_leave.o"
         "${C_BUILD_DIR}/union_room_chat_b6458_hideyesnomenuwindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6458_setregisteredtextpalette.o"
+        "${C_BUILD_DIR}/union_room_chat_b6465_preparesendbuffer_chat.o"
     VERBATIM)

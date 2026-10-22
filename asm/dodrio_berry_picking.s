@@ -729,28 +729,7 @@ _08024CD0:
 	bx r0
 	thumb_func_end DoCountdown
 
-	thumb_func_start WaitGameStart
-WaitGameStart:
-	push {lr}
-	ldr r0, _08024CFC
-	ldr r1, [r0]
-	ldrb r0, [r1, #0x10]
-	cmp r0, #0
-	bne _08024CF6
-	movs r2, #0x8e
-	lsls r2, r2, #1
-	adds r0, r1, r2
-	ldr r0, [r0]
-	cmp r0, #0
-	beq _08024CF6
-	movs r0, #4
-	bl SetGameFunc
-_08024CF6:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08024CFC: .4byte sDodrioGame
-	thumb_func_end WaitGameStart
+	.section .text.b6465_after_waitgamestart, "ax", %progbits
 
 	thumb_func_start PlayGame_Leader
 PlayGame_Leader:
@@ -7352,30 +7331,7 @@ _0802800A:
 	.align 2, 0
 	thumb_func_end RecvPacket_GameState
 
-	thumb_func_start SendPacket_PickState
-SendPacket_PickState:
-	push {lr}
-	sub sp, #8
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r3, _08028040
-	ldr r1, [sp]
-	ands r1, r3
-	movs r2, #3
-	orrs r1, r2
-	str r1, [sp]
-	ldr r1, [sp, #4]
-	ands r1, r3
-	orrs r1, r0
-	str r1, [sp, #4]
-	mov r0, sp
-	bl Rfu_SendPacket
-	add sp, #8
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08028040: .4byte 0xFFFFFF00
-	thumb_func_end SendPacket_PickState
+	.section .text.b6465_after_sendpacket_pickstate, "ax", %progbits
 
 	thumb_func_start RecvPacket_PickState
 RecvPacket_PickState:

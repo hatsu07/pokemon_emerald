@@ -110,6 +110,12 @@ add_agbcc_module(B6460_NAMING_SCREEN_SETINPUTSTATE naming_screen_b6460_setinputs
 add_agbcc_module(B6460_NAMING_SCREEN_DRAWBGTILEMAP naming_screen_b6460_drawbgtilemap NO_APPEND
     SOURCE naming_screen DEFINES B6460_NAMING_SCREEN_DRAWBGTILEMAP
     SYMBOL_SIZES "DrawBgTilemap=20")
+add_agbcc_module(B6465_NAMING_SCREEN_SPRITECB_PAGESWAP naming_screen_b6465_spritecb_pageswap NO_APPEND
+    SOURCE naming_screen DEFINES B6465_NAMING_SCREEN_SPRITECB_PAGESWAP
+    SYMBOL_SIZES "SpriteCB_PageSwap=40")
+add_agbcc_module(B6465_NAMING_SCREEN_KEYBOARDKEYHANDLER_PAGE naming_screen_b6465_keyboardkeyhandler_page NO_APPEND
+    SOURCE naming_screen DEFINES B6465_NAMING_SCREEN_KEYBOARDKEYHANDLER_PAGE
+    SYMBOL_SIZES "KeyboardKeyHandler_Page=40")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -143,10 +149,14 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6442_after_namingscreen_movecursortookbutton)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6392_startpageswapbuttonanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6392_after_startpageswapbuttonanim)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6465_spritecb_pageswap.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6465_after_spritecb_pageswap)\n"
     "    \"${C_BUILD_DIR}/naming_screen_pageswapspriteidle_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_pageswapspriteidle)\n"
     "    \"${C_BUILD_DIR}/naming_screen_taskdummy2_b6100.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6100_naming_after_taskdummy2)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6465_keyboardkeyhandler_page.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6465_after_keyboardkeyhandler_page)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6458_keyboardkeyhandler_backspace.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6458_after_keyboardkeyhandler_backspace)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6442_inputinit.o\"(.text)\n"
@@ -221,6 +231,8 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6460_movecursortookbutton.o"
         "${C_BUILD_DIR}/naming_screen_b6460_setinputstate.o"
         "${C_BUILD_DIR}/naming_screen_b6460_drawbgtilemap.o"
+        "${C_BUILD_DIR}/naming_screen_b6465_spritecb_pageswap.o"
+        "${C_BUILD_DIR}/naming_screen_b6465_keyboardkeyhandler_page.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -256,4 +268,6 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6460_movecursortookbutton.o"
         "${C_BUILD_DIR}/naming_screen_b6460_setinputstate.o"
         "${C_BUILD_DIR}/naming_screen_b6460_drawbgtilemap.o"
+        "${C_BUILD_DIR}/naming_screen_b6465_spritecb_pageswap.o"
+        "${C_BUILD_DIR}/naming_screen_b6465_keyboardkeyhandler_page.o"
     VERBATIM)

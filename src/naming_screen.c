@@ -1,3 +1,24 @@
+#if defined(B6465_NAMING_SCREEN_SPRITECB_PAGESWAP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern BFn sNamingScreenPageSwapSpriteFuncs[];
+void SpriteCB_PageSwap(u8 *sprite){u8 *p=sprite;BFn *table=sNamingScreenPageSwapSpriteFuncs;while(1){s16 i=*(s16 *)(p+0x2e);u32 (*cb)(u8 *)=(u32 (*)(u8 *))table[i];u32 n=cb(p);if((n<<24)==0)break;}}
+#elif defined(B6465_NAMING_SCREEN_KEYBOARDKEYHANDLER_PAGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void TryStartButtonFlash(u8,u8,u8);extern u8 SwapKeyboardPage(void);
+u8 KeyboardKeyHandler_Page(u8 key){u8 n=key;TryStartButtonFlash(0,1,0);if(n==5)return (u8)SwapKeyboardPage();return 0;}
+#else
 #if defined(B6460_NAMING_SCREEN_MOVECURSORTOOKBUTTON)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -362,3 +383,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6460 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

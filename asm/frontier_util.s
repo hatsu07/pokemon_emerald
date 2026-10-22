@@ -4871,28 +4871,7 @@ _081A4094: .4byte 0x00000CAA
 _081A4098: .4byte gPlayerParty
 	thumb_func_end RestoreHeldItems
 
-	thumb_func_start PrintAligned
-PrintAligned:
-	push {r4, lr}
-	ldr r4, _081A40BC
-	bl MoveRecordedBattleToSaveData
-	strh r0, [r4]
-	ldr r0, _081A40C0
-	ldr r1, [r0]
-	ldr r0, _081A40C4
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	movs r2, #8
-	orrs r0, r2
-	strb r0, [r1]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A40BC: .4byte gSpecialVar_Result
-_081A40C0: .4byte gSaveBlock2Ptr
-_081A40C4: .4byte 0x00000CA9
-	thumb_func_end PrintAligned
+	.section .text.b6465_after_printaligned, "ax", %progbits
 
 	thumb_func_start GetFrontierBrainTrainerClass
 GetFrontierBrainTrainerClass:
@@ -6306,29 +6285,7 @@ _081A4C18: .4byte 0x000040CF
 _081A4C1C: .4byte sFrontierBrainsMons
 	thumb_func_end GetFrontierBrainMonSpecies
 
-	thumb_func_start SetFrontierBrainEventObjGfx
-SetFrontierBrainEventObjGfx:
-	push {lr}
-	lsls r0, r0, #0x18
-	ldr r2, _081A4C40
-	ldr r3, _081A4C44
-	adds r1, r3, #0
-	strh r1, [r2]
-	ldr r2, _081A4C48
-	ldr r1, _081A4C4C
-	lsrs r0, r0, #0x17
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	adds r0, r2, #0
-	bl VarSet
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A4C40: .4byte gTrainerBattleOpponent_A
-_081A4C44: .4byte 0x000003FE
-_081A4C48: .4byte 0x4010
-_081A4C4C: .4byte sFrontierBrainObjEventGfx
-	thumb_func_end SetFrontierBrainEventObjGfx
+	.section .text.b6465_after_setfrontierbraineventobjgfx, "ax", %progbits
 
 	thumb_func_start GetFrontierBrainMonMove
 GetFrontierBrainMonMove:

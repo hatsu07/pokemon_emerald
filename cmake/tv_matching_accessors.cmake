@@ -78,6 +78,12 @@ add_agbcc_module(B6460_TV_INCREMENTDAILYBATTLEPOINTS tv_b6460_incrementdailybatt
 add_agbcc_module(B6462_TV_TV_STORE_ID_2X tv_b6462_tv_store_id_2x NO_APPEND
     SOURCE tv DEFINES B6462_TV_TV_STORE_ID_2X
     SYMBOL_SIZES "tv_store_id_2x=40")
+add_agbcc_module(B6465_TV_UPDATEMASSOUTBREAKTIMELEFT tv_b6465_updatemassoutbreaktimeleft NO_APPEND
+    SOURCE tv DEFINES B6465_TV_UPDATEMASSOUTBREAKTIMELEFT
+    SYMBOL_SIZES "UpdateMassOutbreakTimeLeft=44")
+add_agbcc_module(B6465_TV_CHANGEBOXPOKEMONNICKNAME_CB tv_b6465_changeboxpokemonnickname_cb NO_APPEND
+    SOURCE tv DEFINES B6465_TV_CHANGEBOXPOKEMONNICKNAME_CB
+    SYMBOL_SIZES "ChangeBoxPokemonNickname_CB=36")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -93,6 +99,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6462_after_tv_store_id_2x)\n"
     "    \"${C_BUILD_DIR}/tv_noop_interview_b6085.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6085_tv_after_interview)\n"
+    "    \"${C_BUILD_DIR}/tv_b6465_updatemassoutbreaktimeleft.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6465_after_updatemassoutbreaktimeleft)\n"
     "    \"${C_BUILD_DIR}/tv_setpokemonanglerspecies.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.tv_after_setpokemonanglerspecies)\n"
     "    \"${C_BUILD_DIR}/tv_b6371_alerttvthatplayerplayedslotmachine.o\"(.text)\n"
@@ -123,6 +131,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_findemptytvslotwithinfirstfiveshowsofarray)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_tv_bernoullitrial.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_tv_bernoullitrial)\n"
+    "    \"${C_BUILD_DIR}/tv_b6465_changeboxpokemonnickname_cb.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6465_after_changeboxpokemonnickname_cb)\n"
     "    \"${C_BUILD_DIR}/tv_b6386_getplayeridasu32.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6386_after_getplayeridasu32)\n"
     "    \"${C_BUILD_DIR}/tv_b6389_settvshowinactive.o\"(.text)\n"
@@ -171,6 +181,8 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6460_incrementdailyplantedberries.o"
         "${C_BUILD_DIR}/tv_b6460_incrementdailybattlepoints.o"
         "${C_BUILD_DIR}/tv_b6462_tv_store_id_2x.o"
+        "${C_BUILD_DIR}/tv_b6465_updatemassoutbreaktimeleft.o"
+        "${C_BUILD_DIR}/tv_b6465_changeboxpokemonnickname_cb.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -200,4 +212,6 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6460_incrementdailyplantedberries.o"
         "${C_BUILD_DIR}/tv_b6460_incrementdailybattlepoints.o"
         "${C_BUILD_DIR}/tv_b6462_tv_store_id_2x.o"
+        "${C_BUILD_DIR}/tv_b6465_updatemassoutbreaktimeleft.o"
+        "${C_BUILD_DIR}/tv_b6465_changeboxpokemonnickname_cb.o"
     VERBATIM)

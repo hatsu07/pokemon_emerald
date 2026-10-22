@@ -6927,33 +6927,7 @@ _0807A48A:
 
 	.section .text.b6414_after_spritecb_linkmonglow, "ax", %progbits
 
-	thumb_func_start SpriteCB_LinkMonGlowWireless
-SpriteCB_LinkMonGlowWireless:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	adds r0, #0x3e
-	ldrb r1, [r0]
-	movs r0, #4
-	ands r0, r1
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	cmp r5, #0
-	bne _0807A4E6
-	ldrh r0, [r4, #0x2e]
-	adds r0, #1
-	strh r0, [r4, #0x2e]
-	lsls r0, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0xa
-	bne _0807A4E6
-	movs r0, #0xc2
-	bl PlaySE
-	strh r5, [r4, #0x2e]
-_0807A4E6:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	thumb_func_end SpriteCB_LinkMonGlowWireless
+	.section .text.b6465_after_spritecb_linkmonglowwireless, "ax", %progbits
 
 	thumb_func_start SpriteCB_LinkMonShadow
 SpriteCB_LinkMonShadow:

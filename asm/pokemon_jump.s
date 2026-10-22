@@ -6547,16 +6547,7 @@ _0802DA54: .4byte sSpriteSheet_Digits
 _0802DA58: .4byte sSpritePalette_Digits
 	thumb_func_end InitDigitPrinters
 
-	thumb_func_start PrintScore
-PrintScore:
-	push {lr}
-	adds r1, r0, #0
-	movs r0, #0
-	bl DigitObjUtil_PrintNumOn
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PrintScore
+	.section .text.b6465_after_printscore, "ax", %progbits
 
 	thumb_func_start PrintJumpsInRow
 PrintJumpsInRow:
@@ -7262,22 +7253,7 @@ _0802E09C: .4byte 0x0000270F
 
 	.section .text.b6451_after_incrementgameswithmaxplayers, "ax", %progbits
 
-	thumb_func_start ShowPokemonJumpRecords
-ShowPokemonJumpRecords:
-	push {r4, lr}
-	ldr r4, _0802E0D8
-	adds r0, r4, #0
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl _call_via_r4
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802E0D8: .4byte Task_ShowPokemonJumpRecords
-	thumb_func_end ShowPokemonJumpRecords
+	.section .text.b6465_after_showpokemonjumprecords, "ax", %progbits
 
 	thumb_func_start Task_ShowPokemonJumpRecords
 Task_ShowPokemonJumpRecords:
@@ -7550,18 +7526,7 @@ _0802E31A:
 	.align 2, 0
 	thumb_func_end StartStaticCountdown
 
-	thumb_func_start IsStaticCountdownRunning
-IsStaticCountdownRunning:
-	push {lr}
-	ldr r0, _0802E330
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0802E330: .4byte Task_StaticCountdown
-	thumb_func_end IsStaticCountdownRunning
+	.section .text.b6465_after_isstaticcountdownrunning, "ax", %progbits
 
 	thumb_func_start Task_StaticCountdown
 Task_StaticCountdown:
@@ -8169,18 +8134,7 @@ _0802E7E0: .4byte Task_MinigameCountdown
 _0802E7E4: .4byte gTasks
 	thumb_func_end StartMinigameCountdown
 
-	thumb_func_start IsMinigameCountdownRunning
-IsMinigameCountdownRunning:
-	push {lr}
-	ldr r0, _0802E7F8
-	bl FuncIsActiveTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0802E7F8: .4byte Task_MinigameCountdown
-	thumb_func_end IsMinigameCountdownRunning
+	.section .text.b6465_after_isminigamecountdownrunning, "ax", %progbits
 
 	thumb_func_start Task_MinigameCountdown
 Task_MinigameCountdown:

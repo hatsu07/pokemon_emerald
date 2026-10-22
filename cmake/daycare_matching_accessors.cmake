@@ -68,6 +68,12 @@ add_agbcc_module(B6458_DAYCARE_GETDAYCARECOST daycare_b6458_getdaycarecost NO_AP
 add_agbcc_module(B6462_DAYCARE_EGGGROUPSOVERLAP daycare_b6462_egggroupsoverlap NO_APPEND
     SOURCE daycare DEFINES B6462_DAYCARE_EGGGROUPSOVERLAP
     SYMBOL_SIZES "EggGroupsOverlap=48")
+add_agbcc_module(B6465_DAYCARE_COUNTPOKEMONINDAYCARE daycare_b6465_countpokemonindaycare NO_APPEND
+    SOURCE daycare DEFINES B6465_DAYCARE_COUNTPOKEMONINDAYCARE
+    SYMBOL_SIZES "CountPokemonInDaycare=48")
+add_agbcc_module(B6465_DAYCARE_STORESELECTEDPOKEMONINDAYCARE daycare_b6465_storeselectedpokemonindaycare NO_APPEND
+    SOURCE daycare DEFINES B6465_DAYCARE_STORESELECTEDPOKEMONINDAYCARE
+    SYMBOL_SIZES "StoreSelectedPokemonInDaycare=48")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -77,8 +83,12 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getboxmonnick)\n"
     "    \"${C_BUILD_DIR}/daycare_getmonnick.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getmonnick)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6465_countpokemonindaycare.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6465_after_countpokemonindaycare)\n"
     "    \"${C_BUILD_DIR}/daycare_b6442_storepokemoninemptydaycareslot.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6442_after_storepokemoninemptydaycareslot)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6465_storeselectedpokemonindaycare.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6465_after_storeselectedpokemonindaycare)\n"
     "    \"${C_BUILD_DIR}/daycare_b6451_takeselectedpokemonmonfromdaycareshiftslots.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6451_after_takeselectedpokemonmonfromdaycareshiftslots)\n"
     "    \"${C_BUILD_DIR}/daycare_b6417_takepokemonfromdaycare.o\"(.text)\n"
@@ -149,6 +159,8 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6451_getnumlevelsgainedfromsteps.o"
         "${C_BUILD_DIR}/daycare_b6458_getdaycarecost.o"
         "${C_BUILD_DIR}/daycare_b6462_egggroupsoverlap.o"
+        "${C_BUILD_DIR}/daycare_b6465_countpokemonindaycare.o"
+        "${C_BUILD_DIR}/daycare_b6465_storeselectedpokemonindaycare.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -174,4 +186,6 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6451_getnumlevelsgainedfromsteps.o"
         "${C_BUILD_DIR}/daycare_b6458_getdaycarecost.o"
         "${C_BUILD_DIR}/daycare_b6462_egggroupsoverlap.o"
+        "${C_BUILD_DIR}/daycare_b6465_countpokemonindaycare.o"
+        "${C_BUILD_DIR}/daycare_b6465_storeselectedpokemonindaycare.o"
     VERBATIM)

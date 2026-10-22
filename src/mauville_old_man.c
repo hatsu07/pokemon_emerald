@@ -1,3 +1,14 @@
+#if defined(B6465_MAUVILLE_OLD_MAN_SCRSPECIAL_HIPSTERTEACHWORD)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 UnlockRandomTrendySaying(void);extern u16 gSpecialVar_Result;extern u8 gStringVar1[];extern void CopyEasyChatWord(u8*,u16);
+void ScrSpecial_HipsterTeachWord(void){u16 word=UnlockRandomTrendySaying();if(word==0xffff){gSpecialVar_Result=0;}else{CopyEasyChatWord(gStringVar1,word);gSpecialVar_Result=1;}}
+#else
 #if defined(B6462_MAUVILLE_OLD_MAN_HASTRAINERSTATINCREASED)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -270,3 +281,5 @@ void SetupTrader(void) { Storyteller_ResetFlag(); }
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6462 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

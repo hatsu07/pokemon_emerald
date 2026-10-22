@@ -1,3 +1,24 @@
+#if defined(B6465_DAYCARE_COUNTPOKEMONINDAYCARE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetBoxMonData(void*,u32);
+u8 CountPokemonInDaycare(u8 *daycare){u8 *p=daycare;u8 count=0;u8 i=0;do{if(GetBoxMonData(p+(u32)i*140,11)!=0)count=(u8)(count+1);i=(u8)(i+1);}while(i<=1);return count;}
+#elif defined(B6465_DAYCARE_STORESELECTEDPOKEMONINDAYCARE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetCursorSelectionMonId(void);extern u8 gPlayerParty[];extern u8 *gSaveBlock1Ptr;extern void StorePokemonInEmptyDaycareSlot(void*,void*);
+void StoreSelectedPokemonInDaycare(void){u8 n=GetCursorSelectionMonId();u8 *mon=gPlayerParty+(u32)n*100;u8 *daycare=gSaveBlock1Ptr+0x3030;StorePokemonInEmptyDaycareSlot(mon,daycare);}
+#else
 #if defined(B6462_DAYCARE_EGGGROUPSOVERLAP)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -268,3 +289,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6458 proven ROM-exact pure-C slices */
 
 #endif /* Batch6462 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

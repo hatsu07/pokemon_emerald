@@ -2587,47 +2587,9 @@ _0800CDC0: .4byte sRfuLinkWork5
 _0800CDC4: .4byte 0x0000FFFF
 	thumb_func_end rfu_LMAN_CHILD_checkEnableParentCandidate
 
-	thumb_func_start rfu_LMAN_occureCallback
-rfu_LMAN_occureCallback:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	ldr r4, _0800CDEC
-	ldr r2, [r4, #0x40]
-	cmp r2, #0
-	beq _0800CDDE
-	bl _call_via_r2
-_0800CDDE:
-	movs r0, #0
-	strh r0, [r4, #0x16]
-	strh r0, [r4, #0x14]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800CDEC: .4byte sRfuLinkWork5
-	thumb_func_end rfu_LMAN_occureCallback
+	.section .text.b6465_after_rfu_lman_occurecallback, "ax", %progbits
 
-	thumb_func_start rfu_LMAN_disconnect
-rfu_LMAN_disconnect:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r4, _0800CE10
-	ldrb r5, [r4, #0xe]
-	movs r1, #1
-	strb r1, [r4, #0xe]
-	bl rfu_REQ_disconnect
-	bl rfu_waitREQComplete
-	strb r5, [r4, #0xe]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800CE10: .4byte sRfuLinkWork5
-	thumb_func_end rfu_LMAN_disconnect
+	.section .text.b6465_after_rfu_lman_disconnect, "ax", %progbits
 
 	thumb_func_start rfu_LMAN_reflectCommunicationStatus
 rfu_LMAN_reflectCommunicationStatus:
@@ -11868,24 +11830,7 @@ _080118A4: .4byte 0x992
 _080118A8: .4byte 0x0000093F
 	thumb_func_end RfuReqDisconnectSlot
 
-	thumb_func_start RequestDisconnectSlotByTrainerNameAndId
-RequestDisconnectSlotByTrainerNameAndId:
-	push {lr}
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	bl GetPartnerIndexByNameAndTrainerID
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0xff
-	beq _080118C6
-	movs r0, #1
-	lsls r0, r1
-	bl RfuReqDisconnectSlot
-_080118C6:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end RequestDisconnectSlotByTrainerNameAndId
+	.section .text.b6465_after_requestdisconnectslotbytrainernameandid, "ax", %progbits
 
 	thumb_func_start Rfu_DisconnectPlayerById
 Rfu_DisconnectPlayerById:

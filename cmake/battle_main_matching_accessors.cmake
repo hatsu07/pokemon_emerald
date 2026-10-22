@@ -90,6 +90,9 @@ add_agbcc_module(B6458_BATTLE_MAIN_BATTLEINTROPRINTTRAINERWANTSTOBATTLE battle_m
 add_agbcc_module(B6458_BATTLE_MAIN_HANDLEACTION_SAFARIZONERUN battle_main_b6458_handleaction_safarizonerun NO_APPEND
     SOURCE battle_main DEFINES B6458_BATTLE_MAIN_HANDLEACTION_SAFARIZONERUN
     SYMBOL_SIZES "HandleAction_SafariZoneRun=60")
+add_agbcc_module(B6465_BATTLE_MAIN_BATTLEMAINCB1 battle_main_b6465_battlemaincb1 NO_APPEND
+    SOURCE battle_main DEFINES B6465_BATTLE_MAIN_BATTLEMAINCB1
+    SYMBOL_SIZES "BattleMainCB1=80")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -135,6 +138,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6074_main_after_4)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6411_beginbattleintro.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6411_after_beginbattleintro)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6465_battlemaincb1.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6465_after_battlemaincb1)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6458_battleintroprinttrainerwantstobattle.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6458_after_battleintroprinttrainerwantstobattle)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6451_battleintroprintwildmonattacked.o\"(.text)\n"
@@ -198,6 +203,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6451_runbattlescriptcommands.o"
         "${C_BUILD_DIR}/battle_main_b6458_battleintroprinttrainerwantstobattle.o"
         "${C_BUILD_DIR}/battle_main_b6458_handleaction_safarizonerun.o"
+        "${C_BUILD_DIR}/battle_main_b6465_battlemaincb1.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -232,4 +238,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6451_runbattlescriptcommands.o"
         "${C_BUILD_DIR}/battle_main_b6458_battleintroprinttrainerwantstobattle.o"
         "${C_BUILD_DIR}/battle_main_b6458_handleaction_safarizonerun.o"
+        "${C_BUILD_DIR}/battle_main_b6465_battlemaincb1.o"
     VERBATIM)

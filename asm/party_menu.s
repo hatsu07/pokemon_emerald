@@ -6415,22 +6415,7 @@ _081B302C: .4byte gPartyMenuLevelUpStatsWindowTemplate
 _081B3030: .4byte sPartyMenuInternal
 	thumb_func_end CreateLevelUpStatsWindow
 
-	thumb_func_start RemoveLevelUpStatsWindow
-RemoveLevelUpStatsWindow:
-	push {r4, lr}
-	ldr r4, _081B3050
-	ldr r0, [r4]
-	ldrb r0, [r0, #0xc]
-	bl ClearWindowTilemap
-	ldr r0, [r4]
-	adds r0, #0xc
-	bl PartyMenuRemoveWindow
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B3050: .4byte sPartyMenuInternal
-	thumb_func_end RemoveLevelUpStatsWindow
+	.section .text.b6465_after_removelevelupstatswindow, "ax", %progbits
 
 	thumb_func_start SetPartyMonSelectionActions
 SetPartyMonSelectionActions:
@@ -10846,28 +10831,7 @@ _081B5520:
 
 	.section .text.b6417_after_setupfieldmove_fly, "ax", %progbits
 
-	thumb_func_start CB2_ReturnToPartyMenuFromFlyMap
-CB2_ReturnToPartyMenuFromFlyMap:
-	push {lr}
-	sub sp, #0xc
-	movs r0, #0
-	str r0, [sp]
-	ldr r0, _081B556C
-	str r0, [sp, #4]
-	ldr r0, _081B5570
-	str r0, [sp, #8]
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	movs r3, #1
-	bl InitPartyMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B556C: .4byte Task_HandleChooseMonInput
-_081B5570: .4byte CB2_ReturnToFieldWithOpenMenu
-	thumb_func_end CB2_ReturnToPartyMenuFromFlyMap
+	.section .text.b6465_after_cb2_returntopartymenufromflymap, "ax", %progbits
 
 	.section .text.b6453_after_hm2_waterfall, "ax", %progbits
 
@@ -16106,28 +16070,7 @@ _081B80E0:
 	bx r1
 	thumb_func_end ReturnGiveItemToBagOrPC
 
-	thumb_func_start ChooseMonToGiveMailFromMailbox
-ChooseMonToGiveMailFromMailbox:
-	push {lr}
-	sub sp, #0xc
-	movs r0, #6
-	str r0, [sp]
-	ldr r0, _081B810C
-	str r0, [sp, #4]
-	ldr r0, _081B8110
-	str r0, [sp, #8]
-	movs r0, #0
-	movs r1, #0
-	movs r2, #7
-	movs r3, #0
-	bl InitPartyMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B810C: .4byte Task_HandleChooseMonInput
-_081B8110: .4byte Mailbox_ReturnToMailListAfterDeposit
-	thumb_func_end ChooseMonToGiveMailFromMailbox
+	.section .text.b6465_after_choosemontogivemailfrommailbox, "ax", %progbits
 
 	thumb_func_start TryGiveMailToSelectedMon
 TryGiveMailToSelectedMon:
@@ -16705,28 +16648,7 @@ _081B85A0: .4byte gText_CancelChallenge
 
 	.section .text.b6411_after_choosemonfortradingboard, "ax", %progbits
 
-	thumb_func_start ChooseMonForMoveTutor
-ChooseMonForMoveTutor:
-	push {lr}
-	sub sp, #0xc
-	movs r0, #4
-	str r0, [sp]
-	ldr r0, _081B85F0
-	str r0, [sp, #4]
-	ldr r0, _081B85F4
-	str r0, [sp, #8]
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0xc
-	movs r3, #0
-	bl InitPartyMenu
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B85F0: .4byte Task_HandleChooseMonInput
-_081B85F4: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
-	thumb_func_end ChooseMonForMoveTutor
+	.section .text.b6465_after_choosemonformovetutor, "ax", %progbits
 
 	thumb_func_start ChooseMonForWirelessMinigame
 ChooseMonForWirelessMinigame:

@@ -1,3 +1,24 @@
+#if defined(B6465_DODRIO_BERRY_PICKING_WAITGAMESTART)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sDodrioGame;extern void SetGameFunc(u8);
+void WaitGameStart(void){u8 *p=sDodrioGame;if(p[0x10]==0 && *(u32 *)(p+0x11c)!=0)SetGameFunc(4);}
+#elif defined(B6465_DODRIO_BERRY_PICKING_SENDPACKET_PICKSTATE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void Rfu_SendPacket(void*);
+void SendPacket_PickState(u8 value){u32 packet[2];packet[0]=(packet[0]&0xffffff00)|3;packet[1]=(packet[1]&0xffffff00)|(u8)value;Rfu_SendPacket(packet);}
+#else
 #if defined(B6460_DODRIO_BERRY_PICKING_CREATEDODRIOGAMETASK)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -265,3 +286,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6451 proven ROM-exact pure-C slices */
 
 #endif /* Batch6460 proven ROM-exact pure-C slices */
+
+#endif /* Batch6465 proven ROM-exact pure-C slices */

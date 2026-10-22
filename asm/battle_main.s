@@ -6276,47 +6276,7 @@ _08039A84: .4byte gSprites
 
 	.section .text.b6411_after_beginbattleintro, "ax", %progbits
 
-	thumb_func_start BattleMainCB1
-BattleMainCB1:
-	push {r4, r5, lr}
-	ldr r0, _08039B74
-	ldr r0, [r0]
-	bl _call_via_r0
-	ldr r1, _08039B78
-.LBattleMainCB1_08039B40:
-	movs r0, #0
-	strb r0, [r1]
-	ldr r0, _08039B7C
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _08039B6E
-	ldr r5, _08039B80
-	adds r4, r1, #0
-_08039B50:
-	ldrb r0, [r4]
-	lsls r0, r0, #2
-	adds r0, r0, r5
-	ldr r0, [r0]
-	bl _call_via_r0
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	ldr r1, _08039B7C
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldrb r1, [r1]
-	cmp r0, r1
-	blo _08039B50
-_08039B6E:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08039B74: .4byte sRuntimeWork2
-_08039B78: .4byte gActiveBattler
-_08039B7C: .4byte gBattlersCount
-_08039B80: .4byte sRuntimeWork6
-	thumb_func_end BattleMainCB1
+	.section .text.b6465_after_battlemaincb1, "ax", %progbits
 
 	thumb_func_start BattleStartClearSetData
 BattleStartClearSetData:

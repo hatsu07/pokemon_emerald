@@ -119,6 +119,18 @@ add_agbcc_module(B6460_POKEMON_JUMP_ISMONHITSHAKEACTIVE pokemon_jump_b6460_ismon
 add_agbcc_module(B6460_POKEMON_JUMP_STARTMONINTROBOUNCE pokemon_jump_b6460_startmonintrobounce NO_APPEND
     SOURCE pokemon_jump DEFINES B6460_POKEMON_JUMP_STARTMONINTROBOUNCE
     SYMBOL_SIZES "StartMonIntroBounce=20")
+add_agbcc_module(B6465_POKEMON_JUMP_PRINTSCORE pokemon_jump_b6465_printscore NO_APPEND
+    SOURCE pokemon_jump DEFINES B6465_POKEMON_JUMP_PRINTSCORE
+    SYMBOL_SIZES "PrintScore=16")
+add_agbcc_module(B6465_POKEMON_JUMP_SHOWPOKEMONJUMPRECORDS pokemon_jump_b6465_showpokemonjumprecords NO_APPEND
+    SOURCE pokemon_jump DEFINES B6465_POKEMON_JUMP_SHOWPOKEMONJUMPRECORDS
+    SYMBOL_SIZES "ShowPokemonJumpRecords=32")
+add_agbcc_module(B6465_POKEMON_JUMP_ISSTATICCOUNTDOWNRUNNING pokemon_jump_b6465_isstaticcountdownrunning NO_APPEND
+    SOURCE pokemon_jump DEFINES B6465_POKEMON_JUMP_ISSTATICCOUNTDOWNRUNNING
+    SYMBOL_SIZES "IsStaticCountdownRunning=20")
+add_agbcc_module(B6465_POKEMON_JUMP_ISMINIGAMECOUNTDOWNRUNNING pokemon_jump_b6465_isminigamecountdownrunning NO_APPEND
+    SOURCE pokemon_jump DEFINES B6465_POKEMON_JUMP_ISMINIGAMECOUNTDOWNRUNNING
+    SYMBOL_SIZES "IsMinigameCountdownRunning=20")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -176,6 +188,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6406_after_setupresetvinegfx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_handleplayagaininput.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_handleplayagaininput)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6465_printscore.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6465_after_printscore)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitshake.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_startmonhitshake)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6426_startmonhitflash.o\"(.text)\n"
@@ -202,8 +216,14 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6435_after_resetpokejumpresults)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_incrementgameswithmaxplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_incrementgameswithmaxplayers)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6465_showpokemonjumprecords.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6465_after_showpokemonjumprecords)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6435_truncatetofirstwordonly.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6435_after_truncatetofirstwordonly)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6465_isstaticcountdownrunning.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6465_after_isstaticcountdownrunning)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6465_isminigamecountdownrunning.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6465_after_isminigamecountdownrunning)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6448_isstartgraphicanimrunning.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6448_after_isstartgraphicanimrunning)\n"
     "  }\n"
@@ -254,6 +274,10 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6458_ismonintrobounceactive.o"
         "${C_BUILD_DIR}/pokemon_jump_b6460_ismonhitshakeactive.o"
         "${C_BUILD_DIR}/pokemon_jump_b6460_startmonintrobounce.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6465_printscore.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6465_showpokemonjumprecords.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6465_isstaticcountdownrunning.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6465_isminigamecountdownrunning.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -297,4 +321,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6458_ismonintrobounceactive.o"
         "${C_BUILD_DIR}/pokemon_jump_b6460_ismonhitshakeactive.o"
         "${C_BUILD_DIR}/pokemon_jump_b6460_startmonintrobounce.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6465_printscore.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6465_showpokemonjumprecords.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6465_isstaticcountdownrunning.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6465_isminigamecountdownrunning.o"
     VERBATIM)

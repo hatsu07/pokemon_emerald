@@ -2179,29 +2179,7 @@ _0801ED28: .4byte sWork
 
 	.section .text.b6414_after_preparesendbuffer_join, "ax", %progbits
 
-	thumb_func_start PrepareSendBuffer_Chat
-PrepareSendBuffer_Chat:
-	push {r4, lr}
-	adds r4, r0, #0
-	movs r0, #1
-	strb r0, [r4]
-	adds r0, r4, #1
-	ldr r1, _0801ED84
-	ldr r1, [r1]
-	bl StringCopy
-	adds r4, #9
-	ldr r0, _0801ED88
-	ldr r1, [r0]
-	adds r1, #0x1a
-	adds r0, r4, #0
-	bl StringCopy
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801ED84: .4byte gSaveBlock2Ptr
-_0801ED88: .4byte sWork
-	thumb_func_end PrepareSendBuffer_Chat
+	.section .text.b6465_after_preparesendbuffer_chat, "ax", %progbits
 
 	.section .text.b6458_after_preparesendbuffer_leave, "ax", %progbits
 
