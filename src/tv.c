@@ -1,3 +1,24 @@
+#if defined(B6448_TV_INCREMENTDAILYSLOTSUSES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u32 VarGet(u16);extern void VarSet(u16,u16);void IncrementDailySlotsUses(void){u32 key=0x40e6;u32 n=VarGet(key);n++;VarSet(key,(u16)n);}
+#elif defined(B6448_TV_DELETETVSHOWINARRAYBYIDX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+void DeleteTVShowInArrayByIdx(u8 *base,u8 idx){u32 off=(u32)idx<<3;off+=idx;off<<=2;{u8 *p=(u8 *)(off+(u32)base);u8 value=0;*p=value;p[1]=value;{u8 i=0;p+=2;{u8 z=0;do{p[i]=z;i++;}while(i<=33);}}}}
+#else
 #if defined(B6442_TV_SECRETBASESECRETS_GETNUMACTIONSTAKEN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -211,3 +232,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6435 proven ROM-exact pure-C slices */
 
 #endif /* Batch6442 proven ROM-exact pure-C slices */
+
+#endif /* Batch6448 proven ROM-exact pure-C slices */

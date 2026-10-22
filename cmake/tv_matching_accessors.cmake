@@ -54,6 +54,12 @@ add_agbcc_module(B6435_TV_CLEARPOKEMONNEWS tv_b6435_clearpokemonnews NO_APPEND
 add_agbcc_module(B6442_TV_SECRETBASESECRETS_GETNUMACTIONSTAKEN tv_b6442_secretbasesecrets_getnumactionstaken NO_APPEND
     SOURCE tv DEFINES B6442_TV_SECRETBASESECRETS_GETNUMACTIONSTAKEN
     SYMBOL_SIZES "SecretBaseSecrets_GetNumActionsTaken=44")
+add_agbcc_module(B6448_TV_INCREMENTDAILYSLOTSUSES tv_b6448_incrementdailyslotsuses NO_APPEND
+    SOURCE tv DEFINES B6448_TV_INCREMENTDAILYSLOTSUSES
+    SYMBOL_SIZES "IncrementDailySlotsUses=36")
+add_agbcc_module(B6448_TV_DELETETVSHOWINARRAYBYIDX tv_b6448_deletetvshowinarraybyidx NO_APPEND
+    SOURCE tv DEFINES B6448_TV_DELETETVSHOWINARRAYBYIDX
+    SYMBOL_SIZES "DeleteTVShowInArrayByIdx=44")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -71,6 +77,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.tv_after_setpokemonanglerspecies)\n"
     "    \"${C_BUILD_DIR}/tv_b6371_alerttvthatplayerplayedslotmachine.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6371_after_alerttvthatplayerplayedslotmachine)\n"
+    "    \"${C_BUILD_DIR}/tv_b6448_incrementdailyslotsuses.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6448_after_incrementdailyslotsuses)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_getfirstemptypokenewsslot.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_getfirstemptypokenewsslot)\n"
     "    \"${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o\"(.text)\n"
@@ -79,6 +87,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6366_after_interviewbefore_dummy)\n"
     "    \"${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6426_after_isleadmonnicknamedornotenglish)\n"
+    "    \"${C_BUILD_DIR}/tv_b6448_deletetvshowinarraybyidx.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6448_after_deletetvshowinarraybyidx)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_findemptytvslotwithinfirstfiveshowsofarray.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_findemptytvslotwithinfirstfiveshowsofarray)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_tv_bernoullitrial.o\"(.text)\n"
@@ -123,6 +133,8 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6435_turnontvscreen.o"
         "${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o"
         "${C_BUILD_DIR}/tv_b6442_secretbasesecrets_getnumactionstaken.o"
+        "${C_BUILD_DIR}/tv_b6448_incrementdailyslotsuses.o"
+        "${C_BUILD_DIR}/tv_b6448_deletetvshowinarraybyidx.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -144,4 +156,6 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6435_turnontvscreen.o"
         "${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o"
         "${C_BUILD_DIR}/tv_b6442_secretbasesecrets_getnumactionstaken.o"
+        "${C_BUILD_DIR}/tv_b6448_incrementdailyslotsuses.o"
+        "${C_BUILD_DIR}/tv_b6448_deletetvshowinarraybyidx.o"
     VERBATIM)

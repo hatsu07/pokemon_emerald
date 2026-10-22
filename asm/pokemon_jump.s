@@ -3004,30 +3004,7 @@ _0802BDCC: .4byte 0x000005FF
 
 	.section .text.b6363_after_isgameover, "ax", %progbits
 
-	thumb_func_start ResetPlayersJumpStates
-ResetPlayersJumpStates:
-	push {r4, r5, lr}
-	ldr r5, _0802BE00
-	ldr r4, _0802BE04
-	movs r3, #0
-	movs r2, #0
-	movs r1, #4
-_0802BDE8:
-	ldr r0, [r5]
-	adds r0, r0, r4
-	adds r0, r0, r2
-	str r3, [r0]
-	adds r2, #0x24
-	subs r1, #1
-	cmp r1, #0
-	bge _0802BDE8
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802BE00: .4byte sPokemonJump
-_0802BE04: .4byte 0x000082F8
-	thumb_func_end ResetPlayersJumpStates
+	.section .text.b6448_after_resetplayersjumpstates, "ax", %progbits
 
 	thumb_func_start ResetPlayersMonState
 ResetPlayersMonState:
@@ -8656,31 +8633,7 @@ _0802EA8C: .4byte 0x0000FFD8
 _0802EA90: .4byte SpriteCB_MinigameCountdownStart
 	thumb_func_end InitStartGraphic
 
-	thumb_func_start IsStartGraphicAnimRunning
-IsStartGraphicAnimRunning:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r3, #0
-	ldr r2, _0802EAB8
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r2, #0x1c
-	adds r1, r1, r2
-	ldr r1, [r1]
-	ldr r0, _0802EABC
-	cmp r1, r0
-	bne _0802EAB2
-	movs r3, #1
-_0802EAB2:
-	adds r0, r3, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0802EAB8: .4byte gSprites
-_0802EABC: .4byte SpriteCB_MinigameCountdownStart
-	thumb_func_end IsStartGraphicAnimRunning
+	.section .text.b6448_after_isstartgraphicanimrunning, "ax", %progbits
 
 	thumb_func_start SpriteCB_MinigameCountdownStart
 SpriteCB_MinigameCountdownStart:

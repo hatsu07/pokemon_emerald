@@ -1,3 +1,24 @@
+#if defined(B6448_POKEMON_JUMP_RESETPLAYERSJUMPSTATES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 *sPokemonJump;void ResetPlayersJumpStates(void){u8 **ref=&sPokemonJump;u32 off=0x82f8;u32 zero=0;u32 delta=0;s32 n=4;do{u8 *p=*ref;p+=off;p+=delta;*(u32 *)p=zero;delta+=36;--n;}while(n>=0);}
+#elif defined(B6448_POKEMON_JUMP_ISSTARTGRAPHICANIMRUNNING)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 gSprites[];extern void SpriteCB_MinigameCountdownStart(void);u32 IsStartGraphicAnimRunning(u8 i){u32 result=0;u8 *base=gSprites;u32 off=(u32)i<<4;off+=i;off<<=2;base+=28;{u8 *ptr=base+off;BFn f=*(BFn *)ptr;if(f==SpriteCB_MinigameCountdownStart)result=1;}return result;}
+#else
 #if defined(B6446_POKEMON_JUMP_GETPRIZEITEMID)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -369,3 +390,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6444 proven ROM-exact pure-C slices */
 
 #endif /* Batch6446 proven ROM-exact pure-C slices */
+
+#endif /* Batch6448 proven ROM-exact pure-C slices */

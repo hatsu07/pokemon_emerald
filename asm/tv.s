@@ -5571,24 +5571,7 @@ _080EF77C: .4byte sNumberOneVarsAndThresholds
 _080EF780: .4byte gGameLanguage
 	thumb_func_end TryPutNumberOneOnAir
 
-	thumb_func_start IncrementDailySlotsUses
-IncrementDailySlotsUses:
-	push {r4, lr}
-	ldr r4, _080EF7A4
-	adds r0, r4, #0
-	bl VarGet
-	adds r1, r0, #0
-	adds r1, #1
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	adds r0, r4, #0
-	bl VarSet
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EF7A4: .4byte 0x000040E6
-	thumb_func_end IncrementDailySlotsUses
+	.section .text.b6448_after_incrementdailyslotsuses, "ax", %progbits
 
 	thumb_func_start IncrementDailyRouletteUses
 IncrementDailyRouletteUses:
@@ -7146,32 +7129,7 @@ _080F03DE:
 
 	.section .text.b6426_after_isleadmonnicknamedornotenglish, "ax", %progbits
 
-	thumb_func_start DeleteTVShowInArrayByIdx
-DeleteTVShowInArrayByIdx:
-	push {lr}
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	lsls r2, r1, #3
-	adds r2, r2, r1
-	lsls r2, r2, #2
-	adds r2, r2, r0
-	movs r0, #0
-	strb r0, [r2]
-	strb r0, [r2, #1]
-	movs r1, #0
-	adds r2, #2
-	movs r3, #0
-_080F0416:
-	adds r0, r2, r1
-	strb r3, [r0]
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0x21
-	bls _080F0416
-	pop {r0}
-	bx r0
-	thumb_func_end DeleteTVShowInArrayByIdx
+	.section .text.b6448_after_deletetvshowinarraybyidx, "ax", %progbits
 
 	thumb_func_start CompactTVShowArray
 CompactTVShowArray:

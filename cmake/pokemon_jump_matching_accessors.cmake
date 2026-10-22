@@ -86,6 +86,12 @@ add_agbcc_module(B6444_POKEMON_JUMP_GFX_ISMONHITSHAKEACTIVE pokemon_jump_b6444_g
 add_agbcc_module(B6446_POKEMON_JUMP_GETPRIZEITEMID pokemon_jump_b6446_getprizeitemid NO_APPEND
     SOURCE pokemon_jump DEFINES B6446_POKEMON_JUMP_GETPRIZEITEMID
     SYMBOL_SIZES "GetPrizeItemId=32")
+add_agbcc_module(B6448_POKEMON_JUMP_RESETPLAYERSJUMPSTATES pokemon_jump_b6448_resetplayersjumpstates NO_APPEND
+    SOURCE pokemon_jump DEFINES B6448_POKEMON_JUMP_RESETPLAYERSJUMPSTATES
+    SYMBOL_SIZES "ResetPlayersJumpStates=44")
+add_agbcc_module(B6448_POKEMON_JUMP_ISSTARTGRAPHICANIMRUNNING pokemon_jump_b6448_isstartgraphicanimrunning NO_APPEND
+    SOURCE pokemon_jump DEFINES B6448_POKEMON_JUMP_ISSTARTGRAPHICANIMRUNNING
+    SYMBOL_SIZES "IsStartGraphicAnimRunning=44")
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -101,6 +107,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6389_after_pokejumprandom)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_isgameover.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_isgameover)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6448_resetplayersjumpstates.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6448_after_resetplayersjumpstates)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6414_after_tryupdatevineswing)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_disallowvineupdates.o\"(.text)\n"
@@ -151,6 +159,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6435_after_resetpokejumpresults)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6435_truncatetofirstwordonly.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6435_after_truncatetofirstwordonly)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6448_isstartgraphicanimrunning.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6448_after_isstartgraphicanimrunning)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -188,6 +198,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6442_getnumpokejumpplayers.o"
         "${C_BUILD_DIR}/pokemon_jump_b6444_gfx_ismonhitshakeactive.o"
         "${C_BUILD_DIR}/pokemon_jump_b6446_getprizeitemid.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6448_resetplayersjumpstates.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6448_isstartgraphicanimrunning.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -220,4 +232,6 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6442_getnumpokejumpplayers.o"
         "${C_BUILD_DIR}/pokemon_jump_b6444_gfx_ismonhitshakeactive.o"
         "${C_BUILD_DIR}/pokemon_jump_b6446_getprizeitemid.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6448_resetplayersjumpstates.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6448_isstartgraphicanimrunning.o"
     VERBATIM)
