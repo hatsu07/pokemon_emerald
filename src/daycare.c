@@ -1,3 +1,26 @@
+#if defined(B6520_DAYCARE_GETNUMLEVELSGAINEDFORDAYCAREMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gStringVar1[],gStringVar2[];extern u8 GetNumLevelsGainedFromSteps(void*);extern void ConvertIntToDecimalStringN(u8*,s32,u8,u8),GetMonNick(void*,u8*);
+u8 GetNumLevelsGainedForDaycareMon(void *mon){u8 n=GetNumLevelsGainedFromSteps(mon);ConvertIntToDecimalStringN(gStringVar2,n,0,2);GetMonNick(mon,gStringVar1);return n;}
+
+#elif defined(B6520_DAYCARE_GETDAYCARECOSTFORSELECTEDMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gStringVar1[],gStringVar2[];extern u8 GetNumLevelsGainedFromSteps(void*);extern void ConvertIntToDecimalStringN(u8*,s32,u8,u8),GetMonNick(void*,u8*);
+u32 GetDaycareCostForSelectedMon(void *mon){u8 level=GetNumLevelsGainedFromSteps(mon);u32 cost;GetMonNick(mon,gStringVar1);cost=level*100+100;ConvertIntToDecimalStringN(gStringVar2,cost,0,5);return cost;}
+
+#else
 #if defined(B6480_DAYCARE_ALTEREGGSPECIESWITHINCENSEITEM)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -359,3 +382,5 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6477 proven ROM-exact pure-C slices */
 
 #endif /* Batch6480 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

@@ -72,6 +72,12 @@ add_agbcc_module(B6482_SECRET_BASE_ADDREGISTRYMENUSCROLLARROWS secret_base_b6482
 add_agbcc_module(B6485_SECRET_BASE_SECRETBASESBELONGTOSAMEPLAYER secret_base_b6485_secretbasesbelongtosameplayer NO_APPEND
     SOURCE secret_base DEFINES B6485_SECRET_BASE_SECRETBASESBELONGTOSAMEPLAYER
     SYMBOL_SIZES "SecretBasesBelongToSamePlayer=64")
+add_agbcc_module(B6520_SECRET_BASE_ENTERSECRETBASE secret_base_b6520_entersecretbase NO_APPEND
+    SOURCE secret_base DEFINES B6520_SECRET_BASE_ENTERSECRETBASE
+    SYMBOL_SIZES "EnterSecretBase=52")
+add_agbcc_module(B6520_SECRET_BASE_WARPINTOSECRETBASE secret_base_b6520_warpintosecretbase NO_APPEND
+    SOURCE secret_base DEFINES B6520_SECRET_BASE_WARPINTOSECRETBASE
+    SYMBOL_SIZES "WarpIntoSecretBase=24")
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -87,12 +93,16 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.secret_base_after_getsecretbasetypeinfrontofplayer)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6400_getnamelength.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6400_after_getnamelength)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6520_entersecretbase.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6520_after_entersecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6465_secretbasemappopupenabled.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6465_after_secretbasemappopupenabled)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6426_enternewlycreatedsecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6426_after_enternewlycreatedsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6403_after_curmapissecretbase)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6520_warpintosecretbase.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6520_after_warpintosecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6451_trysetcursecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_trysetcursecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6435_warpoutofsecretbase.o\"(.text)\n"
@@ -159,6 +169,8 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6475_iscursecretbaseownedbyanotherplayer.o"
         "${C_BUILD_DIR}/secret_base_b6482_addregistrymenuscrollarrows.o"
         "${C_BUILD_DIR}/secret_base_b6485_secretbasesbelongtosameplayer.o"
+        "${C_BUILD_DIR}/secret_base_b6520_entersecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6520_warpintosecretbase.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -186,4 +198,6 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6475_iscursecretbaseownedbyanotherplayer.o"
         "${C_BUILD_DIR}/secret_base_b6482_addregistrymenuscrollarrows.o"
         "${C_BUILD_DIR}/secret_base_b6485_secretbasesbelongtosameplayer.o"
+        "${C_BUILD_DIR}/secret_base_b6520_entersecretbase.o"
+        "${C_BUILD_DIR}/secret_base_b6520_warpintosecretbase.o"
     VERBATIM)

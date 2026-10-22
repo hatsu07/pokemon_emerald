@@ -1,3 +1,26 @@
+#if defined(B6520_ITEM_MENU_VBLANK_CB_BAG_MENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void LoadOam(void),ProcessSpriteCopyRequests(void),TransferPlttBuffer(void);
+void vblank_cb_bag_menu(void){LoadOam();ProcessSpriteCopyRequests();TransferPlttBuffer();}
+
+#elif defined(B6520_ITEM_MENU_ITEMMENU_GIVEFAVORLADY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 gSpecialVar_ItemId,gSpecialVar_Result;extern u8 RemoveBagItem(u16,u16);extern void BagMenu_RemoveSomeWindow(void),Task_FadeAndCloseBagMenu(u8);
+void ItemMenu_GiveFavorLady(u8 id){RemoveBagItem(gSpecialVar_ItemId,1);gSpecialVar_Result=1;BagMenu_RemoveSomeWindow();Task_FadeAndCloseBagMenu(id);}
+
+#else
 #if defined(B6490_ITEM_MENU_PRINTCONTEXTMENUITEMGRID)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -376,3 +399,5 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6485 proven ROM-exact pure-C slices */
 
 #endif /* Batch6490 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

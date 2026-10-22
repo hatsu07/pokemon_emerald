@@ -1,3 +1,15 @@
+#if defined(B6520_FRONTIER_UTIL_SCROLLRANKINGHALLRECORDSWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gRecordsWindowId;extern u16 gSpecialVar_0x8005;extern void FillWindowPixelBuffer(u8,u8),DomePrintPrevOrCurrentStreak(u16,u8),CopyWindowToVram(u8,u8);
+void ScrollRankingHallRecordsWindow(void){FillWindowPixelBuffer(gRecordsWindowId,17);DomePrintPrevOrCurrentStreak(gSpecialVar_0x8005,1);CopyWindowToVram(gRecordsWindowId,2);}
+
+#else
 #if defined(B6480_FRONTIER_UTIL_GETFRONTIERBRAINTRAINERCLASS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -276,3 +288,5 @@ void DoSoftReset_(void) { DoSoftReset(); }
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6480 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

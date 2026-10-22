@@ -1,3 +1,37 @@
+#if defined(B6520_UNION_ROOM_CHAT_FREEUNIONROOMCHAT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sWork;extern void DestroyTask(u8),Free(void*);
+void FreeUnionRoomChat(void){DestroyTask(sWork[14]);DestroyTask(sWork[15]);Free(sWork);}
+
+#elif defined(B6520_UNION_ROOM_CHAT_CLEARBG0)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void RequestDma3Fill(u32,void*,u32,u32),FillBgTilemapBufferRect_Palette0(u8,u16,u8,u8,u8,u8),CopyBgTilemapBufferToVram(u8);
+void ClearBg0(void){RequestDma3Fill(0,(void*)0x6000000,32,1);FillBgTilemapBufferRect_Palette0(0,0,0,0,32,32);CopyBgTilemapBufferToVram(0);}
+
+#elif defined(B6520_UNION_ROOM_CHAT_DRAWKEYBOARDWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void PutWindowTilemap(u8),PrintCurrentKeyboardPage(void),CopyWindowToVram(u8,u8);
+void DrawKeyboardWindow(void){PutWindowTilemap(2);PrintCurrentKeyboardPage();CopyWindowToVram(2,3);}
+
+#else
 #if defined(B6490_UNION_ROOM_CHAT_CREATETEXTENTRYSPRITES)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -383,3 +417,5 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6480 proven ROM-exact pure-C slices */
 
 #endif /* Batch6490 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

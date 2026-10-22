@@ -736,30 +736,7 @@ _080E28EC: .4byte 0x00001E10
 
 	.section .text.b6426_after_mainstate_handleinput, "ax", %progbits
 
-	thumb_func_start MainState_MoveToOKButton
-MainState_MoveToOKButton:
-	push {lr}
-	bl IsCursorAnimFinished
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _080E295E
-	movs r0, #1
-	bl SetInputState
-	bl NamingScreen_MoveCursorToOKButton
-	ldr r0, _080E2964
-	ldr r0, [r0]
-	ldr r1, _080E2968
-	adds r0, r0, r1
-	movs r1, #2
-	strb r1, [r0]
-_080E295E:
-	movs r0, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080E2964: .4byte sNamingScreen
-_080E2968: .4byte 0x00001E10
-	thumb_func_end MainState_MoveToOKButton
+	.section .text.b6520_after_mainstate_movetookbutton, "ax", %progbits
 
 	thumb_func_start MainState_6
 MainState_6:

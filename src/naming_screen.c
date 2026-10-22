@@ -1,3 +1,15 @@
+#if defined(B6520_NAMING_SCREEN_MAINSTATE_MOVETOOKBUTTON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sNamingScreen;extern u8 IsCursorAnimFinished(void);extern void SetInputState(u8),NamingScreen_MoveCursorToOKButton(void);
+u8 MainState_MoveToOKButton(void){if(IsCursorAnimFinished()){SetInputState(1);NamingScreen_MoveCursorToOKButton();sNamingScreen[0x1e10]=2;}return 0;}
+
+#else
 #if defined(B6495_NAMING_SCREEN_CANADDDAKUTEN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -504,3 +516,5 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6492 proven ROM-exact pure-C slices */
 
 #endif /* Batch6495 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

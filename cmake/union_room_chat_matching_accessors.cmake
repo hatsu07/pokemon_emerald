@@ -97,11 +97,22 @@ add_agbcc_module(B6480_UNION_ROOM_CHAT_SAVEREGISTEREDTEXTS union_room_chat_b6480
 add_agbcc_module(B6490_UNION_ROOM_CHAT_CREATETEXTENTRYSPRITES union_room_chat_b6490_createtextentrysprites NO_APPEND
     SOURCE union_room_chat DEFINES B6490_UNION_ROOM_CHAT_CREATETEXTENTRYSPRITES
     SYMBOL_SIZES "CreateTextEntrySprites=84")
+add_agbcc_module(B6520_UNION_ROOM_CHAT_FREEUNIONROOMCHAT union_room_chat_b6520_freeunionroomchat NO_APPEND
+    SOURCE union_room_chat DEFINES B6520_UNION_ROOM_CHAT_FREEUNIONROOMCHAT
+    SYMBOL_SIZES "FreeUnionRoomChat=36")
+add_agbcc_module(B6520_UNION_ROOM_CHAT_CLEARBG0 union_room_chat_b6520_clearbg0 NO_APPEND
+    SOURCE union_room_chat DEFINES B6520_UNION_ROOM_CHAT_CLEARBG0
+    SYMBOL_SIZES "ClearBg0=48")
+add_agbcc_module(B6520_UNION_ROOM_CHAT_DRAWKEYBOARDWINDOW union_room_chat_b6520_drawkeyboardwindow NO_APPEND
+    SOURCE union_room_chat DEFINES B6520_UNION_ROOM_CHAT_DRAWKEYBOARDWINDOW
+    SYMBOL_SIZES "DrawKeyboardWindow=24")
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6520_freeunionroomchat.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6520_after_freeunionroomchat)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6368_setchatfunction.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6368_after_setchatfunction)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6428_chatmessageisnotempty.o\"(.text)\n"
@@ -158,8 +169,12 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6417_after_destroystdmessagewindow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6442_hidekeyboardswapmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6442_after_hidekeyboardswapmenu)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6520_clearbg0.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6520_after_clearbg0)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6442_loadchatunusedpaletteandclearbg3tile.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6442_after_loadchatunusedpaletteandclearbg3tile)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6520_drawkeyboardwindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6520_after_drawkeyboardwindow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6426_freesprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6426_after_freesprites)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6470_createkeyboardcursorsprite.o\"(.text)\n"
@@ -211,6 +226,9 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6470_createkeyboardcursorsprite.o"
         "${C_BUILD_DIR}/union_room_chat_b6480_saveregisteredtexts.o"
         "${C_BUILD_DIR}/union_room_chat_b6490_createtextentrysprites.o"
+        "${C_BUILD_DIR}/union_room_chat_b6520_freeunionroomchat.o"
+        "${C_BUILD_DIR}/union_room_chat_b6520_clearbg0.o"
+        "${C_BUILD_DIR}/union_room_chat_b6520_drawkeyboardwindow.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -247,4 +265,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6470_createkeyboardcursorsprite.o"
         "${C_BUILD_DIR}/union_room_chat_b6480_saveregisteredtexts.o"
         "${C_BUILD_DIR}/union_room_chat_b6490_createtextentrysprites.o"
+        "${C_BUILD_DIR}/union_room_chat_b6520_freeunionroomchat.o"
+        "${C_BUILD_DIR}/union_room_chat_b6520_clearbg0.o"
+        "${C_BUILD_DIR}/union_room_chat_b6520_drawkeyboardwindow.o"
     VERBATIM)

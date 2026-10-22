@@ -1,3 +1,92 @@
+#if defined(B6520_PARTY_MENU_PARTYMENUVBLANKCALLBACK)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void LoadOam(void),ProcessSpriteCopyRequests(void),TransferPlttBuffer(void);
+void PartyMenuVBlankCallback(void){LoadOam();ProcessSpriteCopyRequests();TransferPlttBuffer();}
+
+#elif defined(B6520_PARTY_MENU_DISPLAYCANTUSESURFMESSAGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 TestPlayerAvatarFlags(u8);extern void DisplayPartyMenuStdMessage(u8);
+void DisplayCantUseSurfMessage(void){if(TestPlayerAvatarFlags(8))DisplayPartyMenuStdMessage(9);else DisplayPartyMenuStdMessage(8);}
+
+#elif defined(B6520_PARTY_MENU_LOADPARTYMENUPOKEBALLGFX)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern const u8 sSpriteSheet_MenuPokeball[],sSpriteSheet_MenuPokeballSmall[],sSpritePalette_MenuPokeball[];extern void LoadCompressedSpriteSheet(const void*),LoadCompressedSpritePalette(const void*);
+void LoadPartyMenuPokeballGfx(void){LoadCompressedSpriteSheet(sSpriteSheet_MenuPokeball);LoadCompressedSpriteSheet(sSpriteSheet_MenuPokeballSmall);LoadCompressedSpritePalette(sSpritePalette_MenuPokeball);}
+
+#elif defined(B6520_PARTY_MENU_DISPLAYLEARNMOVEMESSAGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gStringVar4[];extern u8 *StringExpandPlaceholders(u8*,const u8*);extern void DisplayPartyMenuMessage(const u8*,u8),ScheduleBgCopyTilemapToVram(u8);
+void DisplayLearnMoveMessage(const u8 *msg){StringExpandPlaceholders(gStringVar4,msg);DisplayPartyMenuMessage(gStringVar4,1);ScheduleBgCopyTilemapToVram(2);}
+
+#elif defined(B6520_PARTY_MENU_CHOOSECONTESTMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void ScriptContext2_Enable(void),FadeScreen(u8,u8),Task_ChooseContestMon(u8);extern u8 CreateTask(void (*)(u8),u8);
+void ChooseContestMon(void){ScriptContext2_Enable();FadeScreen(1,0);CreateTask(Task_ChooseContestMon,10);}
+
+#elif defined(B6520_PARTY_MENU_PARTYMENUCHOOSECONTESTMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void ScriptContext2_Enable(void),FadeScreen(u8,u8),Task_PartyMenuChooseContestMon(u8);extern u8 CreateTask(void (*)(u8),u8);
+void PartyMenuChooseContestMon(void){ScriptContext2_Enable();FadeScreen(1,0);CreateTask(Task_PartyMenuChooseContestMon,10);}
+
+#elif defined(B6520_PARTY_MENU_PARTYMENUCHOOSEMONFORMOVERELEARNER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void ScriptContext2_Enable(void),FadeScreen(u8,u8),Task_PartyMenuChooseMonForMoveRelearner(u8);extern u8 CreateTask(void (*)(u8),u8);
+void PartyMenuChooseMonForMoveRelearner(void){ScriptContext2_Enable();FadeScreen(1,0);CreateTask(Task_PartyMenuChooseMonForMoveRelearner,10);}
+
+#elif defined(B6520_PARTY_MENU_BATTLEPYRAMIDCHOOSEMONHELDITEMS)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void ScriptContext2_Enable(void),FadeScreen(u8,u8),Task_BattlePyramidChooseMonHeldItems(u8);extern u8 CreateTask(void (*)(u8),u8);
+void BattlePyramidChooseMonHeldItems(void){ScriptContext2_Enable();FadeScreen(1,0);CreateTask(Task_BattlePyramidChooseMonHeldItems,10);}
+
+#else
 #if defined(B6517_PARTY_MENU_CB2_RETURNTOPARTYMENUFROMSUMMARYSCREEN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -1164,3 +1253,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6515 proven ROM-exact pure-C slices */
 
 #endif /* Batch6517 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

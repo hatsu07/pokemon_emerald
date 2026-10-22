@@ -648,38 +648,7 @@ _08120B68: .4byte .LResetMauvilleOldManFlag_JumpTable
 
 	.section .text.b6371_after_bardsong_textsubprinter, "ax", %progbits
 
-	thumb_func_start ScrSpecial_StorytellerDisplayStory
-ScrSpecial_StorytellerDisplayStory:
-	push {r4, r5, lr}
-	sub sp, #0xc
-	adds r5, r0, #0
-	movs r0, #0
-	movs r1, #0
-	bl ClearDialogWindowAndFrame
-	movs r0, #2
-	str r0, [sp]
-	movs r4, #1
-	str r4, [sp, #4]
-	ldr r0, _08120C24
-	str r0, [sp, #8]
-	movs r0, #0
-	movs r1, #1
-	adds r2, r5, #0
-	movs r3, #0
-	bl AddTextPrinterParameterized
-	ldr r0, _08120C28
-	strb r4, [r0]
-	movs r0, #0
-	movs r1, #3
-	bl CopyWindowToVram
-	add sp, #0xc
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08120C24: .4byte BardSong_TextSubPrinter
-_08120C28: .4byte sTextWork6
-	thumb_func_end ScrSpecial_StorytellerDisplayStory
+	.section .text.b6520_after_scrspecial_storytellerdisplaystory, "ax", %progbits
 
 	thumb_func_start Task_BardSong
 Task_BardSong:

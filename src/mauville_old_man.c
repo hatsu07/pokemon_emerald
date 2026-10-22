@@ -1,3 +1,15 @@
+#if defined(B6520_MAUVILLE_OLD_MAN_SCRSPECIAL_STORYTELLERDISPLAYSTORY)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sTextWork6;extern void ClearDialogWindowAndFrame(u8,u8),BardSong_TextSubPrinter(void),CopyWindowToVram(u8,u8),AddTextPrinterParameterized(u8,u8,const u8*,u8,u8,u8,void (*)(void));
+void ScrSpecial_StorytellerDisplayStory(const u8 *text){ClearDialogWindowAndFrame(0,0);AddTextPrinterParameterized(0,1,text,0,2,1,BardSong_TextSubPrinter);sTextWork6=1;CopyWindowToVram(0,3);}
+
+#else
 #if defined(B6465_MAUVILLE_OLD_MAN_SCRSPECIAL_HIPSTERTEACHWORD)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -283,3 +295,5 @@ void SetupTrader(void) { Storyteller_ResetFlag(); }
 #endif /* Batch6462 proven ROM-exact pure-C slices */
 
 #endif /* Batch6465 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

@@ -114,6 +114,9 @@ add_agbcc_module(B6490_TV_GETTVCHANNELBYSHOWTYPE tv_b6490_gettvchannelbyshowtype
 add_agbcc_module(B6497_TV_TV_SORTPURCHASESBYQUANTITY tv_b6497_tv_sortpurchasesbyquantity NO_APPEND
     SOURCE tv DEFINES B6497_TV_TV_SORTPURCHASESBYQUANTITY
     SYMBOL_SIZES "TV_SortPurchasesByQuantity=80")
+add_agbcc_module(B6520_TV_HIDEBATTLETOWERREPORTER tv_b6520_hidebattletowerreporter NO_APPEND
+    SOURCE tv DEFINES B6520_TV_HIDEBATTLETOWERREPORTER
+    SYMBOL_SIZES "HideBattleTowerReporter=48")
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -181,6 +184,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6490_after_gettvchannelbyshowtype)\n"
     "    \"${C_BUILD_DIR}/tv_b6386_getplayeridasu32.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6386_after_getplayeridasu32)\n"
+    "    \"${C_BUILD_DIR}/tv_b6520_hidebattletowerreporter.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6520_after_hidebattletowerreporter)\n"
     "    \"${C_BUILD_DIR}/tv_b6482_findinactiveshowinarray.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6482_after_findinactiveshowinarray)\n"
     "    \"${C_BUILD_DIR}/tv_b6389_settvshowinactive.o\"(.text)\n"
@@ -243,6 +248,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6490_resolveworldofmastersshow.o"
         "${C_BUILD_DIR}/tv_b6490_gettvchannelbyshowtype.o"
         "${C_BUILD_DIR}/tv_b6497_tv_sortpurchasesbyquantity.o"
+        "${C_BUILD_DIR}/tv_b6520_hidebattletowerreporter.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -284,4 +290,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6490_resolveworldofmastersshow.o"
         "${C_BUILD_DIR}/tv_b6490_gettvchannelbyshowtype.o"
         "${C_BUILD_DIR}/tv_b6497_tv_sortpurchasesbyquantity.o"
+        "${C_BUILD_DIR}/tv_b6520_hidebattletowerreporter.o"
     VERBATIM)

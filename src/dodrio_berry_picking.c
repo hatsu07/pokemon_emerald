@@ -1,3 +1,37 @@
+#if defined(B6520_DODRIO_BERRY_PICKING_RESETTASKSANDSPRITES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void ResetTasks(void),ResetSpriteData(void),FreeAllSpritePalettes(void);
+void ResetTasksAndSprites(void){ResetTasks();ResetSpriteData();FreeAllSpritePalettes();}
+
+#elif defined(B6520_DODRIO_BERRY_PICKING_VBLANKCB_DODRIOGAME)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void LoadOam(void),ProcessSpriteCopyRequests(void),TransferPlttBuffer(void);
+void VBlankCB_DodrioGame(void){TransferPlttBuffer();LoadOam();ProcessSpriteCopyRequests();}
+
+#elif defined(B6520_DODRIO_BERRY_PICKING_RESETBERRYANDSTATUSBARSPRITES)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void SetBerryInvisibility(u8,u8),SetBerryYPos(u8,u8),SetStatusBarInvisibility(u8);
+void ResetBerryAndStatusBarSprites(void){u8 i;for(i=0;i<=10;i++){SetBerryInvisibility(i,1);SetBerryYPos(i,1);}SetStatusBarInvisibility(0);}
+
+#else
 #if defined(B6495_DODRIO_BERRY_PICKING_GETACTIVEBERRYCOLUMNS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -353,3 +387,5 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6490 proven ROM-exact pure-C slices */
 
 #endif /* Batch6495 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

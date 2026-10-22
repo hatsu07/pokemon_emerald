@@ -1,3 +1,15 @@
+#if defined(B6520_TV_HIDEBATTLETOWERREPORTER)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr;extern void VarSet(u16,u16),RemoveEventObjectByLocalIdAndMap(u8,u8,u8),FlagSet(u16);
+void HideBattleTowerReporter(void){VarSet(0x40bc,0);RemoveEventObjectByLocalIdAndMap(5,gSaveBlock1Ptr[5],gSaveBlock1Ptr[4]);FlagSet(0x396);}
+
+#else
 #if defined(B6497_TV_TV_SORTPURCHASESBYQUANTITY)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -454,3 +466,5 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6490 proven ROM-exact pure-C slices */
 
 #endif /* Batch6497 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

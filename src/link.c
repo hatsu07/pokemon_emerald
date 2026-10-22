@@ -1,3 +1,15 @@
+#if defined(B6520_LINK_VBLANKCB_LINKERROR)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void LoadOam(void),ProcessSpriteCopyRequests(void),TransferPlttBuffer(void);
+void VBlankCB_LinkError(void){LoadOam();ProcessSpriteCopyRequests();TransferPlttBuffer();}
+
+#else
 #if defined(B6502_LINK_LINKCB_STANDBYFORALL)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -679,3 +691,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6497 proven ROM-exact pure-C slices */
 
 #endif /* Batch6502 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

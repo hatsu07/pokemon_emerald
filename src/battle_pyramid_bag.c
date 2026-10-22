@@ -1,3 +1,37 @@
+#if defined(B6520_BATTLE_PYRAMID_BAG_CHOOSEITEMSTOTOSSFROMPYRAMIDBAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void ScriptContext2_Enable(void),FadeScreen(u8,u8),Task_ChooseItemsToTossFromPyramidBag(u8);extern u8 CreateTask(void (*)(u8),u8);
+void ChooseItemsToTossFromPyramidBag(void){ScriptContext2_Enable();FadeScreen(1,0);CreateTask(Task_ChooseItemsToTossFromPyramidBag,10);}
+
+#elif defined(B6520_BATTLE_PYRAMID_BAG_VBLANKCB_PYRAMIDBAG)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void LoadOam(void),ProcessSpriteCopyRequests(void),TransferPlttBuffer(void);
+void VBlankCB_PyramidBag(void){LoadOam();ProcessSpriteCopyRequests();TransferPlttBuffer();}
+
+#elif defined(B6520_BATTLE_PYRAMID_BAG_CLOSEBATTLEPYRAMIDBAGTEXTWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void ClearDialogWindowAndFrameToTransparent(u8,u8),ClearWindowTilemap(u8),ScheduleBgCopyTilemapToVram(u8);
+void CloseBattlePyramidBagTextWindow(void){ClearDialogWindowAndFrameToTransparent(2,0);ClearWindowTilemap(2);ScheduleBgCopyTilemapToVram(1);}
+
+#else
 #if defined(B6470_BATTLE_PYRAMID_BAG_ADDSCROLLARROW)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -291,3 +325,5 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6465 proven ROM-exact pure-C slices */
 
 #endif /* Batch6470 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

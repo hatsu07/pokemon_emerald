@@ -7803,27 +7803,7 @@ _080F0C7C: .4byte gStringVar1
 _080F0C80: .4byte gText_TVParentDad
 	thumb_func_end GetMomOrDadStringForTVMessage
 
-	thumb_func_start HideBattleTowerReporter
-HideBattleTowerReporter:
-	push {lr}
-	ldr r0, _080F0CA8
-	movs r1, #0
-	bl VarSet
-	ldr r0, _080F0CAC
-	ldr r0, [r0]
-	ldrb r1, [r0, #5]
-	ldrb r2, [r0, #4]
-	movs r0, #5
-	bl RemoveEventObjectByLocalIdAndMap
-	ldr r0, _080F0CB0
-	bl FlagSet
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080F0CA8: .4byte 0x000040BC
-_080F0CAC: .4byte gSaveBlock1Ptr
-_080F0CB0: .4byte 0x396
-	thumb_func_end HideBattleTowerReporter
+	.section .text.b6520_after_hidebattletowerreporter, "ax", %progbits
 
 	thumb_func_start ReceiveTvShowsData
 ReceiveTvShowsData:

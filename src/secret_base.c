@@ -1,3 +1,26 @@
+#if defined(B6520_SECRET_BASE_ENTERSECRETBASE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *gSaveBlock1Ptr;extern void Task_EnterSecretBase(u8),FadeScreen(u8,u8),SetDynamicWarp(u8,s8,s8,s8);extern u8 CreateTask(void (*)(u8),u8);
+void EnterSecretBase(void){CreateTask(Task_EnterSecretBase,0);FadeScreen(1,0);SetDynamicWarp(0,(s8)gSaveBlock1Ptr[4],(s8)gSaveBlock1Ptr[5],-1);}
+
+#elif defined(B6520_SECRET_BASE_WARPINTOSECRETBASE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern const u8 SecretBase_EventScript_LeaveSecretBase[];extern void SetCurSecretBaseIdFromPosition(void),TrySetCurSecretBaseIndex(void),ScriptContext1_SetupScript(const u8*);
+void WarpIntoSecretBase(void){SetCurSecretBaseIdFromPosition();TrySetCurSecretBaseIndex();ScriptContext1_SetupScript(SecretBase_EventScript_LeaveSecretBase);}
+
+#else
 #if defined(B6485_SECRET_BASE_SECRETBASESBELONGTOSAMEPLAYER)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -328,3 +351,5 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6482 proven ROM-exact pure-C slices */
 
 #endif /* Batch6485 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

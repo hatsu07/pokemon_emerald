@@ -191,11 +191,22 @@ add_agbcc_module(B6507_EASY_CHAT_INITLOWERWINDOWSCROLL easy_chat_b6507_initlower
 add_agbcc_module(B6510_EASY_CHAT_CANPHRASEFITINXROWSYCOLS easy_chat_b6510_canphrasefitinxrowsycols NO_APPEND
     SOURCE easy_chat DEFINES B6510_EASY_CHAT_CANPHRASEFITINXROWSYCOLS
     SYMBOL_SIZES "CanPhraseFitInXRowsYCols=116")
+add_agbcc_module(B6520_EASY_CHAT_VBLANKCALLBACK_EASYCHATSCREEN easy_chat_b6520_vblankcallback_easychatscreen NO_APPEND
+    SOURCE easy_chat DEFINES B6520_EASY_CHAT_VBLANKCALLBACK_EASYCHATSCREEN
+    SYMBOL_SIZES "VBlankCallback_EasyChatScreen=20")
+add_agbcc_module(B6520_EASY_CHAT_PRINTWORDSELECTNEXTROWDOWN easy_chat_b6520_printwordselectnextrowdown NO_APPEND
+    SOURCE easy_chat DEFINES B6520_EASY_CHAT_PRINTWORDSELECTNEXTROWDOWN
+    SYMBOL_SIZES "PrintWordSelectNextRowDown=36")
+add_agbcc_module(B6520_EASY_CHAT_PRINTWORDSELECTNEXTROWUP easy_chat_b6520_printwordselectnextrowup NO_APPEND
+    SOURCE easy_chat DEFINES B6520_EASY_CHAT_PRINTWORDSELECTNEXTROWUP
+    SYMBOL_SIZES "PrintWordSelectNextRowUp=36")
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6520_vblankcallback_easychatscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6520_after_vblankcallback_easychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6451_quizladyshowquizquestion.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6451_after_quizladyshowquizquestion)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6437_getquizladyscreenbyfuncid.o\"(.text)\n"
@@ -282,6 +293,10 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6458_after_drawlowerwindow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6442_printinitialwordselecttext.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_printinitialwordselecttext)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowdown.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6520_after_printwordselectnextrowdown)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowup.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6520_after_printwordselectnextrowup)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6426_clearwordselectwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6426_after_clearwordselectwindow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_resetlowerwindowscroll.o\"(.text)\n"
@@ -398,6 +413,9 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6502_reprintphrase.o"
         "${C_BUILD_DIR}/easy_chat_b6507_initlowerwindowscroll.o"
         "${C_BUILD_DIR}/easy_chat_b6510_canphrasefitinxrowsycols.o"
+        "${C_BUILD_DIR}/easy_chat_b6520_vblankcallback_easychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowdown.o"
+        "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowup.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -465,4 +483,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6502_reprintphrase.o"
         "${C_BUILD_DIR}/easy_chat_b6507_initlowerwindowscroll.o"
         "${C_BUILD_DIR}/easy_chat_b6510_canphrasefitinxrowsycols.o"
+        "${C_BUILD_DIR}/easy_chat_b6520_vblankcallback_easychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowdown.o"
+        "${C_BUILD_DIR}/easy_chat_b6520_printwordselectnextrowup.o"
     VERBATIM)

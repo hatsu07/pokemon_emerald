@@ -76,24 +76,7 @@ _0801DC4C: .4byte gSaveBlock1Ptr
 _0801DC50: .4byte 0x00003C88
 	thumb_func_end InitUnionRoomChat
 
-	thumb_func_start FreeUnionRoomChat
-FreeUnionRoomChat:
-	push {r4, lr}
-	ldr r4, _0801DC74
-	ldr r0, [r4]
-	ldrb r0, [r0, #0xe]
-	bl DestroyTask
-	ldr r0, [r4]
-	ldrb r0, [r0, #0xf]
-	bl DestroyTask
-	ldr r0, [r4]
-	bl Free
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801DC74: .4byte sWork
-	thumb_func_end FreeUnionRoomChat
+	.section .text.b6520_after_freeunionroomchat, "ax", %progbits
 
 	thumb_func_start CB2_LoadInterface
 CB2_LoadInterface:
@@ -4701,30 +4684,7 @@ _08020298: .4byte 0x1128
 _0802029C: .4byte 0x1928
 	thumb_func_end SetBgTilemapBuffers
 
-	thumb_func_start ClearBg0
-ClearBg0:
-	push {lr}
-	sub sp, #8
-	movs r1, #0xc0
-	lsls r1, r1, #0x13
-	movs r0, #0
-	movs r2, #0x20
-	movs r3, #1
-	bl RequestDma3Fill
-	movs r0, #0x20
-	str r0, [sp]
-	str r0, [sp, #4]
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	movs r3, #0
-	bl FillBgTilemapBufferRect_Palette0
-	movs r0, #0
-	bl CopyBgTilemapBufferToVram
-	add sp, #8
-	pop {r0}
-	bx r0
-	thumb_func_end ClearBg0
+	.section .text.b6520_after_clearbg0, "ax", %progbits
 
 	thumb_func_start LoadKeyboardWindowGfx
 LoadKeyboardWindowGfx:
@@ -4841,18 +4801,7 @@ LoadChatMessagesWindow:
 _080203E8: .4byte sUnionRoomChatMessagesWindowPal
 	thumb_func_end LoadChatMessagesWindow
 
-	thumb_func_start DrawKeyboardWindow
-DrawKeyboardWindow:
-	push {lr}
-	movs r0, #2
-	bl PutWindowTilemap
-	bl PrintCurrentKeyboardPage
-	movs r0, #2
-	movs r1, #3
-	bl CopyWindowToVram
-	pop {r0}
-	bx r0
-	thumb_func_end DrawKeyboardWindow
+	.section .text.b6520_after_drawkeyboardwindow, "ax", %progbits
 
 	thumb_func_start LoadTextEntryWindow
 LoadTextEntryWindow:

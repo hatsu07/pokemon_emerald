@@ -1,3 +1,59 @@
+#if defined(B6520_LINK_RFU_RFU_SYNCVBLANK_)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u16 rfu_syncVBlank(void);extern void rfu_LMAN_occureCallback(u8,u8),rfu_LMAN_managerChangeAgbClockMaster(void);
+void rfu_syncVBlank_(void){if(rfu_syncVBlank()){rfu_LMAN_occureCallback(0xf1,0);rfu_LMAN_managerChangeAgbClockMaster();}}
+
+#elif defined(B6520_LINK_RFU_DISCONNECTRFU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sRfuManagerStatus;extern void rfu_REQ_disconnect(u8),rfu_waitREQComplete(void),RfuShutdownAfterDisconnect(void);
+void DisconnectRfu(void){rfu_REQ_disconnect(sRfuManagerStatus[2]|sRfuManagerStatus[3]);rfu_waitREQComplete();RfuShutdownAfterDisconnect();}
+
+#elif defined(B6520_LINK_RFU_RFU_REQ_RECVDATA_THEN_SENDDATA)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork5[];extern void rfu_REQ_recvData(void),rfu_waitREQComplete(void),rfu_REQ_sendData_wrapper(u8);
+void rfu_REQ_recvData_then_sendData(void){if(sRfuLinkWork5[6]==1){rfu_REQ_recvData();rfu_waitREQComplete();rfu_REQ_sendData_wrapper(0);}}
+
+#elif defined(B6520_LINK_RFU_VBLANK_RFUIDLE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void LoadOam(void),ProcessSpriteCopyRequests(void),TransferPlttBuffer(void);
+void VBlank_RfuIdle(void){LoadOam();ProcessSpriteCopyRequests();TransferPlttBuffer();}
+
+#elif defined(B6520_LINK_RFU_INITIALIZERFULINKMANAGER_JOINGROUP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork8[];extern void SetHostRfuUsername(void),LinkManagerCB_Child(void),MSCCallback_Child(void),rfu_LMAN_initializeManager(void (*)(void),void (*)(void)),CreateTask_ChildSearchForParent(void);
+void InitializeRfuLinkManager_JoinGroup(void){sRfuLinkWork8[0xc]=0;SetHostRfuUsername();rfu_LMAN_initializeManager(LinkManagerCB_Child,MSCCallback_Child);CreateTask_ChildSearchForParent();}
+
+#else
 #if defined(B6507_LINK_RFU_RFU_LMAN_CHILD_CHECKSENDCHILDNAME2)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -854,3 +910,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6505 proven ROM-exact pure-C slices */
 
 #endif /* Batch6507 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

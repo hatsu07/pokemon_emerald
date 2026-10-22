@@ -62,6 +62,9 @@ add_agbcc_module(B6465_FRONTIER_UTIL_SETFRONTIERBRAINEVENTOBJGFX frontier_util_b
 add_agbcc_module(B6480_FRONTIER_UTIL_GETFRONTIERBRAINTRAINERCLASS frontier_util_b6480_getfrontierbraintrainerclass NO_APPEND
     SOURCE frontier_util DEFINES B6480_FRONTIER_UTIL_GETFRONTIERBRAINTRAINERCLASS
     SYMBOL_SIZES "GetFrontierBrainTrainerClass=64")
+add_agbcc_module(B6520_FRONTIER_UTIL_SCROLLRANKINGHALLRECORDSWINDOW frontier_util_b6520_scrollrankinghallrecordswindow NO_APPEND
+    SOURCE frontier_util DEFINES B6520_FRONTIER_UTIL_SCROLLRANKINGHALLRECORDSWINDOW
+    SYMBOL_SIZES "ScrollRankingHallRecordsWindow=44")
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -107,6 +110,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6480_after_getfrontierbraintrainerclass)\n"
     "    \"${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_getfrontierbraintrainerpicindex)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6520_scrollrankinghallrecordswindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6520_after_scrollrankinghallrecordswindow)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6458_after_setfrontierbraineventobjgfx_2)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6465_setfrontierbraineventobjgfx.o\"(.text)\n"
@@ -140,6 +145,7 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6465_printaligned.o"
         "${C_BUILD_DIR}/frontier_util_b6465_setfrontierbraineventobjgfx.o"
         "${C_BUILD_DIR}/frontier_util_b6480_getfrontierbraintrainerclass.o"
+        "${C_BUILD_DIR}/frontier_util_b6520_scrollrankinghallrecordswindow.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -164,4 +170,5 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6465_printaligned.o"
         "${C_BUILD_DIR}/frontier_util_b6465_setfrontierbraineventobjgfx.o"
         "${C_BUILD_DIR}/frontier_util_b6480_getfrontierbraintrainerclass.o"
+        "${C_BUILD_DIR}/frontier_util_b6520_scrollrankinghallrecordswindow.o"
     VERBATIM)

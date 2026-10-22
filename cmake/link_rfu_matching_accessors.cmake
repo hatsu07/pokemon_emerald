@@ -226,6 +226,21 @@ add_agbcc_module(B6505_LINK_RFU_SENDKEYSTORFU link_rfu_b6505_sendkeystorfu NO_AP
 add_agbcc_module(B6507_LINK_RFU_RFU_LMAN_CHILD_CHECKSENDCHILDNAME2 link_rfu_b6507_rfu_lman_child_checksendchildname2 NO_APPEND
     SOURCE link_rfu DEFINES B6507_LINK_RFU_RFU_LMAN_CHILD_CHECKSENDCHILDNAME2
     SYMBOL_SIZES "rfu_LMAN_CHILD_checkSendChildName2=92")
+add_agbcc_module(B6520_LINK_RFU_RFU_SYNCVBLANK_ link_rfu_b6520_rfu_syncvblank_ NO_APPEND
+    SOURCE link_rfu DEFINES B6520_LINK_RFU_RFU_SYNCVBLANK_
+    SYMBOL_SIZES "rfu_syncVBlank_=28")
+add_agbcc_module(B6520_LINK_RFU_DISCONNECTRFU link_rfu_b6520_disconnectrfu NO_APPEND
+    SOURCE link_rfu DEFINES B6520_LINK_RFU_DISCONNECTRFU
+    SYMBOL_SIZES "DisconnectRfu=32")
+add_agbcc_module(B6520_LINK_RFU_RFU_REQ_RECVDATA_THEN_SENDDATA link_rfu_b6520_rfu_req_recvdata_then_senddata NO_APPEND
+    SOURCE link_rfu DEFINES B6520_LINK_RFU_RFU_REQ_RECVDATA_THEN_SENDDATA
+    SYMBOL_SIZES "rfu_REQ_recvData_then_sendData=32")
+add_agbcc_module(B6520_LINK_RFU_VBLANK_RFUIDLE link_rfu_b6520_vblank_rfuidle NO_APPEND
+    SOURCE link_rfu DEFINES B6520_LINK_RFU_VBLANK_RFUIDLE
+    SYMBOL_SIZES "VBlank_RfuIdle=20")
+add_agbcc_module(B6520_LINK_RFU_INITIALIZERFULINKMANAGER_JOINGROUP link_rfu_b6520_initializerfulinkmanager_joingroup NO_APPEND
+    SOURCE link_rfu DEFINES B6520_LINK_RFU_INITIALIZERFULINKMANAGER_JOINGROUP
+    SYMBOL_SIZES "InitializeRfuLinkManager_JoinGroup=40")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -239,6 +254,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6487_after_rfu_lman_initializerfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_lman_powerdownrfu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_lman_powerdownrfu)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6520_rfu_syncvblank_.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6520_after_rfu_syncvblank_)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6507_rfu_lman_child_checksendchildname2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6507_after_rfu_lman_child_checksendchildname2)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6411_rfu_lman_child_linkrecoveryprocess.o\"(.text)\n"
@@ -305,6 +322,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_rfu_sendblockrequest)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6475_rfushutdownafterdisconnect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6475_after_rfushutdownafterdisconnect)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6520_disconnectrfu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6520_after_disconnectrfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6490_trydisconnectrfu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6490_after_trydisconnectrfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6490_linkrfu_fatalerror.o\"(.text)\n"
@@ -333,6 +352,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_callrfufunc)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6453_clearselectedlinkplayerids.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6453_after_clearselectedlinkplayerids)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6520_rfu_req_recvdata_then_senddata.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6520_after_rfu_req_recvdata_then_senddata)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6453_resethostrfugamedata.o\"(.text)\n"
@@ -363,12 +384,16 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_rfuvsync)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6408_clearrecvcommands.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6408_after_clearrecvcommands)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6520_vblank_rfuidle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6520_after_vblank_rfuidle)\n"
     "    \"${C_BUILD_DIR}/link_rfu_isunionroomlistentaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_isunionroomlistentaskactive)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6475_createtask_rfuidle.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6475_after_createtask_rfuidle)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6470_destroytask_rfuidle.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_destroytask_rfuidle)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6520_initializerfulinkmanager_joingroup.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6520_after_initializerfulinkmanager_joingroup)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6363_readu16.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6363_after_readu16)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6465_requestdisconnectslotbytrainernameandid.o\"(.text)\n"
@@ -466,6 +491,11 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6505_rfu_lman_reqbn_softreset_and_checkid.o"
         "${C_BUILD_DIR}/link_rfu_b6505_sendkeystorfu.o"
         "${C_BUILD_DIR}/link_rfu_b6507_rfu_lman_child_checksendchildname2.o"
+        "${C_BUILD_DIR}/link_rfu_b6520_rfu_syncvblank_.o"
+        "${C_BUILD_DIR}/link_rfu_b6520_disconnectrfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6520_rfu_req_recvdata_then_senddata.o"
+        "${C_BUILD_DIR}/link_rfu_b6520_vblank_rfuidle.o"
+        "${C_BUILD_DIR}/link_rfu_b6520_initializerfulinkmanager_joingroup.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -544,4 +574,9 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6505_rfu_lman_reqbn_softreset_and_checkid.o"
         "${C_BUILD_DIR}/link_rfu_b6505_sendkeystorfu.o"
         "${C_BUILD_DIR}/link_rfu_b6507_rfu_lman_child_checksendchildname2.o"
+        "${C_BUILD_DIR}/link_rfu_b6520_rfu_syncvblank_.o"
+        "${C_BUILD_DIR}/link_rfu_b6520_disconnectrfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6520_rfu_req_recvdata_then_senddata.o"
+        "${C_BUILD_DIR}/link_rfu_b6520_vblank_rfuidle.o"
+        "${C_BUILD_DIR}/link_rfu_b6520_initializerfulinkmanager_joingroup.o"
     VERBATIM)

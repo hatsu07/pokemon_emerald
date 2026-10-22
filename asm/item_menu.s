@@ -158,16 +158,7 @@ c2_bag_3:
 	.align 2, 0
 	thumb_func_end c2_bag_3
 
-	thumb_func_start vblank_cb_bag_menu
-vblank_cb_bag_menu:
-	push {lr}
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	bl TransferPlttBuffer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end vblank_cb_bag_menu
+	.section .text.b6520_after_vblank_cb_bag_menu, "ax", %progbits
 
 	thumb_func_start CB2_Bag
 CB2_Bag:
@@ -5822,29 +5813,7 @@ _081ADC3E:
 
 	.section .text.b6406_after_bag_menu_leave_maybe_3, "ax", %progbits
 
-	thumb_func_start ItemMenu_GiveFavorLady
-ItemMenu_GiveFavorLady:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081ADCC0
-	ldrh r0, [r0]
-	movs r1, #1
-	bl RemoveBagItem
-	ldr r1, _081ADCC4
-	movs r0, #1
-	strh r0, [r1]
-	bl BagMenu_RemoveSomeWindow
-	adds r0, r4, #0
-	bl Task_FadeAndCloseBagMenu
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ADCC0: .4byte gSpecialVar_ItemId
-_081ADCC4: .4byte gSpecialVar_Result
-	thumb_func_end ItemMenu_GiveFavorLady
+	.section .text.b6520_after_itemmenu_givefavorlady, "ax", %progbits
 
 	.section .text.b6406_after_cb2_favorladyexitbagmenu, "ax", %progbits
 

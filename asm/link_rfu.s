@@ -775,21 +775,7 @@ _0800BFE4: .4byte sRfuManagerStatus
 _0800BFE8: .4byte sRfuLinkWork5
 	thumb_func_end rfu_LMAN_linkWatcher
 
-	thumb_func_start rfu_syncVBlank_
-rfu_syncVBlank_:
-	push {lr}
-	bl rfu_syncVBlank
-	lsls r0, r0, #0x10
-	cmp r0, #0
-	beq _0800C004
-	movs r0, #0xf1
-	movs r1, #0
-	bl rfu_LMAN_occureCallback
-	bl rfu_LMAN_managerChangeAgbClockMaster
-_0800C004:
-	pop {r0}
-	bx r0
-	thumb_func_end rfu_syncVBlank_
+	.section .text.b6520_after_rfu_syncvblank_, "ax", %progbits
 
 	thumb_func_start rfu_LMAN_manager_entity
 rfu_LMAN_manager_entity:
@@ -8081,22 +8067,7 @@ _0800FBF4:
 
 	.section .text.b6475_after_rfushutdownafterdisconnect, "ax", %progbits
 
-	thumb_func_start DisconnectRfu
-DisconnectRfu:
-	push {lr}
-	ldr r0, _0800FC64
-	ldr r0, [r0]
-	ldrb r1, [r0, #2]
-	ldrb r0, [r0, #3]
-	orrs r0, r1
-	bl rfu_REQ_disconnect
-	bl rfu_waitREQComplete
-	bl RfuShutdownAfterDisconnect
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800FC64: .4byte sRfuManagerStatus
-	thumb_func_end DisconnectRfu
+	.section .text.b6520_after_disconnectrfu, "ax", %progbits
 
 	.section .text.b6490_after_trydisconnectrfu, "ax", %progbits
 
@@ -9550,23 +9521,7 @@ _08010988: .4byte 0x0000069F
 _0801098C: .4byte sRfuLinkWork5
 	thumb_func_end RfuCheckErrorStatus
 
-	thumb_func_start rfu_REQ_recvData_then_sendData
-rfu_REQ_recvData_then_sendData:
-	push {lr}
-	ldr r0, _080109AC
-	ldrb r0, [r0, #6]
-	cmp r0, #1
-	bne _080109A8
-	bl rfu_REQ_recvData
-	bl rfu_waitREQComplete
-	movs r0, #0
-	bl rfu_REQ_sendData_wrapper
-_080109A8:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080109AC: .4byte sRfuLinkWork5
-	thumb_func_end rfu_REQ_recvData_then_sendData
+	.section .text.b6520_after_rfu_req_recvdata_then_senddata, "ax", %progbits
 
 	thumb_func_start RfuMain1
 RfuMain1:
@@ -11026,16 +10981,7 @@ _0801153C: .4byte 0x993
 
 	.section .text.b6408_after_clearrecvcommands, "ax", %progbits
 
-	thumb_func_start VBlank_RfuIdle
-VBlank_RfuIdle:
-	push {lr}
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	bl TransferPlttBuffer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end VBlank_RfuIdle
+	.section .text.b6520_after_vblank_rfuidle, "ax", %progbits
 
 	thumb_func_start Debug_RfuIdle
 Debug_RfuIdle:
@@ -11148,24 +11094,7 @@ _08011740: .4byte sRfuReqConfigTemplate
 _08011744: .4byte sAvailSlots
 	thumb_func_end InitializeRfuLinkManager_LinkLeader
 
-	thumb_func_start InitializeRfuLinkManager_JoinGroup
-InitializeRfuLinkManager_JoinGroup:
-	push {lr}
-	ldr r1, _08011764
-	movs r0, #0
-	strb r0, [r1, #0xc]
-	bl SetHostRfuUsername
-	ldr r0, _08011768
-	ldr r1, _0801176C
-	bl rfu_LMAN_initializeManager
-	bl CreateTask_ChildSearchForParent
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08011764: .4byte sRfuLinkWork8
-_08011768: .4byte LinkManagerCB_Child
-_0801176C: .4byte MSCCallback_Child
-	thumb_func_end InitializeRfuLinkManager_JoinGroup
+	.section .text.b6520_after_initializerfulinkmanager_joingroup, "ax", %progbits
 
 	thumb_func_start InitializeRfuLinkManager_EnterUnionRoom
 InitializeRfuLinkManager_EnterUnionRoom:

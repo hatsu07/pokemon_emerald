@@ -89,6 +89,12 @@ add_agbcc_module(B6477_DAYCARE_GETDAYCARESTATE daycare_b6477_getdaycarestate NO_
 add_agbcc_module(B6480_DAYCARE_ALTEREGGSPECIESWITHINCENSEITEM daycare_b6480_altereggspecieswithincenseitem NO_APPEND
     SOURCE daycare DEFINES B6480_DAYCARE_ALTEREGGSPECIESWITHINCENSEITEM
     SYMBOL_SIZES "AlterEggSpeciesWithIncenseItem=96")
+add_agbcc_module(B6520_DAYCARE_GETNUMLEVELSGAINEDFORDAYCAREMON daycare_b6520_getnumlevelsgainedfordaycaremon NO_APPEND
+    SOURCE daycare DEFINES B6520_DAYCARE_GETNUMLEVELSGAINEDFORDAYCAREMON
+    SYMBOL_SIZES "GetNumLevelsGainedForDaycareMon=52")
+add_agbcc_module(B6520_DAYCARE_GETDAYCARECOSTFORSELECTEDMON daycare_b6520_getdaycarecostforselectedmon NO_APPEND
+    SOURCE daycare DEFINES B6520_DAYCARE_GETDAYCARECOSTFORSELECTEDMON
+    SYMBOL_SIZES "GetDaycareCostForSelectedMon=56")
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -112,6 +118,10 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6417_after_takepokemonfromdaycare)\n"
     "    \"${C_BUILD_DIR}/daycare_b6451_getnumlevelsgainedfromsteps.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6451_after_getnumlevelsgainedfromsteps)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6520_getnumlevelsgainedfordaycaremon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6520_after_getnumlevelsgainedfordaycaremon)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6520_getdaycarecostforselectedmon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6520_after_getdaycarecostforselectedmon)\n"
     "    \"${C_BUILD_DIR}/daycare_getdaycarecostformon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.daycare_after_getdaycarecostformon)\n"
     "    \"${C_BUILD_DIR}/daycare_b6458_getdaycarecost.o\"(.text)\n"
@@ -191,6 +201,8 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6472_daycare_findemptyspot.o"
         "${C_BUILD_DIR}/daycare_b6477_getdaycarestate.o"
         "${C_BUILD_DIR}/daycare_b6480_altereggspecieswithincenseitem.o"
+        "${C_BUILD_DIR}/daycare_b6520_getnumlevelsgainedfordaycaremon.o"
+        "${C_BUILD_DIR}/daycare_b6520_getdaycarecostforselectedmon.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -223,4 +235,6 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6472_daycare_findemptyspot.o"
         "${C_BUILD_DIR}/daycare_b6477_getdaycarestate.o"
         "${C_BUILD_DIR}/daycare_b6480_altereggspecieswithincenseitem.o"
+        "${C_BUILD_DIR}/daycare_b6520_getnumlevelsgainedfordaycaremon.o"
+        "${C_BUILD_DIR}/daycare_b6520_getdaycarecostforselectedmon.o"
     VERBATIM)

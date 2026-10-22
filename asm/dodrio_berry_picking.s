@@ -97,16 +97,7 @@ _080247DE:
 	bx r0
 	thumb_func_end StartDodrioBerryPicking
 
-	thumb_func_start ResetTasksAndSprites
-ResetTasksAndSprites:
-	push {lr}
-	bl ResetTasks
-	bl ResetSpriteData
-	bl FreeAllSpritePalettes
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ResetTasksAndSprites
+	.section .text.b6520_after_resettasksandsprites, "ax", %progbits
 
 	thumb_func_start InitDodrioGame
 InitDodrioGame:
@@ -3097,16 +3088,7 @@ CB2_DodrioGame:
 	.align 2, 0
 	thumb_func_end CB2_DodrioGame
 
-	thumb_func_start VBlankCB_DodrioGame
-VBlankCB_DodrioGame:
-	push {lr}
-	bl TransferPlttBuffer
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end VBlankCB_DodrioGame
+	.section .text.b6520_after_vblankcb_dodriogame, "ax", %progbits
 
 	.section .text.b6442_after_initmoninfo, "ax", %progbits
 
@@ -8808,29 +8790,7 @@ _08028CF2:
 	bx r1
 	thumb_func_end GetDodrioXPos
 
-	thumb_func_start ResetBerryAndStatusBarSprites
-ResetBerryAndStatusBarSprites:
-	push {r4, lr}
-	movs r4, #0
-_08028CFC:
-	adds r0, r4, #0
-	movs r1, #1
-	bl SetBerryInvisibility
-	adds r0, r4, #0
-	movs r1, #1
-	bl SetBerryYPos
-	adds r0, r4, #1
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	cmp r4, #0xa
-	bls _08028CFC
-	movs r0, #0
-	bl SetStatusBarInvisibility
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ResetBerryAndStatusBarSprites
+	.section .text.b6520_after_resetberryandstatusbarsprites, "ax", %progbits
 
 	thumb_func_start LoadWindowFrameGfx
 LoadWindowFrameGfx:

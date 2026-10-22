@@ -72,6 +72,9 @@ add_agbcc_module(B6462_MAUVILLE_OLD_MAN_HASTRAINERSTATINCREASED mauville_old_man
 add_agbcc_module(B6465_MAUVILLE_OLD_MAN_SCRSPECIAL_HIPSTERTEACHWORD mauville_old_man_b6465_scrspecial_hipsterteachword NO_APPEND
     SOURCE mauville_old_man DEFINES B6465_MAUVILLE_OLD_MAN_SCRSPECIAL_HIPSTERTEACHWORD
     SYMBOL_SIZES "ScrSpecial_HipsterTeachWord=56")
+add_agbcc_module(B6520_MAUVILLE_OLD_MAN_SCRSPECIAL_STORYTELLERDISPLAYSTORY mauville_old_man_b6520_scrspecial_storytellerdisplaystory NO_APPEND
+    SOURCE mauville_old_man DEFINES B6520_MAUVILLE_OLD_MAN_SCRSPECIAL_STORYTELLERDISPLAYSTORY
+    SYMBOL_SIZES "ScrSpecial_StorytellerDisplayStory=68")
 set(B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/mauville_old_man_matching_partial.ld")
 file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -103,6 +106,8 @@ file(WRITE "${B5764_MAUVILLE_OLD_MAN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6371_after_enabletextprinters)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6371_bardsong_textsubprinter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6371_after_bardsong_textsubprinter)\n"
+    "    \"${C_BUILD_DIR}/mauville_old_man_b6520_scrspecial_storytellerdisplaystory.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6520_after_scrspecial_storytellerdisplaystory)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6435_scrspecial_setmauvilleoldmaneventobjgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/mauville_old_man.o\"(.text.b6435_after_scrspecial_setmauvilleoldmaneventobjgfx)\n"
     "    \"${C_BUILD_DIR}/mauville_old_man_b6442_storytellergetgamestat.o\"(.text)\n"
@@ -162,6 +167,7 @@ add_custom_command(
         "${C_BUILD_DIR}/mauville_old_man_b6458_storytellersetplayername.o"
         "${C_BUILD_DIR}/mauville_old_man_b6462_hastrainerstatincreased.o"
         "${C_BUILD_DIR}/mauville_old_man_b6465_scrspecial_hipsterteachword.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6520_scrspecial_storytellerdisplaystory.o"
     DEPENDS "${ASM_BUILD_DIR}/mauville_old_man.o"
         "${C_BUILD_DIR}/mauville_old_man_getcurrentmauvilleoldman.o"
         "${C_BUILD_DIR}/mauville_old_man_resettraderflag.o"
@@ -190,4 +196,5 @@ add_custom_command(
         "${C_BUILD_DIR}/mauville_old_man_b6458_storytellersetplayername.o"
         "${C_BUILD_DIR}/mauville_old_man_b6462_hastrainerstatincreased.o"
         "${C_BUILD_DIR}/mauville_old_man_b6465_scrspecial_hipsterteachword.o"
+        "${C_BUILD_DIR}/mauville_old_man_b6520_scrspecial_storytellerdisplaystory.o"
     VERBATIM)

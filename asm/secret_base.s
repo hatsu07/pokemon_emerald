@@ -650,31 +650,7 @@ _080E9CEC: .4byte FieldCallback_ReturnToEventScript2
 _080E9CF0: .4byte CB2_LoadMap
 	thumb_func_end Task_EnterSecretBase
 
-	thumb_func_start EnterSecretBase
-EnterSecretBase:
-	push {lr}
-	ldr r0, _080E9D20
-	movs r1, #0
-	bl CreateTask
-	movs r0, #1
-	movs r1, #0
-	bl FadeScreen
-	ldr r0, _080E9D24
-	ldr r0, [r0]
-	movs r1, #4
-	ldrsb r1, [r0, r1]
-	movs r2, #5
-	ldrsb r2, [r0, r2]
-	movs r3, #1
-	rsbs r3, r3, #0
-	movs r0, #0
-	bl SetDynamicWarp
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080E9D20: .4byte Task_EnterSecretBase
-_080E9D24: .4byte gSaveBlock1Ptr
-	thumb_func_end EnterSecretBase
+	.section .text.b6520_after_entersecretbase, "ax", %progbits
 
 	.section .text.b6465_after_secretbasemappopupenabled, "ax", %progbits
 
@@ -1361,18 +1337,7 @@ _080EA300:
 	.align 2, 0
 	thumb_func_end SetCurSecretBaseIdFromPosition
 
-	thumb_func_start WarpIntoSecretBase
-WarpIntoSecretBase:
-	push {lr}
-	bl SetCurSecretBaseIdFromPosition
-	bl TrySetCurSecretBaseIndex
-	ldr r0, _080EA31C
-	bl ScriptContext1_SetupScript
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EA31C: .4byte SecretBase_EventScript_LeaveSecretBase
-	thumb_func_end WarpIntoSecretBase
+	.section .text.b6520_after_warpintosecretbase, "ax", %progbits
 
 	.section .text.b6451_after_trysetcursecretbase, "ax", %progbits
 

@@ -208,16 +208,7 @@ PartyMenuCallback:
 	.align 2, 0
 	thumb_func_end PartyMenuCallback
 
-	thumb_func_start PartyMenuVBlankCallback
-PartyMenuVBlankCallback:
-	push {lr}
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	bl TransferPlttBuffer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PartyMenuVBlankCallback
+	.section .text.b6520_after_partymenuvblankcallback, "ax", %progbits
 
 	thumb_func_start PartyMenuInitCallback
 PartyMenuInitCallback:
@@ -9949,24 +9940,7 @@ _081B549E:
 
 	.section .text.b6515_after_setupfieldmove_surf, "ax", %progbits
 
-	thumb_func_start DisplayCantUseSurfMessage
-DisplayCantUseSurfMessage:
-	push {lr}
-	movs r0, #8
-	bl TestPlayerAvatarFlags
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _081B551A
-	movs r0, #9
-	bl DisplayPartyMenuStdMessage
-	b _081B5520
-_081B551A:
-	movs r0, #8
-	bl DisplayPartyMenuStdMessage
-_081B5520:
-	pop {r0}
-	bx r0
-	thumb_func_end DisplayCantUseSurfMessage
+	.section .text.b6520_after_displaycantusesurfmessage, "ax", %progbits
 
 	.section .text.b6417_after_setupfieldmove_fly, "ax", %progbits
 
@@ -10848,22 +10822,7 @@ _081B5CD8: .4byte gSprites
 _081B5CDC: .4byte 0x0000FFFC
 	thumb_func_end SpriteCB_BounceConfirmCancelButton
 
-	thumb_func_start LoadPartyMenuPokeballGfx
-LoadPartyMenuPokeballGfx:
-	push {lr}
-	ldr r0, _081B5CF8
-	bl LoadCompressedSpriteSheet
-	ldr r0, _081B5CFC
-	bl LoadCompressedSpriteSheet
-	ldr r0, _081B5D00
-	bl LoadCompressedSpritePalette
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B5CF8: .4byte sSpriteSheet_MenuPokeball
-_081B5CFC: .4byte sSpriteSheet_MenuPokeballSmall
-_081B5D00: .4byte sSpritePalette_MenuPokeball
-	thumb_func_end LoadPartyMenuPokeballGfx
+	.section .text.b6520_after_loadpartymenupokeballgfx, "ax", %progbits
 
 	thumb_func_start party_menu_status_condition_object
 party_menu_status_condition_object:
@@ -12272,24 +12231,7 @@ _081B69C8: .4byte sTMHMMoves
 
 	.section .text.b6505_after_monknowsmove, "ax", %progbits
 
-	thumb_func_start DisplayLearnMoveMessage
-DisplayLearnMoveMessage:
-	push {r4, lr}
-	adds r1, r0, #0
-	ldr r4, _081B6A4C
-	adds r0, r4, #0
-	bl StringExpandPlaceholders
-	adds r0, r4, #0
-	movs r1, #1
-	bl DisplayPartyMenuMessage
-	movs r0, #2
-	bl ScheduleBgCopyTilemapToVram
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B6A4C: .4byte gStringVar4
-	thumb_func_end DisplayLearnMoveMessage
+	.section .text.b6520_after_displaylearnmovemessage, "ax", %progbits
 
 	thumb_func_start DisplayLearnMoveMessageAndClose
 DisplayLearnMoveMessageAndClose:
@@ -16476,21 +16418,7 @@ _081B909E:
 	bx r0
 	thumb_func_end task_hm_without_phase_2
 
-	thumb_func_start ChooseContestMon
-ChooseContestMon:
-	push {lr}
-	bl ScriptContext2_Enable
-	movs r0, #1
-	movs r1, #0
-	bl FadeScreen
-	ldr r0, _081B90C0
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B90C0: .4byte Task_ChooseContestMon
-	thumb_func_end ChooseContestMon
+	.section .text.b6520_after_choosecontestmon, "ax", %progbits
 
 	thumb_func_start Task_ChooseContestMon
 Task_ChooseContestMon:
@@ -16532,21 +16460,7 @@ _081B910C: .4byte CB2_ChooseContestMon
 
 	.section .text.b6515_after_cb2_choosecontestmon, "ax", %progbits
 
-	thumb_func_start PartyMenuChooseContestMon
-PartyMenuChooseContestMon:
-	push {lr}
-	bl ScriptContext2_Enable
-	movs r0, #1
-	movs r1, #0
-	bl FadeScreen
-	ldr r0, _081B916C
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B916C: .4byte Task_PartyMenuChooseContestMon
-	thumb_func_end PartyMenuChooseContestMon
+	.section .text.b6520_after_partymenuchoosecontestmon, "ax", %progbits
 
 	thumb_func_start Task_PartyMenuChooseContestMon
 Task_PartyMenuChooseContestMon:
@@ -16586,21 +16500,7 @@ _081B91B4: .4byte Task_HandleChooseMonInput
 _081B91B8: .4byte BufferMonSelection
 	thumb_func_end Task_PartyMenuChooseContestMon
 
-	thumb_func_start PartyMenuChooseMonForMoveRelearner
-PartyMenuChooseMonForMoveRelearner:
-	push {lr}
-	bl ScriptContext2_Enable
-	movs r0, #1
-	movs r1, #0
-	bl FadeScreen
-	ldr r0, _081B91D8
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B91D8: .4byte Task_PartyMenuChooseMonForMoveRelearner
-	thumb_func_end PartyMenuChooseMonForMoveRelearner
+	.section .text.b6520_after_partymenuchoosemonformoverelearner, "ax", %progbits
 
 	thumb_func_start Task_PartyMenuChooseMonForMoveRelearner
 Task_PartyMenuChooseMonForMoveRelearner:
@@ -16685,21 +16585,7 @@ _081B927C: .4byte CB2_ReturnToField
 
 	.section .text.b6510_after_dobattlepyramidmonshavehelditem, "ax", %progbits
 
-	thumb_func_start BattlePyramidChooseMonHeldItems
-BattlePyramidChooseMonHeldItems:
-	push {lr}
-	bl ScriptContext2_Enable
-	movs r0, #1
-	movs r1, #0
-	bl FadeScreen
-	ldr r0, _081B92DC
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B92DC: .4byte Task_BattlePyramidChooseMonHeldItems
-	thumb_func_end BattlePyramidChooseMonHeldItems
+	.section .text.b6520_after_battlepyramidchoosemonhelditems, "ax", %progbits
 
 	thumb_func_start Task_BattlePyramidChooseMonHeldItems
 Task_BattlePyramidChooseMonHeldItems:

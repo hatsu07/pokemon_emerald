@@ -1753,16 +1753,7 @@ _08077ADC: .4byte gPaletteFade
 _08077AE0: .4byte CB2_TradeMenu
 	thumb_func_end CB2_ReturnToTradeMenu
 
-	thumb_func_start VBlankCB_TradeMenu
-VBlankCB_TradeMenu:
-	push {lr}
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	bl TransferPlttBuffer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end VBlankCB_TradeMenu
+	.section .text.b6520_after_vblankcb_trademenu, "ax", %progbits
 
 	.section .text.b6472_after_cb_fadetostarttrade, "ax", %progbits
 
@@ -7574,20 +7565,7 @@ _0807AB98: .4byte CB2_UpdateLinkTrade
 
 	.section .text.b6451_after_inittradesequencebggpuregs, "ax", %progbits
 
-	thumb_func_start LinkTradeDrawWindow
-LinkTradeDrawWindow:
-	push {lr}
-	movs r0, #0
-	movs r1, #0xff
-	bl FillWindowPixelBuffer
-	movs r0, #0
-	bl PutWindowTilemap
-	movs r0, #0
-	movs r1, #3
-	bl CopyWindowToVram
-	pop {r0}
-	bx r0
-	thumb_func_end LinkTradeDrawWindow
+	.section .text.b6520_after_linktradedrawwindow, "ax", %progbits
 
 	thumb_func_start TradeAnimInit_LoadGfx
 TradeAnimInit_LoadGfx:
@@ -14458,27 +14436,7 @@ _0807EB14: .4byte gWirelessCommType
 _0807EB18: .4byte gMain
 	thumb_func_end CB2_FreeTradeAnim
 
-	thumb_func_start DoInGameTradeScene
-DoInGameTradeScene:
-	push {lr}
-	sub sp, #4
-	bl ScriptContext2_Enable
-	ldr r0, _0807EB44
-	movs r1, #0xa
-	bl CreateTask
-	movs r0, #1
-	rsbs r0, r0, #0
-	movs r1, #0
-	str r1, [sp]
-	movs r2, #0
-	movs r3, #0x10
-	bl BeginNormalPaletteFade
-	add sp, #4
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0807EB44: .4byte Task_InGameTrade
-	thumb_func_end DoInGameTradeScene
+	.section .text.b6520_after_doingametradescene, "ax", %progbits
 
 	.section .text.b6480_after_task_ingametrade, "ax", %progbits
 

@@ -1,3 +1,26 @@
+#if defined(B6520_POKEMON_JUMP_INITJUMPMONINFO)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u32 GetMonData(void*,u32);
+void InitJumpMonInfo(u8 *dst,void *mon){*(u16*)dst=(u16)GetMonData(mon,11);*(u32*)(dst+4)=GetMonData(mon,1);*(u32*)(dst+8)=GetMonData(mon,0);}
+
+#elif defined(B6520_POKEMON_JUMP_VBLANKCB_POKEMONJUMP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void LoadOam(void),ProcessSpriteCopyRequests(void),TransferPlttBuffer(void);
+void VBlankCB_PokemonJump(void){TransferPlttBuffer();LoadOam();ProcessSpriteCopyRequests();}
+
+#else
 #if defined(B6505_POKEMON_JUMP_TRYUPDATERECORDS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -765,3 +788,5 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6500 proven ROM-exact pure-C slices */
 
 #endif /* Batch6505 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

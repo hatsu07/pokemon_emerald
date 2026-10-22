@@ -143,6 +143,9 @@ add_agbcc_module(B6492_NAMING_SCREEN_MAINSTATE_WAITSENTTOPCMESSAGE naming_screen
 add_agbcc_module(B6495_NAMING_SCREEN_CANADDDAKUTEN naming_screen_b6495_canadddakuten NO_APPEND
     SOURCE naming_screen DEFINES B6495_NAMING_SCREEN_CANADDDAKUTEN
     SYMBOL_SIZES "CanAddDakuten=88")
+add_agbcc_module(B6520_NAMING_SCREEN_MAINSTATE_MOVETOOKBUTTON naming_screen_b6520_mainstate_movetookbutton NO_APPEND
+    SOURCE naming_screen DEFINES B6520_NAMING_SCREEN_MAINSTATE_MOVETOOKBUTTON
+    SYMBOL_SIZES "MainState_MoveToOKButton=48")
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -158,6 +161,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6485_after_mainstate_waitfadein)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6426_mainstate_handleinput.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6426_after_mainstate_handleinput)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6520_mainstate_movetookbutton.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6520_after_mainstate_movetookbutton)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6475_mainstate_beginfadeinout.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6475_after_mainstate_beginfadeinout)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6492_mainstate_waitsenttopcmessage.o\"(.text)\n"
@@ -287,6 +292,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6490_pageswapsprite_init.o"
         "${C_BUILD_DIR}/naming_screen_b6492_mainstate_waitsenttopcmessage.o"
         "${C_BUILD_DIR}/naming_screen_b6495_canadddakuten.o"
+        "${C_BUILD_DIR}/naming_screen_b6520_mainstate_movetookbutton.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -333,4 +339,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6490_pageswapsprite_init.o"
         "${C_BUILD_DIR}/naming_screen_b6492_mainstate_waitsenttopcmessage.o"
         "${C_BUILD_DIR}/naming_screen_b6495_canadddakuten.o"
+        "${C_BUILD_DIR}/naming_screen_b6520_mainstate_movetookbutton.o"
     VERBATIM)

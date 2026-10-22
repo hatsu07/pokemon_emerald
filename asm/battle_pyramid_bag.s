@@ -9,21 +9,7 @@
 
 	.section .text.b6442_after_openbattlepyramidbaginbattle, "ax", %progbits
 
-	thumb_func_start ChooseItemsToTossFromPyramidBag
-ChooseItemsToTossFromPyramidBag:
-	push {lr}
-	bl ScriptContext2_Enable
-	movs r0, #1
-	movs r1, #0
-	bl FadeScreen
-	ldr r0, _081C4748
-	movs r1, #0xa
-	bl CreateTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C4748: .4byte Task_ChooseItemsToTossFromPyramidBag
-	thumb_func_end ChooseItemsToTossFromPyramidBag
+	.section .text.b6520_after_chooseitemstotossfrompyramidbag, "ax", %progbits
 
 	thumb_func_start Task_ChooseItemsToTossFromPyramidBag
 Task_ChooseItemsToTossFromPyramidBag:
@@ -132,16 +118,7 @@ CB2_PyramidBag:
 	.align 2, 0
 	thumb_func_end CB2_PyramidBag
 
-	thumb_func_start VBlankCB_PyramidBag
-VBlankCB_PyramidBag:
-	push {lr}
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	bl TransferPlttBuffer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end VBlankCB_PyramidBag
+	.section .text.b6520_after_vblankcb_pyramidbag, "ax", %progbits
 
 	thumb_func_start CB2_LoadPyramidBagMenu
 CB2_LoadPyramidBagMenu:
@@ -3466,20 +3443,7 @@ DisplayItemMessageInBattlePyramid:
 	.align 2, 0
 	thumb_func_end DisplayItemMessageInBattlePyramid
 
-	thumb_func_start CloseBattlePyramidBagTextWindow
-CloseBattlePyramidBagTextWindow:
-	push {lr}
-	movs r0, #2
-	movs r1, #0
-	bl ClearDialogWindowAndFrameToTransparent
-	movs r0, #2
-	bl ClearWindowTilemap
-	movs r0, #1
-	bl ScheduleBgCopyTilemapToVram
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CloseBattlePyramidBagTextWindow
+	.section .text.b6520_after_closebattlepyramidbagtextwindow, "ax", %progbits
 
 	thumb_func_start FreeItemIconSprite
 FreeItemIconSprite:

@@ -107,6 +107,15 @@ add_agbcc_module(B6490_TRADE_SPRITECB_BOUNCINGPOKEBALLDEPARTEND trade_b6490_spri
 add_agbcc_module(B6490_TRADE_GETINGAMETRADESPECIESINFO trade_b6490_getingametradespeciesinfo NO_APPEND
     SOURCE trade DEFINES B6490_TRADE_GETINGAMETRADESPECIESINFO
     SYMBOL_SIZES "GetInGameTradeSpeciesInfo=80")
+add_agbcc_module(B6520_TRADE_VBLANKCB_TRADEMENU trade_b6520_vblankcb_trademenu NO_APPEND
+    SOURCE trade DEFINES B6520_TRADE_VBLANKCB_TRADEMENU
+    SYMBOL_SIZES "VBlankCB_TradeMenu=20")
+add_agbcc_module(B6520_TRADE_LINKTRADEDRAWWINDOW trade_b6520_linktradedrawwindow NO_APPEND
+    SOURCE trade DEFINES B6520_TRADE_LINKTRADEDRAWWINDOW
+    SYMBOL_SIZES "LinkTradeDrawWindow=28")
+add_agbcc_module(B6520_TRADE_DOINGAMETRADESCENE trade_b6520_doingametradescene NO_APPEND
+    SOURCE trade DEFINES B6520_TRADE_DOINGAMETRADESCENE
+    SYMBOL_SIZES "DoInGameTradeScene=44")
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -124,6 +133,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6435_after__islinktaskfinished)\n"
     "    \"${C_BUILD_DIR}/trade_b6411_cb2_startcreatetrademenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6411_after_cb2_startcreatetrademenu)\n"
+    "    \"${C_BUILD_DIR}/trade_b6520_vblankcb_trademenu.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6520_after_vblankcb_trademenu)\n"
     "    \"${C_BUILD_DIR}/trade_b6472_cb_fadetostarttrade.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6472_after_cb_fadetostarttrade)\n"
     "    \"${C_BUILD_DIR}/trade_b6397_trade_memcpy.o\"(.text)\n"
@@ -164,6 +175,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6444_after_tradegetmultiplayerid)\n"
     "    \"${C_BUILD_DIR}/trade_b6451_inittradesequencebggpuregs.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6451_after_inittradesequencebggpuregs)\n"
+    "    \"${C_BUILD_DIR}/trade_b6520_linktradedrawwindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6520_after_linktradedrawwindow)\n"
     "    \"${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
     "    \"${C_BUILD_DIR}/trade_b6458_dotradeanim.o\"(.text)\n"
@@ -176,6 +189,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6475_after_gettradespecies)\n"
     "    \"${C_BUILD_DIR}/trade_b6435_createingametradepokemon.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6435_after_createingametradepokemon)\n"
+    "    \"${C_BUILD_DIR}/trade_b6520_doingametradescene.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6520_after_doingametradescene)\n"
     "    \"${C_BUILD_DIR}/trade_b6480_task_ingametrade.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6480_after_task_ingametrade)\n"
     "    \"${C_BUILD_DIR}/trade_loadtradeanimgfx.o\"(.text)\n"
@@ -221,6 +236,9 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6480_task_ingametrade.o"
         "${C_BUILD_DIR}/trade_b6490_spritecb_bouncingpokeballdepartend.o"
         "${C_BUILD_DIR}/trade_b6490_getingametradespeciesinfo.o"
+        "${C_BUILD_DIR}/trade_b6520_vblankcb_trademenu.o"
+        "${C_BUILD_DIR}/trade_b6520_linktradedrawwindow.o"
+        "${C_BUILD_DIR}/trade_b6520_doingametradescene.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -257,4 +275,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6480_task_ingametrade.o"
         "${C_BUILD_DIR}/trade_b6490_spritecb_bouncingpokeballdepartend.o"
         "${C_BUILD_DIR}/trade_b6490_getingametradespeciesinfo.o"
+        "${C_BUILD_DIR}/trade_b6520_vblankcb_trademenu.o"
+        "${C_BUILD_DIR}/trade_b6520_linktradedrawwindow.o"
+        "${C_BUILD_DIR}/trade_b6520_doingametradescene.o"
     VERBATIM)

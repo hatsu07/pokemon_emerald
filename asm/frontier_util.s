@@ -5608,27 +5608,7 @@ _081A46DC: .4byte sRankingHallRecordsWindowTemplate
 _081A46E0: .4byte gSpecialVar_0x8005
 	thumb_func_end ShowRankingHallRecordsWindow
 
-	thumb_func_start ScrollRankingHallRecordsWindow
-ScrollRankingHallRecordsWindow:
-	push {r4, lr}
-	ldr r4, _081A4708
-	ldrb r0, [r4]
-	movs r1, #0x11
-	bl FillWindowPixelBuffer
-	ldr r0, _081A470C
-	ldrh r0, [r0]
-	movs r1, #1
-	bl DomePrintPrevOrCurrentStreak
-	ldrb r0, [r4]
-	movs r1, #2
-	bl CopyWindowToVram
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A4708: .4byte gRecordsWindowId
-_081A470C: .4byte gSpecialVar_0x8005
-	thumb_func_end ScrollRankingHallRecordsWindow
+	.section .text.b6520_after_scrollrankinghallrecordswindow, "ax", %progbits
 
 	thumb_func_start ClearRankingHallRecords
 ClearRankingHallRecords:

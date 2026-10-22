@@ -337,16 +337,7 @@ _08009250: .4byte gGameVersion
 _08009254: .4byte 0x0000087F
 	thumb_func_end InitLocalLinkPlayer
 
-	thumb_func_start VBlankCB_LinkError
-VBlankCB_LinkError:
-	push {lr}
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	bl TransferPlttBuffer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end VBlankCB_LinkError
+	.section .text.b6520_after_vblankcb_linkerror, "ax", %progbits
 
 	.section .text.b6462_after_initlink, "ax", %progbits
 

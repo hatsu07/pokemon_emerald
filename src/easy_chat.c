@@ -1,3 +1,37 @@
+#if defined(B6520_EASY_CHAT_VBLANKCALLBACK_EASYCHATSCREEN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void TransferPlttBuffer(void),LoadOam(void),ProcessSpriteCopyRequests(void);
+void VBlankCallback_EasyChatScreen(void){TransferPlttBuffer();LoadOam();ProcessSpriteCopyRequests();}
+
+#elif defined(B6520_EASY_CHAT_PRINTWORDSELECTNEXTROWDOWN)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetWordSelectScrollOffset(void);extern void EraseWordSelectRows(u8,u8),PrintWordSelectText(u8,u8);
+void PrintWordSelectNextRowDown(void){u8 n=GetWordSelectScrollOffset()+3;EraseWordSelectRows(n,1);PrintWordSelectText(n,1);}
+
+#elif defined(B6520_EASY_CHAT_PRINTWORDSELECTNEXTROWUP)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 GetWordSelectScrollOffset(void);extern void EraseWordSelectRows(u8,u8),PrintWordSelectText(u8,u8);
+void PrintWordSelectNextRowUp(void){u8 n=GetWordSelectScrollOffset();EraseWordSelectRows(n,1);PrintWordSelectText(n,1);}
+
+#else
 #if defined(B6510_EASY_CHAT_CANPHRASEFITINXROWSYCOLS)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -676,3 +710,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6507 proven ROM-exact pure-C slices */
 
 #endif /* Batch6510 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */

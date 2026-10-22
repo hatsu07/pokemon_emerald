@@ -461,6 +461,9 @@ add_agbcc_module(B6487_SCRCMD_SCRCMD_GOTOSTD_IF scrcmd_b6487_scrcmd_gotostd_if N
 add_agbcc_module(B6487_SCRCMD_SCRCMD_CALLSTD_IF scrcmd_b6487_scrcmd_callstd_if NO_APPEND
     SOURCE scrcmd DEFINES B6487_SCRCMD_SCRCMD_CALLSTD_IF
     SYMBOL_SIZES "ScrCmd_callstd_if=76")
+add_agbcc_module(B6520_SCRCMD_SCRCMD_COMPARE_ADDR_TO_ADDR scrcmd_b6520_scrcmd_compare_addr_to_addr NO_APPEND
+    SOURCE scrcmd DEFINES B6520_SCRCMD_SCRCMD_COMPARE_ADDR_TO_ADDR
+    SYMBOL_SIZES "ScrCmd_compare_addr_to_addr=36")
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -538,6 +541,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6465_after_scrcmd_compare_addr_to_local)\n"
     "    \"${C_BUILD_DIR}/scrcmd_b6442_scrcmd_compare_addr_to_value.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6442_after_scrcmd_compare_addr_to_value)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6520_scrcmd_compare_addr_to_addr.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6520_after_scrcmd_compare_addr_to_addr)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809929c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809929c)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_080992c4.o\"(.text)\n"
@@ -1034,6 +1039,7 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6480_scrcmd_gettime.o"
         "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_gotostd_if.o"
         "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_callstd_if.o"
+        "${C_BUILD_DIR}/scrcmd_b6520_scrcmd_compare_addr_to_addr.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1223,4 +1229,5 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6480_scrcmd_gettime.o"
         "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_gotostd_if.o"
         "${C_BUILD_DIR}/scrcmd_b6487_scrcmd_callstd_if.o"
+        "${C_BUILD_DIR}/scrcmd_b6520_scrcmd_compare_addr_to_addr.o"
     VERBATIM)

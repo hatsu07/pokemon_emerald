@@ -341,58 +341,9 @@ GetLevelAfterDaycareSteps:
 
 	.section .text.b6451_after_getnumlevelsgainedfromsteps, "ax", %progbits
 
-	thumb_func_start GetNumLevelsGainedForDaycareMon
-GetNumLevelsGainedForDaycareMon:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl GetNumLevelsGainedFromSteps
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _0806F8D8
-	adds r1, r4, #0
-	movs r2, #0
-	movs r3, #2
-	bl ConvertIntToDecimalStringN
-	ldr r1, _0806F8DC
-	adds r0, r5, #0
-	bl GetMonNick
-	adds r0, r4, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0806F8D8: .4byte gStringVar2
-_0806F8DC: .4byte gStringVar1
-	thumb_func_end GetNumLevelsGainedForDaycareMon
+	.section .text.b6520_after_getnumlevelsgainedfordaycaremon, "ax", %progbits
 
-	thumb_func_start GetDaycareCostForSelectedMon
-GetDaycareCostForSelectedMon:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	bl GetNumLevelsGainedFromSteps
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r1, _0806F910
-	adds r0, r5, #0
-	bl GetMonNick
-	movs r0, #0x64
-	muls r4, r0, r4
-	adds r4, #0x64
-	ldr r0, _0806F914
-	adds r1, r4, #0
-	movs r2, #0
-	movs r3, #5
-	bl ConvertIntToDecimalStringN
-	adds r0, r4, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0806F910: .4byte gStringVar1
-_0806F914: .4byte gStringVar2
-	thumb_func_end GetDaycareCostForSelectedMon
+	.section .text.b6520_after_getdaycarecostforselectedmon, "ax", %progbits
 
 
 	.section .text.daycare_after_getdaycarecostformon, "ax", %progbits

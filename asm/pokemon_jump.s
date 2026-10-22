@@ -287,39 +287,9 @@ _0802A8F0: .4byte 0x000082F8
 
 	.section .text.b6411_after_getpokemonjumpspeciesidx, "ax", %progbits
 
-	thumb_func_start InitJumpMonInfo
-InitJumpMonInfo:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	adds r4, r1, #0
-	adds r0, r4, #0
-	movs r1, #0xb
-	bl GetMonData
-	strh r0, [r5]
-	adds r0, r4, #0
-	movs r1, #1
-	bl GetMonData
-	str r0, [r5, #4]
-	adds r0, r4, #0
-	movs r1, #0
-	bl GetMonData
-	str r0, [r5, #8]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end InitJumpMonInfo
+	.section .text.b6520_after_initjumpmoninfo, "ax", %progbits
 
-	thumb_func_start VBlankCB_PokemonJump
-VBlankCB_PokemonJump:
-	push {lr}
-	bl TransferPlttBuffer
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end VBlankCB_PokemonJump
+	.section .text.b6520_after_vblankcb_pokemonjump, "ax", %progbits
 
 	thumb_func_start CB2_PokemonJump
 CB2_PokemonJump:

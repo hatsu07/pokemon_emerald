@@ -65,16 +65,7 @@ MainCallback_EasyChatScreen:
 	.align 2, 0
 	thumb_func_end MainCallback_EasyChatScreen
 
-	thumb_func_start VBlankCallback_EasyChatScreen
-VBlankCallback_EasyChatScreen:
-	push {lr}
-	bl TransferPlttBuffer
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end VBlankCallback_EasyChatScreen
+	.section .text.b6520_after_vblankcallback_easychatscreen, "ax", %progbits
 
 	thumb_func_start StartEasyChatScreen
 StartEasyChatScreen:
@@ -6496,43 +6487,9 @@ _0811DFA8: .4byte sEasyChatKeyboardRows
 
 	.section .text.b6442_after_printinitialwordselecttext, "ax", %progbits
 
-	thumb_func_start PrintWordSelectNextRowDown
-PrintWordSelectNextRowDown:
-	push {r4, lr}
-	bl GetWordSelectScrollOffset
-	adds r4, r0, #0
-	adds r4, #3
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	adds r0, r4, #0
-	movs r1, #1
-	bl EraseWordSelectRows
-	adds r0, r4, #0
-	movs r1, #1
-	bl PrintWordSelectText
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end PrintWordSelectNextRowDown
+	.section .text.b6520_after_printwordselectnextrowdown, "ax", %progbits
 
-	thumb_func_start PrintWordSelectNextRowUp
-PrintWordSelectNextRowUp:
-	push {r4, lr}
-	bl GetWordSelectScrollOffset
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	adds r0, r4, #0
-	movs r1, #1
-	bl EraseWordSelectRows
-	adds r0, r4, #0
-	movs r1, #1
-	bl PrintWordSelectText
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PrintWordSelectNextRowUp
+	.section .text.b6520_after_printwordselectnextrowup, "ax", %progbits
 
 	thumb_func_start PrintWordSelectRowsPageDown
 PrintWordSelectRowsPageDown:

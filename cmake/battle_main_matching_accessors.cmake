@@ -96,6 +96,9 @@ add_agbcc_module(B6465_BATTLE_MAIN_BATTLEMAINCB1 battle_main_b6465_battlemaincb1
 add_agbcc_module(B6482_BATTLE_MAIN_RUNTURNACTIONSFUNCTIONS battle_main_b6482_runturnactionsfunctions NO_APPEND
     SOURCE battle_main DEFINES B6482_BATTLE_MAIN_RUNTURNACTIONSFUNCTIONS
     SYMBOL_SIZES "RunTurnActionsFunctions=168")
+add_agbcc_module(B6520_BATTLE_MAIN_BATTLEINTROPREPAREBACKGROUNDSLIDE battle_main_b6520_battleintropreparebackgroundslide NO_APPEND
+    SOURCE battle_main DEFINES B6520_BATTLE_MAIN_BATTLEINTROPREPAREBACKGROUNDSLIDE
+    SYMBOL_SIZES "BattleIntroPrepareBackgroundSlide=80")
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -143,6 +146,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6411_after_beginbattleintro)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6465_battlemaincb1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6465_after_battlemaincb1)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6520_battleintropreparebackgroundslide.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6520_after_battleintropreparebackgroundslide)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6458_battleintroprinttrainerwantstobattle.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6458_after_battleintroprinttrainerwantstobattle)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6451_battleintroprintwildmonattacked.o\"(.text)\n"
@@ -210,6 +215,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6458_handleaction_safarizonerun.o"
         "${C_BUILD_DIR}/battle_main_b6465_battlemaincb1.o"
         "${C_BUILD_DIR}/battle_main_b6482_runturnactionsfunctions.o"
+        "${C_BUILD_DIR}/battle_main_b6520_battleintropreparebackgroundslide.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -246,4 +252,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6458_handleaction_safarizonerun.o"
         "${C_BUILD_DIR}/battle_main_b6465_battlemaincb1.o"
         "${C_BUILD_DIR}/battle_main_b6482_runturnactionsfunctions.o"
+        "${C_BUILD_DIR}/battle_main_b6520_battleintropreparebackgroundslide.o"
     VERBATIM)

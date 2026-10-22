@@ -1,3 +1,37 @@
+#if defined(B6520_TRADE_VBLANKCB_TRADEMENU)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void LoadOam(void),ProcessSpriteCopyRequests(void),TransferPlttBuffer(void);
+void VBlankCB_TradeMenu(void){LoadOam();ProcessSpriteCopyRequests();TransferPlttBuffer();}
+
+#elif defined(B6520_TRADE_LINKTRADEDRAWWINDOW)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void FillWindowPixelBuffer(u8,u8),PutWindowTilemap(u8),CopyWindowToVram(u8,u8);
+void LinkTradeDrawWindow(void){FillWindowPixelBuffer(0,255);PutWindowTilemap(0);CopyWindowToVram(0,3);}
+
+#elif defined(B6520_TRADE_DOINGAMETRADESCENE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern void ScriptContext2_Enable(void),Task_InGameTrade(u8),BeginNormalPaletteFade(u32,s8,u8,u8,u16);extern u8 CreateTask(void (*)(u8),u8);
+void DoInGameTradeScene(void){ScriptContext2_Enable();CreateTask(Task_InGameTrade,10);BeginNormalPaletteFade(0xffffffff,0,0,16,0);}
+
+#else
 #if defined(B6490_TRADE_SPRITECB_BOUNCINGPOKEBALLDEPARTEND)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -396,3 +430,5 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 #endif /* Batch6480 proven ROM-exact pure-C slices */
 
 #endif /* Batch6490 proven ROM-exact pure-C slices */
+
+#endif /* Batch6520 proven ROM-exact pure-C slices */
