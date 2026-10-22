@@ -7253,57 +7253,7 @@ _0811E594: .4byte 0x0000400B
 
 	.section .text.b6417_after_resetlowerwindowscroll, "ax", %progbits
 
-	thumb_func_start InitLowerWindowScroll
-InitLowerWindowScroll:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	lsls r1, r1, #0x18
-	lsrs r5, r1, #0x18
-	movs r0, #2
-	bl GetBgY
-	adds r2, r0, #0
-	ldr r0, _0811E60C
-	ldr r3, [r0]
-	ldr r0, _0811E610
-	adds r1, r3, r0
-	ldrh r0, [r1]
-	adds r0, r0, r4
-	strh r0, [r1]
-	lsls r4, r4, #0x14
-	asrs r4, r4, #0x10
-	lsls r0, r4, #8
-	adds r2, r2, r0
-	cmp r5, #0
-	beq _0811E614
-	movs r1, #0xb4
-	lsls r1, r1, #2
-	adds r0, r3, r1
-	str r2, [r0]
-	movs r0, #0xb5
-	lsls r0, r0, #2
-	adds r1, r3, r0
-	lsls r0, r5, #8
-	str r0, [r1]
-	cmp r4, #0
-	bge _0811E61E
-	rsbs r0, r0, #0
-	str r0, [r1]
-	b _0811E61E
-	.align 2, 0
-_0811E60C: .4byte sScreenControl
-_0811E610: .4byte 0x000002CE
-_0811E614:
-	movs r0, #2
-	adds r1, r2, #0
-	movs r2, #0
-	bl ChangeBgY
-_0811E61E:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	thumb_func_end InitLowerWindowScroll
+	.section .text.b6507_after_initlowerwindowscroll, "ax", %progbits
 
 	thumb_func_start UpdateLowerWindowScroll
 UpdateLowerWindowScroll:

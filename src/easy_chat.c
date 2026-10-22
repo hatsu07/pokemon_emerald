@@ -1,3 +1,15 @@
+#if defined(B6507_EASY_CHAT_INITLOWERWINDOWSCROLL)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 *sScreenControl;extern s32 GetBgY(u8);extern s32 ChangeBgY(u8,s32,u8);
+void InitLowerWindowScroll(u16 amount,u8 active){s32 y=GetBgY(2);u8 *p=sScreenControl;s32 delta;{u16 previous=*(u16*)(p+0x2ce);previous=(u16)(previous+amount);*(u16*)(p+0x2ce)=previous;}delta=(s16)(amount<<4)*256;y+=delta;if(active){*(s32*)(p+0x2d0)=y;*(s32*)(p+0x2d4)=active<<8;if((s16)(amount<<4)<0)*(s32*)(p+0x2d4)=-(active<<8);}else{ChangeBgY(2,y,0);}}
+
+#else
 #if defined(B6502_EASY_CHAT_CANSCROLLDOWN)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -648,3 +660,5 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6500 proven ROM-exact pure-C slices */
 
 #endif /* Batch6502 proven ROM-exact pure-C slices */
+
+#endif /* Batch6507 proven ROM-exact pure-C slices */

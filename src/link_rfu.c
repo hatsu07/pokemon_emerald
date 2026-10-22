@@ -1,3 +1,15 @@
+#if defined(B6507_LINK_RFU_RFU_LMAN_CHILD_CHECKSENDCHILDNAME2)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 sRfuLinkWork5[],*sRfuStatusBufferB[];extern void rfu_clearSlot(u8,u8),rfu_LMAN_occureCallback(u8,u8);
+void rfu_LMAN_CHILD_checkSendChildName2(void){u8 id;u8 **status;if(sRfuLinkWork5[4]!=15)return;status=sRfuStatusBufferB;id=sRfuLinkWork5[16];if(*(u16*)status[id]!=38)return;sRfuLinkWork5[5]=0;sRfuLinkWork5[4]=0;rfu_clearSlot(4,id);sRfuLinkWork5[0x24]&=~(1<<sRfuLinkWork5[16]);*(u16*)(sRfuLinkWork5+0x28+sRfuLinkWork5[16]*2)=0;rfu_LMAN_occureCallback(36,0);}
+
+#else
 #if defined(B6505_LINK_RFU_RFU_LMAN_REQBN_SOFTRESET_AND_CHECKID)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -840,3 +852,5 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 #endif /* Batch6500 proven ROM-exact pure-C slices */
 
 #endif /* Batch6505 proven ROM-exact pure-C slices */
+
+#endif /* Batch6507 proven ROM-exact pure-C slices */

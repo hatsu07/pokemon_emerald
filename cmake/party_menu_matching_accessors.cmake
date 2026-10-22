@@ -222,6 +222,18 @@ add_agbcc_module(B6505_PARTY_MENU_MONKNOWSMOVE party_menu_b6505_monknowsmove NO_
 add_agbcc_module(B6505_PARTY_MENU_CB2_SHOWSUMMARYSCREENTOFORGETMOVE party_menu_b6505_cb2_showsummaryscreentoforgetmove NO_APPEND
     SOURCE party_menu DEFINES B6505_PARTY_MENU_CB2_SHOWSUMMARYSCREENTOFORGETMOVE
     SYMBOL_SIZES "CB2_ShowSummaryScreenToForgetMove=56")
+add_agbcc_module(B6507_PARTY_MENU_TASK_WAITFORLINKANDRETURNTOCHOOSEMON party_menu_b6507_task_waitforlinkandreturntochoosemon NO_APPEND
+    SOURCE party_menu DEFINES B6507_PARTY_MENU_TASK_WAITFORLINKANDRETURNTOCHOOSEMON
+    SYMBOL_SIZES "Task_WaitForLinkAndReturnToChooseMon=52")
+add_agbcc_module(B6507_PARTY_MENU_CANCELPARTICIPATIONPROMPT party_menu_b6507_cancelparticipationprompt NO_APPEND
+    SOURCE party_menu DEFINES B6507_PARTY_MENU_CANCELPARTICIPATIONPROMPT
+    SYMBOL_SIZES "CancelParticipationPrompt=56")
+add_agbcc_module(B6507_PARTY_MENU_TASK_DOLEARNEDMOVEFANFAREAFTERTEXT party_menu_b6507_task_dolearnedmovefanfareaftertext NO_APPEND
+    SOURCE party_menu DEFINES B6507_PARTY_MENU_TASK_DOLEARNEDMOVEFANFAREAFTERTEXT
+    SYMBOL_SIZES "Task_DoLearnedMoveFanfareAfterText=56")
+add_agbcc_module(B6507_PARTY_MENU_DISPLAYITEMMUSTBEREMOVEDFIRSTMESSAGE party_menu_b6507_displayitemmustberemovedfirstmessage NO_APPEND
+    SOURCE party_menu DEFINES B6507_PARTY_MENU_DISPLAYITEMMUSTBEREMOVEDFIRSTMESSAGE
+    SYMBOL_SIZES "DisplayItemMustBeRemovedFirstMessage=56")
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -249,10 +261,14 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6430_after_getmonnickname)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6451_ispartymenutextprinteractive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6451_after_ispartymenutextprinteractive)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6507_task_waitforlinkandreturntochoosemon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6507_after_task_waitforlinkandreturntochoosemon)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6426_pokemon_item_not_removed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6426_after_pokemon_item_not_removed)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6480_ismonallowedindodrioberrypicking.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6480_after_ismonallowedindodrioberrypicking)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6507_cancelparticipationprompt.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6507_after_cancelparticipationprompt)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6497_task_cancelparticipationyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6497_after_task_cancelparticipationyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_gettutormove.o\"(.text)\n"
@@ -331,6 +347,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_ismovehm)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6505_monknowsmove.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6505_after_monknowsmove)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6507_task_dolearnedmovefanfareaftertext.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6507_after_task_dolearnedmovefanfareaftertext)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6500_task_replacemoveyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_replacemoveyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6490_task_showsummaryscreentoforgetmove.o\"(.text)\n"
@@ -347,6 +365,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6458_after_cb2_partymenufromstartmenu)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6500_task_switchitemsfrombagyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_switchitemsfrombagyesno)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6507_displayitemmustberemovedfirstmessage.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6507_after_displayitemmustberemovedfirstmessage)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6490_removeitemtogivefrombag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6490_after_removeitemtogivefrombag)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6495_returngiveitemtobagorpc.o\"(.text)\n"
@@ -462,6 +482,10 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6500_task_switchitemsfrombagyesno.o"
         "${C_BUILD_DIR}/party_menu_b6505_monknowsmove.o"
         "${C_BUILD_DIR}/party_menu_b6505_cb2_showsummaryscreentoforgetmove.o"
+        "${C_BUILD_DIR}/party_menu_b6507_task_waitforlinkandreturntochoosemon.o"
+        "${C_BUILD_DIR}/party_menu_b6507_cancelparticipationprompt.o"
+        "${C_BUILD_DIR}/party_menu_b6507_task_dolearnedmovefanfareaftertext.o"
+        "${C_BUILD_DIR}/party_menu_b6507_displayitemmustberemovedfirstmessage.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -540,4 +564,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6500_task_switchitemsfrombagyesno.o"
         "${C_BUILD_DIR}/party_menu_b6505_monknowsmove.o"
         "${C_BUILD_DIR}/party_menu_b6505_cb2_showsummaryscreentoforgetmove.o"
+        "${C_BUILD_DIR}/party_menu_b6507_task_waitforlinkandreturntochoosemon.o"
+        "${C_BUILD_DIR}/party_menu_b6507_cancelparticipationprompt.o"
+        "${C_BUILD_DIR}/party_menu_b6507_task_dolearnedmovefanfareaftertext.o"
+        "${C_BUILD_DIR}/party_menu_b6507_displayitemmustberemovedfirstmessage.o"
     VERBATIM)

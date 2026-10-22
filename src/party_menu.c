@@ -1,3 +1,48 @@
+#if defined(B6507_PARTY_MENU_TASK_WAITFORLINKANDRETURNTOCHOOSEMON)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 MenuHelpers_ShouldWaitForLinkRecv(void);extern void DisplayPartyMenuStdMessage(u8),Task_HandleChooseMonInput(u8);
+void Task_WaitForLinkAndReturnToChooseMon(u8 taskId){if(MenuHelpers_ShouldWaitForLinkRecv()!=1){DisplayPartyMenuStdMessage(0);{u8 *base=gTasks;*(BFn*)(base+(((u32)taskId<<2)+taskId)*8)= (BFn)Task_HandleChooseMonInput;}}}
+
+#elif defined(B6507_PARTY_MENU_CANCELPARTICIPATIONPROMPT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 gText_CancelParticipation[];extern void DisplayPartyMenuMessage(const u8*,u8),ScheduleBgCopyTilemapToVram(u8),Task_CancelParticipationYesNo(u8);
+void CancelParticipationPrompt(u8 task){DisplayPartyMenuMessage(gText_CancelParticipation,1);ScheduleBgCopyTilemapToVram(2);{u8 *base=gTasks;*(BFn*)(base+(((u32)task<<2)+task)*8)=(BFn)Task_CancelParticipationYesNo;}}
+
+#elif defined(B6507_PARTY_MENU_TASK_DOLEARNEDMOVEFANFAREAFTERTEXT)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[];extern u8 IsPartyMenuTextPrinterActive(void);extern void PlayFanfare(u16),Task_LearnNextMoveOrClosePartyMenu(u8);
+void Task_DoLearnedMoveFanfareAfterText(u8 id){if(IsPartyMenuTextPrinterActive()!=1){PlayFanfare(0x16f);{u8 *base=gTasks;*(BFn*)(base+(((u32)id<<2)+id)*8)=(BFn)Task_LearnNextMoveOrClosePartyMenu;}}}
+
+#elif defined(B6507_PARTY_MENU_DISPLAYITEMMUSTBEREMOVEDFIRSTMESSAGE)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+extern u8 gTasks[],gText_RemoveMailBeforeItem[];extern void DisplayPartyMenuMessage(const u8*,u8),ScheduleBgCopyTilemapToVram(u8),Task_UpdateHeldItemSpriteAndClosePartyMenu(u8);
+void DisplayItemMustBeRemovedFirstMessage(u8 id){DisplayPartyMenuMessage(gText_RemoveMailBeforeItem,1);ScheduleBgCopyTilemapToVram(2);{u8 *base=gTasks;*(BFn*)(base+(((u32)id<<2)+id)*8)=(BFn)Task_UpdateHeldItemSpriteAndClosePartyMenu;}}
+
+#else
 #if defined(B6505_PARTY_MENU_MONKNOWSMOVE)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -875,3 +920,5 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6500 proven ROM-exact pure-C slices */
 
 #endif /* Batch6505 proven ROM-exact pure-C slices */
+
+#endif /* Batch6507 proven ROM-exact pure-C slices */

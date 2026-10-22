@@ -2406,52 +2406,7 @@ _0800CCC0: .4byte sRfuStatusBufferB
 _0800CCC4: .4byte sRfuManagerStatus
 	thumb_func_end rfu_LMAN_CHILD_checkSendChildName
 
-	thumb_func_start rfu_LMAN_CHILD_checkSendChildName2
-rfu_LMAN_CHILD_checkSendChildName2:
-	push {r4, r5, lr}
-	ldr r5, _0800CD1C
-	ldrb r0, [r5, #4]
-	cmp r0, #0xf
-	bne _0800CD14
-	ldr r1, _0800CD20
-	ldrb r2, [r5, #0x10]
-	lsls r0, r2, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	ldrh r0, [r0]
-	cmp r0, #0x26
-	bne _0800CD14
-	movs r4, #0
-	strb r4, [r5, #5]
-	strb r4, [r5, #4]
-	movs r0, #4
-	adds r1, r2, #0
-	bl rfu_clearSlot
-	adds r2, r5, #0
-	adds r2, #0x24
-	movs r1, #1
-	ldrb r0, [r5, #0x10]
-	lsls r1, r0
-	ldrb r0, [r2]
-	bics r0, r1
-	strb r0, [r2]
-	ldrb r0, [r5, #0x10]
-	lsls r0, r0, #1
-	adds r1, r5, #0
-	adds r1, #0x28
-	adds r0, r0, r1
-	strh r4, [r0]
-	movs r0, #0x24
-	movs r1, #0
-	bl rfu_LMAN_occureCallback
-_0800CD14:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800CD1C: .4byte sRfuLinkWork5
-_0800CD20: .4byte sRfuStatusBufferB
-	thumb_func_end rfu_LMAN_CHILD_checkSendChildName2
+	.section .text.b6507_after_rfu_lman_child_checksendchildname2, "ax", %progbits
 
 	.section .text.b6411_after_rfu_lman_child_linkrecoveryprocess, "ax", %progbits
 

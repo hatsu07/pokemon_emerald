@@ -223,6 +223,9 @@ add_agbcc_module(B6505_LINK_RFU_RFU_LMAN_REQBN_SOFTRESET_AND_CHECKID link_rfu_b6
 add_agbcc_module(B6505_LINK_RFU_SENDKEYSTORFU link_rfu_b6505_sendkeystorfu NO_APPEND
     SOURCE link_rfu DEFINES B6505_LINK_RFU_SENDKEYSTORFU
     SYMBOL_SIZES "SendKeysToRfu=72")
+add_agbcc_module(B6507_LINK_RFU_RFU_LMAN_CHILD_CHECKSENDCHILDNAME2 link_rfu_b6507_rfu_lman_child_checksendchildname2 NO_APPEND
+    SOURCE link_rfu DEFINES B6507_LINK_RFU_RFU_LMAN_CHILD_CHECKSENDCHILDNAME2
+    SYMBOL_SIZES "rfu_LMAN_CHILD_checkSendChildName2=92")
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -236,6 +239,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6487_after_rfu_lman_initializerfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_lman_powerdownrfu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_lman_powerdownrfu)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6507_rfu_lman_child_checksendchildname2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6507_after_rfu_lman_child_checksendchildname2)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6411_rfu_lman_child_linkrecoveryprocess.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6411_after_rfu_lman_child_linkrecoveryprocess)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6465_rfu_lman_occurecallback.o\"(.text)\n"
@@ -460,6 +465,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6500_initchildrecvbuffers.o"
         "${C_BUILD_DIR}/link_rfu_b6505_rfu_lman_reqbn_softreset_and_checkid.o"
         "${C_BUILD_DIR}/link_rfu_b6505_sendkeystorfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6507_rfu_lman_child_checksendchildname2.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -537,4 +543,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6500_initchildrecvbuffers.o"
         "${C_BUILD_DIR}/link_rfu_b6505_rfu_lman_reqbn_softreset_and_checkid.o"
         "${C_BUILD_DIR}/link_rfu_b6505_sendkeystorfu.o"
+        "${C_BUILD_DIR}/link_rfu_b6507_rfu_lman_child_checksendchildname2.o"
     VERBATIM)

@@ -3392,33 +3392,7 @@ _081B18A0: .4byte gTasks
 
 	.section .text.b6451_after_ispartymenutextprinteractive, "ax", %progbits
 
-	thumb_func_start Task_WaitForLinkAndReturnToChooseMon
-Task_WaitForLinkAndReturnToChooseMon:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl MenuHelpers_ShouldWaitForLinkRecv
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B18DE
-	movs r0, #0
-	bl DisplayPartyMenuStdMessage
-	ldr r0, _081B18E4
-	lsls r1, r4, #2
-	adds r1, r1, r4
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	ldr r0, _081B18E8
-	str r0, [r1]
-_081B18DE:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B18E4: .4byte gTasks
-_081B18E8: .4byte Task_HandleChooseMonInput
-	thumb_func_end Task_WaitForLinkAndReturnToChooseMon
+	.section .text.b6507_after_task_waitforlinkandreturntochoosemon, "ax", %progbits
 
 	thumb_func_start Task_ReturnToChooseMonAfterText
 Task_ReturnToChooseMonAfterText:
@@ -4161,32 +4135,7 @@ _081B1ED8: .4byte gTasks
 _081B1EDC: .4byte Task_ReturnToChooseMonAfterText
 	thumb_func_end TryEnterMonForMinigame
 
-	thumb_func_start CancelParticipationPrompt
-CancelParticipationPrompt:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081B1F0C
-	movs r1, #1
-	bl DisplayPartyMenuMessage
-	movs r0, #2
-	bl ScheduleBgCopyTilemapToVram
-	ldr r1, _081B1F10
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	ldr r1, _081B1F14
-	str r1, [r0]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B1F0C: .4byte gText_CancelParticipation
-_081B1F10: .4byte gTasks
-_081B1F14: .4byte Task_CancelParticipationYesNo
-	thumb_func_end CancelParticipationPrompt
+	.section .text.b6507_after_cancelparticipationprompt, "ax", %progbits
 
 	.section .text.b6497_after_task_cancelparticipationyesno, "ax", %progbits
 
@@ -12999,34 +12948,7 @@ _081B6C08: .4byte gTasks
 _081B6C0C: .4byte Task_DoLearnedMoveFanfareAfterText
 	thumb_func_end Task_LearnedMove
 
-	thumb_func_start Task_DoLearnedMoveFanfareAfterText
-Task_DoLearnedMoveFanfareAfterText:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	bl IsPartyMenuTextPrinterActive
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #1
-	beq _081B6C36
-	ldr r0, _081B6C3C
-	bl PlayFanfare
-	ldr r1, _081B6C40
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	ldr r1, _081B6C44
-	str r1, [r0]
-_081B6C36:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B6C3C: .4byte 0x0000016F
-_081B6C40: .4byte gTasks
-_081B6C44: .4byte Task_LearnNextMoveOrClosePartyMenu
-	thumb_func_end Task_DoLearnedMoveFanfareAfterText
+	.section .text.b6507_after_task_dolearnedmovefanfareaftertext, "ax", %progbits
 
 	thumb_func_start Task_LearnNextMoveOrClosePartyMenu
 Task_LearnNextMoveOrClosePartyMenu:
@@ -15314,32 +15236,7 @@ _081B8050: .4byte gTasks
 _081B8054: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
 	thumb_func_end Task_HandleSwitchItemsFromBagYesNoInput
 
-	thumb_func_start DisplayItemMustBeRemovedFirstMessage
-DisplayItemMustBeRemovedFirstMessage:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081B8084
-	movs r1, #1
-	bl DisplayPartyMenuMessage
-	movs r0, #2
-	bl ScheduleBgCopyTilemapToVram
-	ldr r1, _081B8088
-	lsls r0, r4, #2
-	adds r0, r0, r4
-	lsls r0, r0, #3
-	adds r0, r0, r1
-	ldr r1, _081B808C
-	str r1, [r0]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B8084: .4byte gText_RemoveMailBeforeItem
-_081B8088: .4byte gTasks
-_081B808C: .4byte Task_UpdateHeldItemSpriteAndClosePartyMenu
-	thumb_func_end DisplayItemMustBeRemovedFirstMessage
+	.section .text.b6507_after_displayitemmustberemovedfirstmessage, "ax", %progbits
 
 	.section .text.b6490_after_removeitemtogivefrombag, "ax", %progbits
 
