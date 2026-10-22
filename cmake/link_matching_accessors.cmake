@@ -180,6 +180,9 @@ add_agbcc_module(B6502_LINK_CHECKERRORSTATUS link_b6502_checkerrorstatus NO_APPE
 add_agbcc_module(B6520_LINK_VBLANKCB_LINKERROR link_b6520_vblankcb_linkerror NO_APPEND
     SOURCE link DEFINES B6520_LINK_VBLANKCB_LINKERROR
     SYMBOL_SIZES "VBlankCB_LinkError=20")
+add_agbcc_module(B6528_LINK_INITBLOCKSEND link_b6528_initblocksend NO_APPEND
+    SOURCE link DEFINES B6528_LINK_INITBLOCKSEND
+    SYMBOL_SIZES "InitBlockSend=112")
 set(LINK_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_matching_partial.ld")
 file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -215,6 +218,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6455_after_resetlinkplayers)\n"
     "    \"${C_BUILD_DIR}/link_b6371_resetblocksend.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6371_after_resetblocksend)\n"
+    "    \"${C_BUILD_DIR}/link_b6528_initblocksend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6528_after_initblocksend)\n"
     "    \"${C_BUILD_DIR}/link_b6400_linkcb_blocksendbegin.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6400_after_linkcb_blocksendbegin)\n"
     "    \"${C_BUILD_DIR}/link_b6359_linkcb_blocksendend.o\"(.text)\n"
@@ -387,6 +392,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6502_linkcb_standbyforall.o"
         "${C_BUILD_DIR}/link_b6502_checkerrorstatus.o"
         "${C_BUILD_DIR}/link_b6520_vblankcb_linkerror.o"
+        "${C_BUILD_DIR}/link_b6528_initblocksend.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
@@ -454,4 +460,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6502_linkcb_standbyforall.o"
         "${C_BUILD_DIR}/link_b6502_checkerrorstatus.o"
         "${C_BUILD_DIR}/link_b6520_vblankcb_linkerror.o"
+        "${C_BUILD_DIR}/link_b6528_initblocksend.o"
     VERBATIM)

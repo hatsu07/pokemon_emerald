@@ -1,3 +1,17 @@
+#if defined(B6528_LINK_INITBLOCKSEND)
+typedef unsigned char u8;
+typedef signed char s8;
+typedef unsigned short u16;
+typedef signed short s16;
+typedef unsigned int u32;
+typedef signed int s32;
+typedef void (*BFn)(void);
+
+extern u8 sLinkWork1[],gBlockSendBuffer[];extern u32 sLinkWork3;extern void (*sLinkWork39)(void);
+extern u8 GetMultiplayerId(void);extern void BuildSendCmd(u16),LinkCB_BlockSendBegin(void);extern void *memcpy(void*,const void*,unsigned long);
+u8 InitBlockSend(const void *src,u32 size){if(sLinkWork1[8])return 0;sLinkWork1[9]=GetMultiplayerId();sLinkWork1[8]=1;*(u16*)(sLinkWork1+2)=(u16)size;*(u16*)sLinkWork1=0;if(size>256)*(const void**)(sLinkWork1+4)=src;else{if(src!=gBlockSendBuffer)memcpy(gBlockSendBuffer,src,size);*(void**)(sLinkWork1+4)=gBlockSendBuffer;}BuildSendCmd(0xbbbb);sLinkWork39=LinkCB_BlockSendBegin;sLinkWork3=0;return 1;}
+
+#else
 #if defined(B6520_LINK_VBLANKCB_LINKERROR)
 typedef unsigned char u8;
 typedef signed char s8;
@@ -693,3 +707,5 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6502 proven ROM-exact pure-C slices */
 
 #endif /* Batch6520 proven ROM-exact pure-C slices */
+
+#endif /* Batch6528 proven ROM-exact pure-C slices */

@@ -1760,62 +1760,7 @@ _08009E64: .4byte sLinkWork6
 
 	.section .text.b6371_after_resetblocksend, "ax", %progbits
 
-	thumb_func_start InitBlockSend
-InitBlockSend:
-	push {r4, r5, r6, r7, lr}
-	adds r7, r0, #0
-	adds r6, r1, #0
-	ldr r4, _08009ECC
-	ldrb r5, [r4, #8]
-	cmp r5, #0
-	beq _08009ED0
-	movs r0, #0
-	b _08009F0E
-	.align 2, 0
-_08009ECC: .4byte sLinkWork1
-_08009ED0:
-	bl GetMultiplayerId
-	strb r0, [r4, #9]
-	movs r0, #1
-	strb r0, [r4, #8]
-	strh r6, [r4, #2]
-	strh r5, [r4]
-	adds r0, #0xff
-	cmp r6, r0
-	bls _08009EE8
-	str r7, [r4, #4]
-	b _08009EFA
-_08009EE8:
-	ldr r5, _08009F14
-	cmp r7, r5
-	beq _08009EF8
-	adds r0, r5, #0
-	adds r1, r7, #0
-	adds r2, r6, #0
-	bl memcpy
-_08009EF8:
-	str r5, [r4, #4]
-_08009EFA:
-	ldr r0, _08009F18
-	bl BuildSendCmd
-	ldr r1, _08009F1C
-	ldr r0, _08009F20
-	str r0, [r1]
-	ldr r1, _08009F24
-	movs r0, #0
-	str r0, [r1]
-	movs r0, #1
-_08009F0E:
-	pop {r4, r5, r6, r7}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08009F14: .4byte gBlockSendBuffer
-_08009F18: .4byte 0x0000BBBB
-_08009F1C: .4byte sLinkWork39
-_08009F20: .4byte LinkCB_BlockSendBegin
-_08009F24: .4byte sLinkWork3
-	thumb_func_end InitBlockSend
+	.section .text.b6528_after_initblocksend, "ax", %progbits
 
 	.section .text.b6400_after_linkcb_blocksendbegin, "ax", %progbits
 
