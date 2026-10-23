@@ -4394,25 +4394,8 @@ _0802CD9C: .4byte LoadPokeJumpGfx
 
     .section .text.b6553_after_pokemon_jump_ispokejumpgfxfuncfinished, "ax", %progbits
 
-	thumb_func_start SetUpPokeJumpGfxFunc
-SetUpPokeJumpGfxFunc:
-	push {r4, lr}
-	adds r2, r0, #0
-	ldr r4, _0802CE1C
-	ldr r0, [r4]
-	ldrb r0, [r0, #6]
-	movs r1, #0
-	bl SetWordTaskArg
-	ldr r1, [r4]
-	movs r0, #0
-	strh r0, [r1, #4]
-	str r0, [r1]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802CE1C: .4byte sPokemonJumpGfx
-	thumb_func_end SetUpPokeJumpGfxFunc
+	.section .text.b6699_after_setuppokejumpgfxfunc, "ax", %progbits
+
 
 	.section .text.b6480_after_task_runpokejumpgfxfunc, "ax", %progbits
 

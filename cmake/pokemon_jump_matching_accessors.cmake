@@ -261,6 +261,10 @@ add_agbcc_module(B6695_POKEMON_JUMP_SETMONSTATEHIT pokemon_jump_b6695_setmonstat
     SOURCE pokemon_jump DEFINES B6695_POKEMON_JUMP_SETMONSTATEHIT
     SYMBOL_SIZES "SetMonStateHit=48")
 
+add_agbcc_module(B6699_POKEMON_JUMP_SETUPPOKEJUMPGFXFUNC pokemon_jump_b6699_setuppokejumpgfxfunc NO_APPEND
+    SOURCE pokemon_jump DEFINES B6699_POKEMON_JUMP_SETUPPOKEJUMPGFXFUNC
+    SYMBOL_SIZES "SetUpPokeJumpGfxFunc=36")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -370,6 +374,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6480_after_setuppokejumpgfxfuncbyid)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpgfxfuncfinished.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6553_after_pokemon_jump_ispokejumpgfxfuncfinished)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6699_setuppokejumpgfxfunc.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6699_after_setuppokejumpgfxfunc)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6480_after_task_runpokejumpgfxfunc)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o\"(.text)\n"
@@ -516,6 +522,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6692_setmonstatejump.o"
         "${C_BUILD_DIR}/pokemon_jump_b6695_giveprize_member.o"
         "${C_BUILD_DIR}/pokemon_jump_b6695_setmonstatehit.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6699_setuppokejumpgfxfunc.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -599,4 +606,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6692_setmonstatejump.o"
         "${C_BUILD_DIR}/pokemon_jump_b6695_giveprize_member.o"
         "${C_BUILD_DIR}/pokemon_jump_b6695_setmonstatehit.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6699_setuppokejumpgfxfunc.o"
     VERBATIM)

@@ -928,3 +928,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct{u8 pad[0x0e];u16 y;u16 state;u16 prev;u32 final;} Mon;typedef struct{u8 pad[0x4a];u16 y;u8 gap[0x8398-0x4c];Mon *mon;} Game;extern Game *sPokemonJump;
 void SetMonStateHit(void){sPokemonJump->mon->prev=sPokemonJump->mon->state;sPokemonJump->mon->state=2;sPokemonJump->mon->y=sPokemonJump->y;sPokemonJump->mon->final=2;}
 #endif /* B6695_POKEMON_JUMP_SETMONSTATEHIT */
+
+
+/* batch6699: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6699_POKEMON_JUMP_SETUPPOKEJUMPGFXFUNC)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u32 word;u16 half;u8 id;u8 pad;} Gfx;extern Gfx *sPokemonJumpGfx;extern void SetWordTaskArg(u8,u8,u32);
+void SetUpPokeJumpGfxFunc(u32 x){SetWordTaskArg(sPokemonJumpGfx->id,0,x);sPokemonJumpGfx->half=0;sPokemonJumpGfx->word=0;}
+#endif /* B6699_POKEMON_JUMP_SETUPPOKEJUMPGFXFUNC */
