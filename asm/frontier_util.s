@@ -617,34 +617,8 @@ _081A1B84: .4byte gStringVar4
 _081A1B88: .4byte gText_WinStreak
 	thumb_func_end TowerPrintStreak
 
-	thumb_func_start TowerPrintRecordStreak
-TowerPrintRecordStreak:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	ldr r4, _081A1BBC
-	ldr r4, [r4]
-	lsrs r1, r1, #0x17
-	lsrs r0, r0, #0x16
-	adds r1, r1, r0
-	movs r0, #0xcf
-	lsls r0, r0, #4
-	adds r4, r4, r0
-	adds r4, r4, r1
-	ldrh r1, [r4]
-	ldr r0, _081A1BC0
-	bl TowerPrintStreak
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A1BBC: .4byte gSaveBlock2Ptr
-_081A1BC0: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
-	thumb_func_end TowerPrintRecordStreak
+	.section .text.b6677_after_towerprintrecordstreak, "ax", %progbits
+
 
 	.section .text.b6432_after_towergetwinstreak, "ax", %progbits
 
@@ -1215,34 +1189,8 @@ _081A2160: .4byte gStringVar4
 _081A2164: .4byte gText_WinStreak
 	thumb_func_end PalacePrintStreak
 
-	thumb_func_start PalacePrintRecordStreak
-PalacePrintRecordStreak:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	ldr r4, _081A2198
-	ldr r4, [r4]
-	lsrs r1, r1, #0x17
-	lsrs r0, r0, #0x16
-	adds r1, r1, r0
-	movs r0, #0xdd
-	lsls r0, r0, #4
-	adds r4, r4, r0
-	adds r4, r4, r1
-	ldrh r1, [r4]
-	ldr r0, _081A219C
-	bl PalacePrintStreak
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A2198: .4byte gSaveBlock2Ptr
-_081A219C: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
-	thumb_func_end PalacePrintRecordStreak
+	.section .text.b6677_after_palaceprintrecordstreak, "ax", %progbits
+
 
 	.section .text.b6451_after_factorygetrentscount, "ax", %progbits
 

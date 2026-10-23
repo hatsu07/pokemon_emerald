@@ -347,3 +347,19 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct{u8 pad[0xcb4];u16 ids[20];} Save;extern Save *gSaveBlock2Ptr;
 void ResetFrontierTrainerIds(void){s32 i;for(i=0;i<20;i++){gSaveBlock2Ptr->ids[i]|=0xffff;}}
 #endif /* B6673_FRONTIER_UTIL_RESETFRONTIERTRAINERIDS */
+
+
+/* batch6677: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6677_FRONTIER_UTIL_TOWERPRINTRECORDSTREAK)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 unused[0xcf0];u16 record[20][2];} Save;extern Save *gSaveBlock2Ptr;extern u8 gEasyChatWordJP_Conditions_Saikou_Copy1[];extern void TowerPrintStreak(const u8*,u16,u8,u8);
+void TowerPrintRecordStreak(u8 i,u8 j,u8 a,u8 b){u16 streak=gSaveBlock2Ptr->record[i][j];TowerPrintStreak(gEasyChatWordJP_Conditions_Saikou_Copy1,streak,a,b);}
+#endif /* B6677_FRONTIER_UTIL_TOWERPRINTRECORDSTREAK */
+
+
+/* batch6677: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6677_FRONTIER_UTIL_PALACEPRINTRECORDSTREAK)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 unused[0xdd0];u16 record[20][2];} Save;extern Save *gSaveBlock2Ptr;extern u8 gEasyChatWordJP_Conditions_Saikou_Copy1[];extern void PalacePrintStreak(const u8*,u16,u8,u8);
+void PalacePrintRecordStreak(u8 i,u8 j,u8 a,u8 b){u16 streak=gSaveBlock2Ptr->record[i][j];PalacePrintStreak(gEasyChatWordJP_Conditions_Saikou_Copy1,streak,a,b);}
+#endif /* B6677_FRONTIER_UTIL_PALACEPRINTRECORDSTREAK */

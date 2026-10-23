@@ -95,6 +95,13 @@ add_agbcc_module(B6673_FRONTIER_UTIL_RESETFRONTIERTRAINERIDS frontier_util_b6673
     SOURCE frontier_util DEFINES B6673_FRONTIER_UTIL_RESETFRONTIERTRAINERIDS
     SYMBOL_SIZES "ResetFrontierTrainerIds=52")
 
+add_agbcc_module(B6677_FRONTIER_UTIL_TOWERPRINTRECORDSTREAK frontier_util_b6677_towerprintrecordstreak NO_APPEND
+    SOURCE frontier_util DEFINES B6677_FRONTIER_UTIL_TOWERPRINTRECORDSTREAK
+    SYMBOL_SIZES "TowerPrintRecordStreak=56")
+add_agbcc_module(B6677_FRONTIER_UTIL_PALACEPRINTRECORDSTREAK frontier_util_b6677_palaceprintrecordstreak NO_APPEND
+    SOURCE frontier_util DEFINES B6677_FRONTIER_UTIL_PALACEPRINTRECORDSTREAK
+    SYMBOL_SIZES "PalacePrintRecordStreak=56")
+
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -108,12 +115,16 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_setfrontiertrainers)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6400_iswinstreakactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6400_after_iswinstreakactive)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6677_towerprintrecordstreak.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6677_after_towerprintrecordstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6432_towergetwinstreak.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6432_after_towergetwinstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6444_domegetwinstreak.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6444_after_domegetwinstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6644_printtwostrings.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6643_after_frontier_util_printtwostrings)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6677_palaceprintrecordstreak.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6677_after_palaceprintrecordstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6451_factorygetrentscount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6451_after_factorygetrentscount)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6439_arenagetwinstreak.o\"(.text)\n"
@@ -197,6 +208,8 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6671_arenaprintrecordstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6671_pyramidgetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6673_resetfrontiertrainerids.o"
+        "${C_BUILD_DIR}/frontier_util_b6677_towerprintrecordstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6677_palaceprintrecordstreak.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -229,4 +242,6 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6671_arenaprintrecordstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6671_pyramidgetwinstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6673_resetfrontiertrainerids.o"
+        "${C_BUILD_DIR}/frontier_util_b6677_towerprintrecordstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6677_palaceprintrecordstreak.o"
     VERBATIM)
