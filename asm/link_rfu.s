@@ -84,45 +84,8 @@ _0800BA52:
 
 	.section .text.b6487_after_rfu_lman_initializerfu, "ax", %progbits
 
-	thumb_func_start rfu_LMAN_clearVariables
-rfu_LMAN_clearVariables:
-	push {r4, r5, lr}
-	ldr r2, _0800BB00
-	movs r0, #0
-	strb r0, [r2, #5]
-	strb r0, [r2, #4]
-	movs r1, #0xff
-	strb r1, [r2, #6]
-	strb r0, [r2, #7]
-	strb r0, [r2, #0x10]
-	strb r0, [r2, #0xc]
-	adds r1, r2, #0
-	adds r1, #0x24
-	strb r0, [r1]
-	adds r1, #0xc
-	strb r0, [r1]
-	movs r3, #0
-	adds r5, r2, #0
-	adds r5, #0x28
-	movs r4, #0
-	adds r2, #0x34
-_0800BAE4:
-	lsls r1, r3, #1
-	adds r0, r1, r5
-	strh r4, [r0]
-	adds r1, r1, r2
-	strh r4, [r1]
-	adds r0, r3, #1
-	lsls r0, r0, #0x18
-	lsrs r3, r0, #0x18
-	cmp r3, #3
-	bls _0800BAE4
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800BB00: .4byte sRfuLinkWork5
-	thumb_func_end rfu_LMAN_clearVariables
+
+    .section .text.b6604_after_link_rfu_rfu_lman_clearvariables, "ax", %progbits
 
 	.section .text.b6359_after_rfu_lman_powerdownrfu, "ax", %progbits
 

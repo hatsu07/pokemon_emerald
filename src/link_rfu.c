@@ -983,3 +983,10 @@ extern u8 sWireless_ASCIItoRSETable[];void ASCIIToPkmnStr(u8 *dest,const u8 *src
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 sRfuLinkWork8[];extern u32 RfuMain2_Parent(void);extern void RfuCheckErrorStatus(void);u32 RfuMain2(void){u32 ret=0;if(sRfuLinkWork8[0xef]==0){if(sRfuLinkWork8[0xc]==1)ret=RfuMain2_Parent();RfuCheckErrorStatus();}return ret;}
 #endif /* B6586_LINK_RFU_RFUMAIN2 */
+
+/* batch6605: ROM-exact pure-C function linked-proven by batch6604; original canonical owner. */
+
+#if defined(B6605_LINK_RFU_RFU_LMAN_CLEARVARIABLES)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sRfuLinkWork5[];void rfu_LMAN_clearVariables(void){u8 i;sRfuLinkWork5[5]=0;sRfuLinkWork5[4]=0;sRfuLinkWork5[6]=0xff;sRfuLinkWork5[7]=0;sRfuLinkWork5[0x10]=0;sRfuLinkWork5[0xc]=0;sRfuLinkWork5[0x24]=0;sRfuLinkWork5[0x30]=0;for(i=0;i<4;i++){*(u16*)(sRfuLinkWork5+0x28+2*i)=0;*(u16*)(sRfuLinkWork5+0x34+2*i)=0;}}
+#endif /* B6605_LINK_RFU_RFU_LMAN_CLEARVARIABLES */

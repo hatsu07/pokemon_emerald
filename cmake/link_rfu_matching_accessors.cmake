@@ -270,6 +270,12 @@ add_agbcc_module(B6586_LINK_RFU_RFUMAIN2 link_rfu_b6586_rfumain2 NO_APPEND
     SOURCE link_rfu DEFINES B6586_LINK_RFU_RFUMAIN2
     SYMBOL_SIZES "RfuMain2=44")
 
+# batch6605: one batch6604 linked-and-ROM-proven pure C
+add_agbcc_module(B6605_LINK_RFU_RFU_LMAN_CLEARVARIABLES link_rfu_b6605_rfu_lman_clearvariables NO_APPEND
+    SOURCE link_rfu DEFINES B6605_LINK_RFU_RFU_LMAN_CLEARVARIABLES
+    SYMBOL_SIZES "rfu_LMAN_clearVariables=72")
+
+
 
 
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
@@ -283,6 +289,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6417_after_rfu_lman_endmanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6487_rfu_lman_initializerfu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6487_after_rfu_lman_initializerfu)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6605_rfu_lman_clearvariables.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6604_after_link_rfu_rfu_lman_clearvariables)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_rfu_lman_powerdownrfu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_rfu_lman_powerdownrfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6520_rfu_syncvblank_.o\"(.text)\n"
@@ -548,6 +556,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6570_pkmnstrtoascii.o"
         "${C_BUILD_DIR}/link_rfu_b6586_asciitopkmnstr.o"
         "${C_BUILD_DIR}/link_rfu_b6586_rfumain2.o"
+        "${C_BUILD_DIR}/link_rfu_b6605_rfu_lman_clearvariables.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -638,4 +647,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6570_pkmnstrtoascii.o"
         "${C_BUILD_DIR}/link_rfu_b6586_asciitopkmnstr.o"
         "${C_BUILD_DIR}/link_rfu_b6586_rfumain2.o"
+        "${C_BUILD_DIR}/link_rfu_b6605_rfu_lman_clearvariables.o"
     VERBATIM)
