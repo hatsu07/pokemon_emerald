@@ -619,3 +619,10 @@ extern u16 gSpecialVar_ItemId;extern void (*ItemId_GetBattleFunc(u16))(u8);exter
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern const u8 gText_MenuSelectorArrow[];extern u8 GetMenuCursorDimensionByFont(u8,u8);extern void FillWindowPixelRect(u8,u8,u16,u16,u16,u16),BagMenu_Print(u8,u8,const u8*,u8,u8,u8,u8,u8,u8);void BagMenu_PrintCursor(u8 row,u8 mode){if(mode==0xff){u8 w=GetMenuCursorDimensionByFont(1,0);u8 h=GetMenuCursorDimensionByFont(1,1);FillWindowPixelRect(0,0,0,row,w,h);}else BagMenu_Print(0,1,gText_MenuSelectorArrow,0,row,0,0,0,mode);}
 #endif /* B6617_ITEM_MENU_BAGMENU_PRINTCURSOR */
+
+/* batch6622: ROM-exact pure-C functions linked-proven by batch6621; original canonical owner. */
+
+#if defined(B6622_ITEM_MENU_DISPLAYSELLITEMPRICEANDCONFIRM)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sTaskWork1[],gStringVar1[],gStringVar4[],gText_ICanPayVar1[];extern u16 gSpecialVar_ItemId;extern void AskSellItems(u8);extern u16 ItemId_GetPrice(u16);extern u8 *ConvertIntToDecimalStringN(u8*,s32,u8,u8),*StringExpandPlaceholders(u8*,const u8*);extern void DisplayItemMessage(u8,u8,const u8*,void (*)(u8));void DisplaySellItemPriceAndConfirm(u8 task){u8 *p=sTaskWork1+40*task;u8 *dst=gStringVar1;u16 price=ItemId_GetPrice(gSpecialVar_ItemId);ConvertIntToDecimalStringN(dst,((u16)price>>1)*(*(s16*)(p+16)),0,6);StringExpandPlaceholders(gStringVar4,gText_ICanPayVar1);DisplayItemMessage(task,1,gStringVar4,AskSellItems);}
+#endif /* B6622_ITEM_MENU_DISPLAYSELLITEMPRICEANDCONFIRM */

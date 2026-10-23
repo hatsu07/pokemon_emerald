@@ -432,6 +432,12 @@ add_agbcc_module(B6614_PARTY_MENU_ETHER_EFFECT_RELATED_2 party_menu_b6614_ether_
     SOURCE party_menu DEFINES B6614_PARTY_MENU_ETHER_EFFECT_RELATED_2
     SYMBOL_SIZES "ether_effect_related_2=52")
 
+# batch6622: two batch6621 linked-and-ROM-proven pure C
+add_agbcc_module(B6622_PARTY_MENU_CB2_SELECTBAGITEMTOGIVE party_menu_b6622_cb2_selectbagitemtogive NO_APPEND
+    SOURCE party_menu DEFINES B6622_PARTY_MENU_CB2_SELECTBAGITEMTOGIVE
+    SYMBOL_SIZES "CB2_SelectBagItemToGive=44")
+
+
 
 
 
@@ -531,6 +537,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6515_after_slidepartymenuboxspritesonestep)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6475_cursorcb_summary.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6475_after_cursorcb_summary)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6622_cb2_selectbagitemtogive.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6621_after_party_menu_cb2_selectbagitemtogive)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6500_task_switchitemsyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6500_after_task_switchitemsyesno)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6485_task_writemailtogivemonaftertext.o\"(.text)\n"
@@ -874,6 +882,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6608_party_menu_held_item_object.o"
         "${C_BUILD_DIR}/party_menu_b6608_party_menu_status_condition_object.o"
         "${C_BUILD_DIR}/party_menu_b6614_ether_effect_related_2.o"
+        "${C_BUILD_DIR}/party_menu_b6622_cb2_selectbagitemtogive.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -1018,4 +1027,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6608_party_menu_held_item_object.o"
         "${C_BUILD_DIR}/party_menu_b6608_party_menu_status_condition_object.o"
         "${C_BUILD_DIR}/party_menu_b6614_ether_effect_related_2.o"
+        "${C_BUILD_DIR}/party_menu_b6622_cb2_selectbagitemtogive.o"
     VERBATIM)

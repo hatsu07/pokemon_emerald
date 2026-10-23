@@ -1630,3 +1630,10 @@ extern u32 GetMonData(void*,u32);extern u8 sSpriteTemplate_StatusIcons[];extern 
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *sPartyMenuInternal;extern void PartyMenuRemoveWindow(void*),ether_effect_related(u8);extern u8 Menu_GetCursorPos(void);struct PM { u8 filler[14];u16 cursor; };extern struct PM gPartyMenu;void ether_effect_related_2(u8 id){PartyMenuRemoveWindow(sPartyMenuInternal+12);gPartyMenu.cursor=Menu_GetCursorPos();ether_effect_related(id);}
 #endif /* B6614_PARTY_MENU_ETHER_EFFECT_RELATED_2 */
+
+/* batch6622: ROM-exact pure-C functions linked-proven by batch6621; original canonical owner. */
+
+#if defined(B6622_PARTY_MENU_CB2_SELECTBAGITEMTOGIVE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 InBattlePyramid(void);extern void CB2_GiveHoldItem(void),GoToBagMenu(u8,u8,void (*)(void)),GoToBattlePyramidBagMenu(u8,void (*)(void));void CB2_SelectBagItemToGive(void){if(InBattlePyramid()==0){GoToBagMenu(2,5,CB2_GiveHoldItem);}else{GoToBattlePyramidBagMenu(2,CB2_GiveHoldItem);}}
+#endif /* B6622_PARTY_MENU_CB2_SELECTBAGITEMTOGIVE */

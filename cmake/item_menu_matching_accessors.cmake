@@ -184,6 +184,12 @@ add_agbcc_module(B6617_ITEM_MENU_BAGMENU_PRINTCURSOR item_menu_b6617_bagmenu_pri
     SOURCE item_menu DEFINES B6617_ITEM_MENU_BAGMENU_PRINTCURSOR
     SYMBOL_SIZES "BagMenu_PrintCursor=96")
 
+# batch6622: two batch6621 linked-and-ROM-proven pure C
+add_agbcc_module(B6622_ITEM_MENU_DISPLAYSELLITEMPRICEANDCONFIRM item_menu_b6622_displaysellitempriceandconfirm NO_APPEND
+    SOURCE item_menu DEFINES B6622_ITEM_MENU_DISPLAYSELLITEMPRICEANDCONFIRM
+    SYMBOL_SIZES "DisplaySellItemPriceAndConfirm=100")
+
+
 
 
 
@@ -265,6 +271,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6585_after_item_menu_itemmenu_useinbattle)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6442_bag_menu_mail_related.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bag_menu_mail_related)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6622_displaysellitempriceandconfirm.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6621_after_item_menu_displaysellitempriceandconfirm)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6426_asksellitems.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6426_after_asksellitems)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6550_bagmenu_cancelsell.o\"(.text)\n"
@@ -368,6 +376,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6570_changebagpocketid.o"
         "${C_BUILD_DIR}/item_menu_b6586_itemmenu_useinbattle.o"
         "${C_BUILD_DIR}/item_menu_b6617_bagmenu_printcursor.o"
+        "${C_BUILD_DIR}/item_menu_b6622_displaysellitempriceandconfirm.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -426,4 +435,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6570_changebagpocketid.o"
         "${C_BUILD_DIR}/item_menu_b6586_itemmenu_useinbattle.o"
         "${C_BUILD_DIR}/item_menu_b6617_bagmenu_printcursor.o"
+        "${C_BUILD_DIR}/item_menu_b6622_displaysellitempriceandconfirm.o"
     VERBATIM)

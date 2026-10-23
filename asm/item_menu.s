@@ -4543,50 +4543,8 @@ _081AD470: .4byte gText_HowManyToSell
 _081AD474: .4byte InitSellHowManyInput
 	thumb_func_end DisplaySellItemAskString
 
-	thumb_func_start DisplaySellItemPriceAndConfirm
-DisplaySellItemPriceAndConfirm:
-	push {r4, r5, r6, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r4, r5, #2
-	adds r4, r4, r5
-	lsls r4, r4, #3
-	ldr r0, _081AD4C4
-	adds r4, r4, r0
-	ldr r6, _081AD4C8
-	ldr r0, _081AD4CC
-	ldrh r0, [r0]
-	bl ItemId_GetPrice
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x11
-	movs r2, #0x10
-	ldrsh r1, [r4, r2]
-	muls r1, r0, r1
-	adds r0, r6, #0
-	movs r2, #0
-	movs r3, #6
-	bl ConvertIntToDecimalStringN
-	ldr r4, _081AD4D0
-	ldr r1, _081AD4D4
-	adds r0, r4, #0
-	bl StringExpandPlaceholders
-	ldr r3, _081AD4D8
-	adds r0, r5, #0
-	movs r1, #1
-	adds r2, r4, #0
-	bl DisplayItemMessage
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AD4C4: .4byte sTaskWork1
-_081AD4C8: .4byte gStringVar1
-_081AD4CC: .4byte gSpecialVar_ItemId
-_081AD4D0: .4byte gStringVar4
-_081AD4D4: .4byte gText_ICanPayVar1
-_081AD4D8: .4byte AskSellItems
-	thumb_func_end DisplaySellItemPriceAndConfirm
+
+    .section .text.b6621_after_item_menu_displaysellitempriceandconfirm, "ax", %progbits
 
 	.section .text.b6426_after_asksellitems, "ax", %progbits
 

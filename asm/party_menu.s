@@ -7257,30 +7257,8 @@ _081B3E34: .4byte HandleMenuInput
 
 	.section .text.b6475_after_cursorcb_summary, "ax", %progbits
 
-	thumb_func_start CB2_SelectBagItemToGive
-CB2_SelectBagItemToGive:
-	push {lr}
-	bl InBattlePyramid
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _081B3E80
-	ldr r2, _081B3E7C
-	movs r0, #2
-	movs r1, #5
-	bl GoToBagMenu
-	b _081B3E88
-	.align 2, 0
-_081B3E7C: .4byte CB2_GiveHoldItem
-_081B3E80:
-	ldr r1, _081B3E8C
-	movs r0, #2
-	bl GoToBattlePyramidBagMenu
-_081B3E88:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B3E8C: .4byte CB2_GiveHoldItem
-	thumb_func_end CB2_SelectBagItemToGive
+
+    .section .text.b6621_after_party_menu_cb2_selectbagitemtogive, "ax", %progbits
 
 	thumb_func_start CB2_GiveHoldItem
 CB2_GiveHoldItem:
