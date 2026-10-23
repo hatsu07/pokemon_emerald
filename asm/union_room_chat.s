@@ -1928,34 +1928,8 @@ _0801EB70: .4byte sWork
 
     .section .text.b6569_after_union_room_chat_deletelastmessagecharacter, "ax", %progbits
 
-	thumb_func_start SwitchCaseOfLastMessageCharacter
-SwitchCaseOfLastMessageCharacter:
-	push {lr}
-	ldr r0, _0801EBCC
-	ldr r1, [r0]
-	ldrb r0, [r1, #0x15]
-	subs r0, #1
-	strb r0, [r1, #0x14]
-	bl GetLastCharOfMessagePtr
-	adds r2, r0, #0
-	ldrb r0, [r2]
-	cmp r0, #0xf9
-	beq _0801EBC8
-	cmp r0, #0xee
-	bhi _0801EBC8
-	ldr r1, _0801EBD0
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _0801EBC8
-	strb r0, [r2]
-_0801EBC8:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801EBCC: .4byte sWork
-_0801EBD0: .4byte sCaseToggleTable
-	thumb_func_end SwitchCaseOfLastMessageCharacter
+	.section .text.b6675_after_switchcaseoflastmessagecharacter, "ax", %progbits
+
 
 	.section .text.b6428_after_chatmessageisnotempty, "ax", %progbits
 
