@@ -1035,3 +1035,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 sRfuLinkWork8[];typedef struct {u8 data[20];} RfuRecvSlot;
 void Rfu_ResetBlockReceivedFlag(u8 i){u8 *p=sRfuLinkWork8;u8 *q=p+0x5c;q[i]=0;p[0x92+i*20]=0;}
 #endif /* B6663_LINK_RFU_RFU_RESETBLOCKRECEIVEDFLAG */
+
+
+/* batch6673: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6673_LINK_RFU_RFU_LMAN_SETFASTSEARCHPARENT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sRfuLinkWork5[];extern void rfu_LMAN_occureCallback(u8,u8);
+u8 rfu_LMAN_setFastSearchParent(u8 mode){u8 state=(u8)(sRfuLinkWork5[4]-9);if(state<=2){*(u16*)(sRfuLinkWork5+20)=7;rfu_LMAN_occureCallback(0xf3,1);return 7;}if(mode!=0)sRfuLinkWork5[11]=1;else sRfuLinkWork5[11]=0;return 0;}
+#endif /* B6673_LINK_RFU_RFU_LMAN_SETFASTSEARCHPARENT */

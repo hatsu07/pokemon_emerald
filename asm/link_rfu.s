@@ -2726,43 +2726,8 @@ _0800D04C: .4byte REG_IME
 
 	.section .text.b6655_after_rfu_lman_setnifailcounterlimit, "ax", %progbits
 
-	thumb_func_start rfu_LMAN_setFastSearchParent
-rfu_LMAN_setFastSearchParent:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	adds r3, r2, #0
-	ldr r1, _0800D0B4
-	ldrb r0, [r1, #4]
-	subs r0, #9
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #2
-	bhi _0800D0B8
-	movs r0, #7
-	strh r0, [r1, #0x14]
-	movs r0, #0xf3
-	movs r1, #1
-	bl rfu_LMAN_occureCallback
-	movs r0, #7
-	b _0800D0C6
-	.align 2, 0
-_0800D0B4: .4byte sRfuLinkWork5
-_0800D0B8:
-	cmp r2, #0
-	beq _0800D0C2
-	movs r0, #1
-	strb r0, [r1, #0xb]
-	b _0800D0C4
-_0800D0C2:
-	strb r3, [r1, #0xb]
-_0800D0C4:
-	movs r0, #0
-_0800D0C6:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end rfu_LMAN_setFastSearchParent
+	.section .text.b6673_after_rfu_lman_setfastsearchparent, "ax", %progbits
+
 
 	.section .text.b6460_after_rfu_lman_managerchangeagbclockmaster, "ax", %progbits
 

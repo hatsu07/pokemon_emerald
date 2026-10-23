@@ -91,6 +91,10 @@ add_agbcc_module(B6671_FRONTIER_UTIL_PYRAMIDGETWINSTREAK frontier_util_b6671_pyr
     SOURCE frontier_util DEFINES B6671_FRONTIER_UTIL_PYRAMIDGETWINSTREAK
     SYMBOL_SIZES "PyramidGetWinStreak=56")
 
+add_agbcc_module(B6673_FRONTIER_UTIL_RESETFRONTIERTRAINERIDS frontier_util_b6673_resetfrontiertrainerids NO_APPEND
+    SOURCE frontier_util DEFINES B6673_FRONTIER_UTIL_RESETFRONTIERTRAINERIDS
+    SYMBOL_SIZES "ResetFrontierTrainerIds=52")
+
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -130,6 +134,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6442_after_pyramid_getwinstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6435_script_getfrontierbrainstatus.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6435_after_script_getfrontierbrainstatus)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6673_resetfrontiertrainerids.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6673_after_resetfrontiertrainerids)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6417_istrainerfrontierbrain.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6417_after_istrainerfrontierbrain)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6460_getplayersymbolcountforfacility.o\"(.text)\n"
@@ -190,6 +196,7 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6644_pikeprintcleared.o"
         "${C_BUILD_DIR}/frontier_util_b6671_arenaprintrecordstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6671_pyramidgetwinstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6673_resetfrontiertrainerids.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -221,4 +228,5 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6644_pikeprintcleared.o"
         "${C_BUILD_DIR}/frontier_util_b6671_arenaprintrecordstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6671_pyramidgetwinstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6673_resetfrontiertrainerids.o"
     VERBATIM)

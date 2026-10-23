@@ -339,3 +339,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct {u8 pad[0xe1e];u16 record[10];} Save;extern Save *gSaveBlock2Ptr;extern u8 gEasyChatWordJP_Conditions_Saikou_Copy1[];extern void PyramidPrintStreak(const u8*,u16,u8,u8);
 void PyramidGetWinStreak(u8 idx,u8 a,u8 b){u16 streak=gSaveBlock2Ptr->record[idx];PyramidPrintStreak(gEasyChatWordJP_Conditions_Saikou_Copy1,streak,a,b);}
 #endif /* B6671_FRONTIER_UTIL_PYRAMIDGETWINSTREAK */
+
+
+/* batch6673: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6673_FRONTIER_UTIL_RESETFRONTIERTRAINERIDS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 pad[0xcb4];u16 ids[20];} Save;extern Save *gSaveBlock2Ptr;
+void ResetFrontierTrainerIds(void){s32 i;for(i=0;i<20;i++){gSaveBlock2Ptr->ids[i]|=0xffff;}}
+#endif /* B6673_FRONTIER_UTIL_RESETFRONTIERTRAINERIDS */

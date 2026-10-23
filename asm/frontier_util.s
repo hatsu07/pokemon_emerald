@@ -3734,33 +3734,8 @@ _081A385E:
 	bx r1
 	thumb_func_end GetCurrentFacilityWinStreak
 
-	thumb_func_start ResetFrontierTrainerIds
-ResetFrontierTrainerIds:
-	push {r4, r5, lr}
-	movs r2, #0
-	ldr r5, _081A388C
-	ldr r4, _081A3890
-	ldr r0, _081A3894
-	adds r3, r0, #0
-_081A3870:
-	ldr r0, [r5]
-	lsls r1, r2, #1
-	adds r0, r0, r4
-	adds r0, r0, r1
-	ldrh r1, [r0]
-	orrs r1, r3
-	strh r1, [r0]
-	adds r2, #1
-	cmp r2, #0x13
-	ble _081A3870
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A388C: .4byte gSaveBlock2Ptr
-_081A3890: .4byte 0x00000CB4
-_081A3894: .4byte 0x0000FFFF
-	thumb_func_end ResetFrontierTrainerIds
+	.section .text.b6673_after_resetfrontiertrainerids, "ax", %progbits
+
 
 	.section .text.b6417_after_istrainerfrontierbrain, "ax", %progbits
 

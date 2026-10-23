@@ -306,6 +306,10 @@ add_agbcc_module(B6663_LINK_RFU_RFU_RESETBLOCKRECEIVEDFLAG link_rfu_b6663_rfu_re
     SOURCE link_rfu DEFINES B6663_LINK_RFU_RFU_RESETBLOCKRECEIVEDFLAG
     SYMBOL_SIZES "Rfu_ResetBlockReceivedFlag=36")
 
+add_agbcc_module(B6673_LINK_RFU_RFU_LMAN_SETFASTSEARCHPARENT link_rfu_b6673_rfu_lman_setfastsearchparent NO_APPEND
+    SOURCE link_rfu DEFINES B6673_LINK_RFU_RFU_LMAN_SETFASTSEARCHPARENT
+    SYMBOL_SIZES "rfu_LMAN_setFastSearchParent=64")
+
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -337,6 +341,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6361_after_rfu_lman_setlmancallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6655_rfu_lman_setnifailcounterlimit.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6655_after_rfu_lman_setnifailcounterlimit)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6673_rfu_lman_setfastsearchparent.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6673_after_rfu_lman_setfastsearchparent)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6460_rfu_lman_managerchangeagbclockmaster.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6460_after_rfu_lman_managerchangeagbclockmaster)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6487_rfu_lman_requestchangeagbclockmaster.o\"(.text)\n"
@@ -603,6 +609,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6659_rfusetignoreerror.o"
         "${C_BUILD_DIR}/link_rfu_b6661_msccallback_parent.o"
         "${C_BUILD_DIR}/link_rfu_b6663_rfu_resetblockreceivedflag.o"
+        "${C_BUILD_DIR}/link_rfu_b6673_rfu_lman_setfastsearchparent.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -700,4 +707,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6659_rfusetignoreerror.o"
         "${C_BUILD_DIR}/link_rfu_b6661_msccallback_parent.o"
         "${C_BUILD_DIR}/link_rfu_b6663_rfu_resetblockreceivedflag.o"
+        "${C_BUILD_DIR}/link_rfu_b6673_rfu_lman_setfastsearchparent.o"
     VERBATIM)
