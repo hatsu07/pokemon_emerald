@@ -550,3 +550,19 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sGfx;
 void ResetGfxState(void){((u32*)sGfx)[0xC00]=0;sGfx[0x3014]=0;sGfx[0x3018]=0;sGfx[0x3020]=0;sGfx[0x3024]=0;}
 #endif /* B6704_DODRIO_BERRY_PICKING_RESETGFXSTATE */
+
+
+/* batch6707: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6707_DODRIO_BERRY_PICKING_RECVPACKET_READYTOSTART)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sLinkWork23[];
+u8 RecvPacket_ReadyToStart(u32 i){u8 *p; if(((*(u16*)sLinkWork23&0xff00)==0x2f00)){p=sLinkWork23+2+(i<<4);if(p[0]==1)goto good;}return 0;good:return p[4];}
+#endif /* B6707_DODRIO_BERRY_PICKING_RECVPACKET_READYTOSTART */
+
+
+/* batch6707: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6707_DODRIO_BERRY_PICKING_RECVPACKET_READYTOEND)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sLinkWork23[];
+u32 RecvPacket_ReadyToEnd(u32 i){u8 *p; if(((*(u16*)sLinkWork23&0xff00)==0x2f00)){p=sLinkWork23+2+(i<<4);if(p[0]==4)goto good;}return 0;good:return *(u32*)(p+4);}
+#endif /* B6707_DODRIO_BERRY_PICKING_RECVPACKET_READYTOEND */

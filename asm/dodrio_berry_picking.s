@@ -6306,37 +6306,8 @@ SendPacket_ReadyToStart:
 _08027B24: .4byte 0xFFFFFF00
 	thumb_func_end SendPacket_ReadyToStart
 
-	thumb_func_start RecvPacket_ReadyToStart
-RecvPacket_ReadyToStart:
-	push {lr}
-	adds r2, r0, #0
-	ldr r3, _08027B50
-	ldrh r0, [r3]
-	movs r1, #0xff
-	lsls r1, r1, #8
-	ands r1, r0
-	movs r0, #0xbc
-	lsls r0, r0, #6
-	cmp r1, r0
-	bne _08027B4A
-	lsls r0, r2, #4
-	adds r1, r3, #2
-	adds r1, r0, r1
-	ldrb r0, [r1]
-	cmp r0, #1
-	beq _08027B54
-_08027B4A:
-	movs r0, #0
-	b _08027B56
-	.align 2, 0
-_08027B50: .4byte sLinkWork23
-_08027B54:
-	ldrb r0, [r1, #4]
-_08027B56:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end RecvPacket_ReadyToStart
+	.section .text.b6707_after_recvpacket_readytostart, "ax", %progbits
+
 
 	thumb_func_start SendPacket_GameState
 SendPacket_GameState:
@@ -6993,37 +6964,8 @@ _08028076:
 
 	.section .text.b6403_after_sendpacket_readytoend, "ax", %progbits
 
-	thumb_func_start RecvPacket_ReadyToEnd
-RecvPacket_ReadyToEnd:
-	push {lr}
-	adds r2, r0, #0
-	ldr r3, _080280C8
-	ldrh r0, [r3]
-	movs r1, #0xff
-	lsls r1, r1, #8
-	ands r1, r0
-	movs r0, #0xbc
-	lsls r0, r0, #6
-	cmp r1, r0
-	bne _080280C2
-	lsls r0, r2, #4
-	adds r1, r3, #2
-	adds r1, r0, r1
-	ldrb r0, [r1]
-	cmp r0, #4
-	beq _080280CC
-_080280C2:
-	movs r0, #0
-	b _080280CE
-	.align 2, 0
-_080280C8: .4byte sLinkWork23
-_080280CC:
-	ldr r0, [r1, #4]
-_080280CE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end RecvPacket_ReadyToEnd
+	.section .text.b6707_after_recvpacket_readytoend, "ax", %progbits
+
 
 	thumb_func_start LoadDodrioGfx
 LoadDodrioGfx:

@@ -162,6 +162,13 @@ add_agbcc_module(B6704_DODRIO_BERRY_PICKING_RESETGFXSTATE dodrio_berry_picking_b
     SOURCE dodrio_berry_picking DEFINES B6704_DODRIO_BERRY_PICKING_RESETGFXSTATE
     SYMBOL_SIZES "ResetGfxState=56")
 
+add_agbcc_module(B6707_DODRIO_BERRY_PICKING_RECVPACKET_READYTOSTART dodrio_berry_picking_b6707_recvpacket_readytostart NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6707_DODRIO_BERRY_PICKING_RECVPACKET_READYTOSTART
+    SYMBOL_SIZES "RecvPacket_ReadyToStart=52")
+add_agbcc_module(B6707_DODRIO_BERRY_PICKING_RECVPACKET_READYTOEND dodrio_berry_picking_b6707_recvpacket_readytoend NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6707_DODRIO_BERRY_PICKING_RECVPACKET_READYTOEND
+    SYMBOL_SIZES "RecvPacket_ReadyToEnd=52")
+
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -227,10 +234,14 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6442_after_showdodrioberrypickingrecords)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6426_debug_updatenumplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6426_after_debug_updatenumplayers)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6707_recvpacket_readytostart.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6707_after_recvpacket_readytostart)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6465_sendpacket_pickstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6465_after_sendpacket_pickstate)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6403_sendpacket_readytoend.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6403_after_sendpacket_readytoend)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6707_recvpacket_readytoend.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6707_after_recvpacket_readytoend)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6655_start_missed_intro_anims.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6655_after_startdodriointroanim)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6490_freedodriosprites.o\"(.text)\n"
@@ -327,6 +338,8 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6690_setberryypos.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6690_unusedsetspritepos.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6704_resetgfxstate.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6707_recvpacket_readytostart.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6707_recvpacket_readytoend.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -380,4 +393,6 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6690_setberryypos.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6690_unusedsetspritepos.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6704_resetgfxstate.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6707_recvpacket_readytostart.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6707_recvpacket_readytoend.o"
     VERBATIM)
