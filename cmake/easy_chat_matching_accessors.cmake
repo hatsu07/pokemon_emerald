@@ -275,6 +275,20 @@ add_agbcc_module(B6566_EASY_CHAT_FOOTERHASFOUROPTIONS_ easy_chat_b6566_footerhas
     SOURCE easy_chat DEFINES B6566_EASY_CHAT_FOOTERHASFOUROPTIONS_
     SYMBOL_SIZES "FooterHasFourOptions_=12")
 
+# batch6570: ten batch6569 linked-and-ROM-proven pure C
+add_agbcc_module(B6570_EASY_CHAT_HANDLEEASYCHATINPUT_STARTCONFIRMLYRICS easy_chat_b6570_handleeasychatinput_startconfirmlyrics NO_APPEND
+    SOURCE easy_chat DEFINES B6570_EASY_CHAT_HANDLEEASYCHATINPUT_STARTCONFIRMLYRICS
+    SYMBOL_SIZES "HandleEasyChatInput_StartConfirmLyrics=16")
+
+add_agbcc_module(B6570_EASY_CHAT_EXITKEYBOARDTOMAINSCREEN easy_chat_b6570_exitkeyboardtomainscreen NO_APPEND
+    SOURCE easy_chat DEFINES B6570_EASY_CHAT_EXITKEYBOARDTOMAINSCREEN
+    SYMBOL_SIZES "ExitKeyboardToMainScreen=16")
+
+add_agbcc_module(B6570_EASY_CHAT_GETKEYBOARDCURSORCOLANDROW easy_chat_b6570_getkeyboardcursorcolandrow NO_APPEND
+    SOURCE easy_chat DEFINES B6570_EASY_CHAT_GETKEYBOARDCURSORCOLANDROW
+    SYMBOL_SIZES "GetKeyboardCursorColAndRow=20")
+
+
 
 
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
@@ -302,10 +316,14 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_doquizsetquestioneasychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6442_easychat_freeresources.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6442_after_easychat_freeresources)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6570_handleeasychatinput_startconfirmlyrics.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6569_after_easy_chat_handleeasychatinput_startconfirmlyrics)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6470_startconfirmexitprompt.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6470_after_startconfirmexitprompt)\n"
     "    \"${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.easy_chat_after_geteasychatbackupstate)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6570_exitkeyboardtomainscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6569_after_easy_chat_exitkeyboardtomainscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6400_startswitchkeyboardmode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6400_after_startswitchkeyboardmode)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6492_deleteselectedword.o\"(.text)\n"
@@ -340,6 +358,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6366_after_getmaincursorcolumn)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getmaincursorrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getmaincursorrow)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6570_getkeyboardcursorcolandrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6569_after_easy_chat_getkeyboardcursorcolandrow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getinalphabetmode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getinalphabetmode)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getkeyboardscrolloffset.o\"(.text)\n"
@@ -556,6 +576,9 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6563_updatewordselectcursor.o"
         "${C_BUILD_DIR}/easy_chat_b6563_geteasychatwordgroupname.o"
         "${C_BUILD_DIR}/easy_chat_b6566_footerhasfouroptions_.o"
+        "${C_BUILD_DIR}/easy_chat_b6570_handleeasychatinput_startconfirmlyrics.o"
+        "${C_BUILD_DIR}/easy_chat_b6570_exitkeyboardtomainscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6570_getkeyboardcursorcolandrow.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -647,4 +670,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6563_updatewordselectcursor.o"
         "${C_BUILD_DIR}/easy_chat_b6563_geteasychatwordgroupname.o"
         "${C_BUILD_DIR}/easy_chat_b6566_footerhasfouroptions_.o"
+        "${C_BUILD_DIR}/easy_chat_b6570_handleeasychatinput_startconfirmlyrics.o"
+        "${C_BUILD_DIR}/easy_chat_b6570_exitkeyboardtomainscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6570_getkeyboardcursorcolandrow.o"
     VERBATIM)

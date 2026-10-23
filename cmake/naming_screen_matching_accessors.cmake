@@ -170,6 +170,12 @@ add_agbcc_module(B6556_NAMING_SCREEN_SWAPKEYBOARDPAGE naming_screen_b6556_swapke
     SOURCE naming_screen DEFINES B6556_NAMING_SCREEN_SWAPKEYBOARDPAGE
     SYMBOL_SIZES "SwapKeyboardPage=24")
 
+# batch6570: ten batch6569 linked-and-ROM-proven pure C
+add_agbcc_module(B6570_NAMING_SCREEN_CREATESPRITES naming_screen_b6570_createsprites NO_APPEND
+    SOURCE naming_screen DEFINES B6570_NAMING_SCREEN_CREATESPRITES
+    SYMBOL_SIZES "CreateSprites=28")
+
+
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -209,6 +215,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6414_after_restorebuttoncolor)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6386_startbuttonflash.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6386_after_startbuttonflash)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6570_createsprites.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6569_after_naming_screen_createsprites)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6389_getcursorpos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6389_after_getcursorpos)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6442_namingscreen_movecursortookbutton.o\"(.text)\n"
@@ -338,6 +346,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6550_choose_name_or_words_screen_apply_bg_pals.o"
         "${C_BUILD_DIR}/naming_screen_b6550_cb2_namingscreen.o"
         "${C_BUILD_DIR}/naming_screen_b6556_swapkeyboardpage.o"
+        "${C_BUILD_DIR}/naming_screen_b6570_createsprites.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -392,4 +401,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6550_choose_name_or_words_screen_apply_bg_pals.o"
         "${C_BUILD_DIR}/naming_screen_b6550_cb2_namingscreen.o"
         "${C_BUILD_DIR}/naming_screen_b6556_swapkeyboardpage.o"
+        "${C_BUILD_DIR}/naming_screen_b6570_createsprites.o"
     VERBATIM)

@@ -156,6 +156,12 @@ add_agbcc_module(B6563_UNION_ROOM_CHAT_CB2_UNIONROOMCHATMAIN union_room_chat_b65
     SOURCE union_room_chat DEFINES B6563_UNION_ROOM_CHAT_CB2_UNIONROOMCHATMAIN
     SYMBOL_SIZES "CB2_UnionRoomChatMain=28")
 
+# batch6570: ten batch6569 linked-and-ROM-proven pure C
+add_agbcc_module(B6570_UNION_ROOM_CHAT_DELETELASTMESSAGECHARACTER union_room_chat_b6570_deletelastmessagecharacter NO_APPEND
+    SOURCE union_room_chat DEFINES B6570_UNION_ROOM_CHAT_DELETELASTMESSAGECHARACTER
+    SYMBOL_SIZES "DeleteLastMessageCharacter=44")
+
+
 
 
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
@@ -171,6 +177,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6562_after_union_room_chat_cb2_unionroomchatmain)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6368_setchatfunction.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6368_after_setchatfunction)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6570_deletelastmessagecharacter.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6569_after_union_room_chat_deletelastmessagecharacter)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6428_chatmessageisnotempty.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6428_after_chatmessageisnotempty)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6480_saveregisteredtexts.o\"(.text)\n"
@@ -323,6 +331,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6556_displaysubtask_done.o"
         "${C_BUILD_DIR}/union_room_chat_b6559_getregisteredtextbyrow.o"
         "${C_BUILD_DIR}/union_room_chat_b6563_cb2_unionroomchatmain.o"
+        "${C_BUILD_DIR}/union_room_chat_b6570_deletelastmessagecharacter.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -376,4 +385,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6556_displaysubtask_done.o"
         "${C_BUILD_DIR}/union_room_chat_b6559_getregisteredtextbyrow.o"
         "${C_BUILD_DIR}/union_room_chat_b6563_cb2_unionroomchatmain.o"
+        "${C_BUILD_DIR}/union_room_chat_b6570_deletelastmessagecharacter.o"
     VERBATIM)

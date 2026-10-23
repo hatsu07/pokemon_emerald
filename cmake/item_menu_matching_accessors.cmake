@@ -165,6 +165,16 @@ add_agbcc_module(B6563_ITEM_MENU_BAG_MENU_LEAVE_MAYBE item_menu_b6563_bag_menu_l
     SOURCE item_menu DEFINES B6563_ITEM_MENU_BAG_MENU_LEAVE_MAYBE
     SYMBOL_SIZES "bag_menu_leave_maybe=48")
 
+# batch6570: ten batch6569 linked-and-ROM-proven pure C
+add_agbcc_module(B6570_ITEM_MENU_CB2_BAGMENUFROMBATTLE item_menu_b6570_cb2_bagmenufrombattle NO_APPEND
+    SOURCE item_menu DEFINES B6570_ITEM_MENU_CB2_BAGMENUFROMBATTLE
+    SYMBOL_SIZES "CB2_BagMenuFromBattle=44")
+
+add_agbcc_module(B6570_ITEM_MENU_CHANGEBAGPOCKETID item_menu_b6570_changebagpocketid NO_APPEND
+    SOURCE item_menu DEFINES B6570_ITEM_MENU_CHANGEBAGPOCKETID
+    SYMBOL_SIZES "ChangeBagPocketId=56")
+
+
 
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -175,6 +185,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6458_after_resetbagscrollpositions)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6435_cb2_bagmenufromstartmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_cb2_bagmenufromstartmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6570_cb2_bagmenufrombattle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6569_after_item_menu_cb2_bagmenufrombattle)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6451_cb2_chooseberry.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6451_after_cb2_chooseberry)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6435_chooseberryformachine.o\"(.text)\n"
@@ -215,6 +227,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.item_menu_after_setpocketlistpositions)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6538_getswitchbagpocketdirection.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6538_after_getswitchbagpocketdirection)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6570_changebagpocketid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6569_after_item_menu_changebagpocketid)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6563_bag_menu_leave_maybe.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6562_after_item_menu_bag_menu_leave_maybe)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_canswapitems.o\"(.text)\n"
@@ -334,6 +348,8 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6563_c2_bag_3.o"
         "${C_BUILD_DIR}/item_menu_b6563_bagdestroypocketscrollarrowpair.o"
         "${C_BUILD_DIR}/item_menu_b6563_bag_menu_leave_maybe.o"
+        "${C_BUILD_DIR}/item_menu_b6570_cb2_bagmenufrombattle.o"
+        "${C_BUILD_DIR}/item_menu_b6570_changebagpocketid.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -388,4 +404,6 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6563_c2_bag_3.o"
         "${C_BUILD_DIR}/item_menu_b6563_bagdestroypocketscrollarrowpair.o"
         "${C_BUILD_DIR}/item_menu_b6563_bag_menu_leave_maybe.o"
+        "${C_BUILD_DIR}/item_menu_b6570_cb2_bagmenufrombattle.o"
+        "${C_BUILD_DIR}/item_menu_b6570_changebagpocketid.o"
     VERBATIM)

@@ -3736,37 +3736,8 @@ _0800D776:
 _0800D77C: .4byte sRfuLinkWork1
 	thumb_func_end PopulateArrayWithSequence
 
-	thumb_func_start PkmnStrToASCII
-PkmnStrToASCII:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	movs r3, #0
-	ldrb r0, [r1]
-	cmp r0, #0xff
-	beq _0800D7A4
-	ldr r5, _0800D7B0
-	adds r2, r1, #0
-_0800D790:
-	adds r1, r4, r3
-	ldrb r0, [r2]
-	adds r0, r0, r5
-	ldrb r0, [r0]
-	strb r0, [r1]
-	adds r2, #1
-	adds r3, #1
-	ldrb r0, [r2]
-	cmp r0, #0xff
-	bne _0800D790
-_0800D7A4:
-	adds r1, r4, r3
-	movs r0, #0
-	strb r0, [r1]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800D7B0: .4byte sWireless_RSEtoASCIITable
-	thumb_func_end PkmnStrToASCII
+
+    .section .text.b6569_after_link_rfu_pkmnstrtoascii, "ax", %progbits
 
 	thumb_func_start ASCIIToPkmnStr
 ASCIIToPkmnStr:

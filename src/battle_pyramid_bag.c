@@ -483,3 +483,10 @@ extern u8 gStringVar1[],gStringVar2[],gText_NumberItem_TMBerry[];extern u8 ItemI
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 gText_MenuSelectorArrow[];extern u8 GetMenuCursorDimensionByFont(u8,u8);extern void FillWindowPixelRect(u8,u8,u8,u8,u8,u8),PrintOnWindow_Font1(u8,const u8*,u8,u8,u8,u8,u8,u8);void PrintSelectorArrowAtPos(u8 y,u8 x){if(x==0xff){u8 w=GetMenuCursorDimensionByFont(1,0),h=GetMenuCursorDimensionByFont(1,1);FillWindowPixelRect(0,0,0,y,w,h);}else PrintOnWindow_Font1(0,gText_MenuSelectorArrow,0,y,0,0,0,x);}
 #endif /* B6563_BATTLE_PYRAMID_BAG_PRINTSELECTORARROWATPOS */
+
+/* batch6570: ROM-exact pure-C functions linked-proven by batch6569; original canonical owner. */
+
+#if defined(B6570_BATTLE_PYRAMID_BAG_TRYCLOSEBAGTOGIVEITEM)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u16 gSpecialVar_ItemId;extern u8 gText_CantWriteMail[];extern u8 itemid_80BF6D8_mail_related(u16),ItemId_GetImportance(u16);extern void DisplayItemMessageInBattlePyramid(u8,const u8*,void(*)(u8)),Task_WaitCloseErrorMessage(u8),CloseBattlePyramidBag(u8),ShowCantHoldMessage(u8);void TryCloseBagToGiveItem(u8 t){if(!itemid_80BF6D8_mail_related(gSpecialVar_ItemId))DisplayItemMessageInBattlePyramid(t,gText_CantWriteMail,Task_WaitCloseErrorMessage);else if(!ItemId_GetImportance(gSpecialVar_ItemId))CloseBattlePyramidBag(t);else ShowCantHoldMessage(t);}
+#endif /* B6570_BATTLE_PYRAMID_BAG_TRYCLOSEBAGTOGIVEITEM */

@@ -256,6 +256,12 @@ add_agbcc_module(B6556_LINK_RFU_LINKRFU_STOPMANAGERBEFOREENTERINGCHAT link_rfu_b
     SOURCE link_rfu DEFINES B6556_LINK_RFU_LINKRFU_STOPMANAGERBEFOREENTERINGCHAT
     SYMBOL_SIZES "LinkRfu_StopManagerBeforeEnteringChat=12")
 
+# batch6570: ten batch6569 linked-and-ROM-proven pure C
+add_agbcc_module(B6570_LINK_RFU_PKMNSTRTOASCII link_rfu_b6570_pkmnstrtoascii NO_APPEND
+    SOURCE link_rfu DEFINES B6570_LINK_RFU_PKMNSTRTOASCII
+    SYMBOL_SIZES "PkmnStrToASCII=52")
+
+
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -287,6 +293,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6460_after_rfu_lman_managerchangeagbclockmaster)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6487_rfu_lman_requestchangeagbclockmaster.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6487_after_rfu_lman_requestchangeagbclockmaster)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6570_pkmnstrtoascii.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6569_after_link_rfu_pkmnstrtoascii)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6467_copyhostrfugamedataandusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6467_after_copyhostrfugamedataandusername)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6430_setwirelessstatusindicatoranim.o\"(.text)\n"
@@ -523,6 +531,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6526_initrfu.o"
         "${C_BUILD_DIR}/link_rfu_b6550_cb2_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6556_linkrfu_stopmanagerbeforeenteringchat.o"
+        "${C_BUILD_DIR}/link_rfu_b6570_pkmnstrtoascii.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -610,4 +619,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6526_initrfu.o"
         "${C_BUILD_DIR}/link_rfu_b6550_cb2_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6556_linkrfu_stopmanagerbeforeenteringchat.o"
+        "${C_BUILD_DIR}/link_rfu_b6570_pkmnstrtoascii.o"
     VERBATIM)

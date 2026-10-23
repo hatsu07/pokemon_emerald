@@ -1735,17 +1735,8 @@ _0811B8B0:
 _0811B8B4: .4byte sEasyChatScreen
 	thumb_func_end HandleEasyChatInput_WaitForMsg
 
-	thumb_func_start HandleEasyChatInput_StartConfirmLyrics
-HandleEasyChatInput_StartConfirmLyrics:
-	ldr r0, _0811B8C4
-	ldr r1, [r0]
-	movs r0, #0xa
-	strb r0, [r1, #4]
-	movs r0, #6
-	bx lr
-	.align 2, 0
-_0811B8C4: .4byte sEasyChatScreen
-	thumb_func_end HandleEasyChatInput_StartConfirmLyrics
+
+    .section .text.b6569_after_easy_chat_handleeasychatinput_startconfirmlyrics, "ax", %progbits
 
 	thumb_func_start HandleEasyChatInput_ConfirmLyricsYesNo
 HandleEasyChatInput_ConfirmLyricsYesNo:
@@ -2028,17 +2019,8 @@ _0811BAF6:
 	bx r1
 	thumb_func_end SelectKeyboardGroup
 
-	thumb_func_start ExitKeyboardToMainScreen
-ExitKeyboardToMainScreen:
-	ldr r0, _0811BB08
-	ldr r1, [r0]
-	movs r0, #0
-	strb r0, [r1, #4]
-	movs r0, #0xa
-	bx lr
-	.align 2, 0
-_0811BB08: .4byte sEasyChatScreen
-	thumb_func_end ExitKeyboardToMainScreen
+
+    .section .text.b6569_after_easy_chat_exitkeyboardtomainscreen, "ax", %progbits
 
 	.section .text.b6400_after_startswitchkeyboardmode, "ax", %progbits
 
@@ -3073,18 +3055,8 @@ _0811C398: .4byte gText_AllTextBeingEditedWill
 _0811C39C: .4byte gText_BeDeletedThatOkay
 	thumb_func_end GetEasyChatConfirmDeletionText
 
-	thumb_func_start GetKeyboardCursorColAndRow
-GetKeyboardCursorColAndRow:
-	ldr r2, _0811C3B0
-	ldr r3, [r2]
-	ldrb r2, [r3, #0xa]
-	strb r2, [r0]
-	ldrb r0, [r3, #0xb]
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0811C3B0: .4byte sEasyChatScreen
-	thumb_func_end GetKeyboardCursorColAndRow
+
+    .section .text.b6569_after_easy_chat_getkeyboardcursorcolandrow, "ax", %progbits
 
 	.section .text.b6371_after_getinalphabetmode, "ax", %progbits
 

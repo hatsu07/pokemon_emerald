@@ -614,3 +614,10 @@ void DummyGenderIcon(void) { }
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
 extern u8 *sNamingScreen;u8 SwapKeyboardPage(void){sNamingScreen[0x1e10]=4;return 1;}
 #endif /* B6556_NAMING_SCREEN_SWAPKEYBOARDPAGE */
+
+/* batch6570: ROM-exact pure-C functions linked-proven by batch6569; original canonical owner. */
+
+#if defined(B6570_NAMING_SCREEN_CREATESPRITES)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void CursorInit(void),CreatePageSwitcherSprites(void),CreateBackOkSprites(void),CreateUnderscoreSprites(void),CreateInputTargetIcon(void);void CreateSprites(void){CursorInit();CreatePageSwitcherSprites();CreateBackOkSprites();CreateUnderscoreSprites();CreateInputTargetIcon();}
+#endif /* B6570_NAMING_SCREEN_CREATESPRITES */

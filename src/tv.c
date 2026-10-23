@@ -543,3 +543,10 @@ s32 FindEmptyTVSlotBeyondFirstFiveShowsOfArray(u8 *shows){s8 i;for(i=5;i<=23;i++
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *gSaveBlock1Ptr;u8 IsTVShowInSearchOfTrainersAiring(void){u32 value=gSaveBlock1Ptr[0x2bae];return (value<<27)>>31;}
 #endif /* B6566_TV_ISTVSHOWINSEARCHOFTRAINERSAIRING */
+
+/* batch6570: ROM-exact pure-C functions linked-proven by batch6569; original canonical owner. */
+
+#if defined(B6570_TV_INCREMENTDAILYPICKEDBERRIES)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u16 gSpecialVar_0x8006;extern u16 VarGet(u16);extern void VarSet(u16,u16);void IncrementDailyPickedBerries(void){VarSet(0x40ea,VarGet(0x40ea)+gSpecialVar_0x8006);}
+#endif /* B6570_TV_INCREMENTDAILYPICKEDBERRIES */

@@ -918,3 +918,20 @@ extern const u8 *sEasyChatGroupNamePointers[];const u8 *GetEasyChatWordGroupName
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u32 FooterHasFourOptions(void);u32 FooterHasFourOptions_(void){return FooterHasFourOptions();}
 #endif /* B6566_EASY_CHAT_FOOTERHASFOUROPTIONS_ */
+
+/* batch6570: ROM-exact pure-C functions linked-proven by batch6569; original canonical owner. */
+
+#if defined(B6570_EASY_CHAT_HANDLEEASYCHATINPUT_STARTCONFIRMLYRICS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sEasyChatScreen;u8 HandleEasyChatInput_StartConfirmLyrics(void){sEasyChatScreen[4]=10;return 6;}
+#endif /* B6570_EASY_CHAT_HANDLEEASYCHATINPUT_STARTCONFIRMLYRICS */
+
+#if defined(B6570_EASY_CHAT_EXITKEYBOARDTOMAINSCREEN)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sEasyChatScreen;u8 ExitKeyboardToMainScreen(void){sEasyChatScreen[4]=0;return 10;}
+#endif /* B6570_EASY_CHAT_EXITKEYBOARDTOMAINSCREEN */
+
+#if defined(B6570_EASY_CHAT_GETKEYBOARDCURSORCOLANDROW)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sEasyChatScreen;void GetKeyboardCursorColAndRow(u8 *col,u8 *row){*col=sEasyChatScreen[10];*row=sEasyChatScreen[11];}
+#endif /* B6570_EASY_CHAT_GETKEYBOARDCURSORCOLANDROW */

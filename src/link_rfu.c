@@ -964,3 +964,10 @@ void RfuVSync(void) { rfu_syncVBlank_(); }
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
 extern void rfu_LMAN_stopManager(u8);void LinkRfu_StopManagerBeforeEnteringChat(void){rfu_LMAN_stopManager(0);}
 #endif /* B6556_LINK_RFU_LINKRFU_STOPMANAGERBEFOREENTERINGCHAT */
+
+/* batch6570: ROM-exact pure-C functions linked-proven by batch6569; original canonical owner. */
+
+#if defined(B6570_LINK_RFU_PKMNSTRTOASCII)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sWireless_RSEtoASCIITable[];void PkmnStrToASCII(u8 *dest,const u8 *src){u32 i=0;while(src[i]!=0xff){dest[i]=sWireless_RSEtoASCIITable[src[i]];i++;}dest[i]=0;}
+#endif /* B6570_LINK_RFU_PKMNSTRTOASCII */

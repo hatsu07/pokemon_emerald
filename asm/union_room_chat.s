@@ -1947,31 +1947,8 @@ _0801EB6A:
 _0801EB70: .4byte sWork
 	thumb_func_end AppendTextToMessage
 
-	thumb_func_start DeleteLastMessageCharacter
-DeleteLastMessageCharacter:
-	push {r4, lr}
-	ldr r4, _0801EB9C
-	ldr r1, [r4]
-	ldrb r0, [r1, #0x15]
-	strb r0, [r1, #0x14]
-	ldr r0, [r4]
-	ldrb r0, [r0, #0x15]
-	cmp r0, #0
-	beq _0801EB96
-	bl GetLastCharOfMessagePtr
-	movs r1, #0xff
-	strb r1, [r0]
-	ldr r1, [r4]
-	ldrb r0, [r1, #0x15]
-	subs r0, #1
-	strb r0, [r1, #0x15]
-_0801EB96:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801EB9C: .4byte sWork
-	thumb_func_end DeleteLastMessageCharacter
+
+    .section .text.b6569_after_union_room_chat_deletelastmessagecharacter, "ax", %progbits
 
 	thumb_func_start SwitchCaseOfLastMessageCharacter
 SwitchCaseOfLastMessageCharacter:

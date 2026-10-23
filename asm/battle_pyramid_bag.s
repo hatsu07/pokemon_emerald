@@ -2399,44 +2399,8 @@ _081C5EB6:
 
 	.section .text.b6550_after_task_closebattlepyramidbagmessage, "ax", %progbits
 
-	thumb_func_start TryCloseBagToGiveItem
-TryCloseBagToGiveItem:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	adds r6, r4, #0
-	ldr r5, _081C5F80
-	ldrh r0, [r5]
-	bl itemid_80BF6D8_mail_related
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _081C5F8C
-	ldr r1, _081C5F84
-	ldr r2, _081C5F88
-	adds r0, r4, #0
-	bl DisplayItemMessageInBattlePyramid
-	b _081C5FA6
-	.align 2, 0
-_081C5F80: .4byte gSpecialVar_ItemId
-_081C5F84: .4byte gText_CantWriteMail
-_081C5F88: .4byte Task_WaitCloseErrorMessage
-_081C5F8C:
-	ldrh r0, [r5]
-	bl ItemId_GetImportance
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _081C5FA0
-	adds r0, r4, #0
-	bl CloseBattlePyramidBag
-	b _081C5FA6
-_081C5FA0:
-	adds r0, r6, #0
-	bl ShowCantHoldMessage
-_081C5FA6:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	thumb_func_end TryCloseBagToGiveItem
+
+    .section .text.b6569_after_battle_pyramid_bag_tryclosebagtogiveitem, "ax", %progbits
 
 	thumb_func_start BagAction_UseInBattle
 BagAction_UseInBattle:

@@ -154,6 +154,12 @@ add_agbcc_module(B6566_TV_ISTVSHOWINSEARCHOFTRAINERSAIRING tv_b6566_istvshowinse
     SOURCE tv DEFINES B6566_TV_ISTVSHOWINSEARCHOFTRAINERSAIRING
     SYMBOL_SIZES "IsTVShowInSearchOfTrainersAiring=24")
 
+# batch6570: ten batch6569 linked-and-ROM-proven pure C
+add_agbcc_module(B6570_TV_INCREMENTDAILYPICKEDBERRIES tv_b6570_incrementdailypickedberries NO_APPEND
+    SOURCE tv DEFINES B6570_TV_INCREMENTDAILYPICKEDBERRIES
+    SYMBOL_SIZES "IncrementDailyPickedBerries=44")
+
+
 
 
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
@@ -195,6 +201,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6451_after_incrementdailyberryblender)\n"
     "    \"${C_BUILD_DIR}/tv_b6460_incrementdailyplantedberries.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6460_after_incrementdailyplantedberries)\n"
+    "    \"${C_BUILD_DIR}/tv_b6570_incrementdailypickedberries.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6569_after_tv_incrementdailypickedberries)\n"
     "    \"${C_BUILD_DIR}/tv_b6460_incrementdailybattlepoints.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6460_after_incrementdailybattlepoints)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_getfirstemptypokenewsslot.o\"(.text)\n"
@@ -315,6 +323,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_3cheersforpokeblocks.o"
         "${C_BUILD_DIR}/tv_b6563_findemptytvslotbeyondfirstfiveshowsofarray.o"
         "${C_BUILD_DIR}/tv_b6566_istvshowinsearchoftrainersairing.o"
+        "${C_BUILD_DIR}/tv_b6570_incrementdailypickedberries.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -366,4 +375,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_3cheersforpokeblocks.o"
         "${C_BUILD_DIR}/tv_b6563_findemptytvslotbeyondfirstfiveshowsofarray.o"
         "${C_BUILD_DIR}/tv_b6566_istvshowinsearchoftrainersairing.o"
+        "${C_BUILD_DIR}/tv_b6570_incrementdailypickedberries.o"
     VERBATIM)

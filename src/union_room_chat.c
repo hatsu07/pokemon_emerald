@@ -566,3 +566,10 @@ extern u8 *sWork;u8 *GetRegisteredTextByRow(u32 row){return sWork+0xb9+row*21;}
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern void RunTasks(void),RunDisplaySubtasks(void),AnimateSprites(void),BuildOamBuffer(void),UpdatePaletteFade(void);void CB2_UnionRoomChatMain(void){RunTasks();RunDisplaySubtasks();AnimateSprites();BuildOamBuffer();UpdatePaletteFade();}
 #endif /* B6563_UNION_ROOM_CHAT_CB2_UNIONROOMCHATMAIN */
+
+/* batch6570: ROM-exact pure-C functions linked-proven by batch6569; original canonical owner. */
+
+#if defined(B6570_UNION_ROOM_CHAT_DELETELASTMESSAGECHARACTER)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sWork;extern u8 *GetLastCharOfMessagePtr(void);void DeleteLastMessageCharacter(void){sWork[0x14]=sWork[0x15];if(sWork[0x15]){*GetLastCharOfMessagePtr()=0xff;sWork[0x15]--;}}
+#endif /* B6570_UNION_ROOM_CHAT_DELETELASTMESSAGECHARACTER */

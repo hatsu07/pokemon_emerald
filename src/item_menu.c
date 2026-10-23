@@ -593,3 +593,15 @@ extern void RunTasks(void),AnimateSprites(void),BuildOamBuffer(void),do_schedule
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *gBagMenu;extern void RemoveScrollIndicatorArrowPair(u8),DestroyPocketSwitchArrowPair(void);void BagDestroyPocketScrollArrowPair(void){u8 *p=gBagMenu+0x81e;if(*p!=0xff){RemoveScrollIndicatorArrowPair(*p);gBagMenu[0x81e]=0xff;}DestroyPocketSwitchArrowPair();}
 #endif /* B6563_ITEM_MENU_BAGDESTROYPOCKETSCROLLARROWPAIR */
+
+/* batch6570: ROM-exact pure-C functions linked-proven by batch6569; original canonical owner. */
+
+#if defined(B6570_ITEM_MENU_CHANGEBAGPOCKETID)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+void ChangeBagPocketId(u8 *p,s8 move){if(move==1 && *p==4)*p=0;else if(move==-1 && *p==0)*p=4;else *p+=move;}
+#endif /* B6570_ITEM_MENU_CHANGEBAGPOCKETID */
+
+#if defined(B6570_ITEM_MENU_CB2_BAGMENUFROMBATTLE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 InBattlePyramid(void);extern void CB2_SetUpReshowBattleScreenAfterMenu(void),GoToBagMenu(u8,u8,void(*)(void)),GoToBattlePyramidBagMenu(u8,void(*)(void));void CB2_BagMenuFromBattle(void){if(!InBattlePyramid())GoToBagMenu(1,5,CB2_SetUpReshowBattleScreenAfterMenu);else GoToBattlePyramidBagMenu(1,CB2_SetUpReshowBattleScreenAfterMenu);}
+#endif /* B6570_ITEM_MENU_CB2_BAGMENUFROMBATTLE */

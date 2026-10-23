@@ -1499,18 +1499,8 @@ _080E31E4:
 	bx r0
 	thumb_func_end SpriteCB_Underscore
 
-	thumb_func_start CreateSprites
-CreateSprites:
-	push {lr}
-	bl CursorInit
-	bl CreatePageSwitcherSprites
-	bl CreateBackOkSprites
-	bl CreateUnderscoreSprites
-	bl CreateInputTargetIcon
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CreateSprites
+
+    .section .text.b6569_after_naming_screen_createsprites, "ax", %progbits
 
 	thumb_func_start CursorInit
 CursorInit:

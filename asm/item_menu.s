@@ -7,30 +7,8 @@
 
 	.section .text.b6435_after_cb2_bagmenufromstartmenu, "ax", %progbits
 
-	thumb_func_start CB2_BagMenuFromBattle
-CB2_BagMenuFromBattle:
-	push {lr}
-	bl InBattlePyramid
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _081AA944
-	ldr r2, _081AA940
-	movs r0, #1
-	movs r1, #5
-	bl GoToBagMenu
-	b _081AA94C
-	.align 2, 0
-_081AA940: .4byte CB2_SetUpReshowBattleScreenAfterMenu
-_081AA944:
-	ldr r1, _081AA950
-	movs r0, #1
-	bl GoToBattlePyramidBagMenu
-_081AA94C:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AA950: .4byte CB2_SetUpReshowBattleScreenAfterMenu
-	thumb_func_end CB2_BagMenuFromBattle
+
+    .section .text.b6569_after_item_menu_cb2_bagmenufrombattle, "ax", %progbits
 
 	.section .text.b6451_after_cb2_chooseberry, "ax", %progbits
 
@@ -2096,40 +2074,8 @@ _081ABC98: .4byte Task_BagMenu
 
 	.section .text.b6538_after_getswitchbagpocketdirection, "ax", %progbits
 
-	thumb_func_start ChangeBagPocketId
-ChangeBagPocketId:
-	push {r4, lr}
-	adds r2, r0, #0
-	lsls r1, r1, #0x18
-	lsrs r4, r1, #0x18
-	asrs r1, r1, #0x18
-	cmp r1, #1
-	bne _081ABD14
-	ldrb r0, [r2]
-	cmp r0, #4
-	bne _081ABD14
-	movs r0, #0
-	b _081ABD2C
-_081ABD14:
-	lsls r0, r4, #0x18
-	asrs r0, r0, #0x18
-	movs r1, #1
-	rsbs r1, r1, #0
-	ldrb r3, [r2]
-	cmp r0, r1
-	bne _081ABD2A
-	cmp r3, #0
-	bne _081ABD2A
-	movs r0, #4
-	b _081ABD2C
-_081ABD2A:
-	adds r0, r3, r4
-_081ABD2C:
-	strb r0, [r2]
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end ChangeBagPocketId
+
+    .section .text.b6569_after_item_menu_changebagpocketid, "ax", %progbits
 
 	thumb_func_start SwitchBagPocket
 SwitchBagPocket:
