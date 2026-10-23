@@ -1623,3 +1623,10 @@ extern u32 GetMonData(void*,u32);extern u8 sSpriteTemplate_HeldItem[];extern u8 
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u32 GetMonData(void*,u32);extern u8 sSpriteTemplate_StatusIcons[];extern u8 CreateSprite(const void*,s16,s16,u8);extern void party_menu_get_status_condition_and_update_object(void*,void*);void party_menu_status_condition_object(void *mon,u8 *work){if(GetMonData(mon,11)!=0){u8 *p=*(u8**)(work+4);work[12]=CreateSprite(sSpriteTemplate_StatusIcons,(*((u8**) (work+4)))[4],(*((u8**) (work+4)))[5],0);party_menu_get_status_condition_and_update_object(mon,work);}}
 #endif /* B6608_PARTY_MENU_PARTY_MENU_STATUS_CONDITION_OBJECT */
+
+/* batch6614: ROM-exact pure-C functions linked-proven by batch6613; original canonical owner. */
+
+#if defined(B6614_PARTY_MENU_ETHER_EFFECT_RELATED_2)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPartyMenuInternal;extern void PartyMenuRemoveWindow(void*),ether_effect_related(u8);extern u8 Menu_GetCursorPos(void);struct PM { u8 filler[14];u16 cursor; };extern struct PM gPartyMenu;void ether_effect_related_2(u8 id){PartyMenuRemoveWindow(sPartyMenuInternal+12);gPartyMenu.cursor=Menu_GetCursorPos();ether_effect_related(id);}
+#endif /* B6614_PARTY_MENU_ETHER_EFFECT_RELATED_2 */

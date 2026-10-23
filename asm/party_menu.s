@@ -11578,30 +11578,8 @@ _081B6840: .4byte gTasks
 _081B6844: .4byte ether_effect_related_3
 	thumb_func_end dp05_ether
 
-	thumb_func_start ether_effect_related_2
-ether_effect_related_2:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081B6874
-	ldr r0, [r0]
-	adds r0, #0xc
-	bl PartyMenuRemoveWindow
-	bl Menu_GetCursorPos
-	ldr r1, _081B6878
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r1, #0xe]
-	adds r0, r4, #0
-	bl ether_effect_related
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B6874: .4byte sPartyMenuInternal
-_081B6878: .4byte gPartyMenu
-	thumb_func_end ether_effect_related_2
+
+    .section .text.b6613_after_party_menu_ether_effect_related_2, "ax", %progbits
 
 	thumb_func_start ReturnToUseOnWhichMon
 ReturnToUseOnWhichMon:

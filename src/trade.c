@@ -533,3 +533,10 @@ extern void DoTradeAnim(void),RunTasks(void),RunTextPrinters(void),AnimateSprite
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *sTradeMenu;extern void PutWindowTilemap(u8),CopyWindowToVram(u8,u8);void RestoreNicknamesCoveredByYesNo(void){s32 i;for(i=0;i<(s32)sTradeMenu[0x37]-4;i++){PutWindowTilemap(12+i);CopyWindowToVram(12+i,1);}}
 #endif /* B6573_TRADE_RESTORENICKNAMESCOVEREDBYYESNO */
+
+/* batch6614: ROM-exact pure-C functions linked-proven by batch6613; original canonical owner. */
+
+#if defined(B6614_TRADE_CB_WAITTOSTARTTRADE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 gPaletteFade[],gSelectedTradeMonPositions[],gWirelessCommType;extern u8 *sTradeMenu;extern void SetCloseLinkCallbackAndType(u8);void CB_WaitToStartTrade(void){u8 *p,*selected;if(gPaletteFade[7]&0x80)return;selected=gSelectedTradeMonPositions;p=sTradeMenu;selected[0]=p[0x35];selected[1]=p[0x7e];if(gWirelessCommType){p[0x6f]=0x10;}else{SetCloseLinkCallbackAndType(0x20);sTradeMenu[0x6f]=0xd;}}
+#endif /* B6614_TRADE_CB_WAITTOSTARTTRADE */

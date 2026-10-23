@@ -1739,52 +1739,8 @@ _08077AE0: .4byte CB2_TradeMenu
 
 	.section .text.b6472_after_cb_fadetostarttrade, "ax", %progbits
 
-	thumb_func_start CB_WaitToStartTrade
-CB_WaitToStartTrade:
-	push {r4, lr}
-	ldr r0, _08077B6C
-	ldrb r1, [r0, #7]
-	movs r0, #0x80
-	ands r0, r1
-	cmp r0, #0
-	bne _08077B8A
-	ldr r1, _08077B70
-	ldr r4, _08077B74
-	ldr r2, [r4]
-	adds r0, r2, #0
-	adds r0, #0x35
-	ldrb r0, [r0]
-	strb r0, [r1]
-	adds r0, r2, #0
-	adds r0, #0x7e
-	ldrb r0, [r0]
-	strb r0, [r1, #1]
-	ldr r0, _08077B78
-	ldrb r0, [r0]
-	cmp r0, #0
-	beq _08077B7C
-	adds r1, r2, #0
-	adds r1, #0x6f
-	movs r0, #0x10
-	strb r0, [r1]
-	b _08077B8A
-	.align 2, 0
-_08077B6C: .4byte gPaletteFade
-_08077B70: .4byte gSelectedTradeMonPositions
-_08077B74: .4byte sTradeMenu
-_08077B78: .4byte gWirelessCommType
-_08077B7C:
-	movs r0, #0x20
-	bl SetCloseLinkCallbackAndType
-	ldr r0, [r4]
-	adds r0, #0x6f
-	movs r1, #0xd
-	strb r1, [r0]
-_08077B8A:
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end CB_WaitToStartTrade
+
+    .section .text.b6613_after_trade_cb_waittostarttrade, "ax", %progbits
 
 	thumb_func_start CB_StartLinkTrade
 CB_StartLinkTrade:

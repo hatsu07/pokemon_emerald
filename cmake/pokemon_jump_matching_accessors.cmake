@@ -220,6 +220,12 @@ add_agbcc_module(B6589_POKEMON_JUMP_GFX_STARTMONINTROBOUNCE pokemon_jump_b6589_g
     SOURCE pokemon_jump DEFINES B6589_POKEMON_JUMP_GFX_STARTMONINTROBOUNCE
     SYMBOL_SIZES "Gfx_StartMonIntroBounce=40")
 
+# batch6614: three batch6613 linked-and-ROM-proven pure C
+add_agbcc_module(B6614_POKEMON_JUMP_GETNUMPLAYERSFORBONUS pokemon_jump_b6614_getnumplayersforbonus NO_APPEND
+    SOURCE pokemon_jump DEFINES B6614_POKEMON_JUMP_GETNUMPLAYERSFORBONUS
+    SYMBOL_SIZES "GetNumPlayersForBonus=68")
+
+
 
 
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
@@ -269,6 +275,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6400_after_addjumpscore)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6480_arelinkqueuesempty.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6480_after_arelinkqueuesempty)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6614_getnumplayersforbonus.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6613_after_pokemon_jump_getnumplayersforbonus)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_clearunreadfield.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_clearunreadfield)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_getscorebonus.o\"(.text)\n"
@@ -450,6 +458,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpgfxfuncfinished.o"
         "${C_BUILD_DIR}/pokemon_jump_b6579_gfx_startmonhitflash.o"
         "${C_BUILD_DIR}/pokemon_jump_b6589_gfx_startmonintrobounce.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6614_getnumplayersforbonus.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -524,4 +533,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpgfxfuncfinished.o"
         "${C_BUILD_DIR}/pokemon_jump_b6579_gfx_startmonhitflash.o"
         "${C_BUILD_DIR}/pokemon_jump_b6589_gfx_startmonintrobounce.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6614_getnumplayersforbonus.o"
     VERBATIM)

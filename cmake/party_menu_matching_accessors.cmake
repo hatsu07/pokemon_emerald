@@ -427,6 +427,12 @@ add_agbcc_module(B6608_PARTY_MENU_PARTY_MENU_STATUS_CONDITION_OBJECT party_menu_
     SOURCE party_menu DEFINES B6608_PARTY_MENU_PARTY_MENU_STATUS_CONDITION_OBJECT
     SYMBOL_SIZES "party_menu_status_condition_object=52")
 
+# batch6614: three batch6613 linked-and-ROM-proven pure C
+add_agbcc_module(B6614_PARTY_MENU_ETHER_EFFECT_RELATED_2 party_menu_b6614_ether_effect_related_2 NO_APPEND
+    SOURCE party_menu DEFINES B6614_PARTY_MENU_ETHER_EFFECT_RELATED_2
+    SYMBOL_SIZES "ether_effect_related_2=52")
+
+
 
 
 
@@ -607,6 +613,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_isitemflute)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6510_task_closepartymenuaftertext.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6510_after_task_closepartymenuaftertext)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6614_ether_effect_related_2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6613_after_party_menu_ether_effect_related_2)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6417_ismovehm.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6417_after_ismovehm)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6505_monknowsmove.o\"(.text)\n"
@@ -865,6 +873,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6586_partymenucallback.o"
         "${C_BUILD_DIR}/party_menu_b6608_party_menu_held_item_object.o"
         "${C_BUILD_DIR}/party_menu_b6608_party_menu_status_condition_object.o"
+        "${C_BUILD_DIR}/party_menu_b6614_ether_effect_related_2.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -1008,4 +1017,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6586_partymenucallback.o"
         "${C_BUILD_DIR}/party_menu_b6608_party_menu_held_item_object.o"
         "${C_BUILD_DIR}/party_menu_b6608_party_menu_status_condition_object.o"
+        "${C_BUILD_DIR}/party_menu_b6614_ether_effect_related_2.o"
     VERBATIM)

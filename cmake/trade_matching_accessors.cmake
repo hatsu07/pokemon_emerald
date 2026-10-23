@@ -145,6 +145,12 @@ add_agbcc_module(B6573_TRADE_RESTORENICKNAMESCOVEREDBYYESNO trade_b6573_restoren
     SOURCE trade DEFINES B6573_TRADE_RESTORENICKNAMESCOVEREDBYYESNO
     SYMBOL_SIZES "RestoreNicknamesCoveredByYesNo=72")
 
+# batch6614: three batch6613 linked-and-ROM-proven pure C
+add_agbcc_module(B6614_TRADE_CB_WAITTOSTARTTRADE trade_b6614_cb_waittostarttrade NO_APPEND
+    SOURCE trade DEFINES B6614_TRADE_CB_WAITTOSTARTTRADE
+    SYMBOL_SIZES "CB_WaitToStartTrade=92")
+
+
 
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
@@ -169,6 +175,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6520_after_vblankcb_trademenu)\n"
     "    \"${C_BUILD_DIR}/trade_b6472_cb_fadetostarttrade.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6472_after_cb_fadetostarttrade)\n"
+    "    \"${C_BUILD_DIR}/trade_b6614_cb_waittostarttrade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6613_after_trade_cb_waittostarttrade)\n"
     "    \"${C_BUILD_DIR}/trade_b6397_trade_memcpy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6397_after_trade_memcpy)\n"
     "    \"${C_BUILD_DIR}/trade_b6442__setlinkdata.o\"(.text)\n"
@@ -293,6 +301,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6550_vblankcb_tradeanim.o"
         "${C_BUILD_DIR}/trade_b6556_cb2_ingametrade.o"
         "${C_BUILD_DIR}/trade_b6573_restorenicknamescoveredbyyesno.o"
+        "${C_BUILD_DIR}/trade_b6614_cb_waittostarttrade.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -340,4 +349,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6550_vblankcb_tradeanim.o"
         "${C_BUILD_DIR}/trade_b6556_cb2_ingametrade.o"
         "${C_BUILD_DIR}/trade_b6573_restorenicknamescoveredbyyesno.o"
+        "${C_BUILD_DIR}/trade_b6614_cb_waittostarttrade.o"
     VERBATIM)
