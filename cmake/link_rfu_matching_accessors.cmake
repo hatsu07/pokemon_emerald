@@ -298,6 +298,10 @@ add_agbcc_module(B6659_LINK_RFU_RFUSETIGNOREERROR link_rfu_b6659_rfusetignoreerr
     SOURCE link_rfu DEFINES B6659_LINK_RFU_RFUSETIGNOREERROR
     SYMBOL_SIZES "RfuSetIgnoreError=44")
 
+add_agbcc_module(B6661_LINK_RFU_MSCCALLBACK_PARENT link_rfu_b6661_msccallback_parent NO_APPEND
+    SOURCE link_rfu DEFINES B6661_LINK_RFU_MSCCALLBACK_PARENT
+    SYMBOL_SIZES "MSCCallback_Parent=24")
+
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -357,6 +361,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_linkrfu_createconnectionasparent)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6556_linkrfu_stopmanagerbeforeenteringchat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6553_after_link_rfu_linkrfu_stopmanagerbeforeenteringchat)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6661_msccallback_parent.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6661_after_msccallback_parent)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6442_createtask_parentsearchforchildren.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_createtask_parentsearchforchildren)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6442_cantryreconnectparent.o\"(.text)\n"
@@ -589,6 +595,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6647_linkrfu_stopmanagerandfinalizeslots.o"
         "${C_BUILD_DIR}/link_rfu_b6655_rfu_lman_setnifailcounterlimit.o"
         "${C_BUILD_DIR}/link_rfu_b6659_rfusetignoreerror.o"
+        "${C_BUILD_DIR}/link_rfu_b6661_msccallback_parent.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -684,4 +691,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6647_linkrfu_stopmanagerandfinalizeslots.o"
         "${C_BUILD_DIR}/link_rfu_b6655_rfu_lman_setnifailcounterlimit.o"
         "${C_BUILD_DIR}/link_rfu_b6659_rfusetignoreerror.o"
+        "${C_BUILD_DIR}/link_rfu_b6661_msccallback_parent.o"
     VERBATIM)

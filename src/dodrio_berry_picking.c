@@ -494,3 +494,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 GetMultiplayerId(void);extern u8 *sDodrioSpriteIds[];typedef struct {u8 pad[0x2e];u16 data[5];u8 tail[12];} Sprite;extern Sprite gSprites[];void StartDodrioMissedAnim(void){Sprite *sprite=&gSprites[*(u16*)sDodrioSpriteIds[GetMultiplayerId()]];sprite->data[0]=1;sprite->data[1]=0;sprite->data[2]=0;sprite->data[3]=0;sprite->data[4]=0;}
 void StartDodrioIntroAnim(void){Sprite *sprite=&gSprites[*(u16*)sDodrioSpriteIds[GetMultiplayerId()]];sprite->data[0]=2;sprite->data[1]=0;sprite->data[2]=0;sprite->data[3]=0;sprite->data[4]=0;}
 #endif /* B6655_DODRIO_BERRY_PICKING_START_MISSED_INTRO_ANIMS */
+
+
+/* batch6661: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6661_DODRIO_BERRY_PICKING_RESETPICKSTATE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sDodrioGame;
+void ResetPickState(void){u8 *p=sDodrioGame;u32 i=(u32)sDodrioGame[0x28];u32 offset=(i*15)<<2;*(p+offset+0x31cc)=0;}
+#endif /* B6661_DODRIO_BERRY_PICKING_RESETPICKSTATE */

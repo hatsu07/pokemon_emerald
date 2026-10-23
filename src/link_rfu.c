@@ -1019,3 +1019,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern volatile u8 sRfuLinkWork8[];
 void RfuSetIgnoreError(u32 v){if(v==0){sRfuLinkWork8[0xee]=0;}else{sRfuLinkWork8[0xee]=4;}}
 #endif /* B6659_LINK_RFU_RFUSETIGNOREERROR */
+
+
+/* batch6661: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6661_LINK_RFU_MSCCALLBACK_PARENT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern volatile u8 sRfuLinkWork8[];
+void MSCCallback_Parent(void){sRfuLinkWork8[0x993]=1;}
+#endif /* B6661_LINK_RFU_MSCCALLBACK_PARENT */

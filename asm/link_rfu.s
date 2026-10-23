@@ -5590,19 +5590,8 @@ _0800E874: .4byte 0x000008F7
 _0800E878: .4byte sRfuChildRecvBuffers
 	thumb_func_end MSCCallback_Child
 
-	thumb_func_start MSCCallback_Parent
-MSCCallback_Parent:
-	ldr r0, _0800E88C
-	ldr r1, _0800E890
-	adds r0, r0, r1
-	ldrb r1, [r0]
-	movs r1, #1
-	strb r1, [r0]
-	bx lr
-	.align 2, 0
-_0800E88C: .4byte sRfuLinkWork8
-_0800E890: .4byte 0x993
-	thumb_func_end MSCCallback_Parent
+	.section .text.b6661_after_msccallback_parent, "ax", %progbits
+
 
 	thumb_func_start LinkRfu_Shutdown
 LinkRfu_Shutdown:
