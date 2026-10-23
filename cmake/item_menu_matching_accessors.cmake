@@ -189,6 +189,12 @@ add_agbcc_module(B6622_ITEM_MENU_DISPLAYSELLITEMPRICEANDCONFIRM item_menu_b6622_
     SOURCE item_menu DEFINES B6622_ITEM_MENU_DISPLAYSELLITEMPRICEANDCONFIRM
     SYMBOL_SIZES "DisplaySellItemPriceAndConfirm=100")
 
+# batch6625: one batch6624 linked-and-ROM-proven pure C
+add_agbcc_module(B6625_ITEM_MENU_BAGMENU_PRINTITEMQUANTITY item_menu_b6625_bagmenu_printitemquantity NO_APPEND
+    SOURCE item_menu DEFINES B6625_ITEM_MENU_BAGMENU_PRINTITEMQUANTITY
+    SYMBOL_SIZES "BagMenu_PrintItemQuantity=100")
+
+
 
 
 
@@ -245,6 +251,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6435_after_updatepocketitemlists)\n"
     "    \"${C_BUILD_DIR}/item_menu_setpocketlistpositions.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.item_menu_after_setpocketlistpositions)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6625_bagmenu_printitemquantity.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6624_after_item_menu_bagmenu_printitemquantity)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6538_getswitchbagpocketdirection.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6538_after_getswitchbagpocketdirection)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6570_changebagpocketid.o\"(.text)\n"
@@ -377,6 +385,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6586_itemmenu_useinbattle.o"
         "${C_BUILD_DIR}/item_menu_b6617_bagmenu_printcursor.o"
         "${C_BUILD_DIR}/item_menu_b6622_displaysellitempriceandconfirm.o"
+        "${C_BUILD_DIR}/item_menu_b6625_bagmenu_printitemquantity.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -436,4 +445,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6586_itemmenu_useinbattle.o"
         "${C_BUILD_DIR}/item_menu_b6617_bagmenu_printcursor.o"
         "${C_BUILD_DIR}/item_menu_b6622_displaysellitempriceandconfirm.o"
+        "${C_BUILD_DIR}/item_menu_b6625_bagmenu_printitemquantity.o"
     VERBATIM)

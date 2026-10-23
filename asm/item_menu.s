@@ -1748,55 +1748,8 @@ _081ABA48: .4byte gStringVar4
 _081ABA4C: .4byte gText_xVar1
 	thumb_func_end PrintItemDepositAmount
 
-	thumb_func_start BagMenu_PrintItemQuantity
-BagMenu_PrintItemQuantity:
-	push {r4, r5, r6, lr}
-	sub sp, #0xc
-	lsls r0, r0, #0x18
-	lsrs r6, r0, #0x18
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	ldr r0, _081ABA6C
-	ldrb r0, [r0, #5]
-	cmp r0, #3
-	bne _081ABA70
-	movs r5, #4
-	movs r3, #3
-	b _081ABA74
-	.align 2, 0
-_081ABA6C: .4byte gBagPosition
-_081ABA70:
-	movs r5, #8
-	movs r3, #2
-_081ABA74:
-	ldr r0, _081ABAA8
-	lsls r1, r1, #0x10
-	asrs r1, r1, #0x10
-	movs r2, #2
-	bl ConvertIntToDecimalStringN
-	ldr r4, _081ABAAC
-	ldr r1, _081ABAB0
-	adds r0, r4, #0
-	bl StringExpandPlaceholders
-	adds r3, r5, #0
-	movs r0, #2
-	str r0, [sp]
-	movs r0, #0
-	str r0, [sp, #4]
-	str r0, [sp, #8]
-	adds r0, r6, #0
-	movs r1, #1
-	adds r2, r4, #0
-	bl AddTextPrinterParameterized
-	add sp, #0xc
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081ABAA8: .4byte gStringVar1
-_081ABAAC: .4byte gStringVar4
-_081ABAB0: .4byte gText_xVar1
-	thumb_func_end BagMenu_PrintItemQuantity
+
+    .section .text.b6624_after_item_menu_bagmenu_printitemquantity, "ax", %progbits
 
 	thumb_func_start Task_BagMenu
 Task_BagMenu:
