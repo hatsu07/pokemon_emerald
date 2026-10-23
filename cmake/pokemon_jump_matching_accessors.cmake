@@ -246,6 +246,10 @@ add_agbcc_module(B6665_POKEMON_JUMP_INITVINESTATE pokemon_jump_b6665_initvinesta
     SOURCE pokemon_jump DEFINES B6665_POKEMON_JUMP_INITVINESTATE
     SYMBOL_SIZES "InitVineState=32")
 
+add_agbcc_module(B6690_POKEMON_JUMP_SETMONSTATENORMAL pokemon_jump_b6690_setmonstatenormal NO_APPEND
+    SOURCE pokemon_jump DEFINES B6690_POKEMON_JUMP_SETMONSTATENORMAL
+    SYMBOL_SIZES "SetMonStateNormal=32")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -285,6 +289,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6659_after_resetplayersmonstate)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6482_after_isplayersmonstate)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6690_setmonstatenormal.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6690_after_setmonstatenormal)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6414_after_tryupdatevineswing)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_disallowvineupdates.o\"(.text)\n"
@@ -489,6 +495,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6659_resetplayersmonstate.o"
         "${C_BUILD_DIR}/pokemon_jump_b6663_setmonspritey.o"
         "${C_BUILD_DIR}/pokemon_jump_b6665_initvinestate.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6690_setmonstatenormal.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -568,4 +575,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6659_resetplayersmonstate.o"
         "${C_BUILD_DIR}/pokemon_jump_b6663_setmonspritey.o"
         "${C_BUILD_DIR}/pokemon_jump_b6665_initvinestate.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6690_setmonstatenormal.o"
     VERBATIM)

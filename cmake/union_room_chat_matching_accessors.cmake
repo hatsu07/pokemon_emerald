@@ -216,6 +216,10 @@ add_agbcc_module(B6675_UNION_ROOM_CHAT_SWITCHCASEOFLASTMESSAGECHARACTER union_ro
     SOURCE union_room_chat DEFINES B6675_UNION_ROOM_CHAT_SWITCHCASEOFLASTMESSAGECHARACTER
     SYMBOL_SIZES "SwitchCaseOfLastMessageCharacter=52")
 
+add_agbcc_module(B6690_UNION_ROOM_CHAT_GETLASTCHARKEYBOARDPAGE union_room_chat_b6690_getlastcharkeyboardpage NO_APPEND
+    SOURCE union_room_chat DEFINES B6690_UNION_ROOM_CHAT_GETLASTCHARKEYBOARDPAGE
+    SYMBOL_SIZES "GetLastCharKeyboardPage=60")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -279,6 +283,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6363_after_getreceivedplayerindex)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6363_gettextentrycursorposition.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6363_after_gettextentrycursorposition)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6690_getlastcharkeyboardpage.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6690_after_getlastcharkeyboardpage)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getreceivedplayername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getreceivedplayername)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6435_isdisplayloadgfxsubtaskactive.o\"(.text)\n"
@@ -414,6 +420,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6665_resetmessageentrybuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6669_setkeyboardcursorinvisibility.o"
         "${C_BUILD_DIR}/union_room_chat_b6675_switchcaseoflastmessagecharacter.o"
+        "${C_BUILD_DIR}/union_room_chat_b6690_getlastcharkeyboardpage.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -478,4 +485,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6665_resetmessageentrybuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6669_setkeyboardcursorinvisibility.o"
         "${C_BUILD_DIR}/union_room_chat_b6675_switchcaseoflastmessagecharacter.o"
+        "${C_BUILD_DIR}/union_room_chat_b6690_getlastcharkeyboardpage.o"
     VERBATIM)

@@ -151,6 +151,13 @@ add_agbcc_module(B6667_DODRIO_BERRY_PICKING_DODRIOGAME_GETPRIZEITEMID dodrio_ber
     SOURCE dodrio_berry_picking DEFINES B6667_DODRIO_BERRY_PICKING_DODRIOGAME_GETPRIZEITEMID
     SYMBOL_SIZES "DodrioGame_GetPrizeItemId=36")
 
+add_agbcc_module(B6690_DODRIO_BERRY_PICKING_SETBERRYYPOS dodrio_berry_picking_b6690_setberryypos NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6690_DODRIO_BERRY_PICKING_SETBERRYYPOS
+    SYMBOL_SIZES "SetBerryYPos=40")
+add_agbcc_module(B6690_DODRIO_BERRY_PICKING_UNUSEDSETSPRITEPOS dodrio_berry_picking_b6690_unusedsetspritepos NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6690_DODRIO_BERRY_PICKING_UNUSEDSETSPRITEPOS
+    SYMBOL_SIZES "UnusedSetSpritePos=36")
+
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -230,8 +237,12 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6417_after_setdodrioanim)\n"
     "    \"${C_BUILD_DIR}/dodrio_noop_1_b6075.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6075_dodrio_after_1)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6690_setberryypos.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6690_after_setberryypos)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6417_setberryanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6417_after_setberryanim)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6690_unusedsetspritepos.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6690_after_unusedsetspritepos)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6520_resetberryandstatusbarsprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6520_after_resetberryandstatusbarsprites)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6550_loadwindowframegfx.o\"(.text)\n"
@@ -307,6 +318,8 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6665_getberryresult.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6665_getscoreresults.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6667_dodriogame_getprizeitemid.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6690_setberryypos.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6690_unusedsetspritepos.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -357,4 +370,6 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6665_getberryresult.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6665_getscoreresults.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6667_dodriogame_getprizeitemid.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6690_setberryypos.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6690_unusedsetspritepos.o"
     VERBATIM)

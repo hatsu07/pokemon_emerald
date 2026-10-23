@@ -2143,42 +2143,8 @@ _0801EF7C: .4byte sWork
 
 	.section .text.b6363_after_gettextentrycursorposition, "ax", %progbits
 
-	thumb_func_start GetLastCharKeyboardPage
-GetLastCharKeyboardPage:
-	push {lr}
-	bl GetLastCharOfMessagePtr
-	ldrb r1, [r0]
-	subs r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0x4f
-	bhi _0801EFBA
-	movs r0, #0
-	b _0801EFDC
-_0801EFBA:
-	adds r0, r1, #0
-	subs r0, #0x51
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0x4f
-	bhi _0801EFCA
-	movs r0, #1
-	b _0801EFDC
-_0801EFCA:
-	adds r0, r1, #0
-	adds r0, #0x45
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0x33
-	bls _0801EFDA
-	movs r0, #3
-	b _0801EFDC
-_0801EFDA:
-	movs r0, #2
-_0801EFDC:
-	pop {r1}
-	bx r1
-	thumb_func_end GetLastCharKeyboardPage
+	.section .text.b6690_after_getlastcharkeyboardpage, "ax", %progbits
+
 
 
 	.section .text.union_room_chat_after_getreceivedplayername, "ax", %progbits

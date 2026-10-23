@@ -644,3 +644,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sWork;extern u8 sCaseToggleTable[];extern u8 *GetLastCharOfMessagePtr(void);
 void SwitchCaseOfLastMessageCharacter(void){u8 *p;sWork[0x14]=sWork[0x15]-1;p=GetLastCharOfMessagePtr();if(*p!=0xf9){if(*p<=0xee){u8 c; c=sCaseToggleTable[*p];if(c)*p=c;}}}
 #endif /* B6675_UNION_ROOM_CHAT_SWITCHCASEOFLASTMESSAGECHARACTER */
+
+
+/* batch6690: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6690_UNION_ROOM_CHAT_GETLASTCHARKEYBOARDPAGE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *GetLastCharOfMessagePtr(void);
+u8 GetLastCharKeyboardPage(void){u32 c=*GetLastCharOfMessagePtr();if((u8)(c-1)<=0x4f)return 0;if((u8)(c-0x51)<=0x4f)return 1;if((u8)(c+0x45)<=0x33)return 2;return 3;}
+#endif /* B6690_UNION_ROOM_CHAT_GETLASTCHARKEYBOARDPAGE */

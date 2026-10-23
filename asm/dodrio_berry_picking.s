@@ -8060,50 +8060,13 @@ _080289A0: .4byte gSprites
 _080289A4: .4byte sBerryIconSpriteIds
 	thumb_func_end SetBerryIconsInvisibility
 
-	thumb_func_start SetBerryYPos
-SetBerryYPos:
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	ldr r3, _080289C8
-	ldr r2, _080289CC
-	lsrs r0, r0, #0x16
-	adds r0, r0, r2
-	ldr r0, [r0]
-	ldrh r2, [r0]
-	lsls r0, r2, #4
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	adds r0, r0, r3
-	lsrs r1, r1, #0x15
-	strh r1, [r0, #0x22]
-	bx lr
-	.align 2, 0
-_080289C8: .4byte gSprites
-_080289CC: .4byte sBerrySpriteIds
-	thumb_func_end SetBerryYPos
+	.section .text.b6690_after_setberryypos, "ax", %progbits
+
 
 	.section .text.b6417_after_setberryanim, "ax", %progbits
 
-	thumb_func_start UnusedSetSpritePos
-UnusedSetSpritePos:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _08028A1C
-	lsls r2, r0, #4
-	adds r2, r2, r0
-	lsls r2, r2, #2
-	adds r2, r2, r1
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, #0x32
-	strh r1, [r2, #0x20]
-	movs r0, #0x32
-	strh r0, [r2, #0x22]
-	bx lr
-	.align 2, 0
-_08028A1C: .4byte gSprites
-	thumb_func_end UnusedSetSpritePos
+	.section .text.b6690_after_unusedsetspritepos, "ax", %progbits
+
 
 	thumb_func_start SpriteCB_Cloud
 SpriteCB_Cloud:
