@@ -676,3 +676,19 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sWork;extern u16 GetNumOverflowCharsInMessage(void);
 u16 GetLimitedMessageStartPos(void){u16 n=GetNumOverflowCharsInMessage();u8 *p=sWork+0x1a;u16 count=0;u32 i=0;if(count<n){do{if(*p==0xf9)++p;++p;count=(u16)(count+1);++i;}while(i<n);}return count;}
 #endif /* B6719_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPOS */
+
+
+/* batch6721: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6721_UNION_ROOM_CHAT_GETNUMOVERFLOWCHARSINMESSAGE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sWork;extern u32 StringLength_Multibyte(const u8 *);
+u16 GetNumOverflowCharsInMessage(void){u32 n=StringLength_Multibyte(sWork+0x1a);u8 *p=sWork+0x1a;u32 count=0;u32 i;if(n>10){n-=10;i=0;if(count<n){do{if(*p==0xf9)p++;p++;count++;i++;}while(i<n);}}return count;}
+#endif /* B6721_UNION_ROOM_CHAT_GETNUMOVERFLOWCHARSINMESSAGE */
+
+
+/* batch6721: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6721_UNION_ROOM_CHAT_LOADKEYBOARDWINDOWGFX)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern const u8 gUnionRoomChat_Keyboard_Pal[];extern const u8 gUnionRoomChat_InputText_Pal[];extern const u8 gUnionRoomChat_Keyboard_Gfx[];extern const u8 gUnionRoomChat_Keyboard_Tilemap[];extern void LoadPalette(const void *,u16,u16);extern void decompress_and_copy_tile_data_to_vram(u8,const void *,u16,u16,u32);extern void CopyToBgTilemapBuffer(u8,const void *,u16,u16);extern void CopyBgTilemapBufferToVram(u8);
+void LoadKeyboardWindowGfx(void){LoadPalette(gUnionRoomChat_Keyboard_Pal,0x70,0x20);LoadPalette(gUnionRoomChat_InputText_Pal,0xc0,0x20);decompress_and_copy_tile_data_to_vram(1,gUnionRoomChat_Keyboard_Gfx,0,0,0);CopyToBgTilemapBuffer(1,gUnionRoomChat_Keyboard_Tilemap,0,0);CopyBgTilemapBufferToVram(1);}
+#endif /* B6721_UNION_ROOM_CHAT_LOADKEYBOARDWINDOWGFX */

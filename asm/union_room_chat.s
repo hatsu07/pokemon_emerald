@@ -1948,44 +1948,8 @@ _0801EB70: .4byte sWork
 
 	.section .text.b6451_after_getlastcharofmessageptr, "ax", %progbits
 
-	thumb_func_start GetNumOverflowCharsInMessage
-GetNumOverflowCharsInMessage:
-	push {r4, lr}
-	ldr r4, _0801ED28
-	ldr r0, [r4]
-	adds r0, #0x1a
-	bl StringLength_Multibyte
-	adds r2, r0, #0
-	ldr r0, [r4]
-	adds r1, r0, #0
-	adds r1, #0x1a
-	movs r4, #0
-	cmp r2, #0xa
-	bls _0801ED1C
-	subs r2, #0xa
-	movs r3, #0
-	cmp r4, r2
-	bhs _0801ED1C
-_0801ED0A:
-	ldrb r0, [r1]
-	cmp r0, #0xf9
-	bne _0801ED12
-	adds r1, #1
-_0801ED12:
-	adds r1, #1
-	adds r4, #1
-	adds r3, #1
-	cmp r3, r2
-	blo _0801ED0A
-_0801ED1C:
-	lsls r0, r4, #0x10
-	lsrs r0, r0, #0x10
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0801ED28: .4byte sWork
-	thumb_func_end GetNumOverflowCharsInMessage
+	.section .text.b6721_after_getnumoverflowcharsinmessage, "ax", %progbits
+
 
 	.section .text.b6366_after_preparesendbuffer_null, "ax", %progbits
 
@@ -4066,41 +4030,8 @@ _0802029C: .4byte 0x1928
 
 	.section .text.b6520_after_clearbg0, "ax", %progbits
 
-	thumb_func_start LoadKeyboardWindowGfx
-LoadKeyboardWindowGfx:
-	push {lr}
-	sub sp, #4
-	ldr r0, _08020310
-	movs r1, #0x70
-	movs r2, #0x20
-	bl LoadPalette
-	ldr r0, _08020314
-	movs r1, #0xc0
-	movs r2, #0x20
-	bl LoadPalette
-	ldr r1, _08020318
-	movs r0, #0
-	str r0, [sp]
-	movs r0, #1
-	movs r2, #0
-	movs r3, #0
-	bl decompress_and_copy_tile_data_to_vram
-	ldr r1, _0802031C
-	movs r0, #1
-	movs r2, #0
-	movs r3, #0
-	bl CopyToBgTilemapBuffer
-	movs r0, #1
-	bl CopyBgTilemapBufferToVram
-	add sp, #4
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08020310: .4byte gUnionRoomChat_Keyboard_Pal
-_08020314: .4byte gUnionRoomChat_InputText_Pal
-_08020318: .4byte gUnionRoomChat_Keyboard_Gfx
-_0802031C: .4byte gUnionRoomChat_Keyboard_Tilemap
-	thumb_func_end LoadKeyboardWindowGfx
+	.section .text.b6721_after_loadkeyboardwindowgfx, "ax", %progbits
+
 
 	thumb_func_start LoadChatWindowGfx
 LoadChatWindowGfx:

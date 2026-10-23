@@ -232,6 +232,13 @@ add_agbcc_module(B6719_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPOS union_room_chat
     SOURCE union_room_chat DEFINES B6719_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPOS
     SYMBOL_SIZES "GetLimitedMessageStartPos=60")
 
+add_agbcc_module(B6721_UNION_ROOM_CHAT_GETNUMOVERFLOWCHARSINMESSAGE union_room_chat_b6721_getnumoverflowcharsinmessage NO_APPEND
+    SOURCE union_room_chat DEFINES B6721_UNION_ROOM_CHAT_GETNUMOVERFLOWCHARSINMESSAGE
+    SYMBOL_SIZES "GetNumOverflowCharsInMessage=68")
+add_agbcc_module(B6721_UNION_ROOM_CHAT_LOADKEYBOARDWINDOWGFX union_room_chat_b6721_loadkeyboardwindowgfx NO_APPEND
+    SOURCE union_room_chat DEFINES B6721_UNION_ROOM_CHAT_LOADKEYBOARDWINDOWGFX
+    SYMBOL_SIZES "LoadKeyboardWindowGfx=80")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -265,6 +272,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6403_after_getendofmessageptr)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6451_getlastcharofmessageptr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6451_after_getlastcharofmessageptr)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6721_getnumoverflowcharsinmessage.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6721_after_getnumoverflowcharsinmessage)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6366_preparesendbuffer_null.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6366_after_preparesendbuffer_null)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6414_preparesendbuffer_join.o\"(.text)\n"
@@ -347,6 +356,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6627_after_union_room_chat_printchatmessage)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6520_clearbg0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6520_after_clearbg0)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6721_loadkeyboardwindowgfx.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6721_after_loadkeyboardwindowgfx)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6442_loadchatunusedpaletteandclearbg3tile.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6442_after_loadchatunusedpaletteandclearbg3tile)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6550_loadchatmessageswindow.o\"(.text)\n"
@@ -442,6 +453,8 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6713_display_animatekeyboardcursor.o"
         "${C_BUILD_DIR}/union_room_chat_b6715_display_printsavingdontturnoff.o"
         "${C_BUILD_DIR}/union_room_chat_b6719_getlimitedmessagestartpos.o"
+        "${C_BUILD_DIR}/union_room_chat_b6721_getnumoverflowcharsinmessage.o"
+        "${C_BUILD_DIR}/union_room_chat_b6721_loadkeyboardwindowgfx.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -510,4 +523,6 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6713_display_animatekeyboardcursor.o"
         "${C_BUILD_DIR}/union_room_chat_b6715_display_printsavingdontturnoff.o"
         "${C_BUILD_DIR}/union_room_chat_b6719_getlimitedmessagestartpos.o"
+        "${C_BUILD_DIR}/union_room_chat_b6721_getnumoverflowcharsinmessage.o"
+        "${C_BUILD_DIR}/union_room_chat_b6721_loadkeyboardwindowgfx.o"
     VERBATIM)
