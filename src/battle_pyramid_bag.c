@@ -466,3 +466,20 @@ extern u8 *gPyramidBagMenu;extern void ClearStdWindowAndFrameToTransparent(u8,u8
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 sTaskWork1[];extern void CloseMenuActionWindow(void),PrintItemDescription(s16),ScheduleBgCopyTilemapToVram(u8),PrintSelectorArrow(u8,u8),SetTaskToMainPyramidBagInputHandler(u8);void BagAction_Cancel(u8 n){u8 *p=sTaskWork1+40*n;CloseMenuActionWindow();PrintItemDescription(*(s16*)(p+2));ScheduleBgCopyTilemapToVram(0);ScheduleBgCopyTilemapToVram(1);PrintSelectorArrow(*p,0);SetTaskToMainPyramidBagInputHandler(n);}
 #endif /* B6559_BATTLE_PYRAMID_BAG_BAGACTION_CANCEL */
+
+/* batch6563: ROM-exact pure-C functions linked-proven by batch6562; original canonical owner. */
+
+#if defined(B6563_BATTLE_PYRAMID_BAG_SHOWNUMTOTOSS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 gStringVar1[],gStringVar4[],gText_xVar1[];extern void ConvertIntToDecimalStringN(u8*,u32,u8,u8),StringExpandPlaceholders(u8*,const u8*),DrawTossNumberWindow(u8),AddTextPrinterParameterized(u8,u8,const u8*,u8,u8,u8,u8);void ShowNumToToss(void){ConvertIntToDecimalStringN(gStringVar1,1,2,2);StringExpandPlaceholders(gStringVar4,gText_xVar1);DrawTossNumberWindow(3);AddTextPrinterParameterized(3,1,gStringVar4,8,2,0,0);}
+#endif /* B6563_BATTLE_PYRAMID_BAG_SHOWNUMTOTOSS */
+
+#if defined(B6563_BATTLE_PYRAMID_BAG_PYRAMIDBAG_COPYITEMNAME)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 gStringVar1[],gStringVar2[],gText_NumberItem_TMBerry[];extern u8 ItemId_GetPocket(u16);extern void ConvertIntToDecimalStringN(u8*,u32,u8,u8),CopyItemName(u16,u8*),StringExpandPlaceholders(u8*,const u8*);void PyramidBag_CopyItemName(u8 *out,u16 item){if(ItemId_GetPocket(item)==4){ConvertIntToDecimalStringN(gStringVar1,item-0x84,2,2);CopyItemName(item,gStringVar2);StringExpandPlaceholders(out,gText_NumberItem_TMBerry);}else CopyItemName(item,out);}
+#endif /* B6563_BATTLE_PYRAMID_BAG_PYRAMIDBAG_COPYITEMNAME */
+
+#if defined(B6563_BATTLE_PYRAMID_BAG_PRINTSELECTORARROWATPOS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 gText_MenuSelectorArrow[];extern u8 GetMenuCursorDimensionByFont(u8,u8);extern void FillWindowPixelRect(u8,u8,u8,u8,u8,u8),PrintOnWindow_Font1(u8,const u8*,u8,u8,u8,u8,u8,u8);void PrintSelectorArrowAtPos(u8 y,u8 x){if(x==0xff){u8 w=GetMenuCursorDimensionByFont(1,0),h=GetMenuCursorDimensionByFont(1,1);FillWindowPixelRect(0,0,0,y,w,h);}else PrintOnWindow_Font1(0,gText_MenuSelectorArrow,0,y,0,0,0,x);}
+#endif /* B6563_BATTLE_PYRAMID_BAG_PRINTSELECTORARROWATPOS */

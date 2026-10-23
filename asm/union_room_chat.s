@@ -173,18 +173,8 @@ _0801DD40: .4byte Task_ReceiveChatMessage
 
 	.section .text.b6550_after_vblankcb_unionroomchatmain, "ax", %progbits
 
-	thumb_func_start CB2_UnionRoomChatMain
-CB2_UnionRoomChatMain:
-	push {lr}
-	bl RunTasks
-	bl RunDisplaySubtasks
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl UpdatePaletteFade
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_UnionRoomChatMain
+
+    .section .text.b6562_after_union_room_chat_cb2_unionroomchatmain, "ax", %progbits
 
 	thumb_func_start Task_HandlePlayerInput
 Task_HandlePlayerInput:

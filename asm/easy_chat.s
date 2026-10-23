@@ -4462,14 +4462,8 @@ _0811D02E:
 	.align 2, 0
 	thumb_func_end SwitchKeyboardMode
 
-	thumb_func_start UpdateKeyboardCursor
-UpdateKeyboardCursor:
-	push {lr}
-	bl UpdateRectangleCursorPos
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end UpdateKeyboardCursor
+
+    .section .text.b6562_after_easy_chat_updatekeyboardcursor, "ax", %progbits
 
 	thumb_func_start GroupNamesScrollDown
 GroupNamesScrollDown:
@@ -4902,14 +4896,8 @@ _0811D3C6:
 	.align 2, 0
 	thumb_func_end ReturnToKeyboard
 
-	thumb_func_start UpdateWordSelectCursor
-UpdateWordSelectCursor:
-	push {lr}
-	bl UpdateWordSelectCursorPos
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end UpdateWordSelectCursor
+
+    .section .text.b6562_after_easy_chat_updatewordselectcursor, "ax", %progbits
 
 	thumb_func_start WordSelectScrollDown
 WordSelectScrollDown:
@@ -9076,17 +9064,8 @@ _0811F904: .4byte 0x866
 
 	.section .text.b6500_after_buffereasychatwordgroupname, "ax", %progbits
 
-	thumb_func_start GetEasyChatWordGroupName
-GetEasyChatWordGroupName:
-	lsls r0, r0, #0x18
-	ldr r1, _0811F98C
-	lsrs r0, r0, #0x16
-	adds r0, r0, r1
-	ldr r0, [r0]
-	bx lr
-	.align 2, 0
-_0811F98C: .4byte sEasyChatGroupNamePointers
-	thumb_func_end GetEasyChatWordGroupName
+
+    .section .text.b6562_after_easy_chat_geteasychatwordgroupname, "ax", %progbits
 
 	.section .text.b6495_after_copyeasychatwordpadded, "ax", %progbits
 

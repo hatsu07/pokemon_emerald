@@ -454,3 +454,10 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 #endif /* Batch6531 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6563: ROM-exact pure-C functions linked-proven by batch6562; original canonical owner. */
+
+#if defined(B6563_SECRET_BASE_SETSECRETBASEOWNERGFXID)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sSecretBaseOwnerGfxIds[];extern u16 VarGet(u16);extern u8 GetSecretBaseOwnerType(u8);extern void VarSet(u16,u16);void SetSecretBaseOwnerGfxId(void){VarSet(0x401f,sSecretBaseOwnerGfxIds[GetSecretBaseOwnerType((u8)VarGet(0x4054))]);}
+#endif /* B6563_SECRET_BASE_SETSECRETBASEOWNERGFXID */

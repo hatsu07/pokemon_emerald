@@ -529,3 +529,10 @@ extern void FindActiveBroadcastByShowType_SetScriptResult(u8);void InterviewBefo
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
 extern u8 sFindThatGamerWhichGame;extern u16 sFindThatGamerCoinsSpent;void AlertTVThatPlayerPlayedRoulette(u16 coins){sFindThatGamerWhichGame=1;sFindThatGamerCoinsSpent=coins;}
 #endif /* B6556_TV_ALERTTVTHATPLAYERPLAYEDROULETTE */
+
+/* batch6563: ROM-exact pure-C functions linked-proven by batch6562; original canonical owner. */
+
+#if defined(B6563_TV_FINDEMPTYTVSLOTBEYONDFIRSTFIVESHOWSOFARRAY)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+s32 FindEmptyTVSlotBeyondFirstFiveShowsOfArray(u8 *shows){s8 i;for(i=5;i<=23;i++){if(shows[36*i]==0)return i;}return -1;}
+#endif /* B6563_TV_FINDEMPTYTVSLOTBEYONDFIRSTFIVESHOWSOFARRAY */

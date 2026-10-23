@@ -152,6 +152,20 @@ add_agbcc_module(B6559_ITEM_MENU_BAGMENU_GETWINDOWID item_menu_b6559_bagmenu_get
     SOURCE item_menu DEFINES B6559_ITEM_MENU_BAGMENU_GETWINDOWID
     SYMBOL_SIZES "BagMenu_GetWindowId=24")
 
+# batch6563: thirteen batch6562 linked-and-ROM-proven pure C
+add_agbcc_module(B6563_ITEM_MENU_C2_BAG_3 item_menu_b6563_c2_bag_3 NO_APPEND
+    SOURCE item_menu DEFINES B6563_ITEM_MENU_C2_BAG_3
+    SYMBOL_SIZES "c2_bag_3=28")
+
+add_agbcc_module(B6563_ITEM_MENU_BAGDESTROYPOCKETSCROLLARROWPAIR item_menu_b6563_bagdestroypocketscrollarrowpair NO_APPEND
+    SOURCE item_menu DEFINES B6563_ITEM_MENU_BAGDESTROYPOCKETSCROLLARROWPAIR
+    SYMBOL_SIZES "BagDestroyPocketScrollArrowPair=48")
+
+add_agbcc_module(B6563_ITEM_MENU_BAG_MENU_LEAVE_MAYBE item_menu_b6563_bag_menu_leave_maybe NO_APPEND
+    SOURCE item_menu DEFINES B6563_ITEM_MENU_BAG_MENU_LEAVE_MAYBE
+    SYMBOL_SIZES "bag_menu_leave_maybe=48")
+
+
 set(B5774_ITEM_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/item_menu_matching_partial.ld")
 file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -175,6 +189,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_favorladyopenbagmenu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6403_quizladyopenbagmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6403_after_quizladyopenbagmenu)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6563_c2_bag_3.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6562_after_item_menu_c2_bag_3)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6520_vblank_cb_bag_menu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6520_after_vblank_cb_bag_menu)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6525_cb2_bag.o\"(.text)\n"
@@ -185,6 +201,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6525_after_bagmenu_printpocketname)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6442_bagmenu_printcursor_.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bagmenu_printcursor_)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6563_bagdestroypocketscrollarrowpair.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6562_after_item_menu_bagdestroypocketscrollarrowpair)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6485_bag_menu_add_list_scroll_arrow_indicators_maybe.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6485_after_bag_menu_add_list_scroll_arrow_indicators_maybe)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6472_destroypocketswitcharrowpair.o\"(.text)\n"
@@ -197,6 +215,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.item_menu_after_setpocketlistpositions)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6538_getswitchbagpocketdirection.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6538_after_getswitchbagpocketdirection)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6563_bag_menu_leave_maybe.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6562_after_item_menu_bag_menu_leave_maybe)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6406_canswapitems.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6406_after_canswapitems)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6490_printcontextmenuitemgrid.o\"(.text)\n"
@@ -311,6 +331,9 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6550_bag_menu_addmoney_window.o"
         "${C_BUILD_DIR}/item_menu_b6559_bag_menu_leave_maybe_2.o"
         "${C_BUILD_DIR}/item_menu_b6559_bagmenu_getwindowid.o"
+        "${C_BUILD_DIR}/item_menu_b6563_c2_bag_3.o"
+        "${C_BUILD_DIR}/item_menu_b6563_bagdestroypocketscrollarrowpair.o"
+        "${C_BUILD_DIR}/item_menu_b6563_bag_menu_leave_maybe.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -362,4 +385,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6550_bag_menu_addmoney_window.o"
         "${C_BUILD_DIR}/item_menu_b6559_bag_menu_leave_maybe_2.o"
         "${C_BUILD_DIR}/item_menu_b6559_bagmenu_getwindowid.o"
+        "${C_BUILD_DIR}/item_menu_b6563_c2_bag_3.o"
+        "${C_BUILD_DIR}/item_menu_b6563_bagdestroypocketscrollarrowpair.o"
+        "${C_BUILD_DIR}/item_menu_b6563_bag_menu_leave_maybe.o"
     VERBATIM)

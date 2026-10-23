@@ -1229,30 +1229,8 @@ _080EA26C: .4byte gMapHeader
 _080EA270: .4byte gSaveBlock1Ptr
 	thumb_func_end HideSecretBaseDecorationSprites
 
-	thumb_func_start SetSecretBaseOwnerGfxId
-SetSecretBaseOwnerGfxId:
-	push {r4, r5, lr}
-	ldr r5, _080EA29C
-	ldr r4, _080EA2A0
-	ldr r0, _080EA2A4
-	bl VarGet
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl GetSecretBaseOwnerType
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	adds r0, r0, r4
-	ldrb r1, [r0]
-	adds r0, r5, #0
-	bl VarSet
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EA29C: .4byte 0x0000401F
-_080EA2A0: .4byte sSecretBaseOwnerGfxIds
-_080EA2A4: .4byte 0x4054
-	thumb_func_end SetSecretBaseOwnerGfxId
+
+    .section .text.b6562_after_secret_base_setsecretbaseownergfxid, "ax", %progbits
 
 	thumb_func_start SetCurSecretBaseIdFromPosition
 SetCurSecretBaseIdFromPosition:

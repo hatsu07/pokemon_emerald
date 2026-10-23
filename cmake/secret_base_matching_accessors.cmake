@@ -102,6 +102,12 @@ add_agbcc_module(B6550_SECRET_BASE_FINALIZEREGISTRYMENU secret_base_b6550_finali
 add_agbcc_module(B6550_SECRET_BASE_GOTOSECRETBASEPCMAINMENU secret_base_b6550_gotosecretbasepcmainmenu NO_APPEND
     SOURCE secret_base DEFINES B6550_SECRET_BASE_GOTOSECRETBASEPCMAINMENU
     SYMBOL_SIZES "GoToSecretBasePCMainMenu=60")
+
+# batch6563: thirteen batch6562 linked-and-ROM-proven pure C
+add_agbcc_module(B6563_SECRET_BASE_SETSECRETBASEOWNERGFXID secret_base_b6563_setsecretbaseownergfxid NO_APPEND
+    SOURCE secret_base DEFINES B6563_SECRET_BASE_SETSECRETBASEOWNERGFXID
+    SYMBOL_SIZES "SetSecretBaseOwnerGfxId=52")
+
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -127,6 +133,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6426_after_enternewlycreatedsecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6403_curmapissecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6403_after_curmapissecretbase)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6563_setsecretbaseownergfxid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6562_after_secret_base_setsecretbaseownergfxid)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6520_warpintosecretbase.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6520_after_warpintosecretbase)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6451_trysetcursecretbase.o\"(.text)\n"
@@ -219,6 +227,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6550_enternewlycreatedsecretbase_waitfadein.o"
         "${C_BUILD_DIR}/secret_base_b6550_finalizeregistrymenu.o"
         "${C_BUILD_DIR}/secret_base_b6550_gotosecretbasepcmainmenu.o"
+        "${C_BUILD_DIR}/secret_base_b6563_setsecretbaseownergfxid.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -256,4 +265,5 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6550_enternewlycreatedsecretbase_waitfadein.o"
         "${C_BUILD_DIR}/secret_base_b6550_finalizeregistrymenu.o"
         "${C_BUILD_DIR}/secret_base_b6550_gotosecretbasepcmainmenu.o"
+        "${C_BUILD_DIR}/secret_base_b6563_setsecretbaseownergfxid.o"
     VERBATIM)

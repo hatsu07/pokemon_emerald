@@ -576,3 +576,20 @@ extern u8 *gBagMenu;extern void PrintMoneyAmountInMoneyBoxWithBorder(u8,u8,u8,u3
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *gBagMenu;u8 BagMenu_GetWindowId(u8 n){u8 *p=gBagMenu+0x810;return p[n];}
 #endif /* B6559_ITEM_MENU_BAGMENU_GETWINDOWID */
+
+/* batch6563: ROM-exact pure-C functions linked-proven by batch6562; original canonical owner. */
+
+#if defined(B6563_ITEM_MENU_BAG_MENU_LEAVE_MAYBE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void FillBgTilemapBufferRect_Palette0(u8,u8,u8,u8,u8,u8),ScheduleBgCopyTilemapToVram(u8);void bag_menu_leave_maybe(u8 n){FillBgTilemapBufferRect_Palette0(2,0x11,0xe,(u8)(n+2),0xf,1);ScheduleBgCopyTilemapToVram(2);}
+#endif /* B6563_ITEM_MENU_BAG_MENU_LEAVE_MAYBE */
+
+#if defined(B6563_ITEM_MENU_C2_BAG_3)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void RunTasks(void),AnimateSprites(void),BuildOamBuffer(void),do_scheduled_bg_tilemap_copies_to_vram(void),UpdatePaletteFade(void);void c2_bag_3(void){RunTasks();AnimateSprites();BuildOamBuffer();do_scheduled_bg_tilemap_copies_to_vram();UpdatePaletteFade();}
+#endif /* B6563_ITEM_MENU_C2_BAG_3 */
+
+#if defined(B6563_ITEM_MENU_BAGDESTROYPOCKETSCROLLARROWPAIR)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gBagMenu;extern void RemoveScrollIndicatorArrowPair(u8),DestroyPocketSwitchArrowPair(void);void BagDestroyPocketScrollArrowPair(void){u8 *p=gBagMenu+0x81e;if(*p!=0xff){RemoveScrollIndicatorArrowPair(*p);gBagMenu[0x81e]=0xff;}DestroyPocketSwitchArrowPair();}
+#endif /* B6563_ITEM_MENU_BAGDESTROYPOCKETSCROLLARROWPAIR */

@@ -11750,44 +11750,8 @@ _0803C9F4: .4byte gChosenActionByBattler
 _0803C9F8: .4byte gBattleStruct
 	thumb_func_end HandleTurnActionSelectionState
 
-	thumb_func_start AllAtActionConfirmed
-AllAtActionConfirmed:
-	push {r4, r5, lr}
-	movs r3, #0
-	movs r1, #0
-	ldr r0, _0803CA2C
-	ldrb r2, [r0]
-	adds r5, r0, #0
-	cmp r3, r2
-	bge _0803CA1E
-	ldr r4, _0803CA30
-_0803CA0E:
-	adds r0, r1, r4
-	ldrb r0, [r0]
-	cmp r0, #5
-	bne _0803CA18
-	adds r3, #1
-_0803CA18:
-	adds r1, #1
-	cmp r1, r2
-	blt _0803CA0E
-_0803CA1E:
-	adds r0, r3, #1
-	ldrb r5, [r5]
-	cmp r0, r5
-	beq _0803CA34
-	movs r0, #0
-	b _0803CA36
-	.align 2, 0
-_0803CA2C: .4byte gBattlersCount
-_0803CA30: .4byte gBattleCommunication
-_0803CA34:
-	movs r0, #1
-_0803CA36:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end AllAtActionConfirmed
+
+    .section .text.b6562_after_battle_main_allatactionconfirmed, "ax", %progbits
 
 	thumb_func_start UpdateBattlerPartyOrdersOnSwitch
 UpdateBattlerPartyOrdersOnSwitch:

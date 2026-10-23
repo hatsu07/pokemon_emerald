@@ -144,6 +144,12 @@ add_agbcc_module(B6556_TV_INTERVIEWBEFORE_3CHEERSFORPOKEBLOCKS tv_b6556_intervie
     SOURCE tv DEFINES B6556_TV_INTERVIEWBEFORE_3CHEERSFORPOKEBLOCKS
     SYMBOL_SIZES "InterviewBefore_3CheersForPokeblocks=12")
 
+# batch6563: thirteen batch6562 linked-and-ROM-proven pure C
+add_agbcc_module(B6563_TV_FINDEMPTYTVSLOTBEYONDFIRSTFIVESHOWSOFARRAY tv_b6563_findemptytvslotbeyondfirstfiveshowsofarray NO_APPEND
+    SOURCE tv DEFINES B6563_TV_FINDEMPTYTVSLOTBEYONDFIRSTFIVESHOWSOFARRAY
+    SYMBOL_SIZES "FindEmptyTVSlotBeyondFirstFiveShowsOfArray=48")
+
+
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -209,6 +215,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6480_after_tv_getsomeotherspeciesalreadyseenbyplayer_andprintname)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_findemptytvslotwithinfirstfiveshowsofarray.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_findemptytvslotwithinfirstfiveshowsofarray)\n"
+    "    \"${C_BUILD_DIR}/tv_b6563_findemptytvslotbeyondfirstfiveshowsofarray.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6562_after_tv_findemptytvslotbeyondfirstfiveshowsofarray)\n"
     "    \"${C_BUILD_DIR}/tv_b6411_tv_bernoullitrial.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_tv_bernoullitrial)\n"
     "    \"${C_BUILD_DIR}/tv_b6470_tv_getnicknamesummod8.o\"(.text)\n"
@@ -297,6 +305,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_namerater.o"
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_contestliveupdates.o"
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_3cheersforpokeblocks.o"
+        "${C_BUILD_DIR}/tv_b6563_findemptytvslotbeyondfirstfiveshowsofarray.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -346,4 +355,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_namerater.o"
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_contestliveupdates.o"
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_3cheersforpokeblocks.o"
+        "${C_BUILD_DIR}/tv_b6563_findemptytvslotbeyondfirstfiveshowsofarray.o"
     VERBATIM)

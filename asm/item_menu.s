@@ -145,18 +145,8 @@ _081AAACC: .4byte 0x804
 _081AAAD0: .4byte CB2_Bag
 	thumb_func_end GoToBagMenu
 
-	thumb_func_start c2_bag_3
-c2_bag_3:
-	push {lr}
-	bl RunTasks
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl do_scheduled_bg_tilemap_copies_to_vram
-	bl UpdatePaletteFade
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end c2_bag_3
+
+    .section .text.b6562_after_item_menu_c2_bag_3, "ax", %progbits
 
 	.section .text.b6520_after_vblank_cb_bag_menu, "ax", %progbits
 
@@ -1370,31 +1360,8 @@ _081AB5C8: .4byte gBagPosition
 _081AB5CC: .4byte 0x829
 	thumb_func_end bag_menu_add_pocket_scroll_arrow_indicators_maybe
 
-	thumb_func_start BagDestroyPocketScrollArrowPair
-BagDestroyPocketScrollArrowPair:
-	push {r4, lr}
-	ldr r4, _081AB5F8
-	ldr r0, [r4]
-	ldr r2, _081AB5FC
-	adds r1, r0, r2
-	ldrb r0, [r1]
-	cmp r0, #0xff
-	beq _081AB5EE
-	bl RemoveScrollIndicatorArrowPair
-	ldr r0, [r4]
-	ldr r1, _081AB5FC
-	adds r0, r0, r1
-	movs r1, #0xff
-	strb r1, [r0]
-_081AB5EE:
-	bl DestroyPocketSwitchArrowPair
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AB5F8: .4byte gBagMenu
-_081AB5FC: .4byte 0x0000081E
-	thumb_func_end BagDestroyPocketScrollArrowPair
+
+    .section .text.b6562_after_item_menu_bagdestroypocketscrollarrowpair, "ax", %progbits
 
 	.section .text.b6485_after_bag_menu_add_list_scroll_arrow_indicators_maybe, "ax", %progbits
 
@@ -2487,31 +2454,8 @@ _081ABFF8: .4byte gBagPosition + 5
 _081ABFFC: .4byte sSaveAndFrontendWork24
 	thumb_func_end Task_SwitchBagPocket
 
-	thumb_func_start bag_menu_leave_maybe
-bag_menu_leave_maybe:
-	push {lr}
-	sub sp, #8
-	adds r3, r0, #0
-	lsls r3, r3, #0x18
-	movs r0, #0x80
-	lsls r0, r0, #0x12
-	adds r3, r3, r0
-	lsrs r3, r3, #0x18
-	movs r0, #0xf
-	str r0, [sp]
-	movs r0, #1
-	str r0, [sp, #4]
-	movs r0, #2
-	movs r1, #0x11
-	movs r2, #0xe
-	bl FillBgTilemapBufferRect_Palette0
-	movs r0, #2
-	bl ScheduleBgCopyTilemapToVram
-	add sp, #8
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end bag_menu_leave_maybe
+
+    .section .text.b6562_after_item_menu_bag_menu_leave_maybe, "ax", %progbits
 
 	thumb_func_start BagMenu_DrawPocketIndicatorSquare
 BagMenu_DrawPocketIndicatorSquare:

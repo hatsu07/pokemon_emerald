@@ -503,45 +503,8 @@ _081C4C0C: .4byte sPyramidBagListMenuTemplate
 _081C4C10: .4byte 0x822
 	thumb_func_end SetBagItemsListTemplate
 
-	thumb_func_start PyramidBag_CopyItemName
-PyramidBag_CopyItemName:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	lsls r1, r1, #0x10
-	lsrs r4, r1, #0x10
-	adds r0, r4, #0
-	bl ItemId_GetPocket
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #4
-	bne _081C4C58
-	ldr r0, _081C4C4C
-	adds r1, r4, #0
-	subs r1, #0x84
-	movs r2, #2
-	movs r3, #2
-	bl ConvertIntToDecimalStringN
-	ldr r1, _081C4C50
-	adds r0, r4, #0
-	bl CopyItemName
-	ldr r1, _081C4C54
-	adds r0, r5, #0
-	bl StringExpandPlaceholders
-	b _081C4C60
-	.align 2, 0
-_081C4C4C: .4byte gStringVar1
-_081C4C50: .4byte gStringVar2
-_081C4C54: .4byte gText_NumberItem_TMBerry
-_081C4C58:
-	adds r0, r4, #0
-	adds r1, r5, #0
-	bl CopyItemName
-_081C4C60:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PyramidBag_CopyItemName
+
+    .section .text.b6562_after_battle_pyramid_bag_pyramidbag_copyitemname, "ax", %progbits
 
 	thumb_func_start PyramidBagMoveCursorFunc
 PyramidBagMoveCursorFunc:
@@ -1244,53 +1207,8 @@ _081C5290: .4byte 0x821
 
 	.section .text.b6435_after_printselectorarrow, "ax", %progbits
 
-	thumb_func_start PrintSelectorArrowAtPos
-PrintSelectorArrowAtPos:
-	push {r4, r5, lr}
-	sub sp, #0x10
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r2, r1, #0x18
-	cmp r2, #0xff
-	bne _081C52F0
-	movs r0, #1
-	movs r1, #0
-	bl GetMenuCursorDimensionByFont
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #1
-	movs r1, #1
-	bl GetMenuCursorDimensionByFont
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	str r4, [sp]
-	str r0, [sp, #4]
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	adds r3, r5, #0
-	bl FillWindowPixelRect
-	b _081C5304
-_081C52F0:
-	ldr r1, _081C530C
-	movs r0, #0
-	str r0, [sp]
-	str r0, [sp, #4]
-	str r0, [sp, #8]
-	str r2, [sp, #0xc]
-	movs r2, #0
-	adds r3, r5, #0
-	bl PrintOnWindow_Font1
-_081C5304:
-	add sp, #0x10
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C530C: .4byte gText_MenuSelectorArrow
-	thumb_func_end PrintSelectorArrowAtPos
+
+    .section .text.b6562_after_battle_pyramid_bag_printselectorarrowatpos, "ax", %progbits
 
 	.section .text.b6460_after_closebattlepyramidbag, "ax", %progbits
 
@@ -2243,40 +2161,8 @@ _081C5BF8: .4byte sPyramidBagYesNoTossFunctions
 
 	.section .text.b6525_after_donttossitem, "ax", %progbits
 
-	thumb_func_start ShowNumToToss
-ShowNumToToss:
-	push {r4, lr}
-	sub sp, #0xc
-	ldr r0, _081C5C70
-	movs r1, #1
-	movs r2, #2
-	movs r3, #2
-	bl ConvertIntToDecimalStringN
-	ldr r4, _081C5C74
-	ldr r1, _081C5C78
-	adds r0, r4, #0
-	bl StringExpandPlaceholders
-	movs r0, #3
-	bl DrawTossNumberWindow
-	movs r0, #2
-	str r0, [sp]
-	movs r0, #0
-	str r0, [sp, #4]
-	str r0, [sp, #8]
-	movs r0, #3
-	movs r1, #1
-	adds r2, r4, #0
-	movs r3, #8
-	bl AddTextPrinterParameterized
-	add sp, #0xc
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C5C70: .4byte gStringVar1
-_081C5C74: .4byte gStringVar4
-_081C5C78: .4byte gText_xVar1
-	thumb_func_end ShowNumToToss
+
+    .section .text.b6562_after_battle_pyramid_bag_shownumtotoss, "ax", %progbits
 
 	.section .text.b6525_after_updatenumtotoss, "ax", %progbits
 

@@ -559,3 +559,10 @@ extern void MoveUnionRoomChatKeyboardCursor(void);int Display_MoveKeyboardCursor
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *sWork;u8 *GetRegisteredTextByRow(u32 row){return sWork+0xb9+row*21;}
 #endif /* B6559_UNION_ROOM_CHAT_GETREGISTEREDTEXTBYROW */
+
+/* batch6563: ROM-exact pure-C functions linked-proven by batch6562; original canonical owner. */
+
+#if defined(B6563_UNION_ROOM_CHAT_CB2_UNIONROOMCHATMAIN)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void RunTasks(void),RunDisplaySubtasks(void),AnimateSprites(void),BuildOamBuffer(void),UpdatePaletteFade(void);void CB2_UnionRoomChatMain(void){RunTasks();RunDisplaySubtasks();AnimateSprites();BuildOamBuffer();UpdatePaletteFade();}
+#endif /* B6563_UNION_ROOM_CHAT_CB2_UNIONROOMCHATMAIN */

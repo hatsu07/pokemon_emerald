@@ -108,6 +108,12 @@ add_agbcc_module(B6531_BATTLE_MAIN_HANDLEACTION_ACTIONFINISHED battle_main_b6531
 add_agbcc_module(B6550_BATTLE_MAIN_SPRITECB_WILDMONSHOWHEALTHBOX battle_main_b6550_spritecb_wildmonshowhealthbox NO_APPEND
     SOURCE battle_main DEFINES B6550_BATTLE_MAIN_SPRITECB_WILDMONSHOWHEALTHBOX
     SYMBOL_SIZES "SpriteCb_WildMonShowHealthbox=92")
+
+# batch6563: thirteen batch6562 linked-and-ROM-proven pure C
+add_agbcc_module(B6563_BATTLE_MAIN_ALLATACTIONCONFIRMED battle_main_b6563_allatactionconfirmed NO_APPEND
+    SOURCE battle_main DEFINES B6563_BATTLE_MAIN_ALLATACTIONCONFIRMED
+    SYMBOL_SIZES "AllAtActionConfirmed=64")
+
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -167,6 +173,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6397_after_battleintroskiprecordmonstodex)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6525_battleintroswitchinplayermons.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6525_after_battleintroswitchinplayermons)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6563_allatactionconfirmed.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6562_after_battle_main_allatactionconfirmed)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6482_runturnactionsfunctions.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6482_after_runturnactionsfunctions)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleendturn_monfled.o\"(.text)\n"
@@ -234,6 +242,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6525_battleintroswitchinplayermons.o"
         "${C_BUILD_DIR}/battle_main_b6531_handleaction_actionfinished.o"
         "${C_BUILD_DIR}/battle_main_b6550_spritecb_wildmonshowhealthbox.o"
+        "${C_BUILD_DIR}/battle_main_b6563_allatactionconfirmed.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -274,4 +283,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6525_battleintroswitchinplayermons.o"
         "${C_BUILD_DIR}/battle_main_b6531_handleaction_actionfinished.o"
         "${C_BUILD_DIR}/battle_main_b6550_spritecb_wildmonshowhealthbox.o"
+        "${C_BUILD_DIR}/battle_main_b6563_allatactionconfirmed.o"
     VERBATIM)

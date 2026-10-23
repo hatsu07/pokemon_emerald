@@ -391,3 +391,10 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 #endif /* Batch6531 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6563: ROM-exact pure-C functions linked-proven by batch6562; original canonical owner. */
+
+#if defined(B6563_BATTLE_MAIN_ALLATACTIONCONFIRMED)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 gBattlersCount,gBattleCommunication[];u8 AllAtActionConfirmed(void){s32 confirmed=0; s32 i=0;for(;i<gBattlersCount;i++)if(gBattleCommunication[i]==5)confirmed++;if(confirmed+1==gBattlersCount)return 1;return 0;}
+#endif /* B6563_BATTLE_MAIN_ALLATACTIONCONFIRMED */
