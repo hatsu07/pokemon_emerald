@@ -6676,26 +6676,8 @@ _0800F1E4:
 	bx r0
 	thumb_func_end Rfu_SetBlockReceivedFlag
 
-	thumb_func_start Rfu_ResetBlockReceivedFlag
-Rfu_ResetBlockReceivedFlag:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r3, _0800F208
-	adds r1, r3, #0
-	adds r1, #0x5c
-	adds r1, r0, r1
-	movs r2, #0
-	strb r2, [r1]
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r3
-	adds r1, #0x92
-	strb r2, [r1]
-	bx lr
-	.align 2, 0
-_0800F208: .4byte sRfuLinkWork8
-	thumb_func_end Rfu_ResetBlockReceivedFlag
+	.section .text.b6663_after_rfu_resetblockreceivedflag, "ax", %progbits
+
 
 	thumb_func_start LoadLinkPlayerIds
 LoadLinkPlayerIds:

@@ -238,6 +238,10 @@ add_agbcc_module(B6659_POKEMON_JUMP_RESETPLAYERSMONSTATE pokemon_jump_b6659_rese
     SOURCE pokemon_jump DEFINES B6659_POKEMON_JUMP_RESETPLAYERSMONSTATE
     SYMBOL_SIZES "ResetPlayersMonState=28")
 
+add_agbcc_module(B6663_POKEMON_JUMP_SETMONSPRITEY pokemon_jump_b6663_setmonspritey NO_APPEND
+    SOURCE pokemon_jump DEFINES B6663_POKEMON_JUMP_SETMONSPRITEY
+    SYMBOL_SIZES "SetMonSpriteY=28")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -345,6 +349,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6492_after_clearmessagewindow)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_handleplayagaininput.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_handleplayagaininput)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6663_setmonspritey.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6663_after_setmonspritey)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6465_printscore.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6465_after_printscore)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6470_printjumpsinrow.o\"(.text)\n"
@@ -475,6 +481,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6614_getnumplayersforbonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6644_didallplayersclearvine.o"
         "${C_BUILD_DIR}/pokemon_jump_b6659_resetplayersmonstate.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6663_setmonspritey.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -552,4 +559,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6614_getnumplayersforbonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6644_didallplayersclearvine.o"
         "${C_BUILD_DIR}/pokemon_jump_b6659_resetplayersmonstate.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6663_setmonspritey.o"
     VERBATIM)

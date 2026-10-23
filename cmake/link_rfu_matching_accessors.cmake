@@ -302,6 +302,10 @@ add_agbcc_module(B6661_LINK_RFU_MSCCALLBACK_PARENT link_rfu_b6661_msccallback_pa
     SOURCE link_rfu DEFINES B6661_LINK_RFU_MSCCALLBACK_PARENT
     SYMBOL_SIZES "MSCCallback_Parent=24")
 
+add_agbcc_module(B6663_LINK_RFU_RFU_RESETBLOCKRECEIVEDFLAG link_rfu_b6663_rfu_resetblockreceivedflag NO_APPEND
+    SOURCE link_rfu DEFINES B6663_LINK_RFU_RFU_RESETBLOCKRECEIVEDFLAG
+    SYMBOL_SIZES "Rfu_ResetBlockReceivedFlag=36")
+
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -379,6 +383,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6359_after_stopunionroomlinkmanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6480_readysenddataforslots.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6480_after_readysenddataforslots)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6663_rfu_resetblockreceivedflag.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6663_after_rfu_resetblockreceivedflag)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6505_sendkeystorfu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6505_after_sendkeystorfu)\n"
     "    \"${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o\"(.text)\n"
@@ -596,6 +602,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6655_rfu_lman_setnifailcounterlimit.o"
         "${C_BUILD_DIR}/link_rfu_b6659_rfusetignoreerror.o"
         "${C_BUILD_DIR}/link_rfu_b6661_msccallback_parent.o"
+        "${C_BUILD_DIR}/link_rfu_b6663_rfu_resetblockreceivedflag.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -692,4 +699,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6655_rfu_lman_setnifailcounterlimit.o"
         "${C_BUILD_DIR}/link_rfu_b6659_rfusetignoreerror.o"
         "${C_BUILD_DIR}/link_rfu_b6661_msccallback_parent.o"
+        "${C_BUILD_DIR}/link_rfu_b6663_rfu_resetblockreceivedflag.o"
     VERBATIM)

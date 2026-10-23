@@ -880,3 +880,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8* sPokemonJump;
 void ResetPlayersMonState(void){u8 *volatile *p=(u8*volatile*)(sPokemonJump+0x8398);*(u16*)((*p)+0x10)=0;*(u16*)((*p)+0x12)=0;}
 #endif /* B6659_POKEMON_JUMP_RESETPLAYERSMONSTATE */
+
+
+/* batch6663: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6663_POKEMON_JUMP_SETMONSPRITEY)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJumpGfx;typedef struct {u8 pad[0x81a8];u8 *sprites[8];} JumpGraphics;
+void SetMonSpriteY(u32 i,u16 y){JumpGraphics *g=(JumpGraphics*)sPokemonJumpGfx;u8 *sprite=g->sprites[i];*(u16*)(sprite+0x26)=y;}
+#endif /* B6663_POKEMON_JUMP_SETMONSPRITEY */

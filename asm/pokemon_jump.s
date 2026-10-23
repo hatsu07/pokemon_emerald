@@ -5873,21 +5873,8 @@ _0802D970: .4byte gMonFrontPicCoords
 _0802D974: .4byte sPokemonJumpGfx
 	thumb_func_end CreateJumpMonSprites
 
-	thumb_func_start SetMonSpriteY
-SetMonSpriteY:
-	ldr r2, _0802D98C
-	ldr r2, [r2]
-	lsls r0, r0, #2
-	ldr r3, _0802D990
-	adds r2, r2, r3
-	adds r2, r2, r0
-	ldr r0, [r2]
-	strh r1, [r0, #0x26]
-	bx lr
-	.align 2, 0
-_0802D98C: .4byte sPokemonJumpGfx
-_0802D990: .4byte 0x000081A8
-	thumb_func_end SetMonSpriteY
+	.section .text.b6663_after_setmonspritey, "ax", %progbits
+
 
 	thumb_func_start UpdateVineSwing
 UpdateVineSwing:

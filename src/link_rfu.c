@@ -1027,3 +1027,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern volatile u8 sRfuLinkWork8[];
 void MSCCallback_Parent(void){sRfuLinkWork8[0x993]=1;}
 #endif /* B6661_LINK_RFU_MSCCALLBACK_PARENT */
+
+
+/* batch6663: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6663_LINK_RFU_RFU_RESETBLOCKRECEIVEDFLAG)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sRfuLinkWork8[];typedef struct {u8 data[20];} RfuRecvSlot;
+void Rfu_ResetBlockReceivedFlag(u8 i){u8 *p=sRfuLinkWork8;u8 *q=p+0x5c;q[i]=0;p[0x92+i*20]=0;}
+#endif /* B6663_LINK_RFU_RFU_RESETBLOCKRECEIVEDFLAG */
