@@ -1004,3 +1004,10 @@ extern u8 GetPartnerIndexByNameAndTrainerID(const u8*,u16);extern u8 *sRfuStatus
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 sRfuLinkWork8[],sRfuLinkWork5[];void LinkRfu_StopManagerAndFinalizeSlots(void){u8 *p;u8 x;p=sRfuLinkWork8;*(u16*)(p+4)=4;x=sRfuLinkWork5[0];p[0x99f]=x;}
 #endif /* B6647_LINK_RFU_LINKRFU_STOPMANAGERANDFINALIZESLOTS */
+
+
+/* batch6656: pure-C Thumb functions, linked-slice verified by batch6653. */
+#if defined(B6655_LINK_RFU_RFU_LMAN_SETNIFAILCOUNTERLIMIT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sRfuManagerStatus;extern u16 sRfuLinkWork5[];extern void rfu_LMAN_occureCallback(u8,u8);u8 rfu_LMAN_setNIFailCounterLimit(u16 lim){if(!(((sRfuManagerStatus[4]|sRfuManagerStatus[5])==0))){sRfuLinkWork5[10]=6;rfu_LMAN_occureCallback(0xf3,1);return 6;}sRfuLinkWork5[12]=lim;return 0;}
+#endif /* B6655_LINK_RFU_RFU_LMAN_SETNIFAILCOUNTERLIMIT */

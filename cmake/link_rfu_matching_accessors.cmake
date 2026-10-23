@@ -290,6 +290,10 @@ add_agbcc_module(B6647_LINK_RFU_LINKRFU_STOPMANAGERANDFINALIZESLOTS link_rfu_b66
 
 
 
+add_agbcc_module(B6655_LINK_RFU_RFU_LMAN_SETNIFAILCOUNTERLIMIT link_rfu_b6655_rfu_lman_setnifailcounterlimit NO_APPEND
+    SOURCE link_rfu DEFINES B6655_LINK_RFU_RFU_LMAN_SETNIFAILCOUNTERLIMIT
+    SYMBOL_SIZES "rfu_LMAN_setNIFailCounterLimit=60")
+
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -319,6 +323,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_rfu_lman_setmsccallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6361_rfu_lman_setlmancallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6361_after_rfu_lman_setlmancallback)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6655_rfu_lman_setnifailcounterlimit.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6655_after_rfu_lman_setnifailcounterlimit)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6460_rfu_lman_managerchangeagbclockmaster.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6460_after_rfu_lman_managerchangeagbclockmaster)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6487_rfu_lman_requestchangeagbclockmaster.o\"(.text)\n"
@@ -575,6 +581,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6605_rfu_lman_clearvariables.o"
         "${C_BUILD_DIR}/link_rfu_b6608_waitsendrfustatustopartner.o"
         "${C_BUILD_DIR}/link_rfu_b6647_linkrfu_stopmanagerandfinalizeslots.o"
+        "${C_BUILD_DIR}/link_rfu_b6655_rfu_lman_setnifailcounterlimit.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -668,4 +675,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6605_rfu_lman_clearvariables.o"
         "${C_BUILD_DIR}/link_rfu_b6608_waitsendrfustatustopartner.o"
         "${C_BUILD_DIR}/link_rfu_b6647_linkrfu_stopmanagerandfinalizeslots.o"
+        "${C_BUILD_DIR}/link_rfu_b6655_rfu_lman_setnifailcounterlimit.o"
     VERBATIM)

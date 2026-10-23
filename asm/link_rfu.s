@@ -2723,39 +2723,8 @@ _0800D044:
 _0800D04C: .4byte REG_IME
 	thumb_func_end rfu_LMAN_setLinkRecovery
 
-	thumb_func_start rfu_LMAN_setNIFailCounterLimit
-rfu_LMAN_setNIFailCounterLimit:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	ldr r0, _0800D06C
-	ldr r0, [r0]
-	ldrb r1, [r0, #4]
-	ldrb r0, [r0, #5]
-	orrs r0, r1
-	cmp r0, #0
-	bne _0800D074
-	ldr r0, _0800D070
-	strh r2, [r0, #0x18]
-	movs r0, #0
-	b _0800D084
-	.align 2, 0
-_0800D06C: .4byte sRfuManagerStatus
-_0800D070: .4byte sRfuLinkWork5
-_0800D074:
-	ldr r1, _0800D088
-	movs r0, #6
-	strh r0, [r1, #0x14]
-	movs r0, #0xf3
-	movs r1, #1
-	bl rfu_LMAN_occureCallback
-	movs r0, #6
-_0800D084:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0800D088: .4byte sRfuLinkWork5
-	thumb_func_end rfu_LMAN_setNIFailCounterLimit
+
+	.section .text.b6655_after_rfu_lman_setnifailcounterlimit, "ax", %progbits
 
 	thumb_func_start rfu_LMAN_setFastSearchParent
 rfu_LMAN_setFastSearchParent:

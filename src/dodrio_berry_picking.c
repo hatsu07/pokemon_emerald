@@ -486,3 +486,11 @@ extern u32 GetBlockReceivedStatus(void),GetLinkPlayerCountAsBitFlags(void);exter
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 GetLinkPlayerCount(void);u8 IsTotalBerriesMissedOver10(u8 *p){s32 total=0;s32 i=0;u8 *q=p;while(i<GetLinkPlayerCount()){total+=*(u16*)(q+6);q+=12;++i;}if(total>10)return 1;return 0;}
 #endif /* B6608_DODRIO_BERRY_PICKING_ISTOTALBERRIESMISSEDOVER10 */
+
+
+/* batch6656: pure-C Thumb functions, linked-slice verified by batch6653. */
+#if defined(B6655_DODRIO_BERRY_PICKING_START_MISSED_INTRO_ANIMS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 GetMultiplayerId(void);extern u8 *sDodrioSpriteIds[];typedef struct {u8 pad[0x2e];u16 data[5];u8 tail[12];} Sprite;extern Sprite gSprites[];void StartDodrioMissedAnim(void){Sprite *sprite=&gSprites[*(u16*)sDodrioSpriteIds[GetMultiplayerId()]];sprite->data[0]=1;sprite->data[1]=0;sprite->data[2]=0;sprite->data[3]=0;sprite->data[4]=0;}
+void StartDodrioIntroAnim(void){Sprite *sprite=&gSprites[*(u16*)sDodrioSpriteIds[GetMultiplayerId()]];sprite->data[0]=2;sprite->data[1]=0;sprite->data[2]=0;sprite->data[3]=0;sprite->data[4]=0;}
+#endif /* B6655_DODRIO_BERRY_PICKING_START_MISSED_INTRO_ANIMS */
