@@ -114,6 +114,12 @@ add_agbcc_module(B6550_DODRIO_BERRY_PICKING_UPDATEGAME_MEMBER dodrio_berry_picki
 add_agbcc_module(B6550_DODRIO_BERRY_PICKING_LOADWINDOWFRAMEGFX dodrio_berry_picking_b6550_loadwindowframegfx NO_APPEND
     SOURCE dodrio_berry_picking DEFINES B6550_DODRIO_BERRY_PICKING_LOADWINDOWFRAMEGFX
     SYMBOL_SIZES "LoadWindowFrameGfx=52")
+
+# batch6576: four batch6575 linked-and-ROM-proven pure C
+add_agbcc_module(B6576_DODRIO_BERRY_PICKING_GETPLAYERIDATCOLUMN dodrio_berry_picking_b6576_getplayeridatcolumn NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6576_DODRIO_BERRY_PICKING_GETPLAYERIDATCOLUMN
+    SYMBOL_SIZES "GetPlayerIdAtColumn=36")
+
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -151,6 +157,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6437_after_resetreadytostart)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6485_readytoendgame_leader.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6485_after_readytoendgame_leader)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6576_getplayeridatcolumn.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6575_after_dodrio_berry_picking_getplayeridatcolumn)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getnumplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getnumplayers)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6525_gethighestscore.o\"(.text)\n"
@@ -246,6 +254,7 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6550_updategame_leader.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6550_updategame_member.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6550_loadwindowframegfx.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6576_getplayeridatcolumn.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -288,4 +297,5 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6550_updategame_leader.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6550_updategame_member.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6550_loadwindowframegfx.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6576_getplayeridatcolumn.o"
     VERBATIM)

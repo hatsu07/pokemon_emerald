@@ -108,6 +108,16 @@ add_agbcc_module(B6563_SECRET_BASE_SETSECRETBASEOWNERGFXID secret_base_b6563_set
     SOURCE secret_base DEFINES B6563_SECRET_BASE_SETSECRETBASEOWNERGFXID
     SYMBOL_SIZES "SetSecretBaseOwnerGfxId=52")
 
+# batch6576: four batch6575 linked-and-ROM-proven pure C
+add_agbcc_module(B6576_SECRET_BASE_GETSECRETBASEINDEXFROMID secret_base_b6576_getsecretbaseindexfromid NO_APPEND
+    SOURCE secret_base DEFINES B6576_SECRET_BASE_GETSECRETBASEINDEXFROMID
+    SYMBOL_SIZES "GetSecretBaseIndexFromId=72")
+
+add_agbcc_module(B6576_SECRET_BASE_FINDAVAILABLESECRETBASEINDEX secret_base_b6576_findavailablesecretbaseindex NO_APPEND
+    SOURCE secret_base DEFINES B6576_SECRET_BASE_FINDAVAILABLESECRETBASEINDEX
+    SYMBOL_SIZES "FindAvailableSecretBaseIndex=64")
+
+
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -175,6 +185,10 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6460_after_secretbaseshavesametrainerid)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6485_secretbasesbelongtosameplayer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6485_after_secretbasesbelongtosameplayer)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6576_getsecretbaseindexfromid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6575_after_secret_base_getsecretbaseindexfromid)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6576_findavailablesecretbaseindex.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6575_after_secret_base_findavailablesecretbaseindex)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6451_trysaveregisteredduplicate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6451_after_trysaveregisteredduplicate)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6525_trysaveregisteredduplicates.o\"(.text)\n"
@@ -228,6 +242,8 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6550_finalizeregistrymenu.o"
         "${C_BUILD_DIR}/secret_base_b6550_gotosecretbasepcmainmenu.o"
         "${C_BUILD_DIR}/secret_base_b6563_setsecretbaseownergfxid.o"
+        "${C_BUILD_DIR}/secret_base_b6576_getsecretbaseindexfromid.o"
+        "${C_BUILD_DIR}/secret_base_b6576_findavailablesecretbaseindex.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -266,4 +282,6 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6550_finalizeregistrymenu.o"
         "${C_BUILD_DIR}/secret_base_b6550_gotosecretbasepcmainmenu.o"
         "${C_BUILD_DIR}/secret_base_b6563_setsecretbaseownergfxid.o"
+        "${C_BUILD_DIR}/secret_base_b6576_getsecretbaseindexfromid.o"
+        "${C_BUILD_DIR}/secret_base_b6576_findavailablesecretbaseindex.o"
     VERBATIM)

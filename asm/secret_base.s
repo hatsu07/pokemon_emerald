@@ -3228,84 +3228,11 @@ _080EB540:
 
 	.section .text.b6485_after_secretbasesbelongtosameplayer, "ax", %progbits
 
-	thumb_func_start GetSecretBaseIndexFromId
-GetSecretBaseIndexFromId:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r3, r0, #0x18
-	movs r1, #0
-	ldr r0, _080EB5B0
-	ldr r2, [r0]
-	ldr r4, _080EB5B4
-_080EB596:
-	lsls r0, r1, #0x10
-	asrs r1, r0, #0x10
-	lsls r0, r1, #2
-	adds r0, r0, r1
-	lsls r0, r0, #5
-	adds r0, r2, r0
-	adds r0, r0, r4
-	ldrb r0, [r0]
-	cmp r0, r3
-	bne _080EB5B8
-	adds r0, r1, #0
-	b _080EB5C8
-	.align 2, 0
-_080EB5B0: .4byte gSaveBlock1Ptr
-_080EB5B4: .4byte 0x00001A9C
-_080EB5B8:
-	adds r0, r1, #1
-	lsls r0, r0, #0x10
-	lsrs r1, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0x13
-	ble _080EB596
-	movs r0, #1
-	rsbs r0, r0, #0
-_080EB5C8:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetSecretBaseIndexFromId
 
-	thumb_func_start FindAvailableSecretBaseIndex
-FindAvailableSecretBaseIndex:
-	push {r4, lr}
-	movs r2, #1
-	ldr r0, _080EB5F4
-	ldr r3, [r0]
-	ldr r4, _080EB5F8
-_080EB5DA:
-	lsls r0, r2, #0x10
-	asrs r1, r0, #0x10
-	lsls r0, r1, #2
-	adds r0, r0, r1
-	lsls r0, r0, #5
-	adds r0, r3, r0
-	adds r0, r0, r4
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _080EB5FC
-	lsls r0, r2, #0x18
-	lsrs r0, r0, #0x18
-	b _080EB60A
-	.align 2, 0
-_080EB5F4: .4byte gSaveBlock1Ptr
-_080EB5F8: .4byte 0x00001A9C
-_080EB5FC:
-	adds r0, r1, #1
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	asrs r0, r0, #0x10
-	cmp r0, #0x13
-	ble _080EB5DA
-	movs r0, #0
-_080EB60A:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end FindAvailableSecretBaseIndex
+    .section .text.b6575_after_secret_base_getsecretbaseindexfromid, "ax", %progbits
+
+
+    .section .text.b6575_after_secret_base_findavailablesecretbaseindex, "ax", %progbits
 
 	thumb_func_start FindUnregisteredSecretBaseIndex
 FindUnregisteredSecretBaseIndex:

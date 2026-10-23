@@ -9931,31 +9931,8 @@ _081B5870:
 _081B5878: .4byte UpdatePartyMonIconFrameAndBounce
 	thumb_func_end AnimateSelectedPartyIcon
 
-	thumb_func_start UpdatePartyMonIconFrameAndBounce
-UpdatePartyMonIconFrameAndBounce:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl UpdateMonIconFrame
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0
-	beq _081B58A2
-	movs r1, #1
-	ands r0, r1
-	cmp r0, #0
-	beq _081B58A0
-	ldr r0, _081B589C
-	strh r0, [r4, #0x26]
-	b _081B58A2
-	.align 2, 0
-_081B589C: .4byte 0x0000FFFD
-_081B58A0:
-	strh r1, [r4, #0x26]
-_081B58A2:
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end UpdatePartyMonIconFrameAndBounce
+
+    .section .text.b6575_after_party_menu_updatepartymoniconframeandbounce, "ax", %progbits
 
 
     .section .text.b6553_after_party_menu_updatepartymoniconframe, "ax", %progbits

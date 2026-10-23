@@ -465,3 +465,10 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 #endif /* Batch6525 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6576: ROM-exact pure-C functions linked-proven by batch6575; original canonical owner. */
+
+#if defined(B6576_DODRIO_BERRY_PICKING_GETPLAYERIDATCOLUMN)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sDodrioBerryPickingPlayerIdAtColumn[],*sDodrioGame;u8 GetPlayerIdAtColumn(u8 col){u8 *p=sDodrioBerryPickingPlayerIdAtColumn;u32 row=sDodrioGame[0x24]-1;u32 off=row*11;return p[col+off];}
+#endif /* B6576_DODRIO_BERRY_PICKING_GETPLAYERIDATCOLUMN */

@@ -4383,26 +4383,8 @@ _08026B44: .4byte sDodrioBerryPickingDifficultyThresholds
 _08026B48: .4byte sDodrioGame
 	thumb_func_end TryIncrementDifficulty
 
-	thumb_func_start GetPlayerIdAtColumn
-GetPlayerIdAtColumn:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r3, _08026B68
-	ldr r1, _08026B6C
-	ldr r1, [r1]
-	adds r1, #0x24
-	ldrb r1, [r1]
-	subs r1, #1
-	movs r2, #0xb
-	muls r1, r2, r1
-	adds r0, r0, r1
-	adds r0, r0, r3
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08026B68: .4byte sDodrioBerryPickingPlayerIdAtColumn
-_08026B6C: .4byte sDodrioGame
-	thumb_func_end GetPlayerIdAtColumn
+
+    .section .text.b6575_after_dodrio_berry_picking_getplayeridatcolumn, "ax", %progbits
 
 	thumb_func_start GetNewBerryId
 GetNewBerryId:

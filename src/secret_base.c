@@ -461,3 +461,15 @@ void GetSecretBaseTypeInFrontOfPlayer(void) { gSpecialVar_0x8007 = GetSecretBase
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 sSecretBaseOwnerGfxIds[];extern u16 VarGet(u16);extern u8 GetSecretBaseOwnerType(u8);extern void VarSet(u16,u16);void SetSecretBaseOwnerGfxId(void){VarSet(0x401f,sSecretBaseOwnerGfxIds[GetSecretBaseOwnerType((u8)VarGet(0x4054))]);}
 #endif /* B6563_SECRET_BASE_SETSECRETBASEOWNERGFXID */
+
+/* batch6576: ROM-exact pure-C functions linked-proven by batch6575; original canonical owner. */
+
+#if defined(B6576_SECRET_BASE_FINDAVAILABLESECRETBASEINDEX)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gSaveBlock1Ptr;u8 FindAvailableSecretBaseIndex(void){s16 i=1;while(i<20){u8 *p=gSaveBlock1Ptr;u32 off=(u32)((i<<2)+i)<<5;if(*(p+off+0x1a9c)==0)return (u8)i;;i++;}return 0;}
+#endif /* B6576_SECRET_BASE_FINDAVAILABLESECRETBASEINDEX */
+
+#if defined(B6576_SECRET_BASE_GETSECRETBASEINDEXFROMID)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gSaveBlock1Ptr;s32 GetSecretBaseIndexFromId(u8 id){s16 i=0;while(i<=19){u8 *p=gSaveBlock1Ptr;u32 off=(u32)((i<<2)+i)<<5;if(*(p+off+0x1a9c)==id)return i;;i++;}return -1;}
+#endif /* B6576_SECRET_BASE_GETSECRETBASEINDEXFROMID */
