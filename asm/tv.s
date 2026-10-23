@@ -5835,42 +5835,8 @@ _080EFBE0: .4byte gSaveBlock1Ptr
 _080EFBE4: .4byte 0x0000150D
 	thumb_func_end IsPriceDiscounted
 
-	thumb_func_start IsAddingPokeNewsDisallowed
-IsAddingPokeNewsDisallowed:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	cmp r2, #0
-	bne _080EFBF6
-_080EFBF2:
-	movs r0, #1
-	b _080EFC16
-_080EFBF6:
-	movs r1, #0
-	ldr r0, _080EFC1C
-	ldr r3, [r0]
-	ldr r4, _080EFC20
-_080EFBFE:
-	lsls r0, r1, #2
-	adds r0, r3, r0
-	adds r0, r0, r4
-	ldrb r0, [r0]
-	cmp r0, r2
-	beq _080EFBF2
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0xf
-	bls _080EFBFE
-	movs r0, #0
-_080EFC16:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080EFC1C: .4byte gSaveBlock1Ptr
-_080EFC20: .4byte 0x00002B50
-	thumb_func_end IsAddingPokeNewsDisallowed
+
+    .section .text.b6591_after_tv_isaddingpokenewsdisallowed, "ax", %progbits
 
 	thumb_func_start UpdatePokeNewsCountdown
 UpdatePokeNewsCountdown:

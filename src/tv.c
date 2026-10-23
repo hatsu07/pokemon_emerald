@@ -557,3 +557,10 @@ extern u16 gSpecialVar_0x8006;extern u16 VarGet(u16);extern void VarSet(u16,u16)
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern void UpdateTimeBeforeMassOutbreak(u16),UpdateMassOutbreakTimeLeft(u16),UpdatePokeNewsCountdown(u16),ResolveWorldOfMastersShow(u16),ResolveNumberOneShow(u16);void UpdateTVShowsPerDay(u16 days){UpdateTimeBeforeMassOutbreak(days);UpdateMassOutbreakTimeLeft(days);UpdatePokeNewsCountdown(days);ResolveWorldOfMastersShow(days);ResolveNumberOneShow(days);}
 #endif /* B6586_TV_UPDATETVSHOWSPERDAY */
+
+/* batch6592: ROM-exact pure-C function linked-proven by batch6591; original canonical owner. */
+
+#if defined(B6592_TV_ISADDINGPOKENEWSDISALLOWED)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gSaveBlock1Ptr;u8 IsAddingPokeNewsDisallowed(u8 id){u8 i;if(id==0)return 1;for(i=0;i<16;i++)if(*(gSaveBlock1Ptr+(i<<2)+0x2b50)==id)return 1;return 0;}
+#endif /* B6592_TV_ISADDINGPOKENEWSDISALLOWED */

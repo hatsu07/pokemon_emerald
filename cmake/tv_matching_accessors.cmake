@@ -164,6 +164,12 @@ add_agbcc_module(B6586_TV_UPDATETVSHOWSPERDAY tv_b6586_updatetvshowsperday NO_AP
     SOURCE tv DEFINES B6586_TV_UPDATETVSHOWSPERDAY
     SYMBOL_SIZES "UpdateTVShowsPerDay=44")
 
+# batch6592: one batch6591 linked-and-ROM-proven pure C
+add_agbcc_module(B6592_TV_ISADDINGPOKENEWSDISALLOWED tv_b6592_isaddingpokenewsdisallowed NO_APPEND
+    SOURCE tv DEFINES B6592_TV_ISADDINGPOKENEWSDISALLOWED
+    SYMBOL_SIZES "IsAddingPokeNewsDisallowed=60")
+
+
 
 
 
@@ -217,6 +223,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_getfirstemptypokenewsslot)\n"
     "    \"${C_BUILD_DIR}/tv_b6435_clearpokemonnews.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6435_after_clearpokemonnews)\n"
+    "    \"${C_BUILD_DIR}/tv_b6592_isaddingpokenewsdisallowed.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6591_after_tv_isaddingpokenewsdisallowed)\n"
     "    \"${C_BUILD_DIR}/tv_b6477_tv_printinttostringvar.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6477_after_tv_printinttostringvar)\n"
     "    \"${C_BUILD_DIR}/tv_b6497_tv_sortpurchasesbyquantity.o\"(.text)\n"
@@ -333,6 +341,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6566_istvshowinsearchoftrainersairing.o"
         "${C_BUILD_DIR}/tv_b6570_incrementdailypickedberries.o"
         "${C_BUILD_DIR}/tv_b6586_updatetvshowsperday.o"
+        "${C_BUILD_DIR}/tv_b6592_isaddingpokenewsdisallowed.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -386,4 +395,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6566_istvshowinsearchoftrainersairing.o"
         "${C_BUILD_DIR}/tv_b6570_incrementdailypickedberries.o"
         "${C_BUILD_DIR}/tv_b6586_updatetvshowsperday.o"
+        "${C_BUILD_DIR}/tv_b6592_isaddingpokenewsdisallowed.o"
     VERBATIM)
