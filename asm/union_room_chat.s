@@ -3217,33 +3217,8 @@ _0801F94C:
 	.align 2, 0
 	thumb_func_end Display_ScrollChat
 
-	thumb_func_start Display_AnimateKeyboardCursor
-Display_AnimateKeyboardCursor:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801F964
-	cmp r0, #1
-	beq _0801F970
-	b _0801F976
-_0801F964:
-	bl StartKeyboardCursorAnim
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	b _0801F976
-_0801F970:
-	bl TryKeyboardCursorReopen
-	b _0801F978
-_0801F976:
-	movs r0, #1
-_0801F978:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_AnimateKeyboardCursor
+	.section .text.b6713_after_display_animatekeyboardcursor, "ax", %progbits
+
 
 	.section .text.b6531_after_display_printinputtext, "ax", %progbits
 

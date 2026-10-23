@@ -652,3 +652,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *GetLastCharOfMessagePtr(void);
 u8 GetLastCharKeyboardPage(void){u32 c=*GetLastCharOfMessagePtr();if((u8)(c-1)<=0x4f)return 0;if((u8)(c-0x51)<=0x4f)return 1;if((u8)(c+0x45)<=0x33)return 2;return 3;}
 #endif /* B6690_UNION_ROOM_CHAT_GETLASTCHARKEYBOARDPAGE */
+
+
+/* batch6713: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6713_UNION_ROOM_CHAT_DISPLAY_ANIMATEKEYBOARDCURSOR)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void StartKeyboardCursorAnim(void);extern u32 TryKeyboardCursorReopen(void);
+u32 Display_AnimateKeyboardCursor(u8* p){switch(p[0]){case 0:StartKeyboardCursorAnim();++p[0];break;case 1:return TryKeyboardCursorReopen();default:break;}return 1;}
+#endif /* B6713_UNION_ROOM_CHAT_DISPLAY_ANIMATEKEYBOARDCURSOR */

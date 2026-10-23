@@ -272,6 +272,10 @@ add_agbcc_module(B6702_POKEMON_JUMP_STARTSTATICCOUNTDOWN pokemon_jump_b6702_star
     SOURCE pokemon_jump DEFINES B6702_POKEMON_JUMP_STARTSTATICCOUNTDOWN
     SYMBOL_SIZES "StartStaticCountdown=52")
 
+add_agbcc_module(B6713_POKEMON_JUMP_SETLINKTIMEINTERVAL pokemon_jump_b6713_setlinktimeinterval NO_APPEND
+    SOURCE pokemon_jump DEFINES B6713_POKEMON_JUMP_SETLINKTIMEINTERVAL
+    SYMBOL_SIZES "SetLinkTimeInterval=60")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -289,6 +293,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6550_after_cb2_pokemonjump)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6437_setpokejumptask.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6437_after_setpokejumptask)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6713_setlinktimeinterval.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6713_after_setlinktimeinterval)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6495_sendlinkdata_leader.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6495_after_sendlinkdata_leader)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6522_gameround_member.o\"(.text)\n"
@@ -536,6 +542,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6699_setuppokejumpgfxfunc.o"
         "${C_BUILD_DIR}/pokemon_jump_b6702_gfx_startmonhitshake.o"
         "${C_BUILD_DIR}/pokemon_jump_b6702_startstaticcountdown.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6713_setlinktimeinterval.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -622,4 +629,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6699_setuppokejumpgfxfunc.o"
         "${C_BUILD_DIR}/pokemon_jump_b6702_gfx_startmonhitshake.o"
         "${C_BUILD_DIR}/pokemon_jump_b6702_startstaticcountdown.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6713_setlinktimeinterval.o"
     VERBATIM)

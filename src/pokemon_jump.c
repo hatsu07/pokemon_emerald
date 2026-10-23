@@ -952,3 +952,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct{u8 pad[8];u16 data[16];} Task;extern Task gTasks[];extern void Task_StaticCountdown(u8);extern u8 FindTaskIdByFunc(void(*)(u8));
 u8 StartStaticCountdown(void){u8 id=FindTaskIdByFunc(Task_StaticCountdown);if(id==0xff)return 0;gTasks[id].data[0]=2;return 1;}
 #endif /* B6702_POKEMON_JUMP_STARTSTATICCOUNTDOWN */
+
+
+/* batch6713: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6713_POKEMON_JUMP_SETLINKTIMEINTERVAL)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 pad[0x2c];u32 enable;u32 interval;} Game;extern Game *sPokemonJump;
+void SetLinkTimeInterval(u32 i){if(i==0){sPokemonJump->interval=0x1111;sPokemonJump->enable=1;}else{sPokemonJump->interval=((1u<<(i-1))-1u);sPokemonJump->enable=0;}}
+#endif /* B6713_POKEMON_JUMP_SETLINKTIMEINTERVAL */

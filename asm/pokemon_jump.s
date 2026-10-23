@@ -460,38 +460,8 @@ _0802AAFC:
 _0802AB04: .4byte Task_PokemonJump_Member
 	thumb_func_end Task_StartPokemonJump
 
-	thumb_func_start SetLinkTimeInterval
-SetLinkTimeInterval:
-	push {lr}
-	adds r1, r0, #0
-	cmp r1, #0
-	bne _0802AB28
-	ldr r0, _0802AB20
-	ldr r1, [r0]
-	ldr r0, _0802AB24
-	str r0, [r1, #0x30]
-	movs r0, #1
-	str r0, [r1, #0x2c]
-	b _0802AB3A
-	.align 2, 0
-_0802AB20: .4byte sPokemonJump
-_0802AB24: .4byte 0x1111
-_0802AB28:
-	ldr r0, _0802AB40
-	ldr r2, [r0]
-	subs r1, #1
-	movs r0, #1
-	lsls r0, r1
-	subs r0, #1
-	str r0, [r2, #0x30]
-	movs r0, #0
-	str r0, [r2, #0x2c]
-_0802AB3A:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802AB40: .4byte sPokemonJump
-	thumb_func_end SetLinkTimeInterval
+	.section .text.b6713_after_setlinktimeinterval, "ax", %progbits
+
 
 	thumb_func_start SetFunc_Leader
 SetFunc_Leader:
