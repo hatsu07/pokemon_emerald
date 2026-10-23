@@ -182,6 +182,12 @@ add_agbcc_module(B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_4 tv_b6599_contestl
     SOURCE tv DEFINES B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_4
     SYMBOL_SIZES "ContestLiveUpdates_BeforeInterview_4=64")
 
+# batch6602: one batch6601 linked-and-ROM-proven pure C
+add_agbcc_module(B6602_TV_TV_ISSCRIPTSHOWKINDALREADYINQUEUE tv_b6602_tv_isscriptshowkindalreadyinqueue NO_APPEND
+    SOURCE tv DEFINES B6602_TV_TV_ISSCRIPTSHOWKINDALREADYINQUEUE
+    SYMBOL_SIZES "TV_IsScriptShowKindAlreadyInQueue=68")
+
+
 
 
 
@@ -273,6 +279,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6411_after_tv_bernoullitrial)\n"
     "    \"${C_BUILD_DIR}/tv_b6470_tv_getnicknamesummod8.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6470_after_tv_getnicknamesummod8)\n"
+    "    \"${C_BUILD_DIR}/tv_b6602_tv_isscriptshowkindalreadyinqueue.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6601_after_tv_tv_isscriptshowkindalreadyinqueue)\n"
     "    \"${C_BUILD_DIR}/tv_b6522_tv_putnameratershowontheairifnicknamechanged.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6522_after_tv_putnameratershowontheairifnicknamechanged)\n"
     "    \"${C_BUILD_DIR}/tv_b6470_changepokemonnickname_cb.o\"(.text)\n"
@@ -365,6 +373,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_2.o"
         "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_3.o"
         "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_4.o"
+        "${C_BUILD_DIR}/tv_b6602_tv_isscriptshowkindalreadyinqueue.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -422,4 +431,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_2.o"
         "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_3.o"
         "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_4.o"
+        "${C_BUILD_DIR}/tv_b6602_tv_isscriptshowkindalreadyinqueue.o"
     VERBATIM)

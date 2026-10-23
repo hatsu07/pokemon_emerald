@@ -581,3 +581,10 @@ extern u8 *gSaveBlock1Ptr;extern u8 sTaskWork10;extern u8 FindEmptyTVSlotWithinF
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *gSaveBlock1Ptr;extern u8 sTaskWork10;extern u8 FindEmptyTVSlotWithinFirstFiveShowsOfArray(u8*);void ContestLiveUpdates_BeforeInterview_4(u16 arg){u8 *p=gSaveBlock1Ptr+0x2b2c;sTaskWork10=FindEmptyTVSlotWithinFirstFiveShowsOfArray(gSaveBlock1Ptr+0x27cc);if((s8)sTaskWork10!=-1)*(u16*)(p+0x10)=arg;}
 #endif /* B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_4 */
+
+/* batch6602: ROM-exact pure-C function linked-proven by batch6601; original canonical owner. */
+
+#if defined(B6602_TV_TV_ISSCRIPTSHOWKINDALREADYINQUEUE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gSaveBlock1Ptr;extern u16 gSpecialVar_0x8004;u8 TV_IsScriptShowKindAlreadyInQueue(void){u8 i;for(i=0;i<5;i++){if(*(gSaveBlock1Ptr+(((i<<3)+i)<<2)+0x27cc)==gSpecialVar_0x8004)return 1;}return 0;}
+#endif /* B6602_TV_TV_ISSCRIPTSHOWKINDALREADYINQUEUE */

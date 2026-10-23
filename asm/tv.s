@@ -7048,43 +7048,8 @@ _080F0800:
 _080F081C: .4byte gTVStringVarPtrs
 	thumb_func_end TV_GetNicknameSubstring
 
-	thumb_func_start TV_IsScriptShowKindAlreadyInQueue
-TV_IsScriptShowKindAlreadyInQueue:
-	push {r4, lr}
-	movs r1, #0
-	ldr r0, _080F0844
-	ldr r3, [r0]
-	ldr r0, _080F0848
-	ldrh r2, [r0]
-	ldr r4, _080F084C
-_080F082E:
-	lsls r0, r1, #3
-	adds r0, r0, r1
-	lsls r0, r0, #2
-	adds r0, r3, r0
-	adds r0, r0, r4
-	ldrb r0, [r0]
-	cmp r0, r2
-	bne _080F0850
-	movs r0, #1
-	b _080F085C
-	.align 2, 0
-_080F0844: .4byte gSaveBlock1Ptr
-_080F0848: .4byte gSpecialVar_0x8004
-_080F084C: .4byte 0x000027CC
-_080F0850:
-	adds r0, r1, #1
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #4
-	bls _080F082E
-	movs r0, #0
-_080F085C:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end TV_IsScriptShowKindAlreadyInQueue
+
+    .section .text.b6601_after_tv_tv_isscriptshowkindalreadyinqueue, "ax", %progbits
 
 	.section .text.b6522_after_tv_putnameratershowontheairifnicknamechanged, "ax", %progbits
 
