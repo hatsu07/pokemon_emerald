@@ -4196,26 +4196,8 @@ _0802CA5A:
 _0802CA60: .4byte 0x000081FC
 	thumb_func_end Gfx_ResetMonSpriteSubpriorities
 
-	thumb_func_start Gfx_StartMonIntroBounce
-Gfx_StartMonIntroBounce:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r1, r1, #2
-	ldr r0, _0802CA84
-	adds r4, r4, r0
-	adds r4, r4, r1
-	ldr r0, [r4]
-	bl ResetPokeJumpSpriteData
-	ldr r1, [r4]
-	ldr r0, _0802CA88
-	str r0, [r1, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802CA84: .4byte 0x000081A8
-_0802CA88: .4byte SpriteCB_MonIntroBounce
-	thumb_func_end Gfx_StartMonIntroBounce
+
+    .section .text.b6588_after_pokemon_jump_gfx_startmonintrobounce, "ax", %progbits
 
 	.section .text.b6500_after_gfx_ismonintrobounceactive, "ax", %progbits
 

@@ -405,3 +405,10 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
 extern u16 Random(void);extern void FlagSet(u16);void _TriggerPendingDaycareMaleEgg(void *daycare){*(u32*)((u8*)daycare+0x118)=(u16)(Random()|0x8000);FlagSet(0x86);}
 #endif /* B6556_DAYCARE__TRIGGERPENDINGDAYCAREMALEEGG */
+
+/* batch6589: ROM-exact pure-C functions linked-proven by batch6588; original canonical owner. */
+
+#if defined(B6589_DAYCARE_GETLEVELAFTERDAYCARESTEPS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void *memcpy(void*,const void*,unsigned long);extern u32 GetBoxMonData(void*,u32);extern void SetBoxMonData(void*,u32,void*);extern u8 GetLevelFromBoxMonExp(void*);u8 GetLevelAfterDaycareSteps(u8 *mon,u32 steps){u8 local[0x54];u32 exp;memcpy(local,mon,0x50);exp=GetBoxMonData(mon,0x19)+steps;*(u32*)(local+0x50)=exp;SetBoxMonData(local,0x19,local+0x50);return GetLevelFromBoxMonExp(local);}
+#endif /* B6589_DAYCARE_GETLEVELAFTERDAYCARESTEPS */

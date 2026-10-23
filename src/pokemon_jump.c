@@ -851,3 +851,10 @@ extern u8 *sPokemonJumpGfx;u8 IsPokeJumpGfxFuncFinished(void){return *(u32*)sPok
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern void ResetPokeJumpSpriteData(void*),SpriteCB_MonHitFlash(void*);void Gfx_StartMonHitFlash(u8 *p,u32 i){u32 index=(i<<2);u32 address=(u32)p+0x81a8;u8 **pp=(u8 **)(address+index);ResetPokeJumpSpriteData(*pp);*(void (**)(void*))(*pp+28)=SpriteCB_MonHitFlash;}
 #endif /* B6579_POKEMON_JUMP_GFX_STARTMONHITFLASH */
+
+/* batch6589: ROM-exact pure-C functions linked-proven by batch6588; original canonical owner. */
+
+#if defined(B6589_POKEMON_JUMP_GFX_STARTMONINTROBOUNCE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void ResetPokeJumpSpriteData(void*),SpriteCB_MonIntroBounce(void*);void Gfx_StartMonIntroBounce(u8 *p,u32 i){u32 index=(i<<2);u32 address=(u32)p+0x81a8;u8 **pp=(u8 **)(address+index);ResetPokeJumpSpriteData(*pp);*(void (**)(void*))(*pp+28)=SpriteCB_MonIntroBounce;}
+#endif /* B6589_POKEMON_JUMP_GFX_STARTMONINTROBOUNCE */
