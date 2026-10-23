@@ -76,18 +76,8 @@ _081C481C: .4byte 0x0000080F
 _081C4820: .4byte CB2_LoadPyramidBagMenu
 	thumb_func_end GoToBattlePyramidBagMenu
 
-	thumb_func_start CB2_PyramidBag
-CB2_PyramidBag:
-	push {lr}
-	bl RunTasks
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl do_scheduled_bg_tilemap_copies_to_vram
-	bl UpdatePaletteFade
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_PyramidBag
+
+    .section .text.b6553_after_battle_pyramid_bag_cb2_pyramidbag, "ax", %progbits
 
 	.section .text.b6520_after_vblankcb_pyramidbag, "ax", %progbits
 
@@ -3279,28 +3269,8 @@ _081C66B0: .4byte 0x1024
 
 	.section .text.b6465_after_shakepyramidbag, "ax", %progbits
 
-	thumb_func_start SpriteCB_BagWaitForShake
-SpriteCB_BagWaitForShake:
-	push {r4, lr}
-	adds r4, r0, #0
-	adds r0, #0x3f
-	ldrb r1, [r0]
-	movs r0, #0x20
-	ands r0, r1
-	cmp r0, #0
-	beq _081C6744
-	adds r0, r4, #0
-	movs r1, #0
-	bl StartSpriteAffineAnim
-	ldr r0, _081C674C
-	str r0, [r4, #0x1c]
-_081C6744:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C674C: .4byte gPriorityABattleAnimSpriteCallbackDummy
-	thumb_func_end SpriteCB_BagWaitForShake
+
+    .section .text.b6553_after_battle_pyramid_bag_spritecb_bagwaitforshake, "ax", %progbits
 
 	thumb_func_start ShowItemImage
 ShowItemImage:

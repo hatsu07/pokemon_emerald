@@ -402,6 +402,12 @@ add_agbcc_module(B6550_PARTY_MENU_SWITCHPARTYMONSLOTS party_menu_b6550_switchpar
 add_agbcc_module(B6550_PARTY_MENU_TASK_HM_WITHOUT_PHASE_2 party_menu_b6550_task_hm_without_phase_2 NO_APPEND
     SOURCE party_menu DEFINES B6550_PARTY_MENU_TASK_HM_WITHOUT_PHASE_2
     SYMBOL_SIZES "task_hm_without_phase_2=36")
+
+# batch6556: linked-and-ROM-proven pure C
+add_agbcc_module(B6556_PARTY_MENU_UPDATEPARTYMONICONFRAME party_menu_b6556_updatepartymoniconframe NO_APPEND
+    SOURCE party_menu DEFINES B6556_PARTY_MENU_UPDATEPARTYMONICONFRAME
+    SYMBOL_SIZES "UpdatePartyMonIconFrame=12")
+
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -543,6 +549,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6435_after_fieldcallback_dive)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6525_updatepartymonhpbar.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6525_after_updatepartymonhpbar)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6556_updatepartymoniconframe.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6553_after_party_menu_updatepartymoniconframe)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6437_updatepartymonhelditemsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6437_after_updatepartymonhelditemsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_loadhelditemicons.o\"(.text)\n"
@@ -822,6 +830,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6550_choosemonforinbattleitem.o"
         "${C_BUILD_DIR}/party_menu_b6550_switchpartymonslots.o"
         "${C_BUILD_DIR}/party_menu_b6550_task_hm_without_phase_2.o"
+        "${C_BUILD_DIR}/party_menu_b6556_updatepartymoniconframe.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -960,4 +969,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6550_choosemonforinbattleitem.o"
         "${C_BUILD_DIR}/party_menu_b6550_switchpartymonslots.o"
         "${C_BUILD_DIR}/party_menu_b6550_task_hm_without_phase_2.o"
+        "${C_BUILD_DIR}/party_menu_b6556_updatepartymoniconframe.o"
     VERBATIM)

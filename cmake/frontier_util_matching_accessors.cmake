@@ -68,6 +68,12 @@ add_agbcc_module(B6520_FRONTIER_UTIL_SCROLLRANKINGHALLRECORDSWINDOW frontier_uti
 add_agbcc_module(B6550_FRONTIER_UTIL_GIVEFACILITYSYMBOL frontier_util_b6550_givefacilitysymbol NO_APPEND
     SOURCE frontier_util DEFINES B6550_FRONTIER_UTIL_GIVEFACILITYSYMBOL
     SYMBOL_SIZES "GiveFacilitySymbol=72")
+
+# batch6556: linked-and-ROM-proven pure C
+add_agbcc_module(B6556_FRONTIER_UTIL_VALIDATEVISITINGTRAINER frontier_util_b6556_validatevisitingtrainer NO_APPEND
+    SOURCE frontier_util DEFINES B6556_FRONTIER_UTIL_VALIDATEVISITINGTRAINER
+    SYMBOL_SIZES "ValidateVisitingTrainer=12")
+
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -109,6 +115,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6550_after_givefacilitysymbol)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6417_checkbattletypeflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6417_after_checkbattletypeflag)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6556_validatevisitingtrainer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6553_after_frontier_util_validatevisitingtrainer)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6465_printaligned.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6465_after_printaligned)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6480_getfrontierbraintrainerclass.o\"(.text)\n"
@@ -152,6 +160,7 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6480_getfrontierbraintrainerclass.o"
         "${C_BUILD_DIR}/frontier_util_b6520_scrollrankinghallrecordswindow.o"
         "${C_BUILD_DIR}/frontier_util_b6550_givefacilitysymbol.o"
+        "${C_BUILD_DIR}/frontier_util_b6556_validatevisitingtrainer.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -178,4 +187,5 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6480_getfrontierbraintrainerclass.o"
         "${C_BUILD_DIR}/frontier_util_b6520_scrollrankinghallrecordswindow.o"
         "${C_BUILD_DIR}/frontier_util_b6550_givefacilitysymbol.o"
+        "${C_BUILD_DIR}/frontier_util_b6556_validatevisitingtrainer.o"
     VERBATIM)

@@ -832,3 +832,15 @@ u8 GetPokeJumpMultiplayerId(void) { return *( u8 *)((u8 *)sPokemonJump + 6); }
 #endif /* Batch6531 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6556: ROM-exact pure-C functions, original canonical owner. */
+
+#if defined(B6556_POKEMON_JUMP_ISPOKEJUMPCOUNTDOWNRUNNING)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern int IsMinigameCountdownRunning(void);int IsPokeJumpCountdownRunning(void){return IsMinigameCountdownRunning();}
+#endif /* B6556_POKEMON_JUMP_ISPOKEJUMPCOUNTDOWNRUNNING */
+
+#if defined(B6556_POKEMON_JUMP_ISPOKEJUMPGFXFUNCFINISHED)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJumpGfx;u8 IsPokeJumpGfxFuncFinished(void){return *(u32*)sPokemonJumpGfx!=1;}
+#endif /* B6556_POKEMON_JUMP_ISPOKEJUMPGFXFUNCFINISHED */

@@ -442,3 +442,15 @@ u8 GetMenuActionWindowId(u8 index) { u8 *menu=(u8 *)gPyramidBagMenu; menu += 0x8
 #endif /* Batch6531 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6556: ROM-exact pure-C functions, original canonical owner. */
+
+#if defined(B6556_BATTLE_PYRAMID_BAG_CB2_PYRAMIDBAG)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern void RunTasks(void),AnimateSprites(void),BuildOamBuffer(void),do_scheduled_bg_tilemap_copies_to_vram(void),UpdatePaletteFade(void);void CB2_PyramidBag(void){RunTasks();AnimateSprites();BuildOamBuffer();do_scheduled_bg_tilemap_copies_to_vram();UpdatePaletteFade();}
+#endif /* B6556_BATTLE_PYRAMID_BAG_CB2_PYRAMIDBAG */
+
+#if defined(B6556_BATTLE_PYRAMID_BAG_SPRITECB_BAGWAITFORSHAKE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern void StartSpriteAffineAnim(void *,u8),gPriorityABattleAnimSpriteCallbackDummy(void *);void SpriteCB_BagWaitForShake(u8 *s){if(s[0x3f]&0x20){StartSpriteAffineAnim(s,0);*(void (**)(void*))(s+0x1c)=gPriorityABattleAnimSpriteCallbackDummy;}}
+#endif /* B6556_BATTLE_PYRAMID_BAG_SPRITECB_BAGWAITFORSHAKE */

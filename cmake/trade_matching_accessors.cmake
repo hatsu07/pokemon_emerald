@@ -134,6 +134,12 @@ add_agbcc_module(B6550_TRADE_CB_SETSELECTEDMONS trade_b6550_cb_setselectedmons N
 add_agbcc_module(B6550_TRADE_VBLANKCB_TRADEANIM trade_b6550_vblankcb_tradeanim NO_APPEND
     SOURCE trade DEFINES B6550_TRADE_VBLANKCB_TRADEANIM
     SYMBOL_SIZES "VBlankCB_TradeAnim=24")
+
+# batch6556: linked-and-ROM-proven pure C
+add_agbcc_module(B6556_TRADE_CB2_INGAMETRADE trade_b6556_cb2_ingametrade NO_APPEND
+    SOURCE trade DEFINES B6556_TRADE_CB2_INGAMETRADE
+    SYMBOL_SIZES "CB2_InGameTrade=32")
+
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -207,6 +213,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6520_after_linktradedrawwindow)\n"
     "    \"${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.trade_after_tryenablenationaldexfromlinkpartner)\n"
+    "    \"${C_BUILD_DIR}/trade_b6556_cb2_ingametrade.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6553_after_trade_cb2_ingametrade)\n"
     "    \"${C_BUILD_DIR}/trade_b6458_dotradeanim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6458_after_dotradeanim)\n"
     "    \"${C_BUILD_DIR}/trade_b6490_spritecb_bouncingpokeballdepartend.o\"(.text)\n"
@@ -275,6 +283,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6540_bufferingametrademonname.o"
         "${C_BUILD_DIR}/trade_b6550_cb_setselectedmons.o"
         "${C_BUILD_DIR}/trade_b6550_vblankcb_tradeanim.o"
+        "${C_BUILD_DIR}/trade_b6556_cb2_ingametrade.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -320,4 +329,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6540_bufferingametrademonname.o"
         "${C_BUILD_DIR}/trade_b6550_cb_setselectedmons.o"
         "${C_BUILD_DIR}/trade_b6550_vblankcb_tradeanim.o"
+        "${C_BUILD_DIR}/trade_b6556_cb2_ingametrade.o"
     VERBATIM)

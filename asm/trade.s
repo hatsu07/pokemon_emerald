@@ -7939,19 +7939,8 @@ _0807B038:
 _0807B040: .4byte sTradeAnim
 	thumb_func_end HandleLinkDataSend
 
-	thumb_func_start CB2_InGameTrade
-CB2_InGameTrade:
-	push {lr}
-	bl DoTradeAnim
-	bl RunTasks
-	bl RunTextPrinters
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl UpdatePaletteFade
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_InGameTrade
+
+    .section .text.b6553_after_trade_cb2_ingametrade, "ax", %progbits
 
 	thumb_func_start SetTradeSequenceBgGpuRegs
 SetTradeSequenceBgGpuRegs:

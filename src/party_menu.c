@@ -1590,3 +1590,10 @@ u8 * GetPartyMenuPaletteFromBuffer(u8 x) { return (u8 *)(sPartyMenuInternal + 0x
 #endif /* Batch6543 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6556: ROM-exact pure-C functions, original canonical owner. */
+
+#if defined(B6556_PARTY_MENU_UPDATEPARTYMONICONFRAME)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern void UpdateMonIconFrame(void *);void UpdatePartyMonIconFrame(void *sprite){UpdateMonIconFrame(sprite);}
+#endif /* B6556_PARTY_MENU_UPDATEPARTYMONICONFRAME */

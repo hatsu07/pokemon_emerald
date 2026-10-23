@@ -607,3 +607,10 @@ void DummyGenderIcon(void) { }
 #endif /* Batch6547 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6556: ROM-exact pure-C functions, original canonical owner. */
+
+#if defined(B6556_NAMING_SCREEN_SWAPKEYBOARDPAGE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern u8 *sNamingScreen;u8 SwapKeyboardPage(void){sNamingScreen[0x1e10]=4;return 1;}
+#endif /* B6556_NAMING_SCREEN_SWAPKEYBOARDPAGE */

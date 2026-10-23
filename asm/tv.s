@@ -3722,18 +3722,8 @@ _080EE98C: .4byte gGameLanguage
 
 	.section .text.b6371_after_alerttvthatplayerplayedslotmachine, "ax", %progbits
 
-	thumb_func_start AlertTVThatPlayerPlayedRoulette
-AlertTVThatPlayerPlayedRoulette:
-	ldr r2, _080EE9B0
-	movs r1, #1
-	strb r1, [r2]
-	ldr r1, _080EE9B4
-	strh r0, [r1]
-	bx lr
-	.align 2, 0
-_080EE9B0: .4byte sFindThatGamerWhichGame
-_080EE9B4: .4byte sFindThatGamerCoinsSpent
-	thumb_func_end AlertTVThatPlayerPlayedRoulette
+
+    .section .text.b6553_after_tv_alerttvthatplayerplayedroulette, "ax", %progbits
 
 	thumb_func_start SecretBaseVisit_CalculateDecorationData
 SecretBaseVisit_CalculateDecorationData:
@@ -6684,14 +6674,8 @@ _080F029C: .4byte 0x000027E8
 
 	.section .text.b6366_after_interviewbefore_dummy, "ax", %progbits
 
-	thumb_func_start InterviewBefore_NameRater
-InterviewBefore_NameRater:
-	push {lr}
-	movs r0, #5
-	bl FindActiveBroadcastByShowType_SetScriptResult
-	pop {r0}
-	bx r0
-	thumb_func_end InterviewBefore_NameRater
+
+    .section .text.b6553_after_tv_interviewbefore_namerater, "ax", %progbits
 
 	thumb_func_start InterviewBefore_BravoTrainerPkmnProfile
 InterviewBefore_BravoTrainerPkmnProfile:
@@ -6725,23 +6709,11 @@ _080F02F0: .4byte sTaskWork10
 _080F02F4: .4byte 0x000027D0
 	thumb_func_end InterviewBefore_BravoTrainerPkmnProfile
 
-	thumb_func_start InterviewBefore_ContestLiveUpdates
-InterviewBefore_ContestLiveUpdates:
-	push {lr}
-	movs r0, #8
-	bl FindActiveBroadcastByShowType_SetScriptResult
-	pop {r0}
-	bx r0
-	thumb_func_end InterviewBefore_ContestLiveUpdates
 
-	thumb_func_start InterviewBefore_3CheersForPokeblocks
-InterviewBefore_3CheersForPokeblocks:
-	push {lr}
-	movs r0, #9
-	bl FindActiveBroadcastByShowType_SetScriptResult
-	pop {r0}
-	bx r0
-	thumb_func_end InterviewBefore_3CheersForPokeblocks
+    .section .text.b6553_after_tv_interviewbefore_contestliveupdates, "ax", %progbits
+
+
+    .section .text.b6553_after_tv_interviewbefore_3cheersforpokeblocks, "ax", %progbits
 
 	thumb_func_start InterviewBefore_BravoTrainerBTProfile
 InterviewBefore_BravoTrainerBTProfile:

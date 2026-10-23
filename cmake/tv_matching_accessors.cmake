@@ -126,6 +126,24 @@ add_agbcc_module(B6522_TV_TV_PUTNAMERATERSHOWONTHEAIRIFNICKNAMECHANGED tv_b6522_
 add_agbcc_module(B6550_TV_INTERVIEWAFTER_FANCLUBLETTER tv_b6550_interviewafter_fanclubletter NO_APPEND
     SOURCE tv DEFINES B6550_TV_INTERVIEWAFTER_FANCLUBLETTER
     SYMBOL_SIZES "InterviewAfter_FanClubLetter=112")
+
+# batch6556: linked-and-ROM-proven pure C
+add_agbcc_module(B6556_TV_ALERTTVTHATPLAYERPLAYEDROULETTE tv_b6556_alerttvthatplayerplayedroulette NO_APPEND
+    SOURCE tv DEFINES B6556_TV_ALERTTVTHATPLAYERPLAYEDROULETTE
+    SYMBOL_SIZES "AlertTVThatPlayerPlayedRoulette=20")
+
+add_agbcc_module(B6556_TV_INTERVIEWBEFORE_NAMERATER tv_b6556_interviewbefore_namerater NO_APPEND
+    SOURCE tv DEFINES B6556_TV_INTERVIEWBEFORE_NAMERATER
+    SYMBOL_SIZES "InterviewBefore_NameRater=12")
+
+add_agbcc_module(B6556_TV_INTERVIEWBEFORE_CONTESTLIVEUPDATES tv_b6556_interviewbefore_contestliveupdates NO_APPEND
+    SOURCE tv DEFINES B6556_TV_INTERVIEWBEFORE_CONTESTLIVEUPDATES
+    SYMBOL_SIZES "InterviewBefore_ContestLiveUpdates=12")
+
+add_agbcc_module(B6556_TV_INTERVIEWBEFORE_3CHEERSFORPOKEBLOCKS tv_b6556_interviewbefore_3cheersforpokeblocks NO_APPEND
+    SOURCE tv DEFINES B6556_TV_INTERVIEWBEFORE_3CHEERSFORPOKEBLOCKS
+    SYMBOL_SIZES "InterviewBefore_3CheersForPokeblocks=12")
+
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -151,6 +169,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6490_after_resolveworldofmastersshow)\n"
     "    \"${C_BUILD_DIR}/tv_b6371_alerttvthatplayerplayedslotmachine.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6371_after_alerttvthatplayerplayedslotmachine)\n"
+    "    \"${C_BUILD_DIR}/tv_b6556_alerttvthatplayerplayedroulette.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6553_after_tv_alerttvthatplayerplayedroulette)\n"
     "    \"${C_BUILD_DIR}/tv_b6448_incrementdailyslotsuses.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6448_after_incrementdailyslotsuses)\n"
     "    \"${C_BUILD_DIR}/tv_b6451_incrementdailyrouletteuses.o\"(.text)\n"
@@ -173,6 +193,12 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6497_after_tv_sortpurchasesbyquantity)\n"
     "    \"${C_BUILD_DIR}/tv_b6366_interviewbefore_dummy.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6366_after_interviewbefore_dummy)\n"
+    "    \"${C_BUILD_DIR}/tv_b6556_interviewbefore_namerater.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6553_after_tv_interviewbefore_namerater)\n"
+    "    \"${C_BUILD_DIR}/tv_b6556_interviewbefore_contestliveupdates.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6553_after_tv_interviewbefore_contestliveupdates)\n"
+    "    \"${C_BUILD_DIR}/tv_b6556_interviewbefore_3cheersforpokeblocks.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6553_after_tv_interviewbefore_3cheersforpokeblocks)\n"
     "    \"${C_BUILD_DIR}/tv_b6522_ispartymonnicknamed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6522_after_ispartymonnicknamed)\n"
     "    \"${C_BUILD_DIR}/tv_b6426_isleadmonnicknamedornotenglish.o\"(.text)\n"
@@ -267,6 +293,10 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6522_ispartymonnicknamed.o"
         "${C_BUILD_DIR}/tv_b6522_tv_putnameratershowontheairifnicknamechanged.o"
         "${C_BUILD_DIR}/tv_b6550_interviewafter_fanclubletter.o"
+        "${C_BUILD_DIR}/tv_b6556_alerttvthatplayerplayedroulette.o"
+        "${C_BUILD_DIR}/tv_b6556_interviewbefore_namerater.o"
+        "${C_BUILD_DIR}/tv_b6556_interviewbefore_contestliveupdates.o"
+        "${C_BUILD_DIR}/tv_b6556_interviewbefore_3cheersforpokeblocks.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -312,4 +342,8 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6522_ispartymonnicknamed.o"
         "${C_BUILD_DIR}/tv_b6522_tv_putnameratershowontheairifnicknamechanged.o"
         "${C_BUILD_DIR}/tv_b6550_interviewafter_fanclubletter.o"
+        "${C_BUILD_DIR}/tv_b6556_alerttvthatplayerplayedroulette.o"
+        "${C_BUILD_DIR}/tv_b6556_interviewbefore_namerater.o"
+        "${C_BUILD_DIR}/tv_b6556_interviewbefore_contestliveupdates.o"
+        "${C_BUILD_DIR}/tv_b6556_interviewbefore_3cheersforpokeblocks.o"
     VERBATIM)

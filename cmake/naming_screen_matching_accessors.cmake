@@ -164,6 +164,12 @@ add_agbcc_module(B6550_NAMING_SCREEN_CHOOSE_NAME_OR_WORDS_SCREEN_APPLY_BG_PALS n
 add_agbcc_module(B6550_NAMING_SCREEN_CB2_NAMINGSCREEN naming_screen_b6550_cb2_namingscreen NO_APPEND
     SOURCE naming_screen DEFINES B6550_NAMING_SCREEN_CB2_NAMINGSCREEN
     SYMBOL_SIZES "CB2_NamingScreen=24")
+
+# batch6556: linked-and-ROM-proven pure C
+add_agbcc_module(B6556_NAMING_SCREEN_SWAPKEYBOARDPAGE naming_screen_b6556_swapkeyboardpage NO_APPEND
+    SOURCE naming_screen DEFINES B6556_NAMING_SCREEN_SWAPKEYBOARDPAGE
+    SYMBOL_SIZES "SwapKeyboardPage=24")
+
 set(B5774_NAMING_SCREEN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/naming_screen_matching_partial.ld")
 file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -231,6 +237,8 @@ file(WRITE "${B5774_NAMING_SCREEN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6458_after_keyboardkeyhandler_backspace)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6482_keyboardkeyhandler_ok.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6482_after_keyboardkeyhandler_ok)\n"
+    "    \"${C_BUILD_DIR}/naming_screen_b6556_swapkeyboardpage.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6553_after_naming_screen_swapkeyboardpage)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6442_inputinit.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/naming_screen.o\"(.text.b6442_after_inputinit)\n"
     "    \"${C_BUILD_DIR}/naming_screen_b6444_getinputevent.o\"(.text)\n"
@@ -329,6 +337,7 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6550_keyboardkeyhandler_character.o"
         "${C_BUILD_DIR}/naming_screen_b6550_choose_name_or_words_screen_apply_bg_pals.o"
         "${C_BUILD_DIR}/naming_screen_b6550_cb2_namingscreen.o"
+        "${C_BUILD_DIR}/naming_screen_b6556_swapkeyboardpage.o"
     DEPENDS "${ASM_BUILD_DIR}/naming_screen.o"
         "${C_BUILD_DIR}/naming_screen_ispageswapanimnotinprogress.o"
         "${C_BUILD_DIR}/naming_screen_setcursorpos.o"
@@ -382,4 +391,5 @@ add_custom_command(
         "${C_BUILD_DIR}/naming_screen_b6550_keyboardkeyhandler_character.o"
         "${C_BUILD_DIR}/naming_screen_b6550_choose_name_or_words_screen_apply_bg_pals.o"
         "${C_BUILD_DIR}/naming_screen_b6550_cb2_namingscreen.o"
+        "${C_BUILD_DIR}/naming_screen_b6556_swapkeyboardpage.o"
     VERBATIM)

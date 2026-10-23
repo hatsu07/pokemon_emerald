@@ -136,6 +136,16 @@ add_agbcc_module(B6550_UNION_ROOM_CHAT_LOADCHATMESSAGESWINDOW union_room_chat_b6
 add_agbcc_module(B6550_UNION_ROOM_CHAT_LOADKEYBOARDSWAPWINDOW union_room_chat_b6550_loadkeyboardswapwindow NO_APPEND
     SOURCE union_room_chat DEFINES B6550_UNION_ROOM_CHAT_LOADKEYBOARDSWAPWINDOW
     SYMBOL_SIZES "LoadKeyboardSwapWindow=48")
+
+# batch6556: linked-and-ROM-proven pure C
+add_agbcc_module(B6556_UNION_ROOM_CHAT_DISPLAY_MOVEKEYBOARDCURSOR union_room_chat_b6556_display_movekeyboardcursor NO_APPEND
+    SOURCE union_room_chat DEFINES B6556_UNION_ROOM_CHAT_DISPLAY_MOVEKEYBOARDCURSOR
+    SYMBOL_SIZES "Display_MoveKeyboardCursor=12")
+
+add_agbcc_module(B6556_UNION_ROOM_CHAT_DISPLAYSUBTASK_DONE union_room_chat_b6556_displaysubtask_done NO_APPEND
+    SOURCE union_room_chat DEFINES B6556_UNION_ROOM_CHAT_DISPLAYSUBTASK_DONE
+    SYMBOL_SIZES "DisplaySubtask_Done=4")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -197,12 +207,16 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_showkeyboardswapmenu)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6531_display_hidekeyboardswapmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_hidekeyboardswapmenu)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6556_display_movekeyboardcursor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6553_after_union_room_chat_display_movekeyboardcursor)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6531_display_returntokeyboard.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_returntokeyboard)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6531_display_printinputtext.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_printinputtext)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6531_display_printexitingchat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_printexitingchat)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6556_displaysubtask_done.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6553_after_union_room_chat_displaysubtask_done)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6458_hideyesnomenuwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6458_after_hideyesnomenuwindow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6417_destroyyesnomenuwindow.o\"(.text)\n"
@@ -289,6 +303,8 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6550_vblankcb_unionroomchatmain.o"
         "${C_BUILD_DIR}/union_room_chat_b6550_loadchatmessageswindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6550_loadkeyboardswapwindow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6556_display_movekeyboardcursor.o"
+        "${C_BUILD_DIR}/union_room_chat_b6556_displaysubtask_done.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -338,4 +354,6 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6550_vblankcb_unionroomchatmain.o"
         "${C_BUILD_DIR}/union_room_chat_b6550_loadchatmessageswindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6550_loadkeyboardswapwindow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6556_display_movekeyboardcursor.o"
+        "${C_BUILD_DIR}/union_room_chat_b6556_displaysubtask_done.o"
     VERBATIM)

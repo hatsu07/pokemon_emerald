@@ -4599,14 +4599,8 @@ _081A3EA8: .4byte gSpecialVar_Result
 _081A3EAC: .4byte 0x00000CA9
 	thumb_func_end CheckPartyIneligibility
 
-	thumb_func_start ValidateVisitingTrainer
-ValidateVisitingTrainer:
-	push {lr}
-	bl ValidateEReaderTrainer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ValidateVisitingTrainer
+
+    .section .text.b6553_after_frontier_util_validatevisitingtrainer, "ax", %progbits
 
 	thumb_func_start IncrementWinStreak
 IncrementWinStreak:

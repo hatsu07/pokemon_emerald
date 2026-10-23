@@ -9957,14 +9957,8 @@ _081B58A2:
 	bx r0
 	thumb_func_end UpdatePartyMonIconFrameAndBounce
 
-	thumb_func_start UpdatePartyMonIconFrame
-UpdatePartyMonIconFrame:
-	push {lr}
-	bl UpdateMonIconFrame
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end UpdatePartyMonIconFrame
+
+    .section .text.b6553_after_party_menu_updatepartymoniconframe, "ax", %progbits
 
 	thumb_func_start party_menu_held_item_object
 party_menu_held_item_object:

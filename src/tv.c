@@ -507,3 +507,25 @@ void SetPokemonAnglerSpecies(u16 value) { *( u16 *)((u8 *)sPokemonAnglerSpecies 
 #endif /* Batch6522 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6556: ROM-exact pure-C functions, original canonical owner. */
+
+#if defined(B6556_TV_INTERVIEWBEFORE_NAMERATER)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern void FindActiveBroadcastByShowType_SetScriptResult(u8);void InterviewBefore_NameRater(void){FindActiveBroadcastByShowType_SetScriptResult(5);}
+#endif /* B6556_TV_INTERVIEWBEFORE_NAMERATER */
+
+#if defined(B6556_TV_INTERVIEWBEFORE_CONTESTLIVEUPDATES)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern void FindActiveBroadcastByShowType_SetScriptResult(u8);void InterviewBefore_ContestLiveUpdates(void){FindActiveBroadcastByShowType_SetScriptResult(8);}
+#endif /* B6556_TV_INTERVIEWBEFORE_CONTESTLIVEUPDATES */
+
+#if defined(B6556_TV_INTERVIEWBEFORE_3CHEERSFORPOKEBLOCKS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern void FindActiveBroadcastByShowType_SetScriptResult(u8);void InterviewBefore_3CheersForPokeblocks(void){FindActiveBroadcastByShowType_SetScriptResult(9);}
+#endif /* B6556_TV_INTERVIEWBEFORE_3CHEERSFORPOKEBLOCKS */
+
+#if defined(B6556_TV_ALERTTVTHATPLAYERPLAYEDROULETTE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern u8 sFindThatGamerWhichGame;extern u16 sFindThatGamerCoinsSpent;void AlertTVThatPlayerPlayedRoulette(u16 coins){sFindThatGamerWhichGame=1;sFindThatGamerCoinsSpent=coins;}
+#endif /* B6556_TV_ALERTTVTHATPLAYERPLAYEDROULETTE */

@@ -540,3 +540,15 @@ u8 GetCurrentKeyboardPage(void) { return *( u8 *)((u8 *)sWork + 16); }
 #endif /* Batch6531 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6556: ROM-exact pure-C functions, original canonical owner. */
+
+#if defined(B6556_UNION_ROOM_CHAT_DISPLAYSUBTASK_DONE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+int DisplaySubtask_Done(void){return 0;}
+#endif /* B6556_UNION_ROOM_CHAT_DISPLAYSUBTASK_DONE */
+
+#if defined(B6556_UNION_ROOM_CHAT_DISPLAY_MOVEKEYBOARDCURSOR)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern void MoveUnionRoomChatKeyboardCursor(void);int Display_MoveKeyboardCursor(void){MoveUnionRoomChatKeyboardCursor();return 0;}
+#endif /* B6556_UNION_ROOM_CHAT_DISPLAY_MOVEKEYBOARDCURSOR */

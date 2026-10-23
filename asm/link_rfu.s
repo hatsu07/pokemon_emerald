@@ -5651,14 +5651,8 @@ _0800E7CC: .4byte Task_PlayerExchange
 
 	.section .text.b6435_after_linkrfu_createconnectionasparent, "ax", %progbits
 
-	thumb_func_start LinkRfu_StopManagerBeforeEnteringChat
-LinkRfu_StopManagerBeforeEnteringChat:
-	push {lr}
-	movs r0, #0
-	bl rfu_LMAN_stopManager
-	pop {r0}
-	bx r0
-	thumb_func_end LinkRfu_StopManagerBeforeEnteringChat
+
+    .section .text.b6553_after_link_rfu_linkrfu_stopmanagerbeforeenteringchat, "ax", %progbits
 
 	thumb_func_start MSCCallback_Child
 MSCCallback_Child:

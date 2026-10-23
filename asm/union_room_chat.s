@@ -2988,14 +2988,8 @@ _0801F5DC:
 	.align 2, 0
 	thumb_func_end Display_SwitchPages
 
-	thumb_func_start Display_MoveKeyboardCursor
-Display_MoveKeyboardCursor:
-	push {lr}
-	bl MoveUnionRoomChatKeyboardCursor
-	movs r0, #0
-	pop {r1}
-	bx r1
-	thumb_func_end Display_MoveKeyboardCursor
+
+    .section .text.b6553_after_union_room_chat_display_movekeyboardcursor, "ax", %progbits
 
 	thumb_func_start Display_AskQuitChatting
 Display_AskQuitChatting:
@@ -3702,11 +3696,8 @@ _0801FBE0:
 	.align 2, 0
 	thumb_func_end Display_AskConfirmLeaderLeave
 
-	thumb_func_start DisplaySubtask_Done
-DisplaySubtask_Done:
-	movs r0, #0
-	bx lr
-	thumb_func_end DisplaySubtask_Done
+
+    .section .text.b6553_after_union_room_chat_displaysubtask_done, "ax", %progbits
 
 	thumb_func_start AddYesNoMenuAt
 AddYesNoMenuAt:

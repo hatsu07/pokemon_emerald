@@ -200,6 +200,16 @@ add_agbcc_module(B6531_POKEMON_JUMP_ISPOKEMONJUMPSPECIESINPARTY pokemon_jump_b65
 add_agbcc_module(B6550_POKEMON_JUMP_CB2_POKEMONJUMP pokemon_jump_b6550_cb2_pokemonjump NO_APPEND
     SOURCE pokemon_jump DEFINES B6550_POKEMON_JUMP_CB2_POKEMONJUMP
     SYMBOL_SIZES "CB2_PokemonJump=24")
+
+# batch6556: linked-and-ROM-proven pure C
+add_agbcc_module(B6556_POKEMON_JUMP_ISPOKEJUMPCOUNTDOWNRUNNING pokemon_jump_b6556_ispokejumpcountdownrunning NO_APPEND
+    SOURCE pokemon_jump DEFINES B6556_POKEMON_JUMP_ISPOKEJUMPCOUNTDOWNRUNNING
+    SYMBOL_SIZES "IsPokeJumpCountdownRunning=12")
+
+add_agbcc_module(B6556_POKEMON_JUMP_ISPOKEJUMPGFXFUNCFINISHED pokemon_jump_b6556_ispokejumpgfxfuncfinished NO_APPEND
+    SOURCE pokemon_jump DEFINES B6556_POKEMON_JUMP_ISPOKEJUMPGFXFUNCFINISHED
+    SYMBOL_SIZES "IsPokeJumpGfxFuncFinished=24")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -279,12 +289,16 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6500_after_gfx_ismonintrobounceactive)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6470_startpokejumpcountdown.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6470_after_startpokejumpcountdown)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpcountdownrunning.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6553_after_pokemon_jump_ispokejumpcountdownrunning)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6470_freewindowsanddigitobj.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6470_after_freewindowsanddigitobj)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6363_initpokejumpgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_initpokejumpgfx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6480_setuppokejumpgfxfuncbyid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6480_after_setuppokejumpgfxfuncbyid)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpgfxfuncfinished.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6553_after_pokemon_jump_ispokejumpgfxfuncfinished)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6480_after_task_runpokejumpgfxfunc)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o\"(.text)\n"
@@ -416,6 +430,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6522_gameround_member.o"
         "${C_BUILD_DIR}/pokemon_jump_b6531_ispokemonjumpspeciesinparty.o"
         "${C_BUILD_DIR}/pokemon_jump_b6550_cb2_pokemonjump.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpcountdownrunning.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpgfxfuncfinished.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -486,4 +502,6 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6522_gameround_member.o"
         "${C_BUILD_DIR}/pokemon_jump_b6531_ispokemonjumpspeciesinparty.o"
         "${C_BUILD_DIR}/pokemon_jump_b6550_cb2_pokemonjump.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpcountdownrunning.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpgfxfuncfinished.o"
     VERBATIM)

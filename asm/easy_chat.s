@@ -3107,11 +3107,8 @@ _0811C3DC: .4byte sEasyChatScreen
 
 	.section .text.b6371_after_getwordselectlastrow, "ax", %progbits
 
-	thumb_func_start UnusedDummy
-UnusedDummy:
-	movs r0, #0
-	bx lr
-	thumb_func_end UnusedDummy
+
+    .section .text.b6553_after_easy_chat_unuseddummy, "ax", %progbits
 
 	thumb_func_start CanScrollUp
 CanScrollUp:
@@ -3198,15 +3195,8 @@ _0811C4B8:
 	.align 2, 0
 	thumb_func_end IsPhraseDifferentThanPlayerInput
 
-	thumb_func_start GetDisplayedPersonType
-GetDisplayedPersonType:
-	ldr r0, _0811C4C8
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x12]
-	bx lr
-	.align 2, 0
-_0811C4C8: .4byte sEasyChatScreen
-	thumb_func_end GetDisplayedPersonType
+
+    .section .text.b6553_after_easy_chat_getdisplayedpersontype, "ax", %progbits
 
 	thumb_func_start GetEachChatScreenTemplateId
 GetEachChatScreenTemplateId:
@@ -9079,15 +9069,8 @@ _0811F900: .4byte 0x864
 _0811F904: .4byte 0x866
 	thumb_func_end SetUnlockedEasyChatGroups
 
-	thumb_func_start GetNumUnlockedEasyChatGroups
-GetNumUnlockedEasyChatGroups:
-	ldr r0, _0811F910
-	ldr r0, [r0]
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0811F910: .4byte sWordData
-	thumb_func_end GetNumUnlockedEasyChatGroups
+
+    .section .text.b6553_after_easy_chat_getnumunlockedeasychatgroups, "ax", %progbits
 
 	.section .text.b6444_after_getunlockedeasychatgroupid, "ax", %progbits
 
@@ -9650,12 +9633,6 @@ _0811FE1C:
 _0811FE28: .4byte 0x0000FFFF
 	thumb_func_end InitQuestionnaireWords
 
-	thumb_func_start unref_sub_811BBF4
-unref_sub_811BBF4:
-	ldr r1, _0811FE34
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_0811FE34: .4byte sMonMarkingsMenu
-	thumb_func_end unref_sub_811BBF4
+
+    .section .text.b6553_after_easy_chat_unref_sub_811bbf4, "ax", %progbits
 

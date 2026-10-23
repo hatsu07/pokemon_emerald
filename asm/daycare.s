@@ -657,27 +657,8 @@ _0806FC04:
 	bx r0
 	thumb_func_end _TriggerPendingDaycareEgg
 
-	thumb_func_start _TriggerPendingDaycareMaleEgg
-_TriggerPendingDaycareMaleEgg:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl Random
-	movs r1, #0x8c
-	lsls r1, r1, #1
-	adds r4, r4, r1
-	movs r2, #0x80
-	lsls r2, r2, #8
-	adds r1, r2, #0
-	orrs r0, r1
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	str r0, [r4]
-	movs r0, #0x86
-	bl FlagSet
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end _TriggerPendingDaycareMaleEgg
+
+    .section .text.b6553_after_daycare__triggerpendingdaycaremaleegg, "ax", %progbits
 
 	.section .text.b6426_after_triggerpendingdaycareegg, "ax", %progbits
 

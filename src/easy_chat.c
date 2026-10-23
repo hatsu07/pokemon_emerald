@@ -872,3 +872,25 @@ u8 GetEasyChatBackupState(void) { return *( u8 *)((u8 *)sEasyChatScreen + 8); }
 #endif /* Batch6533 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6556: ROM-exact pure-C functions, original canonical owner. */
+
+#if defined(B6556_EASY_CHAT_UNUSEDDUMMY)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+int UnusedDummy(void){return 0;}
+#endif /* B6556_EASY_CHAT_UNUSEDDUMMY */
+
+#if defined(B6556_EASY_CHAT_UNREF_SUB_811BBF4)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern void *sMonMarkingsMenu;void unref_sub_811BBF4(void *p){sMonMarkingsMenu=p;}
+#endif /* B6556_EASY_CHAT_UNREF_SUB_811BBF4 */
+
+#if defined(B6556_EASY_CHAT_GETDISPLAYEDPERSONTYPE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern u8 *sEasyChatScreen;u8 GetDisplayedPersonType(void){return sEasyChatScreen[0x12];}
+#endif /* B6556_EASY_CHAT_GETDISPLAYEDPERSONTYPE */
+
+#if defined(B6556_EASY_CHAT_GETNUMUNLOCKEDEASYCHATGROUPS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern u8 *sWordData;u8 GetNumUnlockedEasyChatGroups(void){return sWordData[0];}
+#endif /* B6556_EASY_CHAT_GETNUMUNLOCKEDEASYCHATGROUPS */

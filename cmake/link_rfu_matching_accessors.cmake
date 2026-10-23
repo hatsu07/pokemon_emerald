@@ -250,6 +250,12 @@ add_agbcc_module(B6526_LINK_RFU_INITRFU link_rfu_b6526_initrfu NO_APPEND
 add_agbcc_module(B6550_LINK_RFU_CB2_RFUIDLE link_rfu_b6550_cb2_rfuidle NO_APPEND
     SOURCE link_rfu DEFINES B6550_LINK_RFU_CB2_RFUIDLE
     SYMBOL_SIZES "CB2_RfuIdle=24")
+
+# batch6556: linked-and-ROM-proven pure C
+add_agbcc_module(B6556_LINK_RFU_LINKRFU_STOPMANAGERBEFOREENTERINGCHAT link_rfu_b6556_linkrfu_stopmanagerbeforeenteringchat NO_APPEND
+    SOURCE link_rfu DEFINES B6556_LINK_RFU_LINKRFU_STOPMANAGERBEFOREENTERINGCHAT
+    SYMBOL_SIZES "LinkRfu_StopManagerBeforeEnteringChat=12")
+
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -299,6 +305,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6500_after_initchildrecvbuffers)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6435_linkrfu_createconnectionasparent.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_linkrfu_createconnectionasparent)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6556_linkrfu_stopmanagerbeforeenteringchat.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6553_after_link_rfu_linkrfu_stopmanagerbeforeenteringchat)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6442_createtask_parentsearchforchildren.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_createtask_parentsearchforchildren)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6442_cantryreconnectparent.o\"(.text)\n"
@@ -514,6 +522,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6525_rfu_berryblendersendheldkeys.o"
         "${C_BUILD_DIR}/link_rfu_b6526_initrfu.o"
         "${C_BUILD_DIR}/link_rfu_b6550_cb2_rfuidle.o"
+        "${C_BUILD_DIR}/link_rfu_b6556_linkrfu_stopmanagerbeforeenteringchat.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -600,4 +609,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6525_rfu_berryblendersendheldkeys.o"
         "${C_BUILD_DIR}/link_rfu_b6526_initrfu.o"
         "${C_BUILD_DIR}/link_rfu_b6550_cb2_rfuidle.o"
+        "${C_BUILD_DIR}/link_rfu_b6556_linkrfu_stopmanagerbeforeenteringchat.o"
     VERBATIM)

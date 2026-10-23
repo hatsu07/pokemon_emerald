@@ -239,6 +239,24 @@ add_agbcc_module(B6550_EASY_CHAT_CLOSEPROMPTAFTERDELETEALL easy_chat_b6550_close
 add_agbcc_module(B6550_EASY_CHAT_PRINTWORDSELECTROWSPAGEUP easy_chat_b6550_printwordselectrowspageup NO_APPEND
     SOURCE easy_chat DEFINES B6550_EASY_CHAT_PRINTWORDSELECTROWSPAGEUP
     SYMBOL_SIZES "PrintWordSelectRowsPageUp=52")
+
+# batch6556: linked-and-ROM-proven pure C
+add_agbcc_module(B6556_EASY_CHAT_UNUSEDDUMMY easy_chat_b6556_unuseddummy NO_APPEND
+    SOURCE easy_chat DEFINES B6556_EASY_CHAT_UNUSEDDUMMY
+    SYMBOL_SIZES "UnusedDummy=4")
+
+add_agbcc_module(B6556_EASY_CHAT_GETDISPLAYEDPERSONTYPE easy_chat_b6556_getdisplayedpersontype NO_APPEND
+    SOURCE easy_chat DEFINES B6556_EASY_CHAT_GETDISPLAYEDPERSONTYPE
+    SYMBOL_SIZES "GetDisplayedPersonType=12")
+
+add_agbcc_module(B6556_EASY_CHAT_GETNUMUNLOCKEDEASYCHATGROUPS easy_chat_b6556_getnumunlockedeasychatgroups NO_APPEND
+    SOURCE easy_chat DEFINES B6556_EASY_CHAT_GETNUMUNLOCKEDEASYCHATGROUPS
+    SYMBOL_SIZES "GetNumUnlockedEasyChatGroups=12")
+
+add_agbcc_module(B6556_EASY_CHAT_UNREF_SUB_811BBF4 easy_chat_b6556_unref_sub_811bbf4 NO_APPEND
+    SOURCE easy_chat DEFINES B6556_EASY_CHAT_UNREF_SUB_811BBF4
+    SYMBOL_SIZES "unref_sub_811BBF4=12")
+
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -310,8 +328,12 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectscrolloffset)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getwordselectlastrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectlastrow)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6556_unuseddummy.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6553_after_easy_chat_unuseddummy)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6502_canscrolldown.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6502_after_canscrolldown)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6556_getdisplayedpersontype.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6553_after_easy_chat_getdisplayedpersontype)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6414_didplayerinputquestionnairephrase1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_didplayerinputquestionnairephrase1)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_didplayerinputquestionnairephrase2.o\"(.text)\n"
@@ -396,6 +418,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6525_after_initeasychatscreenworddata)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6451_freeeasychatscreenworddata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6451_after_freeeasychatscreenworddata)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6556_getnumunlockedeasychatgroups.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6553_after_easy_chat_getnumunlockedeasychatgroups)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6444_getunlockedeasychatgroupid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6444_after_getunlockedeasychatgroupid)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6500_buffereasychatwordgroupname.o\"(.text)\n"
@@ -406,6 +430,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6455_after_getfooteroptionxoffset)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6458_initializeeasychatwordarray.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6458_after_initializeeasychatwordarray)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6556_unref_sub_811bbf4.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6553_after_easy_chat_unref_sub_811bbf4)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -494,6 +520,10 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6550_maincallback_easychatscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6550_closepromptafterdeleteall.o"
         "${C_BUILD_DIR}/easy_chat_b6550_printwordselectrowspageup.o"
+        "${C_BUILD_DIR}/easy_chat_b6556_unuseddummy.o"
+        "${C_BUILD_DIR}/easy_chat_b6556_getdisplayedpersontype.o"
+        "${C_BUILD_DIR}/easy_chat_b6556_getnumunlockedeasychatgroups.o"
+        "${C_BUILD_DIR}/easy_chat_b6556_unref_sub_811bbf4.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -577,4 +607,8 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6550_maincallback_easychatscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6550_closepromptafterdeleteall.o"
         "${C_BUILD_DIR}/easy_chat_b6550_printwordselectrowspageup.o"
+        "${C_BUILD_DIR}/easy_chat_b6556_unuseddummy.o"
+        "${C_BUILD_DIR}/easy_chat_b6556_getdisplayedpersontype.o"
+        "${C_BUILD_DIR}/easy_chat_b6556_getnumunlockedeasychatgroups.o"
+        "${C_BUILD_DIR}/easy_chat_b6556_unref_sub_811bbf4.o"
     VERBATIM)

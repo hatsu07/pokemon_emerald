@@ -98,6 +98,12 @@ add_agbcc_module(B6520_DAYCARE_GETDAYCARECOSTFORSELECTEDMON daycare_b6520_getday
 add_agbcc_module(B6550_DAYCARE_GETSELECTEDMONNICKANDSPECIES daycare_b6550_getselectedmonnickandspecies NO_APPEND
     SOURCE daycare DEFINES B6550_DAYCARE_GETSELECTEDMONNICKANDSPECIES
     SYMBOL_SIZES "GetSelectedMonNickAndSpecies=60")
+
+# batch6556: linked-and-ROM-proven pure C
+add_agbcc_module(B6556_DAYCARE__TRIGGERPENDINGDAYCAREMALEEGG daycare_b6556__triggerpendingdaycaremaleegg NO_APPEND
+    SOURCE daycare DEFINES B6556_DAYCARE__TRIGGERPENDINGDAYCAREMALEEGG
+    SYMBOL_SIZES "_TriggerPendingDaycareMaleEgg=40")
+
 set(B5771_DAYCARE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/daycare_matching_partial.ld")
 file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -135,6 +141,8 @@ file(WRITE "${B5771_DAYCARE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6435_after_cleardaycaremon)\n"
     "    \"${C_BUILD_DIR}/daycare_b6467_clearalldaycaredata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6467_after_clearalldaycaredata)\n"
+    "    \"${C_BUILD_DIR}/daycare_b6556__triggerpendingdaycaremaleegg.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6553_after_daycare__triggerpendingdaycaremaleegg)\n"
     "    \"${C_BUILD_DIR}/daycare_b6426_triggerpendingdaycareegg.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/daycare.o\"(.text.b6426_after_triggerpendingdaycareegg)\n"
     "    \"${C_BUILD_DIR}/daycare_b6435_triggerpendingdaycaremaleegg.o\"(.text)\n"
@@ -209,6 +217,7 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6520_getnumlevelsgainedfordaycaremon.o"
         "${C_BUILD_DIR}/daycare_b6520_getdaycarecostforselectedmon.o"
         "${C_BUILD_DIR}/daycare_b6550_getselectedmonnickandspecies.o"
+        "${C_BUILD_DIR}/daycare_b6556__triggerpendingdaycaremaleegg.o"
     DEPENDS "${ASM_BUILD_DIR}/daycare.o"
         "${C_BUILD_DIR}/daycare_getboxmonnick.o"
         "${C_BUILD_DIR}/daycare_getmonnick.o"
@@ -244,4 +253,5 @@ add_custom_command(
         "${C_BUILD_DIR}/daycare_b6520_getnumlevelsgainedfordaycaremon.o"
         "${C_BUILD_DIR}/daycare_b6520_getdaycarecostforselectedmon.o"
         "${C_BUILD_DIR}/daycare_b6550_getselectedmonnickandspecies.o"
+        "${C_BUILD_DIR}/daycare_b6556__triggerpendingdaycaremaleegg.o"
     VERBATIM)

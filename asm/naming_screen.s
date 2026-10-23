@@ -2342,20 +2342,8 @@ _080E39DE:
 
 	.section .text.b6482_after_keyboardkeyhandler_ok, "ax", %progbits
 
-	thumb_func_start SwapKeyboardPage
-SwapKeyboardPage:
-	ldr r0, _080E3AC8
-	ldr r0, [r0]
-	ldr r1, _080E3ACC
-	adds r0, r0, r1
-	movs r1, #4
-	strb r1, [r0]
-	movs r0, #1
-	bx lr
-	.align 2, 0
-_080E3AC8: .4byte sNamingScreen
-_080E3ACC: .4byte 0x00001E10
-	thumb_func_end SwapKeyboardPage
+
+    .section .text.b6553_after_naming_screen_swapkeyboardpage, "ax", %progbits
 
 	.section .text.b6442_after_inputinit, "ax", %progbits
 

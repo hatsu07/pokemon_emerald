@@ -398,3 +398,10 @@ u8 * GetMonNick(void * mon, u8 *dst) { u8 nick[20]; GetBoxMonData(mon,2,nick); r
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6556: ROM-exact pure-C functions, original canonical owner. */
+
+#if defined(B6556_DAYCARE__TRIGGERPENDINGDAYCAREMALEEGG)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
+extern u16 Random(void);extern void FlagSet(u16);void _TriggerPendingDaycareMaleEgg(void *daycare){*(u32*)((u8*)daycare+0x118)=(u16)(Random()|0x8000);FlagSet(0x86);}
+#endif /* B6556_DAYCARE__TRIGGERPENDINGDAYCAREMALEEGG */

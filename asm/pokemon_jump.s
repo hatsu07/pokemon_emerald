@@ -4563,14 +4563,8 @@ _0802CD34: .4byte 0x000081D0
 
 	.section .text.b6470_after_startpokejumpcountdown, "ax", %progbits
 
-	thumb_func_start IsPokeJumpCountdownRunning
-IsPokeJumpCountdownRunning:
-	push {lr}
-	bl IsMinigameCountdownRunning
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end IsPokeJumpCountdownRunning
+
+    .section .text.b6553_after_pokemon_jump_ispokejumpcountdownrunning, "ax", %progbits
 
 	thumb_func_start StartPokeJumpGfx
 StartPokeJumpGfx:
@@ -4604,20 +4598,8 @@ _0802CD9C: .4byte LoadPokeJumpGfx
 
 	.section .text.b6480_after_setuppokejumpgfxfuncbyid, "ax", %progbits
 
-	thumb_func_start IsPokeJumpGfxFuncFinished
-IsPokeJumpGfxFuncFinished:
-	ldr r0, _0802CDF8
-	ldr r0, [r0]
-	ldr r1, [r0]
-	movs r0, #1
-	eors r1, r0
-	rsbs r0, r1, #0
-	orrs r0, r1
-	lsrs r0, r0, #0x1f
-	bx lr
-	.align 2, 0
-_0802CDF8: .4byte sPokemonJumpGfx
-	thumb_func_end IsPokeJumpGfxFuncFinished
+
+    .section .text.b6553_after_pokemon_jump_ispokejumpgfxfuncfinished, "ax", %progbits
 
 	thumb_func_start SetUpPokeJumpGfxFunc
 SetUpPokeJumpGfxFunc:
