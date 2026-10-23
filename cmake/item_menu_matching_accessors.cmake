@@ -199,6 +199,12 @@ add_agbcc_module(B6628_ITEM_MENU_DISPLAYITEMMESSAGE item_menu_b6628_displayitemm
     SOURCE item_menu DEFINES B6628_ITEM_MENU_DISPLAYITEMMESSAGE
     SYMBOL_SIZES "DisplayItemMessage=112")
 
+# batch6631: one batch6630 linked-and-ROM-proven pure C
+add_agbcc_module(B6631_ITEM_MENU_PRINTITEMDEPOSITAMOUNT item_menu_b6631_printitemdepositamount NO_APPEND
+    SOURCE item_menu DEFINES B6631_ITEM_MENU_PRINTITEMDEPOSITAMOUNT
+    SYMBOL_SIZES "PrintItemDepositAmount=104")
+
+
 
 
 
@@ -259,6 +265,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.item_menu_after_setpocketlistpositions)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6628_displayitemmessage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6627_after_item_menu_displayitemmessage)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6631_printitemdepositamount.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6630_after_item_menu_printitemdepositamount)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6625_bagmenu_printitemquantity.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6624_after_item_menu_bagmenu_printitemquantity)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6538_getswitchbagpocketdirection.o\"(.text)\n"
@@ -395,6 +403,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6622_displaysellitempriceandconfirm.o"
         "${C_BUILD_DIR}/item_menu_b6625_bagmenu_printitemquantity.o"
         "${C_BUILD_DIR}/item_menu_b6628_displayitemmessage.o"
+        "${C_BUILD_DIR}/item_menu_b6631_printitemdepositamount.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -456,4 +465,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6622_displaysellitempriceandconfirm.o"
         "${C_BUILD_DIR}/item_menu_b6625_bagmenu_printitemquantity.o"
         "${C_BUILD_DIR}/item_menu_b6628_displayitemmessage.o"
+        "${C_BUILD_DIR}/item_menu_b6631_printitemdepositamount.o"
     VERBATIM)
