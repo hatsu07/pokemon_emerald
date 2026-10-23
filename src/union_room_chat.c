@@ -668,3 +668,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sDisplayWork;extern void AddStdMessageWindow(u8,u8);extern void CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
 u8 Display_PrintSavingDontTurnOff(u8 *p){switch(p[0]){case 0:AddStdMessageWindow(8,0);CopyWindowToVram(sDisplayWork[0x1e],3);p[0]++;break;case 1:return IsDma3ManagerBusyWithBgCopy();default:break;}return 1;}
 #endif /* B6715_UNION_ROOM_CHAT_DISPLAY_PRINTSAVINGDONTTURNOFF */
+
+
+/* batch6719: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6719_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPOS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sWork;extern u16 GetNumOverflowCharsInMessage(void);
+u16 GetLimitedMessageStartPos(void){u16 n=GetNumOverflowCharsInMessage();u8 *p=sWork+0x1a;u16 count=0;u32 i=0;if(count<n){do{if(*p==0xf9)++p;++p;count=(u16)(count+1);++i;}while(i<n);}return count;}
+#endif /* B6719_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPOS */

@@ -2100,41 +2100,8 @@ _0801EEAA:
 
     .section .text.b6572_after_union_room_chat_getlimitedmessagestartptr, "ax", %progbits
 
-	thumb_func_start GetLimitedMessageStartPos
-GetLimitedMessageStartPos:
-	push {r4, lr}
-	bl GetNumOverflowCharsInMessage
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	ldr r0, _0801EF7C
-	ldr r0, [r0]
-	adds r1, r0, #0
-	adds r1, #0x1a
-	movs r2, #0
-	movs r3, #0
-	cmp r2, r4
-	bhs _0801EF74
-_0801EF5E:
-	ldrb r0, [r1]
-	cmp r0, #0xf9
-	bne _0801EF66
-	adds r1, #1
-_0801EF66:
-	adds r1, #1
-	adds r0, r2, #1
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	adds r3, #1
-	cmp r3, r4
-	blo _0801EF5E
-_0801EF74:
-	adds r0, r2, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0801EF7C: .4byte sWork
-	thumb_func_end GetLimitedMessageStartPos
+	.section .text.b6719_after_getlimitedmessagestartpos, "ax", %progbits
+
 
 
 	.section .text.union_room_chat_after_getlastreceivedmessage, "ax", %progbits
