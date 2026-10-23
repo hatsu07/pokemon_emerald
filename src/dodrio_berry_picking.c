@@ -518,3 +518,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct {u32 lo;u32 hi;} Pair;typedef struct {u8 before[0x3308];Pair results[16];} Game;extern Game *sDodrioGame;
 void GetScoreResults(Pair *out,u8 i){Game *g=sDodrioGame;*out=g->results[i];}
 #endif /* B6665_DODRIO_BERRY_PICKING_GETSCORERESULTS */
+
+
+/* batch6667: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6667_DODRIO_BERRY_PICKING_DODRIOGAME_GETPRIZEITEMID)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 head[0x28];u8 active;u8 pad[0x29];u16 prizes[16][6];} Game;extern Game *sDodrioGame;
+u16 DodrioGame_GetPrizeItemId(void){return (u16)(sDodrioGame->prizes[sDodrioGame->active][0]+0x85);}
+#endif /* B6667_DODRIO_BERRY_PICKING_DODRIOGAME_GETPRIZEITEMID */

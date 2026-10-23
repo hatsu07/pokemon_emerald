@@ -5469,26 +5469,8 @@ _080273C0:
 	.section .text.b6661_after_resetpickstate, "ax", %progbits
 
 
-	thumb_func_start DodrioGame_GetPrizeItemId
-DodrioGame_GetPrizeItemId:
-	ldr r0, _0802740C
-	ldr r1, [r0]
-	adds r0, r1, #0
-	adds r0, #0x28
-	ldrb r2, [r0]
-	lsls r0, r2, #1
-	adds r0, r0, r2
-	lsls r0, r0, #2
-	adds r1, #0x52
-	adds r1, r1, r0
-	ldrh r0, [r1]
-	adds r0, #0x85
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bx lr
-	.align 2, 0
-_0802740C: .4byte sDodrioGame
-	thumb_func_end DodrioGame_GetPrizeItemId
+	.section .text.b6667_after_dodriogame_getprizeitemid, "ax", %progbits
+
 
 
 	.section .text.dodrio_berry_picking_after_getnumplayers, "ax", %progbits

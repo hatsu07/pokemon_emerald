@@ -147,6 +147,10 @@ add_agbcc_module(B6665_DODRIO_BERRY_PICKING_GETSCORERESULTS dodrio_berry_picking
     SOURCE dodrio_berry_picking DEFINES B6665_DODRIO_BERRY_PICKING_GETSCORERESULTS
     SYMBOL_SIZES "GetScoreResults=32")
 
+add_agbcc_module(B6667_DODRIO_BERRY_PICKING_DODRIOGAME_GETPRIZEITEMID dodrio_berry_picking_b6667_dodriogame_getprizeitemid NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6667_DODRIO_BERRY_PICKING_DODRIOGAME_GETPRIZEITEMID
+    SYMBOL_SIZES "DodrioGame_GetPrizeItemId=36")
+
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -192,6 +196,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6607_after_dodrio_berry_picking_istotalberriesmissedover10)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6661_resetpickstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6661_after_resetpickstate)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6667_dodriogame_getprizeitemid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6667_after_dodriogame_getprizeitemid)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_getnumplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.dodrio_berry_picking_after_getnumplayers)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6665_getberryresult.o\"(.text)\n"
@@ -300,6 +306,7 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6661_resetpickstate.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6665_getberryresult.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6665_getscoreresults.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6667_dodriogame_getprizeitemid.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -349,4 +356,5 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6661_resetpickstate.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6665_getberryresult.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6665_getscoreresults.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6667_dodriogame_getprizeitemid.o"
     VERBATIM)
