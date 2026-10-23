@@ -1725,34 +1725,8 @@ _081A2690: .4byte gStringVar4
 _081A2694: .4byte gText_KOsInARow
 	thumb_func_end ArenaPrintStreak
 
-	thumb_func_start ArenaPrintRecordStreak
-ArenaPrintRecordStreak:
-	push {r4, lr}
-	adds r4, r1, #0
-	adds r3, r2, #0
-	lsls r0, r0, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	ldr r1, _081A26C4
-	ldr r1, [r1]
-	lsrs r0, r0, #0x17
-	ldr r2, _081A26C8
-	adds r1, r1, r2
-	adds r1, r1, r0
-	ldrh r1, [r1]
-	ldr r0, _081A26CC
-	adds r2, r4, #0
-	bl ArenaPrintStreak
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A26C4: .4byte gSaveBlock2Ptr
-_081A26C8: .4byte 0x00000DDE
-_081A26CC: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
-	thumb_func_end ArenaPrintRecordStreak
+	.section .text.b6671_after_arenaprintrecordstreak, "ax", %progbits
+
 
 	.section .text.b6439_after_pikegetwinstreak, "ax", %progbits
 
@@ -2342,34 +2316,8 @@ _081A2C30: .4byte gStringVar4
 _081A2C34: .4byte gText_FloorsCleared
 	thumb_func_end PyramidPrintStreak
 
-	thumb_func_start PyramidGetWinStreak
-PyramidGetWinStreak:
-	push {r4, lr}
-	adds r4, r1, #0
-	adds r3, r2, #0
-	lsls r0, r0, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	ldr r1, _081A2C64
-	ldr r1, [r1]
-	lsrs r0, r0, #0x17
-	ldr r2, _081A2C68
-	adds r1, r1, r2
-	adds r1, r1, r0
-	ldrh r1, [r1]
-	ldr r0, _081A2C6C
-	adds r2, r4, #0
-	bl PyramidPrintStreak
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A2C64: .4byte gSaveBlock2Ptr
-_081A2C68: .4byte 0x00000E1E
-_081A2C6C: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
-	thumb_func_end PyramidGetWinStreak
+	.section .text.b6671_after_pyramidgetwinstreak, "ax", %progbits
+
 
 	.section .text.b6442_after_pyramid_getwinstreak, "ax", %progbits
 

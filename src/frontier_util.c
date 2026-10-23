@@ -323,3 +323,19 @@ extern u8 gRecordsWindowId[],gStringVar1[],gStringVar4[];extern void AddTextPrin
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 gRecordsWindowId[],gStringVar1[],gStringVar4[];extern void AddTextPrinterParameterized(u8,u8,const u8*,u8,u8,u8,u8);extern u8 *ConvertIntToDecimalStringN(u8*,s32,u8,u8),*StringExpandPlaceholders(u8*,const u8*);void PikePrintCleared(const u8 *first,const u8 *second,u16 value,u8 x,u8 y){u32 ys;u8 *wp;u8 window;u8 px;u32 py;ys=(u32)y<<24;wp=gRecordsWindowId;window=*wp;px=(u8)(x*8);py=(u8)((ys>>21)+2);AddTextPrinterParameterized(window,1,first,px,py,0,0);ConvertIntToDecimalStringN(gStringVar1,value,1,4);StringExpandPlaceholders(gStringVar4,second);AddTextPrinterParameterized(*wp,1,gStringVar4,(u8)(8*(x+5)),py,0,0);}
 #endif /* B6644_FRONTIER_UTIL_PIKEPRINTCLEARED */
+
+
+/* batch6671: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6671_FRONTIER_UTIL_ARENAPRINTRECORDSTREAK)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct {u8 pad[0xdde];u16 record[10];} Save;extern Save *gSaveBlock2Ptr;extern u8 gEasyChatWordJP_Conditions_Saikou_Copy1[];extern void ArenaPrintStreak(const u8*,u16,u8,u8);
+void ArenaPrintRecordStreak(u8 idx,u8 a,u8 b){u16 streak=gSaveBlock2Ptr->record[idx];ArenaPrintStreak(gEasyChatWordJP_Conditions_Saikou_Copy1,streak,a,b);}
+#endif /* B6671_FRONTIER_UTIL_ARENAPRINTRECORDSTREAK */
+
+
+/* batch6671: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6671_FRONTIER_UTIL_PYRAMIDGETWINSTREAK)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct {u8 pad[0xe1e];u16 record[10];} Save;extern Save *gSaveBlock2Ptr;extern u8 gEasyChatWordJP_Conditions_Saikou_Copy1[];extern void PyramidPrintStreak(const u8*,u16,u8,u8);
+void PyramidGetWinStreak(u8 idx,u8 a,u8 b){u16 streak=gSaveBlock2Ptr->record[idx];PyramidPrintStreak(gEasyChatWordJP_Conditions_Saikou_Copy1,streak,a,b);}
+#endif /* B6671_FRONTIER_UTIL_PYRAMIDGETWINSTREAK */
