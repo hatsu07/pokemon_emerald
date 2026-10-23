@@ -1586,59 +1586,8 @@ GetItemListPosition:
 _081AB8F4: .4byte gBagPosition
 	thumb_func_end GetItemListPosition
 
-	thumb_func_start DisplayItemMessage
-DisplayItemMessage:
-	push {r4, r5, r6, lr}
-	mov r6, sb
-	mov r5, r8
-	push {r5, r6}
-	sub sp, #0x10
-	adds r5, r0, #0
-	adds r6, r1, #0
-	mov r8, r2
-	mov sb, r3
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r6, r6, #0x18
-	lsrs r6, r6, #0x18
-	lsls r4, r5, #2
-	adds r4, r4, r5
-	lsls r4, r4, #3
-	ldr r0, _081AB964
-	adds r4, r4, r0
-	movs r0, #4
-	bl AddItemMessageWindow
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	strh r0, [r4, #0x14]
-	movs r1, #0x11
-	bl FillWindowPixelBuffer
-	bl GetPlayerTextSpeedDelay
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldrb r1, [r4, #0x14]
-	str r6, [sp]
-	str r0, [sp, #4]
-	mov r0, r8
-	str r0, [sp, #8]
-	mov r0, sb
-	str r0, [sp, #0xc]
-	adds r0, r5, #0
-	movs r2, #0xa
-	movs r3, #0xd
-	bl DisplayMessageAndContinueTask
-	movs r0, #1
-	bl ScheduleBgCopyTilemapToVram
-	add sp, #0x10
-	pop {r3, r4}
-	mov r8, r3
-	mov sb, r4
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AB964: .4byte sTaskWork1
-	thumb_func_end DisplayItemMessage
+
+    .section .text.b6627_after_item_menu_displayitemmessage, "ax", %progbits
 
 	thumb_func_start BagMenu_InitListsMenu
 BagMenu_InitListsMenu:

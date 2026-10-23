@@ -613,3 +613,10 @@ extern u8 *sWork;extern u16 gKeyRepeatStartDelay;extern void *Alloc(u32);extern 
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u32 StringLength_Multibyte(const u8*);extern void AddTextPrinterParameterized3(u8,u8,u8,u8,const u8*,u32,const u8*);void PrintTextEntryString(u16 x,const u8 *str,u8 fg,u8 bg,u8 shadow){u8 colors[3];colors[0]=fg;colors[1]=bg;colors[2]=shadow;StringLength_Multibyte(str);AddTextPrinterParameterized3(1,0,(u8)(x<<3),1,colors,(u32)-1,str);}
 #endif /* B6617_UNION_ROOM_CHAT_PRINTTEXTENTRYSTRING */
+
+/* batch6628: ROM-exact pure-C functions linked-proven by batch6627; original canonical owner. */
+
+#if defined(B6628_UNION_ROOM_CHAT_PRINTCHATMESSAGE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void FillWindowPixelRect(u8,u8,u8,u16,u8,u8);extern void AddTextPrinterParameterized3(u8,u8,u8,u8,const u8*,s32,const u8*);void PrintChatMessage(u16 x,const u8 *str,u8 pal){u8 colors[3];colors[0]=1;colors[1]=2+pal*2;colors[2]=3+pal*2;FillWindowPixelRect(0,17,0,(u16)(x*12),168,12);AddTextPrinterParameterized3(0,0,0,(u8)(x*12),colors,-1,str);}
+#endif /* B6628_UNION_ROOM_CHAT_PRINTCHATMESSAGE */

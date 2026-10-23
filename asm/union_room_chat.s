@@ -4118,53 +4118,8 @@ _08020128: .4byte sKeyboardPageTitleTexts
 
 	.section .text.b6442_after_hidekeyboardswapmenu, "ax", %progbits
 
-	thumb_func_start PrintChatMessage
-PrintChatMessage:
-	push {r4, r5, lr}
-	sub sp, #0x10
-	adds r5, r1, #0
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	lsls r2, r2, #0x18
-	add r3, sp, #0xc
-	movs r1, #1
-	strb r1, [r3]
-	lsrs r2, r2, #0x17
-	adds r1, r2, #2
-	strb r1, [r3, #1]
-	adds r1, r3, #0
-	adds r2, #3
-	strb r2, [r1, #2]
-	lsls r4, r0, #1
-	adds r4, r4, r0
-	lsls r3, r4, #0x12
-	lsrs r3, r3, #0x10
-	movs r0, #0xa8
-	str r0, [sp]
-	movs r0, #0xc
-	str r0, [sp, #4]
-	movs r0, #0
-	movs r1, #0x11
-	movs r2, #0
-	bl FillWindowPixelRect
-	lsls r4, r4, #0x1a
-	lsrs r4, r4, #0x18
-	add r0, sp, #0xc
-	str r0, [sp]
-	movs r0, #1
-	rsbs r0, r0, #0
-	str r0, [sp, #4]
-	str r5, [sp, #8]
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	adds r3, r4, #0
-	bl AddTextPrinterParameterized3
-	add sp, #0x10
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	thumb_func_end PrintChatMessage
+
+    .section .text.b6627_after_union_room_chat_printchatmessage, "ax", %progbits
 
 	thumb_func_start ResetGpuBgState
 ResetGpuBgState:

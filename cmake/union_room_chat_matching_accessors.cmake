@@ -190,6 +190,12 @@ add_agbcc_module(B6617_UNION_ROOM_CHAT_PRINTTEXTENTRYSTRING union_room_chat_b661
     SOURCE union_room_chat DEFINES B6617_UNION_ROOM_CHAT_PRINTTEXTENTRYSTRING
     SYMBOL_SIZES "PrintTextEntryString=72")
 
+# batch6628: two batch6627 linked-and-ROM-proven pure C
+add_agbcc_module(B6628_UNION_ROOM_CHAT_PRINTCHATMESSAGE union_room_chat_b6628_printchatmessage NO_APPEND
+    SOURCE union_room_chat DEFINES B6628_UNION_ROOM_CHAT_PRINTCHATMESSAGE
+    SYMBOL_SIZES "PrintChatMessage=92")
+
+
 
 
 
@@ -297,6 +303,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6616_after_union_room_chat_printtextentrystring)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6442_hidekeyboardswapmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6442_after_hidekeyboardswapmenu)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6628_printchatmessage.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6627_after_union_room_chat_printchatmessage)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6520_clearbg0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6520_after_clearbg0)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6442_loadchatunusedpaletteandclearbg3tile.o\"(.text)\n"
@@ -384,6 +392,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6586_hidestdmessagewindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6611_enterunionroomchat.o"
         "${C_BUILD_DIR}/union_room_chat_b6617_printtextentrystring.o"
+        "${C_BUILD_DIR}/union_room_chat_b6628_printchatmessage.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -444,4 +453,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6586_hidestdmessagewindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6611_enterunionroomchat.o"
         "${C_BUILD_DIR}/union_room_chat_b6617_printtextentrystring.o"
+        "${C_BUILD_DIR}/union_room_chat_b6628_printchatmessage.o"
     VERBATIM)

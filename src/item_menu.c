@@ -633,3 +633,10 @@ extern u8 sTaskWork1[],gStringVar1[],gStringVar4[],gText_ICanPayVar1[];extern u1
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 gBagPosition[],gStringVar1[],gStringVar4[],gText_xVar1[];extern u8 *ConvertIntToDecimalStringN(u8*,s32,u8,u8),*StringExpandPlaceholders(u8*,const u8*);extern void AddTextPrinterParameterized(u8,u8,const u8*,u8,u8,u8,u8);void BagMenu_PrintItemQuantity(u8 window,u16 qty){int x,width;if(gBagPosition[5]==3){x=4;width=3;}else{x=8;width=2;}ConvertIntToDecimalStringN(gStringVar1,(s16)qty,2,width);StringExpandPlaceholders(gStringVar4,gText_xVar1);AddTextPrinterParameterized(window,1,gStringVar4,x,2,0,0);}
 #endif /* B6625_ITEM_MENU_BAGMENU_PRINTITEMQUANTITY */
+
+/* batch6628: ROM-exact pure-C functions linked-proven by batch6627; original canonical owner. */
+
+#if defined(B6628_ITEM_MENU_DISPLAYITEMMESSAGE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sTaskWork1[];extern u8 AddItemMessageWindow(u8);extern void FillWindowPixelBuffer(u8,u8);extern u8 GetPlayerTextSpeedDelay(void);extern void DisplayMessageAndContinueTask(u8,u8,u8,u8,u8,u8,const u8*,void (*)(u8));extern void ScheduleBgCopyTilemapToVram(u8);void DisplayItemMessage(u8 task,u8 a,const u8 *msg,void (*cb)(u8)){u8 *t=sTaskWork1+task*40;u8 w=AddItemMessageWindow(4);*(u16*)(t+20)=w;FillWindowPixelBuffer(w,17);DisplayMessageAndContinueTask(task,t[20],10,13,a,GetPlayerTextSpeedDelay(),msg,cb);ScheduleBgCopyTilemapToVram(1);}
+#endif /* B6628_ITEM_MENU_DISPLAYITEMMESSAGE */
