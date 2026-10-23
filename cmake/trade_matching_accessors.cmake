@@ -140,6 +140,12 @@ add_agbcc_module(B6556_TRADE_CB2_INGAMETRADE trade_b6556_cb2_ingametrade NO_APPE
     SOURCE trade DEFINES B6556_TRADE_CB2_INGAMETRADE
     SYMBOL_SIZES "CB2_InGameTrade=32")
 
+# batch6573: three batch6572 linked-and-ROM-proven pure C
+add_agbcc_module(B6573_TRADE_RESTORENICKNAMESCOVEREDBYYESNO trade_b6573_restorenicknamescoveredbyyesno NO_APPEND
+    SOURCE trade DEFINES B6573_TRADE_RESTORENICKNAMESCOVEREDBYYESNO
+    SYMBOL_SIZES "RestoreNicknamesCoveredByYesNo=72")
+
+
 set(B5774_TRADE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/trade_matching_partial.ld")
 file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -171,6 +177,8 @@ file(WRITE "${B5774_TRADE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6403_after_setlinkdata)\n"
     "    \"${C_BUILD_DIR}/trade_b6531_setreadytotrade.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6531_after_setreadytotrade)\n"
+    "    \"${C_BUILD_DIR}/trade_b6573_restorenicknamescoveredbyyesno.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6572_after_trade_restorenicknamescoveredbyyesno)\n"
     "    \"${C_BUILD_DIR}/trade_b6550_cb_setselectedmons.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/trade.o\"(.text.b6550_after_cb_setselectedmons)\n"
     "    \"${C_BUILD_DIR}/trade_b6458_cb_printisthistradeokay.o\"(.text)\n"
@@ -284,6 +292,7 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6550_cb_setselectedmons.o"
         "${C_BUILD_DIR}/trade_b6550_vblankcb_tradeanim.o"
         "${C_BUILD_DIR}/trade_b6556_cb2_ingametrade.o"
+        "${C_BUILD_DIR}/trade_b6573_restorenicknamescoveredbyyesno.o"
     DEPENDS "${ASM_BUILD_DIR}/trade.o"
         "${C_BUILD_DIR}/trade_settradelinkstandbycallback.o"
         "${C_BUILD_DIR}/trade_tryenablenationaldexfromlinkpartner.o"
@@ -330,4 +339,5 @@ add_custom_command(
         "${C_BUILD_DIR}/trade_b6550_cb_setselectedmons.o"
         "${C_BUILD_DIR}/trade_b6550_vblankcb_tradeanim.o"
         "${C_BUILD_DIR}/trade_b6556_cb2_ingametrade.o"
+        "${C_BUILD_DIR}/trade_b6573_restorenicknamescoveredbyyesno.o"
     VERBATIM)

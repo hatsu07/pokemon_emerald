@@ -526,3 +526,10 @@ void LoadTradeAnimGfx(void) { TradeAnimInit_LoadGfx(); }
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
 extern void DoTradeAnim(void),RunTasks(void),RunTextPrinters(void),AnimateSprites(void),BuildOamBuffer(void),UpdatePaletteFade(void);void CB2_InGameTrade(void){DoTradeAnim();RunTasks();RunTextPrinters();AnimateSprites();BuildOamBuffer();UpdatePaletteFade();}
 #endif /* B6556_TRADE_CB2_INGAMETRADE */
+
+/* batch6573: ROM-exact pure-C functions linked-proven by batch6572; original canonical owner. */
+
+#if defined(B6573_TRADE_RESTORENICKNAMESCOVEREDBYYESNO)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sTradeMenu;extern void PutWindowTilemap(u8),CopyWindowToVram(u8,u8);void RestoreNicknamesCoveredByYesNo(void){s32 i;for(i=0;i<(s32)sTradeMenu[0x37]-4;i++){PutWindowTilemap(12+i);CopyWindowToVram(12+i,1);}}
+#endif /* B6573_TRADE_RESTORENICKNAMESCOVEREDBYYESNO */

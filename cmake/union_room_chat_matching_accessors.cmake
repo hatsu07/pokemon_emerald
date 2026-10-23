@@ -161,6 +161,16 @@ add_agbcc_module(B6570_UNION_ROOM_CHAT_DELETELASTMESSAGECHARACTER union_room_cha
     SOURCE union_room_chat DEFINES B6570_UNION_ROOM_CHAT_DELETELASTMESSAGECHARACTER
     SYMBOL_SIZES "DeleteLastMessageCharacter=44")
 
+# batch6573: three batch6572 linked-and-ROM-proven pure C
+add_agbcc_module(B6573_UNION_ROOM_CHAT_REGISTERTEXTATROW union_room_chat_b6573_registertextatrow NO_APPEND
+    SOURCE union_room_chat DEFINES B6573_UNION_ROOM_CHAT_REGISTERTEXTATROW
+    SYMBOL_SIZES "RegisterTextAtRow=48")
+
+add_agbcc_module(B6573_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPTR union_room_chat_b6573_getlimitedmessagestartptr NO_APPEND
+    SOURCE union_room_chat DEFINES B6573_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPTR
+    SYMBOL_SIZES "GetLimitedMessageStartPtr=48")
+
+
 
 
 
@@ -181,6 +191,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6569_after_union_room_chat_deletelastmessagecharacter)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6428_chatmessageisnotempty.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6428_after_chatmessageisnotempty)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6573_registertextatrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6572_after_union_room_chat_registertextatrow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6480_saveregisteredtexts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6480_after_saveregisteredtexts)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6559_getregisteredtextbyrow.o\"(.text)\n"
@@ -211,6 +223,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6437_after_getlengthofmessageentry)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6397_getbufferselectionregion.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6397_after_getbufferselectionregion)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6573_getlimitedmessagestartptr.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6572_after_union_room_chat_getlimitedmessagestartptr)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getlastreceivedmessage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getlastreceivedmessage)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6363_getreceivedplayerindex.o\"(.text)\n"
@@ -332,6 +346,8 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6559_getregisteredtextbyrow.o"
         "${C_BUILD_DIR}/union_room_chat_b6563_cb2_unionroomchatmain.o"
         "${C_BUILD_DIR}/union_room_chat_b6570_deletelastmessagecharacter.o"
+        "${C_BUILD_DIR}/union_room_chat_b6573_registertextatrow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6573_getlimitedmessagestartptr.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -386,4 +402,6 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6559_getregisteredtextbyrow.o"
         "${C_BUILD_DIR}/union_room_chat_b6563_cb2_unionroomchatmain.o"
         "${C_BUILD_DIR}/union_room_chat_b6570_deletelastmessagecharacter.o"
+        "${C_BUILD_DIR}/union_room_chat_b6573_registertextatrow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6573_getlimitedmessagestartptr.o"
     VERBATIM)

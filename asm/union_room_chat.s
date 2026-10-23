@@ -1981,30 +1981,8 @@ _0801EBD0: .4byte sCaseToggleTable
 
 	.section .text.b6428_after_chatmessageisnotempty, "ax", %progbits
 
-	thumb_func_start RegisterTextAtRow
-RegisterTextAtRow:
-	push {r4, lr}
-	bl GetLimitedMessageStartPtr
-	adds r1, r0, #0
-	ldr r4, _0801EC1C
-	ldr r0, [r4]
-	ldrb r3, [r0, #0x12]
-	lsls r2, r3, #2
-	adds r2, r2, r3
-	lsls r2, r2, #2
-	adds r2, r2, r3
-	adds r2, #0xb9
-	adds r0, r0, r2
-	bl StringCopy
-	ldr r1, [r4]
-	movs r0, #1
-	strb r0, [r1, #0x18]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801EC1C: .4byte sWork
-	thumb_func_end RegisterTextAtRow
+
+    .section .text.b6572_after_union_room_chat_registertextatrow, "ax", %progbits
 
 	thumb_func_start ResetMessageEntryBuffer
 ResetMessageEntryBuffer:
@@ -2181,35 +2159,8 @@ _0801EEAA:
 
 	.section .text.b6397_after_getbufferselectionregion, "ax", %progbits
 
-	thumb_func_start GetLimitedMessageStartPtr
-GetLimitedMessageStartPtr:
-	push {lr}
-	bl GetNumOverflowCharsInMessage
-	lsls r0, r0, #0x10
-	lsrs r2, r0, #0x10
-	ldr r0, _0801EF40
-	ldr r0, [r0]
-	adds r1, r0, #0
-	adds r1, #0x1a
-	cmp r2, #0
-	beq _0801EF3A
-_0801EF2A:
-	ldrb r0, [r1]
-	cmp r0, #0xf9
-	bne _0801EF32
-	adds r1, #1
-_0801EF32:
-	adds r1, #1
-	subs r2, #1
-	cmp r2, #0
-	bne _0801EF2A
-_0801EF3A:
-	adds r0, r1, #0
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0801EF40: .4byte sWork
-	thumb_func_end GetLimitedMessageStartPtr
+
+    .section .text.b6572_after_union_room_chat_getlimitedmessagestartptr, "ax", %progbits
 
 	thumb_func_start GetLimitedMessageStartPos
 GetLimitedMessageStartPos:

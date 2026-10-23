@@ -3832,44 +3832,8 @@ _08078C9C: .4byte 0x0000BBCC
 _08078CA0: .4byte sTradeMenu
 	thumb_func_end CB_ProcessConfirmTradeInput
 
-	thumb_func_start RestoreNicknamesCoveredByYesNo
-RestoreNicknamesCoveredByYesNo:
-	push {r4, r5, r6, lr}
-	movs r5, #0
-	ldr r0, _08078CE8
-	ldr r0, [r0]
-	adds r0, #0x37
-	ldrb r0, [r0]
-	subs r0, #4
-	cmp r5, r0
-	bge _08078CE0
-	movs r6, #0xc0
-	lsls r6, r6, #0x14
-_08078CBA:
-	lsrs r4, r6, #0x18
-	adds r0, r4, #0
-	bl PutWindowTilemap
-	adds r0, r4, #0
-	movs r1, #1
-	bl CopyWindowToVram
-	movs r0, #0x80
-	lsls r0, r0, #0x11
-	adds r6, r6, r0
-	adds r5, #1
-	ldr r0, _08078CE8
-	ldr r0, [r0]
-	adds r0, #0x37
-	ldrb r0, [r0]
-	subs r0, #4
-	cmp r5, r0
-	blt _08078CBA
-_08078CE0:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08078CE8: .4byte sTradeMenu
-	thumb_func_end RestoreNicknamesCoveredByYesNo
+
+    .section .text.b6572_after_trade_restorenicknamescoveredbyyesno, "ax", %progbits
 
 	thumb_func_start CB_ProcessCancelTradeInput
 CB_ProcessCancelTradeInput:

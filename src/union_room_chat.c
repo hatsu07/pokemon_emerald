@@ -573,3 +573,15 @@ extern void RunTasks(void),RunDisplaySubtasks(void),AnimateSprites(void),BuildOa
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *sWork;extern u8 *GetLastCharOfMessagePtr(void);void DeleteLastMessageCharacter(void){sWork[0x14]=sWork[0x15];if(sWork[0x15]){*GetLastCharOfMessagePtr()=0xff;sWork[0x15]--;}}
 #endif /* B6570_UNION_ROOM_CHAT_DELETELASTMESSAGECHARACTER */
+
+/* batch6573: ROM-exact pure-C functions linked-proven by batch6572; original canonical owner. */
+
+#if defined(B6573_UNION_ROOM_CHAT_REGISTERTEXTATROW)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sWork;extern u8 *GetLimitedMessageStartPtr(void),*StringCopy(u8*,const u8*);void RegisterTextAtRow(void){u8 *text=GetLimitedMessageStartPtr();u8 *work=sWork;u32 row=work[0x12];StringCopy(work+0xb9+row*21,text);sWork[0x18]=1;}
+#endif /* B6573_UNION_ROOM_CHAT_REGISTERTEXTATROW */
+
+#if defined(B6573_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPTR)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sWork;extern u16 GetNumOverflowCharsInMessage(void);u8 *GetLimitedMessageStartPtr(void){u32 n=GetNumOverflowCharsInMessage();u8 *p=sWork+26;while(n){if(*p==249)p++;p++;n--;}return p;}
+#endif /* B6573_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPTR */
