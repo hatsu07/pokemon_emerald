@@ -971,28 +971,8 @@ _08024F18:
 
 	.section .text.b6522_after_waitendgame_member, "ax", %progbits
 
-	thumb_func_start AllLinkBlocksReceived
-AllLinkBlocksReceived:
-	push {r4, lr}
-	bl GetBlockReceivedStatus
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	bl GetLinkPlayerCountAsBitFlags
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r4, r0
-	beq _08024F54
-	movs r0, #0
-	b _08024F5A
-_08024F54:
-	bl ResetBlockReceivedFlags
-	movs r0, #1
-_08024F5A:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end AllLinkBlocksReceived
+
+    .section .text.b6598_after_dodrio_berry_picking_alllinkblocksreceived, "ax", %progbits
 
 	thumb_func_start InitResults_Leader
 InitResults_Leader:

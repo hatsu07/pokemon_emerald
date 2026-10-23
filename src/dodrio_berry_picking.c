@@ -472,3 +472,10 @@ void FreeAllWindowBuffers_(void) { FreeAllWindowBuffers(); }
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 sDodrioBerryPickingPlayerIdAtColumn[],*sDodrioGame;u8 GetPlayerIdAtColumn(u8 col){u8 *p=sDodrioBerryPickingPlayerIdAtColumn;u32 row=sDodrioGame[0x24]-1;u32 off=row*11;return p[col+off];}
 #endif /* B6576_DODRIO_BERRY_PICKING_GETPLAYERIDATCOLUMN */
+
+/* batch6599: ROM-exact pure-C functions linked-proven by batch6598; original canonical owner. */
+
+#if defined(B6599_DODRIO_BERRY_PICKING_ALLLINKBLOCKSRECEIVED)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u32 GetBlockReceivedStatus(void),GetLinkPlayerCountAsBitFlags(void);extern void ResetBlockReceivedFlags(void);u8 AllLinkBlocksReceived(void){u8 a=(u8)GetBlockReceivedStatus();u8 b=(u8)GetLinkPlayerCountAsBitFlags();if(a==b){ResetBlockReceivedFlags();return 1;}return 0;}
+#endif /* B6599_DODRIO_BERRY_PICKING_ALLLINKBLOCKSRECEIVED */

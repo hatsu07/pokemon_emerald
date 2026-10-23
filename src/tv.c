@@ -564,3 +564,20 @@ extern void UpdateTimeBeforeMassOutbreak(u16),UpdateMassOutbreakTimeLeft(u16),Up
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *gSaveBlock1Ptr;u8 IsAddingPokeNewsDisallowed(u8 id){u8 i;if(id==0)return 1;for(i=0;i<16;i++)if(*(gSaveBlock1Ptr+(i<<2)+0x2b50)==id)return 1;return 0;}
 #endif /* B6592_TV_ISADDINGPOKENEWSDISALLOWED */
+
+/* batch6599: ROM-exact pure-C functions linked-proven by batch6598; original canonical owner. */
+
+#if defined(B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_2)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gSaveBlock1Ptr;extern u8 sTaskWork10;extern u8 FindEmptyTVSlotWithinFirstFiveShowsOfArray(u8*);void ContestLiveUpdates_BeforeInterview_2(u8 arg){u8 *p=gSaveBlock1Ptr+0x2b2c;sTaskWork10=FindEmptyTVSlotWithinFirstFiveShowsOfArray(gSaveBlock1Ptr+0x27cc);if((s8)sTaskWork10!=-1)*(u8*)(p+0xe)=arg;}
+#endif /* B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_2 */
+
+#if defined(B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_3)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gSaveBlock1Ptr;extern u8 sTaskWork10;extern u8 FindEmptyTVSlotWithinFirstFiveShowsOfArray(u8*);void ContestLiveUpdates_BeforeInterview_3(u8 arg){u8 *p=gSaveBlock1Ptr+0x2b2c;sTaskWork10=FindEmptyTVSlotWithinFirstFiveShowsOfArray(gSaveBlock1Ptr+0x27cc);if((s8)sTaskWork10!=-1)*(u8*)(p+0xf)=arg;}
+#endif /* B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_3 */
+
+#if defined(B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_4)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gSaveBlock1Ptr;extern u8 sTaskWork10;extern u8 FindEmptyTVSlotWithinFirstFiveShowsOfArray(u8*);void ContestLiveUpdates_BeforeInterview_4(u16 arg){u8 *p=gSaveBlock1Ptr+0x2b2c;sTaskWork10=FindEmptyTVSlotWithinFirstFiveShowsOfArray(gSaveBlock1Ptr+0x27cc);if((s8)sTaskWork10!=-1)*(u16*)(p+0x10)=arg;}
+#endif /* B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_4 */

@@ -314,6 +314,12 @@ add_agbcc_module(B6595_EASY_CHAT_STARTEASYCHATSCREEN easy_chat_b6595_starteasych
     SOURCE easy_chat DEFINES B6595_EASY_CHAT_STARTEASYCHATSCREEN
     SYMBOL_SIZES "StartEasyChatScreen=28")
 
+# batch6599: five batch6598 linked-and-ROM-proven pure C
+add_agbcc_module(B6599_EASY_CHAT_GETEACHCHATSCREENTEMPLATEID easy_chat_b6599_geteachchatscreentemplateid NO_APPEND
+    SOURCE easy_chat DEFINES B6599_EASY_CHAT_GETEACHCHATSCREENTEMPLATEID
+    SYMBOL_SIZES "GetEachChatScreenTemplateId=44")
+
+
 
 
 
@@ -410,6 +416,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6565_after_easy_chat_footerhasfouroptions_)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6556_getdisplayedpersontype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6553_after_easy_chat_getdisplayedpersontype)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6599_geteachchatscreentemplateid.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6598_after_easy_chat_geteachchatscreentemplateid)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6414_didplayerinputquestionnairephrase1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6414_after_didplayerinputquestionnairephrase1)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6417_didplayerinputquestionnairephrase2.o\"(.text)\n"
@@ -625,6 +633,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6586_startmaincursoranim.o"
         "${C_BUILD_DIR}/easy_chat_b6586_getnumwordsinselectedgroup.o"
         "${C_BUILD_DIR}/easy_chat_b6595_starteasychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6599_geteachchatscreentemplateid.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -725,4 +734,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6586_startmaincursoranim.o"
         "${C_BUILD_DIR}/easy_chat_b6586_getnumwordsinselectedgroup.o"
         "${C_BUILD_DIR}/easy_chat_b6595_starteasychatscreen.o"
+        "${C_BUILD_DIR}/easy_chat_b6599_geteachchatscreentemplateid.o"
     VERBATIM)

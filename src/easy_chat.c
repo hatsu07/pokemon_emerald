@@ -969,3 +969,10 @@ extern u8 *sScreenControl;void StartMainCursorAnim(void){u8 *obj=*(u8 **)(sScree
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 typedef struct {void (*callback)(u8);u32 data0;u16 data[16];} T;extern T gTasks[];void StartEasyChatScreen(u8 id,void (*f)(u8)){gTasks[id].callback=f;gTasks[id].data[0]=0;}
 #endif /* B6595_EASY_CHAT_STARTEASYCHATSCREEN */
+
+/* batch6599: ROM-exact pure-C functions linked-proven by batch6598; original canonical owner. */
+
+#if defined(B6599_EASY_CHAT_GETEACHCHATSCREENTEMPLATEID)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sEasyChatScreenTemplates[];u8 GetEachChatScreenTemplateId(u8 id){u32 i;for(i=0;i<=20;i++)if(sEasyChatScreenTemplates[24*i]==id)return i;return 0;}
+#endif /* B6599_EASY_CHAT_GETEACHCHATSCREENTEMPLATEID */

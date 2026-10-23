@@ -1834,101 +1834,14 @@ _080ED948: .4byte sTaskWork10
 _080ED94C: .4byte 0x00002B2C
 	thumb_func_end ContestLiveUpdates_BeforeInterview_1
 
-	thumb_func_start ContestLiveUpdates_BeforeInterview_2
-ContestLiveUpdates_BeforeInterview_2:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r0, _080ED980
-	ldr r0, [r0]
-	ldr r1, _080ED984
-	adds r4, r0, r1
-	ldr r1, _080ED988
-	adds r0, r0, r1
-	bl FindEmptyTVSlotWithinFirstFiveShowsOfArray
-	ldr r1, _080ED98C
-	strb r0, [r1]
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	movs r1, #1
-	rsbs r1, r1, #0
-	cmp r0, r1
-	beq _080ED978
-	strb r5, [r4, #0xe]
-_080ED978:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ED980: .4byte gSaveBlock1Ptr
-_080ED984: .4byte 0x00002B2C
-_080ED988: .4byte 0x000027CC
-_080ED98C: .4byte sTaskWork10
-	thumb_func_end ContestLiveUpdates_BeforeInterview_2
 
-	thumb_func_start ContestLiveUpdates_BeforeInterview_3
-ContestLiveUpdates_BeforeInterview_3:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r0, _080ED9C0
-	ldr r0, [r0]
-	ldr r1, _080ED9C4
-	adds r4, r0, r1
-	ldr r1, _080ED9C8
-	adds r0, r0, r1
-	bl FindEmptyTVSlotWithinFirstFiveShowsOfArray
-	ldr r1, _080ED9CC
-	strb r0, [r1]
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	movs r1, #1
-	rsbs r1, r1, #0
-	cmp r0, r1
-	beq _080ED9B8
-	strb r5, [r4, #0xf]
-_080ED9B8:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080ED9C0: .4byte gSaveBlock1Ptr
-_080ED9C4: .4byte 0x00002B2C
-_080ED9C8: .4byte 0x000027CC
-_080ED9CC: .4byte sTaskWork10
-	thumb_func_end ContestLiveUpdates_BeforeInterview_3
+    .section .text.b6598_after_tv_contestliveupdates_beforeinterview_2, "ax", %progbits
 
-	thumb_func_start ContestLiveUpdates_BeforeInterview_4
-ContestLiveUpdates_BeforeInterview_4:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x10
-	lsrs r5, r0, #0x10
-	ldr r0, _080EDA00
-	ldr r0, [r0]
-	ldr r1, _080EDA04
-	adds r4, r0, r1
-	ldr r1, _080EDA08
-	adds r0, r0, r1
-	bl FindEmptyTVSlotWithinFirstFiveShowsOfArray
-	ldr r1, _080EDA0C
-	strb r0, [r1]
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	movs r1, #1
-	rsbs r1, r1, #0
-	cmp r0, r1
-	beq _080ED9F8
-	strh r5, [r4, #0x10]
-_080ED9F8:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EDA00: .4byte gSaveBlock1Ptr
-_080EDA04: .4byte 0x00002B2C
-_080EDA08: .4byte 0x000027CC
-_080EDA0C: .4byte sTaskWork10
-	thumb_func_end ContestLiveUpdates_BeforeInterview_4
+
+    .section .text.b6598_after_tv_contestliveupdates_beforeinterview_3, "ax", %progbits
+
+
+    .section .text.b6598_after_tv_contestliveupdates_beforeinterview_4, "ax", %progbits
 
 	thumb_func_start ContestLiveUpdates_BeforeInterview_5
 ContestLiveUpdates_BeforeInterview_5:

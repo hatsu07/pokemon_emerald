@@ -169,6 +169,20 @@ add_agbcc_module(B6592_TV_ISADDINGPOKENEWSDISALLOWED tv_b6592_isaddingpokenewsdi
     SOURCE tv DEFINES B6592_TV_ISADDINGPOKENEWSDISALLOWED
     SYMBOL_SIZES "IsAddingPokeNewsDisallowed=60")
 
+# batch6599: five batch6598 linked-and-ROM-proven pure C
+add_agbcc_module(B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_2 tv_b6599_contestliveupdates_beforeinterview_2 NO_APPEND
+    SOURCE tv DEFINES B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_2
+    SYMBOL_SIZES "ContestLiveUpdates_BeforeInterview_2=64")
+
+add_agbcc_module(B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_3 tv_b6599_contestliveupdates_beforeinterview_3 NO_APPEND
+    SOURCE tv DEFINES B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_3
+    SYMBOL_SIZES "ContestLiveUpdates_BeforeInterview_3=64")
+
+add_agbcc_module(B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_4 tv_b6599_contestliveupdates_beforeinterview_4 NO_APPEND
+    SOURCE tv DEFINES B6599_TV_CONTESTLIVEUPDATES_BEFOREINTERVIEW_4
+    SYMBOL_SIZES "ContestLiveUpdates_BeforeInterview_4=64")
+
+
 
 
 
@@ -189,6 +203,12 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6406_after_tv_store_id_3x)\n"
     "    \"${C_BUILD_DIR}/tv_b6462_tv_store_id_2x.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6462_after_tv_store_id_2x)\n"
+    "    \"${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6598_after_tv_contestliveupdates_beforeinterview_2)\n"
+    "    \"${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_3.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6598_after_tv_contestliveupdates_beforeinterview_3)\n"
+    "    \"${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_4.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6598_after_tv_contestliveupdates_beforeinterview_4)\n"
     "    \"${C_BUILD_DIR}/tv_b6550_interviewafter_fanclubletter.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6550_after_interviewafter_fanclubletter)\n"
     "    \"${C_BUILD_DIR}/tv_noop_interview_b6085.o\"(.text)\n"
@@ -342,6 +362,9 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6570_incrementdailypickedberries.o"
         "${C_BUILD_DIR}/tv_b6586_updatetvshowsperday.o"
         "${C_BUILD_DIR}/tv_b6592_isaddingpokenewsdisallowed.o"
+        "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_2.o"
+        "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_3.o"
+        "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_4.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -396,4 +419,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6570_incrementdailypickedberries.o"
         "${C_BUILD_DIR}/tv_b6586_updatetvshowsperday.o"
         "${C_BUILD_DIR}/tv_b6592_isaddingpokenewsdisallowed.o"
+        "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_2.o"
+        "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_3.o"
+        "${C_BUILD_DIR}/tv_b6599_contestliveupdates_beforeinterview_4.o"
     VERBATIM)

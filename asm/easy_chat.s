@@ -3131,33 +3131,8 @@ _0811C4B8:
 
     .section .text.b6553_after_easy_chat_getdisplayedpersontype, "ax", %progbits
 
-	thumb_func_start GetEachChatScreenTemplateId
-GetEachChatScreenTemplateId:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r3, r0, #0x18
-	movs r1, #0
-	ldr r2, _0811C4E4
-_0811C4D6:
-	ldrb r0, [r2]
-	cmp r0, r3
-	bne _0811C4E8
-	lsls r0, r1, #0x18
-	lsrs r0, r0, #0x18
-	b _0811C4F2
-	.align 2, 0
-_0811C4E4: .4byte sEasyChatScreenTemplates
-_0811C4E8:
-	adds r2, #0x18
-	adds r1, #1
-	cmp r1, #0x14
-	bls _0811C4D6
-	movs r0, #0
-_0811C4F2:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GetEachChatScreenTemplateId
+
+    .section .text.b6598_after_easy_chat_geteachchatscreentemplateid, "ax", %progbits
 
 	thumb_func_start IsCurrentPhraseEmpty
 IsCurrentPhraseEmpty:
