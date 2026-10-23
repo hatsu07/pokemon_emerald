@@ -1241,3 +1241,10 @@ u32 ScrCmd_vcall_if(u8 *ctx) { u8 *pc=*(u8 **)(ctx+8); u8 cond=*pc; u32 target; 
 #endif /* Batch6533 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6611: ROM-exact pure-C functions linked-proven by batch6610; original canonical owner. */
+
+#if defined(B6611_SCRCMD_SCRCMD_BUFFERLEADMONSPECIESNAME)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gScriptStringVarPointers[],gPlayerParty[],gSpeciesNames[];extern u8 GetLeadMonIndex(void);extern u32 GetMonData(void*,u32,void*);extern u8 *StringCopy(u8*,const u8*);u8 ScrCmd_bufferleadmonspeciesname(u8 *ctx){u8 *p=*(u8**)(ctx+8);u8 dest=*p;*(u8**)(ctx+8)=p+1;StringCopy(gScriptStringVarPointers[dest],gSpeciesNames+6*GetMonData(gPlayerParty+100*GetLeadMonIndex(),11,0));return 0;}
+#endif /* B6611_SCRCMD_SCRCMD_BUFFERLEADMONSPECIESNAME */

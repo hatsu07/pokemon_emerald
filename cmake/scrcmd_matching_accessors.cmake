@@ -479,6 +479,12 @@ add_agbcc_module(B6550_SCRCMD_SCRCMD_COMPARE_VAR_TO_VALUE scrcmd_b6550_scrcmd_co
 add_agbcc_module(B6550_SCRCMD_SCRCMD_APPLYMOVEMENT_AT scrcmd_b6550_scrcmd_applymovement_at NO_APPEND
     SOURCE scrcmd DEFINES B6550_SCRCMD_SCRCMD_APPLYMOVEMENT_AT
     SYMBOL_SIZES "ScrCmd_applymovement_at=68")
+
+# batch6611: two batch6610 linked-and-ROM-proven pure C
+add_agbcc_module(B6611_SCRCMD_SCRCMD_BUFFERLEADMONSPECIESNAME scrcmd_b6611_scrcmd_bufferleadmonspeciesname NO_APPEND
+    SOURCE scrcmd DEFINES B6611_SCRCMD_SCRCMD_BUFFERLEADMONSPECIESNAME
+    SYMBOL_SIZES "ScrCmd_bufferleadmonspeciesname=80")
+
 set(B5764_SCRCMD_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/scrcmd_matching_partial.ld")
 file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -728,6 +734,8 @@ file(WRITE "${B5764_SCRCMD_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a8f0)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a90c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a90c)\n"
+    "    \"${C_BUILD_DIR}/scrcmd_b6611_scrcmd_bufferleadmonspeciesname.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.b6610_after_scrcmd_scrcmd_bufferleadmonspeciesname)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809a9e8.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/scrcmd.o\"(.text.scrcmd_after_bulk_0809a9e8)\n"
     "    \"${C_BUILD_DIR}/scrcmd_bulk_0809aa1c.o\"(.text)\n"
@@ -1070,6 +1078,7 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6533_scrcmd_waitmovement_at.o"
         "${C_BUILD_DIR}/scrcmd_b6550_scrcmd_compare_var_to_value.o"
         "${C_BUILD_DIR}/scrcmd_b6550_scrcmd_applymovement_at.o"
+        "${C_BUILD_DIR}/scrcmd_b6611_scrcmd_bufferleadmonspeciesname.o"
     DEPENDS "${ASM_BUILD_DIR}/scrcmd.o"
         "${C_BUILD_DIR}/scrcmd_setmovingnpcid.o"
         "${B5764_SCRCMD_PARTIAL_SCRIPT}"
@@ -1265,4 +1274,5 @@ add_custom_command(
         "${C_BUILD_DIR}/scrcmd_b6533_scrcmd_waitmovement_at.o"
         "${C_BUILD_DIR}/scrcmd_b6550_scrcmd_compare_var_to_value.o"
         "${C_BUILD_DIR}/scrcmd_b6550_scrcmd_applymovement_at.o"
+        "${C_BUILD_DIR}/scrcmd_b6611_scrcmd_bufferleadmonspeciesname.o"
     VERBATIM)

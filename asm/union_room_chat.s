@@ -3,30 +3,8 @@
 .text
 .syntax unified
 
-	thumb_func_start EnterUnionRoomChat
-EnterUnionRoomChat:
-	push {r4, lr}
-	ldr r4, _0801DBE8
-	movs r0, #0xde
-	lsls r0, r0, #1
-	bl Alloc
-	str r0, [r4]
-	bl InitUnionRoomChat
-	ldr r1, _0801DBEC
-	movs r0, #0x14
-	strh r0, [r1]
-	movs r0, #0
-	bl SetVBlankCallback
-	ldr r0, _0801DBF0
-	bl SetMainCallback2
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801DBE8: .4byte sWork
-_0801DBEC: .4byte gKeyRepeatStartDelay
-_0801DBF0: .4byte CB2_LoadInterface
-	thumb_func_end EnterUnionRoomChat
+
+    .section .text.b6610_after_union_room_chat_enterunionroomchat, "ax", %progbits
 
 	thumb_func_start InitUnionRoomChat
 InitUnionRoomChat:

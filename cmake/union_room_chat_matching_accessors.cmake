@@ -180,6 +180,12 @@ add_agbcc_module(B6586_UNION_ROOM_CHAT_HIDESTDMESSAGEWINDOW union_room_chat_b658
     SOURCE union_room_chat DEFINES B6586_UNION_ROOM_CHAT_HIDESTDMESSAGEWINDOW
     SYMBOL_SIZES "HideStdMessageWindow=52")
 
+# batch6611: two batch6610 linked-and-ROM-proven pure C
+add_agbcc_module(B6611_UNION_ROOM_CHAT_ENTERUNIONROOMCHAT union_room_chat_b6611_enterunionroomchat NO_APPEND
+    SOURCE union_room_chat DEFINES B6611_UNION_ROOM_CHAT_ENTERUNIONROOMCHAT
+    SYMBOL_SIZES "EnterUnionRoomChat=56")
+
+
 
 
 
@@ -191,6 +197,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6611_enterunionroomchat.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6610_after_union_room_chat_enterunionroomchat)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6520_freeunionroomchat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6520_after_freeunionroomchat)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6550_vblankcb_unionroomchatmain.o\"(.text)\n"
@@ -366,6 +374,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6573_getlimitedmessagestartptr.o"
         "${C_BUILD_DIR}/union_room_chat_b6582_filltextentrywindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6586_hidestdmessagewindow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6611_enterunionroomchat.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -424,4 +433,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6573_getlimitedmessagestartptr.o"
         "${C_BUILD_DIR}/union_room_chat_b6582_filltextentrywindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6586_hidestdmessagewindow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6611_enterunionroomchat.o"
     VERBATIM)

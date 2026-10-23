@@ -599,3 +599,10 @@ extern void FillWindowPixelRect(u8,u8,u16,u8,u16,u8);void FillTextEntryWindow(u1
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *sDisplayWork;extern void ClearStdWindowAndFrameToTransparent(u8,u8),ClearWindowTilemap(u8),ChangeBgY(u8,u32,u8);void HideStdMessageWindow(void){u16 n=*(u16*)(sDisplayWork+0x1e);if(n!=0xff){ClearStdWindowAndFrameToTransparent((u8)n,0);ClearWindowTilemap(sDisplayWork[0x1e]);}ChangeBgY(0,0,0);}
 #endif /* B6586_UNION_ROOM_CHAT_HIDESTDMESSAGEWINDOW */
+
+/* batch6611: ROM-exact pure-C functions linked-proven by batch6610; original canonical owner. */
+
+#if defined(B6611_UNION_ROOM_CHAT_ENTERUNIONROOMCHAT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sWork;extern u16 gKeyRepeatStartDelay;extern void *Alloc(u32);extern void InitUnionRoomChat(void),SetVBlankCallback(void(*)(void)),SetMainCallback2(void(*)(void)),CB2_LoadInterface(void);void EnterUnionRoomChat(void){sWork=Alloc(444);InitUnionRoomChat();gKeyRepeatStartDelay=20;SetVBlankCallback(0);SetMainCallback2(CB2_LoadInterface);}
+#endif /* B6611_UNION_ROOM_CHAT_ENTERUNIONROOMCHAT */

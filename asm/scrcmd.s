@@ -1539,43 +1539,8 @@ _0809A8E0: .4byte sScrCmdWork1
 
 	.section .text.scrcmd_after_bulk_0809a8f0, "ax", %progbits
 	.section .text.scrcmd_after_bulk_0809a90c, "ax", %progbits
-	thumb_func_start ScrCmd_bufferleadmonspeciesname
-ScrCmd_bufferleadmonspeciesname:
-	push {r4, lr}
-	ldr r1, [r0, #8]
-	ldrb r2, [r1]
-	adds r1, #1
-	str r1, [r0, #8]
-	ldr r0, _0809A994
-	lsls r2, r2, #2
-	adds r2, r2, r0
-	ldr r4, [r2]
-	bl GetLeadMonIndex
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0x64
-	muls r0, r1, r0
-	ldr r1, _0809A998
-	adds r0, r0, r1
-	movs r1, #0xb
-	movs r2, #0
-	bl GetMonData
-	lsls r1, r0, #1
-	adds r1, r1, r0
-	lsls r1, r1, #1
-	ldr r0, _0809A99C
-	adds r1, r1, r0
-	adds r0, r4, #0
-	bl StringCopy
-	movs r0, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0809A994: .4byte gScriptStringVarPointers
-_0809A998: .4byte gPlayerParty
-_0809A99C: .4byte gSpeciesNames
-	thumb_func_end ScrCmd_bufferleadmonspeciesname
+
+    .section .text.b6610_after_scrcmd_scrcmd_bufferleadmonspeciesname, "ax", %progbits
 
 	thumb_func_start ScrCmd_bufferpartymonnick
 ScrCmd_bufferpartymonnick:
