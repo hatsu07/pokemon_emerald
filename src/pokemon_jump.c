@@ -936,3 +936,19 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct{u32 word;u16 half;u8 id;u8 pad;} Gfx;extern Gfx *sPokemonJumpGfx;extern void SetWordTaskArg(u8,u8,u32);
 void SetUpPokeJumpGfxFunc(u32 x){SetWordTaskArg(sPokemonJumpGfx->id,0,x);sPokemonJumpGfx->half=0;sPokemonJumpGfx->word=0;}
 #endif /* B6699_POKEMON_JUMP_SETUPPOKEJUMPGFXFUNC */
+
+
+/* batch6702: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6702_POKEMON_JUMP_GFX_STARTMONHITSHAKE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 before[0x1c];void(*callback)(void*);u8 gap[6];u16 data0;} Sprite;typedef struct{u8 gap[0x81a8];Sprite *sprites[10];} Gfx;extern void SpriteCB_MonHitShake(void*);extern void ResetPokeJumpSpriteData(Sprite*);
+void Gfx_StartMonHitShake(Gfx* gfx,u32 i){Sprite *sprite=gfx->sprites[i];sprite->callback=(void(*)(void*))SpriteCB_MonHitShake;sprite->data0=0;ResetPokeJumpSpriteData(gfx->sprites[i]);}
+#endif /* B6702_POKEMON_JUMP_GFX_STARTMONHITSHAKE */
+
+
+/* batch6702: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6702_POKEMON_JUMP_STARTSTATICCOUNTDOWN)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 pad[8];u16 data[16];} Task;extern Task gTasks[];extern void Task_StaticCountdown(u8);extern u8 FindTaskIdByFunc(void(*)(u8));
+u8 StartStaticCountdown(void){u8 id=FindTaskIdByFunc(Task_StaticCountdown);if(id==0xff)return 0;gTasks[id].data[0]=2;return 1;}
+#endif /* B6702_POKEMON_JUMP_STARTSTATICCOUNTDOWN */

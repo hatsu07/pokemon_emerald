@@ -3847,26 +3847,8 @@ _0802C8DA:
 _0802C8E0: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_Star
 
-	thumb_func_start Gfx_StartMonHitShake
-Gfx_StartMonHitShake:
-	push {lr}
-	lsls r1, r1, #2
-	ldr r2, _0802C904
-	adds r0, r0, r2
-	adds r0, r0, r1
-	ldr r2, [r0]
-	ldr r1, _0802C908
-	str r1, [r2, #0x1c]
-	movs r1, #0
-	strh r1, [r2, #0x26]
-	ldr r0, [r0]
-	bl ResetPokeJumpSpriteData
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802C904: .4byte 0x000081A8
-_0802C908: .4byte SpriteCB_MonHitShake
-	thumb_func_end Gfx_StartMonHitShake
+	.section .text.b6702_after_gfx_startmonhitshake, "ax", %progbits
+
 
 	.section .text.b6444_after_gfx_ismonhitshakeactive, "ax", %progbits
 
@@ -6692,34 +6674,8 @@ _0802E280: .4byte sRecordsTexts
 
 	.section .text.b6500_after_createstaticcountdowntask, "ax", %progbits
 
-	thumb_func_start StartStaticCountdown
-StartStaticCountdown:
-	push {lr}
-	ldr r0, _0802E310
-	bl FindTaskIdByFunc
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	cmp r2, #0xff
-	beq _0802E318
-	ldr r0, _0802E314
-	lsls r1, r2, #2
-	adds r1, r1, r2
-	lsls r1, r1, #3
-	adds r1, r1, r0
-	movs r0, #2
-	strh r0, [r1, #8]
-	movs r0, #1
-	b _0802E31A
-	.align 2, 0
-_0802E310: .4byte Task_StaticCountdown
-_0802E314: .4byte gTasks
-_0802E318:
-	movs r0, #0
-_0802E31A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end StartStaticCountdown
+	.section .text.b6702_after_startstaticcountdown, "ax", %progbits
+
 
 	.section .text.b6465_after_isstaticcountdownrunning, "ax", %progbits
 
