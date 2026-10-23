@@ -912,3 +912,19 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct{u8 pad[0x0e];u16 y;u16 state;u16 prev;} Mon;typedef struct{u8 pad[0x4a];u16 y;u8 gap[0x8398-0x4c];Mon*mon;} Game;extern Game*sPokemonJump;
 void SetMonStateJump(void){sPokemonJump->mon->y=sPokemonJump->y;sPokemonJump->mon->prev=sPokemonJump->mon->state;sPokemonJump->mon->state=1;}
 #endif /* B6692_POKEMON_JUMP_SETMONSTATEJUMP */
+
+
+/* batch6695: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6695_POKEMON_JUMP_GIVEPRIZE_MEMBER)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void SetLinkTimeInterval(u32);extern u32 TryGivePokemonJumpPrize(void);
+u8 GivePrize_Member(void){SetLinkTimeInterval(0);if (!TryGivePokemonJumpPrize())return 0;return 1;}
+#endif /* B6695_POKEMON_JUMP_GIVEPRIZE_MEMBER */
+
+
+/* batch6695: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6695_POKEMON_JUMP_SETMONSTATEHIT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 pad[0x0e];u16 y;u16 state;u16 prev;u32 final;} Mon;typedef struct{u8 pad[0x4a];u16 y;u8 gap[0x8398-0x4c];Mon *mon;} Game;extern Game *sPokemonJump;
+void SetMonStateHit(void){sPokemonJump->mon->prev=sPokemonJump->mon->state;sPokemonJump->mon->state=2;sPokemonJump->mon->y=sPokemonJump->y;sPokemonJump->mon->final=2;}
+#endif /* B6695_POKEMON_JUMP_SETMONSTATEHIT */

@@ -1636,23 +1636,8 @@ _0802B3F2:
 	bx r1
 	thumb_func_end GivePrize_Leader
 
-	thumb_func_start GivePrize_Member
-GivePrize_Member:
-	push {lr}
-	movs r0, #0
-	bl SetLinkTimeInterval
-	bl TryGivePokemonJumpPrize
-	cmp r0, #0
-	beq _0802B40C
-	movs r0, #1
-	b _0802B40E
-_0802B40C:
-	movs r0, #0
-_0802B40E:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end GivePrize_Member
+	.section .text.b6695_after_giveprize_member, "ax", %progbits
+
 
 	thumb_func_start SavePokeJump
 SavePokeJump:
@@ -2847,32 +2832,8 @@ _0802BD88: .4byte sPokemonJump
 	.section .text.b6692_after_setmonstatejump, "ax", %progbits
 
 
-	thumb_func_start SetMonStateHit
-SetMonStateHit:
-	push {r4, lr}
-	ldr r0, _0802BEA8
-	ldr r2, [r0]
-	ldr r0, _0802BEAC
-	adds r3, r2, r0
-	ldr r1, [r3]
-	ldrh r0, [r1, #0x10]
-	strh r0, [r1, #0x12]
-	ldr r0, [r3]
-	movs r4, #2
-	strh r4, [r0, #0x10]
-	ldr r1, [r3]
-	adds r2, #0x4a
-	ldrh r0, [r2]
-	strh r0, [r1, #0xe]
-	ldr r0, [r3]
-	str r4, [r0, #0x14]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802BEA8: .4byte sPokemonJump
-_0802BEAC: .4byte 0x8398
-	thumb_func_end SetMonStateHit
+	.section .text.b6695_after_setmonstatehit, "ax", %progbits
+
 
 	.section .text.b6690_after_setmonstatenormal, "ax", %progbits
 
