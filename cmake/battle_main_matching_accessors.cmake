@@ -119,6 +119,12 @@ add_agbcc_module(B6635_BATTLE_MAIN_TRYEVOLVEPOKEMON battle_main_b6635_tryevolvep
     SOURCE battle_main DEFINES B6635_BATTLE_MAIN_TRYEVOLVEPOKEMON
     SYMBOL_SIZES "TryEvolvePokemon=148")
 
+# batch6638: one batch6637 linked-and-ROM-proven pure C
+add_agbcc_module(B6638_BATTLE_MAIN_BATTLEINTRORECORDMONSTODEX battle_main_b6638_battleintrorecordmonstodex NO_APPEND
+    SOURCE battle_main DEFINES B6638_BATTLE_MAIN_BATTLEINTRORECORDMONSTODEX
+    SYMBOL_SIZES "BattleIntroRecordMonsToDex=152")
+
+
 
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
@@ -175,6 +181,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6458_after_battleintroprinttrainerwantstobattle)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6451_battleintroprintwildmonattacked.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6451_after_battleintroprintwildmonattacked)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6638_battleintrorecordmonstodex.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6637_after_battle_main_battleintrorecordmonstodex)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6397_battleintroskiprecordmonstodex.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6397_after_battleintroskiprecordmonstodex)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6525_battleintroswitchinplayermons.o\"(.text)\n"
@@ -252,6 +260,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6550_spritecb_wildmonshowhealthbox.o"
         "${C_BUILD_DIR}/battle_main_b6563_allatactionconfirmed.o"
         "${C_BUILD_DIR}/battle_main_b6635_tryevolvepokemon.o"
+        "${C_BUILD_DIR}/battle_main_b6638_battleintrorecordmonstodex.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -294,4 +303,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6550_spritecb_wildmonshowhealthbox.o"
         "${C_BUILD_DIR}/battle_main_b6563_allatactionconfirmed.o"
         "${C_BUILD_DIR}/battle_main_b6635_tryevolvepokemon.o"
+        "${C_BUILD_DIR}/battle_main_b6638_battleintrorecordmonstodex.o"
     VERBATIM)

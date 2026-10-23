@@ -405,3 +405,10 @@ extern u8 gBattlersCount,gBattleCommunication[];u8 AllAtActionConfirmed(void){s3
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 sRuntimeWork5[],gPlayerParty[];extern u32 gBitTable[];extern void (*sRuntimeWork2)(void);extern void ReturnFromBattleToOverworld(void),WaitForEvoSceneToFinish(void);extern u16 GetEvolutionTargetSpecies(void*,u8);extern void FreeAllWindowBuffers(void);extern void EvolutionScene(void*,u16,u8,u8);void TryEvolvePokemon(void){int i;u8 *mon;u16 evo;while(sRuntimeWork5[0]){for(i=0;i<6;i++){if(sRuntimeWork5[0]&gBitTable[i]){sRuntimeWork5[0]&=(u8)~gBitTable[i];mon=gPlayerParty+i*100;evo=GetEvolutionTargetSpecies(mon,0);if(evo){FreeAllWindowBuffers();sRuntimeWork2=WaitForEvoSceneToFinish;EvolutionScene(mon,evo,1,(u8)i);return;}}}}sRuntimeWork2=ReturnFromBattleToOverworld;}
 #endif /* B6635_BATTLE_MAIN_TRYEVOLVEPOKEMON */
+
+/* batch6638: ROM-exact pure-C function linked-proven by batch6637; original canonical owner. */
+
+#if defined(B6638_BATTLE_MAIN_BATTLEINTRORECORDMONSTODEX)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u32 gBattleControllerExecFlags,gBattleTypeFlags;extern u8 gActiveBattler,gBattlersCount;extern void (*sRuntimeWork2)(void);extern void BattleIntroPrintPlayerSendsOut(void);extern u8 GetBattlerSide(u8);extern u16 HoennToNationalOrder(u16);extern void HandleSetPokedexFlag(u16,u8,u32);struct BattleMon6636{u16 species;u8 filler[70];u32 personality;u8 end[12];};extern struct BattleMon6636 gBattleMons[];void BattleIntroRecordMonsToDex(void){if(!gBattleControllerExecFlags){gActiveBattler=0;while(gActiveBattler<gBattlersCount){if(GetBattlerSide(gActiveBattler)==1 && !(gBattleTypeFlags&0x063F0902)){HandleSetPokedexFlag(HoennToNationalOrder(gBattleMons[gActiveBattler].species),2,gBattleMons[gActiveBattler].personality);}gActiveBattler++;}sRuntimeWork2=BattleIntroPrintPlayerSendsOut;}}
+#endif /* B6638_BATTLE_MAIN_BATTLEINTRORECORDMONSTODEX */
