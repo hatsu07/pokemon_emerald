@@ -294,6 +294,10 @@ add_agbcc_module(B6655_LINK_RFU_RFU_LMAN_SETNIFAILCOUNTERLIMIT link_rfu_b6655_rf
     SOURCE link_rfu DEFINES B6655_LINK_RFU_RFU_LMAN_SETNIFAILCOUNTERLIMIT
     SYMBOL_SIZES "rfu_LMAN_setNIFailCounterLimit=60")
 
+add_agbcc_module(B6659_LINK_RFU_RFUSETIGNOREERROR link_rfu_b6659_rfusetignoreerror NO_APPEND
+    SOURCE link_rfu DEFINES B6659_LINK_RFU_RFUSETIGNOREERROR
+    SYMBOL_SIZES "RfuSetIgnoreError=44")
+
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -437,6 +441,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_updategamedata_setactivity)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6368_after_reseterrorstate)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6659_rfusetignoreerror.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6659_after_rfusetignoreerror)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6403_disconnectnewchild.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6403_after_disconnectnewchild)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6371_startdisconnectnewchild.o\"(.text)\n"
@@ -582,6 +588,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6608_waitsendrfustatustopartner.o"
         "${C_BUILD_DIR}/link_rfu_b6647_linkrfu_stopmanagerandfinalizeslots.o"
         "${C_BUILD_DIR}/link_rfu_b6655_rfu_lman_setnifailcounterlimit.o"
+        "${C_BUILD_DIR}/link_rfu_b6659_rfusetignoreerror.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -676,4 +683,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6608_waitsendrfustatustopartner.o"
         "${C_BUILD_DIR}/link_rfu_b6647_linkrfu_stopmanagerandfinalizeslots.o"
         "${C_BUILD_DIR}/link_rfu_b6655_rfu_lman_setnifailcounterlimit.o"
+        "${C_BUILD_DIR}/link_rfu_b6659_rfusetignoreerror.o"
     VERBATIM)

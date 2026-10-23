@@ -1011,3 +1011,11 @@ extern u8 sRfuLinkWork8[],sRfuLinkWork5[];void LinkRfu_StopManagerAndFinalizeSlo
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *sRfuManagerStatus;extern u16 sRfuLinkWork5[];extern void rfu_LMAN_occureCallback(u8,u8);u8 rfu_LMAN_setNIFailCounterLimit(u16 lim){if(!(((sRfuManagerStatus[4]|sRfuManagerStatus[5])==0))){sRfuLinkWork5[10]=6;rfu_LMAN_occureCallback(0xf3,1);return 6;}sRfuLinkWork5[12]=lim;return 0;}
 #endif /* B6655_LINK_RFU_RFU_LMAN_SETNIFAILCOUNTERLIMIT */
+
+
+/* batch6659: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6659_LINK_RFU_RFUSETIGNOREERROR)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern volatile u8 sRfuLinkWork8[];
+void RfuSetIgnoreError(u32 v){if(v==0){sRfuLinkWork8[0xee]=0;}else{sRfuLinkWork8[0xee]=4;}}
+#endif /* B6659_LINK_RFU_RFUSETIGNOREERROR */

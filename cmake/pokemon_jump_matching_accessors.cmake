@@ -234,6 +234,10 @@ add_agbcc_module(B6644_POKEMON_JUMP_DIDALLPLAYERSCLEARVINE pokemon_jump_b6644_di
 
 
 
+add_agbcc_module(B6659_POKEMON_JUMP_RESETPLAYERSMONSTATE pokemon_jump_b6659_resetplayersmonstate NO_APPEND
+    SOURCE pokemon_jump DEFINES B6659_POKEMON_JUMP_RESETPLAYERSMONSTATE
+    SYMBOL_SIZES "ResetPlayersMonState=28")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -267,6 +271,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6363_after_isgameover)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6448_resetplayersjumpstates.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6448_after_resetplayersjumpstates)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6659_resetplayersmonstate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6659_after_resetplayersmonstate)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6482_after_isplayersmonstate)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o\"(.text)\n"
@@ -468,6 +474,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6589_gfx_startmonintrobounce.o"
         "${C_BUILD_DIR}/pokemon_jump_b6614_getnumplayersforbonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6644_didallplayersclearvine.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6659_resetplayersmonstate.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -544,4 +551,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6589_gfx_startmonintrobounce.o"
         "${C_BUILD_DIR}/pokemon_jump_b6614_getnumplayersforbonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6644_didallplayersclearvine.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6659_resetplayersmonstate.o"
     VERBATIM)

@@ -2855,22 +2855,8 @@ _0802BD88: .4byte sPokemonJump
 
 	.section .text.b6448_after_resetplayersjumpstates, "ax", %progbits
 
-	thumb_func_start ResetPlayersMonState
-ResetPlayersMonState:
-	ldr r0, _0802BE1C
-	ldr r0, [r0]
-	ldr r1, _0802BE20
-	adds r0, r0, r1
-	ldr r1, [r0]
-	movs r2, #0
-	strh r2, [r1, #0x10]
-	ldr r0, [r0]
-	strh r2, [r0, #0x12]
-	bx lr
-	.align 2, 0
-_0802BE1C: .4byte sPokemonJump
-_0802BE20: .4byte 0x8398
-	thumb_func_end ResetPlayersMonState
+	.section .text.b6659_after_resetplayersmonstate, "ax", %progbits
+
 
 	.section .text.b6482_after_isplayersmonstate, "ax", %progbits
 

@@ -347,20 +347,8 @@ _081C70FE:
 	.align 2, 0
 	thumb_func_end LoopedTask_ScrollMenuHeaderUp
 
-	thumb_func_start CopyPaletteIntoBufferUnfaded
-CopyPaletteIntoBufferUnfaded:
-	push {lr}
-	lsls r1, r1, #1
-	ldr r3, _081C7118
-	adds r1, r1, r3
-	lsls r2, r2, #0xa
-	lsrs r2, r2, #0xb
-	bl CpuSet
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C7118: .4byte gPlttBufferUnfaded
-	thumb_func_end CopyPaletteIntoBufferUnfaded
+	.section .text.b6659_after_copypaletteintobufferunfaded, "ax", %progbits
+
 
 	thumb_func_start Pokenav_AllocAndLoadPalettes
 Pokenav_AllocAndLoadPalettes:
@@ -621,18 +609,8 @@ _081C72EC:
 
 	.section .text.pokenav_main_menu_after_isdma3managerbusywithbgcopy_, "ax", %progbits
 
-	thumb_func_start FadeToBlackExceptPrimary
-FadeToBlackExceptPrimary:
-	push {lr}
-	ldr r0, _081C7310
-	movs r1, #0x10
-	movs r2, #0
-	bl BlendPalettes
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C7310: .4byte 0xFFFEFFFE
-	thumb_func_end FadeToBlackExceptPrimary
+	.section .text.b6659_after_fadetoblackexceptprimary, "ax", %progbits
+
 
 	thumb_func_start InitBgTemplates
 InitBgTemplates:
@@ -711,16 +689,8 @@ _081C73A0: .4byte sPokenavHelpBarTextColors
 _081C73A4: .4byte sPokenavHelpBarTexts
 	thumb_func_end PrintHelpBarText
 
-	thumb_func_start WaitForHelpBar
-WaitForHelpBar:
-	push {lr}
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end WaitForHelpBar
+	.section .text.b6659_after_waitforhelpbar, "ax", %progbits
+
 
 	thumb_func_start DrawHelpBar
 DrawHelpBar:

@@ -9616,31 +9616,8 @@ _08010C8C: .4byte sRfuLinkWork5
 
 	.section .text.b6368_after_reseterrorstate, "ax", %progbits
 
-	thumb_func_start RfuSetIgnoreError
-RfuSetIgnoreError:
-	push {lr}
-	adds r2, r0, #0
-	cmp r2, #0
-	bne _08010CB8
-	ldr r0, _08010CB4
-	adds r0, #0xee
-	ldrb r1, [r0]
-	strb r2, [r0]
-	b _08010CC2
-	.align 2, 0
-_08010CB4: .4byte sRfuLinkWork8
-_08010CB8:
-	ldr r0, _08010CC8
-	adds r0, #0xee
-	ldrb r1, [r0]
-	movs r1, #4
-	strb r1, [r0]
-_08010CC2:
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08010CC8: .4byte sRfuLinkWork8
-	thumb_func_end RfuSetIgnoreError
+	.section .text.b6659_after_rfusetignoreerror, "ax", %progbits
+
 
 	.section .text.b6403_after_disconnectnewchild, "ax", %progbits
 
