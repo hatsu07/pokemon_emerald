@@ -3354,44 +3354,8 @@ _0801FAF4:
 	.align 2, 0
 	thumb_func_end Display_AskOverwriteSave
 
-	thumb_func_start Display_PrintSavingDontTurnOff
-Display_PrintSavingDontTurnOff:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801FB0C
-	cmp r0, #1
-	beq _0801FB2C
-	b _0801FB36
-_0801FB0C:
-	movs r0, #8
-	movs r1, #0
-	bl AddStdMessageWindow
-	ldr r0, _0801FB28
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x1e]
-	movs r1, #3
-	bl CopyWindowToVram
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	b _0801FB36
-	.align 2, 0
-_0801FB28: .4byte sDisplayWork
-_0801FB2C:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0801FB38
-_0801FB36:
-	movs r0, #1
-_0801FB38:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_PrintSavingDontTurnOff
+	.section .text.b6715_after_display_printsavingdontturnoff, "ax", %progbits
+
 
 	thumb_func_start Display_PrintSavedTheGame
 Display_PrintSavedTheGame:

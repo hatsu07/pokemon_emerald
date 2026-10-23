@@ -224,6 +224,10 @@ add_agbcc_module(B6713_UNION_ROOM_CHAT_DISPLAY_ANIMATEKEYBOARDCURSOR union_room_
     SOURCE union_room_chat DEFINES B6713_UNION_ROOM_CHAT_DISPLAY_ANIMATEKEYBOARDCURSOR
     SYMBOL_SIZES "Display_AnimateKeyboardCursor=44")
 
+add_agbcc_module(B6715_UNION_ROOM_CHAT_DISPLAY_PRINTSAVINGDONTTURNOFF union_room_chat_b6715_display_printsavingdontturnoff NO_APPEND
+    SOURCE union_room_chat DEFINES B6715_UNION_ROOM_CHAT_DISPLAY_PRINTSAVINGDONTTURNOFF
+    SYMBOL_SIZES "Display_PrintSavingDontTurnOff=68")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -313,6 +317,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_printinputtext)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6531_display_printexitingchat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_printexitingchat)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6715_display_printsavingdontturnoff.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6715_after_display_printsavingdontturnoff)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6556_displaysubtask_done.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6553_after_union_room_chat_displaysubtask_done)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6458_hideyesnomenuwindow.o\"(.text)\n"
@@ -428,6 +434,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6675_switchcaseoflastmessagecharacter.o"
         "${C_BUILD_DIR}/union_room_chat_b6690_getlastcharkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_b6713_display_animatekeyboardcursor.o"
+        "${C_BUILD_DIR}/union_room_chat_b6715_display_printsavingdontturnoff.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -494,4 +501,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6675_switchcaseoflastmessagecharacter.o"
         "${C_BUILD_DIR}/union_room_chat_b6690_getlastcharkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_b6713_display_animatekeyboardcursor.o"
+        "${C_BUILD_DIR}/union_room_chat_b6715_display_printsavingdontturnoff.o"
     VERBATIM)

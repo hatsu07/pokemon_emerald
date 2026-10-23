@@ -660,3 +660,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern void StartKeyboardCursorAnim(void);extern u32 TryKeyboardCursorReopen(void);
 u32 Display_AnimateKeyboardCursor(u8* p){switch(p[0]){case 0:StartKeyboardCursorAnim();++p[0];break;case 1:return TryKeyboardCursorReopen();default:break;}return 1;}
 #endif /* B6713_UNION_ROOM_CHAT_DISPLAY_ANIMATEKEYBOARDCURSOR */
+
+
+/* batch6715: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6715_UNION_ROOM_CHAT_DISPLAY_PRINTSAVINGDONTTURNOFF)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sDisplayWork;extern void AddStdMessageWindow(u8,u8);extern void CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 Display_PrintSavingDontTurnOff(u8 *p){switch(p[0]){case 0:AddStdMessageWindow(8,0);CopyWindowToVram(sDisplayWork[0x1e],3);p[0]++;break;case 1:return IsDma3ManagerBusyWithBgCopy();default:break;}return 1;}
+#endif /* B6715_UNION_ROOM_CHAT_DISPLAY_PRINTSAVINGDONTTURNOFF */
