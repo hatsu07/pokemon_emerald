@@ -935,3 +935,30 @@ extern u8 *sEasyChatScreen;u8 ExitKeyboardToMainScreen(void){sEasyChatScreen[4]=
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *sEasyChatScreen;void GetKeyboardCursorColAndRow(u8 *col,u8 *row){*col=sEasyChatScreen[10];*row=sEasyChatScreen[11];}
 #endif /* B6570_EASY_CHAT_GETKEYBOARDCURSORCOLANDROW */
+
+/* batch6586: ROM-exact pure-C functions linked-proven by batch6585; original canonical owner. */
+
+#if defined(B6586_EASY_CHAT_GETWORDSELECTCOLANDROW)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sEasyChatScreen;void GetWordSelectColAndRow(u8 *col,u8 *row){*col=sEasyChatScreen[0x10];*row=sEasyChatScreen[0x11];}
+#endif /* B6586_EASY_CHAT_GETWORDSELECTCOLANDROW */
+
+#if defined(B6586_EASY_CHAT_GETEASYCHATCONFIRMDELETIONTEXT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 gText_AllTextBeingEditedWill[],gText_BeDeletedThatOkay[];void GetEasyChatConfirmDeletionText(const u8 **one,const u8 **two){*one=gText_AllTextBeingEditedWill;*two=gText_BeDeletedThatOkay;}
+#endif /* B6586_EASY_CHAT_GETEASYCHATCONFIRMDELETIONTEXT */
+
+#if defined(B6586_EASY_CHAT_GETLOWERWINDOWSCROLLOFFSET)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sScreenControl;u16 GetLowerWindowScrollOffset(void){return *(u16 *)(sScreenControl+0x2ce);}
+#endif /* B6586_EASY_CHAT_GETLOWERWINDOWSCROLLOFFSET */
+
+#if defined(B6586_EASY_CHAT_GETNUMWORDSINSELECTEDGROUP)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sWordData;u16 GetNumWordsInSelectedGroup(void){return *(u16 *)(sWordData+0x2ce4);}
+#endif /* B6586_EASY_CHAT_GETNUMWORDSINSELECTEDGROUP */
+
+#if defined(B6586_EASY_CHAT_STARTMAINCURSORANIM)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sScreenControl;void StartMainCursorAnim(void){u8 *obj=*(u8 **)(sScreenControl+0x2d8);*(u16 *)(obj+0x30)=1;}
+#endif /* B6586_EASY_CHAT_STARTMAINCURSORANIM */

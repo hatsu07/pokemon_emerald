@@ -413,12 +413,20 @@ add_agbcc_module(B6576_PARTY_MENU_UPDATEPARTYMONICONFRAMEANDBOUNCE party_menu_b6
     SOURCE party_menu DEFINES B6576_PARTY_MENU_UPDATEPARTYMONICONFRAMEANDBOUNCE
     SYMBOL_SIZES "UpdatePartyMonIconFrameAndBounce=44")
 
+# batch6586: twelve batch6585 linked-and-ROM-proven pure C
+add_agbcc_module(B6586_PARTY_MENU_PARTYMENUCALLBACK party_menu_b6586_partymenucallback NO_APPEND
+    SOURCE party_menu DEFINES B6586_PARTY_MENU_PARTYMENUCALLBACK
+    SYMBOL_SIZES "PartyMenuCallback=28")
+
+
 
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
 file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6586_partymenucallback.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6585_after_party_menu_partymenucallback)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6520_partymenuvblankcallback.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6520_after_partymenuvblankcallback)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6525_partymenuinitcallback.o\"(.text)\n"
@@ -840,6 +848,7 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6550_task_hm_without_phase_2.o"
         "${C_BUILD_DIR}/party_menu_b6556_updatepartymoniconframe.o"
         "${C_BUILD_DIR}/party_menu_b6576_updatepartymoniconframeandbounce.o"
+        "${C_BUILD_DIR}/party_menu_b6586_partymenucallback.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -980,4 +989,5 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6550_task_hm_without_phase_2.o"
         "${C_BUILD_DIR}/party_menu_b6556_updatepartymoniconframe.o"
         "${C_BUILD_DIR}/party_menu_b6576_updatepartymoniconframeandbounce.o"
+        "${C_BUILD_DIR}/party_menu_b6586_partymenucallback.o"
     VERBATIM)

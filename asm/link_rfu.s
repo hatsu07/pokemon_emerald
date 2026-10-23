@@ -3739,37 +3739,8 @@ _0800D77C: .4byte sRfuLinkWork1
 
     .section .text.b6569_after_link_rfu_pkmnstrtoascii, "ax", %progbits
 
-	thumb_func_start ASCIIToPkmnStr
-ASCIIToPkmnStr:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	movs r3, #0
-	ldrb r0, [r1]
-	cmp r0, #0
-	beq _0800D7D8
-	ldr r5, _0800D7E4
-	adds r2, r1, #0
-_0800D7C4:
-	adds r1, r4, r3
-	ldrb r0, [r2]
-	adds r0, r0, r5
-	ldrb r0, [r0]
-	strb r0, [r1]
-	adds r2, #1
-	adds r3, #1
-	ldrb r0, [r2]
-	cmp r0, #0
-	bne _0800D7C4
-_0800D7D8:
-	adds r1, r4, r3
-	movs r0, #0xff
-	strb r0, [r1]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800D7E4: .4byte sWireless_ASCIItoRSETable
-	thumb_func_end ASCIIToPkmnStr
+
+    .section .text.b6585_after_link_rfu_asciitopkmnstr, "ax", %progbits
 
 	thumb_func_start GetConnectedChildStrength
 GetConnectedChildStrength:
@@ -9490,31 +9461,8 @@ _08010A04:
 	bx r1
 	thumb_func_end RfuMain1
 
-	thumb_func_start RfuMain2
-RfuMain2:
-	push {r4, lr}
-	movs r4, #0
-	ldr r1, _08010A34
-	adds r0, r1, #0
-	adds r0, #0xef
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _08010A2C
-	ldrb r0, [r1, #0xc]
-	cmp r0, #1
-	bne _08010A28
-	bl RfuMain2_Parent
-	adds r4, r0, #0
-_08010A28:
-	bl RfuCheckErrorStatus
-_08010A2C:
-	adds r0, r4, #0
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08010A34: .4byte sRfuLinkWork8
-	thumb_func_end RfuMain2
+
+    .section .text.b6585_after_link_rfu_rfumain2, "ax", %progbits
 
 
 	.section .text.link_rfu_after_sethostrfuusername, "ax", %progbits

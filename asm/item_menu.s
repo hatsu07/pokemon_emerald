@@ -4304,29 +4304,8 @@ ItemMenu_Cancel:
 _081AD1D0: .4byte sTaskWork1
 	thumb_func_end ItemMenu_Cancel
 
-	thumb_func_start ItemMenu_UseInBattle
-ItemMenu_UseInBattle:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r4, _081AD200
-	ldrh r0, [r4]
-	bl ItemId_GetBattleFunc
-	cmp r0, #0
-	beq _081AD1F8
-	bl BagMenu_RemoveSomeWindow
-	ldrh r0, [r4]
-	bl ItemId_GetBattleFunc
-	adds r1, r0, #0
-	adds r0, r5, #0
-	bl _call_via_r1
-_081AD1F8:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AD200: .4byte gSpecialVar_ItemId
-	thumb_func_end ItemMenu_UseInBattle
+
+    .section .text.b6585_after_item_menu_itemmenu_useinbattle, "ax", %progbits
 
 	.section .text.b6442_after_bag_menu_mail_related, "ax", %progbits
 

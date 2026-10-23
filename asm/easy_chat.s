@@ -3043,17 +3043,8 @@ _0811C382:
 _0811C388: .4byte gText_QuitEditing
 	thumb_func_end GetEasyChatConfirmExitText
 
-	thumb_func_start GetEasyChatConfirmDeletionText
-GetEasyChatConfirmDeletionText:
-	ldr r2, _0811C398
-	str r2, [r0]
-	ldr r0, _0811C39C
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_0811C398: .4byte gText_AllTextBeingEditedWill
-_0811C39C: .4byte gText_BeDeletedThatOkay
-	thumb_func_end GetEasyChatConfirmDeletionText
+
+    .section .text.b6585_after_easy_chat_geteasychatconfirmdeletiontext, "ax", %progbits
 
 
     .section .text.b6569_after_easy_chat_getkeyboardcursorcolandrow, "ax", %progbits
@@ -3062,18 +3053,8 @@ _0811C39C: .4byte gText_BeDeletedThatOkay
 
 	.section .text.b6371_after_getkeyboardscrolloffset, "ax", %progbits
 
-	thumb_func_start GetWordSelectColAndRow
-GetWordSelectColAndRow:
-	ldr r2, _0811C3DC
-	ldr r3, [r2]
-	ldrb r2, [r3, #0x10]
-	strb r2, [r0]
-	ldrb r0, [r3, #0x11]
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0811C3DC: .4byte sEasyChatScreen
-	thumb_func_end GetWordSelectColAndRow
+
+    .section .text.b6585_after_easy_chat_getwordselectcolandrow, "ax", %progbits
 
 	.section .text.b6371_after_getwordselectscrolloffset, "ax", %progbits
 
@@ -6901,18 +6882,8 @@ _0811E656:
 	.align 2, 0
 	thumb_func_end UpdateLowerWindowScroll
 
-	thumb_func_start GetLowerWindowScrollOffset
-GetLowerWindowScrollOffset:
-	ldr r0, _0811E668
-	ldr r0, [r0]
-	ldr r1, _0811E66C
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	bx lr
-	.align 2, 0
-_0811E668: .4byte sScreenControl
-_0811E66C: .4byte 0x000002CE
-	thumb_func_end GetLowerWindowScrollOffset
+
+    .section .text.b6585_after_easy_chat_getlowerwindowscrolloffset, "ax", %progbits
 
 	.section .text.b6475_after_setwindowdimensions, "ax", %progbits
 
@@ -7067,20 +7038,8 @@ StopMainCursorAnim:
 _0811E7BC: .4byte sScreenControl
 	thumb_func_end StopMainCursorAnim
 
-	thumb_func_start StartMainCursorAnim
-StartMainCursorAnim:
-	ldr r0, _0811E7D4
-	ldr r0, [r0]
-	movs r1, #0xb6
-	lsls r1, r1, #2
-	adds r0, r0, r1
-	ldr r1, [r0]
-	movs r0, #1
-	strh r0, [r1, #0x30]
-	bx lr
-	.align 2, 0
-_0811E7D4: .4byte sScreenControl
-	thumb_func_end StartMainCursorAnim
+
+    .section .text.b6585_after_easy_chat_startmaincursoranim, "ax", %progbits
 
 	.section .text.b6495_after_createrectanglecursorsprites, "ax", %progbits
 
@@ -9209,18 +9168,8 @@ _0811FAFE:
 _0811FB04: .4byte 0x0000FFFF
 	thumb_func_end GetWordFromSelectedGroup
 
-	thumb_func_start GetNumWordsInSelectedGroup
-GetNumWordsInSelectedGroup:
-	ldr r0, _0811FB14
-	ldr r0, [r0]
-	ldr r1, _0811FB18
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	bx lr
-	.align 2, 0
-_0811FB14: .4byte sWordData
-_0811FB18: .4byte 0x00002CE4
-	thumb_func_end GetNumWordsInSelectedGroup
+
+    .section .text.b6585_after_easy_chat_getnumwordsinselectedgroup, "ax", %progbits
 
 	thumb_func_start SetSelectedWordGroup_GroupMode
 SetSelectedWordGroup_GroupMode:

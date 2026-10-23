@@ -550,3 +550,10 @@ extern u8 *gSaveBlock1Ptr;u8 IsTVShowInSearchOfTrainersAiring(void){u32 value=gS
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u16 gSpecialVar_0x8006;extern u16 VarGet(u16);extern void VarSet(u16,u16);void IncrementDailyPickedBerries(void){VarSet(0x40ea,VarGet(0x40ea)+gSpecialVar_0x8006);}
 #endif /* B6570_TV_INCREMENTDAILYPICKEDBERRIES */
+
+/* batch6586: ROM-exact pure-C functions linked-proven by batch6585; original canonical owner. */
+
+#if defined(B6586_TV_UPDATETVSHOWSPERDAY)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void UpdateTimeBeforeMassOutbreak(u16),UpdateMassOutbreakTimeLeft(u16),UpdatePokeNewsCountdown(u16),ResolveWorldOfMastersShow(u16),ResolveNumberOneShow(u16);void UpdateTVShowsPerDay(u16 days){UpdateTimeBeforeMassOutbreak(days);UpdateMassOutbreakTimeLeft(days);UpdatePokeNewsCountdown(days);ResolveWorldOfMastersShow(days);ResolveNumberOneShow(days);}
+#endif /* B6586_TV_UPDATETVSHOWSPERDAY */

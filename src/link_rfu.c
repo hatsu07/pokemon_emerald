@@ -971,3 +971,15 @@ extern void rfu_LMAN_stopManager(u8);void LinkRfu_StopManagerBeforeEnteringChat(
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 sWireless_RSEtoASCIITable[];void PkmnStrToASCII(u8 *dest,const u8 *src){u32 i=0;while(src[i]!=0xff){dest[i]=sWireless_RSEtoASCIITable[src[i]];i++;}dest[i]=0;}
 #endif /* B6570_LINK_RFU_PKMNSTRTOASCII */
+
+/* batch6586: ROM-exact pure-C functions linked-proven by batch6585; original canonical owner. */
+
+#if defined(B6586_LINK_RFU_ASCIITOPKMNSTR)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sWireless_ASCIItoRSETable[];void ASCIIToPkmnStr(u8 *dest,const u8 *src){u32 i=0;while(src[i]!=0){dest[i]=sWireless_ASCIItoRSETable[src[i]];i++;}dest[i]=0xff;}
+#endif /* B6586_LINK_RFU_ASCIITOPKMNSTR */
+
+#if defined(B6586_LINK_RFU_RFUMAIN2)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sRfuLinkWork8[];extern u32 RfuMain2_Parent(void);extern void RfuCheckErrorStatus(void);u32 RfuMain2(void){u32 ret=0;if(sRfuLinkWork8[0xef]==0){if(sRfuLinkWork8[0xc]==1)ret=RfuMain2_Parent();RfuCheckErrorStatus();}return ret;}
+#endif /* B6586_LINK_RFU_RFUMAIN2 */

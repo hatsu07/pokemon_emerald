@@ -137,6 +137,12 @@ add_agbcc_module(B6570_BATTLE_PYRAMID_BAG_TRYCLOSEBAGTOGIVEITEM battle_pyramid_b
     SOURCE battle_pyramid_bag DEFINES B6570_BATTLE_PYRAMID_BAG_TRYCLOSEBAGTOGIVEITEM
     SYMBOL_SIZES "TryCloseBagToGiveItem=80")
 
+# batch6586: twelve batch6585 linked-and-ROM-proven pure C
+add_agbcc_module(B6586_BATTLE_PYRAMID_BAG_BAGACTION_USEINBATTLE battle_pyramid_bag_b6586_bagaction_useinbattle NO_APPEND
+    SOURCE battle_pyramid_bag DEFINES B6586_BATTLE_PYRAMID_BAG_BAGACTION_USEINBATTLE
+    SYMBOL_SIZES "BagAction_UseInBattle=48")
+
+
 
 
 
@@ -199,6 +205,8 @@ file(WRITE "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6550_after_task_closebattlepyramidbagmessage)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6570_tryclosebagtogiveitem.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6569_after_battle_pyramid_bag_tryclosebagtogiveitem)\n"
+    "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6586_bagaction_useinbattle.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6585_after_battle_pyramid_bag_bagaction_useinbattle)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6470_printonwindow_font1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_pyramid_bag.o\"(.text.b6470_after_printonwindow_font1)\n"
     "    \"${C_BUILD_DIR}/battle_pyramid_bag_b6426_drawtossnumberwindow.o\"(.text)\n"
@@ -278,6 +286,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6563_printselectorarrowatpos.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6563_shownumtotoss.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6570_tryclosebagtogiveitem.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6586_bagaction_useinbattle.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_pyramid_bag.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_getmenuactionwindowid.o"
         "${B5793_BATTLE_PYRAMID_BAG_PARTIAL_SCRIPT}"
@@ -322,4 +331,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_pyramid_bag_b6563_printselectorarrowatpos.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6563_shownumtotoss.o"
         "${C_BUILD_DIR}/battle_pyramid_bag_b6570_tryclosebagtogiveitem.o"
+        "${C_BUILD_DIR}/battle_pyramid_bag_b6586_bagaction_useinbattle.o"
     VERBATIM)

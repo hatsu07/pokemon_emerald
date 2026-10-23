@@ -3910,32 +3910,8 @@ _0801FEAA:
 _0801FEB8: .4byte sDisplayWork
 	thumb_func_end AddStdMessageWindow
 
-	thumb_func_start HideStdMessageWindow
-HideStdMessageWindow:
-	push {r4, lr}
-	ldr r4, _0801FEEC
-	ldr r0, [r4]
-	ldrh r0, [r0, #0x1e]
-	cmp r0, #0xff
-	beq _0801FEDA
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0
-	bl ClearStdWindowAndFrameToTransparent
-	ldr r0, [r4]
-	ldrb r0, [r0, #0x1e]
-	bl ClearWindowTilemap
-_0801FEDA:
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	bl ChangeBgY
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801FEEC: .4byte sDisplayWork
-	thumb_func_end HideStdMessageWindow
+
+    .section .text.b6585_after_union_room_chat_hidestdmessagewindow, "ax", %progbits
 
 	.section .text.b6417_after_destroystdmessagewindow, "ax", %progbits
 

@@ -261,6 +261,16 @@ add_agbcc_module(B6570_LINK_RFU_PKMNSTRTOASCII link_rfu_b6570_pkmnstrtoascii NO_
     SOURCE link_rfu DEFINES B6570_LINK_RFU_PKMNSTRTOASCII
     SYMBOL_SIZES "PkmnStrToASCII=52")
 
+# batch6586: twelve batch6585 linked-and-ROM-proven pure C
+add_agbcc_module(B6586_LINK_RFU_ASCIITOPKMNSTR link_rfu_b6586_asciitopkmnstr NO_APPEND
+    SOURCE link_rfu DEFINES B6586_LINK_RFU_ASCIITOPKMNSTR
+    SYMBOL_SIZES "ASCIIToPkmnStr=52")
+
+add_agbcc_module(B6586_LINK_RFU_RFUMAIN2 link_rfu_b6586_rfumain2 NO_APPEND
+    SOURCE link_rfu DEFINES B6586_LINK_RFU_RFUMAIN2
+    SYMBOL_SIZES "RfuMain2=44")
+
+
 
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
@@ -295,6 +305,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6487_after_rfu_lman_requestchangeagbclockmaster)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6570_pkmnstrtoascii.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6569_after_link_rfu_pkmnstrtoascii)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6586_asciitopkmnstr.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6585_after_link_rfu_asciitopkmnstr)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6467_copyhostrfugamedataandusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6467_after_copyhostrfugamedataandusername)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6430_setwirelessstatusindicatoranim.o\"(.text)\n"
@@ -383,6 +395,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6453_after_clearselectedlinkplayerids)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6520_rfu_req_recvdata_then_senddata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6520_after_rfu_req_recvdata_then_senddata)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6586_rfumain2.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6585_after_link_rfu_rfumain2)\n"
     "    \"${C_BUILD_DIR}/link_rfu_sethostrfuusername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.link_rfu_after_sethostrfuusername)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6453_resethostrfugamedata.o\"(.text)\n"
@@ -532,6 +546,8 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6550_cb2_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6556_linkrfu_stopmanagerbeforeenteringchat.o"
         "${C_BUILD_DIR}/link_rfu_b6570_pkmnstrtoascii.o"
+        "${C_BUILD_DIR}/link_rfu_b6586_asciitopkmnstr.o"
+        "${C_BUILD_DIR}/link_rfu_b6586_rfumain2.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -620,4 +636,6 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6550_cb2_rfuidle.o"
         "${C_BUILD_DIR}/link_rfu_b6556_linkrfu_stopmanagerbeforeenteringchat.o"
         "${C_BUILD_DIR}/link_rfu_b6570_pkmnstrtoascii.o"
+        "${C_BUILD_DIR}/link_rfu_b6586_asciitopkmnstr.o"
+        "${C_BUILD_DIR}/link_rfu_b6586_rfumain2.o"
     VERBATIM)

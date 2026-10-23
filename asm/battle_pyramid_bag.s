@@ -2402,29 +2402,8 @@ _081C5EB6:
 
     .section .text.b6569_after_battle_pyramid_bag_tryclosebagtogiveitem, "ax", %progbits
 
-	thumb_func_start BagAction_UseInBattle
-BagAction_UseInBattle:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	ldr r4, _081C5FD8
-	ldrh r0, [r4]
-	bl ItemId_GetBattleFunc
-	cmp r0, #0
-	beq _081C5FD0
-	bl CloseMenuActionWindow
-	ldrh r0, [r4]
-	bl ItemId_GetBattleFunc
-	adds r1, r0, #0
-	adds r0, r5, #0
-	bl _call_via_r1
-_081C5FD0:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C5FD8: .4byte gSpecialVar_ItemId
-	thumb_func_end BagAction_UseInBattle
+
+    .section .text.b6585_after_battle_pyramid_bag_bagaction_useinbattle, "ax", %progbits
 
 	thumb_func_start Task_BeginItemSwap
 Task_BeginItemSwap:

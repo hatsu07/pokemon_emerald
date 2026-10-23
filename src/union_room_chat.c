@@ -592,3 +592,10 @@ extern u8 *sWork;extern u16 GetNumOverflowCharsInMessage(void);u8 *GetLimitedMes
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern void FillWindowPixelRect(u8,u8,u16,u8,u16,u8);void FillTextEntryWindow(u16 w,u16 h,u8 x){FillWindowPixelRect(1,x,w<<3,1,h<<3,14);}
 #endif /* B6582_UNION_ROOM_CHAT_FILLTEXTENTRYWINDOW */
+
+/* batch6586: ROM-exact pure-C functions linked-proven by batch6585; original canonical owner. */
+
+#if defined(B6586_UNION_ROOM_CHAT_HIDESTDMESSAGEWINDOW)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sDisplayWork;extern void ClearStdWindowAndFrameToTransparent(u8,u8),ClearWindowTilemap(u8),ChangeBgY(u8,u32,u8);void HideStdMessageWindow(void){u16 n=*(u16*)(sDisplayWork+0x1e);if(n!=0xff){ClearStdWindowAndFrameToTransparent((u8)n,0);ClearWindowTilemap(sDisplayWork[0x1e]);}ChangeBgY(0,0,0);}
+#endif /* B6586_UNION_ROOM_CHAT_HIDESTDMESSAGEWINDOW */

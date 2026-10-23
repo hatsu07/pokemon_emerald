@@ -605,3 +605,10 @@ void ChangeBagPocketId(u8 *p,s8 move){if(move==1 && *p==4)*p=0;else if(move==-1 
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 InBattlePyramid(void);extern void CB2_SetUpReshowBattleScreenAfterMenu(void),GoToBagMenu(u8,u8,void(*)(void)),GoToBattlePyramidBagMenu(u8,void(*)(void));void CB2_BagMenuFromBattle(void){if(!InBattlePyramid())GoToBagMenu(1,5,CB2_SetUpReshowBattleScreenAfterMenu);else GoToBattlePyramidBagMenu(1,CB2_SetUpReshowBattleScreenAfterMenu);}
 #endif /* B6570_ITEM_MENU_CB2_BAGMENUFROMBATTLE */
+
+/* batch6586: ROM-exact pure-C functions linked-proven by batch6585; original canonical owner. */
+
+#if defined(B6586_ITEM_MENU_ITEMMENU_USEINBATTLE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u16 gSpecialVar_ItemId;extern void (*ItemId_GetBattleFunc(u16))(u8);extern void BagMenu_RemoveSomeWindow(void);void ItemMenu_UseInBattle(u8 t){if(ItemId_GetBattleFunc(gSpecialVar_ItemId)){BagMenu_RemoveSomeWindow();ItemId_GetBattleFunc(gSpecialVar_ItemId)(t);}}
+#endif /* B6586_ITEM_MENU_ITEMMENU_USEINBATTLE */

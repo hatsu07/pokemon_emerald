@@ -490,3 +490,10 @@ extern u8 gText_MenuSelectorArrow[];extern u8 GetMenuCursorDimensionByFont(u8,u8
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u16 gSpecialVar_ItemId;extern u8 gText_CantWriteMail[];extern u8 itemid_80BF6D8_mail_related(u16),ItemId_GetImportance(u16);extern void DisplayItemMessageInBattlePyramid(u8,const u8*,void(*)(u8)),Task_WaitCloseErrorMessage(u8),CloseBattlePyramidBag(u8),ShowCantHoldMessage(u8);void TryCloseBagToGiveItem(u8 t){if(!itemid_80BF6D8_mail_related(gSpecialVar_ItemId))DisplayItemMessageInBattlePyramid(t,gText_CantWriteMail,Task_WaitCloseErrorMessage);else if(!ItemId_GetImportance(gSpecialVar_ItemId))CloseBattlePyramidBag(t);else ShowCantHoldMessage(t);}
 #endif /* B6570_BATTLE_PYRAMID_BAG_TRYCLOSEBAGTOGIVEITEM */
+
+/* batch6586: ROM-exact pure-C functions linked-proven by batch6585; original canonical owner. */
+
+#if defined(B6586_BATTLE_PYRAMID_BAG_BAGACTION_USEINBATTLE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u16 gSpecialVar_ItemId;extern void (*ItemId_GetBattleFunc(u16))(u8);extern void CloseMenuActionWindow(void);void BagAction_UseInBattle(u8 t){if(ItemId_GetBattleFunc(gSpecialVar_ItemId)){CloseMenuActionWindow();ItemId_GetBattleFunc(gSpecialVar_ItemId)(t);}}
+#endif /* B6586_BATTLE_PYRAMID_BAG_BAGACTION_USEINBATTLE */

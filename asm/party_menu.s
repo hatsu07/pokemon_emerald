@@ -195,18 +195,8 @@ _081AFE80: .4byte gTextFlags
 _081AFE84: .4byte PartyMenuInitCallback
 	thumb_func_end InitPartyMenu
 
-	thumb_func_start PartyMenuCallback
-PartyMenuCallback:
-	push {lr}
-	bl RunTasks
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl do_scheduled_bg_tilemap_copies_to_vram
-	bl UpdatePaletteFade
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PartyMenuCallback
+
+    .section .text.b6585_after_party_menu_partymenucallback, "ax", %progbits
 
 	.section .text.b6520_after_partymenuvblankcallback, "ax", %progbits
 

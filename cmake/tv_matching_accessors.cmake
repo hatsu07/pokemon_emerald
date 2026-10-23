@@ -159,6 +159,12 @@ add_agbcc_module(B6570_TV_INCREMENTDAILYPICKEDBERRIES tv_b6570_incrementdailypic
     SOURCE tv DEFINES B6570_TV_INCREMENTDAILYPICKEDBERRIES
     SYMBOL_SIZES "IncrementDailyPickedBerries=44")
 
+# batch6586: twelve batch6585 linked-and-ROM-proven pure C
+add_agbcc_module(B6586_TV_UPDATETVSHOWSPERDAY tv_b6586_updatetvshowsperday NO_APPEND
+    SOURCE tv DEFINES B6586_TV_UPDATETVSHOWSPERDAY
+    SYMBOL_SIZES "UpdateTVShowsPerDay=44")
+
+
 
 
 
@@ -181,6 +187,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6550_after_interviewafter_fanclubletter)\n"
     "    \"${C_BUILD_DIR}/tv_noop_interview_b6085.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6085_tv_after_interview)\n"
+    "    \"${C_BUILD_DIR}/tv_b6586_updatetvshowsperday.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6585_after_tv_updatetvshowsperday)\n"
     "    \"${C_BUILD_DIR}/tv_b6465_updatemassoutbreaktimeleft.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6465_after_updatemassoutbreaktimeleft)\n"
     "    \"${C_BUILD_DIR}/tv_setpokemonanglerspecies.o\"(.text)\n"
@@ -324,6 +332,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6563_findemptytvslotbeyondfirstfiveshowsofarray.o"
         "${C_BUILD_DIR}/tv_b6566_istvshowinsearchoftrainersairing.o"
         "${C_BUILD_DIR}/tv_b6570_incrementdailypickedberries.o"
+        "${C_BUILD_DIR}/tv_b6586_updatetvshowsperday.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -376,4 +385,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6563_findemptytvslotbeyondfirstfiveshowsofarray.o"
         "${C_BUILD_DIR}/tv_b6566_istvshowinsearchoftrainersairing.o"
         "${C_BUILD_DIR}/tv_b6570_incrementdailypickedberries.o"
+        "${C_BUILD_DIR}/tv_b6586_updatetvshowsperday.o"
     VERBATIM)

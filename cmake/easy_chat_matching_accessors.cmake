@@ -288,6 +288,28 @@ add_agbcc_module(B6570_EASY_CHAT_GETKEYBOARDCURSORCOLANDROW easy_chat_b6570_getk
     SOURCE easy_chat DEFINES B6570_EASY_CHAT_GETKEYBOARDCURSORCOLANDROW
     SYMBOL_SIZES "GetKeyboardCursorColAndRow=20")
 
+# batch6586: twelve batch6585 linked-and-ROM-proven pure C
+add_agbcc_module(B6586_EASY_CHAT_GETEASYCHATCONFIRMDELETIONTEXT easy_chat_b6586_geteasychatconfirmdeletiontext NO_APPEND
+    SOURCE easy_chat DEFINES B6586_EASY_CHAT_GETEASYCHATCONFIRMDELETIONTEXT
+    SYMBOL_SIZES "GetEasyChatConfirmDeletionText=20")
+
+add_agbcc_module(B6586_EASY_CHAT_GETWORDSELECTCOLANDROW easy_chat_b6586_getwordselectcolandrow NO_APPEND
+    SOURCE easy_chat DEFINES B6586_EASY_CHAT_GETWORDSELECTCOLANDROW
+    SYMBOL_SIZES "GetWordSelectColAndRow=20")
+
+add_agbcc_module(B6586_EASY_CHAT_GETLOWERWINDOWSCROLLOFFSET easy_chat_b6586_getlowerwindowscrolloffset NO_APPEND
+    SOURCE easy_chat DEFINES B6586_EASY_CHAT_GETLOWERWINDOWSCROLLOFFSET
+    SYMBOL_SIZES "GetLowerWindowScrollOffset=20")
+
+add_agbcc_module(B6586_EASY_CHAT_STARTMAINCURSORANIM easy_chat_b6586_startmaincursoranim NO_APPEND
+    SOURCE easy_chat DEFINES B6586_EASY_CHAT_STARTMAINCURSORANIM
+    SYMBOL_SIZES "StartMainCursorAnim=24")
+
+add_agbcc_module(B6586_EASY_CHAT_GETNUMWORDSINSELECTEDGROUP easy_chat_b6586_getnumwordsinselectedgroup NO_APPEND
+    SOURCE easy_chat DEFINES B6586_EASY_CHAT_GETNUMWORDSINSELECTEDGROUP
+    SYMBOL_SIZES "GetNumWordsInSelectedGroup=20")
+
+
 
 
 
@@ -358,12 +380,16 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6366_after_getmaincursorcolumn)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getmaincursorrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getmaincursorrow)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6586_geteasychatconfirmdeletiontext.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6585_after_easy_chat_geteasychatconfirmdeletiontext)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6570_getkeyboardcursorcolandrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6569_after_easy_chat_getkeyboardcursorcolandrow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getinalphabetmode.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getinalphabetmode)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getkeyboardscrolloffset.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getkeyboardscrolloffset)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6586_getwordselectcolandrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6585_after_easy_chat_getwordselectcolandrow)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getwordselectscrolloffset.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6371_after_getwordselectscrolloffset)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6371_getwordselectlastrow.o\"(.text)\n"
@@ -430,8 +456,12 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6417_after_resetlowerwindowscroll)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6507_initlowerwindowscroll.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6507_after_initlowerwindowscroll)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6586_getlowerwindowscrolloffset.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6585_after_easy_chat_getlowerwindowscrolloffset)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6475_setwindowdimensions.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6475_after_setwindowdimensions)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6586_startmaincursoranim.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6585_after_easy_chat_startmaincursoranim)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6495_createrectanglecursorsprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6495_after_createrectanglecursorsprites)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6406_destroyrectanglecursorsprites.o\"(.text)\n"
@@ -474,6 +504,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6562_after_easy_chat_geteasychatwordgroupname)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6495_copyeasychatwordpadded.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6495_after_copyeasychatwordpadded)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6586_getnumwordsinselectedgroup.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6585_after_easy_chat_getnumwordsinselectedgroup)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6455_getfooteroptionxoffset.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6455_after_getfooteroptionxoffset)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6458_initializeeasychatwordarray.o\"(.text)\n"
@@ -579,6 +611,11 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6570_handleeasychatinput_startconfirmlyrics.o"
         "${C_BUILD_DIR}/easy_chat_b6570_exitkeyboardtomainscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6570_getkeyboardcursorcolandrow.o"
+        "${C_BUILD_DIR}/easy_chat_b6586_geteasychatconfirmdeletiontext.o"
+        "${C_BUILD_DIR}/easy_chat_b6586_getwordselectcolandrow.o"
+        "${C_BUILD_DIR}/easy_chat_b6586_getlowerwindowscrolloffset.o"
+        "${C_BUILD_DIR}/easy_chat_b6586_startmaincursoranim.o"
+        "${C_BUILD_DIR}/easy_chat_b6586_getnumwordsinselectedgroup.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -673,4 +710,9 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6570_handleeasychatinput_startconfirmlyrics.o"
         "${C_BUILD_DIR}/easy_chat_b6570_exitkeyboardtomainscreen.o"
         "${C_BUILD_DIR}/easy_chat_b6570_getkeyboardcursorcolandrow.o"
+        "${C_BUILD_DIR}/easy_chat_b6586_geteasychatconfirmdeletiontext.o"
+        "${C_BUILD_DIR}/easy_chat_b6586_getwordselectcolandrow.o"
+        "${C_BUILD_DIR}/easy_chat_b6586_getlowerwindowscrolloffset.o"
+        "${C_BUILD_DIR}/easy_chat_b6586_startmaincursoranim.o"
+        "${C_BUILD_DIR}/easy_chat_b6586_getnumwordsinselectedgroup.o"
     VERBATIM)

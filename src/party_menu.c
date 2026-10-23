@@ -1604,3 +1604,10 @@ extern void UpdateMonIconFrame(void *);void UpdatePartyMonIconFrame(void *sprite
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 UpdateMonIconFrame(void*);void UpdatePartyMonIconFrameAndBounce(u8 *s){u8 v=UpdateMonIconFrame(s);if(v!=0){if(v&1){u16 x=0xfffd;*(u16*)(s+38)=x;}else{*(u16*)(s+38)=1;}}}
 #endif /* B6576_PARTY_MENU_UPDATEPARTYMONICONFRAMEANDBOUNCE */
+
+/* batch6586: ROM-exact pure-C functions linked-proven by batch6585; original canonical owner. */
+
+#if defined(B6586_PARTY_MENU_PARTYMENUCALLBACK)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void RunTasks(void),AnimateSprites(void),BuildOamBuffer(void),do_scheduled_bg_tilemap_copies_to_vram(void),UpdatePaletteFade(void);void PartyMenuCallback(void){RunTasks();AnimateSprites();BuildOamBuffer();do_scheduled_bg_tilemap_copies_to_vram();UpdatePaletteFade();}
+#endif /* B6586_PARTY_MENU_PARTYMENUCALLBACK */

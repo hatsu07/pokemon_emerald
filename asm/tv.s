@@ -3026,26 +3026,8 @@ _080EE3A0: .4byte 0x00002B93
 _080EE3A4: .4byte 0x00002BA0
 	thumb_func_end EndMassOutbreak
 
-	thumb_func_start UpdateTVShowsPerDay
-UpdateTVShowsPerDay:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	adds r0, r4, #0
-	bl UpdateTimeBeforeMassOutbreak
-	adds r0, r4, #0
-	bl UpdateMassOutbreakTimeLeft
-	adds r0, r4, #0
-	bl UpdatePokeNewsCountdown
-	adds r0, r4, #0
-	bl ResolveWorldOfMastersShow
-	adds r0, r4, #0
-	bl ResolveNumberOneShow
-	pop {r4}
-	pop {r0}
-	bx r0
-	thumb_func_end UpdateTVShowsPerDay
+
+    .section .text.b6585_after_tv_updatetvshowsperday, "ax", %progbits
 
 	thumb_func_start UpdateTimeBeforeMassOutbreak
 UpdateTimeBeforeMassOutbreak:

@@ -175,6 +175,12 @@ add_agbcc_module(B6582_UNION_ROOM_CHAT_FILLTEXTENTRYWINDOW union_room_chat_b6582
     SOURCE union_room_chat DEFINES B6582_UNION_ROOM_CHAT_FILLTEXTENTRYWINDOW
     SYMBOL_SIZES "FillTextEntryWindow=44")
 
+# batch6586: twelve batch6585 linked-and-ROM-proven pure C
+add_agbcc_module(B6586_UNION_ROOM_CHAT_HIDESTDMESSAGEWINDOW union_room_chat_b6586_hidestdmessagewindow NO_APPEND
+    SOURCE union_room_chat DEFINES B6586_UNION_ROOM_CHAT_HIDESTDMESSAGEWINDOW
+    SYMBOL_SIZES "HideStdMessageWindow=52")
+
+
 
 
 
@@ -267,6 +273,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6417_after_destroyyesnomenuwindow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6435_processmenuinput.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6435_after_processmenuinput)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6586_hidestdmessagewindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6585_after_union_room_chat_hidestdmessagewindow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6417_destroystdmessagewindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6417_after_destroystdmessagewindow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6582_filltextentrywindow.o\"(.text)\n"
@@ -357,6 +365,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6573_registertextatrow.o"
         "${C_BUILD_DIR}/union_room_chat_b6573_getlimitedmessagestartptr.o"
         "${C_BUILD_DIR}/union_room_chat_b6582_filltextentrywindow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6586_hidestdmessagewindow.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -414,4 +423,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6573_registertextatrow.o"
         "${C_BUILD_DIR}/union_room_chat_b6573_getlimitedmessagestartptr.o"
         "${C_BUILD_DIR}/union_room_chat_b6582_filltextentrywindow.o"
+        "${C_BUILD_DIR}/union_room_chat_b6586_hidestdmessagewindow.o"
     VERBATIM)
