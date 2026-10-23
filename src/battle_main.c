@@ -398,3 +398,10 @@ void SpriteCB_BattleSpriteStartSlideLeft(void *sprite) { *(void (**)(void))((u8 
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 gBattlersCount,gBattleCommunication[];u8 AllAtActionConfirmed(void){s32 confirmed=0; s32 i=0;for(;i<gBattlersCount;i++)if(gBattleCommunication[i]==5)confirmed++;if(confirmed+1==gBattlersCount)return 1;return 0;}
 #endif /* B6563_BATTLE_MAIN_ALLATACTIONCONFIRMED */
+
+/* batch6635: ROM-exact pure-C function linked-proven by batch6634; original canonical owner. */
+
+#if defined(B6635_BATTLE_MAIN_TRYEVOLVEPOKEMON)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sRuntimeWork5[],gPlayerParty[];extern u32 gBitTable[];extern void (*sRuntimeWork2)(void);extern void ReturnFromBattleToOverworld(void),WaitForEvoSceneToFinish(void);extern u16 GetEvolutionTargetSpecies(void*,u8);extern void FreeAllWindowBuffers(void);extern void EvolutionScene(void*,u16,u8,u8);void TryEvolvePokemon(void){int i;u8 *mon;u16 evo;while(sRuntimeWork5[0]){for(i=0;i<6;i++){if(sRuntimeWork5[0]&gBitTable[i]){sRuntimeWork5[0]&=(u8)~gBitTable[i];mon=gPlayerParty+i*100;evo=GetEvolutionTargetSpecies(mon,0);if(evo){FreeAllWindowBuffers();sRuntimeWork2=WaitForEvoSceneToFinish;EvolutionScene(mon,evo,1,(u8)i);return;}}}}sRuntimeWork2=ReturnFromBattleToOverworld;}
+#endif /* B6635_BATTLE_MAIN_TRYEVOLVEPOKEMON */

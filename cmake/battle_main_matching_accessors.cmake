@@ -114,6 +114,12 @@ add_agbcc_module(B6563_BATTLE_MAIN_ALLATACTIONCONFIRMED battle_main_b6563_allata
     SOURCE battle_main DEFINES B6563_BATTLE_MAIN_ALLATACTIONCONFIRMED
     SYMBOL_SIZES "AllAtActionConfirmed=64")
 
+# batch6635: one batch6634 linked-and-ROM-proven pure C
+add_agbcc_module(B6635_BATTLE_MAIN_TRYEVOLVEPOKEMON battle_main_b6635_tryevolvepokemon NO_APPEND
+    SOURCE battle_main DEFINES B6635_BATTLE_MAIN_TRYEVOLVEPOKEMON
+    SYMBOL_SIZES "TryEvolvePokemon=148")
+
+
 set(B5789_BATTLE_MAIN_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/battle_main_matching_partial.ld")
 file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -179,6 +185,8 @@ file(WRITE "${B5789_BATTLE_MAIN_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6482_after_runturnactionsfunctions)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6392_handleendturn_monfled.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6392_after_handleendturn_monfled)\n"
+    "    \"${C_BUILD_DIR}/battle_main_b6635_tryevolvepokemon.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6634_after_battle_main_tryevolvepokemon)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6435_waitforevoscenetofinish.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_main.o\"(.text.b6435_after_waitforevoscenetofinish)\n"
     "    \"${C_BUILD_DIR}/battle_main_b6451_runbattlescriptcommands.o\"(.text)\n"
@@ -243,6 +251,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6531_handleaction_actionfinished.o"
         "${C_BUILD_DIR}/battle_main_b6550_spritecb_wildmonshowhealthbox.o"
         "${C_BUILD_DIR}/battle_main_b6563_allatactionconfirmed.o"
+        "${C_BUILD_DIR}/battle_main_b6635_tryevolvepokemon.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_main.o"
         "${C_BUILD_DIR}/battle_main_noop_1_b6074.o"
         "${C_BUILD_DIR}/battle_main_noop_2_b6074.o"
@@ -284,4 +293,5 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_main_b6531_handleaction_actionfinished.o"
         "${C_BUILD_DIR}/battle_main_b6550_spritecb_wildmonshowhealthbox.o"
         "${C_BUILD_DIR}/battle_main_b6563_allatactionconfirmed.o"
+        "${C_BUILD_DIR}/battle_main_b6635_tryevolvepokemon.o"
     VERBATIM)
