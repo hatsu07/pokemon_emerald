@@ -606,3 +606,10 @@ extern u8 *sDisplayWork;extern void ClearStdWindowAndFrameToTransparent(u8,u8),C
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *sWork;extern u16 gKeyRepeatStartDelay;extern void *Alloc(u32);extern void InitUnionRoomChat(void),SetVBlankCallback(void(*)(void)),SetMainCallback2(void(*)(void)),CB2_LoadInterface(void);void EnterUnionRoomChat(void){sWork=Alloc(444);InitUnionRoomChat();gKeyRepeatStartDelay=20;SetVBlankCallback(0);SetMainCallback2(CB2_LoadInterface);}
 #endif /* B6611_UNION_ROOM_CHAT_ENTERUNIONROOMCHAT */
+
+/* batch6617: ROM-exact pure-C functions linked-proven by batch6616; original canonical owner. */
+
+#if defined(B6617_UNION_ROOM_CHAT_PRINTTEXTENTRYSTRING)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u32 StringLength_Multibyte(const u8*);extern void AddTextPrinterParameterized3(u8,u8,u8,u8,const u8*,u32,const u8*);void PrintTextEntryString(u16 x,const u8 *str,u8 fg,u8 bg,u8 shadow){u8 colors[3];colors[0]=fg;colors[1]=bg;colors[2]=shadow;StringLength_Multibyte(str);AddTextPrinterParameterized3(1,0,(u8)(x<<3),1,colors,(u32)-1,str);}
+#endif /* B6617_UNION_ROOM_CHAT_PRINTTEXTENTRYSTRING */

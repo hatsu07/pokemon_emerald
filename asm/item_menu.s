@@ -1237,54 +1237,8 @@ _081AB49C: .4byte gText_ReturnToVar1
 
 	.section .text.b6442_after_bagmenu_printcursor_, "ax", %progbits
 
-	thumb_func_start BagMenu_PrintCursor
-BagMenu_PrintCursor:
-	push {r4, r5, lr}
-	sub sp, #0x14
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	cmp r1, #0xff
-	bne _081AB544
-	movs r0, #1
-	movs r1, #0
-	bl GetMenuCursorDimensionByFont
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	movs r0, #1
-	movs r1, #1
-	bl GetMenuCursorDimensionByFont
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	str r4, [sp]
-	str r0, [sp, #4]
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	adds r3, r5, #0
-	bl FillWindowPixelRect
-	b _081AB55A
-_081AB544:
-	ldr r2, _081AB564
-	str r5, [sp]
-	movs r0, #0
-	str r0, [sp, #4]
-	str r0, [sp, #8]
-	str r0, [sp, #0xc]
-	str r1, [sp, #0x10]
-	movs r1, #1
-	movs r3, #0
-	bl BagMenu_Print
-_081AB55A:
-	add sp, #0x14
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AB564: .4byte gText_MenuSelectorArrow
-	thumb_func_end BagMenu_PrintCursor
+
+    .section .text.b6616_after_item_menu_bagmenu_printcursor, "ax", %progbits
 
 	thumb_func_start bag_menu_add_pocket_scroll_arrow_indicators_maybe
 bag_menu_add_pocket_scroll_arrow_indicators_maybe:

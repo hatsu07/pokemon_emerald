@@ -2149,44 +2149,8 @@ _080EABF0: .4byte sRegistryMenuActions
 _080EABF4: .4byte HandleRegistryMenuActionsInput
 	thumb_func_end ShowRegistryMenuActions
 
-	thumb_func_start HandleRegistryMenuActionsInput
-HandleRegistryMenuActionsInput:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsrs r5, r0, #0x18
-	adds r6, r5, #0
-	bl Menu_ProcessInputNoWrap
-	lsls r0, r0, #0x18
-	asrs r4, r0, #0x18
-	movs r0, #2
-	rsbs r0, r0, #0
-	cmp r4, r0
-	beq _080EAC3A
-	adds r0, #1
-	cmp r4, r0
-	bne _080EAC24
-	movs r0, #5
-	bl PlaySE
-	adds r0, r5, #0
-	bl ReturnToMainRegistryMenu
-	b _080EAC3A
-_080EAC24:
-	movs r0, #5
-	bl PlaySE
-	ldr r0, _080EAC40
-	lsls r1, r4, #3
-	adds r0, #4
-	adds r1, r1, r0
-	ldr r1, [r1]
-	adds r0, r6, #0
-	bl _call_via_r1
-_080EAC3A:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080EAC40: .4byte sRegistryMenuActions
-	thumb_func_end HandleRegistryMenuActionsInput
+
+    .section .text.b6616_after_secret_base_handleregistrymenuactionsinput, "ax", %progbits
 
 	thumb_func_start ShowRegistryMenuDeleteConfirmation
 ShowRegistryMenuDeleteConfirmation:

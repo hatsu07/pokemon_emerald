@@ -612,3 +612,10 @@ extern u8 InBattlePyramid(void);extern void CB2_SetUpReshowBattleScreenAfterMenu
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u16 gSpecialVar_ItemId;extern void (*ItemId_GetBattleFunc(u16))(u8);extern void BagMenu_RemoveSomeWindow(void);void ItemMenu_UseInBattle(u8 t){if(ItemId_GetBattleFunc(gSpecialVar_ItemId)){BagMenu_RemoveSomeWindow();ItemId_GetBattleFunc(gSpecialVar_ItemId)(t);}}
 #endif /* B6586_ITEM_MENU_ITEMMENU_USEINBATTLE */
+
+/* batch6617: ROM-exact pure-C functions linked-proven by batch6616; original canonical owner. */
+
+#if defined(B6617_ITEM_MENU_BAGMENU_PRINTCURSOR)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern const u8 gText_MenuSelectorArrow[];extern u8 GetMenuCursorDimensionByFont(u8,u8);extern void FillWindowPixelRect(u8,u8,u16,u16,u16,u16),BagMenu_Print(u8,u8,const u8*,u8,u8,u8,u8,u8,u8);void BagMenu_PrintCursor(u8 row,u8 mode){if(mode==0xff){u8 w=GetMenuCursorDimensionByFont(1,0);u8 h=GetMenuCursorDimensionByFont(1,1);FillWindowPixelRect(0,0,0,row,w,h);}else BagMenu_Print(0,1,gText_MenuSelectorArrow,0,row,0,0,0,mode);}
+#endif /* B6617_ITEM_MENU_BAGMENU_PRINTCURSOR */

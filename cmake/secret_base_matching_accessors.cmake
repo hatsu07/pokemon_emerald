@@ -117,6 +117,12 @@ add_agbcc_module(B6576_SECRET_BASE_FINDAVAILABLESECRETBASEINDEX secret_base_b657
     SOURCE secret_base DEFINES B6576_SECRET_BASE_FINDAVAILABLESECRETBASEINDEX
     SYMBOL_SIZES "FindAvailableSecretBaseIndex=64")
 
+# batch6617: three batch6616 linked-and-ROM-proven pure C
+add_agbcc_module(B6617_SECRET_BASE_HANDLEREGISTRYMENUACTIONSINPUT secret_base_b6617_handleregistrymenuactionsinput NO_APPEND
+    SOURCE secret_base DEFINES B6617_SECRET_BASE_HANDLEREGISTRYMENUACTIONSINPUT
+    SYMBOL_SIZES "HandleRegistryMenuActionsInput=76")
+
+
 
 set(B5771_SECRET_BASE_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/secret_base_matching_partial.ld")
 file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
@@ -173,6 +179,8 @@ file(WRITE "${B5771_SECRET_BASE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6550_after_finalizeregistrymenu)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6482_addregistrymenuscrollarrows.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6482_after_addregistrymenuscrollarrows)\n"
+    "    \"${C_BUILD_DIR}/secret_base_b6617_handleregistrymenuactionsinput.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6616_after_secret_base_handleregistrymenuactionsinput)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6435_showregistrymenudeleteyesno.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/secret_base.o\"(.text.b6435_after_showregistrymenudeleteyesno)\n"
     "    \"${C_BUILD_DIR}/secret_base_b6426_deleteregistry_yes_showdeletedmessage.o\"(.text)\n"
@@ -244,6 +252,7 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6563_setsecretbaseownergfxid.o"
         "${C_BUILD_DIR}/secret_base_b6576_getsecretbaseindexfromid.o"
         "${C_BUILD_DIR}/secret_base_b6576_findavailablesecretbaseindex.o"
+        "${C_BUILD_DIR}/secret_base_b6617_handleregistrymenuactionsinput.o"
     DEPENDS "${ASM_BUILD_DIR}/secret_base.o"
         "${C_BUILD_DIR}/secret_base_setcursecretbaseid.o"
         "${C_BUILD_DIR}/secret_base_getsecretbasetypeinfrontofplayer.o"
@@ -284,4 +293,5 @@ add_custom_command(
         "${C_BUILD_DIR}/secret_base_b6563_setsecretbaseownergfxid.o"
         "${C_BUILD_DIR}/secret_base_b6576_getsecretbaseindexfromid.o"
         "${C_BUILD_DIR}/secret_base_b6576_findavailablesecretbaseindex.o"
+        "${C_BUILD_DIR}/secret_base_b6617_handleregistrymenuactionsinput.o"
     VERBATIM)

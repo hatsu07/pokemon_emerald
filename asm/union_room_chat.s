@@ -3896,43 +3896,8 @@ _0801FEB8: .4byte sDisplayWork
 
     .section .text.b6581_after_union_room_chat_filltextentrywindow, "ax", %progbits
 
-	thumb_func_start PrintTextEntryString
-PrintTextEntryString:
-	push {r4, r5, lr}
-	sub sp, #0x10
-	adds r4, r0, #0
-	adds r5, r1, #0
-	ldr r1, [sp, #0x1c]
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	lsls r1, r1, #0x18
-	lsrs r1, r1, #0x18
-	add r0, sp, #0xc
-	strb r2, [r0]
-	strb r3, [r0, #1]
-	strb r1, [r0, #2]
-	adds r0, r5, #0
-	bl StringLength_Multibyte
-	lsls r4, r4, #0x1b
-	lsrs r4, r4, #0x18
-	add r0, sp, #0xc
-	str r0, [sp]
-	movs r0, #1
-	rsbs r0, r0, #0
-	str r0, [sp, #4]
-	str r5, [sp, #8]
-	movs r0, #1
-	movs r1, #0
-	adds r2, r4, #0
-	movs r3, #1
-	bl AddTextPrinterParameterized3
-	add sp, #0x10
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	thumb_func_end PrintTextEntryString
+
+    .section .text.b6616_after_union_room_chat_printtextentrystring, "ax", %progbits
 
 	thumb_func_start PrintCurrentKeyboardPage
 PrintCurrentKeyboardPage:

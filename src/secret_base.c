@@ -473,3 +473,10 @@ extern u8 *gSaveBlock1Ptr;u8 FindAvailableSecretBaseIndex(void){s16 i=1;while(i<
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *gSaveBlock1Ptr;s32 GetSecretBaseIndexFromId(u8 id){s16 i=0;while(i<=19){u8 *p=gSaveBlock1Ptr;u32 off=(u32)((i<<2)+i)<<5;if(*(p+off+0x1a9c)==id)return i;;i++;}return -1;}
 #endif /* B6576_SECRET_BASE_GETSECRETBASEINDEXFROMID */
+
+/* batch6617: ROM-exact pure-C functions linked-proven by batch6616; original canonical owner. */
+
+#if defined(B6617_SECRET_BASE_HANDLEREGISTRYMENUACTIONSINPUT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+struct RegistryAction{u32 filler;void (*callback)(u8);};extern const struct RegistryAction sRegistryMenuActions[];extern s8 Menu_ProcessInputNoWrap(void);extern void PlaySE(u16),ReturnToMainRegistryMenu(u8);void HandleRegistryMenuActionsInput(u8 menu){s8 action=Menu_ProcessInputNoWrap();if(action==-2)return;if(action==-1){PlaySE(5);ReturnToMainRegistryMenu(menu);}else{PlaySE(5);sRegistryMenuActions[action].callback(menu);}}
+#endif /* B6617_SECRET_BASE_HANDLEREGISTRYMENUACTIONSINPUT */

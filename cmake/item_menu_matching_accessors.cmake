@@ -179,6 +179,12 @@ add_agbcc_module(B6586_ITEM_MENU_ITEMMENU_USEINBATTLE item_menu_b6586_itemmenu_u
     SOURCE item_menu DEFINES B6586_ITEM_MENU_ITEMMENU_USEINBATTLE
     SYMBOL_SIZES "ItemMenu_UseInBattle=48")
 
+# batch6617: three batch6616 linked-and-ROM-proven pure C
+add_agbcc_module(B6617_ITEM_MENU_BAGMENU_PRINTCURSOR item_menu_b6617_bagmenu_printcursor NO_APPEND
+    SOURCE item_menu DEFINES B6617_ITEM_MENU_BAGMENU_PRINTCURSOR
+    SYMBOL_SIZES "BagMenu_PrintCursor=96")
+
+
 
 
 
@@ -219,6 +225,8 @@ file(WRITE "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6525_after_bagmenu_printpocketname)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6442_bagmenu_printcursor_.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6442_after_bagmenu_printcursor_)\n"
+    "    \"${C_BUILD_DIR}/item_menu_b6617_bagmenu_printcursor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6616_after_item_menu_bagmenu_printcursor)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6563_bagdestroypocketscrollarrowpair.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/item_menu.o\"(.text.b6562_after_item_menu_bagdestroypocketscrollarrowpair)\n"
     "    \"${C_BUILD_DIR}/item_menu_b6485_bag_menu_add_list_scroll_arrow_indicators_maybe.o\"(.text)\n"
@@ -359,6 +367,7 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6570_cb2_bagmenufrombattle.o"
         "${C_BUILD_DIR}/item_menu_b6570_changebagpocketid.o"
         "${C_BUILD_DIR}/item_menu_b6586_itemmenu_useinbattle.o"
+        "${C_BUILD_DIR}/item_menu_b6617_bagmenu_printcursor.o"
     DEPENDS "${ASM_BUILD_DIR}/item_menu.o"
         "${C_BUILD_DIR}/item_menu_setpocketlistpositions.o"
         "${B5774_ITEM_MENU_PARTIAL_SCRIPT}"
@@ -416,4 +425,5 @@ add_custom_command(
         "${C_BUILD_DIR}/item_menu_b6570_cb2_bagmenufrombattle.o"
         "${C_BUILD_DIR}/item_menu_b6570_changebagpocketid.o"
         "${C_BUILD_DIR}/item_menu_b6586_itemmenu_useinbattle.o"
+        "${C_BUILD_DIR}/item_menu_b6617_bagmenu_printcursor.o"
     VERBATIM)
