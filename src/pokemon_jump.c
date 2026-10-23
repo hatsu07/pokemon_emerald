@@ -904,3 +904,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct{u8 pad[0x10];u16 now;u16 prev;} Mon;typedef struct{u8 pad[0x8398];Mon *mon;} Game;extern Game *sPokemonJump;
 void SetMonStateNormal(void){sPokemonJump->mon->prev=sPokemonJump->mon->now;sPokemonJump->mon->now=0;}
 #endif /* B6690_POKEMON_JUMP_SETMONSTATENORMAL */
+
+
+/* batch6692: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6692_POKEMON_JUMP_SETMONSTATEJUMP)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 pad[0x0e];u16 y;u16 state;u16 prev;} Mon;typedef struct{u8 pad[0x4a];u16 y;u8 gap[0x8398-0x4c];Mon*mon;} Game;extern Game*sPokemonJump;
+void SetMonStateJump(void){sPokemonJump->mon->y=sPokemonJump->y;sPokemonJump->mon->prev=sPokemonJump->mon->state;sPokemonJump->mon->state=1;}
+#endif /* B6692_POKEMON_JUMP_SETMONSTATEJUMP */

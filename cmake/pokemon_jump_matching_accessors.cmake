@@ -250,6 +250,10 @@ add_agbcc_module(B6690_POKEMON_JUMP_SETMONSTATENORMAL pokemon_jump_b6690_setmons
     SOURCE pokemon_jump DEFINES B6690_POKEMON_JUMP_SETMONSTATENORMAL
     SYMBOL_SIZES "SetMonStateNormal=32")
 
+add_agbcc_module(B6692_POKEMON_JUMP_SETMONSTATEJUMP pokemon_jump_b6692_setmonstatejump NO_APPEND
+    SOURCE pokemon_jump DEFINES B6692_POKEMON_JUMP_SETMONSTATEJUMP
+    SYMBOL_SIZES "SetMonStateJump=40")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -289,6 +293,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6659_after_resetplayersmonstate)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6482_isplayersmonstate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6482_after_isplayersmonstate)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6692_setmonstatejump.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6692_after_setmonstatejump)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6690_setmonstatenormal.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6690_after_setmonstatenormal)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6414_tryupdatevineswing.o\"(.text)\n"
@@ -496,6 +502,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6663_setmonspritey.o"
         "${C_BUILD_DIR}/pokemon_jump_b6665_initvinestate.o"
         "${C_BUILD_DIR}/pokemon_jump_b6690_setmonstatenormal.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6692_setmonstatejump.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -576,4 +583,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6663_setmonspritey.o"
         "${C_BUILD_DIR}/pokemon_jump_b6665_initvinestate.o"
         "${C_BUILD_DIR}/pokemon_jump_b6690_setmonstatenormal.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6692_setmonstatejump.o"
     VERBATIM)

@@ -2844,27 +2844,8 @@ _0802BD88: .4byte sPokemonJump
 
 	.section .text.b6482_after_isplayersmonstate, "ax", %progbits
 
-	thumb_func_start SetMonStateJump
-SetMonStateJump:
-	ldr r0, _0802BE78
-	ldr r0, [r0]
-	ldr r1, _0802BE7C
-	adds r2, r0, r1
-	ldr r1, [r2]
-	adds r0, #0x4a
-	ldrh r0, [r0]
-	strh r0, [r1, #0xe]
-	ldr r1, [r2]
-	ldrh r0, [r1, #0x10]
-	strh r0, [r1, #0x12]
-	ldr r1, [r2]
-	movs r0, #1
-	strh r0, [r1, #0x10]
-	bx lr
-	.align 2, 0
-_0802BE78: .4byte sPokemonJump
-_0802BE7C: .4byte 0x8398
-	thumb_func_end SetMonStateJump
+	.section .text.b6692_after_setmonstatejump, "ax", %progbits
+
 
 	thumb_func_start SetMonStateHit
 SetMonStateHit:
