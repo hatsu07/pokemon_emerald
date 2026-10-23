@@ -818,20 +818,8 @@ _080ED0C8: .4byte gSaveBlock1Ptr
 _080ED0CC: .4byte 0x00002BAD
 	thumb_func_end GabbyAndTyGetBattleNum
 
-	thumb_func_start IsTVShowInSearchOfTrainersAiring
-IsTVShowInSearchOfTrainersAiring:
-	ldr r0, _080ED0E0
-	ldr r0, [r0]
-	ldr r1, _080ED0E4
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	lsls r0, r0, #0x1b
-	lsrs r0, r0, #0x1f
-	bx lr
-	.align 2, 0
-_080ED0E0: .4byte gSaveBlock1Ptr
-_080ED0E4: .4byte 0x00002BAE
-	thumb_func_end IsTVShowInSearchOfTrainersAiring
+
+    .section .text.b6565_after_tv_istvshowinsearchoftrainersairing, "ax", %progbits
 
 	thumb_func_start GabbyAndTyGetLastQuote
 GabbyAndTyGetLastQuote:

@@ -911,3 +911,10 @@ extern void UpdateWordSelectCursorPos(void);u8 UpdateWordSelectCursor(void){Upda
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern const u8 *sEasyChatGroupNamePointers[];const u8 *GetEasyChatWordGroupName(u8 idx){return sEasyChatGroupNamePointers[idx];}
 #endif /* B6563_EASY_CHAT_GETEASYCHATWORDGROUPNAME */
+
+/* batch6566: ROM-exact pure-C functions linked-proven by batch6565; original canonical owner. */
+
+#if defined(B6566_EASY_CHAT_FOOTERHASFOUROPTIONS_)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u32 FooterHasFourOptions(void);u32 FooterHasFourOptions_(void){return FooterHasFourOptions();}
+#endif /* B6566_EASY_CHAT_FOOTERHASFOUROPTIONS_ */

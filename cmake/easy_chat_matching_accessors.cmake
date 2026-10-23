@@ -270,6 +270,12 @@ add_agbcc_module(B6563_EASY_CHAT_GETEASYCHATWORDGROUPNAME easy_chat_b6563_geteas
     SOURCE easy_chat DEFINES B6563_EASY_CHAT_GETEASYCHATWORDGROUPNAME
     SYMBOL_SIZES "GetEasyChatWordGroupName=16")
 
+# batch6566: two batch6565 linked-and-ROM-proven pure C
+add_agbcc_module(B6566_EASY_CHAT_FOOTERHASFOUROPTIONS_ easy_chat_b6566_footerhasfouroptions_ NO_APPEND
+    SOURCE easy_chat DEFINES B6566_EASY_CHAT_FOOTERHASFOUROPTIONS_
+    SYMBOL_SIZES "FooterHasFourOptions_=12")
+
+
 
 set(B5760_EASY_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/easy_chat_matching_partial.ld")
 file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
@@ -346,6 +352,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6553_after_easy_chat_unuseddummy)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6502_canscrolldown.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6502_after_canscrolldown)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6566_footerhasfouroptions_.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6565_after_easy_chat_footerhasfouroptions_)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6556_getdisplayedpersontype.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6553_after_easy_chat_getdisplayedpersontype)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6414_didplayerinputquestionnairephrase1.o\"(.text)\n"
@@ -547,6 +555,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6563_updatekeyboardcursor.o"
         "${C_BUILD_DIR}/easy_chat_b6563_updatewordselectcursor.o"
         "${C_BUILD_DIR}/easy_chat_b6563_geteasychatwordgroupname.o"
+        "${C_BUILD_DIR}/easy_chat_b6566_footerhasfouroptions_.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -637,4 +646,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6563_updatekeyboardcursor.o"
         "${C_BUILD_DIR}/easy_chat_b6563_updatewordselectcursor.o"
         "${C_BUILD_DIR}/easy_chat_b6563_geteasychatwordgroupname.o"
+        "${C_BUILD_DIR}/easy_chat_b6566_footerhasfouroptions_.o"
     VERBATIM)

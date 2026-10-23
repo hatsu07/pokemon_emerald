@@ -149,6 +149,12 @@ add_agbcc_module(B6563_TV_FINDEMPTYTVSLOTBEYONDFIRSTFIVESHOWSOFARRAY tv_b6563_fi
     SOURCE tv DEFINES B6563_TV_FINDEMPTYTVSLOTBEYONDFIRSTFIVESHOWSOFARRAY
     SYMBOL_SIZES "FindEmptyTVSlotBeyondFirstFiveShowsOfArray=48")
 
+# batch6566: two batch6565 linked-and-ROM-proven pure C
+add_agbcc_module(B6566_TV_ISTVSHOWINSEARCHOFTRAINERSAIRING tv_b6566_istvshowinsearchoftrainersairing NO_APPEND
+    SOURCE tv DEFINES B6566_TV_ISTVSHOWINSEARCHOFTRAINERSAIRING
+    SYMBOL_SIZES "IsTVShowInSearchOfTrainersAiring=24")
+
+
 
 set(B5764_TV_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/tv_matching_partial.ld")
 file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
@@ -159,6 +165,8 @@ file(WRITE "${B5764_TV_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6435_after_turnofftvscreen)\n"
     "    \"${C_BUILD_DIR}/tv_b6435_turnontvscreen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6435_after_turnontvscreen)\n"
+    "    \"${C_BUILD_DIR}/tv_b6566_istvshowinsearchoftrainersairing.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6565_after_tv_istvshowinsearchoftrainersairing)\n"
     "    \"${C_BUILD_DIR}/tv_b6406_tv_store_id_3x.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/tv.o\"(.text.b6406_after_tv_store_id_3x)\n"
     "    \"${C_BUILD_DIR}/tv_b6462_tv_store_id_2x.o\"(.text)\n"
@@ -306,6 +314,7 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_contestliveupdates.o"
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_3cheersforpokeblocks.o"
         "${C_BUILD_DIR}/tv_b6563_findemptytvslotbeyondfirstfiveshowsofarray.o"
+        "${C_BUILD_DIR}/tv_b6566_istvshowinsearchoftrainersairing.o"
     DEPENDS "${ASM_BUILD_DIR}/tv.o"
         "${C_BUILD_DIR}/tv_setpokemonanglerspecies.o"
         "${C_BUILD_DIR}/tv_noop_interview_b6085.o"
@@ -356,4 +365,5 @@ add_custom_command(
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_contestliveupdates.o"
         "${C_BUILD_DIR}/tv_b6556_interviewbefore_3cheersforpokeblocks.o"
         "${C_BUILD_DIR}/tv_b6563_findemptytvslotbeyondfirstfiveshowsofarray.o"
+        "${C_BUILD_DIR}/tv_b6566_istvshowinsearchoftrainersairing.o"
     VERBATIM)

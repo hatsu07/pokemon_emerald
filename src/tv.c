@@ -536,3 +536,10 @@ extern u8 sFindThatGamerWhichGame;extern u16 sFindThatGamerCoinsSpent;void Alert
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 s32 FindEmptyTVSlotBeyondFirstFiveShowsOfArray(u8 *shows){s8 i;for(i=5;i<=23;i++){if(shows[36*i]==0)return i;}return -1;}
 #endif /* B6563_TV_FINDEMPTYTVSLOTBEYONDFIRSTFIVESHOWSOFARRAY */
+
+/* batch6566: ROM-exact pure-C functions linked-proven by batch6565; original canonical owner. */
+
+#if defined(B6566_TV_ISTVSHOWINSEARCHOFTRAINERSAIRING)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gSaveBlock1Ptr;u8 IsTVShowInSearchOfTrainersAiring(void){u32 value=gSaveBlock1Ptr[0x2bae];return (value<<27)>>31;}
+#endif /* B6566_TV_ISTVSHOWINSEARCHOFTRAINERSAIRING */

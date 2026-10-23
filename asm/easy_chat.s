@@ -3146,14 +3146,8 @@ _0811C42A:
 
 	.section .text.b6502_after_canscrolldown, "ax", %progbits
 
-	thumb_func_start FooterHasFourOptions_
-FooterHasFourOptions_:
-	push {lr}
-	bl FooterHasFourOptions
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end FooterHasFourOptions_
+
+    .section .text.b6565_after_easy_chat_footerhasfouroptions_, "ax", %progbits
 
 	thumb_func_start IsPhraseDifferentThanPlayerInput
 IsPhraseDifferentThanPlayerInput:
