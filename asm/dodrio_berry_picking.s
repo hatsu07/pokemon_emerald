@@ -8461,35 +8461,8 @@ _08028CF2:
 
 	.section .text.b6451_after_loaduserwindowframegfx, "ax", %progbits
 
-	thumb_func_start ResetGfxState
-ResetGfxState:
-	ldr r3, _08028D98
-	ldr r0, [r3]
-	movs r2, #0xc0
-	lsls r2, r2, #6
-	adds r1, r0, r2
-	movs r2, #0
-	str r2, [r1]
-	ldr r1, _08028D9C
-	adds r0, r0, r1
-	strb r2, [r0]
-	ldr r0, [r3]
-	adds r1, #4
-	adds r0, r0, r1
-	strb r2, [r0]
-	ldr r0, [r3]
-	adds r1, #8
-	adds r0, r0, r1
-	strb r2, [r0]
-	ldr r0, [r3]
-	adds r1, #4
-	adds r0, r0, r1
-	strb r2, [r0]
-	bx lr
-	.align 2, 0
-_08028D98: .4byte sGfx
-_08028D9C: .4byte 0x3014
-	thumb_func_end ResetGfxState
+	.section .text.b6704_after_resetgfxstate, "ax", %progbits
+
 
 	thumb_func_start DrawYesNoMessageWindow
 DrawYesNoMessageWindow:

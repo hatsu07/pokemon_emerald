@@ -542,3 +542,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct{u8 pad[0x20];u16 x;u16 y;u8 tail[32];} Sprite;extern Sprite gSprites[];
 void UnusedSetSpritePos(u8 i){gSprites[i].x=(i*20+50);gSprites[i].y=50;}
 #endif /* B6690_DODRIO_BERRY_PICKING_UNUSEDSETSPRITEPOS */
+
+
+/* batch6704: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6704_DODRIO_BERRY_PICKING_RESETGFXSTATE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sGfx;
+void ResetGfxState(void){((u32*)sGfx)[0xC00]=0;sGfx[0x3014]=0;sGfx[0x3018]=0;sGfx[0x3020]=0;sGfx[0x3024]=0;}
+#endif /* B6704_DODRIO_BERRY_PICKING_RESETGFXSTATE */
