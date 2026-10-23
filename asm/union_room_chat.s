@@ -2058,20 +2058,8 @@ _0801EC38: .4byte sWork
 
 	.section .text.b6480_after_saveregisteredtexts, "ax", %progbits
 
-	thumb_func_start GetRegisteredTextByRow
-GetRegisteredTextByRow:
-	ldr r2, _0801EC90
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r0
-	adds r1, #0xb9
-	ldr r0, [r2]
-	adds r0, r0, r1
-	bx lr
-	.align 2, 0
-_0801EC90: .4byte sWork
-	thumb_func_end GetRegisteredTextByRow
+
+    .section .text.b6558_after_union_room_chat_getregisteredtextbyrow, "ax", %progbits
 
 	.section .text.b6403_after_getendofmessageptr, "ax", %progbits
 

@@ -564,3 +564,15 @@ void SetPocketListPositions(void) { { u8 i; for(i=0;i<=4;i++) SetInitialScrollAn
 #endif /* Batch6538 proven ROM-exact pure-C slices */
 
 #endif /* Batch6550 proven ROM-exact pure-C slices */
+
+/* batch6559: ROM-exact pure-C functions linked-proven by batch6558; original canonical owner. */
+
+#if defined(B6559_ITEM_MENU_BAG_MENU_LEAVE_MAYBE_2)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gBagMenu;extern void PrintMoneyAmountInMoneyBoxWithBorder(u8,u8,u8,u32,u32);void bag_menu_leave_maybe_2(u32 n){PrintMoneyAmountInMoneyBoxWithBorder(gBagMenu[0x818],40,2,n,0);}
+#endif /* B6559_ITEM_MENU_BAG_MENU_LEAVE_MAYBE_2 */
+
+#if defined(B6559_ITEM_MENU_BAGMENU_GETWINDOWID)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gBagMenu;u8 BagMenu_GetWindowId(u8 n){u8 *p=gBagMenu+0x810;return p[n];}
+#endif /* B6559_ITEM_MENU_BAGMENU_GETWINDOWID */

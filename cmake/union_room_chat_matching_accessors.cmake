@@ -146,6 +146,12 @@ add_agbcc_module(B6556_UNION_ROOM_CHAT_DISPLAYSUBTASK_DONE union_room_chat_b6556
     SOURCE union_room_chat DEFINES B6556_UNION_ROOM_CHAT_DISPLAYSUBTASK_DONE
     SYMBOL_SIZES "DisplaySubtask_Done=4")
 
+# batch6559: five batch6558 linked-and-ROM-proven pure C
+add_agbcc_module(B6559_UNION_ROOM_CHAT_GETREGISTEREDTEXTBYROW union_room_chat_b6559_getregisteredtextbyrow NO_APPEND
+    SOURCE union_room_chat DEFINES B6559_UNION_ROOM_CHAT_GETREGISTEREDTEXTBYROW
+    SYMBOL_SIZES "GetRegisteredTextByRow=24")
+
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -161,6 +167,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6428_after_chatmessageisnotempty)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6480_saveregisteredtexts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6480_after_saveregisteredtexts)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6559_getregisteredtextbyrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6558_after_union_room_chat_getregisteredtextbyrow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6403_getendofmessageptr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6403_after_getendofmessageptr)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6451_getlastcharofmessageptr.o\"(.text)\n"
@@ -305,6 +313,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6550_loadkeyboardswapwindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6556_display_movekeyboardcursor.o"
         "${C_BUILD_DIR}/union_room_chat_b6556_displaysubtask_done.o"
+        "${C_BUILD_DIR}/union_room_chat_b6559_getregisteredtextbyrow.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -356,4 +365,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6550_loadkeyboardswapwindow.o"
         "${C_BUILD_DIR}/union_room_chat_b6556_display_movekeyboardcursor.o"
         "${C_BUILD_DIR}/union_room_chat_b6556_displaysubtask_done.o"
+        "${C_BUILD_DIR}/union_room_chat_b6559_getregisteredtextbyrow.o"
     VERBATIM)

@@ -2116,36 +2116,8 @@ _081C5A7E:
 	bx r0
 	thumb_func_end BagAction_UseOnField
 
-	thumb_func_start BagAction_Cancel
-BagAction_Cancel:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r4, r5, #2
-	adds r4, r4, r5
-	lsls r4, r4, #3
-	ldr r0, _081C5AC4
-	adds r4, r4, r0
-	bl CloseMenuActionWindow
-	movs r1, #2
-	ldrsh r0, [r4, r1]
-	bl PrintItemDescription
-	movs r0, #0
-	bl ScheduleBgCopyTilemapToVram
-	movs r0, #1
-	bl ScheduleBgCopyTilemapToVram
-	ldrb r0, [r4]
-	movs r1, #0
-	bl PrintSelectorArrow
-	adds r0, r5, #0
-	bl SetTaskToMainPyramidBagInputHandler
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C5AC4: .4byte sTaskWork1
-	thumb_func_end BagAction_Cancel
+
+    .section .text.b6558_after_battle_pyramid_bag_bagaction_cancel, "ax", %progbits
 
 	.section .text.b6437_after_settasktomainpyramidbaginputhandler, "ax", %progbits
 
@@ -3141,37 +3113,8 @@ _081C6450: .4byte gStandardMenuPalette
 
 	.section .text.b6531_after_openmenuactionwindowbyid, "ax", %progbits
 
-	thumb_func_start CloseMenuActionWindowById
-CloseMenuActionWindowById:
-	push {r4, lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _081C6564
-	ldr r2, _081C6568
-	adds r0, r0, r2
-	ldr r1, [r1]
-	adds r4, r1, r0
-	ldrb r0, [r4]
-	cmp r0, #0xff
-	beq _081C655E
-	movs r1, #0
-	bl ClearStdWindowAndFrameToTransparent
-	ldrb r0, [r4]
-	bl ClearWindowTilemap
-	ldrb r0, [r4]
-	bl RemoveWindow
-	movs r0, #1
-	bl ScheduleBgCopyTilemapToVram
-	movs r0, #0xff
-	strb r0, [r4]
-_081C655E:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081C6564: .4byte gPyramidBagMenu
-_081C6568: .4byte 0x0000080F
-	thumb_func_end CloseMenuActionWindowById
+
+    .section .text.b6558_after_battle_pyramid_bag_closemenuactionwindowbyid, "ax", %progbits
 
 	.section .text.b6417_after_createpyramidbagyesno, "ax", %progbits
 

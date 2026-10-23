@@ -454,3 +454,15 @@ extern void RunTasks(void),AnimateSprites(void),BuildOamBuffer(void),do_schedule
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
 extern void StartSpriteAffineAnim(void *,u8),gPriorityABattleAnimSpriteCallbackDummy(void *);void SpriteCB_BagWaitForShake(u8 *s){if(s[0x3f]&0x20){StartSpriteAffineAnim(s,0);*(void (**)(void*))(s+0x1c)=gPriorityABattleAnimSpriteCallbackDummy;}}
 #endif /* B6556_BATTLE_PYRAMID_BAG_SPRITECB_BAGWAITFORSHAKE */
+
+/* batch6559: ROM-exact pure-C functions linked-proven by batch6558; original canonical owner. */
+
+#if defined(B6559_BATTLE_PYRAMID_BAG_CLOSEMENUACTIONWINDOWBYID)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *gPyramidBagMenu;extern void ClearStdWindowAndFrameToTransparent(u8,u8),ClearWindowTilemap(u8),RemoveWindow(u8),ScheduleBgCopyTilemapToVram(u8);void CloseMenuActionWindowById(u8 n){u8 *p=gPyramidBagMenu+0x80f+n;if(*p!=0xff){ClearStdWindowAndFrameToTransparent(*p,0);ClearWindowTilemap(*p);RemoveWindow(*p);ScheduleBgCopyTilemapToVram(1);*p=0xff;}}
+#endif /* B6559_BATTLE_PYRAMID_BAG_CLOSEMENUACTIONWINDOWBYID */
+
+#if defined(B6559_BATTLE_PYRAMID_BAG_BAGACTION_CANCEL)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sTaskWork1[];extern void CloseMenuActionWindow(void),PrintItemDescription(s16),ScheduleBgCopyTilemapToVram(u8),PrintSelectorArrow(u8,u8),SetTaskToMainPyramidBagInputHandler(u8);void BagAction_Cancel(u8 n){u8 *p=sTaskWork1+40*n;CloseMenuActionWindow();PrintItemDescription(*(s16*)(p+2));ScheduleBgCopyTilemapToVram(0);ScheduleBgCopyTilemapToVram(1);PrintSelectorArrow(*p,0);SetTaskToMainPyramidBagInputHandler(n);}
+#endif /* B6559_BATTLE_PYRAMID_BAG_BAGACTION_CANCEL */

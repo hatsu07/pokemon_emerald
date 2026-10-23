@@ -4808,28 +4808,8 @@ _081AD574: .4byte gSpecialVar_ItemId
 _081AD578: .4byte Task_ChooseHowManyToSell
 	thumb_func_end InitSellHowManyInput
 
-	thumb_func_start bag_menu_leave_maybe_2
-bag_menu_leave_maybe_2:
-	push {lr}
-	sub sp, #4
-	adds r3, r0, #0
-	ldr r0, _081AD5A0
-	ldr r0, [r0]
-	ldr r1, _081AD5A4
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	movs r1, #0
-	str r1, [sp]
-	movs r1, #0x28
-	movs r2, #2
-	bl PrintMoneyAmountInMoneyBoxWithBorder
-	add sp, #4
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081AD5A0: .4byte gBagMenu
-_081AD5A4: .4byte 0x818
-	thumb_func_end bag_menu_leave_maybe_2
+
+    .section .text.b6558_after_item_menu_bag_menu_leave_maybe_2, "ax", %progbits
 
 	thumb_func_start Task_ChooseHowManyToSell
 Task_ChooseHowManyToSell:
@@ -5679,21 +5659,8 @@ BagMenu_Print:
 _081ADDF8: .4byte sFontColorTable
 	thumb_func_end BagMenu_Print
 
-	thumb_func_start BagMenu_GetWindowId
-BagMenu_GetWindowId:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _081ADE10
-	ldr r1, [r1]
-	movs r2, #0x81
-	lsls r2, r2, #4
-	adds r1, r1, r2
-	adds r1, r1, r0
-	ldrb r0, [r1]
-	bx lr
-	.align 2, 0
-_081ADE10: .4byte gBagMenu
-	thumb_func_end BagMenu_GetWindowId
+
+    .section .text.b6558_after_item_menu_bagmenu_getwindowid, "ax", %progbits
 
 	.section .text.b6531_after_bagmenu_addwindow, "ax", %progbits
 
