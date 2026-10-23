@@ -210,6 +210,12 @@ add_agbcc_module(B6556_POKEMON_JUMP_ISPOKEJUMPGFXFUNCFINISHED pokemon_jump_b6556
     SOURCE pokemon_jump DEFINES B6556_POKEMON_JUMP_ISPOKEJUMPGFXFUNCFINISHED
     SYMBOL_SIZES "IsPokeJumpGfxFuncFinished=24")
 
+# batch6579: one batch6578 linked-and-ROM-proven pure C
+add_agbcc_module(B6579_POKEMON_JUMP_GFX_STARTMONHITFLASH pokemon_jump_b6579_gfx_startmonhitflash NO_APPEND
+    SOURCE pokemon_jump DEFINES B6579_POKEMON_JUMP_GFX_STARTMONHITFLASH
+    SYMBOL_SIZES "Gfx_StartMonHitFlash=40")
+
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -285,6 +291,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6430_after_resetpokejumpspritedata)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6444_gfx_ismonhitshakeactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6444_after_gfx_ismonhitshakeactive)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6579_gfx_startmonhitflash.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6578_after_pokemon_jump_gfx_startmonhitflash)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6500_gfx_ismonintrobounceactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6500_after_gfx_ismonintrobounceactive)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6470_startpokejumpcountdown.o\"(.text)\n"
@@ -432,6 +440,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6550_cb2_pokemonjump.o"
         "${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpcountdownrunning.o"
         "${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpgfxfuncfinished.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6579_gfx_startmonhitflash.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -504,4 +513,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6550_cb2_pokemonjump.o"
         "${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpcountdownrunning.o"
         "${C_BUILD_DIR}/pokemon_jump_b6556_ispokejumpgfxfuncfinished.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6579_gfx_startmonhitflash.o"
     VERBATIM)

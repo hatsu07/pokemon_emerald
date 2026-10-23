@@ -4084,26 +4084,8 @@ _0802C974: .4byte 0x0000FFFE
 _0802C978: .4byte gPriorityABattleAnimSpriteCallbackDummy
 	thumb_func_end SpriteCB_MonHitShake
 
-	thumb_func_start Gfx_StartMonHitFlash
-Gfx_StartMonHitFlash:
-	push {r4, lr}
-	adds r4, r0, #0
-	lsls r1, r1, #2
-	ldr r0, _0802C99C
-	adds r4, r4, r0
-	adds r4, r4, r1
-	ldr r0, [r4]
-	bl ResetPokeJumpSpriteData
-	ldr r1, [r4]
-	ldr r0, _0802C9A0
-	str r0, [r1, #0x1c]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802C99C: .4byte 0x000081A8
-_0802C9A0: .4byte SpriteCB_MonHitFlash
-	thumb_func_end Gfx_StartMonHitFlash
+
+    .section .text.b6578_after_pokemon_jump_gfx_startmonhitflash, "ax", %progbits
 
 	thumb_func_start Gfx_StopMonHitFlash
 Gfx_StopMonHitFlash:
