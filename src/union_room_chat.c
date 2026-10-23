@@ -585,3 +585,10 @@ extern u8 *sWork;extern u8 *GetLimitedMessageStartPtr(void),*StringCopy(u8*,cons
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *sWork;extern u16 GetNumOverflowCharsInMessage(void);u8 *GetLimitedMessageStartPtr(void){u32 n=GetNumOverflowCharsInMessage();u8 *p=sWork+26;while(n){if(*p==249)p++;p++;n--;}return p;}
 #endif /* B6573_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPTR */
+
+/* batch6582: ROM-exact pure-C function linked-proven by batch6581; original canonical owner. */
+
+#if defined(B6582_UNION_ROOM_CHAT_FILLTEXTENTRYWINDOW)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void FillWindowPixelRect(u8,u8,u16,u8,u16,u8);void FillTextEntryWindow(u16 w,u16 h,u8 x){FillWindowPixelRect(1,x,w<<3,1,h<<3,14);}
+#endif /* B6582_UNION_ROOM_CHAT_FILLTEXTENTRYWINDOW */

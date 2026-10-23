@@ -3939,30 +3939,8 @@ _0801FEEC: .4byte sDisplayWork
 
 	.section .text.b6417_after_destroystdmessagewindow, "ax", %progbits
 
-	thumb_func_start FillTextEntryWindow
-FillTextEntryWindow:
-	push {lr}
-	sub sp, #8
-	adds r3, r0, #0
-	lsls r2, r2, #0x18
-	lsrs r2, r2, #0x18
-	lsls r3, r3, #0x13
-	lsrs r3, r3, #0x10
-	lsls r1, r1, #0x13
-	lsrs r1, r1, #0x10
-	str r1, [sp]
-	movs r0, #0xe
-	str r0, [sp, #4]
-	movs r0, #1
-	adds r1, r2, #0
-	adds r2, r3, #0
-	movs r3, #1
-	bl FillWindowPixelRect
-	add sp, #8
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end FillTextEntryWindow
+
+    .section .text.b6581_after_union_room_chat_filltextentrywindow, "ax", %progbits
 
 	thumb_func_start PrintTextEntryString
 PrintTextEntryString:

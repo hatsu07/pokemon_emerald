@@ -170,6 +170,12 @@ add_agbcc_module(B6573_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPTR union_room_chat
     SOURCE union_room_chat DEFINES B6573_UNION_ROOM_CHAT_GETLIMITEDMESSAGESTARTPTR
     SYMBOL_SIZES "GetLimitedMessageStartPtr=48")
 
+# batch6582: one batch6581 linked-and-ROM-proven pure C
+add_agbcc_module(B6582_UNION_ROOM_CHAT_FILLTEXTENTRYWINDOW union_room_chat_b6582_filltextentrywindow NO_APPEND
+    SOURCE union_room_chat DEFINES B6582_UNION_ROOM_CHAT_FILLTEXTENTRYWINDOW
+    SYMBOL_SIZES "FillTextEntryWindow=44")
+
+
 
 
 
@@ -263,6 +269,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6435_after_processmenuinput)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6417_destroystdmessagewindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6417_after_destroystdmessagewindow)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6582_filltextentrywindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6581_after_union_room_chat_filltextentrywindow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6442_hidekeyboardswapmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6442_after_hidekeyboardswapmenu)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6520_clearbg0.o\"(.text)\n"
@@ -348,6 +356,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6570_deletelastmessagecharacter.o"
         "${C_BUILD_DIR}/union_room_chat_b6573_registertextatrow.o"
         "${C_BUILD_DIR}/union_room_chat_b6573_getlimitedmessagestartptr.o"
+        "${C_BUILD_DIR}/union_room_chat_b6582_filltextentrywindow.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -404,4 +413,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6570_deletelastmessagecharacter.o"
         "${C_BUILD_DIR}/union_room_chat_b6573_registertextatrow.o"
         "${C_BUILD_DIR}/union_room_chat_b6573_getlimitedmessagestartptr.o"
+        "${C_BUILD_DIR}/union_room_chat_b6582_filltextentrywindow.o"
     VERBATIM)
