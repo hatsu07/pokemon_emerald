@@ -628,3 +628,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct {u8 pad[0x14];u8 code;u8 cursor;u8 pad2[4];u8 end;} Chat;extern Chat * sWork;
 void ResetMessageEntryBuffer(void){sWork->end=0xff;sWork->code=15;sWork->cursor=0;}
 #endif /* B6665_UNION_ROOM_CHAT_RESETMESSAGEENTRYBUFFER */
+
+
+/* batch6669: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6669_UNION_ROOM_CHAT_SETKEYBOARDCURSORINVISIBILITY)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 pad[0x3e];u8 low:2;u8 invisible:1;u8 high:5;} Sprite;extern Sprite ** sSpriteWork;
+void SetKeyboardCursorInvisibility(u32 v){(*sSpriteWork)->invisible=v;}
+#endif /* B6669_UNION_ROOM_CHAT_SETKEYBOARDCURSORINVISIBILITY */

@@ -4540,25 +4540,8 @@ _080205E6:
 
 	.section .text.b6470_after_createkeyboardcursorsprite, "ax", %progbits
 
-	thumb_func_start SetKeyboardCursorInvisibility
-SetKeyboardCursorInvisibility:
-	ldr r1, _08020654
-	ldr r1, [r1]
-	ldr r2, [r1]
-	adds r2, #0x3e
-	movs r1, #1
-	ands r0, r1
-	lsls r0, r0, #2
-	ldrb r3, [r2]
-	movs r1, #5
-	rsbs r1, r1, #0
-	ands r1, r3
-	orrs r1, r0
-	strb r1, [r2]
-	bx lr
-	.align 2, 0
-_08020654: .4byte sSpriteWork
-	thumb_func_end SetKeyboardCursorInvisibility
+	.section .text.b6669_after_setkeyboardcursorinvisibility, "ax", %progbits
+
 
 	thumb_func_start MoveUnionRoomChatKeyboardCursor
 MoveUnionRoomChatKeyboardCursor:

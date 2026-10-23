@@ -208,6 +208,10 @@ add_agbcc_module(B6665_UNION_ROOM_CHAT_RESETMESSAGEENTRYBUFFER union_room_chat_b
     SOURCE union_room_chat DEFINES B6665_UNION_ROOM_CHAT_RESETMESSAGEENTRYBUFFER
     SYMBOL_SIZES "ResetMessageEntryBuffer=28")
 
+add_agbcc_module(B6669_UNION_ROOM_CHAT_SETKEYBOARDCURSORINVISIBILITY union_room_chat_b6669_setkeyboardcursorinvisibility NO_APPEND
+    SOURCE union_room_chat DEFINES B6669_UNION_ROOM_CHAT_SETKEYBOARDCURSORINVISIBILITY
+    SYMBOL_SIZES "SetKeyboardCursorInvisibility=32")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -325,6 +329,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6426_after_freesprites)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6470_createkeyboardcursorsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6470_after_createkeyboardcursorsprite)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6669_setkeyboardcursorinvisibility.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6669_after_setkeyboardcursorinvisibility)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6458_setregisteredtextpalette.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6458_after_setregisteredtextpalette)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6525_startkeyboardcursoranim.o\"(.text)\n"
@@ -400,6 +406,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6617_printtextentrystring.o"
         "${C_BUILD_DIR}/union_room_chat_b6628_printchatmessage.o"
         "${C_BUILD_DIR}/union_room_chat_b6665_resetmessageentrybuffer.o"
+        "${C_BUILD_DIR}/union_room_chat_b6669_setkeyboardcursorinvisibility.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -462,4 +469,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6617_printtextentrystring.o"
         "${C_BUILD_DIR}/union_room_chat_b6628_printchatmessage.o"
         "${C_BUILD_DIR}/union_room_chat_b6665_resetmessageentrybuffer.o"
+        "${C_BUILD_DIR}/union_room_chat_b6669_setkeyboardcursorinvisibility.o"
     VERBATIM)
