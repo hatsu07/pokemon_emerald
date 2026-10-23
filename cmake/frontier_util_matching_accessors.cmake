@@ -119,6 +119,13 @@ add_agbcc_module(B6683_FRONTIER_UTIL_PYRAMIDPRINTRECORDSTREAK frontier_util_b668
     SOURCE frontier_util DEFINES B6683_FRONTIER_UTIL_PYRAMIDPRINTRECORDSTREAK
     SYMBOL_SIZES "PyramidPrintRecordStreak=80")
 
+add_agbcc_module(B6686_FRONTIER_UTIL_PRINTHYPHENS frontier_util_b6686_printhyphens NO_APPEND
+    SOURCE frontier_util DEFINES B6686_FRONTIER_UTIL_PRINTHYPHENS
+    SYMBOL_SIZES "PrintHyphens=76")
+add_agbcc_module(B6686_FRONTIER_UTIL_FRONTIERUTIL_GETFRONTIERBRAINTRAINERCLASS frontier_util_b6686_frontierutil_getfrontierbraintrainerclass NO_APPEND
+    SOURCE frontier_util DEFINES B6686_FRONTIER_UTIL_FRONTIERUTIL_GETFRONTIERBRAINTRAINERCLASS
+    SYMBOL_SIZES "FrontierUtil_GetFrontierBrainTrainerClass=76")
+
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -186,6 +193,10 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_getfrontierbraintrainerpicindex)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6520_scrollrankinghallrecordswindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6520_after_scrollrankinghallrecordswindow)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6686_printhyphens.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6686_after_printhyphens)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6686_frontierutil_getfrontierbraintrainerclass.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6686_after_frontierutil_getfrontierbraintrainerclass)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6458_after_setfrontierbraineventobjgfx_2)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonspecies.o\"(.text)\n"
@@ -242,6 +253,8 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonnature.o"
         "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonevs.o"
         "${C_BUILD_DIR}/frontier_util_b6683_pyramidprintrecordstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6686_printhyphens.o"
+        "${C_BUILD_DIR}/frontier_util_b6686_frontierutil_getfrontierbraintrainerclass.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -281,4 +294,6 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonnature.o"
         "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonevs.o"
         "${C_BUILD_DIR}/frontier_util_b6683_pyramidprintrecordstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6686_printhyphens.o"
+        "${C_BUILD_DIR}/frontier_util_b6686_frontierutil_getfrontierbraintrainerclass.o"
     VERBATIM)

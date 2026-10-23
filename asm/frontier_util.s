@@ -5471,81 +5471,11 @@ _081A48A4: .4byte gPlayerParty
 _081A48A8: .4byte gPlayerPartyCount
 	thumb_func_end SaveGameFrontier
 
-	thumb_func_start PrintHyphens
-PrintHyphens:
-	push {lr}
-	ldr r0, _081A48C8
-	ldr r0, [r0]
-	movs r1, #0x80
-	lsls r1, r1, #0x11
-	ands r0, r1
-	cmp r0, #0
-	beq _081A48CC
-	bl GetRecordedBattleFrontierFacility
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _081A48D6
-	.align 2, 0
-_081A48C8: .4byte gBattleTypeFlags
-_081A48CC:
-	ldr r0, _081A48EC
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-_081A48D6:
-	ldr r2, _081A48F0
-	ldr r1, _081A48F4
-	lsls r0, r0, #1
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	lsls r0, r0, #5
-	adds r0, r0, r2
-	ldrb r0, [r0, #3]
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A48EC: .4byte 0x000040CF
-_081A48F0: .4byte gTrainers
-_081A48F4: .4byte sFrontierBrainTrainerIds
-	thumb_func_end PrintHyphens
+	.section .text.b6686_after_printhyphens, "ax", %progbits
 
-	thumb_func_start FrontierUtil_GetFrontierBrainTrainerClass
-FrontierUtil_GetFrontierBrainTrainerClass:
-	push {lr}
-	ldr r0, _081A4914
-	ldr r0, [r0]
-	movs r1, #0x80
-	lsls r1, r1, #0x11
-	ands r0, r1
-	cmp r0, #0
-	beq _081A4918
-	bl GetRecordedBattleFrontierFacility
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _081A4922
-	.align 2, 0
-_081A4914: .4byte gBattleTypeFlags
-_081A4918:
-	ldr r0, _081A4938
-	bl VarGet
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-_081A4922:
-	ldr r2, _081A493C
-	ldr r1, _081A4940
-	lsls r0, r0, #1
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	lsls r0, r0, #5
-	adds r0, r0, r2
-	ldrb r0, [r0, #1]
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A4938: .4byte 0x000040CF
-_081A493C: .4byte gTrainers
-_081A4940: .4byte sFrontierBrainTrainerIds
-	thumb_func_end FrontierUtil_GetFrontierBrainTrainerClass
+
+	.section .text.b6686_after_frontierutil_getfrontierbraintrainerclass, "ax", %progbits
+
 
 	thumb_func_start CopyFrontierBrainTrainerName
 CopyFrontierBrainTrainerName:

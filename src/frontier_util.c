@@ -403,3 +403,19 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct{u8 pad[0xdea];u16 first[4][2];u16 second[4][2];} Save;extern Save *gSaveBlock2Ptr;extern u8 gEasyChatWordJP_Conditions_Saikou_Copy1[];extern void FactoryPrintStreak(const u8*,u16,u16,u8,u8);
 void PyramidPrintRecordStreak(u8 i,u8 j,u8 a,u8 b){u16 first=gSaveBlock2Ptr->first[i][j];u16 second=gSaveBlock2Ptr->second[i][j];FactoryPrintStreak(gEasyChatWordJP_Conditions_Saikou_Copy1,first,second,a,b);}
 #endif /* B6683_FRONTIER_UTIL_PYRAMIDPRINTRECORDSTREAK */
+
+
+/* batch6686: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6686_FRONTIER_UTIL_PRINTHYPHENS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u32 gBattleTypeFlags;extern const u16 sFrontierBrainTrainerIds[];typedef struct {u8 pad[4];u8 name[7];u8 rest[21];} Trainer;extern const Trainer gTrainers[];extern u16 VarGet(u16);extern u8 GetRecordedBattleFrontierFacility(void);
+u8 PrintHyphens(void){u8 result;u32 idx; if(gBattleTypeFlags & 0x1000000u){idx=(u8)GetRecordedBattleFrontierFacility();}else{idx=(u16)VarGet(0x40cf);}result=gTrainers[sFrontierBrainTrainerIds[idx]].pad[3];return result;}
+#endif /* B6686_FRONTIER_UTIL_PRINTHYPHENS */
+
+
+/* batch6686: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6686_FRONTIER_UTIL_FRONTIERUTIL_GETFRONTIERBRAINTRAINERCLASS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u32 gBattleTypeFlags;extern const u16 sFrontierBrainTrainerIds[];typedef struct {u8 pad[4];u8 name[7];u8 rest[21];} Trainer;extern const Trainer gTrainers[];extern u16 VarGet(u16);extern u8 GetRecordedBattleFrontierFacility(void);
+u8 FrontierUtil_GetFrontierBrainTrainerClass(void){u8 result;u32 idx; if(gBattleTypeFlags & 0x1000000u){idx=(u8)GetRecordedBattleFrontierFacility();}else{idx=(u16)VarGet(0x40cf);}result=gTrainers[sFrontierBrainTrainerIds[idx]].pad[1];return result;}
+#endif /* B6686_FRONTIER_UTIL_FRONTIERUTIL_GETFRONTIERBRAINTRAINERCLASS */
