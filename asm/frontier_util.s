@@ -5895,152 +5895,19 @@ _081A4BD8: .4byte gEnemyParty
 _081A4BDC: .4byte sFrontierBrainsMons + 0xC
 	thumb_func_end CreateFrontierBrainPokemon
 
-	thumb_func_start GetFrontierBrainMonSpecies
-GetFrontierBrainMonSpecies:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081A4C18
-	bl VarGet
-	adds r5, r0, #0
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	bl GetFronterBrainSymbol
-	ldr r3, _081A4C1C
-	lsls r2, r4, #2
-	adds r2, r2, r4
-	lsls r1, r0, #4
-	subs r1, r1, r0
-	adds r1, r1, r2
-	lsls r1, r1, #2
-	lsls r0, r5, #4
-	subs r0, r0, r5
-	lsls r0, r0, #3
-	adds r1, r1, r0
-	adds r1, r1, r3
-	ldrh r0, [r1]
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A4C18: .4byte 0x000040CF
-_081A4C1C: .4byte sFrontierBrainsMons
-	thumb_func_end GetFrontierBrainMonSpecies
+	.section .text.b6681_after_getfrontierbrainmonspecies, "ax", %progbits
+
 
 	.section .text.b6465_after_setfrontierbraineventobjgfx, "ax", %progbits
 
-	thumb_func_start GetFrontierBrainMonMove
-GetFrontierBrainMonMove:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	adds r4, r1, #0
-	lsls r6, r6, #0x18
-	lsrs r6, r6, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081A4C98
-	bl VarGet
-	adds r5, r0, #0
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	bl GetFronterBrainSymbol
-	ldr r2, _081A4C9C
-	lsls r4, r4, #1
-	lsls r1, r6, #2
-	adds r1, r1, r6
-	lsls r1, r1, #2
-	adds r4, r4, r1
-	lsls r1, r0, #4
-	subs r1, r1, r0
-	lsls r1, r1, #2
-	adds r4, r4, r1
-	lsls r0, r5, #4
-	subs r0, r0, r5
-	lsls r0, r0, #3
-	adds r4, r4, r0
-	adds r2, #0xc
-	adds r4, r4, r2
-	ldrh r0, [r4]
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A4C98: .4byte 0x000040CF
-_081A4C9C: .4byte sFrontierBrainsMons
-	thumb_func_end GetFrontierBrainMonMove
+	.section .text.b6681_after_getfrontierbrainmonmove, "ax", %progbits
 
-	thumb_func_start GetFrontierBrainMonNature
-GetFrontierBrainMonNature:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081A4CD8
-	bl VarGet
-	adds r5, r0, #0
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	bl GetFronterBrainSymbol
-	ldr r3, _081A4CDC
-	lsls r2, r4, #2
-	adds r2, r2, r4
-	lsls r1, r0, #4
-	subs r1, r1, r0
-	adds r1, r1, r2
-	lsls r1, r1, #2
-	lsls r0, r5, #4
-	subs r0, r0, r5
-	lsls r0, r0, #3
-	adds r1, r1, r0
-	adds r1, r1, r3
-	ldrb r0, [r1, #5]
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A4CD8: .4byte 0x000040CF
-_081A4CDC: .4byte sFrontierBrainsMons
-	thumb_func_end GetFrontierBrainMonNature
 
-	thumb_func_start GetFrontierBrainMonEvs
-GetFrontierBrainMonEvs:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	adds r4, r1, #0
-	lsls r6, r6, #0x18
-	lsrs r6, r6, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	ldr r0, _081A4D24
-	bl VarGet
-	adds r5, r0, #0
-	lsls r5, r5, #0x10
-	lsrs r5, r5, #0x10
-	bl GetFronterBrainSymbol
-	ldr r2, _081A4D28
-	lsls r1, r6, #2
-	adds r1, r1, r6
-	lsls r1, r1, #2
-	adds r4, r4, r1
-	lsls r1, r0, #4
-	subs r1, r1, r0
-	lsls r1, r1, #2
-	adds r4, r4, r1
-	lsls r0, r5, #4
-	subs r0, r0, r5
-	lsls r0, r0, #3
-	adds r4, r4, r0
-	adds r2, #6
-	adds r4, r4, r2
-	ldrb r0, [r4]
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A4D24: .4byte 0x000040CF
-_081A4D28: .4byte sFrontierBrainsMons
-	thumb_func_end GetFrontierBrainMonEvs
+	.section .text.b6681_after_getfrontierbrainmonnature, "ax", %progbits
+
+
+	.section .text.b6681_after_getfrontierbrainmonevs, "ax", %progbits
+
 
 	thumb_func_start GetFronterBrainSymbol
 GetFronterBrainSymbol:

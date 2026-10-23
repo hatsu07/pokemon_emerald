@@ -363,3 +363,35 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct{u8 unused[0xdd0];u16 record[20][2];} Save;extern Save *gSaveBlock2Ptr;extern u8 gEasyChatWordJP_Conditions_Saikou_Copy1[];extern void PalacePrintStreak(const u8*,u16,u8,u8);
 void PalacePrintRecordStreak(u8 i,u8 j,u8 a,u8 b){u16 streak=gSaveBlock2Ptr->record[i][j];PalacePrintStreak(gEasyChatWordJP_Conditions_Saikou_Copy1,streak,a,b);}
 #endif /* B6677_FRONTIER_UTIL_PALACEPRINTRECORDSTREAK */
+
+
+/* batch6681: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONSPECIES)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u16 species;u8 unused[3];u8 nature;u8 evs[6];u16 moves[4];} Mon;typedef struct{Mon mons[3];} Symbol;typedef struct{Symbol symbols[2];} Form;extern Form sFrontierBrainsMons[];extern u16 VarGet(u16);extern u32 GetFronterBrainSymbol(void);
+u16 GetFrontierBrainMonSpecies(u8 i){u16 result;u8 mon=(u8)i;u16 variant=(u16)VarGet(0x40cf);u32 symbol=GetFronterBrainSymbol();result=sFrontierBrainsMons[variant].symbols[symbol].mons[mon].species;return result;}
+#endif /* B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONSPECIES */
+
+
+/* batch6681: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONMOVE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u16 species;u8 unused[3];u8 nature;u8 evs[6];u16 moves[4];} Mon;typedef struct{Mon mons[3];} Symbol;typedef struct{Symbol symbols[2];} Form;extern Form sFrontierBrainsMons[];extern u16 VarGet(u16);extern u32 GetFronterBrainSymbol(void);
+u16 GetFrontierBrainMonMove(u8 i,u8 j){u16 result;u8 mon=(u8)i;u8 sub=(u8)j;u16 variant=(u16)VarGet(0x40cf);u32 symbol=GetFronterBrainSymbol();result=sFrontierBrainsMons[variant].symbols[symbol].mons[mon].moves[sub];return result;}
+#endif /* B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONMOVE */
+
+
+/* batch6681: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONNATURE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u16 species;u8 unused[3];u8 nature;u8 evs[6];u16 moves[4];} Mon;typedef struct{Mon mons[3];} Symbol;typedef struct{Symbol symbols[2];} Form;extern Form sFrontierBrainsMons[];extern u16 VarGet(u16);extern u32 GetFronterBrainSymbol(void);
+u8 GetFrontierBrainMonNature(u8 i){u8 result;u8 mon=(u8)i;u16 variant=(u16)VarGet(0x40cf);u32 symbol=GetFronterBrainSymbol();result=sFrontierBrainsMons[variant].symbols[symbol].mons[mon].nature;return result;}
+#endif /* B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONNATURE */
+
+
+/* batch6681: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONEVS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u16 species;u8 unused[3];u8 nature;u8 evs[6];u16 moves[4];} Mon;typedef struct{Mon mons[3];} Symbol;typedef struct{Symbol symbols[2];} Form;extern Form sFrontierBrainsMons[];extern u16 VarGet(u16);extern u32 GetFronterBrainSymbol(void);
+u8 GetFrontierBrainMonEvs(u8 i,u8 j){u8 result;u8 mon=(u8)i;u8 sub=(u8)j;u16 variant=(u16)VarGet(0x40cf);u32 symbol=GetFronterBrainSymbol();result=sFrontierBrainsMons[variant].symbols[symbol].mons[mon].evs[sub];return result;}
+#endif /* B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONEVS */

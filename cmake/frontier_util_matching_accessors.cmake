@@ -102,6 +102,19 @@ add_agbcc_module(B6677_FRONTIER_UTIL_PALACEPRINTRECORDSTREAK frontier_util_b6677
     SOURCE frontier_util DEFINES B6677_FRONTIER_UTIL_PALACEPRINTRECORDSTREAK
     SYMBOL_SIZES "PalacePrintRecordStreak=56")
 
+add_agbcc_module(B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONSPECIES frontier_util_b6681_getfrontierbrainmonspecies NO_APPEND
+    SOURCE frontier_util DEFINES B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONSPECIES
+    SYMBOL_SIZES "GetFrontierBrainMonSpecies=64")
+add_agbcc_module(B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONMOVE frontier_util_b6681_getfrontierbrainmonmove NO_APPEND
+    SOURCE frontier_util DEFINES B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONMOVE
+    SYMBOL_SIZES "GetFrontierBrainMonMove=80")
+add_agbcc_module(B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONNATURE frontier_util_b6681_getfrontierbrainmonnature NO_APPEND
+    SOURCE frontier_util DEFINES B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONNATURE
+    SYMBOL_SIZES "GetFrontierBrainMonNature=64")
+add_agbcc_module(B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONEVS frontier_util_b6681_getfrontierbrainmonevs NO_APPEND
+    SOURCE frontier_util DEFINES B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONEVS
+    SYMBOL_SIZES "GetFrontierBrainMonEvs=76")
+
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -169,8 +182,16 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6520_after_scrollrankinghallrecordswindow)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6458_after_setfrontierbraineventobjgfx_2)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonspecies.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6681_after_getfrontierbrainmonspecies)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6465_setfrontierbraineventobjgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6465_after_setfrontierbraineventobjgfx)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonmove.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6681_after_getfrontierbrainmonmove)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonnature.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6681_after_getfrontierbrainmonnature)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonevs.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6681_after_getfrontierbrainmonevs)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -210,6 +231,10 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6673_resetfrontiertrainerids.o"
         "${C_BUILD_DIR}/frontier_util_b6677_towerprintrecordstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6677_palaceprintrecordstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonspecies.o"
+        "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonmove.o"
+        "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonnature.o"
+        "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonevs.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -244,4 +269,8 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6673_resetfrontiertrainerids.o"
         "${C_BUILD_DIR}/frontier_util_b6677_towerprintrecordstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6677_palaceprintrecordstreak.o"
+        "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonspecies.o"
+        "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonmove.o"
+        "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonnature.o"
+        "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonevs.o"
     VERBATIM)
