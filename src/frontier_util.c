@@ -395,3 +395,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct{u16 species;u8 unused[3];u8 nature;u8 evs[6];u16 moves[4];} Mon;typedef struct{Mon mons[3];} Symbol;typedef struct{Symbol symbols[2];} Form;extern Form sFrontierBrainsMons[];extern u16 VarGet(u16);extern u32 GetFronterBrainSymbol(void);
 u8 GetFrontierBrainMonEvs(u8 i,u8 j){u8 result;u8 mon=(u8)i;u8 sub=(u8)j;u16 variant=(u16)VarGet(0x40cf);u32 symbol=GetFronterBrainSymbol();result=sFrontierBrainsMons[variant].symbols[symbol].mons[mon].evs[sub];return result;}
 #endif /* B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONEVS */
+
+
+/* batch6683: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6683_FRONTIER_UTIL_PYRAMIDPRINTRECORDSTREAK)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 pad[0xdea];u16 first[4][2];u16 second[4][2];} Save;extern Save *gSaveBlock2Ptr;extern u8 gEasyChatWordJP_Conditions_Saikou_Copy1[];extern void FactoryPrintStreak(const u8*,u16,u16,u8,u8);
+void PyramidPrintRecordStreak(u8 i,u8 j,u8 a,u8 b){u16 first=gSaveBlock2Ptr->first[i][j];u16 second=gSaveBlock2Ptr->second[i][j];FactoryPrintStreak(gEasyChatWordJP_Conditions_Saikou_Copy1,first,second,a,b);}
+#endif /* B6683_FRONTIER_UTIL_PYRAMIDPRINTRECORDSTREAK */

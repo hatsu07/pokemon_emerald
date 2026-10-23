@@ -1932,45 +1932,8 @@ _081A291C: .4byte gText_WinStreak
 _081A2920: .4byte gText_TimesVar1
 	thumb_func_end FactoryPrintStreak
 
-	thumb_func_start PyramidPrintRecordStreak
-PyramidPrintRecordStreak:
-	push {r4, r5, lr}
-	sub sp, #4
-	adds r4, r2, #0
-	lsls r0, r0, #0x18
-	lsls r1, r1, #0x18
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	lsls r3, r3, #0x18
-	lsrs r3, r3, #0x18
-	ldr r2, _081A2964
-	ldr r2, [r2]
-	lsrs r1, r1, #0x17
-	lsrs r0, r0, #0x16
-	adds r1, r1, r0
-	ldr r5, _081A2968
-	adds r0, r2, r5
-	adds r0, r0, r1
-	ldrh r5, [r0]
-	ldr r0, _081A296C
-	adds r2, r2, r0
-	adds r2, r2, r1
-	ldrh r2, [r2]
-	ldr r0, _081A2970
-	str r3, [sp]
-	adds r1, r5, #0
-	adds r3, r4, #0
-	bl FactoryPrintStreak
-	add sp, #4
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A2964: .4byte gSaveBlock2Ptr
-_081A2968: .4byte 0x00000DEA
-_081A296C: .4byte 0x00000DFA
-_081A2970: .4byte gEasyChatWordJP_Conditions_Saikou_Copy1
-	thumb_func_end PyramidPrintRecordStreak
+	.section .text.b6683_after_pyramidprintrecordstreak, "ax", %progbits
+
 
 	.section .text.b6451_after_factorygetwinstreak, "ax", %progbits
 

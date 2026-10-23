@@ -115,6 +115,10 @@ add_agbcc_module(B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONEVS frontier_util_b6681_
     SOURCE frontier_util DEFINES B6681_FRONTIER_UTIL_GETFRONTIERBRAINMONEVS
     SYMBOL_SIZES "GetFrontierBrainMonEvs=76")
 
+add_agbcc_module(B6683_FRONTIER_UTIL_PYRAMIDPRINTRECORDSTREAK frontier_util_b6683_pyramidprintrecordstreak NO_APPEND
+    SOURCE frontier_util DEFINES B6683_FRONTIER_UTIL_PYRAMIDPRINTRECORDSTREAK
+    SYMBOL_SIZES "PyramidPrintRecordStreak=80")
+
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -148,6 +152,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6671_after_arenaprintrecordstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6439_pikegetwinstreak.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6439_after_pikegetwinstreak)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6683_pyramidprintrecordstreak.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6683_after_pyramidprintrecordstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6451_factorygetwinstreak.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6451_after_factorygetwinstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6451_palacegetwinstreak.o\"(.text)\n"
@@ -235,6 +241,7 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonmove.o"
         "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonnature.o"
         "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonevs.o"
+        "${C_BUILD_DIR}/frontier_util_b6683_pyramidprintrecordstreak.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -273,4 +280,5 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonmove.o"
         "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonnature.o"
         "${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonevs.o"
+        "${C_BUILD_DIR}/frontier_util_b6683_pyramidprintrecordstreak.o"
     VERBATIM)
