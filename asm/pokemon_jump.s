@@ -2589,24 +2589,8 @@ _0802BB50: .4byte gLinkPlayers_Player0Name
 
 	.section .text.b6451_after_settaskwithpokejumpstruct, "ax", %progbits
 
-	thumb_func_start InitVineState
-InitVineState:
-	ldr r0, _0802BB90
-	ldr r2, [r0]
-	adds r0, r2, #0
-	adds r0, #0x4a
-	movs r1, #0
-	strh r1, [r0]
-	movs r0, #6
-	str r0, [r2, #0x14]
-	strh r1, [r2, #0x34]
-	str r1, [r2, #0x1c]
-	strh r1, [r2, #0x36]
-	str r1, [r2, #0x10]
-	bx lr
-	.align 2, 0
-_0802BB90: .4byte sPokemonJump
-	thumb_func_end InitVineState
+	.section .text.b6665_after_initvinestate, "ax", %progbits
+
 
 	thumb_func_start ResetVineState
 ResetVineState:

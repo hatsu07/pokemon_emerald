@@ -242,6 +242,10 @@ add_agbcc_module(B6663_POKEMON_JUMP_SETMONSPRITEY pokemon_jump_b6663_setmonsprit
     SOURCE pokemon_jump DEFINES B6663_POKEMON_JUMP_SETMONSPRITEY
     SYMBOL_SIZES "SetMonSpriteY=28")
 
+add_agbcc_module(B6665_POKEMON_JUMP_INITVINESTATE pokemon_jump_b6665_initvinestate NO_APPEND
+    SOURCE pokemon_jump DEFINES B6665_POKEMON_JUMP_INITVINESTATE
+    SYMBOL_SIZES "InitVineState=32")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -265,6 +269,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6522_after_gameround_member)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6451_settaskwithpokejumpstruct.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_settaskwithpokejumpstruct)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6665_initvinestate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6665_after_initvinestate)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6487_getvinespeed.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6487_after_getvinespeed)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6389_pokejumprandom.o\"(.text)\n"
@@ -482,6 +488,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6644_didallplayersclearvine.o"
         "${C_BUILD_DIR}/pokemon_jump_b6659_resetplayersmonstate.o"
         "${C_BUILD_DIR}/pokemon_jump_b6663_setmonspritey.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6665_initvinestate.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -560,4 +567,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6644_didallplayersclearvine.o"
         "${C_BUILD_DIR}/pokemon_jump_b6659_resetplayersmonstate.o"
         "${C_BUILD_DIR}/pokemon_jump_b6663_setmonspritey.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6665_initvinestate.o"
     VERBATIM)

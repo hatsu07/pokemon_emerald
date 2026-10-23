@@ -888,3 +888,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sPokemonJumpGfx;typedef struct {u8 pad[0x81a8];u8 *sprites[8];} JumpGraphics;
 void SetMonSpriteY(u32 i,u16 y){JumpGraphics *g=(JumpGraphics*)sPokemonJumpGfx;u8 *sprite=g->sprites[i];*(u16*)(sprite+0x26)=y;}
 #endif /* B6663_POKEMON_JUMP_SETMONSPRITEY */
+
+
+/* batch6665: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6665_POKEMON_JUMP_INITVINESTATE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJump;typedef struct {u8 first[0x10];u32 x10;u32 x14;u32 x18;u32 x1c;u8 pad[0x14];u16 x34;u16 x36;u8 pad2[0x12];u16 x4a;} Vine;
+void InitVineState(void){Vine *p=(Vine*)sPokemonJump;p->x4a=0;p->x14=6;p->x34=0;p->x1c=0;p->x36=0;p->x10=0;}
+#endif /* B6665_POKEMON_JUMP_INITVINESTATE */

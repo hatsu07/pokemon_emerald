@@ -1962,22 +1962,8 @@ _0801EBD0: .4byte sCaseToggleTable
 
     .section .text.b6572_after_union_room_chat_registertextatrow, "ax", %progbits
 
-	thumb_func_start ResetMessageEntryBuffer
-ResetMessageEntryBuffer:
-	ldr r1, _0801EC38
-	ldr r2, [r1]
-	movs r0, #0xff
-	strb r0, [r2, #0x1a]
-	ldr r2, [r1]
-	movs r3, #0
-	movs r0, #0xf
-	strb r0, [r2, #0x14]
-	ldr r0, [r1]
-	strb r3, [r0, #0x15]
-	bx lr
-	.align 2, 0
-_0801EC38: .4byte sWork
-	thumb_func_end ResetMessageEntryBuffer
+	.section .text.b6665_after_resetmessageentrybuffer, "ax", %progbits
+
 
 	.section .text.b6480_after_saveregisteredtexts, "ax", %progbits
 

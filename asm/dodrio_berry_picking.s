@@ -5527,25 +5527,8 @@ _08027454:
 _0802745C: .4byte gLinkPlayers_Player0Name
 	thumb_func_end GetPlayerName
 
-	thumb_func_start GetBerryResult
-GetBerryResult:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	lsls r1, r1, #0x18
-	ldr r2, _0802747C
-	ldr r3, [r2]
-	lsrs r1, r1, #0x17
-	lsls r2, r0, #1
-	adds r2, r2, r0
-	lsls r2, r2, #2
-	adds r1, r1, r2
-	adds r3, #0x4a
-	adds r3, r3, r1
-	ldrh r0, [r3]
-	bx lr
-	.align 2, 0
-_0802747C: .4byte sDodrioGame
-	thumb_func_end GetBerryResult
+	.section .text.b6665_after_getberryresult, "ax", %progbits
+
 
 	thumb_func_start GetScore
 GetScore:
@@ -5858,24 +5841,8 @@ _080276F4: .4byte 0x0000330C
 _080276F8: .4byte 0x000F4236
 	thumb_func_end SetScoreResults
 
-	thumb_func_start GetScoreResults
-GetScoreResults:
-	lsls r1, r1, #0x18
-	ldr r2, _08027714
-	ldr r2, [r2]
-	lsrs r1, r1, #0x15
-	ldr r3, _08027718
-	adds r2, r2, r3
-	adds r2, r2, r1
-	ldr r1, [r2]
-	ldr r2, [r2, #4]
-	str r1, [r0]
-	str r2, [r0, #4]
-	bx lr
-	.align 2, 0
-_08027714: .4byte sDodrioGame
-_08027718: .4byte 0x3308
-	thumb_func_end GetScoreResults
+	.section .text.b6665_after_getscoreresults, "ax", %progbits
+
 
 	thumb_func_start GetScoreRanking
 GetScoreRanking:

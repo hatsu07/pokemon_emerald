@@ -620,3 +620,11 @@ extern u32 StringLength_Multibyte(const u8*);extern void AddTextPrinterParameter
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern void FillWindowPixelRect(u8,u8,u8,u16,u8,u8);extern void AddTextPrinterParameterized3(u8,u8,u8,u8,const u8*,s32,const u8*);void PrintChatMessage(u16 x,const u8 *str,u8 pal){u8 colors[3];colors[0]=1;colors[1]=2+pal*2;colors[2]=3+pal*2;FillWindowPixelRect(0,17,0,(u16)(x*12),168,12);AddTextPrinterParameterized3(0,0,0,(u8)(x*12),colors,-1,str);}
 #endif /* B6628_UNION_ROOM_CHAT_PRINTCHATMESSAGE */
+
+
+/* batch6665: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6665_UNION_ROOM_CHAT_RESETMESSAGEENTRYBUFFER)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct {u8 pad[0x14];u8 code;u8 cursor;u8 pad2[4];u8 end;} Chat;extern Chat * sWork;
+void ResetMessageEntryBuffer(void){sWork->end=0xff;sWork->code=15;sWork->cursor=0;}
+#endif /* B6665_UNION_ROOM_CHAT_RESETMESSAGEENTRYBUFFER */

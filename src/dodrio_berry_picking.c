@@ -502,3 +502,19 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sDodrioGame;
 void ResetPickState(void){u8 *p=sDodrioGame;u32 i=(u32)sDodrioGame[0x28];u32 offset=(i*15)<<2;*(p+offset+0x31cc)=0;}
 #endif /* B6661_DODRIO_BERRY_PICKING_RESETPICKSTATE */
+
+
+/* batch6665: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6665_DODRIO_BERRY_PICKING_GETBERRYRESULT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct{u8 head[0x4a];u16 value[10][6];} Game;extern Game *sDodrioGame;
+u16 GetBerryResult(u8 a,u8 b){return sDodrioGame->value[a][b];}
+#endif /* B6665_DODRIO_BERRY_PICKING_GETBERRYRESULT */
+
+
+/* batch6665: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6665_DODRIO_BERRY_PICKING_GETSCORERESULTS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct {u32 lo;u32 hi;} Pair;typedef struct {u8 before[0x3308];Pair results[16];} Game;extern Game *sDodrioGame;
+void GetScoreResults(Pair *out,u8 i){Game *g=sDodrioGame;*out=g->results[i];}
+#endif /* B6665_DODRIO_BERRY_PICKING_GETSCORERESULTS */

@@ -204,6 +204,10 @@ add_agbcc_module(B6628_UNION_ROOM_CHAT_PRINTCHATMESSAGE union_room_chat_b6628_pr
 
 
 
+add_agbcc_module(B6665_UNION_ROOM_CHAT_RESETMESSAGEENTRYBUFFER union_room_chat_b6665_resetmessageentrybuffer NO_APPEND
+    SOURCE union_room_chat DEFINES B6665_UNION_ROOM_CHAT_RESETMESSAGEENTRYBUFFER
+    SYMBOL_SIZES "ResetMessageEntryBuffer=28")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -225,6 +229,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6428_after_chatmessageisnotempty)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6573_registertextatrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6572_after_union_room_chat_registertextatrow)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6665_resetmessageentrybuffer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6665_after_resetmessageentrybuffer)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6480_saveregisteredtexts.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6480_after_saveregisteredtexts)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6559_getregisteredtextbyrow.o\"(.text)\n"
@@ -393,6 +399,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6611_enterunionroomchat.o"
         "${C_BUILD_DIR}/union_room_chat_b6617_printtextentrystring.o"
         "${C_BUILD_DIR}/union_room_chat_b6628_printchatmessage.o"
+        "${C_BUILD_DIR}/union_room_chat_b6665_resetmessageentrybuffer.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -454,4 +461,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6611_enterunionroomchat.o"
         "${C_BUILD_DIR}/union_room_chat_b6617_printtextentrystring.o"
         "${C_BUILD_DIR}/union_room_chat_b6628_printchatmessage.o"
+        "${C_BUILD_DIR}/union_room_chat_b6665_resetmessageentrybuffer.o"
     VERBATIM)
