@@ -5756,22 +5756,8 @@ _0800E9BA:
 
 	.section .text.b6428_after_lmanacceptslotflagisnotzero, "ax", %progbits
 
-	thumb_func_start LinkRfu_StopManagerAndFinalizeSlots
-LinkRfu_StopManagerAndFinalizeSlots:
-	ldr r1, _0800EA0C
-	movs r0, #4
-	strh r0, [r1, #4]
-	ldr r0, _0800EA10
-	ldrb r0, [r0]
-	ldr r2, _0800EA14
-	adds r1, r1, r2
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-_0800EA0C: .4byte sRfuLinkWork8
-_0800EA10: .4byte sRfuLinkWork5
-_0800EA14: .4byte 0x0000099F
-	thumb_func_end LinkRfu_StopManagerAndFinalizeSlots
+
+    .section .text.b6646_after_link_rfu_linkrfu_stopmanagerandfinalizeslots, "ax", %progbits
 
 	.section .text.b6455_after_waitrfustate, "ax", %progbits
 

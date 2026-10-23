@@ -997,3 +997,10 @@ extern u8 sRfuLinkWork5[];void rfu_LMAN_clearVariables(void){u8 i;sRfuLinkWork5[
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 GetPartnerIndexByNameAndTrainerID(const u8*,u16);extern u8 *sRfuStatusBufferB[];u8 WaitSendRfuStatusToPartner(u16 id,const u8 *name){u8 n=GetPartnerIndexByNameAndTrainerID(name,id);if(n==0xff)return 2;if(*(u16*)sRfuStatusBufferB[n]==0)return 1;return 0;}
 #endif /* B6608_LINK_RFU_WAITSENDRFUSTATUSTOPARTNER */
+
+/* batch6647: ROM-exact pure-C function linked-proven by batch6646; original canonical owner. */
+
+#if defined(B6647_LINK_RFU_LINKRFU_STOPMANAGERANDFINALIZESLOTS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sRfuLinkWork8[],sRfuLinkWork5[];void LinkRfu_StopManagerAndFinalizeSlots(void){u8 *p;u8 x;p=sRfuLinkWork8;*(u16*)(p+4)=4;x=sRfuLinkWork5[0];p[0x99f]=x;}
+#endif /* B6647_LINK_RFU_LINKRFU_STOPMANAGERANDFINALIZESLOTS */

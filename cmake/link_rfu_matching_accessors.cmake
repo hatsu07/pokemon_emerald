@@ -280,6 +280,12 @@ add_agbcc_module(B6608_LINK_RFU_WAITSENDRFUSTATUSTOPARTNER link_rfu_b6608_waitse
     SOURCE link_rfu DEFINES B6608_LINK_RFU_WAITSENDRFUSTATUSTOPARTNER
     SYMBOL_SIZES "WaitSendRfuStatusToPartner=60")
 
+# batch6647: one batch6646 linked-and-ROM-proven pure C
+add_agbcc_module(B6647_LINK_RFU_LINKRFU_STOPMANAGERANDFINALIZESLOTS link_rfu_b6647_linkrfu_stopmanagerandfinalizeslots NO_APPEND
+    SOURCE link_rfu DEFINES B6647_LINK_RFU_LINKRFU_STOPMANAGERANDFINALIZESLOTS
+    SYMBOL_SIZES "LinkRfu_StopManagerAndFinalizeSlots=32")
+
+
 
 
 
@@ -349,6 +355,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6442_after_createtask_childsearchforparent)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6428_lmanacceptslotflagisnotzero.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6428_after_lmanacceptslotflagisnotzero)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6647_linkrfu_stopmanagerandfinalizeslots.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6646_after_link_rfu_linkrfu_stopmanagerandfinalizeslots)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6455_waitrfustate.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6455_after_waitrfustate)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6359_stopunionroomlinkmanager.o\"(.text)\n"
@@ -566,6 +574,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6586_rfumain2.o"
         "${C_BUILD_DIR}/link_rfu_b6605_rfu_lman_clearvariables.o"
         "${C_BUILD_DIR}/link_rfu_b6608_waitsendrfustatustopartner.o"
+        "${C_BUILD_DIR}/link_rfu_b6647_linkrfu_stopmanagerandfinalizeslots.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -658,4 +667,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6586_rfumain2.o"
         "${C_BUILD_DIR}/link_rfu_b6605_rfu_lman_clearvariables.o"
         "${C_BUILD_DIR}/link_rfu_b6608_waitsendrfustatustopartner.o"
+        "${C_BUILD_DIR}/link_rfu_b6647_linkrfu_stopmanagerandfinalizeslots.o"
     VERBATIM)
