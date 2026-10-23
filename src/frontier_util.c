@@ -311,3 +311,15 @@ void DoSoftReset_(void) { DoSoftReset(); }
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed short s16;typedef int s32;
 extern void ValidateEReaderTrainer(void);void ValidateVisitingTrainer(void){ValidateEReaderTrainer();}
 #endif /* B6556_FRONTIER_UTIL_VALIDATEVISITINGTRAINER */
+
+/* batch6644: ROM-exact pure-C functions linked-proven by batch6643; original canonical owner. */
+
+#if defined(B6644_FRONTIER_UTIL_PRINTTWOSTRINGS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 gRecordsWindowId[],gStringVar1[],gStringVar4[];extern void AddTextPrinterParameterized(u8,u8,const u8*,u8,u8,u8,u8);extern u8 *ConvertIntToDecimalStringN(u8*,s32,u8,u8),*StringExpandPlaceholders(u8*,const u8*);void PrintTwoStrings(const u8 *first,const u8 *second,u16 value,u8 x,u8 y){u32 ys;u8 *wp;u8 window;u8 px;u32 py;ys=(u32)y<<24;wp=gRecordsWindowId;window=*wp;px=(u8)(x*8);py=(u8)((ys>>21)+2);AddTextPrinterParameterized(window,1,first,px,py,0,0);ConvertIntToDecimalStringN(gStringVar1,value,1,4);StringExpandPlaceholders(gStringVar4,second);AddTextPrinterParameterized(*wp,1,gStringVar4,(u8)(8*(x+5)),py,0,0);}
+#endif /* B6644_FRONTIER_UTIL_PRINTTWOSTRINGS */
+
+#if defined(B6644_FRONTIER_UTIL_PIKEPRINTCLEARED)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 gRecordsWindowId[],gStringVar1[],gStringVar4[];extern void AddTextPrinterParameterized(u8,u8,const u8*,u8,u8,u8,u8);extern u8 *ConvertIntToDecimalStringN(u8*,s32,u8,u8),*StringExpandPlaceholders(u8*,const u8*);void PikePrintCleared(const u8 *first,const u8 *second,u16 value,u8 x,u8 y){u32 ys;u8 *wp;u8 window;u8 px;u32 py;ys=(u32)y<<24;wp=gRecordsWindowId;window=*wp;px=(u8)(x*8);py=(u8)((ys>>21)+2);AddTextPrinterParameterized(window,1,first,px,py,0,0);ConvertIntToDecimalStringN(gStringVar1,value,1,4);StringExpandPlaceholders(gStringVar4,second);AddTextPrinterParameterized(*wp,1,gStringVar4,(u8)(8*(x+5)),py,0,0);}
+#endif /* B6644_FRONTIER_UTIL_PIKEPRINTCLEARED */

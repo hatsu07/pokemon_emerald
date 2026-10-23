@@ -884,76 +884,8 @@ _081A1DD8: .4byte gEasyChatWordJP_Voices_Index08_Copy1
 
 	.section .text.b6444_after_domegetwinstreak, "ax", %progbits
 
-	thumb_func_start PrintTwoStrings
-PrintTwoStrings:
-	push {r4, r5, r6, r7, lr}
-	mov r7, sl
-	mov r6, sb
-	mov r5, r8
-	push {r5, r6, r7}
-	sub sp, #0xc
-	mov sl, r0
-	adds r7, r1, #0
-	adds r6, r2, #0
-	adds r5, r3, #0
-	ldr r4, [sp, #0x2c]
-	lsls r6, r6, #0x10
-	lsrs r6, r6, #0x10
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r4, r4, #0x18
-	ldr r0, _081A1E94
-	mov sb, r0
-	ldrb r0, [r0]
-	lsls r3, r5, #0x1b
-	lsrs r3, r3, #0x18
-	lsrs r4, r4, #0x15
-	adds r4, #2
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	str r4, [sp]
-	movs r1, #0
-	mov r8, r1
-	str r1, [sp, #4]
-	str r1, [sp, #8]
-	movs r1, #1
-	mov r2, sl
-	bl AddTextPrinterParameterized
-	ldr r0, _081A1E98
-	adds r1, r6, #0
-	movs r2, #1
-	movs r3, #4
-	bl ConvertIntToDecimalStringN
-	ldr r6, _081A1E9C
-	adds r0, r6, #0
-	adds r1, r7, #0
-	bl StringExpandPlaceholders
-	mov r1, sb
-	ldrb r0, [r1]
-	adds r5, #5
-	lsls r5, r5, #0x1b
-	lsrs r5, r5, #0x18
-	str r4, [sp]
-	mov r1, r8
-	str r1, [sp, #4]
-	str r1, [sp, #8]
-	movs r1, #1
-	adds r2, r6, #0
-	adds r3, r5, #0
-	bl AddTextPrinterParameterized
-	add sp, #0xc
-	pop {r3, r4, r5}
-	mov r8, r3
-	mov sb, r4
-	mov sl, r5
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A1E94: .4byte gRecordsWindowId
-_081A1E98: .4byte gStringVar1
-_081A1E9C: .4byte gStringVar4
-	thumb_func_end PrintTwoStrings
+
+    .section .text.b6643_after_frontier_util_printtwostrings, "ax", %progbits
 
 	thumb_func_start PyramidPrintPrevOrCurrentStreak
 PyramidPrintPrevOrCurrentStreak:
@@ -1505,76 +1437,8 @@ _081A235C: .4byte gEasyChatWordJP_Voices_Index08_Copy1
 
 	.section .text.b6439_after_arenagetwinstreak, "ax", %progbits
 
-	thumb_func_start PikePrintCleared
-PikePrintCleared:
-	push {r4, r5, r6, r7, lr}
-	mov r7, sl
-	mov r6, sb
-	mov r5, r8
-	push {r5, r6, r7}
-	sub sp, #0xc
-	mov sl, r0
-	adds r7, r1, #0
-	adds r6, r2, #0
-	adds r5, r3, #0
-	ldr r4, [sp, #0x2c]
-	lsls r6, r6, #0x10
-	lsrs r6, r6, #0x10
-	lsls r5, r5, #0x18
-	lsrs r5, r5, #0x18
-	lsls r4, r4, #0x18
-	ldr r0, _081A2414
-	mov sb, r0
-	ldrb r0, [r0]
-	lsls r3, r5, #0x1b
-	lsrs r3, r3, #0x18
-	lsrs r4, r4, #0x15
-	adds r4, #2
-	lsls r4, r4, #0x18
-	lsrs r4, r4, #0x18
-	str r4, [sp]
-	movs r1, #0
-	mov r8, r1
-	str r1, [sp, #4]
-	str r1, [sp, #8]
-	movs r1, #1
-	mov r2, sl
-	bl AddTextPrinterParameterized
-	ldr r0, _081A2418
-	adds r1, r6, #0
-	movs r2, #1
-	movs r3, #4
-	bl ConvertIntToDecimalStringN
-	ldr r6, _081A241C
-	adds r0, r6, #0
-	adds r1, r7, #0
-	bl StringExpandPlaceholders
-	mov r1, sb
-	ldrb r0, [r1]
-	adds r5, #5
-	lsls r5, r5, #0x1b
-	lsrs r5, r5, #0x18
-	str r4, [sp]
-	mov r1, r8
-	str r1, [sp, #4]
-	str r1, [sp, #8]
-	movs r1, #1
-	adds r2, r6, #0
-	adds r3, r5, #0
-	bl AddTextPrinterParameterized
-	add sp, #0xc
-	pop {r3, r4, r5}
-	mov r8, r3
-	mov sb, r4
-	mov sl, r5
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A2414: .4byte gRecordsWindowId
-_081A2418: .4byte gStringVar1
-_081A241C: .4byte gStringVar4
-	thumb_func_end PikePrintCleared
+
+    .section .text.b6643_after_frontier_util_pikeprintcleared, "ax", %progbits
 
 	thumb_func_start PikePrintPrevOrCurrentStreak
 PikePrintPrevOrCurrentStreak:

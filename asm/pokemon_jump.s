@@ -3470,39 +3470,8 @@ _0802C304: .4byte sPokemonJump
 _0802C308: .4byte 0x000082F8
 	thumb_func_end AllPlayersJumpedOrHit
 
-	thumb_func_start DidAllPlayersClearVine
-DidAllPlayersClearVine:
-	push {r4, lr}
-	movs r2, #0
-	ldr r0, _0802C32C
-	ldr r0, [r0]
-	ldrb r1, [r0, #5]
-	cmp r2, r1
-	bge _0802C33C
-	adds r3, r1, #0
-	ldr r4, _0802C330
-	adds r1, r0, r4
-_0802C320:
-	ldr r0, [r1]
-	cmp r0, #1
-	beq _0802C334
-	movs r0, #0
-	b _0802C33E
-	.align 2, 0
-_0802C32C: .4byte sPokemonJump
-_0802C330: .4byte 0x000082F8
-_0802C334:
-	adds r1, #0x24
-	adds r2, #1
-	cmp r2, r3
-	blt _0802C320
-_0802C33C:
-	movs r0, #1
-_0802C33E:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end DidAllPlayersClearVine
+
+    .section .text.b6643_after_pokemon_jump_didallplayersclearvine, "ax", %progbits
 
 	.section .text.b6495_after_shouldplayagain, "ax", %progbits
 

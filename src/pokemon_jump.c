@@ -865,3 +865,10 @@ extern void ResetPokeJumpSpriteData(void*),SpriteCB_MonIntroBounce(void*);void G
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *sPokemonJump;u32 GetNumPlayersForBonus(u8 *players){s32 i=0;u32 mask=0;u32 count=0;while(i<5){if(players[i]!=0){mask|=(1<<i);count++;}i++;}sPokemonJump[0x71]=(u8)mask;if(mask)sPokemonJump[0x4d]=1;return count;}
 #endif /* B6614_POKEMON_JUMP_GETNUMPLAYERSFORBONUS */
+
+/* batch6644: ROM-exact pure-C functions linked-proven by batch6643; original canonical owner. */
+
+#if defined(B6644_POKEMON_JUMP_DIDALLPLAYERSCLEARVINE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJump;u8 DidAllPlayersClearVine(void){int i=0;for(;i<sPokemonJump[5];i++){if(*(u32*)(sPokemonJump+0x82f8+i*36)!=1)return 0;}return 1;}
+#endif /* B6644_POKEMON_JUMP_DIDALLPLAYERSCLEARVINE */

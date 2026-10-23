@@ -74,6 +74,16 @@ add_agbcc_module(B6556_FRONTIER_UTIL_VALIDATEVISITINGTRAINER frontier_util_b6556
     SOURCE frontier_util DEFINES B6556_FRONTIER_UTIL_VALIDATEVISITINGTRAINER
     SYMBOL_SIZES "ValidateVisitingTrainer=12")
 
+# batch6644: three batch6643 linked-and-ROM-proven pure C
+add_agbcc_module(B6644_FRONTIER_UTIL_PRINTTWOSTRINGS frontier_util_b6644_printtwostrings NO_APPEND
+    SOURCE frontier_util DEFINES B6644_FRONTIER_UTIL_PRINTTWOSTRINGS
+    SYMBOL_SIZES "PrintTwoStrings=148")
+
+add_agbcc_module(B6644_FRONTIER_UTIL_PIKEPRINTCLEARED frontier_util_b6644_pikeprintcleared NO_APPEND
+    SOURCE frontier_util DEFINES B6644_FRONTIER_UTIL_PIKEPRINTCLEARED
+    SYMBOL_SIZES "PikePrintCleared=148")
+
+
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -91,10 +101,14 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6432_after_towergetwinstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6444_domegetwinstreak.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6444_after_domegetwinstreak)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6644_printtwostrings.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6643_after_frontier_util_printtwostrings)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6451_factorygetrentscount.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6451_after_factorygetrentscount)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6439_arenagetwinstreak.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6439_after_arenagetwinstreak)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6644_pikeprintcleared.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6643_after_frontier_util_pikeprintcleared)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6439_pikegetwinstreak.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6439_after_pikegetwinstreak)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6451_factorygetwinstreak.o\"(.text)\n"
@@ -161,6 +175,8 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6520_scrollrankinghallrecordswindow.o"
         "${C_BUILD_DIR}/frontier_util_b6550_givefacilitysymbol.o"
         "${C_BUILD_DIR}/frontier_util_b6556_validatevisitingtrainer.o"
+        "${C_BUILD_DIR}/frontier_util_b6644_printtwostrings.o"
+        "${C_BUILD_DIR}/frontier_util_b6644_pikeprintcleared.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -188,4 +204,6 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6520_scrollrankinghallrecordswindow.o"
         "${C_BUILD_DIR}/frontier_util_b6550_givefacilitysymbol.o"
         "${C_BUILD_DIR}/frontier_util_b6556_validatevisitingtrainer.o"
+        "${C_BUILD_DIR}/frontier_util_b6644_printtwostrings.o"
+        "${C_BUILD_DIR}/frontier_util_b6644_pikeprintcleared.o"
     VERBATIM)

@@ -225,6 +225,12 @@ add_agbcc_module(B6614_POKEMON_JUMP_GETNUMPLAYERSFORBONUS pokemon_jump_b6614_get
     SOURCE pokemon_jump DEFINES B6614_POKEMON_JUMP_GETNUMPLAYERSFORBONUS
     SYMBOL_SIZES "GetNumPlayersForBonus=68")
 
+# batch6644: three batch6643 linked-and-ROM-proven pure C
+add_agbcc_module(B6644_POKEMON_JUMP_DIDALLPLAYERSCLEARVINE pokemon_jump_b6644_didallplayersclearvine NO_APPEND
+    SOURCE pokemon_jump DEFINES B6644_POKEMON_JUMP_DIDALLPLAYERSCLEARVINE
+    SYMBOL_SIZES "DidAllPlayersClearVine=56")
+
+
 
 
 
@@ -269,6 +275,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_disallowvineupdates)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_allowvineupdates.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_allowvineupdates)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6644_didallplayersclearvine.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6643_after_pokemon_jump_didallplayersclearvine)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6495_shouldplayagain.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6495_after_shouldplayagain)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6400_addjumpscore.o\"(.text)\n"
@@ -459,6 +467,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6579_gfx_startmonhitflash.o"
         "${C_BUILD_DIR}/pokemon_jump_b6589_gfx_startmonintrobounce.o"
         "${C_BUILD_DIR}/pokemon_jump_b6614_getnumplayersforbonus.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6644_didallplayersclearvine.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -534,4 +543,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6579_gfx_startmonhitflash.o"
         "${C_BUILD_DIR}/pokemon_jump_b6589_gfx_startmonintrobounce.o"
         "${C_BUILD_DIR}/pokemon_jump_b6614_getnumplayersforbonus.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6644_didallplayersclearvine.o"
     VERBATIM)
