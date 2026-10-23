@@ -8441,40 +8441,8 @@ _0801020C: .4byte 0x0000093D
 _08010210: .4byte 0x000008F6
 	thumb_func_end SendLeaveGroupNotice
 
-	thumb_func_start WaitSendRfuStatusToPartner
-WaitSendRfuStatusToPartner:
-	push {lr}
-	adds r2, r0, #0
-	adds r0, r1, #0
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	adds r1, r2, #0
-	bl GetPartnerIndexByNameAndTrainerID
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #0xff
-	bne _08010230
-	movs r0, #2
-	b _0801024A
-_08010230:
-	ldr r1, _08010244
-	lsls r0, r0, #2
-	adds r0, r0, r1
-	ldr r0, [r0]
-	ldrh r0, [r0]
-	cmp r0, #0
-	beq _08010248
-	movs r0, #0
-	b _0801024A
-	.align 2, 0
-_08010244: .4byte sRfuStatusBufferB
-_08010248:
-	movs r0, #1
-_0801024A:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end WaitSendRfuStatusToPartner
+
+    .section .text.b6607_after_link_rfu_waitsendrfustatustopartner, "ax", %progbits
 
 	thumb_func_start UpdateChildStatuses
 UpdateChildStatuses:

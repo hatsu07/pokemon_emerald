@@ -990,3 +990,10 @@ extern u8 sRfuLinkWork8[];extern u32 RfuMain2_Parent(void);extern void RfuCheckE
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 sRfuLinkWork5[];void rfu_LMAN_clearVariables(void){u8 i;sRfuLinkWork5[5]=0;sRfuLinkWork5[4]=0;sRfuLinkWork5[6]=0xff;sRfuLinkWork5[7]=0;sRfuLinkWork5[0x10]=0;sRfuLinkWork5[0xc]=0;sRfuLinkWork5[0x24]=0;sRfuLinkWork5[0x30]=0;for(i=0;i<4;i++){*(u16*)(sRfuLinkWork5+0x28+2*i)=0;*(u16*)(sRfuLinkWork5+0x34+2*i)=0;}}
 #endif /* B6605_LINK_RFU_RFU_LMAN_CLEARVARIABLES */
+
+/* batch6608: ROM-exact pure-C functions linked-proven by batch6607; original canonical owner. */
+
+#if defined(B6608_LINK_RFU_WAITSENDRFUSTATUSTOPARTNER)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 GetPartnerIndexByNameAndTrainerID(const u8*,u16);extern u8 *sRfuStatusBufferB[];u8 WaitSendRfuStatusToPartner(u16 id,const u8 *name){u8 n=GetPartnerIndexByNameAndTrainerID(name,id);if(n==0xff)return 2;if(*(u16*)sRfuStatusBufferB[n]==0)return 1;return 0;}
+#endif /* B6608_LINK_RFU_WAITSENDRFUSTATUSTOPARTNER */

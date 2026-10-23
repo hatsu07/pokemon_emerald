@@ -1611,3 +1611,15 @@ extern u8 UpdateMonIconFrame(void*);void UpdatePartyMonIconFrameAndBounce(u8 *s)
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern void RunTasks(void),AnimateSprites(void),BuildOamBuffer(void),do_scheduled_bg_tilemap_copies_to_vram(void),UpdatePaletteFade(void);void PartyMenuCallback(void){RunTasks();AnimateSprites();BuildOamBuffer();do_scheduled_bg_tilemap_copies_to_vram();UpdatePaletteFade();}
 #endif /* B6586_PARTY_MENU_PARTYMENUCALLBACK */
+
+/* batch6608: ROM-exact pure-C functions linked-proven by batch6607; original canonical owner. */
+
+#if defined(B6608_PARTY_MENU_PARTY_MENU_HELD_ITEM_OBJECT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u32 GetMonData(void*,u32);extern u8 sSpriteTemplate_HeldItem[];extern u8 CreateSprite(const void*,s16,s16,u8);extern void UpdatePartyMonHeldItemSprite(void*,void*);void party_menu_held_item_object(void *mon,u8 *work){if(GetMonData(mon,11)!=0){u8 *p=*(u8**)(work+4);work[10]=CreateSprite(sSpriteTemplate_HeldItem,(*((u8**) (work+4)))[2],(*((u8**) (work+4)))[3],0);UpdatePartyMonHeldItemSprite(mon,work);}}
+#endif /* B6608_PARTY_MENU_PARTY_MENU_HELD_ITEM_OBJECT */
+
+#if defined(B6608_PARTY_MENU_PARTY_MENU_STATUS_CONDITION_OBJECT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u32 GetMonData(void*,u32);extern u8 sSpriteTemplate_StatusIcons[];extern u8 CreateSprite(const void*,s16,s16,u8);extern void party_menu_get_status_condition_and_update_object(void*,void*);void party_menu_status_condition_object(void *mon,u8 *work){if(GetMonData(mon,11)!=0){u8 *p=*(u8**)(work+4);work[12]=CreateSprite(sSpriteTemplate_StatusIcons,(*((u8**) (work+4)))[4],(*((u8**) (work+4)))[5],0);party_menu_get_status_condition_and_update_object(mon,work);}}
+#endif /* B6608_PARTY_MENU_PARTY_MENU_STATUS_CONDITION_OBJECT */

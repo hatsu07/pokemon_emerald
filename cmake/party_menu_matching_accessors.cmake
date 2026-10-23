@@ -418,6 +418,16 @@ add_agbcc_module(B6586_PARTY_MENU_PARTYMENUCALLBACK party_menu_b6586_partymenuca
     SOURCE party_menu DEFINES B6586_PARTY_MENU_PARTYMENUCALLBACK
     SYMBOL_SIZES "PartyMenuCallback=28")
 
+# batch6608: four batch6607 linked-and-ROM-proven pure C
+add_agbcc_module(B6608_PARTY_MENU_PARTY_MENU_HELD_ITEM_OBJECT party_menu_b6608_party_menu_held_item_object NO_APPEND
+    SOURCE party_menu DEFINES B6608_PARTY_MENU_PARTY_MENU_HELD_ITEM_OBJECT
+    SYMBOL_SIZES "party_menu_held_item_object=52")
+
+add_agbcc_module(B6608_PARTY_MENU_PARTY_MENU_STATUS_CONDITION_OBJECT party_menu_b6608_party_menu_status_condition_object NO_APPEND
+    SOURCE party_menu DEFINES B6608_PARTY_MENU_PARTY_MENU_STATUS_CONDITION_OBJECT
+    SYMBOL_SIZES "party_menu_status_condition_object=52")
+
+
 
 
 set(B5760_PARTY_MENU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/party_menu_matching_partial.ld")
@@ -567,6 +577,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6575_after_party_menu_updatepartymoniconframeandbounce)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6556_updatepartymoniconframe.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6553_after_party_menu_updatepartymoniconframe)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6608_party_menu_held_item_object.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6607_after_party_menu_party_menu_held_item_object)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6437_updatepartymonhelditemsprite.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6437_after_updatepartymonhelditemsprite)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_loadhelditemicons.o\"(.text)\n"
@@ -579,6 +591,8 @@ file(WRITE "${B5760_PARTY_MENU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6403_after_partymenustartspriteanim)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6520_loadpartymenupokeballgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6520_after_loadpartymenupokeballgfx)\n"
+    "    \"${C_BUILD_DIR}/party_menu_b6608_party_menu_status_condition_object.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6607_after_party_menu_party_menu_status_condition_object)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_party_menu_get_status_condition_and_update_object.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/party_menu.o\"(.text.b6442_after_party_menu_get_status_condition_and_update_object)\n"
     "    \"${C_BUILD_DIR}/party_menu_b6442_loadpartymenuailmentgfx.o\"(.text)\n"
@@ -849,6 +863,8 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6556_updatepartymoniconframe.o"
         "${C_BUILD_DIR}/party_menu_b6576_updatepartymoniconframeandbounce.o"
         "${C_BUILD_DIR}/party_menu_b6586_partymenucallback.o"
+        "${C_BUILD_DIR}/party_menu_b6608_party_menu_held_item_object.o"
+        "${C_BUILD_DIR}/party_menu_b6608_party_menu_status_condition_object.o"
     DEPENDS "${ASM_BUILD_DIR}/party_menu.o"
         "${C_BUILD_DIR}/party_menu_getpartymiscgraphicstile.o"
         "${C_BUILD_DIR}/party_menu_getcursorselectionmonid.o"
@@ -990,4 +1006,6 @@ add_custom_command(
         "${C_BUILD_DIR}/party_menu_b6556_updatepartymoniconframe.o"
         "${C_BUILD_DIR}/party_menu_b6576_updatepartymoniconframeandbounce.o"
         "${C_BUILD_DIR}/party_menu_b6586_partymenucallback.o"
+        "${C_BUILD_DIR}/party_menu_b6608_party_menu_held_item_object.o"
+        "${C_BUILD_DIR}/party_menu_b6608_party_menu_status_condition_object.o"
     VERBATIM)

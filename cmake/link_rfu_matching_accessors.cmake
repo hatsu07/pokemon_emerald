@@ -275,6 +275,12 @@ add_agbcc_module(B6605_LINK_RFU_RFU_LMAN_CLEARVARIABLES link_rfu_b6605_rfu_lman_
     SOURCE link_rfu DEFINES B6605_LINK_RFU_RFU_LMAN_CLEARVARIABLES
     SYMBOL_SIZES "rfu_LMAN_clearVariables=72")
 
+# batch6608: four batch6607 linked-and-ROM-proven pure C
+add_agbcc_module(B6608_LINK_RFU_WAITSENDRFUSTATUSTOPARTNER link_rfu_b6608_waitsendrfustatustopartner NO_APPEND
+    SOURCE link_rfu DEFINES B6608_LINK_RFU_WAITSENDRFUSTATUSTOPARTNER
+    SYMBOL_SIZES "WaitSendRfuStatusToPartner=60")
+
+
 
 
 
@@ -399,6 +405,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6406_after_islinkrfutaskfinished)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6435_callrfufunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_callrfufunc)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6608_waitsendrfustatustopartner.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6607_after_link_rfu_waitsendrfustatustopartner)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6453_clearselectedlinkplayerids.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6453_after_clearselectedlinkplayerids)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6520_rfu_req_recvdata_then_senddata.o\"(.text)\n"
@@ -557,6 +565,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6586_asciitopkmnstr.o"
         "${C_BUILD_DIR}/link_rfu_b6586_rfumain2.o"
         "${C_BUILD_DIR}/link_rfu_b6605_rfu_lman_clearvariables.o"
+        "${C_BUILD_DIR}/link_rfu_b6608_waitsendrfustatustopartner.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -648,4 +657,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6586_asciitopkmnstr.o"
         "${C_BUILD_DIR}/link_rfu_b6586_rfumain2.o"
         "${C_BUILD_DIR}/link_rfu_b6605_rfu_lman_clearvariables.o"
+        "${C_BUILD_DIR}/link_rfu_b6608_waitsendrfustatustopartner.o"
     VERBATIM)

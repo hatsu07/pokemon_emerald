@@ -479,3 +479,10 @@ extern u8 sDodrioBerryPickingPlayerIdAtColumn[],*sDodrioGame;u8 GetPlayerIdAtCol
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u32 GetBlockReceivedStatus(void),GetLinkPlayerCountAsBitFlags(void);extern void ResetBlockReceivedFlags(void);u8 AllLinkBlocksReceived(void){u8 a=(u8)GetBlockReceivedStatus();u8 b=(u8)GetLinkPlayerCountAsBitFlags();if(a==b){ResetBlockReceivedFlags();return 1;}return 0;}
 #endif /* B6599_DODRIO_BERRY_PICKING_ALLLINKBLOCKSRECEIVED */
+
+/* batch6608: ROM-exact pure-C functions linked-proven by batch6607; original canonical owner. */
+
+#if defined(B6608_DODRIO_BERRY_PICKING_ISTOTALBERRIESMISSEDOVER10)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 GetLinkPlayerCount(void);u8 IsTotalBerriesMissedOver10(u8 *p){s32 total=0;s32 i=0;u8 *q=p;while(i<GetLinkPlayerCount()){total+=*(u16*)(q+6);q+=12;++i;}if(total>10)return 1;return 0;}
+#endif /* B6608_DODRIO_BERRY_PICKING_ISTOTALBERRIESMISSEDOVER10 */

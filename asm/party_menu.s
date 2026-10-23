@@ -9927,32 +9927,8 @@ _081B5878: .4byte UpdatePartyMonIconFrameAndBounce
 
     .section .text.b6553_after_party_menu_updatepartymoniconframe, "ax", %progbits
 
-	thumb_func_start party_menu_held_item_object
-party_menu_held_item_object:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	adds r4, r1, #0
-	movs r1, #0xb
-	bl GetMonData
-	cmp r0, #0
-	beq _081B58DC
-	ldr r0, _081B58E4
-	ldr r2, [r4, #4]
-	ldrb r1, [r2, #2]
-	ldrb r2, [r2, #3]
-	movs r3, #0
-	bl CreateSprite
-	strb r0, [r4, #0xa]
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl UpdatePartyMonHeldItemSprite
-_081B58DC:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B58E4: .4byte sSpriteTemplate_HeldItem
-	thumb_func_end party_menu_held_item_object
+
+    .section .text.b6607_after_party_menu_party_menu_held_item_object, "ax", %progbits
 
 	thumb_func_start party_menu_link_mon_held_item_object
 party_menu_link_mon_held_item_object:
@@ -10405,32 +10381,8 @@ _081B5CDC: .4byte 0x0000FFFC
 
 	.section .text.b6520_after_loadpartymenupokeballgfx, "ax", %progbits
 
-	thumb_func_start party_menu_status_condition_object
-party_menu_status_condition_object:
-	push {r4, r5, lr}
-	adds r5, r0, #0
-	adds r4, r1, #0
-	movs r1, #0xb
-	bl GetMonData
-	cmp r0, #0
-	beq _081B5D2C
-	ldr r0, _081B5D34
-	ldr r2, [r4, #4]
-	ldrb r1, [r2, #4]
-	ldrb r2, [r2, #5]
-	movs r3, #0
-	bl CreateSprite
-	strb r0, [r4, #0xc]
-	adds r0, r5, #0
-	adds r1, r4, #0
-	bl party_menu_get_status_condition_and_update_object
-_081B5D2C:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081B5D34: .4byte sSpriteTemplate_StatusIcons
-	thumb_func_end party_menu_status_condition_object
+
+    .section .text.b6607_after_party_menu_party_menu_status_condition_object, "ax", %progbits
 
 	thumb_func_start party_menu_link_mon_status_condition_object
 party_menu_link_mon_status_condition_object:
