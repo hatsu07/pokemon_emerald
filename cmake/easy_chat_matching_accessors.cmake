@@ -309,6 +309,12 @@ add_agbcc_module(B6586_EASY_CHAT_GETNUMWORDSINSELECTEDGROUP easy_chat_b6586_getn
     SOURCE easy_chat DEFINES B6586_EASY_CHAT_GETNUMWORDSINSELECTEDGROUP
     SYMBOL_SIZES "GetNumWordsInSelectedGroup=20")
 
+# batch6595: one batch6594 linked-and-ROM-proven pure C
+add_agbcc_module(B6595_EASY_CHAT_STARTEASYCHATSCREEN easy_chat_b6595_starteasychatscreen NO_APPEND
+    SOURCE easy_chat DEFINES B6595_EASY_CHAT_STARTEASYCHATSCREEN
+    SYMBOL_SIZES "StartEasyChatScreen=28")
+
+
 
 
 
@@ -322,6 +328,8 @@ file(WRITE "${B5760_EASY_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6550_after_maincallback_easychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6520_vblankcallback_easychatscreen.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6520_after_vblankcallback_easychatscreen)\n"
+    "    \"${C_BUILD_DIR}/easy_chat_b6595_starteasychatscreen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6594_after_easy_chat_starteasychatscreen)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6451_quizladyshowquizquestion.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/easy_chat.o\"(.text.b6451_after_quizladyshowquizquestion)\n"
     "    \"${C_BUILD_DIR}/easy_chat_b6437_getquizladyscreenbyfuncid.o\"(.text)\n"
@@ -616,6 +624,7 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6586_getlowerwindowscrolloffset.o"
         "${C_BUILD_DIR}/easy_chat_b6586_startmaincursoranim.o"
         "${C_BUILD_DIR}/easy_chat_b6586_getnumwordsinselectedgroup.o"
+        "${C_BUILD_DIR}/easy_chat_b6595_starteasychatscreen.o"
     DEPENDS "${ASM_BUILD_DIR}/easy_chat.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatbackupstate.o"
         "${C_BUILD_DIR}/easy_chat_geteasychatscreentype.o"
@@ -715,4 +724,5 @@ add_custom_command(
         "${C_BUILD_DIR}/easy_chat_b6586_getlowerwindowscrolloffset.o"
         "${C_BUILD_DIR}/easy_chat_b6586_startmaincursoranim.o"
         "${C_BUILD_DIR}/easy_chat_b6586_getnumwordsinselectedgroup.o"
+        "${C_BUILD_DIR}/easy_chat_b6595_starteasychatscreen.o"
     VERBATIM)

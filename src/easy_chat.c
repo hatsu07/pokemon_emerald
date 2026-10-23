@@ -962,3 +962,10 @@ extern u8 *sWordData;u16 GetNumWordsInSelectedGroup(void){return *(u16 *)(sWordD
 typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
 extern u8 *sScreenControl;void StartMainCursorAnim(void){u8 *obj=*(u8 **)(sScreenControl+0x2d8);*(u16 *)(obj+0x30)=1;}
 #endif /* B6586_EASY_CHAT_STARTMAINCURSORANIM */
+
+/* batch6595: ROM-exact pure-C function linked-proven by batch6594; original canonical owner. */
+
+#if defined(B6595_EASY_CHAT_STARTEASYCHATSCREEN)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+typedef struct {void (*callback)(u8);u32 data0;u16 data[16];} T;extern T gTasks[];void StartEasyChatScreen(u8 id,void (*f)(u8)){gTasks[id].callback=f;gTasks[id].data[0]=0;}
+#endif /* B6595_EASY_CHAT_STARTEASYCHATSCREEN */

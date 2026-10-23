@@ -57,22 +57,8 @@ _0811AAC4: .4byte MainCallback_EasyChatScreen
 
 	.section .text.b6520_after_vblankcallback_easychatscreen, "ax", %progbits
 
-	thumb_func_start StartEasyChatScreen
-StartEasyChatScreen:
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r3, _0811AB0C
-	lsls r2, r0, #2
-	adds r2, r2, r0
-	lsls r2, r2, #3
-	adds r2, r2, r3
-	str r1, [r2]
-	movs r0, #0
-	strh r0, [r2, #8]
-	bx lr
-	.align 2, 0
-_0811AB0C: .4byte gTasks
-	thumb_func_end StartEasyChatScreen
+
+    .section .text.b6594_after_easy_chat_starteasychatscreen, "ax", %progbits
 
 	thumb_func_start Task_InitEasyChatScreen
 Task_InitEasyChatScreen:
