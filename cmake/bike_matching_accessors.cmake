@@ -1,3 +1,7 @@
+# Batch6895: ROM-exact bike avatar state helper, reuse existing Bike composite.
+add_agbcc_module(B6895_BIKE_SET_BIKE_STILL bike_b6895_set_bike_still NO_APPEND
+  SOURCE bike DEFINES B6895_BIKE_SET_BIKE_STILL
+  SYMBOL_SIZES "Bike_SetBikeStill=16")
 # Batch6887: ROM-exact C89 AcroBikeTransition_TurnJump partial-link composite.
 add_agbcc_module(B6887_BIKE_ACRO_TURNJUMP bike_b6887_acro_turnjump NO_APPEND
   SOURCE bike DEFINES B6887_BIKE_ACRO_TURNJUMP
@@ -15,6 +19,8 @@ file(WRITE "${B6887_BIKE_SCRIPT}"
 "    \"${ASM_BUILD_DIR}/bike.o\"(.text.b6887_after_acro_turnjump)\n"
 "    \"${C_BUILD_DIR}/bike_b6891_acro_bike_turnjump.o\"(.text)\n"
 "    \"${ASM_BUILD_DIR}/bike.o\"(.text.b6891_after_bike_acro_turnjump)\n"
+"    \"${C_BUILD_DIR}/bike_b6895_set_bike_still.o\"(.text)\n"
+"    \"${ASM_BUILD_DIR}/bike.o\"(.text.b6896_after_bike_set_bike_still)\n"
 "  }\n"
 "}\n")
 add_custom_command(
@@ -22,9 +28,11 @@ add_custom_command(
   COMMAND ${LD} -r -T "${B6887_BIKE_SCRIPT}"
     -o "${ASM_BUILD_DIR}/bike_matching.o"
     "${ASM_BUILD_DIR}/bike.o"
+    "${C_BUILD_DIR}/bike_b6895_set_bike_still.o"
     "${C_BUILD_DIR}/bike_b6887_acro_turnjump.o"
     "${C_BUILD_DIR}/bike_b6891_acro_bike_turnjump.o"
   DEPENDS "${ASM_BUILD_DIR}/bike.o"
+    "${C_BUILD_DIR}/bike_b6895_set_bike_still.o"
     "${C_BUILD_DIR}/bike_b6887_acro_turnjump.o"
     "${C_BUILD_DIR}/bike_b6891_acro_bike_turnjump.o"
     "${B6887_BIKE_SCRIPT}"

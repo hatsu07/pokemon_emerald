@@ -2150,17 +2150,9 @@ Bike_UpdateBikeCounterSpeed:
 _0811A974: .4byte gPlayerAvatar
 	thumb_func_end Bike_UpdateBikeCounterSpeed
 
-	thumb_func_start Bike_SetBikeStill
-Bike_SetBikeStill:
-	ldr r1, _0811A984
-	movs r0, #0
-	strb r0, [r1, #0xa]
-	strb r0, [r1, #0xb]
-	bx lr
-	.align 2, 0
-_0811A984: .4byte gPlayerAvatar
-	thumb_func_end Bike_SetBikeStill
 
+
+.section .text.b6896_after_bike_set_bike_still, "ax", %progbits
 	thumb_func_start GetPlayerSpeed
 GetPlayerSpeed:
 	push {lr}
