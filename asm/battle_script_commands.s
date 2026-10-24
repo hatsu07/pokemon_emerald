@@ -7285,28 +7285,11 @@ _080496F8: .4byte gBattleCommunication
 _080496FC: .4byte gBattleScripting
 	thumb_func_end atk15_seteffectwithchance
 
-	thumb_func_start atk16_seteffectprimary
-atk16_seteffectprimary:
-	push {lr}
-	movs r0, #1
-	movs r1, #0
-	bl SetMoveEffect
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end atk16_seteffectprimary
 
-	thumb_func_start atk17_seteffectsecondary
-atk17_seteffectsecondary:
-	push {lr}
-	movs r0, #0
-	movs r1, #0
-	bl SetMoveEffect
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end atk17_seteffectsecondary
 
+
+
+.section .text.b6881_after_atk17, "ax", %progbits
 	thumb_func_start atk18_clearstatusfromeffect
 atk18_clearstatusfromeffect:
 	push {lr}
@@ -20719,16 +20702,8 @@ _0805024A:
 	bx r0
 	thumb_func_end atk82_jumpifnotfirstturn
 
-	thumb_func_start atk83_nop
-atk83_nop:
-	ldr r1, _0805025C
-	ldr r0, [r1]
-	adds r0, #1
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_0805025C: .4byte gBattlescriptCurrInstr
-	thumb_func_end atk83_nop
+.section .text.b6881_after_atk83, "ax", %progbits
+
 
 	thumb_func_start UproarWakeUpCheck
 UproarWakeUpCheck:
