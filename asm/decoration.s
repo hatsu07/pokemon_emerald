@@ -1987,17 +1987,9 @@ _0812794A:
 _08127960: .4byte sCurDecorationCategory
 	thumb_func_end IdentifyOwnedDecorationsCurrentlyInUseInternal
 
-	thumb_func_start IdentifyOwnedDecorationsCurrentlyInUse
-IdentifyOwnedDecorationsCurrentlyInUse:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl IdentifyOwnedDecorationsCurrentlyInUseInternal
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end IdentifyOwnedDecorationsCurrentlyInUse
 
+
+.section .text.b6893_after_identify_owned, "ax", %progbits
 	thumb_func_start IsSelectedDecorInThePC
 IsSelectedDecorInThePC:
 	push {r4, lr}

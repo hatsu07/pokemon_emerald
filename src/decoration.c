@@ -40,3 +40,13 @@ u16 GetMetatile(u16 index) { u16 *p=*(u16 **)((u8 *)gTilesetPointer_SecretBaseRe
 #endif /* B6386 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+/* Batch6893: ROM-exact decoration wrapper, compiled in its own C89 module. */
+#if defined(B6893_DECORATION_IDENTIFY_OWNED)
+typedef unsigned char B6893_u8;
+extern void IdentifyOwnedDecorationsCurrentlyInUseInternal(B6893_u8 decoration);
+void IdentifyOwnedDecorationsCurrentlyInUse(B6893_u8 decoration)
+{
+    IdentifyOwnedDecorationsCurrentlyInUseInternal(decoration);
+}
+#endif
