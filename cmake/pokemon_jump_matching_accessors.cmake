@@ -299,6 +299,10 @@ add_agbcc_module(B6759_POKEMON_JUMP_GFX_RESETMONSPRITESUBPRIORITIES pokemon_jump
     SOURCE pokemon_jump DEFINES B6759_POKEMON_JUMP_GFX_RESETMONSPRITESUBPRIORITIES
     SYMBOL_SIZES "Gfx_ResetMonSpriteSubpriorities=52")
 
+add_agbcc_module(B6762_POKEMON_JUMP_DOSAMEJUMPTIMEBONUS pokemon_jump_b6762_dosamejumptimebonus NO_APPEND
+    SOURCE pokemon_jump DEFINES B6762_POKEMON_JUMP_DOSAMEJUMPTIMEBONUS
+    SYMBOL_SIZES "DoSameJumpTimeBonus=60")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -436,6 +440,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6663_after_setmonspritey)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6742_updatevineswing.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6742_after_updatevineswing)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6762_dosamejumptimebonus.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6762_after_dosamejumptimebonus)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6465_printscore.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6465_after_printscore)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6470_printjumpsinrow.o\"(.text)\n"
@@ -584,6 +590,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6756_gameintro_member.o"
         "${C_BUILD_DIR}/pokemon_jump_b6756_dopokejumpcountdown.o"
         "${C_BUILD_DIR}/pokemon_jump_b6759_gfx_resetmonspritesubpriorities.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6762_dosamejumptimebonus.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -677,4 +684,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6756_gameintro_member.o"
         "${C_BUILD_DIR}/pokemon_jump_b6756_dopokejumpcountdown.o"
         "${C_BUILD_DIR}/pokemon_jump_b6759_gfx_resetmonspritesubpriorities.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6762_dosamejumptimebonus.o"
     VERBATIM)

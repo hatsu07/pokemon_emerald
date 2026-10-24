@@ -1008,3 +1008,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u16 GetNumPokeJumpPlayers(void);
 void Gfx_ResetMonSpriteSubpriorities(u8 *p){u16 count=GetNumPokeJumpPlayers();s32 i=0;for(i=0;i<count;i++){{u8 **sprites=(u8 **)(p+0x81a8);u8 *v=(u8 *)(p+0x81fc);u8 *sp=sprites[i];u8 priority=v[i];sp[0x43]=priority;}}}
 #endif /* B6759_POKEMON_JUMP_GFX_RESETMONSPRITESUBPRIORITIES */
+
+
+/* batch6762: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6762_POKEMON_JUMP_DOSAMEJUMPTIMEBONUS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJumpGfx;extern void DoStarAnim(void *,u32);extern void ShowBonus(u8);
+u32 DoSameJumpTimeBonus(u8 m){u8 mask=m;s32 i=0;s32 stars=0;while(i<=4){if((mask&1)!=0){DoStarAnim(sPokemonJumpGfx,i);stars++;}mask>>=1;i++;}ShowBonus((u8)(stars-2));return stars;}
+#endif /* B6762_POKEMON_JUMP_DOSAMEJUMPTIMEBONUS */

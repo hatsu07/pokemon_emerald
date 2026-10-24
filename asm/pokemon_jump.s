@@ -5585,39 +5585,8 @@ _0802D974: .4byte sPokemonJumpGfx
 	.section .text.b6742_after_updatevineswing, "ax", %progbits
 
 
-	thumb_func_start DoSameJumpTimeBonus
-DoSameJumpTimeBonus:
-	push {r4, r5, r6, lr}
-	lsls r0, r0, #0x18
-	lsrs r4, r0, #0x18
-	movs r5, #0
-	movs r6, #0
-_0802D9CE:
-	movs r0, #1
-	ands r0, r4
-	cmp r0, #0
-	beq _0802D9E2
-	ldr r0, _0802D9FC
-	ldr r0, [r0]
-	adds r1, r5, #0
-	bl DoStarAnim
-	adds r6, #1
-_0802D9E2:
-	lsrs r4, r4, #1
-	adds r5, #1
-	cmp r5, #4
-	ble _0802D9CE
-	subs r0, r6, #2
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl ShowBonus
-	adds r0, r6, #0
-	pop {r4, r5, r6}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0802D9FC: .4byte sPokemonJumpGfx
-	thumb_func_end DoSameJumpTimeBonus
+	.section .text.b6762_after_dosamejumptimebonus, "ax", %progbits
+
 
 	thumb_func_start InitDigitPrinters
 InitDigitPrinters:
