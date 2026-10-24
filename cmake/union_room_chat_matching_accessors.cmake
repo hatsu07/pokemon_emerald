@@ -374,6 +374,11 @@ add_agbcc_module(B6861_UNION_ROOM_CHAT_START_DISPLAY_SUBTASK union_room_chat_b68
     SOURCE union_room_chat DEFINES B6861_UNION_ROOM_CHAT_START_DISPLAY_SUBTASK
     SYMBOL_SIZES "StartDisplaySubtask=88")
 
+# batch6863: RunDisplaySubtasks (52 bytes, 2 relocations).
+add_agbcc_module(B6863_UNION_ROOM_CHAT_RUN_DISPLAY_SUBTASKS union_room_chat_b6863_run_displaysubtasks NO_APPEND
+    SOURCE union_room_chat DEFINES B6863_UNION_ROOM_CHAT_RUN_DISPLAY_SUBTASKS
+    SYMBOL_SIZES "RunDisplaySubtasks=52")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -461,6 +466,7 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6525_after_freedisplay)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6363_resetdisplaystatedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6363_after_resetdisplaystatedata)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6863_run_displaysubtasks.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6861_startdisplaysubtask.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6375_getdisplaysubtaskstatus.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6836_display_loadgfx.o\"(.text)\n"
@@ -659,6 +665,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6863_run_displaysubtasks.o"
         "${C_BUILD_DIR}/union_room_chat_b6861_startdisplaysubtask.o"
         "${C_BUILD_DIR}/union_room_chat_b6853_chat_register.o"
         "${C_BUILD_DIR}/union_room_chat_b6843_cb2_loadinterface.o"
@@ -760,6 +767,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6863_run_displaysubtasks.o"
         "${C_BUILD_DIR}/union_room_chat_b6861_startdisplaysubtask.o"
         "${C_BUILD_DIR}/union_room_chat_b6853_chat_register.o"
         "${C_BUILD_DIR}/union_room_chat_b6843_cb2_loadinterface.o"

@@ -1260,3 +1260,28 @@ extern u8 DisplaySubtask_Done(u8 *);
 
 void StartDisplaySubtask(u16 id,u8 slot){u32 i;struct DisplaySubtask *q;u8 *u;q=sDisplayWork;q+=slot;q->func=DisplaySubtask_Done;for(i=0;i<21;i++){if(sDisplaySubtasks[i].id==id){struct DisplaySubtask *p;p=sDisplayWork+slot;p->func=sDisplaySubtasks[i].func;p->state=1;*((u8*)sDisplayWork+((u32)slot<<3)+5)=0;break;}}}
 #endif /* B6861_UNION_ROOM_CHAT_START_DISPLAY_SUBTASK */
+
+/* JP: チャット画面で表示サブタスクを順に実行する。
+ * コールバックの後は sDisplayWork を再取得して状態を書き戻す。
+ */
+#if defined(B6863_UNION_ROOM_CHAT_RUN_DISPLAY_SUBTASKS)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+
+
+
+
+typedef u8 (*SubtaskFn)(u8 *);
+struct SubtaskSlot {SubtaskFn callback;u8 status;u8 parameter;u16 reserved;};
+extern u8 DisplaySubtask_Done(u8 *);
+extern u8 * sDisplayWork;
+
+
+
+void RunDisplaySubtasks(void){s32 i;if(sDisplayWork){for(i=0;i<=2;i++){struct SubtaskSlot *root,*slot;u8 *ptr,*out;u32 ix,ix2,result;root=(struct SubtaskSlot*)sDisplayWork;ix=(u32)(i<<3);slot=(struct SubtaskSlot *)((u8*)root+ix);result=((u32 (*)(u8 *))slot->callback)(&slot->parameter);root=(struct SubtaskSlot*)sDisplayWork;slot=(struct SubtaskSlot*)((u8*)root+ix);slot->status=result;}}}
+#endif /* B6863_UNION_ROOM_CHAT_RUN_DISPLAY_SUBTASKS */

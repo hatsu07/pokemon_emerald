@@ -1892,36 +1892,6 @@ _0801F3C0: .4byte sDisplayWork
 _0801F3C4: .4byte DisplaySubtask_Done
 	thumb_func_end ResetDisplaySubtasks
 
-	thumb_func_start RunDisplaySubtasks
-RunDisplaySubtasks:
-	push {r4, r5, r6, lr}
-	ldr r1, _0801F3F8
-	ldr r0, [r1]
-	cmp r0, #0
-	beq _0801F3F0
-	movs r5, #0
-	adds r6, r1, #0
-_0801F3D6:
-	ldr r1, [r6]
-	lsls r4, r5, #3
-	adds r1, r1, r4
-	adds r0, r1, #5
-	ldr r1, [r1]
-	bl _call_via_r1
-	ldr r1, [r6]
-	adds r1, r1, r4
-	strb r0, [r1, #4]
-	adds r5, #1
-	cmp r5, #2
-	ble _0801F3D6
-_0801F3F0:
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0801F3F8: .4byte sDisplayWork
-	thumb_func_end RunDisplaySubtasks
-
 	.section .text.b6375_after_getdisplaysubtaskstatus, "ax", %progbits
 
 
