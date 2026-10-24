@@ -1208,3 +1208,28 @@ extern u8 gMain[];
 
 void CB2_LoadInterface(void){switch(gMain[0x438]){case 0:ResetTasks();ResetSpriteData();FreeAllSpritePalettes();TryAllocDisplay();gMain[0x438]++;break;case 1:RunDisplaySubtasks();if(IsDisplayLoadGfxSubtaskActive()==0){BlendPalettes(-1,16,0);BeginNormalPaletteFade(-1,(s8)-1,16,0,0);SetVBlankCallback(VBlankCB_UnionRoomChatMain);gMain[0x438]++;}break;case 2:UpdatePaletteFade();if((gPaletteFade[7]&0x80)==0){SetMainCallback2(CB2_UnionRoomChatMain);sWork[0x0e]=CreateTask(Task_HandlePlayerInput,8);sWork[0x0f]=CreateTask(Task_ReceiveChatMessage,7);LoadWirelessStatusIndicatorSpriteGfx();CreateWirelessStatusIndicatorSprite(0xe8,0x96);}break;default:break;}}
 #endif /* B6843_UNION_ROOM_CHAT_CB2_LOADINTERFACE */
+
+/* JP: チャット文の定型文登録メニューと状態遷移。
+ * gMain.newKeys の +0x2e 読み込みは元ASMと完全一致するよう構造体経由。
+ */
+#if defined(B6853_UNION_ROOM_CHAT_REGISTER)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern u8 *sWork;
+ extern u8 gMain[];
+struct B6851Main {u8 padding[0x2e];u16 newKeys;};
+
+ extern s32 ChatMessageIsNotEmpty(void);
+ extern void StartDisplaySubtask(u8,u8);
+ extern void RegisterTextAtRow(void);
+ extern s32 HandleDPadInput(void);
+ extern u8 GetDisplaySubtaskStatus(u8);
+ extern void SetChatFunction(u8);
+
+void Chat_Register(void){switch((*(u16 *)(sWork+6))){case 0:if(ChatMessageIsNotEmpty()){StartDisplaySubtask(9,0);(*(u16 *)(sWork+6))=2;}else{StartDisplaySubtask(13,0);(*(u16 *)(sWork+6))=5;}break;case 1:if(((((struct B6851Main *)gMain)->newKeys)&1)){RegisterTextAtRow();StartDisplaySubtask(11,0);(*(u16 *)(sWork+6))=3;}else if(((((struct B6851Main *)gMain)->newKeys)&2)){StartDisplaySubtask(10,0);(*(u16 *)(sWork+6))=4;}else if(HandleDPadInput()){StartDisplaySubtask(1,0);(*(u16 *)(sWork+6))=2;}break;case 2:if(GetDisplaySubtaskStatus(0)==0)(*(u16 *)(sWork+6))=1;break;case 3:if(GetDisplaySubtaskStatus(0)==0){StartDisplaySubtask(10,0);(*(u16 *)(sWork+6))=4;}break;case 4:if(GetDisplaySubtaskStatus(0)==0)SetChatFunction(1);break;case 5:if(GetDisplaySubtaskStatus(0)==0)(*(u16 *)(sWork+6))=6;break;case 6:if(((((struct B6851Main *)gMain)->newKeys)&3)){StartDisplaySubtask(7,0);(*(u16 *)(sWork+6))=4;}break;default:break;}}
+#endif /* B6853_UNION_ROOM_CHAT_REGISTER */

@@ -364,6 +364,11 @@ add_agbcc_module(B6843_UNION_ROOM_CHAT_CB2_LOADINTERFACE union_room_chat_b6843_c
     SOURCE union_room_chat DEFINES B6843_UNION_ROOM_CHAT_CB2_LOADINTERFACE
     SYMBOL_SIZES "CB2_LoadInterface=204")
 
+# batch6853: Chat_Register (320 bytes, 31 relocations, 8 internal table pointers).
+add_agbcc_module(B6853_UNION_ROOM_CHAT_REGISTER union_room_chat_b6853_chat_register NO_APPEND
+    SOURCE union_room_chat DEFINES B6853_UNION_ROOM_CHAT_REGISTER
+    SYMBOL_SIZES "Chat_Register=320")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -383,6 +388,7 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${C_BUILD_DIR}/union_room_chat_b6836_chat_drop.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6836_after_chat_drop)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6836_chat_sendmessage.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6853_chat_register.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6836_after_chat_sendmessage)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6368_setchatfunction.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6368_after_setchatfunction)\n"
@@ -647,6 +653,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6853_chat_register.o"
         "${C_BUILD_DIR}/union_room_chat_b6843_cb2_loadinterface.o"
         "${C_BUILD_DIR}/union_room_chat_b6836_chat_drop.o"
         "${C_BUILD_DIR}/union_room_chat_b6836_chat_sendmessage.o"
@@ -746,6 +753,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6853_chat_register.o"
         "${C_BUILD_DIR}/union_room_chat_b6843_cb2_loadinterface.o"
         "${C_BUILD_DIR}/union_room_chat_b6836_chat_drop.o"
         "${C_BUILD_DIR}/union_room_chat_b6836_chat_sendmessage.o"
