@@ -1950,17 +1950,9 @@ _081C9F68: .4byte gText_NoRibbonWinners
 _081C9F6C: .4byte sOptionDescTextColors2
 	thumb_func_end PrintNoRibbonWinners
 
-	thumb_func_start Pokenav_IsDma3ManagerBusyWithBgCopy
-Pokenav_IsDma3ManagerBusyWithBgCopy:
-	push {lr}
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Pokenav_IsDma3ManagerBusyWithBgCopy
 
+
+.section .text.b6899_after_pokenav_dma_busy, "ax", %progbits
 	thumb_func_start CreateMovingBgDotsTask
 CreateMovingBgDotsTask:
 	push {r4, lr}
@@ -1990,17 +1982,9 @@ DestroyMovingDotsBgTask:
 	.align 2, 0
 	thumb_func_end DestroyMovingDotsBgTask
 
-	thumb_func_start Task_MoveBgDots
-Task_MoveBgDots:
-	push {lr}
-	movs r0, #3
-	movs r1, #0x80
-	movs r2, #1
-	bl ChangeBgX
-	pop {r0}
-	bx r0
-	thumb_func_end Task_MoveBgDots
 
+
+.section .text.b6899_after_pokenav_move_bg_dots, "ax", %progbits
 	thumb_func_start CreateBgDotPurplePalTask
 CreateBgDotPurplePalTask:
 	push {r4, r5, lr}
@@ -2198,17 +2182,9 @@ DestroyMenuOptionGlowTask:
 _081CA170: .4byte Task_CurrentMenuOptionGlow
 	thumb_func_end DestroyMenuOptionGlowTask
 
-	thumb_func_start ResetBldCnt
-ResetBldCnt:
-	push {lr}
-	movs r0, #0x50
-	movs r1, #0
-	bl SetGpuReg
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ResetBldCnt
 
+
+.section .text.b6899_after_pokenav_reset_bld_cnt, "ax", %progbits
 	thumb_func_start InitMenuOptionGlow
 InitMenuOptionGlow:
 	push {lr}
