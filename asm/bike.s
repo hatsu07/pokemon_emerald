@@ -887,17 +887,9 @@ AcroBikeHandleInputTurnJump:
 _0811A030: .4byte gPlayerAvatar
 	thumb_func_end AcroBikeHandleInputTurnJump
 
-	thumb_func_start AcroBikeTransition_TurnJump
-AcroBikeTransition_TurnJump:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl PlayerFaceDirection
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end AcroBikeTransition_TurnJump
 
+
+.section .text.b6887_after_acro_turnjump, "ax", %progbits
 	thumb_func_start AcroBikeTransition_TurnDirection
 AcroBikeTransition_TurnDirection:
 	push {r4, r5, lr}
