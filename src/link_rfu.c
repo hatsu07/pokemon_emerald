@@ -1051,3 +1051,19 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 gHostRfuGameData[];extern u8 gHostRfuUsername[];extern void rfu_REQ_configGameData(u8,u8,const void *,const void *);
 void UpdateGameData_GroupLockedIn(u8 i){u32 t=((u32)(u8)i)<<24;u8 *p=(u8*)gHostRfuGameData;t=t>>17;p[10]=(p[10]&127)|t;rfu_REQ_configGameData(0,2,(const void*)gHostRfuGameData,(const void*)gHostRfuUsername);}
 #endif /* B6728_LINK_RFU_UPDATEGAMEDATA_GROUPLOCKEDIN */
+
+
+/* batch6737: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6737_LINK_RFU_SETHOSTRFUWONDERFLAGS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern volatile u8 gHostRfuGameData[];
+void SetHostRfuWonderFlags(u32 x,u32 y){volatile u8 *p=gHostRfuGameData;u32 a;u32 v;u32 c;a=x&1;a<<=4;v=p[0];v=(v&-17)|a;c=y&1;c<<=5;v&=-33;v|=c;p[0]=v;}
+#endif /* B6737_LINK_RFU_SETHOSTRFUWONDERFLAGS */
+
+
+/* batch6737: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6737_LINK_RFU_RFUSETERRORPARAMS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sRfuLinkWork8[];extern u16 sRfuLinkWork5[];
+void RfuSetErrorParams(u32 x){u8 *p=(u8*)sRfuLinkWork8;if(!p[0xee]){*(u16*)(p+0x10)=sRfuLinkWork5[10];*(u16*)(p+0x12)=sRfuLinkWork5[11];*(u16*)(p+0x0a)=x;(void)*(volatile u8*)(p+0xee);p[0xee]=1;}}
+#endif /* B6737_LINK_RFU_RFUSETERRORPARAMS */

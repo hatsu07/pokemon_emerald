@@ -9293,31 +9293,8 @@ _08010A04:
 
 	.section .text.b6439_after_sethostrfugamedata, "ax", %progbits
 
-	thumb_func_start SetHostRfuWonderFlags
-SetHostRfuWonderFlags:
-	push {r4, r5, lr}
-	ldr r5, _08010AB8
-	movs r4, #1
-	ands r0, r4
-	lsls r0, r0, #4
-	ldrb r3, [r5]
-	movs r2, #0x11
-	rsbs r2, r2, #0
-	ands r2, r3
-	orrs r2, r0
-	ands r1, r4
-	lsls r1, r1, #5
-	movs r0, #0x21
-	rsbs r0, r0, #0
-	ands r2, r0
-	orrs r2, r1
-	strb r2, [r5]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08010AB8: .4byte gHostRfuGameData
-	thumb_func_end SetHostRfuWonderFlags
+	.section .text.b6737_after_sethostrfuwonderflags, "ax", %progbits
+
 
 	thumb_func_start SetTradeBoardRegisteredMonInfo
 SetTradeBoardRegisteredMonInfo:
@@ -9503,33 +9480,8 @@ _08010C58: .4byte gLinkPlayers
 _08010C5C: .4byte 0x996
 	thumb_func_end SetUnionRoomChatPlayerData
 
-	thumb_func_start RfuSetErrorParams
-RfuSetErrorParams:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r2, _08010C88
-	adds r3, r2, #0
-	adds r3, #0xee
-	ldrb r0, [r3]
-	cmp r0, #0
-	bne _08010C82
-	ldr r1, _08010C8C
-	ldrh r0, [r1, #0x14]
-	strh r0, [r2, #0x10]
-	ldrh r0, [r1, #0x16]
-	strh r0, [r2, #0x12]
-	strh r4, [r2, #0xa]
-	ldrb r0, [r3]
-	movs r0, #1
-	strb r0, [r3]
-_08010C82:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08010C88: .4byte sRfuLinkWork8
-_08010C8C: .4byte sRfuLinkWork5
-	thumb_func_end RfuSetErrorParams
+	.section .text.b6737_after_rfuseterrorparams, "ax", %progbits
+
 
 	.section .text.b6368_after_reseterrorstate, "ax", %progbits
 
