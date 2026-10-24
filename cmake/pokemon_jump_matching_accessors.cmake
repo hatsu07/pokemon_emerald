@@ -307,6 +307,10 @@ add_agbcc_module(B6766_POKEMON_JUMP_LOADSPRITESHEETSANDPALETTES pokemon_jump_b67
     SOURCE pokemon_jump DEFINES B6766_POKEMON_JUMP_LOADSPRITESHEETSANDPALETTES
     SYMBOL_SIZES "LoadSpriteSheetsAndPalettes=72")
 
+add_agbcc_module(B6768_POKEMON_JUMP_WAITROUND_LEADER pokemon_jump_b6768_waitround_leader NO_APPEND
+    SOURCE pokemon_jump DEFINES B6768_POKEMON_JUMP_WAITROUND_LEADER
+    SYMBOL_SIZES "WaitRound_Leader=72")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -330,6 +334,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6495_after_sendlinkdata_leader)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6756_gameintro_member.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6756_after_gameintro_member)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6768_waitround_leader.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6768_after_waitround_leader)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6522_gameround_member.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6522_after_gameround_member)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6695_giveprize_member.o\"(.text)\n"
@@ -598,6 +604,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6759_gfx_resetmonspritesubpriorities.o"
         "${C_BUILD_DIR}/pokemon_jump_b6762_dosamejumptimebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6766_loadspritesheetsandpalettes.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6768_waitround_leader.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -693,4 +700,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6759_gfx_resetmonspritesubpriorities.o"
         "${C_BUILD_DIR}/pokemon_jump_b6762_dosamejumptimebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6766_loadspritesheetsandpalettes.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6768_waitround_leader.o"
     VERBATIM)

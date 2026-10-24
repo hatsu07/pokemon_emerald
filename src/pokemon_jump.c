@@ -1024,3 +1024,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 struct SpriteResource {u32 data;u16 size;u16 tag;};extern const u8 sPokemonJumpCompressedSpriteSheets[];extern const u8 sPokemonJumpSpritePalettes[];extern void LoadCompressedSpriteSheet(const void *);extern void LoadSpritePalette(const void *);extern u8 IndexOfSpritePaletteTag(u16);
 void LoadSpriteSheetsAndPalettes(u8 *data){u32 i;const u8 *p;const u8 *q;i=0;p=(const u8*)sPokemonJumpCompressedSpriteSheets;for(;i<5;i++){LoadCompressedSpriteSheet(p);p+=8;}i=0;q=(const u8*)sPokemonJumpSpritePalettes;for(;i<2;i++){LoadSpritePalette(q);q+=8;}data[0xe]=IndexOfSpritePaletteTag(5);data[0xf]=IndexOfSpritePaletteTag(6);}
 #endif /* B6766_POKEMON_JUMP_LOADSPRITESHEETSANDPALETTES */
+
+
+/* batch6768: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6768_POKEMON_JUMP_WAITROUND_LEADER)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJump;extern void SetLinkTimeInterval(u8);extern void ResetPlayersJumpStates(void);
+u8 WaitRound_Leader(void){u8 *p=sPokemonJump;u16 state=*(u16*)(p+8);switch(state){case 0:ResetPlayersJumpStates();SetLinkTimeInterval(5);p=sPokemonJump;(*(u16*)(p+8))++;break;case 1:if(p[0x49]!=0){p[0x4c]=2;return 0;}break;}return 1;}
+#endif /* B6768_POKEMON_JUMP_WAITROUND_LEADER */
