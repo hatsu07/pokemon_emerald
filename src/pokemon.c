@@ -1,3 +1,14 @@
+/* Batch6903: zero the 80-byte BoxMon data area, ROM-exact pure C89. */
+#ifdef B6903_POKEMON_ZERO_BOX_MON_DATA
+typedef unsigned char B6903_u8;
+typedef unsigned int B6903_u32;
+void ZeroBoxMonData(void *p)
+{
+    B6903_u32 i;
+    for (i = 0; i < 80; i++)
+        ((B6903_u8 *)p)[i] = 0;
+}
+#else
 #if defined(B6414_POKEMON_ZEROPLAYERPARTYMONS) || defined(B6414_POKEMON_ZEROENEMYPARTYMONS)
 typedef unsigned char B6414_u8;
 typedef signed char B6414_s8;
@@ -130,3 +141,5 @@ void CopyMon(void *dest, void *src, u32 size) { CopyMonMemcpy(dest, src, size); 
 #endif /* B6411 ROM-exact matching-C slices */
 
 #endif /* B6414 ROM-exact matching-C slices */
+
+#endif /* B6903 ROM-exact zero box mon */

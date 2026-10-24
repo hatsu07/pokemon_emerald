@@ -1,3 +1,7 @@
+# Batch6903: ROM-exact 24-byte ZeroBoxMonData implementation.
+add_agbcc_module(B6903_POKEMON_ZERO_BOX_MON_DATA pokemon_b6903_zero_box_mon_data NO_APPEND
+  SOURCE pokemon DEFINES B6903_POKEMON_ZERO_BOX_MON_DATA
+  SYMBOL_SIZES "ZeroBoxMonData=24")
 # Batch5768 original-position matching C composite for pokemon
 add_agbcc_module(B5768_POKEMON_GETNATUREFROMPERSONALITY pokemon_getnaturefrompersonality NO_APPEND
     SOURCE pokemon DEFINES B5768_POKEMON_GETNATUREFROMPERSONALITY)
@@ -52,6 +56,8 @@ file(WRITE "${B5768_POKEMON_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/pokemon_b6903_zero_box_mon_data.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6903_pokemon_after_zero_box_mon_data)\n"
     "    \"${C_BUILD_DIR}/pokemon_b6414_zeroplayerpartymons.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon.o\"(.text.b6414_after_zeroplayerpartymons)\n"
     "    \"${C_BUILD_DIR}/pokemon_b6414_zeroenemypartymons.o\"(.text)\n"
@@ -89,6 +95,7 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5768_POKEMON_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/pokemon_matching.o"
         "${ASM_BUILD_DIR}/pokemon.o"
+    "${C_BUILD_DIR}/pokemon_b6903_zero_box_mon_data.o"
         "${C_BUILD_DIR}/pokemon_getmongender.o"
         "${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o"
         "${C_BUILD_DIR}/pokemon_copymon.o"
@@ -105,6 +112,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_b6414_zeroplayerpartymons.o"
         "${C_BUILD_DIR}/pokemon_b6414_zeroenemypartymons.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon.o"
+    "${C_BUILD_DIR}/pokemon_b6903_zero_box_mon_data.o"
         "${C_BUILD_DIR}/pokemon_getmongender.o"
         "${C_BUILD_DIR}/pokemon_getnaturefrompersonality.o"
         "${B5768_POKEMON_PARTIAL_SCRIPT}"

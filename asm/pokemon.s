@@ -3,23 +3,9 @@
 .text
 .syntax unified
 
-	thumb_func_start ZeroBoxMonData
-ZeroBoxMonData:
-	push {lr}
-	adds r2, r0, #0
-	movs r1, #0
-	movs r3, #0
-_08067660:
-	adds r0, r2, r1
-	strb r3, [r0]
-	adds r1, #1
-	cmp r1, #0x4f
-	bls _08067660
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ZeroBoxMonData
 
+
+.section .text.b6903_pokemon_after_zero_box_mon_data, "ax", %progbits
 	thumb_func_start ZeroMonData
 ZeroMonData:
 	push {r4, lr}
