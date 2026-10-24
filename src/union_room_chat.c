@@ -996,3 +996,21 @@ extern u32 CpuSet(const void *,void *,u32);
 
 void FinishSlidingKeyboard(u16 value){u16 a,b,c,d;a=value;CpuSet(&a,(u8*)gScanlineEffectRegBuffers+0,0x1000090);b=0;CpuSet(&b,(u8*)gScanlineEffectRegBuffers+288,0x1000010);c=value;CpuSet(&c,(u8*)gScanlineEffectRegBuffers+1920,0x1000090);d=0;CpuSet(&d,(u8*)gScanlineEffectRegBuffers+2208,0x1000010);}
 #endif /* B6818_UNION_ROOM_CHAT_FINISHSLIDINGKEYBOARD */
+
+
+/* batch6820: TryKeyboardCursorReopen, ROM-exact pure C (batch6819). */
+#if defined(B6820_UNION_ROOM_CHAT_TRYKEYBOARDCURSORREOPEN)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+struct SpriteWork {u8 pad[20];u16 attempts;};
+extern struct SpriteWork * sSpriteWork;
+extern u8 GetCurrentKeyboardPage(void);
+extern void StartSpriteAnim(void *,u8);
+
+u32 TryKeyboardCursorReopen(void){if(sSpriteWork->attempts>3)return 0;sSpriteWork->attempts++;if(sSpriteWork->attempts>3){if(GetCurrentKeyboardPage()!=4)StartSpriteAnim((*(u8 **)sSpriteWork),0);else StartSpriteAnim((*(u8 **)sSpriteWork),2);return 0;}return 1;}
+#endif /* B6820_UNION_ROOM_CHAT_TRYKEYBOARDCURSORREOPEN */

@@ -3522,50 +3522,8 @@ _080206C0: .4byte sSpriteWork
 	.section .text.b6458_after_setregisteredtextpalette, "ax", %progbits
 
 	.section .text.b6525_after_startkeyboardcursoranim, "ax", %progbits
+	.section .text.b6820_after_trykeyboardcursorreopen, "ax", %progbits
 
-	thumb_func_start TryKeyboardCursorReopen
-TryKeyboardCursorReopen:
-	push {r4, lr}
-	ldr r4, _08020744
-	ldr r1, [r4]
-	ldrh r0, [r1, #0x14]
-	cmp r0, #3
-	bls _08020748
-_08020740:
-	movs r0, #0
-	b _0802077A
-	.align 2, 0
-_08020744: .4byte sSpriteWork
-_08020748:
-	adds r0, #1
-	strh r0, [r1, #0x14]
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	cmp r0, #3
-	bls _08020778
-	bl GetCurrentKeyboardPage
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	cmp r0, #4
-	beq _0802076C
-	ldr r0, [r4]
-	ldr r0, [r0]
-	movs r1, #0
-	bl StartSpriteAnim
-	b _08020740
-_0802076C:
-	ldr r0, [r4]
-	ldr r0, [r0]
-	movs r1, #2
-	bl StartSpriteAnim
-	b _08020740
-_08020778:
-	movs r0, #1
-_0802077A:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end TryKeyboardCursorReopen
 
 	.section .text.b6490_after_createtextentrysprites, "ax", %progbits
 	.section .text.b6806_after_spritecb_textentrycursor, "ax", %progbits

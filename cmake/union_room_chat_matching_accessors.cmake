@@ -330,6 +330,11 @@ add_agbcc_module(B6818_UNION_ROOM_CHAT_FINISHSLIDINGKEYBOARD union_room_chat_b68
     SOURCE union_room_chat DEFINES B6818_UNION_ROOM_CHAT_FINISHSLIDINGKEYBOARD
     SYMBOL_SIZES "FinishSlidingKeyboard=120")
 
+# batch6820: object- and relocation-exact pure C in the original slot.
+add_agbcc_module(B6820_UNION_ROOM_CHAT_TRYKEYBOARDCURSORREOPEN union_room_chat_b6820_trykeyboardcursorreopen NO_APPEND
+    SOURCE union_room_chat DEFINES B6820_UNION_ROOM_CHAT_TRYKEYBOARDCURSORREOPEN
+    SYMBOL_SIZES "TryKeyboardCursorReopen=76")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -504,6 +509,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6458_after_setregisteredtextpalette)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6525_startkeyboardcursoranim.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6525_after_startkeyboardcursoranim)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6820_trykeyboardcursorreopen.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6820_after_trykeyboardcursorreopen)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6490_createtextentrysprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6490_after_createtextentrysprites)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6806_spritecb_textentrycursor.o\"(.text)\n"
@@ -606,6 +613,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6818_display_switchpages.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_resetgpubgstate.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_finishslidingkeyboard.o"
+        "${C_BUILD_DIR}/union_room_chat_b6820_trykeyboardcursorreopen.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadchatwindowgfx.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadtextentrywindow.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
@@ -697,6 +705,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6818_display_switchpages.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_resetgpubgstate.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_finishslidingkeyboard.o"
+        "${C_BUILD_DIR}/union_room_chat_b6820_trykeyboardcursorreopen.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadchatwindowgfx.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadtextentrywindow.o"
     VERBATIM)
