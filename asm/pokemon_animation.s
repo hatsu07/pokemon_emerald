@@ -7602,28 +7602,9 @@ _08182C58: .4byte sPokemonAnimationWork1
 _08182C5C: .4byte BounceRotateToSides
 	thumb_func_end pokemonanimfunc_48
 
-	thumb_func_start pokemonanimfunc_49
-pokemonanimfunc_49:
-	push {lr}
-	movs r1, #1
-	strh r1, [r0, #0x3a]
-	bl pokemonanimfunc_05
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end pokemonanimfunc_49
 
-	thumb_func_start pokemonanimfunc_4A
-pokemonanimfunc_4A:
-	push {lr}
-	movs r1, #1
-	strh r1, [r0, #0x3a]
-	bl pokemonanimfunc_48
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end pokemonanimfunc_4A
 
+.section .text.b6898_after_pokemonanimfunc_4a, "ax", %progbits
 	thumb_func_start pokemonanimfunc_4B
 pokemonanimfunc_4B:
 	push {r4, lr}

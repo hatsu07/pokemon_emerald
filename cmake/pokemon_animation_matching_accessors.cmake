@@ -1,3 +1,10 @@
+# Batch6898: two byte-exact adjacent Pokemon animation callbacks.
+add_agbcc_module(B6898_POKEMONANIMFUNC_49 pokemon_animation_b6898_49 NO_APPEND
+  SOURCE pokemon_animation DEFINES B6898_POKEMONANIMFUNC_49
+  SYMBOL_SIZES "pokemonanimfunc_49=16")
+add_agbcc_module(B6898_POKEMONANIMFUNC_4A pokemon_animation_b6898_4a NO_APPEND
+  SOURCE pokemon_animation DEFINES B6898_POKEMONANIMFUNC_4A
+  SYMBOL_SIZES "pokemonanimfunc_4A=16")
 # Batch5768 original-position matching C composite for pokemon_animation
 add_agbcc_module(B5768_POKEMON_ANIMATION_SETSPRITECB_MONANIMDUMMY pokemon_animation_setspritecb_monanimdummy NO_APPEND
     SOURCE pokemon_animation DEFINES B5768_POKEMON_ANIMATION_SETSPRITECB_MONANIMDUMMY)
@@ -69,6 +76,9 @@ file(WRITE "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6400_after_pokemonanimfunc_0f)\n"
     "    \"${C_BUILD_DIR}/pokemon_animation_b6397_rotateupslamdown_1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6397_after_rotateupslamdown_1)\n"
+"    \"${C_BUILD_DIR}/pokemon_animation_b6898_49.o\"(.text)\n"
+"    \"${C_BUILD_DIR}/pokemon_animation_b6898_4a.o\"(.text)\n"
+"    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6898_after_pokemonanimfunc_4a)\n"
     "    \"${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_4c.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_animation.o\"(.text.b6400_after_pokemonanimfunc_4c)\n"
     "    \"${C_BUILD_DIR}/pokemon_animation_b6400_pokemonanimfunc_57.o\"(.text)\n"
@@ -100,6 +110,8 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/pokemon_animation_matching.o"
         "${ASM_BUILD_DIR}/pokemon_animation.o"
+    "${C_BUILD_DIR}/pokemon_animation_b6898_4a.o"
+    "${C_BUILD_DIR}/pokemon_animation_b6898_49.o"
         "${C_BUILD_DIR}/pokemon_animation_setspritecb_monanimdummy.o"
         "${C_BUILD_DIR}/pokemon_animation_b6386_startmonsummaryanimation.o"
         "${C_BUILD_DIR}/pokemon_animation_b6397_getspeciesbackanimset.o"
@@ -119,6 +131,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_animation_b6411_addnewanim.o"
         "${C_BUILD_DIR}/pokemon_animation_b6414_pokemonanimfunc_8a.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_animation.o"
+    "${C_BUILD_DIR}/pokemon_animation_b6898_4a.o"
+    "${C_BUILD_DIR}/pokemon_animation_b6898_49.o"
         "${C_BUILD_DIR}/pokemon_animation_setspritecb_monanimdummy.o"
         "${B5768_POKEMON_ANIMATION_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/pokemon_animation_b6386_startmonsummaryanimation.o"

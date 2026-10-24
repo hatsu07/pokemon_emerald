@@ -151,3 +151,29 @@ void SetSpriteCB_MonAnimDummy(void * obj) { *(u32 *)((u8 *)obj+0x1c)=(u32)MonAni
 #endif /* B6411 ROM-exact matching-C slices */
 
 #endif /* B6414 ROM-exact matching-C slices */
+
+/* Batch6898: two byte-identical Pokemon animation callbacks. */
+#if defined(B6898_POKEMONANIMFUNC_49) || defined(B6898_POKEMONANIMFUNC_4A)
+typedef unsigned char B6898_u8;
+typedef unsigned short B6898_u16;
+typedef struct
+{
+    B6898_u8 padding[0x3a];
+    B6898_u16 field_3a;
+} B6898Sprite;
+#if defined(B6898_POKEMONANIMFUNC_49)
+extern void pokemonanimfunc_05(B6898Sprite *sprite);
+void pokemonanimfunc_49(B6898Sprite *sprite)
+{
+    sprite->field_3a = 1;
+    pokemonanimfunc_05(sprite);
+}
+#elif defined(B6898_POKEMONANIMFUNC_4A)
+extern void pokemonanimfunc_48(B6898Sprite *sprite);
+void pokemonanimfunc_4A(B6898Sprite *sprite)
+{
+    sprite->field_3a = 1;
+    pokemonanimfunc_48(sprite);
+}
+#endif
+#endif
