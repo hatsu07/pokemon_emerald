@@ -783,3 +783,18 @@ extern u8 CreateSprite(const void *, s16, s16, u8);
 
 void CreateRButtonSprites(void){u8 id; u8 *sprite; u8 *w; u8 **global=&sSpriteWork; u32 offset; id=CreateSprite(sUnionRoomChatSpriteTemplate_RButtonIcon,8,152,3);w=sSpriteWork; *(u8 **)(w+12)=gSprites+((u32)id*68); id=CreateSprite(sUnionRoomChatSpriteTemplate_RButtonLabels,32,152,4);*(u8 **)(sSpriteWork+16)=gSprites+((u32)id*68); sprite=gSprites+((u32)id*68);sprite[62]|=4;}
 #endif /* B6795_UNION_ROOM_CHAT_CREATERBUTTONSPRITES */
+
+
+/* batch6806: SpriteCB_TextEntryCursor, exact C89 object proved in batch6805. */
+#if defined(B6806_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYCURSOR)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern s32 GetTextEntryCursorPosition(void);
+
+void SpriteCB_TextEntryCursor(u8 * sprite){s32 idx=GetTextEntryCursorPosition();if(idx==15){((u8*)sprite)[62]|=4;}else{u8 b=((u8*)sprite)[62];s32 a=-5;a&=b;((u8*)sprite)[62]=a;*(u16*)((u8*)sprite+32)=(idx<<3)+76;}}
+#endif /* B6806_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYCURSOR */

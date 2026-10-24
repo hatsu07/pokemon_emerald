@@ -275,6 +275,11 @@ add_agbcc_module(B6795_UNION_ROOM_CHAT_CREATERBUTTONSPRITES union_room_chat_b679
     SOURCE union_room_chat DEFINES B6795_UNION_ROOM_CHAT_CREATERBUTTONSPRITES
     SYMBOL_SIZES "CreateRButtonSprites=96")
 
+# batch6806: object/relocation-matched pure C at original ASM slot.
+add_agbcc_module(B6806_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYCURSOR union_room_chat_b6806_spritecb_textentrycursor NO_APPEND
+    SOURCE union_room_chat DEFINES B6806_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYCURSOR
+    SYMBOL_SIZES "SpriteCB_TextEntryCursor=56")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -432,6 +437,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6525_after_startkeyboardcursoranim)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6490_createtextentrysprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6490_after_createtextentrysprites)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6806_spritecb_textentrycursor.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6806_after_spritecb_textentrycursor)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6444_spritecb_textentryarrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6444_after_spritecb_textentryarrow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6795_createrbuttonsprites.o\"(.text)\n"
@@ -521,6 +528,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6785_display_printsavedthegame.o"
         "${C_BUILD_DIR}/union_room_chat_b6785_showkeyboardswapmenu.o"
         "${C_BUILD_DIR}/union_room_chat_b6795_createrbuttonsprites.o"
+        "${C_BUILD_DIR}/union_room_chat_b6806_spritecb_textentrycursor.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -601,4 +609,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6785_display_printsavedthegame.o"
         "${C_BUILD_DIR}/union_room_chat_b6785_showkeyboardswapmenu.o"
         "${C_BUILD_DIR}/union_room_chat_b6795_createrbuttonsprites.o"
+        "${C_BUILD_DIR}/union_room_chat_b6806_spritecb_textentrycursor.o"
     VERBATIM)

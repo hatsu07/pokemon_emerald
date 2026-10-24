@@ -4080,39 +4080,8 @@ _0802077A:
 	thumb_func_end TryKeyboardCursorReopen
 
 	.section .text.b6490_after_createtextentrysprites, "ax", %progbits
+	.section .text.b6806_after_spritecb_textentrycursor, "ax", %progbits
 
-	thumb_func_start SpriteCB_TextEntryCursor
-SpriteCB_TextEntryCursor:
-	push {r4, lr}
-	adds r4, r0, #0
-	bl GetTextEntryCursorPosition
-	adds r3, r0, #0
-	cmp r3, #0xf
-	bne _080207F0
-	adds r0, r4, #0
-	adds r0, #0x3e
-	ldrb r1, [r0]
-	movs r2, #4
-	orrs r1, r2
-	strb r1, [r0]
-	b _08020804
-_080207F0:
-	adds r2, r4, #0
-	adds r2, #0x3e
-	ldrb r0, [r2]
-	movs r1, #5
-	rsbs r1, r1, #0
-	ands r1, r0
-	strb r1, [r2]
-	lsls r0, r3, #3
-	adds r0, #0x4c
-	strh r0, [r4, #0x20]
-_08020804:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SpriteCB_TextEntryCursor
 
 	.section .text.b6444_after_spritecb_textentryarrow, "ax", %progbits
 
