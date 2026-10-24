@@ -6714,17 +6714,9 @@ AnimBowMon_Step4:
 	.align 2, 0
 	thumb_func_end AnimBowMon_Step4
 
-	thumb_func_start AnimTipMon
-AnimTipMon:
-	movs r1, #0
-	strh r1, [r0, #0x2e]
-	ldr r1, _081023EC
-	str r1, [r0, #0x1c]
-	bx lr
-	.align 2, 0
-_081023EC: .4byte AnimTipMon_Step
-	thumb_func_end AnimTipMon
 
+
+.section .text.b6882_after_animtipmon, "ax", %progbits
 	thumb_func_start AnimTipMon_Step
 AnimTipMon_Step:
 	push {r4, r5, lr}
@@ -7365,18 +7357,9 @@ _081028C4: .4byte AnimFalseSwipeSlice_Step2
 _081028C8: .4byte TranslateSpriteLinear
 	thumb_func_end AnimFalseSwipeSlice_Step1
 
-	thumb_func_start AnimFalseSwipeSlice_Step2
-AnimFalseSwipeSlice_Step2:
-	movs r1, #0
-	strh r1, [r0, #0x2e]
-	strh r1, [r0, #0x30]
-	ldr r1, _081028D8
-	str r1, [r0, #0x1c]
-	bx lr
-	.align 2, 0
-_081028D8: .4byte AnimFalseSwipeSlice_Step3
-	thumb_func_end AnimFalseSwipeSlice_Step2
 
+
+.section .text.b6882_after_falseswipe, "ax", %progbits
 	thumb_func_start AnimFalseSwipeSlice_Step3
 AnimFalseSwipeSlice_Step3:
 	push {lr}
