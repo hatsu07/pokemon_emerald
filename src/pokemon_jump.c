@@ -976,3 +976,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sPokemonJumpGfx;extern u8 sVenusaurStates[];extern void UpdateVineAnim(void *,u32);extern void ChangeBgY(u32,u32,u32);
 void UpdateVineSwing(u32 i){UpdateVineAnim(sPokemonJumpGfx,i);ChangeBgY(2,((u32)sVenusaurStates[i]*5)<<13,0);}
 #endif /* B6742_POKEMON_JUMP_UPDATEVINESWING */
+
+
+/* batch6754: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6754_POKEMON_JUMP_ALLPLAYERSJUMPEDORHIT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJump;
+u8 AllPlayersJumpedOrHit(void){u8 *p=sPokemonJump;u8 n=p[5];s32 i;s32 seen=0;for(i=0;i<n;i++){if(*(u32*)(p+0x82f8+i*36))seen++;}return (seen==n);}
+#endif /* B6754_POKEMON_JUMP_ALLPLAYERSJUMPEDORHIT */

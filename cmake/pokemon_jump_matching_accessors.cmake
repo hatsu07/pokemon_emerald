@@ -284,6 +284,10 @@ add_agbcc_module(B6742_POKEMON_JUMP_UPDATEVINESWING pokemon_jump_b6742_updatevin
     SOURCE pokemon_jump DEFINES B6742_POKEMON_JUMP_UPDATEVINESWING
     SYMBOL_SIZES "UpdateVineSwing=48")
 
+add_agbcc_module(B6754_POKEMON_JUMP_ALLPLAYERSJUMPEDORHIT pokemon_jump_b6754_allplayersjumpedorhit NO_APPEND
+    SOURCE pokemon_jump DEFINES B6754_POKEMON_JUMP_ALLPLAYERSJUMPEDORHIT
+    SYMBOL_SIZES "AllPlayersJumpedOrHit=60")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -339,6 +343,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_disallowvineupdates)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_allowvineupdates.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6366_after_allowvineupdates)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6754_allplayersjumpedorhit.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6754_after_allplayersjumpedorhit)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6644_didallplayersclearvine.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6643_after_pokemon_jump_didallplayersclearvine)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6495_shouldplayagain.o\"(.text)\n"
@@ -557,6 +563,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6713_setlinktimeinterval.o"
         "${C_BUILD_DIR}/pokemon_jump_b6730_hasenoughscoreforprize.o"
         "${C_BUILD_DIR}/pokemon_jump_b6742_updatevineswing.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6754_allplayersjumpedorhit.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -646,4 +653,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6713_setlinktimeinterval.o"
         "${C_BUILD_DIR}/pokemon_jump_b6730_hasenoughscoreforprize.o"
         "${C_BUILD_DIR}/pokemon_jump_b6742_updatevineswing.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6754_allplayersjumpedorhit.o"
     VERBATIM)
