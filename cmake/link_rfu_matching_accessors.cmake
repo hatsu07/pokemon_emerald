@@ -329,6 +329,10 @@ add_agbcc_module(B6751_LINK_RFU_AREALLPLAYERSFINISHEDRECEIVING link_rfu_b6751_ar
     SOURCE link_rfu DEFINES B6751_LINK_RFU_AREALLPLAYERSFINISHEDRECEIVING
     SYMBOL_SIZES "AreAllPlayersFinishedReceiving=60")
 
+add_agbcc_module(B6759_LINK_RFU_HASTRAINERLEFTPARTNERSLIST link_rfu_b6759_hastrainerleftpartnerslist NO_APPEND
+    SOURCE link_rfu DEFINES B6759_LINK_RFU_HASTRAINERLEFTPARTNERSLIST
+    SYMBOL_SIZES "HasTrainerLeftPartnersList=60")
+
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -464,6 +468,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6406_after_islinkrfutaskfinished)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6435_callrfufunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6435_after_callrfufunc)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6759_hastrainerleftpartnerslist.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6759_after_hastrainerleftpartnerslist)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6608_waitsendrfustatustopartner.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6607_after_link_rfu_waitsendrfustatustopartner)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6453_clearselectedlinkplayerids.o\"(.text)\n"
@@ -644,6 +650,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6737_rfuseterrorparams.o"
         "${C_BUILD_DIR}/link_rfu_b6749_isrfurecvqueueempty.o"
         "${C_BUILD_DIR}/link_rfu_b6751_areallplayersfinishedreceiving.o"
+        "${C_BUILD_DIR}/link_rfu_b6759_hastrainerleftpartnerslist.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -747,4 +754,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6737_rfuseterrorparams.o"
         "${C_BUILD_DIR}/link_rfu_b6749_isrfurecvqueueempty.o"
         "${C_BUILD_DIR}/link_rfu_b6751_areallplayersfinishedreceiving.o"
+        "${C_BUILD_DIR}/link_rfu_b6759_hastrainerleftpartnerslist.o"
     VERBATIM)

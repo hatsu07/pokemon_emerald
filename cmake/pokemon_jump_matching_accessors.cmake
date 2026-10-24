@@ -295,6 +295,10 @@ add_agbcc_module(B6756_POKEMON_JUMP_DOPOKEJUMPCOUNTDOWN pokemon_jump_b6756_dopok
     SOURCE pokemon_jump DEFINES B6756_POKEMON_JUMP_DOPOKEJUMPCOUNTDOWN
     SYMBOL_SIZES "DoPokeJumpCountdown=56")
 
+add_agbcc_module(B6759_POKEMON_JUMP_GFX_RESETMONSPRITESUBPRIORITIES pokemon_jump_b6759_gfx_resetmonspritesubpriorities NO_APPEND
+    SOURCE pokemon_jump DEFINES B6759_POKEMON_JUMP_GFX_RESETMONSPRITESUBPRIORITIES
+    SYMBOL_SIZES "Gfx_ResetMonSpriteSubpriorities=52")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -398,6 +402,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6444_after_gfx_ismonhitshakeactive)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6579_gfx_startmonhitflash.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6578_after_pokemon_jump_gfx_startmonhitflash)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6759_gfx_resetmonspritesubpriorities.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6759_after_gfx_resetmonspritesubpriorities)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6589_gfx_startmonintrobounce.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6588_after_pokemon_jump_gfx_startmonintrobounce)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6500_gfx_ismonintrobounceactive.o\"(.text)\n"
@@ -577,6 +583,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6754_allplayersjumpedorhit.o"
         "${C_BUILD_DIR}/pokemon_jump_b6756_gameintro_member.o"
         "${C_BUILD_DIR}/pokemon_jump_b6756_dopokejumpcountdown.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6759_gfx_resetmonspritesubpriorities.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -669,4 +676,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6754_allplayersjumpedorhit.o"
         "${C_BUILD_DIR}/pokemon_jump_b6756_gameintro_member.o"
         "${C_BUILD_DIR}/pokemon_jump_b6756_dopokejumpcountdown.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6759_gfx_resetmonspritesubpriorities.o"
     VERBATIM)

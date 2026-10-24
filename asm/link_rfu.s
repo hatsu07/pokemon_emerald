@@ -8159,38 +8159,8 @@ _08010144:
 	.align 2, 0
 	thumb_func_end RfuTryDisconnectLeavingChildren
 
-	thumb_func_start HasTrainerLeftPartnersList
-HasTrainerLeftPartnersList:
-	push {lr}
-	adds r2, r0, #0
-	adds r0, r1, #0
-	lsls r2, r2, #0x10
-	lsrs r2, r2, #0x10
-	adds r1, r2, #0
-	bl GetPartnerIndexByNameAndTrainerID
-	lsls r0, r0, #0x18
-	lsrs r1, r0, #0x18
-	cmp r1, #0xff
-	beq _08010180
-	ldr r0, _08010178
-	ldr r2, _0801017C
-	adds r0, r0, r2
-	adds r0, r1, r0
-	ldrb r0, [r0]
-	cmp r0, #9
-	beq _08010180
-	movs r0, #0
-	b _08010182
-	.align 2, 0
-_08010178: .4byte sRfuLinkWork8
-_0801017C: .4byte 0x989
-_08010180:
-	movs r0, #1
-_08010182:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end HasTrainerLeftPartnersList
+	.section .text.b6759_after_hastrainerleftpartnerslist, "ax", %progbits
+
 
 	thumb_func_start SendRfuStatusToPartner
 SendRfuStatusToPartner:

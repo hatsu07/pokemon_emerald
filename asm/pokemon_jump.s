@@ -3863,36 +3863,8 @@ _0802CA2A:
 	.align 2, 0
 	thumb_func_end SpriteCB_MonHitFlash
 
-	thumb_func_start Gfx_ResetMonSpriteSubpriorities
-Gfx_ResetMonSpriteSubpriorities:
-	push {r4, r5, lr}
-	adds r4, r0, #0
-	bl GetNumPokeJumpPlayers
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	movs r2, #0
-	cmp r2, r3
-	bge _0802CA5A
-	ldr r0, _0802CA60
-	adds r5, r4, r0
-	subs r0, #0x54
-	adds r4, r4, r0
-_0802CA4A:
-	ldm r4!, {r0}
-	adds r1, r5, r2
-	ldrb r1, [r1]
-	adds r0, #0x43
-	strb r1, [r0]
-	adds r2, #1
-	cmp r2, r3
-	blt _0802CA4A
-_0802CA5A:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802CA60: .4byte 0x000081FC
-	thumb_func_end Gfx_ResetMonSpriteSubpriorities
+	.section .text.b6759_after_gfx_resetmonspritesubpriorities, "ax", %progbits
+
 
 
     .section .text.b6588_after_pokemon_jump_gfx_startmonintrobounce, "ax", %progbits
