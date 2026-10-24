@@ -280,6 +280,10 @@ add_agbcc_module(B6730_POKEMON_JUMP_HASENOUGHSCOREFORPRIZE pokemon_jump_b6730_ha
     SOURCE pokemon_jump DEFINES B6730_POKEMON_JUMP_HASENOUGHSCOREFORPRIZE
     SYMBOL_SIZES "HasEnoughScoreForPrize=36")
 
+add_agbcc_module(B6742_POKEMON_JUMP_UPDATEVINESWING pokemon_jump_b6742_updatevineswing NO_APPEND
+    SOURCE pokemon_jump DEFINES B6742_POKEMON_JUMP_UPDATEVINESWING
+    SYMBOL_SIZES "UpdateVineSwing=48")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -407,6 +411,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6451_after_handleplayagaininput)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6663_setmonspritey.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6663_after_setmonspritey)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6742_updatevineswing.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6742_after_updatevineswing)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6465_printscore.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6465_after_printscore)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6470_printjumpsinrow.o\"(.text)\n"
@@ -550,6 +556,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6702_startstaticcountdown.o"
         "${C_BUILD_DIR}/pokemon_jump_b6713_setlinktimeinterval.o"
         "${C_BUILD_DIR}/pokemon_jump_b6730_hasenoughscoreforprize.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6742_updatevineswing.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -638,4 +645,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6702_startstaticcountdown.o"
         "${C_BUILD_DIR}/pokemon_jump_b6713_setlinktimeinterval.o"
         "${C_BUILD_DIR}/pokemon_jump_b6730_hasenoughscoreforprize.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6742_updatevineswing.o"
     VERBATIM)

@@ -5702,30 +5702,8 @@ _0802D974: .4byte sPokemonJumpGfx
 	.section .text.b6663_after_setmonspritey, "ax", %progbits
 
 
-	thumb_func_start UpdateVineSwing
-UpdateVineSwing:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldr r0, _0802D9BC
-	ldr r0, [r0]
-	adds r1, r4, #0
-	bl UpdateVineAnim
-	ldr r0, _0802D9C0
-	adds r4, r4, r0
-	ldrb r0, [r4]
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #0xd
-	movs r0, #2
-	movs r2, #0
-	bl ChangeBgY
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802D9BC: .4byte sPokemonJumpGfx
-_0802D9C0: .4byte sVenusaurStates
-	thumb_func_end UpdateVineSwing
+	.section .text.b6742_after_updatevineswing, "ax", %progbits
+
 
 	thumb_func_start DoSameJumpTimeBonus
 DoSameJumpTimeBonus:

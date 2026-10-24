@@ -968,3 +968,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sPokemonJump;extern const u32 sPrizeQuantityData[];
 u8 HasEnoughScoreForPrize(void){u32 *scorep=(u32*)((u8*)sPokemonJump+0x78);const u32 *prize=sPrizeQuantityData;if(*scorep>=*prize)return 1;return 0;}
 #endif /* B6730_POKEMON_JUMP_HASENOUGHSCOREFORPRIZE */
+
+
+/* batch6742: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6742_POKEMON_JUMP_UPDATEVINESWING)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJumpGfx;extern u8 sVenusaurStates[];extern void UpdateVineAnim(void *,u32);extern void ChangeBgY(u32,u32,u32);
+void UpdateVineSwing(u32 i){UpdateVineAnim(sPokemonJumpGfx,i);ChangeBgY(2,((u32)sVenusaurStates[i]*5)<<13,0);}
+#endif /* B6742_POKEMON_JUMP_UPDATEVINESWING */
