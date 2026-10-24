@@ -1230,17 +1230,9 @@ _0811A2DC: .4byte gPlayerAvatar
 _0811A2E0: .4byte gObjectEvents
 	thumb_func_end AcroBikeTransition_SideJump
 
-	thumb_func_start Bike_AcroBikeTransition_TurnJump
-Bike_AcroBikeTransition_TurnJump:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl PlayerAcroTurnJump
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Bike_AcroBikeTransition_TurnJump
 
+
+.section .text.b6891_after_bike_acro_turnjump, "ax", %progbits
 	thumb_func_start AcroBikeTransition_WheelieMoving
 AcroBikeTransition_WheelieMoving:
 	push {r4, r5, r6, r7, lr}
