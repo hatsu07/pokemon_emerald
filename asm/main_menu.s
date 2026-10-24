@@ -4872,17 +4872,9 @@ _08031B18: .4byte sNewGameBirchSpeechTextWindows + 8
 _08031B1C: .4byte sMenuActions_Gender
 	thumb_func_end NewGameBirchSpeech_ShowGenderMenu
 
-	thumb_func_start NewGameBirchSpeech_ProcessGenderMenuInput
-NewGameBirchSpeech_ProcessGenderMenuInput:
-	push {lr}
-	bl Menu_ProcessInputNoWrap
-	lsls r0, r0, #0x18
-	asrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end NewGameBirchSpeech_ProcessGenderMenuInput
 
+
+.section .text.b6907_main_menu_after_gender_input, "ax", %progbits
 	thumb_func_start NewGameBirchSpeech_SetDefaultPlayerName
 NewGameBirchSpeech_SetDefaultPlayerName:
 	push {r4, r5, lr}
