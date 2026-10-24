@@ -325,6 +325,10 @@ add_agbcc_module(B6749_LINK_RFU_ISRFURECVQUEUEEMPTY link_rfu_b6749_isrfurecvqueu
     SOURCE link_rfu DEFINES B6749_LINK_RFU_ISRFURECVQUEUEEMPTY
     SYMBOL_SIZES "IsRfuRecvQueueEmpty=64")
 
+add_agbcc_module(B6751_LINK_RFU_AREALLPLAYERSFINISHEDRECEIVING link_rfu_b6751_areallplayersfinishedreceiving NO_APPEND
+    SOURCE link_rfu DEFINES B6751_LINK_RFU_AREALLPLAYERSFINISHEDRECEIVING
+    SYMBOL_SIZES "AreAllPlayersFinishedReceiving=60")
+
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -424,6 +428,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6426_after_rfu_setberryblenderlinkcallback)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6462_areallplayersreadytoreceive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6462_after_areallplayersreadytoreceive)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6751_areallplayersfinishedreceiving.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6751_after_areallplayersfinishedreceiving)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6371_resetsenddatamanager.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6371_after_resetsenddatamanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6442_rfu_sendblockrequest.o\"(.text)\n"
@@ -637,6 +643,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6737_sethostrfuwonderflags.o"
         "${C_BUILD_DIR}/link_rfu_b6737_rfuseterrorparams.o"
         "${C_BUILD_DIR}/link_rfu_b6749_isrfurecvqueueempty.o"
+        "${C_BUILD_DIR}/link_rfu_b6751_areallplayersfinishedreceiving.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -739,4 +746,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6737_sethostrfuwonderflags.o"
         "${C_BUILD_DIR}/link_rfu_b6737_rfuseterrorparams.o"
         "${C_BUILD_DIR}/link_rfu_b6749_isrfurecvqueueempty.o"
+        "${C_BUILD_DIR}/link_rfu_b6751_areallplayersfinishedreceiving.o"
     VERBATIM)

@@ -7167,43 +7167,8 @@ _0800F734:
 
 	.section .text.b6462_after_areallplayersreadytoreceive, "ax", %progbits
 
-	thumb_func_start AreAllPlayersFinishedReceiving
-AreAllPlayersFinishedReceiving:
-	push {r4, lr}
-	movs r1, #0
-	ldr r2, _0800F794
-	ldrb r0, [r2, #0xd]
-	cmp r1, r0
-	bge _0800F7A0
-	adds r4, r0, #0
-	adds r3, r2, #0
-	adds r3, #0x92
-	adds r2, #0x5c
-_0800F780:
-	ldrb r0, [r3]
-	cmp r0, #2
-	bne _0800F78E
-	adds r0, r1, r2
-	ldrb r0, [r0]
-	cmp r0, #1
-	beq _0800F798
-_0800F78E:
-	movs r0, #0
-	b _0800F7A2
-	.align 2, 0
-_0800F794: .4byte sRfuLinkWork8
-_0800F798:
-	adds r3, #0x14
-	adds r1, #1
-	cmp r1, r4
-	blt _0800F780
-_0800F7A0:
-	movs r0, #1
-_0800F7A2:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end AreAllPlayersFinishedReceiving
+	.section .text.b6751_after_areallplayersfinishedreceiving, "ax", %progbits
+
 
 	.section .text.b6371_after_resetsenddatamanager, "ax", %progbits
 

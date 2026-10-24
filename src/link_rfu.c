@@ -1075,3 +1075,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sRfuManagerStatus;extern u16 sLinkWork23[];
 u8 IsRfuRecvQueueEmpty(void){s32 i;s32 j;if(sRfuManagerStatus[6]==0)return 0;for(i=0;i<=4;i++)for(j=0;j<=6;j++)if(*(u16*)((u8*)sLinkWork23+i*16+j*2)!=0)return 0;return 1;}
 #endif /* B6749_LINK_RFU_ISRFURECVQUEUEEMPTY */
+
+
+/* batch6751: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6751_LINK_RFU_AREALLPLAYERSFINISHEDRECEIVING)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 sRfuLinkWork8[];
+u8 AreAllPlayersFinishedReceiving(void){s32 i;for(i=0;i<sRfuLinkWork8[0xd];i++){if(*(sRfuLinkWork8+0x92+i*0x14)!=2||*(sRfuLinkWork8+0x5c+i)!=1)return 0;}return 1;}
+#endif /* B6751_LINK_RFU_AREALLPLAYERSFINISHEDRECEIVING */
