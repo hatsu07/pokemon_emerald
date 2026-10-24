@@ -1922,55 +1922,6 @@ _0801F3F0:
 _0801F3F8: .4byte sDisplayWork
 	thumb_func_end RunDisplaySubtasks
 
-	thumb_func_start StartDisplaySubtask
-StartDisplaySubtask:
-	push {r4, r5, r6, r7, lr}
-	lsls r0, r0, #0x10
-	lsrs r6, r0, #0x10
-	lsls r1, r1, #0x18
-	ldr r3, _0801F438
-	ldr r0, [r3]
-	lsrs r1, r1, #0x15
-	adds r0, r0, r1
-	ldr r2, _0801F43C
-	str r2, [r0]
-	movs r4, #0
-	adds r5, r3, #0
-	adds r3, r1, #0
-	mov ip, r4
-	ldr r1, _0801F440
-	movs r7, #1
-	adds r2, r1, #4
-_0801F41E:
-	ldrh r0, [r1]
-	cmp r0, r6
-	bne _0801F444
-	ldr r1, [r5]
-	adds r1, r1, r3
-	ldr r0, [r2]
-	str r0, [r1]
-	strb r7, [r1, #4]
-	ldr r0, [r5]
-	adds r0, r0, r3
-	mov r1, ip
-	strb r1, [r0, #5]
-	b _0801F44E
-	.align 2, 0
-_0801F438: .4byte sDisplayWork
-_0801F43C: .4byte DisplaySubtask_Done
-_0801F440: .4byte sDisplaySubtasks
-_0801F444:
-	adds r1, #8
-	adds r2, #8
-	adds r4, #1
-	cmp r4, #0x14
-	bls _0801F41E
-_0801F44E:
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	thumb_func_end StartDisplaySubtask
-
 	.section .text.b6375_after_getdisplaysubtaskstatus, "ax", %progbits
 
 

@@ -1233,3 +1233,30 @@ struct B6851Main {u8 padding[0x2e];u16 newKeys;};
 
 void Chat_Register(void){switch((*(u16 *)(sWork+6))){case 0:if(ChatMessageIsNotEmpty()){StartDisplaySubtask(9,0);(*(u16 *)(sWork+6))=2;}else{StartDisplaySubtask(13,0);(*(u16 *)(sWork+6))=5;}break;case 1:if(((((struct B6851Main *)gMain)->newKeys)&1)){RegisterTextAtRow();StartDisplaySubtask(11,0);(*(u16 *)(sWork+6))=3;}else if(((((struct B6851Main *)gMain)->newKeys)&2)){StartDisplaySubtask(10,0);(*(u16 *)(sWork+6))=4;}else if(HandleDPadInput()){StartDisplaySubtask(1,0);(*(u16 *)(sWork+6))=2;}break;case 2:if(GetDisplaySubtaskStatus(0)==0)(*(u16 *)(sWork+6))=1;break;case 3:if(GetDisplaySubtaskStatus(0)==0){StartDisplaySubtask(10,0);(*(u16 *)(sWork+6))=4;}break;case 4:if(GetDisplaySubtaskStatus(0)==0)SetChatFunction(1);break;case 5:if(GetDisplaySubtaskStatus(0)==0)(*(u16 *)(sWork+6))=6;break;case 6:if(((((struct B6851Main *)gMain)->newKeys)&3)){StartDisplaySubtask(7,0);(*(u16 *)(sWork+6))=4;}break;default:break;}}
 #endif /* B6853_UNION_ROOM_CHAT_REGISTER */
+
+/* JP: チャット画面のサブタスクを開始する。
+ * 元ASMのポインタ加算順序を維持するため q の段階代入を使う。
+ */
+#if defined(B6861_UNION_ROOM_CHAT_START_DISPLAY_SUBTASK)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+
+
+
+
+typedef u8 (*SubtaskFn)(u8 *);
+struct DisplaySubtask { SubtaskFn func; u8 state; u8 data[3]; };
+extern struct DisplaySubtask *sDisplayWork;
+struct DisplaySubtaskDef {u16 id; u16 filler; SubtaskFn func;};
+extern const struct DisplaySubtaskDef sDisplaySubtasks[];
+extern u8 DisplaySubtask_Done(u8 *);
+
+
+
+void StartDisplaySubtask(u16 id,u8 slot){u32 i;struct DisplaySubtask *q;u8 *u;q=sDisplayWork;q+=slot;q->func=DisplaySubtask_Done;for(i=0;i<21;i++){if(sDisplaySubtasks[i].id==id){struct DisplaySubtask *p;p=sDisplayWork+slot;p->func=sDisplaySubtasks[i].func;p->state=1;*((u8*)sDisplayWork+((u32)slot<<3)+5)=0;break;}}}
+#endif /* B6861_UNION_ROOM_CHAT_START_DISPLAY_SUBTASK */
