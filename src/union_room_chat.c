@@ -893,3 +893,30 @@ extern void PutWindowTilemap(u8);
 extern void CopyWindowToVram(u8,u8);
 void LoadTextEntryWindow(void){s32 i;u8 colors[2];colors[0]=0;colors[1]=0xff;for(i=0;i<15;i++){BlitBitmapToWindow(1,(u8*)sDisplayWork+0x2128,i*8,0,8,16);}FillWindowPixelBuffer(1,0);PutWindowTilemap(1);CopyWindowToVram(1,3);}
 #endif /* B6813_UNION_ROOM_CHAT_LOADTEXTENTRYWINDOW */
+
+
+/* batch6815: TryAllocDisplay, pure C object proved in batch6814. */
+#if defined(B6815_UNION_ROOM_CHAT_TRYALLOCDISPLAY)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern u8 * sDisplayWork;
+extern void *Alloc(u32);
+extern u32 TryAllocSprites(void);
+extern void ResetBgsAndClearDma3BusyFlags(u32);
+extern const u8 sUnionRoomChatBgTemplates[];
+extern const u8 sUnionRoomChatWinTemplates[];
+extern void InitBgsFromTemplates(u8,const void *,u8);
+extern void InitWindows(const void *);
+extern void reset_temp_tile_data_buffers(void);
+extern void InitScanlineEffect(void);
+extern void ResetDisplayStateData(void *);
+extern void ResetDisplaySubtasks(void);
+extern void StartDisplaySubtask(u16,u8);
+
+u32 TryAllocDisplay(void){sDisplayWork=Alloc(0x2168);if(sDisplayWork){if(TryAllocSprites()){ResetBgsAndClearDma3BusyFlags(0);InitBgsFromTemplates(0,sUnionRoomChatBgTemplates,4);InitWindows(sUnionRoomChatWinTemplates);reset_temp_tile_data_buffers();InitScanlineEffect();ResetDisplayStateData(sDisplayWork);ResetDisplaySubtasks();StartDisplaySubtask(0,0);return 1;}}return 0;}
+#endif /* B6815_UNION_ROOM_CHAT_TRYALLOCDISPLAY */

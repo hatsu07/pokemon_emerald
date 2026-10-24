@@ -2433,49 +2433,6 @@ _0801F2D4:
 _0801F2DC: .4byte sWork
 	thumb_func_end Task_ReceiveChatMessage
 
-	thumb_func_start TryAllocDisplay
-TryAllocDisplay:
-	push {r4, lr}
-	ldr r4, _0801F32C
-	ldr r0, _0801F330
-	bl Alloc
-	str r0, [r4]
-	cmp r0, #0
-	beq _0801F33C
-	bl TryAllocSprites
-	cmp r0, #0
-	beq _0801F33C
-	movs r0, #0
-	bl ResetBgsAndClearDma3BusyFlags
-	ldr r1, _0801F334
-	movs r0, #0
-	movs r2, #4
-	bl InitBgsFromTemplates
-	ldr r0, _0801F338
-	bl InitWindows
-	bl reset_temp_tile_data_buffers
-	bl InitScanlineEffect
-	ldr r0, [r4]
-	bl ResetDisplayStateData
-	bl ResetDisplaySubtasks
-	movs r0, #0
-	movs r1, #0
-	bl StartDisplaySubtask
-	movs r0, #1
-	b _0801F33E
-	.align 2, 0
-_0801F32C: .4byte sDisplayWork
-_0801F330: .4byte 0x2168
-_0801F334: .4byte sUnionRoomChatBgTemplates
-_0801F338: .4byte sUnionRoomChatWinTemplates
-_0801F33C:
-	movs r0, #0
-_0801F33E:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end TryAllocDisplay
-
 	.section .text.b6435_after_isdisplayloadgfxsubtaskactive, "ax", %progbits
 
 	.section .text.b6525_after_freedisplay, "ax", %progbits

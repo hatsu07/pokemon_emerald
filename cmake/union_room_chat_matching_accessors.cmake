@@ -305,6 +305,11 @@ add_agbcc_module(B6813_UNION_ROOM_CHAT_LOADTEXTENTRYWINDOW union_room_chat_b6813
     SOURCE union_room_chat DEFINES B6813_UNION_ROOM_CHAT_LOADTEXTENTRYWINDOW
     SYMBOL_SIZES "LoadTextEntryWindow=88")
 
+# batch6815: byte- and relocation-exact pure C in the original ASM slot.
+add_agbcc_module(B6815_UNION_ROOM_CHAT_TRYALLOCDISPLAY union_room_chat_b6815_tryallocdisplay NO_APPEND
+    SOURCE union_room_chat DEFINES B6815_UNION_ROOM_CHAT_TRYALLOCDISPLAY
+    SYMBOL_SIZES "TryAllocDisplay=100")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -376,6 +381,7 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6690_after_getlastcharkeyboardpage)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getreceivedplayername.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getreceivedplayername)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6435_isdisplayloadgfxsubtaskactive.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6435_after_isdisplayloadgfxsubtaskactive)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6525_freedisplay.o\"(.text)\n"
@@ -567,6 +573,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6808_tryallocsprites.o"
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
+        "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadchatwindowgfx.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadtextentrywindow.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
@@ -653,6 +660,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6808_tryallocsprites.o"
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
+        "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadchatwindowgfx.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadtextentrywindow.o"
     VERBATIM)
