@@ -2682,16 +2682,3 @@ HideStartMenu:
 	pop {r0}
 	bx r0
 	thumb_func_end HideStartMenu
-
-	thumb_func_start AppendToList
-AppendToList:
-	ldrb r3, [r1]
-	adds r0, r0, r3
-	strb r2, [r0]
-	ldrb r0, [r1]
-	adds r0, #1
-	strb r0, [r1]
-	bx lr
-	.align 2, 0
-	thumb_func_end AppendToList
-
