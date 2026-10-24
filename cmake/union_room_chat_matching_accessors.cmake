@@ -310,6 +310,26 @@ add_agbcc_module(B6815_UNION_ROOM_CHAT_TRYALLOCDISPLAY union_room_chat_b6815_try
     SOURCE union_room_chat DEFINES B6815_UNION_ROOM_CHAT_TRYALLOCDISPLAY
     SYMBOL_SIZES "TryAllocDisplay=100")
 
+# batch6818: exact pure-C object Chat_Join
+add_agbcc_module(B6818_UNION_ROOM_CHAT_CHAT_JOIN union_room_chat_b6818_chat_join NO_APPEND
+    SOURCE union_room_chat DEFINES B6818_UNION_ROOM_CHAT_CHAT_JOIN
+    SYMBOL_SIZES "Chat_Join=132")
+
+# batch6818: exact pure-C object Display_SwitchPages
+add_agbcc_module(B6818_UNION_ROOM_CHAT_DISPLAY_SWITCHPAGES union_room_chat_b6818_display_switchpages NO_APPEND
+    SOURCE union_room_chat DEFINES B6818_UNION_ROOM_CHAT_DISPLAY_SWITCHPAGES
+    SYMBOL_SIZES "Display_SwitchPages=108")
+
+# batch6818: exact pure-C object ResetGpuBgState
+add_agbcc_module(B6818_UNION_ROOM_CHAT_RESETGPUBGSTATE union_room_chat_b6818_resetgpubgstate NO_APPEND
+    SOURCE union_room_chat DEFINES B6818_UNION_ROOM_CHAT_RESETGPUBGSTATE
+    SYMBOL_SIZES "ResetGpuBgState=184")
+
+# batch6818: exact pure-C object FinishSlidingKeyboard
+add_agbcc_module(B6818_UNION_ROOM_CHAT_FINISHSLIDINGKEYBOARD union_room_chat_b6818_finishslidingkeyboard NO_APPEND
+    SOURCE union_room_chat DEFINES B6818_UNION_ROOM_CHAT_FINISHSLIDINGKEYBOARD
+    SYMBOL_SIZES "FinishSlidingKeyboard=120")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -323,6 +343,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6550_after_vblankcb_unionroomchatmain)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6563_cb2_unionroomchatmain.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6562_after_union_room_chat_cb2_unionroomchatmain)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6818_chat_join.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6818_after_chat_join)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6368_setchatfunction.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6368_after_setchatfunction)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6570_deletelastmessagecharacter.o\"(.text)\n"
@@ -394,6 +416,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_showkeyboardswapmenu)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6531_display_hidekeyboardswapmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_hidekeyboardswapmenu)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6818_display_switchpages.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6818_after_display_switchpages)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6556_display_movekeyboardcursor.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6553_after_union_room_chat_display_movekeyboardcursor)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6773_display_askquitchatting.o\"(.text)\n"
@@ -444,6 +468,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6442_after_hidekeyboardswapmenu)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6628_printchatmessage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6627_after_union_room_chat_printchatmessage)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6818_resetgpubgstate.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6818_after_resetgpubgstate)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6778_setbgtilemapbuffers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6778_after_setbgtilemapbuffers)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6520_clearbg0.o\"(.text)\n"
@@ -464,6 +490,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6550_after_loadkeyboardswapwindow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6810_after_initscanlineeffect)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6818_finishslidingkeyboard.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6818_after_finishslidingkeyboard)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6808_tryallocsprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6808_after_tryallocsprites)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6426_freesprites.o\"(.text)\n"
@@ -574,6 +602,10 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6818_chat_join.o"
+        "${C_BUILD_DIR}/union_room_chat_b6818_display_switchpages.o"
+        "${C_BUILD_DIR}/union_room_chat_b6818_resetgpubgstate.o"
+        "${C_BUILD_DIR}/union_room_chat_b6818_finishslidingkeyboard.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadchatwindowgfx.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadtextentrywindow.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
@@ -661,6 +693,10 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6818_chat_join.o"
+        "${C_BUILD_DIR}/union_room_chat_b6818_display_switchpages.o"
+        "${C_BUILD_DIR}/union_room_chat_b6818_resetgpubgstate.o"
+        "${C_BUILD_DIR}/union_room_chat_b6818_finishslidingkeyboard.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadchatwindowgfx.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_loadtextentrywindow.o"
     VERBATIM)

@@ -206,74 +206,8 @@ Task_HandlePlayerInput_Return:
 _0801DDC8: .4byte sChatMainFunctions
 _0801DDCC: .4byte sWork
 	thumb_func_end Task_HandlePlayerInput_Return
+	.section .text.b6818_after_chat_join, "ax", %progbits
 
-	thumb_func_start Chat_Join
-Chat_Join:
-	push {r4, lr}
-	ldr r4, _0801DDE8
-	ldr r0, [r4]
-	ldrh r1, [r0, #6]
-	cmp r1, #1
-	beq _0801DE04
-	cmp r1, #1
-	bgt _0801DDEC
-	cmp r1, #0
-	beq _0801DDF2
-	b _0801DE4C
-	.align 2, 0
-_0801DDE8: .4byte sWork
-_0801DDEC:
-	cmp r1, #2
-	beq _0801DE3C
-	b _0801DE4C
-_0801DDF2:
-	movs r1, #0xc8
-	lsls r1, r1, #1
-	adds r0, r0, r1
-	bl PrepareSendBuffer_Join
-	ldr r1, [r4]
-	ldrh r0, [r1, #6]
-	adds r0, #1
-	strh r0, [r1, #6]
-_0801DE04:
-	bl IsLinkTaskFinished
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0801DE4C
-	bl Rfu_IsPlayerExchangeActive
-	cmp r0, #0
-	bne _0801DE4C
-	ldr r4, _0801DE38
-	ldr r1, [r4]
-	movs r0, #0xc8
-	lsls r0, r0, #1
-	adds r1, r1, r0
-	movs r0, #0
-	movs r2, #0x28
-	bl SendBlock
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0801DE4C
-	ldr r1, [r4]
-	ldrh r0, [r1, #6]
-	adds r0, #1
-	strh r0, [r1, #6]
-	b _0801DE4C
-	.align 2, 0
-_0801DE38: .4byte sWork
-_0801DE3C:
-	bl IsLinkTaskFinished
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0801DE4C
-	movs r0, #1
-	bl SetChatFunction
-_0801DE4C:
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Chat_Join
 
 	thumb_func_start Chat_HandleInput
 Chat_HandleInput:
@@ -2629,62 +2563,7 @@ _0801F500:
 	.section .text.b6531_after_display_showkeyboardswapmenu, "ax", %progbits
 
 	.section .text.b6531_after_display_hidekeyboardswapmenu, "ax", %progbits
-
-	thumb_func_start Display_SwitchPages
-Display_SwitchPages:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #1
-	beq _0801F5AE
-	cmp r0, #1
-	bgt _0801F58C
-	cmp r0, #0
-	beq _0801F592
-	b _0801F5D4
-_0801F58C:
-	cmp r0, #2
-	beq _0801F5BA
-	b _0801F5D4
-_0801F592:
-	movs r0, #1
-	bl SetKeyboardCursorInvisibility
-	bl SlideKeyboardPageOut
-	cmp r0, #0
-	bne _0801F5DA
-	bl PrintCurrentKeyboardPage
-	movs r0, #2
-	movs r1, #2
-	bl CopyWindowToVram
-	b _0801F5D4
-_0801F5AE:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	beq _0801F5D4
-	b _0801F5DA
-_0801F5BA:
-	bl SlideKeyboardPageIn
-	cmp r0, #0
-	bne _0801F5DA
-	bl MoveUnionRoomChatKeyboardCursor
-	movs r0, #0
-	bl SetKeyboardCursorInvisibility
-	bl UpdateRButtonLabel
-	movs r0, #0
-	b _0801F5DC
-_0801F5D4:
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-_0801F5DA:
-	movs r0, #1
-_0801F5DC:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_SwitchPages
+	.section .text.b6818_after_display_switchpages, "ax", %progbits
 
 
     .section .text.b6553_after_union_room_chat_display_movekeyboardcursor, "ax", %progbits
@@ -3505,82 +3384,8 @@ _080200D0:
 
 
     .section .text.b6627_after_union_room_chat_printchatmessage, "ax", %progbits
+	.section .text.b6818_after_resetgpubgstate, "ax", %progbits
 
-	thumb_func_start ResetGpuBgState
-ResetGpuBgState:
-	push {lr}
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	bl ChangeBgX
-	movs r0, #0
-	movs r1, #0
-	movs r2, #0
-	bl ChangeBgY
-	movs r0, #1
-	movs r1, #0
-	movs r2, #0
-	bl ChangeBgX
-	movs r0, #1
-	movs r1, #0
-	movs r2, #0
-	bl ChangeBgY
-	movs r0, #2
-	movs r1, #0
-	movs r2, #0
-	bl ChangeBgX
-	movs r0, #2
-	movs r1, #0
-	movs r2, #0
-	bl ChangeBgY
-	movs r0, #3
-	movs r1, #0
-	movs r2, #0
-	bl ChangeBgX
-	movs r0, #3
-	movs r1, #0
-	movs r2, #0
-	bl ChangeBgY
-	movs r0, #0
-	bl ShowBg
-	movs r0, #1
-	bl ShowBg
-	movs r0, #2
-	bl ShowBg
-	movs r0, #3
-	bl ShowBg
-	movs r1, #0x82
-	lsls r1, r1, #5
-	movs r0, #0
-	bl SetGpuRegBits
-	movs r0, #0x50
-	movs r1, #0
-	bl SetGpuReg
-	movs r1, #0xe0
-	lsls r1, r1, #8
-	movs r0, #0
-	bl ClearGpuRegBits
-	movs r1, #0x80
-	lsls r1, r1, #6
-	movs r0, #0
-	bl SetGpuRegBits
-	ldr r1, _08020250
-	movs r0, #0x40
-	bl SetGpuReg
-	movs r0, #0x44
-	movs r1, #0x90
-	bl SetGpuReg
-	movs r0, #0x48
-	movs r1, #0x3d
-	bl SetGpuReg
-	movs r0, #0x4a
-	movs r1, #0x3f
-	bl SetGpuReg
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08020250: .4byte 0x000040F0
-	thumb_func_end ResetGpuBgState
 
 	.section .text.b6778_after_setbgtilemapbuffers, "ax", %progbits
 
@@ -3645,64 +3450,9 @@ _08020528: .4byte gScanlineEffectRegBuffers
 _0802052C: .4byte 0x1000090
 _08020530: .4byte 0x1000010
 	thumb_func_end UpdateSlidingKeyboard
+	.section .text.b6818_after_finishslidingkeyboard, "ax", %progbits
 
-	thumb_func_start FinishSlidingKeyboard
-FinishSlidingKeyboard:
-	push {r4, r5, r6, lr}
-	mov r6, sb
-	mov r5, r8
-	push {r5, r6}
-	sub sp, #8
-	adds r4, r0, #0
-	lsls r4, r4, #0x10
-	lsrs r4, r4, #0x10
-	mov r0, sp
-	strh r4, [r0]
-	ldr r5, _080205A0
-	ldr r0, _080205A4
-	mov sb, r0
-	mov r0, sp
-	adds r1, r5, #0
-	mov r2, sb
-	bl CpuSet
-	mov r0, sp
-	adds r0, #2
-	movs r6, #0
-	strh r6, [r0]
-	movs r2, #0x90
-	lsls r2, r2, #1
-	adds r1, r5, r2
-	ldr r2, _080205A8
-	mov r8, r2
-	bl CpuSet
-	add r0, sp, #4
-	strh r4, [r0]
-	movs r2, #0xf0
-	lsls r2, r2, #3
-	adds r1, r5, r2
-	mov r2, sb
-	bl CpuSet
-	mov r0, sp
-	adds r0, #6
-	strh r6, [r0]
-	movs r1, #0x8a
-	lsls r1, r1, #4
-	adds r5, r5, r1
-	adds r1, r5, #0
-	mov r2, r8
-	bl CpuSet
-	add sp, #8
-	pop {r3, r4}
-	mov r8, r3
-	mov sb, r4
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080205A0: .4byte gScanlineEffectRegBuffers
-_080205A4: .4byte 0x1000090
-_080205A8: .4byte 0x1000010
-	thumb_func_end FinishSlidingKeyboard
+
 	.section .text.b6808_after_tryallocsprites, "ax", %progbits
 
 

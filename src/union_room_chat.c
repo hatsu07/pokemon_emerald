@@ -920,3 +920,79 @@ extern void StartDisplaySubtask(u16,u8);
 
 u32 TryAllocDisplay(void){sDisplayWork=Alloc(0x2168);if(sDisplayWork){if(TryAllocSprites()){ResetBgsAndClearDma3BusyFlags(0);InitBgsFromTemplates(0,sUnionRoomChatBgTemplates,4);InitWindows(sUnionRoomChatWinTemplates);reset_temp_tile_data_buffers();InitScanlineEffect();ResetDisplayStateData(sDisplayWork);ResetDisplaySubtasks();StartDisplaySubtask(0,0);return 1;}}return 0;}
 #endif /* B6815_UNION_ROOM_CHAT_TRYALLOCDISPLAY */
+
+
+/* batch6818: Chat_Join (batch6817 exact object and relocation proof). */
+#if defined(B6818_UNION_ROOM_CHAT_CHAT_JOIN)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+struct ChatWork {u8 bytes[0x2168];};
+extern u8 * sWork;
+extern void PrepareSendBuffer_Join(void *);
+extern u8 IsLinkTaskFinished(void);
+extern u32 Rfu_IsPlayerExchangeActive(void);
+extern u8 SendBlock(u8,const void *,u16);
+extern void SetChatFunction(u8);
+
+void Chat_Join(void){switch((*(u16*)(((u8*)sWork)+6))){case 0:PrepareSendBuffer_Join(((u8*)sWork)+400);(*(u16*)(((u8*)sWork)+6))++;case 1:if(!IsLinkTaskFinished())return;if(Rfu_IsPlayerExchangeActive())return;if(SendBlock(0,((u8*)sWork)+400,40))(*(u16*)(((u8*)sWork)+6))++;break;case 2:if(IsLinkTaskFinished())SetChatFunction(1);break;default:break;}}
+#endif /* B6818_UNION_ROOM_CHAT_CHAT_JOIN */
+
+/* batch6818: Display_SwitchPages (batch6817 exact object and relocation proof). */
+#if defined(B6818_UNION_ROOM_CHAT_DISPLAY_SWITCHPAGES)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern void SetKeyboardCursorInvisibility(u8);
+extern u32 SlideKeyboardPageOut(void);
+extern u32 SlideKeyboardPageIn(void);
+extern void PrintCurrentKeyboardPage(void);
+extern void CopyWindowToVram(u8,u8);
+extern u8 IsDma3ManagerBusyWithBgCopy(void);
+extern void MoveUnionRoomChatKeyboardCursor(void);
+extern void UpdateRButtonLabel(void);
+
+u8 Display_SwitchPages(u8 * state){switch((*(u8*)state)){case 0:SetKeyboardCursorInvisibility(1);if(SlideKeyboardPageOut())return 1;PrintCurrentKeyboardPage();CopyWindowToVram(2,2);break;case 1:if(IsDma3ManagerBusyWithBgCopy())return 1;break;case 2:if(SlideKeyboardPageIn())return 1;MoveUnionRoomChatKeyboardCursor();SetKeyboardCursorInvisibility(0);UpdateRButtonLabel();return 0;default:break;}(*(u8*)state)++;return 1;}
+#endif /* B6818_UNION_ROOM_CHAT_DISPLAY_SWITCHPAGES */
+
+/* batch6818: ResetGpuBgState (batch6817 exact object and relocation proof). */
+#if defined(B6818_UNION_ROOM_CHAT_RESETGPUBGSTATE)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern void ChangeBgX(u8,u32,u8);
+extern void ChangeBgY(u8,u32,u8);
+extern void ShowBg(u8);
+extern void SetGpuRegBits(u16,u16);
+extern void ClearGpuRegBits(u16,u16);
+extern void SetGpuReg(u16,u16);
+
+void ResetGpuBgState(void){ChangeBgX(0,0,0);ChangeBgY(0,0,0);ChangeBgX(1,0,0);ChangeBgY(1,0,0);ChangeBgX(2,0,0);ChangeBgY(2,0,0);ChangeBgX(3,0,0);ChangeBgY(3,0,0);ShowBg(0);ShowBg(1);ShowBg(2);ShowBg(3);SetGpuRegBits(0,0x1040);SetGpuReg(0x50,0);ClearGpuRegBits(0,0xe000);SetGpuRegBits(0,0x2000);SetGpuReg(0x40,0x40f0);SetGpuReg(0x44,0x90);SetGpuReg(0x48,0x3d);SetGpuReg(0x4a,0x3f);}
+#endif /* B6818_UNION_ROOM_CHAT_RESETGPUBGSTATE */
+
+/* batch6818: FinishSlidingKeyboard (batch6817 exact object and relocation proof). */
+#if defined(B6818_UNION_ROOM_CHAT_FINISHSLIDINGKEYBOARD)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern u8 gScanlineEffectRegBuffers[];
+extern u32 CpuSet(const void *,void *,u32);
+
+void FinishSlidingKeyboard(u16 value){u16 a,b,c,d;a=value;CpuSet(&a,(u8*)gScanlineEffectRegBuffers+0,0x1000090);b=0;CpuSet(&b,(u8*)gScanlineEffectRegBuffers+288,0x1000010);c=value;CpuSet(&c,(u8*)gScanlineEffectRegBuffers+1920,0x1000090);d=0;CpuSet(&d,(u8*)gScanlineEffectRegBuffers+2208,0x1000010);}
+#endif /* B6818_UNION_ROOM_CHAT_FINISHSLIDINGKEYBOARD */
