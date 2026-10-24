@@ -3426,41 +3426,8 @@ _0802C5F8: .4byte sPokemonJump
 
 	.section .text.b6531_after_ispokemonjumpspeciesinparty, "ax", %progbits
 
-	thumb_func_start LoadSpriteSheetsAndPalettes
-LoadSpriteSheetsAndPalettes:
-	push {r4, r5, r6, lr}
-	adds r6, r0, #0
-	movs r4, #0
-	ldr r5, _0802C6A8
-_0802C670:
-	adds r0, r5, #0
-	bl LoadCompressedSpriteSheet
-	adds r5, #8
-	adds r4, #1
-	cmp r4, #4
-	bls _0802C670
-	movs r4, #0
-	ldr r5, _0802C6AC
-_0802C682:
-	adds r0, r5, #0
-	bl LoadSpritePalette
-	adds r5, #8
-	adds r4, #1
-	cmp r4, #1
-	bls _0802C682
-	movs r0, #5
-	bl IndexOfSpritePaletteTag
-	strb r0, [r6, #0xe]
-	movs r0, #6
-	bl IndexOfSpritePaletteTag
-	strb r0, [r6, #0xf]
-	pop {r4, r5, r6}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0802C6A8: .4byte sPokemonJumpCompressedSpriteSheets
-_0802C6AC: .4byte sPokemonJumpSpritePalettes
-	thumb_func_end LoadSpriteSheetsAndPalettes
+	.section .text.b6766_after_loadspritesheetsandpalettes, "ax", %progbits
+
 
 	.section .text.b6430_after_resetpokejumpspritedata, "ax", %progbits
 

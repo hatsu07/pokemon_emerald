@@ -303,6 +303,10 @@ add_agbcc_module(B6762_POKEMON_JUMP_DOSAMEJUMPTIMEBONUS pokemon_jump_b6762_dosam
     SOURCE pokemon_jump DEFINES B6762_POKEMON_JUMP_DOSAMEJUMPTIMEBONUS
     SYMBOL_SIZES "DoSameJumpTimeBonus=60")
 
+add_agbcc_module(B6766_POKEMON_JUMP_LOADSPRITESHEETSANDPALETTES pokemon_jump_b6766_loadspritesheetsandpalettes NO_APPEND
+    SOURCE pokemon_jump DEFINES B6766_POKEMON_JUMP_LOADSPRITESHEETSANDPALETTES
+    SYMBOL_SIZES "LoadSpriteSheetsAndPalettes=72")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -398,6 +402,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_isspeciesallowedinpokemonjump)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6531_ispokemonjumpspeciesinparty.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6531_after_ispokemonjumpspeciesinparty)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6766_loadspritesheetsandpalettes.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6766_after_loadspritesheetsandpalettes)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6430_resetpokejumpspritedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6430_after_resetpokejumpspritedata)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6702_gfx_startmonhitshake.o\"(.text)\n"
@@ -591,6 +597,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6756_dopokejumpcountdown.o"
         "${C_BUILD_DIR}/pokemon_jump_b6759_gfx_resetmonspritesubpriorities.o"
         "${C_BUILD_DIR}/pokemon_jump_b6762_dosamejumptimebonus.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6766_loadspritesheetsandpalettes.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -685,4 +692,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6756_dopokejumpcountdown.o"
         "${C_BUILD_DIR}/pokemon_jump_b6759_gfx_resetmonspritesubpriorities.o"
         "${C_BUILD_DIR}/pokemon_jump_b6762_dosamejumptimebonus.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6766_loadspritesheetsandpalettes.o"
     VERBATIM)
