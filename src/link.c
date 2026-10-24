@@ -709,3 +709,13 @@ u8 HasLinkErrorOccurred(void) { return sLinkWork18; }
 #endif /* Batch6520 proven ROM-exact pure-C slices */
 
 #endif /* Batch6528 proven ROM-exact pure-C slices */
+
+/* JP: REG_SIOCNT の送信許可ビットを立てる。 */
+#if defined(B6878_LINK_START_TRANSFER)
+typedef unsigned short B6878_StartTransfer_u16;
+void StartTransfer(void)
+{
+    volatile B6878_StartTransfer_u16 *p = (volatile B6878_StartTransfer_u16 *)0x04000128;
+    *p |= 0x80;
+}
+#endif /* B6878_LINK_START_TRANSFER */

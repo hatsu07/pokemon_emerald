@@ -3791,17 +3791,8 @@ _0800B574: .4byte sLinkWork46
 _0800B578: .4byte 0x00000FBD
 	thumb_func_end SerialCB
 
-	thumb_func_start StartTransfer
-StartTransfer:
-	ldr r0, _0800B588
-	ldrh r1, [r0]
-	movs r2, #0x80
-	orrs r1, r2
-	strh r1, [r0]
-	bx lr
-	.align 2, 0
-_0800B588: .4byte REG_SIOCNT
-	thumb_func_end StartTransfer
+	.section .text.b6878_after_starttransfer, "ax", %progbits
+
 
 	thumb_func_start DoHandshake
 DoHandshake:

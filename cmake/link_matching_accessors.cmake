@@ -1,3 +1,8 @@
+# batch6878: StartTransfer, 16-byte Thumb-exact C89.
+add_agbcc_module(B6878_LINK_START_TRANSFER link_b6878_starttransfer NO_APPEND
+    SOURCE link DEFINES B6878_LINK_START_TRANSFER
+    SYMBOL_SIZES "StartTransfer=16")
+
 # Matching C functions at their original ASM offsets.
 # Raw ASM is a composite input, not a final-link input.
 add_agbcc_module(LINK_GET_BERRY_KEY_SEND_ATTEMPTS link_getberryblenderkeysendattempts NO_APPEND
@@ -316,6 +321,8 @@ file(WRITE "${LINK_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6475_after_inittimer)\n"
     "    \"${C_BUILD_DIR}/link_b6451_timer3intr.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6451_after_timer3intr)\n"
+    "    \"${C_BUILD_DIR}/link_b6878_starttransfer.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6878_after_starttransfer)\n"
     "    \"${C_BUILD_DIR}/link_b6475_stoptimer.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link.o\"(.text.b6475_after_stoptimer)\n"
     "    \"${C_BUILD_DIR}/link_b6470_sendrecvdone.o\"(.text)\n"
@@ -327,6 +334,7 @@ add_custom_command(
     COMMAND ${LD} -r -T "${LINK_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/link_matching.o"
         "${ASM_BUILD_DIR}/link.o"
+    "${C_BUILD_DIR}/link_b6878_starttransfer.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
         "${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o"
@@ -394,6 +402,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_b6520_vblankcb_linkerror.o"
         "${C_BUILD_DIR}/link_b6528_initblocksend.o"
     DEPENDS "${ASM_BUILD_DIR}/link.o"
+    "${C_BUILD_DIR}/link_b6878_starttransfer.o"
         "${C_BUILD_DIR}/link_setlocallinkplayerid.o"
         "${C_BUILD_DIR}/link_getlinkplayertrainerid.o"
         "${C_BUILD_DIR}/link_getberryblenderkeysendattempts.o"
