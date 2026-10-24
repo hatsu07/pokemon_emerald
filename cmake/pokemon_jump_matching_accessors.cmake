@@ -276,6 +276,10 @@ add_agbcc_module(B6713_POKEMON_JUMP_SETLINKTIMEINTERVAL pokemon_jump_b6713_setli
     SOURCE pokemon_jump DEFINES B6713_POKEMON_JUMP_SETLINKTIMEINTERVAL
     SYMBOL_SIZES "SetLinkTimeInterval=60")
 
+add_agbcc_module(B6730_POKEMON_JUMP_HASENOUGHSCOREFORPRIZE pokemon_jump_b6730_hasenoughscoreforprize NO_APPEND
+    SOURCE pokemon_jump DEFINES B6730_POKEMON_JUMP_HASENOUGHSCOREFORPRIZE
+    SYMBOL_SIZES "HasEnoughScoreForPrize=36")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -347,6 +351,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.pokemon_jump_after_getscorebonus)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6426_tryupdateexcellentsrecord.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6426_after_tryupdateexcellentsrecord)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6730_hasenoughscoreforprize.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6730_after_hasenoughscoreforprize)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6475_getprizedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6475_after_getprizedata)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6366_unpackprizedata.o\"(.text)\n"
@@ -543,6 +549,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6702_gfx_startmonhitshake.o"
         "${C_BUILD_DIR}/pokemon_jump_b6702_startstaticcountdown.o"
         "${C_BUILD_DIR}/pokemon_jump_b6713_setlinktimeinterval.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6730_hasenoughscoreforprize.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -630,4 +637,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6702_gfx_startmonhitshake.o"
         "${C_BUILD_DIR}/pokemon_jump_b6702_startstaticcountdown.o"
         "${C_BUILD_DIR}/pokemon_jump_b6713_setlinktimeinterval.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6730_hasenoughscoreforprize.o"
     VERBATIM)

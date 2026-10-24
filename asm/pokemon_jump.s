@@ -3408,28 +3408,8 @@ _0802C3F6:
 
 	.section .text.b6426_after_tryupdateexcellentsrecord, "ax", %progbits
 
-	thumb_func_start HasEnoughScoreForPrize
-HasEnoughScoreForPrize:
-	push {lr}
-	ldr r0, _0802C4C4
-	ldr r0, [r0]
-	ldr r1, _0802C4C8
-	ldr r2, [r0, #0x78]
-	ldr r0, [r1]
-	cmp r2, r0
-	bhs _0802C4CC
-	movs r0, #0
-	b _0802C4CE
-	.align 2, 0
-_0802C4C4: .4byte sPokemonJump
-_0802C4C8: .4byte sPrizeQuantityData
-_0802C4CC:
-	movs r0, #1
-_0802C4CE:
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end HasEnoughScoreForPrize
+	.section .text.b6730_after_hasenoughscoreforprize, "ax", %progbits
+
 
 	.section .text.b6475_after_getprizedata, "ax", %progbits
 

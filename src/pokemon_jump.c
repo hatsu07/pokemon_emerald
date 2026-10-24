@@ -960,3 +960,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 typedef struct{u8 pad[0x2c];u32 enable;u32 interval;} Game;extern Game *sPokemonJump;
 void SetLinkTimeInterval(u32 i){if(i==0){sPokemonJump->interval=0x1111;sPokemonJump->enable=1;}else{sPokemonJump->interval=((1u<<(i-1))-1u);sPokemonJump->enable=0;}}
 #endif /* B6713_POKEMON_JUMP_SETLINKTIMEINTERVAL */
+
+
+/* batch6730: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6730_POKEMON_JUMP_HASENOUGHSCOREFORPRIZE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJump;extern const u32 sPrizeQuantityData[];
+u8 HasEnoughScoreForPrize(void){u32 *scorep=(u32*)((u8*)sPokemonJump+0x78);const u32 *prize=sPrizeQuantityData;if(*scorep>=*prize)return 1;return 0;}
+#endif /* B6730_POKEMON_JUMP_HASENOUGHSCOREFORPRIZE */
