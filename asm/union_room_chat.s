@@ -2736,63 +2736,8 @@ _0801F5DC:
 
 
 	.section .text.b6776_after_display_destroyyesnodialog, "ax", %progbits
+	.section .text.b6813_after_display_updatemessagebuffer, "ax", %progbits
 
-
-	thumb_func_start Display_UpdateMessageBuffer
-Display_UpdateMessageBuffer:
-	push {r4, lr}
-	sub sp, #0xc
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801F692
-	cmp r0, #1
-	beq _0801F6CA
-	b _0801F6DC
-_0801F692:
-	add r1, sp, #8
-	add r0, sp, #4
-	bl GetBufferSelectionRegion
-	ldr r0, [sp, #4]
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r1, [sp, #8]
-	lsls r1, r1, #0x10
-	lsrs r1, r1, #0x10
-	movs r2, #0
-	bl FillTextEntryWindow
-	bl GetMessageEntryBuffer
-	adds r1, r0, #0
-	movs r0, #2
-	str r0, [sp]
-	movs r0, #0
-	movs r2, #3
-	movs r3, #1
-	bl PrintTextEntryString
-	movs r0, #1
-	movs r1, #2
-	bl CopyWindowToVram
-	b _0801F6DC
-_0801F6CA:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0801F6E2
-	bl UpdateRButtonLabel
-	movs r0, #0
-	b _0801F6E4
-_0801F6DC:
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-_0801F6E2:
-	movs r0, #1
-_0801F6E4:
-	add sp, #0xc
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end Display_UpdateMessageBuffer
 
 	thumb_func_start Display_AskRegisterText
 Display_AskRegisterText:
@@ -3686,113 +3631,16 @@ _08020250: .4byte 0x000040F0
 	.section .text.b6520_after_clearbg0, "ax", %progbits
 
 	.section .text.b6721_after_loadkeyboardwindowgfx, "ax", %progbits
+	.section .text.b6813_after_loadchatwindowgfx, "ax", %progbits
 
-
-	thumb_func_start LoadChatWindowGfx
-LoadChatWindowGfx:
-	push {r4, r5, lr}
-	sub sp, #4
-	ldr r0, _08020384
-	movs r1, #0
-	movs r2, #0x20
-	bl LoadPalette
-	ldr r1, _08020388
-	movs r0, #0
-	str r0, [sp]
-	movs r0, #2
-	movs r2, #0
-	movs r3, #0
-	bl decompress_and_copy_tile_data_to_vram
-	adds r5, r0, #0
-	cmp r5, #0
-	beq _0802036A
-	movs r1, #0x88
-	lsls r1, r1, #2
-	adds r0, r5, r1
-	ldr r4, _0802038C
-	ldr r1, [r4]
-	ldr r2, _08020390
-	adds r1, r1, r2
-	movs r2, #8
-	bl CpuFastSet
-	movs r1, #0x84
-	lsls r1, r1, #3
-	adds r0, r5, r1
-	ldr r1, [r4]
-	ldr r2, _08020394
-	adds r1, r1, r2
-	movs r2, #8
-	bl CpuFastSet
-_0802036A:
-	ldr r1, _08020398
-	movs r0, #2
-	movs r2, #0
-	movs r3, #0
-	bl CopyToBgTilemapBuffer
-	movs r0, #2
-	bl CopyBgTilemapBufferToVram
-	add sp, #4
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08020384: .4byte gUnionRoomChat_Background_Pal
-_08020388: .4byte gUnionRoomChat_Background_Gfx
-_0802038C: .4byte sDisplayWork
-_08020390: .4byte 0x2128
-_08020394: .4byte 0x2148
-_08020398: .4byte gUnionRoomChat_Background_Tilemap
-	thumb_func_end LoadChatWindowGfx
 
 	.section .text.b6442_after_loadchatunusedpaletteandclearbg3tile, "ax", %progbits
 
 	.section .text.b6550_after_loadchatmessageswindow, "ax", %progbits
 
 	.section .text.b6520_after_drawkeyboardwindow, "ax", %progbits
+	.section .text.b6813_after_loadtextentrywindow, "ax", %progbits
 
-	thumb_func_start LoadTextEntryWindow
-LoadTextEntryWindow:
-	push {r4, lr}
-	sub sp, #0xc
-	add r1, sp, #8
-	movs r0, #0
-	strb r0, [r1]
-	movs r0, #0xff
-	strb r0, [r1, #1]
-	movs r4, #0
-_08020414:
-	ldr r0, _08020454
-	ldr r1, [r0]
-	ldr r0, _08020458
-	adds r1, r1, r0
-	lsls r2, r4, #0x13
-	lsrs r2, r2, #0x10
-	movs r0, #8
-	str r0, [sp]
-	movs r0, #0x10
-	str r0, [sp, #4]
-	movs r0, #1
-	movs r3, #0
-	bl BlitBitmapToWindow
-	adds r4, #1
-	cmp r4, #0xe
-	ble _08020414
-	movs r0, #1
-	movs r1, #0
-	bl FillWindowPixelBuffer
-	movs r0, #1
-	bl PutWindowTilemap
-	movs r0, #1
-	movs r1, #3
-	bl CopyWindowToVram
-	add sp, #0xc
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08020454: .4byte sDisplayWork
-_08020458: .4byte 0x2128
-	thumb_func_end LoadTextEntryWindow
 
 	.section .text.b6550_after_loadkeyboardswapwindow, "ax", %progbits
 	.section .text.b6810_after_initscanlineeffect, "ax", %progbits

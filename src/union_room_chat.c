@@ -838,3 +838,58 @@ extern void ScanlineEffect_SetParams(struct ScanlineParams);
 
 void InitScanlineEffect(void){struct ScanlineParams p;u32 zero;p.ctrl=0xA2600001;p.dst=(u32)0x04000014;p.enable=1;p.mode=0;*(u16*)((u8*)sDisplayWork+32)=0;zero=0;CpuFastSet(&zero,gScanlineEffectRegBuffers,0x010003c0);ScanlineEffect_SetParams(p);}
 #endif /* B6810_UNION_ROOM_CHAT_INITSCANLINEEFFECT */
+
+
+/* batch6813: Display_UpdateMessageBuffer, exact C89 object proved in batch6812. */
+#if defined(B6813_UNION_ROOM_CHAT_DISPLAY_UPDATEMESSAGEBUFFER)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+extern void GetBufferSelectionRegion(s32 *,s32 *);
+extern void FillTextEntryWindow(u16,u16,u8);
+extern const u8 *GetMessageEntryBuffer(void);
+extern void PrintTextEntryString(u8,const u8 *,u8,u8,u8);
+extern void CopyWindowToVram(u8,u8);
+extern u8 IsDma3ManagerBusyWithBgCopy(void);
+extern void UpdateRButtonLabel(void);
+u8 Display_UpdateMessageBuffer(u8 * state){s32 x,y;switch(*(u8*)state){case 0:GetBufferSelectionRegion(&x,&y);FillTextEntryWindow(x,y,0);PrintTextEntryString(0,GetMessageEntryBuffer(),3,1,2);CopyWindowToVram(1,2);break;case 1:if(!IsDma3ManagerBusyWithBgCopy()){UpdateRButtonLabel();return 0;}return 1;default:break;}(*((u8*)state))++;return 1;}
+#endif /* B6813_UNION_ROOM_CHAT_DISPLAY_UPDATEMESSAGEBUFFER */
+
+/* batch6813: LoadChatWindowGfx, exact C89 object proved in batch6812. */
+#if defined(B6813_UNION_ROOM_CHAT_LOADCHATWINDOWGFX)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+extern u8 * sDisplayWork;
+extern const u8 gUnionRoomChat_Background_Pal[];
+extern const u8 gUnionRoomChat_Background_Gfx[];
+extern const u8 gUnionRoomChat_Background_Tilemap[];
+extern void LoadPalette(const void *,u16,u16);
+extern u8 * decompress_and_copy_tile_data_to_vram(u8,const void *,u32,u32,u32);
+extern void CpuFastSet(const void *,void *,u32);
+extern void CopyToBgTilemapBuffer(u8,const void *,u16,u16);
+extern void CopyBgTilemapBufferToVram(u8);
+void LoadChatWindowGfx(void){u8 * p;LoadPalette(gUnionRoomChat_Background_Pal,0,32);p=decompress_and_copy_tile_data_to_vram(2,gUnionRoomChat_Background_Gfx,0,0,0);if(p){CpuFastSet((u8*)p+544,(u8*)sDisplayWork+8488,8);CpuFastSet((u8*)p+1056,(u8*)sDisplayWork+8520,8);}CopyToBgTilemapBuffer(2,gUnionRoomChat_Background_Tilemap,0,0);CopyBgTilemapBufferToVram(2);}
+#endif /* B6813_UNION_ROOM_CHAT_LOADCHATWINDOWGFX */
+
+/* batch6813: LoadTextEntryWindow, exact C89 object proved in batch6812. */
+#if defined(B6813_UNION_ROOM_CHAT_LOADTEXTENTRYWINDOW)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+extern u8 * sDisplayWork;
+extern void BlitBitmapToWindow(u8,const void *,u16,u16,u16,u16);
+extern void FillWindowPixelBuffer(u8,u8);
+extern void PutWindowTilemap(u8);
+extern void CopyWindowToVram(u8,u8);
+void LoadTextEntryWindow(void){s32 i;u8 colors[2];colors[0]=0;colors[1]=0xff;for(i=0;i<15;i++){BlitBitmapToWindow(1,(u8*)sDisplayWork+0x2128,i*8,0,8,16);}FillWindowPixelBuffer(1,0);PutWindowTilemap(1);CopyWindowToVram(1,3);}
+#endif /* B6813_UNION_ROOM_CHAT_LOADTEXTENTRYWINDOW */
