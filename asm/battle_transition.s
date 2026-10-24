@@ -76,17 +76,9 @@ _08145FC8: .4byte gMain
 _08145FCC: .4byte ResetSafariZoneFlag_
 	thumb_func_end BattleTransition_StartOnField
 
-	thumb_func_start BattleTransition_Start
-BattleTransition_Start:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl LaunchBattleTransitionTask
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end BattleTransition_Start
 
+
+.section .text.b6884_after_transition_start, "ax", %progbits
 	thumb_func_start IsBattleTransitionDone
 IsBattleTransitionDone:
 	push {r4, lr}
