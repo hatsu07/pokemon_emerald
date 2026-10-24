@@ -5905,21 +5905,6 @@ _08164E38: .4byte 0x734
 
 	.section .text.b6397_after_calcrubybattletowerchecksum, "ax", %progbits
 
-	thumb_func_start ClearBattleTowerRecord
-ClearBattleTowerRecord:
-	push {lr}
-	movs r1, #0
-	movs r2, #0
-_08164E8A:
-	stm r0!, {r2}
-	adds r1, #1
-	cmp r1, #0x3a
-	bls _08164E8A
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ClearBattleTowerRecord
-
 	thumb_func_start GetCurrentBattleTowerWinStreak
 GetCurrentBattleTowerWinStreak:
 	push {lr}
@@ -6291,21 +6276,6 @@ _081651A0: .4byte gSpecialVar_Result
 	thumb_func_end ValidateEReaderTrainer
 
 	.section .text.b6397_after_setereadertrainerchecksum, "ax", %progbits
-
-	thumb_func_start ClearEReaderTrainer
-ClearEReaderTrainer:
-	push {lr}
-	movs r1, #0
-	movs r2, #0
-_081651CE:
-	stm r0!, {r2}
-	adds r1, #1
-	cmp r1, #0x2e
-	bls _081651CE
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end ClearEReaderTrainer
 
 	thumb_func_start CopyEReaderTrainerGreeting
 CopyEReaderTrainerGreeting:

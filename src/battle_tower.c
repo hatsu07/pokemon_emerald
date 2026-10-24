@@ -53,3 +53,15 @@ u8 GetEreaderTrainerClassId(void) { return gFacilityClassToTrainerClass[gSaveBlo
 #endif /* B6397 ROM-exact matching-C slices */
 
 #endif /* B6403 ROM-exact matching-C slices */
+
+/* JP: Battle Tower record initialization; matched Thumb implementation. */
+#if defined(B6877_BATTLE_TOWER_CLEAR_BATTLE_TOWER_RECORD)
+typedef unsigned int B6877_ClearBattleTowerRecord_u32;
+void ClearBattleTowerRecord(B6877_ClearBattleTowerRecord_u32 *data){B6877_ClearBattleTowerRecord_u32 i;for(i=0;i<59;i++){*data++ = 0;}}
+#endif /* B6877_BATTLE_TOWER_CLEAR_BATTLE_TOWER_RECORD */
+
+/* JP: Battle Tower record initialization; matched Thumb implementation. */
+#if defined(B6877_BATTLE_TOWER_CLEAR_EREADER_TRAINER)
+typedef unsigned int B6877_ClearEReaderTrainer_u32;
+void ClearEReaderTrainer(B6877_ClearEReaderTrainer_u32 *data){B6877_ClearEReaderTrainer_u32 i;for(i=0;i<47;i++){*data++ = 0;}}
+#endif /* B6877_BATTLE_TOWER_CLEAR_EREADER_TRAINER */
