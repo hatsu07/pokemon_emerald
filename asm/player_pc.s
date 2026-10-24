@@ -401,17 +401,9 @@ _0816AF48: .4byte gText_NoMailHere
 _0816AF4C: .4byte ReshowPlayerPC
 	thumb_func_end PlayerPC_Mailbox
 
-	thumb_func_start PlayerPC_Decoration
-PlayerPC_Decoration:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl DoPlayerRoomDecorationMenu
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end PlayerPC_Decoration
 
+
+.section .text.b6889_after_decoration, "ax", %progbits
 	thumb_func_start PlayerPC_TurnOff
 PlayerPC_TurnOff:
 	push {r4, lr}
@@ -1619,17 +1611,9 @@ _0816B8E4: .4byte gText_MailToBagMessageErased
 _0816B8E8: .4byte Mailbox_Cancel
 	thumb_func_end Mailbox_DoMailMoveToBag
 
-	thumb_func_start Mailbox_CancelMoveToBag
-Mailbox_CancelMoveToBag:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	bl Mailbox_Cancel
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end Mailbox_CancelMoveToBag
 
+
+.section .text.b6889_after_mailbox_cancel, "ax", %progbits
 	thumb_func_start Mailbox_Give
 Mailbox_Give:
 	push {r4, lr}
