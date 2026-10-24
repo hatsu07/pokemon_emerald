@@ -110,3 +110,15 @@ void BattleSetup_StartBattlePikeWildBattle(void) { DoBattlePikeWildBattle(); }
 #endif /* B6371 ROM-exact matching-C slices */
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+/* JP: NULLの場合のみ空文字列を返し、そうでなければ渡された文字列を返す。 */
+#if defined(B6880_BATTLE_SETUP_RETURN_EMPTY_STRING_IF_NULL)
+typedef unsigned char B6880_ReturnEmpty_u8;
+extern B6880_ReturnEmpty_u8 gBattleSetupText_EmptyString[];
+B6880_ReturnEmpty_u8 *ReturnEmptyStringIfNull(B6880_ReturnEmpty_u8 *p)
+{
+    if (p == 0)
+        return gBattleSetupText_EmptyString;
+    return p;
+}
+#endif /* B6880_BATTLE_SETUP_RETURN_EMPTY_STRING_IF_NULL */

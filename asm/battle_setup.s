@@ -2687,18 +2687,8 @@ _080B154E:
 _080B1554: .4byte 0x000001A7
 	thumb_func_end SetUpTrainerEncounterMusic
 
-	thumb_func_start ReturnEmptyStringIfNull
-ReturnEmptyStringIfNull:
-	push {lr}
-	cmp r0, #0
-	bne _080B1560
-	ldr r0, _080B1564
-_080B1560:
-	pop {r1}
-	bx r1
-	.align 2, 0
-_080B1564: .4byte gBattleSetupText_EmptyString
-	thumb_func_end ReturnEmptyStringIfNull
+	.section .text.b6880_after_return_empty_string_if_null, "ax", %progbits
+
 
 	thumb_func_start GetIntroSpeechOfApproachingTrainer
 GetIntroSpeechOfApproachingTrainer:

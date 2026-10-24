@@ -1,3 +1,8 @@
+# batch6880: ReturnEmptyStringIfNull, 16-byte Thumb-exact C89.
+add_agbcc_module(B6880_BATTLE_SETUP_RETURN_EMPTY_STRING_IF_NULL battle_setup_b6880_return_empty_string_if_null NO_APPEND
+    SOURCE battle_setup DEFINES B6880_BATTLE_SETUP_RETURN_EMPTY_STRING_IF_NULL
+    SYMBOL_SIZES "ReturnEmptyStringIfNull=16")
+
 # Batch5760 original-position matching C composite for battle_setup
 add_agbcc_module(B5760_BATTLE_SETUP_GETTRAINERBATTLEMODE battle_setup_gettrainerbattlemode NO_APPEND
     SOURCE battle_setup DEFINES B5760_BATTLE_SETUP_GETTRAINERBATTLEMODE)
@@ -70,6 +75,8 @@ file(WRITE "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_cleartrainerflag)\n"
     "    \"${C_BUILD_DIR}/battle_setup_settrainerflag.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_settrainerflag)\n"
+    "    \"${C_BUILD_DIR}/battle_setup_b6880_return_empty_string_if_null.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.b6880_after_return_empty_string_if_null)\n"
     "    \"${C_BUILD_DIR}/battle_setup_gettrainerwonspeech.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_setup.o\"(.text.battle_setup_after_gettrainerwonspeech)\n"
     "    \"${C_BUILD_DIR}/battle_setup_gettrainercantbattlespeech.o\"(.text)\n"
@@ -91,6 +98,7 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5760_BATTLE_SETUP_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/battle_setup_matching.o"
         "${ASM_BUILD_DIR}/battle_setup.o"
+    "${C_BUILD_DIR}/battle_setup_b6880_return_empty_string_if_null.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbflag.o"
         "${C_BUILD_DIR}/battle_setup_gettraineraflag.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbattlemode.o"
@@ -110,6 +118,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_setup_b6400_doessomeonewantrematchin.o"
         "${C_BUILD_DIR}/battle_setup_b6400_isrematchtrainerin.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_setup.o"
+    "${C_BUILD_DIR}/battle_setup_b6880_return_empty_string_if_null.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbflag.o"
         "${C_BUILD_DIR}/battle_setup_gettraineraflag.o"
         "${C_BUILD_DIR}/battle_setup_gettrainerbattlemode.o"
