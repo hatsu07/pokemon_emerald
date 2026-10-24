@@ -310,6 +310,10 @@ add_agbcc_module(B6673_LINK_RFU_RFU_LMAN_SETFASTSEARCHPARENT link_rfu_b6673_rfu_
     SOURCE link_rfu DEFINES B6673_LINK_RFU_RFU_LMAN_SETFASTSEARCHPARENT
     SYMBOL_SIZES "rfu_LMAN_setFastSearchParent=64")
 
+add_agbcc_module(B6728_LINK_RFU_UPDATEGAMEDATA_GROUPLOCKEDIN link_rfu_b6728_updategamedata_grouplockedin NO_APPEND
+    SOURCE link_rfu DEFINES B6728_LINK_RFU_UPDATEGAMEDATA_GROUPLOCKEDIN
+    SYMBOL_SIZES "UpdateGameData_GroupLockedIn=40")
+
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -455,6 +459,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6453_after_resethostrfugamedata)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6439_sethostrfugamedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6439_after_sethostrfugamedata)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6728_updategamedata_grouplockedin.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6728_after_updategamedata_grouplockedin)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6470_updategamedata_setactivity.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6470_after_updategamedata_setactivity)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6368_reseterrorstate.o\"(.text)\n"
@@ -610,6 +616,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6661_msccallback_parent.o"
         "${C_BUILD_DIR}/link_rfu_b6663_rfu_resetblockreceivedflag.o"
         "${C_BUILD_DIR}/link_rfu_b6673_rfu_lman_setfastsearchparent.o"
+        "${C_BUILD_DIR}/link_rfu_b6728_updategamedata_grouplockedin.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -708,4 +715,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6661_msccallback_parent.o"
         "${C_BUILD_DIR}/link_rfu_b6663_rfu_resetblockreceivedflag.o"
         "${C_BUILD_DIR}/link_rfu_b6673_rfu_lman_setfastsearchparent.o"
+        "${C_BUILD_DIR}/link_rfu_b6728_updategamedata_grouplockedin.o"
     VERBATIM)

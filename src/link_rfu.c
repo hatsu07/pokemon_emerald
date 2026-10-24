@@ -1043,3 +1043,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 sRfuLinkWork5[];extern void rfu_LMAN_occureCallback(u8,u8);
 u8 rfu_LMAN_setFastSearchParent(u8 mode){u8 state=(u8)(sRfuLinkWork5[4]-9);if(state<=2){*(u16*)(sRfuLinkWork5+20)=7;rfu_LMAN_occureCallback(0xf3,1);return 7;}if(mode!=0)sRfuLinkWork5[11]=1;else sRfuLinkWork5[11]=0;return 0;}
 #endif /* B6673_LINK_RFU_RFU_LMAN_SETFASTSEARCHPARENT */
+
+
+/* batch6728: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6728_LINK_RFU_UPDATEGAMEDATA_GROUPLOCKEDIN)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 gHostRfuGameData[];extern u8 gHostRfuUsername[];extern void rfu_REQ_configGameData(u8,u8,const void *,const void *);
+void UpdateGameData_GroupLockedIn(u8 i){u32 t=((u32)(u8)i)<<24;u8 *p=(u8*)gHostRfuGameData;t=t>>17;p[10]=(p[10]&127)|t;rfu_REQ_configGameData(0,2,(const void*)gHostRfuGameData,(const void*)gHostRfuUsername);}
+#endif /* B6728_LINK_RFU_UPDATEGAMEDATA_GROUPLOCKEDIN */

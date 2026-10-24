@@ -9405,27 +9405,8 @@ _08010B44:
 	.align 2, 0
 	thumb_func_end GetOtherPlayersInfoFlags
 
-	thumb_func_start UpdateGameData_GroupLockedIn
-UpdateGameData_GroupLockedIn:
-	push {lr}
-	lsls r0, r0, #0x18
-	ldr r2, _08010B78
-	lsrs r0, r0, #0x11
-	ldrb r3, [r2, #0xa]
-	movs r1, #0x7f
-	ands r1, r3
-	orrs r1, r0
-	strb r1, [r2, #0xa]
-	ldr r3, _08010B7C
-	movs r0, #0
-	movs r1, #2
-	bl rfu_REQ_configGameData
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08010B78: .4byte gHostRfuGameData
-_08010B7C: .4byte gHostRfuUsername
-	thumb_func_end UpdateGameData_GroupLockedIn
+	.section .text.b6728_after_updategamedata_grouplockedin, "ax", %progbits
+
 
 	.section .text.b6470_after_updategamedata_setactivity, "ax", %progbits
 
