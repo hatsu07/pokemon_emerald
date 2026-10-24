@@ -239,6 +239,19 @@ add_agbcc_module(B6721_UNION_ROOM_CHAT_LOADKEYBOARDWINDOWGFX union_room_chat_b67
     SOURCE union_room_chat DEFINES B6721_UNION_ROOM_CHAT_LOADKEYBOARDWINDOWGFX
     SYMBOL_SIZES "LoadKeyboardWindowGfx=80")
 
+add_agbcc_module(B6773_UNION_ROOM_CHAT_DISPLAY_ASKQUITCHATTING union_room_chat_b6773_display_askquitchatting NO_APPEND
+    SOURCE union_room_chat DEFINES B6773_UNION_ROOM_CHAT_DISPLAY_ASKQUITCHATTING
+    SYMBOL_SIZES "Display_AskQuitChatting=76")
+add_agbcc_module(B6773_UNION_ROOM_CHAT_DISPLAY_ASKSAVECHAT union_room_chat_b6773_display_asksavechat NO_APPEND
+    SOURCE union_room_chat DEFINES B6773_UNION_ROOM_CHAT_DISPLAY_ASKSAVECHAT
+    SYMBOL_SIZES "Display_AskSaveChat=80")
+add_agbcc_module(B6773_UNION_ROOM_CHAT_DISPLAY_ASKOVERWRITESAVE union_room_chat_b6773_display_askoverwritesave NO_APPEND
+    SOURCE union_room_chat DEFINES B6773_UNION_ROOM_CHAT_DISPLAY_ASKOVERWRITESAVE
+    SYMBOL_SIZES "Display_AskOverwriteSave=80")
+add_agbcc_module(B6773_UNION_ROOM_CHAT_DISPLAY_ASKCONFIRMLEADERLEAVE union_room_chat_b6773_display_askconfirmleaderleave NO_APPEND
+    SOURCE union_room_chat DEFINES B6773_UNION_ROOM_CHAT_DISPLAY_ASKCONFIRMLEADERLEAVE
+    SYMBOL_SIZES "Display_AskConfirmLeaderLeave=80")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -324,6 +337,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_hidekeyboardswapmenu)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6556_display_movekeyboardcursor.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6553_after_union_room_chat_display_movekeyboardcursor)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6773_display_askquitchatting.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6773_after_display_askquitchatting)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6531_display_returntokeyboard.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_returntokeyboard)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6713_display_animatekeyboardcursor.o\"(.text)\n"
@@ -332,8 +347,14 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_printinputtext)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6531_display_printexitingchat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_printexitingchat)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6773_display_asksavechat.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6773_after_display_asksavechat)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6773_display_askoverwritesave.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6773_after_display_askoverwritesave)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6715_display_printsavingdontturnoff.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6715_after_display_printsavingdontturnoff)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6773_display_askconfirmleaderleave.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6773_after_display_askconfirmleaderleave)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6556_displaysubtask_done.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6553_after_union_room_chat_displaysubtask_done)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6458_hideyesnomenuwindow.o\"(.text)\n"
@@ -455,6 +476,10 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6719_getlimitedmessagestartpos.o"
         "${C_BUILD_DIR}/union_room_chat_b6721_getnumoverflowcharsinmessage.o"
         "${C_BUILD_DIR}/union_room_chat_b6721_loadkeyboardwindowgfx.o"
+        "${C_BUILD_DIR}/union_room_chat_b6773_display_askquitchatting.o"
+        "${C_BUILD_DIR}/union_room_chat_b6773_display_asksavechat.o"
+        "${C_BUILD_DIR}/union_room_chat_b6773_display_askoverwritesave.o"
+        "${C_BUILD_DIR}/union_room_chat_b6773_display_askconfirmleaderleave.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -525,4 +550,8 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6719_getlimitedmessagestartpos.o"
         "${C_BUILD_DIR}/union_room_chat_b6721_getnumoverflowcharsinmessage.o"
         "${C_BUILD_DIR}/union_room_chat_b6721_loadkeyboardwindowgfx.o"
+        "${C_BUILD_DIR}/union_room_chat_b6773_display_askquitchatting.o"
+        "${C_BUILD_DIR}/union_room_chat_b6773_display_asksavechat.o"
+        "${C_BUILD_DIR}/union_room_chat_b6773_display_askoverwritesave.o"
+        "${C_BUILD_DIR}/union_room_chat_b6773_display_askconfirmleaderleave.o"
     VERBATIM)

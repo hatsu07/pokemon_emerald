@@ -2732,47 +2732,8 @@ _0801F5DC:
 
     .section .text.b6553_after_union_room_chat_display_movekeyboardcursor, "ax", %progbits
 
-	thumb_func_start Display_AskQuitChatting
-Display_AskQuitChatting:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801F600
-	cmp r0, #1
-	beq _0801F624
-	b _0801F62E
-_0801F600:
-	movs r0, #0
-	movs r1, #0
-	bl AddStdMessageWindow
-	movs r0, #0x17
-	movs r1, #0xb
-	movs r2, #1
-	bl AddYesNoMenuAt
-	ldr r0, _0801F620
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x1e]
-	movs r1, #3
-	bl CopyWindowToVram
-	b _0801F62E
-	.align 2, 0
-_0801F620: .4byte sDisplayWork
-_0801F624:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0801F636
-_0801F62E:
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	movs r0, #1
-_0801F636:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end Display_AskQuitChatting
+	.section .text.b6773_after_display_askquitchatting, "ax", %progbits
+
 
 	thumb_func_start Display_DestroyYesNoDialog
 Display_DestroyYesNoDialog:
@@ -3199,91 +3160,11 @@ _0801FA54:
 	.align 2, 0
 	thumb_func_end Display_PrintLeaderLeft
 
-	thumb_func_start Display_AskSaveChat
-Display_AskSaveChat:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801FA6C
-	cmp r0, #1
-	beq _0801FA98
-	b _0801FAA2
-_0801FA6C:
-	movs r0, #6
-	movs r1, #0
-	bl AddStdMessageWindow
-	movs r0, #0x17
-	movs r1, #0xa
-	movs r2, #1
-	bl AddYesNoMenuAt
-	ldr r0, _0801FA94
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x1e]
-	movs r1, #3
-	bl CopyWindowToVram
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	b _0801FAA2
-	.align 2, 0
-_0801FA94: .4byte sDisplayWork
-_0801FA98:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0801FAA4
-_0801FAA2:
-	movs r0, #1
-_0801FAA4:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_AskSaveChat
+	.section .text.b6773_after_display_asksavechat, "ax", %progbits
 
-	thumb_func_start Display_AskOverwriteSave
-Display_AskOverwriteSave:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801FABC
-	cmp r0, #1
-	beq _0801FAE8
-	b _0801FAF2
-_0801FABC:
-	movs r0, #7
-	movs r1, #0
-	bl AddStdMessageWindow
-	movs r0, #0x17
-	movs r1, #0xa
-	movs r2, #1
-	bl AddYesNoMenuAt
-	ldr r0, _0801FAE4
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x1e]
-	movs r1, #3
-	bl CopyWindowToVram
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	b _0801FAF2
-	.align 2, 0
-_0801FAE4: .4byte sDisplayWork
-_0801FAE8:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0801FAF4
-_0801FAF2:
-	movs r0, #1
-_0801FAF4:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_AskOverwriteSave
+
+	.section .text.b6773_after_display_askoverwritesave, "ax", %progbits
+
 
 	.section .text.b6715_after_display_printsavingdontturnoff, "ax", %progbits
 
@@ -3333,48 +3214,8 @@ _0801FB90:
 	.align 2, 0
 	thumb_func_end Display_PrintSavedTheGame
 
-	thumb_func_start Display_AskConfirmLeaderLeave
-Display_AskConfirmLeaderLeave:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801FBA8
-	cmp r0, #1
-	beq _0801FBD4
-	b _0801FBDE
-_0801FBA8:
-	movs r0, #0xa
-	movs r1, #0
-	bl AddStdMessageWindow
-	movs r0, #0x17
-	movs r1, #0xa
-	movs r2, #1
-	bl AddYesNoMenuAt
-	ldr r0, _0801FBD0
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x1e]
-	movs r1, #3
-	bl CopyWindowToVram
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	b _0801FBDE
-	.align 2, 0
-_0801FBD0: .4byte sDisplayWork
-_0801FBD4:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0801FBE0
-_0801FBDE:
-	movs r0, #1
-_0801FBE0:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_AskConfirmLeaderLeave
+	.section .text.b6773_after_display_askconfirmleaderleave, "ax", %progbits
+
 
 
     .section .text.b6553_after_union_room_chat_displaysubtask_done, "ax", %progbits

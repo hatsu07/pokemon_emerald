@@ -692,3 +692,35 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern const u8 gUnionRoomChat_Keyboard_Pal[];extern const u8 gUnionRoomChat_InputText_Pal[];extern const u8 gUnionRoomChat_Keyboard_Gfx[];extern const u8 gUnionRoomChat_Keyboard_Tilemap[];extern void LoadPalette(const void *,u16,u16);extern void decompress_and_copy_tile_data_to_vram(u8,const void *,u16,u16,u32);extern void CopyToBgTilemapBuffer(u8,const void *,u16,u16);extern void CopyBgTilemapBufferToVram(u8);
 void LoadKeyboardWindowGfx(void){LoadPalette(gUnionRoomChat_Keyboard_Pal,0x70,0x20);LoadPalette(gUnionRoomChat_InputText_Pal,0xc0,0x20);decompress_and_copy_tile_data_to_vram(1,gUnionRoomChat_Keyboard_Gfx,0,0,0);CopyToBgTilemapBuffer(1,gUnionRoomChat_Keyboard_Tilemap,0,0);CopyBgTilemapBufferToVram(1);}
 #endif /* B6721_UNION_ROOM_CHAT_LOADKEYBOARDWINDOWGFX */
+
+
+/* batch6773: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6773_UNION_ROOM_CHAT_DISPLAY_ASKQUITCHATTING)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sDisplayWork;extern void AddStdMessageWindow(u8,u8);extern void AddYesNoMenuAt(u8,u8,u8);extern void CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 Display_AskQuitChatting(u8 *s){switch(*s){case 0:AddStdMessageWindow(0,0);AddYesNoMenuAt(23,11,1);CopyWindowToVram(sDisplayWork[0x1e],3);break;case 1:return ((u8)IsDma3ManagerBusyWithBgCopy());}(*s)++;return 1;}
+#endif /* B6773_UNION_ROOM_CHAT_DISPLAY_ASKQUITCHATTING */
+
+
+/* batch6773: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6773_UNION_ROOM_CHAT_DISPLAY_ASKSAVECHAT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sDisplayWork;extern void AddStdMessageWindow(u8,u8);extern void AddYesNoMenuAt(u8,u8,u8);extern void CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 Display_AskSaveChat(u8 *s){switch(*s){case 0:AddStdMessageWindow(6,0);AddYesNoMenuAt(23,10,1);CopyWindowToVram(sDisplayWork[0x1e],3);(*s)++;break;case 1:return ((u8)IsDma3ManagerBusyWithBgCopy());}return 1;}
+#endif /* B6773_UNION_ROOM_CHAT_DISPLAY_ASKSAVECHAT */
+
+
+/* batch6773: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6773_UNION_ROOM_CHAT_DISPLAY_ASKOVERWRITESAVE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sDisplayWork;extern void AddStdMessageWindow(u8,u8);extern void AddYesNoMenuAt(u8,u8,u8);extern void CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 Display_AskOverwriteSave(u8 *s){switch(*s){case 0:AddStdMessageWindow(7,0);AddYesNoMenuAt(23,10,1);CopyWindowToVram(sDisplayWork[0x1e],3);(*s)++;break;case 1:return ((u8)IsDma3ManagerBusyWithBgCopy());}return 1;}
+#endif /* B6773_UNION_ROOM_CHAT_DISPLAY_ASKOVERWRITESAVE */
+
+
+/* batch6773: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6773_UNION_ROOM_CHAT_DISPLAY_ASKCONFIRMLEADERLEAVE)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sDisplayWork;extern void AddStdMessageWindow(u8,u8);extern void AddYesNoMenuAt(u8,u8,u8);extern void CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
+u8 Display_AskConfirmLeaderLeave(u8 *s){switch(*s){case 0:AddStdMessageWindow(10,0);AddYesNoMenuAt(23,10,1);CopyWindowToVram(sDisplayWork[0x1e],3);(*s)++;break;case 1:return ((u8)IsDma3ManagerBusyWithBgCopy());}return 1;}
+#endif /* B6773_UNION_ROOM_CHAT_DISPLAY_ASKCONFIRMLEADERLEAVE */
