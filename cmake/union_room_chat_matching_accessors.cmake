@@ -340,6 +340,14 @@ add_agbcc_module(B6827_UNION_ROOM_CHAT_COPY_STRINGS_TO_SAV1 union_room_chat_b682
     SOURCE union_room_chat DEFINES B6827_UNION_ROOM_CHAT_COPY_STRINGS_TO_SAV1
     SYMBOL_SIZES "copy_strings_to_sav1=216")
 
+# batch6830: two byte- and relocation-exact registration display state functions.
+add_agbcc_module(B6830_UNION_ROOM_CHAT_DISPLAY_ASKREGISTERTEXT union_room_chat_b6830_display_askregistertext NO_APPEND
+    SOURCE union_room_chat DEFINES B6830_UNION_ROOM_CHAT_DISPLAY_ASKREGISTERTEXT
+    SYMBOL_SIZES "Display_AskRegisterText=168")
+add_agbcc_module(B6830_UNION_ROOM_CHAT_DISPLAY_CANCELREGISTER union_room_chat_b6830_display_cancelregister NO_APPEND
+    SOURCE union_room_chat DEFINES B6830_UNION_ROOM_CHAT_DISPLAY_CANCELREGISTER
+    SYMBOL_SIZES "Display_CancelRegister=168")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -436,6 +444,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${C_BUILD_DIR}/union_room_chat_b6776_display_destroyyesnodialog.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6776_after_display_destroyyesnodialog)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6830_display_askregistertext.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6830_display_cancelregister.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6813_after_display_updatemessagebuffer)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6531_display_returntokeyboard.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_returntokeyboard)\n"
@@ -615,6 +625,8 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6830_display_askregistertext.o"
+        "${C_BUILD_DIR}/union_room_chat_b6830_display_cancelregister.o"
         "${C_BUILD_DIR}/union_room_chat_b6827_copy_strings_to_sav1.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_chat_join.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_display_switchpages.o"
@@ -708,6 +720,8 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6830_display_askregistertext.o"
+        "${C_BUILD_DIR}/union_room_chat_b6830_display_cancelregister.o"
         "${C_BUILD_DIR}/union_room_chat_b6827_copy_strings_to_sav1.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_chat_join.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_display_switchpages.o"

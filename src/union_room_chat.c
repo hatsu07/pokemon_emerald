@@ -1052,3 +1052,50 @@ void copy_strings_to_sav1(void)
     StringCopy((u8*)&gSaveBlock1Ptr[0x3d45], gText_ByeBye);
 }
 #endif /* B6827_UNION_ROOM_CHAT_COPY_STRINGS_TO_SAV1 */
+
+/* JP: チャットの登録開始表示処理。 */
+#if defined(B6830_UNION_ROOM_CHAT_DISPLAY_ASKREGISTERTEXT)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern u16 GetLimitedMessageStartPos(void);
+extern u8 * GetLimitedMessageStartPtr(void);
+extern u16 StringLength_Multibyte(const u8 *);
+extern void FillTextEntryWindow(u16,u16,u8);
+extern void PrintTextEntryString(u16,const u8 *,u8,u8,u32);
+extern void CopyWindowToVram(u8,u8);
+extern u8 IsDma3ManagerBusyWithBgCopy(void);
+extern void SetRegisteredTextPalette(u8);
+extern u8 *sDisplayWork;
+extern void AddStdMessageWindow(u8,u8);
+
+u8 Display_AskRegisterText(u8 *state){u16 pos;u8 * ptr;switch(state[0]){case 0:{pos=GetLimitedMessageStartPos();ptr=GetLimitedMessageStartPtr();FillTextEntryWindow((u16)pos,(u16)StringLength_Multibyte(ptr),0x66);PrintTextEntryString((u16)pos,ptr,0,4,5);CopyWindowToVram(1,2);break;}case 1:{if(IsDma3ManagerBusyWithBgCopy()!=0)return 1;AddStdMessageWindow(1,0x10);CopyWindowToVram(sDisplayWork[0x1e],3);break;}case 2:{if(IsDma3ManagerBusyWithBgCopy()!=0)return 1;SetRegisteredTextPalette(1);break;}case 3:return 0;default:break;}state[0]++;return 1;}
+#endif /* B6830_UNION_ROOM_CHAT_DISPLAY_ASKREGISTERTEXT */
+
+/* JP: チャットの登録取消表示処理。 */
+#if defined(B6830_UNION_ROOM_CHAT_DISPLAY_CANCELREGISTER)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern u16 GetLimitedMessageStartPos(void);
+extern u8 * GetLimitedMessageStartPtr(void);
+extern u16 StringLength_Multibyte(const u8 *);
+extern void FillTextEntryWindow(u16,u16,u8);
+extern void PrintTextEntryString(u16,const u8 *,u8,u8,u32);
+extern void CopyWindowToVram(u8,u8);
+extern u8 IsDma3ManagerBusyWithBgCopy(void);
+extern void SetRegisteredTextPalette(u8);
+extern u8 *sDisplayWork;
+extern void HideStdMessageWindow(void);
+extern void DestroyStdMessageWindow(void);
+
+u8 Display_CancelRegister(u8 *state){u16 pos;u8 * ptr;switch(state[0]){case 0:{pos=GetLimitedMessageStartPos();ptr=GetLimitedMessageStartPtr();FillTextEntryWindow((u16)pos,(u16)StringLength_Multibyte(ptr),0);PrintTextEntryString((u16)pos,ptr,3,1,2);CopyWindowToVram(1,2);break;}case 1:{if(IsDma3ManagerBusyWithBgCopy()!=0)return 1;HideStdMessageWindow();CopyWindowToVram(sDisplayWork[0x1e],3);break;}case 2:{if(IsDma3ManagerBusyWithBgCopy()!=0)return 1;SetRegisteredTextPalette(0);DestroyStdMessageWindow();break;}case 3:return 0;default:break;}state[0]++;return 1;}
+#endif /* B6830_UNION_ROOM_CHAT_DISPLAY_CANCELREGISTER */
