@@ -10065,28 +10065,9 @@ _080CD72A:
 	bx r1
 	thumb_func_end MonPlaceChange_Shift
 
-	thumb_func_start MultiMonPlaceChange_Down
-MultiMonPlaceChange_Down:
-	push {lr}
-	bl MonPlaceChange_CursorDown
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MultiMonPlaceChange_Down
 
-	thumb_func_start MultiMonPlaceChange_Up
-MultiMonPlaceChange_Up:
-	push {lr}
-	bl MonPlaceChange_CursorUp
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end MultiMonPlaceChange_Up
 
+.section .text.b6902_pss_after_multimon_up, "ax", %progbits
 	thumb_func_start MonPlaceChange_CursorDown
 MonPlaceChange_CursorDown:
 	push {lr}

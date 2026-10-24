@@ -1,3 +1,10 @@
+# Batch6902: two byte-exact PSS cursor move wrappers.
+add_agbcc_module(B6902_PSS_MULTIMON_DOWN pokemon_storage_system_b6902_multimon_down NO_APPEND
+  SOURCE pokemon_storage_system DEFINES B6902_PSS_MULTIMON_DOWN
+  SYMBOL_SIZES "MultiMonPlaceChange_Down=16")
+add_agbcc_module(B6902_PSS_MULTIMON_UP pokemon_storage_system_b6902_multimon_up NO_APPEND
+  SOURCE pokemon_storage_system DEFINES B6902_PSS_MULTIMON_UP
+  SYMBOL_SIZES "MultiMonPlaceChange_Up=16")
 # Matching C getter for canonical Pokemon Storage C owner.
 # NO_APPEND C slice plus exact partial link into the original .text layout.
 add_agbcc_module(PSS_GET_CURRENT_BOX_OPTION pokemon_storage_get_current_box_option NO_APPEND
@@ -47,6 +54,9 @@ file(WRITE "${PSS_GETTER_RELINK_LD}"
     "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_setcursorboxposition)\n"
     "    \"${C_BUILD_DIR}/pokemon_storage_get_saved_cursor_pos.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_saved_cursor_pos)\n"
+    "    \"${C_BUILD_DIR}/pokemon_storage_system_b6902_multimon_down.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/pokemon_storage_system_b6902_multimon_up.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.b6902_pss_after_multimon_up)\n"
     "    \"${C_BUILD_DIR}/pokemon_storage_get_box_cursor_position.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_storage_system.o\"(.text.pss_after_get_box_cursor_position)\n"
     "    \"${C_BUILD_DIR}/pokemon_storage_get_cursor_position.o\"(.text)\n"
@@ -62,6 +72,8 @@ add_custom_command(
     COMMAND arm-none-eabi-ld -r -T "${PSS_GETTER_RELINK_LD}"
         -o "${ASM_BUILD_DIR}/pokemon_storage_system_matching.o"
         "${ASM_BUILD_DIR}/pokemon_storage_system.o"
+    "${C_BUILD_DIR}/pokemon_storage_system_b6902_multimon_up.o"
+    "${C_BUILD_DIR}/pokemon_storage_system_b6902_multimon_down.o"
         "${C_BUILD_DIR}/pokemon_storage_get_current_box_option.o"
         "${C_BUILD_DIR}/pokemon_storage_getmoniconprioritybycursorpos.o"
         "${C_BUILD_DIR}/pokemon_storage_getnumpartyspritescompacting.o"
@@ -74,6 +86,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_storage_get_moving_mon_original_box_id.o"
         "${C_BUILD_DIR}/pokemon_storage_getmovingitem.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_storage_system.o"
+    "${C_BUILD_DIR}/pokemon_storage_system_b6902_multimon_up.o"
+    "${C_BUILD_DIR}/pokemon_storage_system_b6902_multimon_down.o"
         "${C_BUILD_DIR}/pokemon_storage_get_current_box_option.o"
         "${C_BUILD_DIR}/pokemon_storage_getmoniconprioritybycursorpos.o"
         "${C_BUILD_DIR}/pokemon_storage_getnumpartyspritescompacting.o"

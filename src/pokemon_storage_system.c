@@ -1,3 +1,20 @@
+/* Batch6902: two ROM-exact multi-Pokemon cursor move wrappers. */
+#if defined(B6902_PSS_MULTIMON_DOWN) || defined(B6902_PSS_MULTIMON_UP)
+typedef unsigned char B6902_u8;
+#if defined(B6902_PSS_MULTIMON_DOWN)
+extern int MonPlaceChange_CursorDown(void);
+B6902_u8 MultiMonPlaceChange_Down(void)
+{
+    return MonPlaceChange_CursorDown();
+}
+#elif defined(B6902_PSS_MULTIMON_UP)
+extern int MonPlaceChange_CursorUp(void);
+B6902_u8 MultiMonPlaceChange_Up(void)
+{
+    return MonPlaceChange_CursorUp();
+}
+#endif
+#else
 #if !defined(PSS_GET_CURRENT_BOX_OPTION) && !defined(PSS_GET_SAVED_CURSOR_POS) && !defined(PSS_GET_BOX_CURSOR_POSITION) && !defined(PSS_GET_CURSOR_POSITION) && !defined(PSS_GET_MOVING_MON_ORIGINAL_BOX_ID) && !defined(PSS_IS_INIT_BOX_ACTIVE) && !defined(PSS_GET_BOX_TITLE_BASE_X) && !defined(PSS_GET_NUM_PARTY_SPRITES_COMPACTING) && !defined(PSS_GET_MOVING_ITEM) && !defined(B5774_POKEMON_STORAGE_SYSTEM_GETMONICONPRIORITYBYCURSORPOS) && !defined(B5774_POKEMON_STORAGE_SYSTEM_SETCURSORBOXPOSITION)
 #include "core/global.h"
 #include "pokemon/pokemon_compat.h"
@@ -3266,3 +3283,5 @@ void SetCursorBoxPosition(u8 x) { SetCursorPosition(0,(u8)x); }
 
 
 #endif /* Pokemon Storage matching getter selectors */
+
+#endif /* B6902 PSS matching cursor wrappers */
