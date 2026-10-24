@@ -359,6 +359,11 @@ add_agbcc_module(B6836_UNION_ROOM_CHAT_DISPLAY_LOADGFX union_room_chat_b6836_dis
     SOURCE union_room_chat DEFINES B6836_UNION_ROOM_CHAT_DISPLAY_LOADGFX
     SYMBOL_SIZES "Display_LoadGfx=160")
 
+# batch6843: CB2_LoadInterface, 204-byte C89 machine code and 22 relocations.
+add_agbcc_module(B6843_UNION_ROOM_CHAT_CB2_LOADINTERFACE union_room_chat_b6843_cb2_loadinterface NO_APPEND
+    SOURCE union_room_chat DEFINES B6843_UNION_ROOM_CHAT_CB2_LOADINTERFACE
+    SYMBOL_SIZES "CB2_LoadInterface=204")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -367,6 +372,7 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${C_BUILD_DIR}/union_room_chat_b6611_enterunionroomchat.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6610_after_union_room_chat_enterunionroomchat)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6520_freeunionroomchat.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6843_cb2_loadinterface.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6520_after_freeunionroomchat)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6550_vblankcb_unionroomchatmain.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6550_after_vblankcb_unionroomchatmain)\n"
@@ -641,6 +647,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6843_cb2_loadinterface.o"
         "${C_BUILD_DIR}/union_room_chat_b6836_chat_drop.o"
         "${C_BUILD_DIR}/union_room_chat_b6836_chat_sendmessage.o"
         "${C_BUILD_DIR}/union_room_chat_b6836_display_loadgfx.o"
@@ -739,6 +746,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6843_cb2_loadinterface.o"
         "${C_BUILD_DIR}/union_room_chat_b6836_chat_drop.o"
         "${C_BUILD_DIR}/union_room_chat_b6836_chat_sendmessage.o"
         "${C_BUILD_DIR}/union_room_chat_b6836_display_loadgfx.o"

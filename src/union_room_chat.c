@@ -1174,3 +1174,37 @@ extern void CreateRButtonSprites(void);
 
 u8 Display_LoadGfx(u8 *state){if(free_temp_tile_data_buffers_if_possible()==1)return 1;switch(state[0]){case 0:{ResetGpuBgState();SetBgTilemapBuffers();break;}case 1:{ClearBg0();break;}case 2:{LoadKeyboardWindowGfx();break;}case 3:{LoadChatWindowGfx();break;}case 4:{LoadChatUnusedPaletteAndClearBg3Tile();break;}case 5:{LoadChatMessagesWindow();DrawKeyboardWindow();LoadKeyboardSwapWindow();LoadTextEntryWindow();break;}case 6:{if(IsDma3ManagerBusyWithBgCopy()==0){CreateKeyboardCursorSprite();CreateTextEntrySprites();CreateRButtonSprites();}break;}default:return 0;}state[0]++;return 1;}
 #endif /* B6836_UNION_ROOM_CHAT_DISPLAY_LOADGFX */
+
+/* JP: ユニオンルームチャット画面のロード・フェード・タスク登録。 */
+#if defined(B6843_UNION_ROOM_CHAT_CB2_LOADINTERFACE)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern void ResetTasks(void);
+extern void ResetSpriteData(void);
+extern void FreeAllSpritePalettes(void);
+extern void TryAllocDisplay(void);
+extern void RunDisplaySubtasks(void);
+extern u32 IsDisplayLoadGfxSubtaskActive(void);
+extern void BlendPalettes(u32,u8,u16);
+extern void BeginNormalPaletteFade(u32,s8,u8,u16,u16);
+extern void SetVBlankCallback(void (*)(void));
+extern void VBlankCB_UnionRoomChatMain(void);
+extern void UpdatePaletteFade(void);
+extern void SetMainCallback2(void (*)(void));
+extern void CB2_UnionRoomChatMain(void);
+extern u8 CreateTask(void (*)(u8),u8);
+extern void Task_HandlePlayerInput(u8);
+extern void Task_ReceiveChatMessage(u8);
+extern void LoadWirelessStatusIndicatorSpriteGfx(void);
+extern void CreateWirelessStatusIndicatorSprite(u8,u8);
+extern u8 *sWork;
+extern u8 gPaletteFade[];
+extern u8 gMain[];
+
+void CB2_LoadInterface(void){switch(gMain[0x438]){case 0:ResetTasks();ResetSpriteData();FreeAllSpritePalettes();TryAllocDisplay();gMain[0x438]++;break;case 1:RunDisplaySubtasks();if(IsDisplayLoadGfxSubtaskActive()==0){BlendPalettes(-1,16,0);BeginNormalPaletteFade(-1,(s8)-1,16,0,0);SetVBlankCallback(VBlankCB_UnionRoomChatMain);gMain[0x438]++;}break;case 2:UpdatePaletteFade();if((gPaletteFade[7]&0x80)==0){SetMainCallback2(CB2_UnionRoomChatMain);sWork[0x0e]=CreateTask(Task_HandlePlayerInput,8);sWork[0x0f]=CreateTask(Task_ReceiveChatMessage,7);LoadWirelessStatusIndicatorSpriteGfx();CreateWirelessStatusIndicatorSprite(0xe8,0x96);}break;default:break;}}
+#endif /* B6843_UNION_ROOM_CHAT_CB2_LOADINTERFACE */
