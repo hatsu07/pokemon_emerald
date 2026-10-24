@@ -348,6 +348,17 @@ add_agbcc_module(B6830_UNION_ROOM_CHAT_DISPLAY_CANCELREGISTER union_room_chat_b6
     SOURCE union_room_chat DEFINES B6830_UNION_ROOM_CHAT_DISPLAY_CANCELREGISTER
     SYMBOL_SIZES "Display_CancelRegister=168")
 
+# batch6836: three byte-exact chat/graphics C89 functions (two with jump tables).
+add_agbcc_module(B6836_UNION_ROOM_CHAT_CHAT_DROP union_room_chat_b6836_chat_drop NO_APPEND
+    SOURCE union_room_chat DEFINES B6836_UNION_ROOM_CHAT_CHAT_DROP
+    SYMBOL_SIZES "Chat_Drop=164")
+add_agbcc_module(B6836_UNION_ROOM_CHAT_CHAT_SENDMESSAGE union_room_chat_b6836_chat_sendmessage NO_APPEND
+    SOURCE union_room_chat DEFINES B6836_UNION_ROOM_CHAT_CHAT_SENDMESSAGE
+    SYMBOL_SIZES "Chat_SendMessage=212")
+add_agbcc_module(B6836_UNION_ROOM_CHAT_DISPLAY_LOADGFX union_room_chat_b6836_display_loadgfx NO_APPEND
+    SOURCE union_room_chat DEFINES B6836_UNION_ROOM_CHAT_DISPLAY_LOADGFX
+    SYMBOL_SIZES "Display_LoadGfx=160")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -363,6 +374,10 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6562_after_union_room_chat_cb2_unionroomchatmain)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6818_chat_join.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6818_after_chat_join)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6836_chat_drop.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6836_after_chat_drop)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6836_chat_sendmessage.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6836_after_chat_sendmessage)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6368_setchatfunction.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6368_after_setchatfunction)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6570_deletelastmessagecharacter.o\"(.text)\n"
@@ -430,6 +445,7 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${C_BUILD_DIR}/union_room_chat_b6363_resetdisplaystatedata.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6363_after_resetdisplaystatedata)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6375_getdisplaysubtaskstatus.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6836_display_loadgfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6375_after_getdisplaysubtaskstatus)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6531_display_showkeyboardswapmenu.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_showkeyboardswapmenu)\n"
@@ -625,6 +641,9 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6836_chat_drop.o"
+        "${C_BUILD_DIR}/union_room_chat_b6836_chat_sendmessage.o"
+        "${C_BUILD_DIR}/union_room_chat_b6836_display_loadgfx.o"
         "${C_BUILD_DIR}/union_room_chat_b6830_display_askregistertext.o"
         "${C_BUILD_DIR}/union_room_chat_b6830_display_cancelregister.o"
         "${C_BUILD_DIR}/union_room_chat_b6827_copy_strings_to_sav1.o"
@@ -720,6 +739,9 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6836_chat_drop.o"
+        "${C_BUILD_DIR}/union_room_chat_b6836_chat_sendmessage.o"
+        "${C_BUILD_DIR}/union_room_chat_b6836_display_loadgfx.o"
         "${C_BUILD_DIR}/union_room_chat_b6830_display_askregistertext.o"
         "${C_BUILD_DIR}/union_room_chat_b6830_display_cancelregister.o"
         "${C_BUILD_DIR}/union_room_chat_b6827_copy_strings_to_sav1.o"

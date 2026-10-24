@@ -1099,3 +1099,78 @@ extern void DestroyStdMessageWindow(void);
 
 u8 Display_CancelRegister(u8 *state){u16 pos;u8 * ptr;switch(state[0]){case 0:{pos=GetLimitedMessageStartPos();ptr=GetLimitedMessageStartPtr();FillTextEntryWindow((u16)pos,(u16)StringLength_Multibyte(ptr),0);PrintTextEntryString((u16)pos,ptr,3,1,2);CopyWindowToVram(1,2);break;}case 1:{if(IsDma3ManagerBusyWithBgCopy()!=0)return 1;HideStdMessageWindow();CopyWindowToVram(sDisplayWork[0x1e],3);break;}case 2:{if(IsDma3ManagerBusyWithBgCopy()!=0)return 1;SetRegisteredTextPalette(0);DestroyStdMessageWindow();break;}case 3:return 0;default:break;}state[0]++;return 1;}
 #endif /* B6830_UNION_ROOM_CHAT_DISPLAY_CANCELREGISTER */
+
+/* batch6836: Chat_Drop / JP Union Room Chat, byte-exact C89. */
+#if defined(B6836_UNION_ROOM_CHAT_CHAT_DROP)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+struct ChatWork {u8 header[6];u16 state;u8 gap[2];u16 timer;u8 rest[0x184];u8 send[1];};
+extern struct ChatWork *sWork;
+extern void Task_ReceiveChatMessage(u8);
+extern u8 FuncIsActiveTask(void (*)(u8));
+extern void StartDisplaySubtask(u16,u8);
+extern u8 GetDisplaySubtaskStatus(u8);
+extern u8 IsLinkTaskFinished(void);
+extern u32 Rfu_IsPlayerExchangeActive(void);
+extern void SetCloseLinkCallback(void);
+extern void SetChatFunction(u8);
+extern u8 sLinkWork37;
+
+void Chat_Drop(void){u32 exchange;switch(sWork->state){case 0:{if(FuncIsActiveTask(Task_ReceiveChatMessage)==0){StartDisplaySubtask(7,0);sWork->state++;}break;}case 1:{if(GetDisplaySubtaskStatus(0)==0 && IsLinkTaskFinished()!=0){exchange=Rfu_IsPlayerExchangeActive();if(exchange==0){SetCloseLinkCallback();sWork->timer=exchange;sWork->state++;}}break;}case 2:{if(sWork->timer<=0x95){sWork->timer++;}if(sLinkWork37==0){sWork->state++;}break;}case 3:{if(sWork->timer>0x95){SetChatFunction(9);}else{sWork->timer++;}break;}default:break;}}
+#endif /* B6836_UNION_ROOM_CHAT_CHAT_DROP */
+
+/* batch6836: Chat_SendMessage / JP Union Room Chat, byte-exact C89. */
+#if defined(B6836_UNION_ROOM_CHAT_CHAT_SENDMESSAGE)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern u8 *sWork;
+extern u8 sLinkWork37;
+extern void SetChatFunction(u8);
+extern void PrepareSendBuffer_Chat(u8 *);
+extern u8 IsLinkTaskFinished(void);
+extern u32 Rfu_IsPlayerExchangeActive(void);
+extern u8 SendBlock(u8,const void *,u16);
+extern void ResetMessageEntryBuffer(void);
+extern void StartDisplaySubtask(u16,u8);
+extern u8 GetDisplaySubtaskStatus(u8);
+
+void Chat_SendMessage(void){switch((*(u16 *)(sWork+6))){case 0:{if(sLinkWork37==0){SetChatFunction(1);break;}PrepareSendBuffer_Chat((u8 *)(sWork+0x190));(*(u16 *)(sWork+6))++;}case 1:{if(((u8)IsLinkTaskFinished()==1) && Rfu_IsPlayerExchangeActive()==0 && SendBlock(0,(u8 *)(sWork+0x190),0x28)!=0){(*(u16 *)(sWork+6))++;}break;}case 2:{ResetMessageEntryBuffer();StartDisplaySubtask(8,0);(*(u16 *)(sWork+6))++;break;}case 3:{if(GetDisplaySubtaskStatus(0)==0)(*(u16 *)(sWork+6))++;break;}case 4:{if(IsLinkTaskFinished()!=0)SetChatFunction(1);break;}default:break;}}
+#endif /* B6836_UNION_ROOM_CHAT_CHAT_SENDMESSAGE */
+
+/* batch6836: Display_LoadGfx / JP Union Room Chat, byte-exact C89. */
+#if defined(B6836_UNION_ROOM_CHAT_DISPLAY_LOADGFX)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern u8 free_temp_tile_data_buffers_if_possible(void);
+extern void ResetGpuBgState(void);
+extern void SetBgTilemapBuffers(void);
+extern void ClearBg0(void);
+extern void LoadKeyboardWindowGfx(void);
+extern void LoadChatWindowGfx(void);
+extern void LoadChatUnusedPaletteAndClearBg3Tile(void);
+extern void LoadChatMessagesWindow(void);
+extern void DrawKeyboardWindow(void);
+extern void LoadKeyboardSwapWindow(void);
+extern void LoadTextEntryWindow(void);
+extern u8 IsDma3ManagerBusyWithBgCopy(void);
+extern void CreateKeyboardCursorSprite(void);
+extern void CreateTextEntrySprites(void);
+extern void CreateRButtonSprites(void);
+
+u8 Display_LoadGfx(u8 *state){if(free_temp_tile_data_buffers_if_possible()==1)return 1;switch(state[0]){case 0:{ResetGpuBgState();SetBgTilemapBuffers();break;}case 1:{ClearBg0();break;}case 2:{LoadKeyboardWindowGfx();break;}case 3:{LoadChatWindowGfx();break;}case 4:{LoadChatUnusedPaletteAndClearBg3Tile();break;}case 5:{LoadChatMessagesWindow();DrawKeyboardWindow();LoadKeyboardSwapWindow();LoadTextEntryWindow();break;}case 6:{if(IsDma3ManagerBusyWithBgCopy()==0){CreateKeyboardCursorSprite();CreateTextEntrySprites();CreateRButtonSprites();}break;}default:return 0;}state[0]++;return 1;}
+#endif /* B6836_UNION_ROOM_CHAT_DISPLAY_LOADGFX */
