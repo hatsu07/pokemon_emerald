@@ -1,3 +1,7 @@
+# Batch6904: byte-exact Sprite palette release helper.
+add_agbcc_module(B6904_SPRITE_FREE_SPRITE_PALETTE sprite_b6904_free_sprite_palette NO_APPEND
+  SOURCE sprite DEFINES B6904_SPRITE_FREE_SPRITE_PALETTE
+  SYMBOL_SIZES "FreeSpritePalette=16")
 # Batch5764 original-position matching C composite for sprite
 add_agbcc_module(B5764_SPRITE_GETSPRITEPALETTETAGBYPALETTENUM sprite_getspritepalettetagbypalettenum NO_APPEND
     SOURCE sprite DEFINES B5764_SPRITE_GETSPRITEPALETTETAGBYPALETTENUM)
@@ -31,6 +35,8 @@ file(WRITE "${B5764_SPRITE_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.b6400_after_resetoammatrices)\n"
     "    \"${C_BUILD_DIR}/sprite_b6397_setoammatrix.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.b6397_after_setoammatrix)\n"
+    "    \"${C_BUILD_DIR}/sprite_b6904_free_sprite_palette.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.b6904_sprite_after_free_sprite_palette)\n"
     "    \"${C_BUILD_DIR}/sprite_b6371_animcmd_end.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/sprite.o\"(.text.b6371_after_animcmd_end)\n"
     "    \"${C_BUILD_DIR}/sprite_b6366_setspritematrixanchor.o\"(.text)\n"
@@ -50,6 +56,7 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5764_SPRITE_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/sprite_matching.o"
         "${ASM_BUILD_DIR}/sprite.o"
+    "${C_BUILD_DIR}/sprite_b6904_free_sprite_palette.o"
         "${C_BUILD_DIR}/sprite_getspritepalettetagbypalettenum.o"
         "${C_BUILD_DIR}/sprite_b6359_setsubspritetables.o"
         "${C_BUILD_DIR}/sprite_b6366_setspritematrixanchor.o"
@@ -59,6 +66,7 @@ add_custom_command(
         "${C_BUILD_DIR}/sprite_b6400_resetoammatrices.o"
         "${C_BUILD_DIR}/sprite_b6411_indexofspritetiletag.o"
     DEPENDS "${ASM_BUILD_DIR}/sprite.o"
+    "${C_BUILD_DIR}/sprite_b6904_free_sprite_palette.o"
         "${C_BUILD_DIR}/sprite_getspritepalettetagbypalettenum.o"
         "${B5764_SPRITE_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/sprite_b6359_setsubspritetables.o"

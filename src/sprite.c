@@ -111,3 +111,16 @@ u16 GetSpritePaletteTagByPaletteNum(u8 index) { return sSpriteWork4[index]; }
 #endif /* B6400 ROM-exact matching-C slices */
 
 #endif /* B6411 ROM-exact matching-C slices */
+
+/* Batch6904: release a sprite's palette tag, ROM-exact pure C89. */
+#if defined(B6904_SPRITE_FREE_SPRITE_PALETTE)
+typedef unsigned char B6904_u8;
+typedef unsigned short B6904_u16;
+typedef struct { B6904_u16 tileTag; B6904_u16 paletteTag; } B6904_SpriteTemplate;
+typedef struct { B6904_u8 padding[20]; B6904_SpriteTemplate *template; } B6904_Sprite;
+extern void FreeSpritePaletteByTag(B6904_u16 tag);
+void FreeSpritePalette(B6904_Sprite *sprite)
+{
+    FreeSpritePaletteByTag(sprite->template->paletteTag);
+}
+#endif

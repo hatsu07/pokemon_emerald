@@ -1663,17 +1663,9 @@ _080072F2:
 _080072F8: .4byte 0x0000FFFF
 	thumb_func_end FreeSpriteTiles
 
-	thumb_func_start FreeSpritePalette
-FreeSpritePalette:
-	push {lr}
-	ldr r0, [r0, #0x14]
-	ldrh r0, [r0, #2]
-	bl FreeSpritePaletteByTag
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end FreeSpritePalette
 
+
+.section .text.b6904_sprite_after_free_sprite_palette, "ax", %progbits
 	thumb_func_start FreeSpriteOamMatrix
 FreeSpriteOamMatrix:
 	push {r4, lr}
