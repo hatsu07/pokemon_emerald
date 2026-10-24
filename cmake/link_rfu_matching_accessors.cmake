@@ -333,6 +333,10 @@ add_agbcc_module(B6759_LINK_RFU_HASTRAINERLEFTPARTNERSLIST link_rfu_b6759_hastra
     SOURCE link_rfu DEFINES B6759_LINK_RFU_HASTRAINERLEFTPARTNERSLIST
     SYMBOL_SIZES "HasTrainerLeftPartnersList=60")
 
+add_agbcc_module(B6781_LINK_RFU_RFU_REQ_SENDDATA_WRAPPER link_rfu_b6781_rfu_req_senddata_wrapper NO_APPEND
+    SOURCE link_rfu DEFINES B6781_LINK_RFU_RFU_REQ_SENDDATA_WRAPPER
+    SYMBOL_SIZES "rfu_REQ_sendData_wrapper=64")
+
 set(B5760_LINK_RFU_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/link_rfu_matching_partial.ld")
 file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -340,6 +344,8 @@ file(WRITE "${B5760_LINK_RFU_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6505_rfu_lman_reqbn_softreset_and_checkid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6505_after_rfu_lman_reqbn_softreset_and_checkid)\n"
+    "    \"${C_BUILD_DIR}/link_rfu_b6781_rfu_req_senddata_wrapper.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6781_after_rfu_req_senddata_wrapper)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6417_rfu_lman_endmanager.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/link_rfu.o\"(.text.b6417_after_rfu_lman_endmanager)\n"
     "    \"${C_BUILD_DIR}/link_rfu_b6487_rfu_lman_initializerfu.o\"(.text)\n"
@@ -651,6 +657,7 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6749_isrfurecvqueueempty.o"
         "${C_BUILD_DIR}/link_rfu_b6751_areallplayersfinishedreceiving.o"
         "${C_BUILD_DIR}/link_rfu_b6759_hastrainerleftpartnerslist.o"
+        "${C_BUILD_DIR}/link_rfu_b6781_rfu_req_senddata_wrapper.o"
     DEPENDS "${ASM_BUILD_DIR}/link_rfu.o"
         "${C_BUILD_DIR}/link_rfu_debug_noops_b6082.o"
         "${C_BUILD_DIR}/link_rfu_gethostrfugamedata.o"
@@ -755,4 +762,5 @@ add_custom_command(
         "${C_BUILD_DIR}/link_rfu_b6749_isrfurecvqueueempty.o"
         "${C_BUILD_DIR}/link_rfu_b6751_areallplayersfinishedreceiving.o"
         "${C_BUILD_DIR}/link_rfu_b6759_hastrainerleftpartnerslist.o"
+        "${C_BUILD_DIR}/link_rfu_b6781_rfu_req_senddata_wrapper.o"
     VERBATIM)

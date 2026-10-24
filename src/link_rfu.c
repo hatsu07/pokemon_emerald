@@ -1091,3 +1091,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 sRfuLinkWork8[];extern u8 GetPartnerIndexByNameAndTrainerID(u8 *,u16);struct RfuWork{u8 pad[0x989];u8 flags[16];};
 u8 HasTrainerLeftPartnersList(u16 id,u8 *name){u8 idx=GetPartnerIndexByNameAndTrainerID(name,id);if(idx==255)return 1;if(((struct RfuWork*)(void*)sRfuLinkWork8)->flags[idx]==9)return 1;return 0;}
 #endif /* B6759_LINK_RFU_HASTRAINERLEFTPARTNERSLIST */
+
+
+/* batch6781: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6781_LINK_RFU_RFU_REQ_SENDDATA_WRAPPER)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sRfuManagerStatus;extern u8 sRfuLinkWork5[];extern void rfu_REQ_sendData(u8);
+void rfu_REQ_sendData_wrapper(u8 x){u8 v=(u8)x;if(sRfuManagerStatus[0]==0){if(sRfuLinkWork5[2]==1)v=1;else v=0;}else{volatile u8 *p=(volatile u8 *)sRfuLinkWork5;(void)p[3];p[3]=0;}rfu_REQ_sendData(v);}
+#endif /* B6781_LINK_RFU_RFU_REQ_SENDDATA_WRAPPER */

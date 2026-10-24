@@ -5,39 +5,8 @@
 
 	.section .text.b6505_after_rfu_lman_reqbn_softreset_and_checkid, "ax", %progbits
 
-	thumb_func_start rfu_REQ_sendData_wrapper
-rfu_REQ_sendData_wrapper:
-	push {lr}
-	lsls r0, r0, #0x18
-	lsrs r2, r0, #0x18
-	ldr r0, _0800B9E8
-	ldr r0, [r0]
-	ldrb r0, [r0]
-	cmp r0, #0
-	bne _0800B9F0
-	ldr r0, _0800B9EC
-	ldrb r0, [r0, #2]
-	movs r2, #0
-	cmp r0, #1
-	bne _0800B9F8
-	movs r2, #1
-	b _0800B9F8
-	.align 2, 0
-_0800B9E8: .4byte sRfuManagerStatus
-_0800B9EC: .4byte sRfuLinkWork5
-_0800B9F0:
-	ldr r0, _0800BA04
-	ldrb r1, [r0, #3]
-	movs r1, #0
-	strb r1, [r0, #3]
-_0800B9F8:
-	adds r0, r2, #0
-	bl rfu_REQ_sendData
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0800BA04: .4byte sRfuLinkWork5
-	thumb_func_end rfu_REQ_sendData_wrapper
+	.section .text.b6781_after_rfu_req_senddata_wrapper, "ax", %progbits
+
 
 	thumb_func_start rfu_LMAN_initializeManager
 rfu_LMAN_initializeManager:
