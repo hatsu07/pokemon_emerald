@@ -4116,51 +4116,7 @@ _08020804:
 
 	.section .text.b6444_after_spritecb_textentryarrow, "ax", %progbits
 
-	thumb_func_start CreateRButtonSprites
-CreateRButtonSprites:
-	push {r4, r5, lr}
-	ldr r0, _08020888
-	movs r1, #8
-	movs r2, #0x98
-	movs r3, #3
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r5, _0802088C
-	ldr r2, [r5]
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	ldr r4, _08020890
-	adds r1, r1, r4
-	str r1, [r2, #0xc]
-	ldr r0, _08020894
-	movs r1, #0x20
-	movs r2, #0x98
-	movs r3, #4
-	bl CreateSprite
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, [r5]
-	lsls r1, r0, #4
-	adds r1, r1, r0
-	lsls r1, r1, #2
-	adds r1, r1, r4
-	str r1, [r2, #0x10]
-	adds r1, #0x3e
-	ldrb r0, [r1]
-	movs r2, #4
-	orrs r0, r2
-	strb r0, [r1]
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08020888: .4byte sUnionRoomChatSpriteTemplate_RButtonIcon
-_0802088C: .4byte sSpriteWork
-_08020890: .4byte gSprites
-_08020894: .4byte sUnionRoomChatSpriteTemplate_RButtonLabels
-	thumb_func_end CreateRButtonSprites
+	.section .text.b6795_after_createrbuttonsprites, "ax", %progbits
 
 	thumb_func_start UpdateRButtonLabel
 UpdateRButtonLabel:

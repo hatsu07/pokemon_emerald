@@ -270,6 +270,11 @@ add_agbcc_module(B6785_UNION_ROOM_CHAT_SHOWKEYBOARDSWAPMENU union_room_chat_b678
     SOURCE union_room_chat DEFINES B6785_UNION_ROOM_CHAT_SHOWKEYBOARDSWAPMENU
     SYMBOL_SIZES "ShowKeyboardSwapMenu=84")
 
+# batch6795: object/relocation-matched pure C at original ASM slot.
+add_agbcc_module(B6795_UNION_ROOM_CHAT_CREATERBUTTONSPRITES union_room_chat_b6795_createrbuttonsprites NO_APPEND
+    SOURCE union_room_chat DEFINES B6795_UNION_ROOM_CHAT_CREATERBUTTONSPRITES
+    SYMBOL_SIZES "CreateRButtonSprites=96")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -429,6 +434,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6490_after_createtextentrysprites)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6444_spritecb_textentryarrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6444_after_spritecb_textentryarrow)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6795_createrbuttonsprites.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6795_after_createrbuttonsprites)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -513,6 +520,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6785_display_printleaderleft.o"
         "${C_BUILD_DIR}/union_room_chat_b6785_display_printsavedthegame.o"
         "${C_BUILD_DIR}/union_room_chat_b6785_showkeyboardswapmenu.o"
+        "${C_BUILD_DIR}/union_room_chat_b6795_createrbuttonsprites.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -592,4 +600,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6785_display_printleaderleft.o"
         "${C_BUILD_DIR}/union_room_chat_b6785_display_printsavedthegame.o"
         "${C_BUILD_DIR}/union_room_chat_b6785_showkeyboardswapmenu.o"
+        "${C_BUILD_DIR}/union_room_chat_b6795_createrbuttonsprites.o"
     VERBATIM)

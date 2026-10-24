@@ -764,3 +764,22 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern void FillWindowPixelBuffer(u8,u8);extern void DrawTextBorderOuter(u8,u8,u8);extern void PrintMenuActionTextsAtTop(u8,u8,u8,u8,const void *);extern u8 GetCurrentKeyboardPage(void);extern void InitMenuNormal(u8,u8,u8,u8,u8,u8,u8);extern void PutWindowTilemap(u8);extern const u8 sKeyboardPageTitleTexts[];
 void ShowKeyboardSwapMenu(void){FillWindowPixelBuffer(3,17);DrawTextBorderOuter(3,1,13);PrintMenuActionTextsAtTop(3,1,13,6,sKeyboardPageTitleTexts);InitMenuNormal(3,1,0,0,13,6,(u8)GetCurrentKeyboardPage());PutWindowTilemap(3);}
 #endif /* B6785_UNION_ROOM_CHAT_SHOWKEYBOARDSWAPMENU */
+
+
+/* batch6795: CreateRButtonSprites, byte/relocation-matched C89 (batch6792). */
+#if defined(B6795_UNION_ROOM_CHAT_CREATERBUTTONSPRITES)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern u8 *sSpriteWork;
+extern u8 gSprites[];
+extern const u8 sUnionRoomChatSpriteTemplate_RButtonIcon[];
+extern const u8 sUnionRoomChatSpriteTemplate_RButtonLabels[];
+extern u8 CreateSprite(const void *, s16, s16, u8);
+
+void CreateRButtonSprites(void){u8 id; u8 *sprite; u8 *w; u8 **global=&sSpriteWork; u32 offset; id=CreateSprite(sUnionRoomChatSpriteTemplate_RButtonIcon,8,152,3);w=sSpriteWork; *(u8 **)(w+12)=gSprites+((u32)id*68); id=CreateSprite(sUnionRoomChatSpriteTemplate_RButtonLabels,32,152,4);*(u8 **)(sSpriteWork+16)=gSprites+((u32)id*68); sprite=gSprites+((u32)id*68);sprite[62]|=4;}
+#endif /* B6795_UNION_ROOM_CHAT_CREATERBUTTONSPRITES */
