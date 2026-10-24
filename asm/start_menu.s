@@ -1505,17 +1505,9 @@ _0809F8E2:
 _0809F8E8: .4byte gSpecialVar_Result
 	thumb_func_end SaveGameTask
 
-	thumb_func_start HideSaveMessageWindow
-HideSaveMessageWindow:
-	push {lr}
-	movs r0, #0
-	movs r1, #1
-	bl DrawDialogueFrame
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end HideSaveMessageWindow
 
+
+.section .text.b6900_start_menu_after_hide_save_message_window, "ax", %progbits
 	thumb_func_start HideSaveInfoWindow
 HideSaveInfoWindow:
 	push {lr}
