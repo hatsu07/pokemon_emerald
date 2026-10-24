@@ -3082,49 +3082,8 @@ _0801F94C:
 
 	.section .text.b6531_after_display_printexitingchat, "ax", %progbits
 
-	thumb_func_start Display_PrintLeaderLeft
-Display_PrintLeaderLeft:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801FA18
-	cmp r0, #1
-	beq _0801FA48
-	b _0801FA52
-_0801FA18:
-	bl DynamicPlaceholderTextUtil_Reset
-	bl GetReceivedPlayerName
-	adds r1, r0, #0
-	movs r0, #0
-	bl DynamicPlaceholderTextUtil_SetPlaceholderPtr
-	movs r0, #5
-	movs r1, #0
-	bl AddStdMessageWindow
-	ldr r0, _0801FA44
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x1e]
-	movs r1, #3
-	bl CopyWindowToVram
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	b _0801FA52
-	.align 2, 0
-_0801FA44: .4byte sDisplayWork
-_0801FA48:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0801FA54
-_0801FA52:
-	movs r0, #1
-_0801FA54:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_PrintLeaderLeft
+	.section .text.b6785_after_display_printleaderleft, "ax", %progbits
+
 
 	.section .text.b6773_after_display_asksavechat, "ax", %progbits
 
@@ -3135,50 +3094,8 @@ _0801FA54:
 	.section .text.b6715_after_display_printsavingdontturnoff, "ax", %progbits
 
 
-	thumb_func_start Display_PrintSavedTheGame
-Display_PrintSavedTheGame:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801FB50
-	cmp r0, #1
-	beq _0801FB84
-	b _0801FB8E
-_0801FB50:
-	bl DynamicPlaceholderTextUtil_Reset
-	ldr r0, _0801FB7C
-	ldr r1, [r0]
-	movs r0, #0
-	bl DynamicPlaceholderTextUtil_SetPlaceholderPtr
-	movs r0, #9
-	movs r1, #0
-	bl AddStdMessageWindow
-	ldr r0, _0801FB80
-	ldr r0, [r0]
-	ldrb r0, [r0, #0x1e]
-	movs r1, #3
-	bl CopyWindowToVram
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-	b _0801FB8E
-	.align 2, 0
-_0801FB7C: .4byte gSaveBlock2Ptr
-_0801FB80: .4byte sDisplayWork
-_0801FB84:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	b _0801FB90
-_0801FB8E:
-	movs r0, #1
-_0801FB90:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end Display_PrintSavedTheGame
+	.section .text.b6785_after_display_printsavedthegame, "ax", %progbits
+
 
 	.section .text.b6773_after_display_askconfirmleaderleave, "ax", %progbits
 
@@ -3679,45 +3596,8 @@ _080200D0:
 	.align 2, 0
 	thumb_func_end SlideKeyboardPageIn
 
-	thumb_func_start ShowKeyboardSwapMenu
-ShowKeyboardSwapMenu:
-	push {lr}
-	sub sp, #0xc
-	movs r0, #3
-	movs r1, #0x11
-	bl FillWindowPixelBuffer
-	movs r0, #3
-	movs r1, #1
-	movs r2, #0xd
-	bl DrawTextBorderOuter
-	ldr r0, _08020128
-	str r0, [sp]
-	movs r0, #3
-	movs r1, #1
-	movs r2, #0xd
-	movs r3, #6
-	bl PrintMenuActionTextsAtTop
-	bl GetCurrentKeyboardPage
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	movs r1, #0xd
-	str r1, [sp]
-	movs r1, #6
-	str r1, [sp, #4]
-	str r0, [sp, #8]
-	movs r0, #3
-	movs r1, #1
-	movs r2, #0
-	movs r3, #0
-	bl InitMenuNormal
-	movs r0, #3
-	bl PutWindowTilemap
-	add sp, #0xc
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08020128: .4byte sKeyboardPageTitleTexts
-	thumb_func_end ShowKeyboardSwapMenu
+	.section .text.b6785_after_showkeyboardswapmenu, "ax", %progbits
+
 
 	.section .text.b6442_after_hidekeyboardswapmenu, "ax", %progbits
 

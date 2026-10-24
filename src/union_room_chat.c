@@ -740,3 +740,27 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sDisplayWork;extern void SetBgTilemapBuffer(u32,const void *);
 void SetBgTilemapBuffers(void){SetBgTilemapBuffer(0,(sDisplayWork+0x128));SetBgTilemapBuffer(1,(sDisplayWork+0x928));SetBgTilemapBuffer(3,(sDisplayWork+0x1128));SetBgTilemapBuffer(2,(sDisplayWork+0x1928));}
 #endif /* B6778_UNION_ROOM_CHAT_SETBGTILEMAPBUFFERS */
+
+
+/* batch6785: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6785_UNION_ROOM_CHAT_DISPLAY_PRINTLEADERLEFT)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void DynamicPlaceholderTextUtil_Reset(void);extern void DynamicPlaceholderTextUtil_SetPlaceholderPtr(u8,const u8*);extern void AddStdMessageWindow(u8,u8);extern void CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);extern u8 *sDisplayWork;extern const u8 *GetReceivedPlayerName(void);
+u8 Display_PrintLeaderLeft(u8 *state){u8 *p=state;switch(*p){case 0:DynamicPlaceholderTextUtil_Reset();DynamicPlaceholderTextUtil_SetPlaceholderPtr(0,GetReceivedPlayerName());AddStdMessageWindow(5,0);CopyWindowToVram(sDisplayWork[0x1e],3);(*p)++;break;case 1:return IsDma3ManagerBusyWithBgCopy();}return 1;}
+#endif /* B6785_UNION_ROOM_CHAT_DISPLAY_PRINTLEADERLEFT */
+
+
+/* batch6785: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6785_UNION_ROOM_CHAT_DISPLAY_PRINTSAVEDTHEGAME)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void DynamicPlaceholderTextUtil_Reset(void);extern void DynamicPlaceholderTextUtil_SetPlaceholderPtr(u8,const u8*);extern void AddStdMessageWindow(u8,u8);extern void CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);extern u8 *sDisplayWork;extern u8 *gSaveBlock2Ptr;
+u8 Display_PrintSavedTheGame(u8 *state){u8 *p=state;switch(*p){case 0:DynamicPlaceholderTextUtil_Reset();DynamicPlaceholderTextUtil_SetPlaceholderPtr(0,gSaveBlock2Ptr);AddStdMessageWindow(9,0);CopyWindowToVram(sDisplayWork[0x1e],3);(*p)++;break;case 1:return IsDma3ManagerBusyWithBgCopy();}return 1;}
+#endif /* B6785_UNION_ROOM_CHAT_DISPLAY_PRINTSAVEDTHEGAME */
+
+
+/* batch6785: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6785_UNION_ROOM_CHAT_SHOWKEYBOARDSWAPMENU)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void FillWindowPixelBuffer(u8,u8);extern void DrawTextBorderOuter(u8,u8,u8);extern void PrintMenuActionTextsAtTop(u8,u8,u8,u8,const void *);extern u8 GetCurrentKeyboardPage(void);extern void InitMenuNormal(u8,u8,u8,u8,u8,u8,u8);extern void PutWindowTilemap(u8);extern const u8 sKeyboardPageTitleTexts[];
+void ShowKeyboardSwapMenu(void){FillWindowPixelBuffer(3,17);DrawTextBorderOuter(3,1,13);PrintMenuActionTextsAtTop(3,1,13,6,sKeyboardPageTitleTexts);InitMenuNormal(3,1,0,0,13,6,(u8)GetCurrentKeyboardPage());PutWindowTilemap(3);}
+#endif /* B6785_UNION_ROOM_CHAT_SHOWKEYBOARDSWAPMENU */
