@@ -20,3 +20,14 @@ u32 GetBerryCrushGame(void) { return sGame; }
 #endif
 
 #endif /* B6400 ROM-exact matching-C slices */
+
+/* JP: きのみクラッシュを終了し、コマンド結果0を返す。 */
+#if defined(B6879_BERRY_CRUSH_CMD_QUIT)
+typedef unsigned char B6879_CmdQuit_u8;
+extern void QuitBerryCrush(B6879_CmdQuit_u8);
+B6879_CmdQuit_u8 Cmd_Quit(void)
+{
+    QuitBerryCrush(0);
+    return 0;
+}
+#endif /* B6879_BERRY_CRUSH_CMD_QUIT */
