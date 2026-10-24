@@ -252,6 +252,10 @@ add_agbcc_module(B6773_UNION_ROOM_CHAT_DISPLAY_ASKCONFIRMLEADERLEAVE union_room_
     SOURCE union_room_chat DEFINES B6773_UNION_ROOM_CHAT_DISPLAY_ASKCONFIRMLEADERLEAVE
     SYMBOL_SIZES "Display_AskConfirmLeaderLeave=80")
 
+add_agbcc_module(B6776_UNION_ROOM_CHAT_DISPLAY_DESTROYYESNODIALOG union_room_chat_b6776_display_destroyyesnodialog NO_APPEND
+    SOURCE union_room_chat DEFINES B6776_UNION_ROOM_CHAT_DISPLAY_DESTROYYESNODIALOG
+    SYMBOL_SIZES "Display_DestroyYesNoDialog=68")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -339,6 +343,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6553_after_union_room_chat_display_movekeyboardcursor)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6773_display_askquitchatting.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6773_after_display_askquitchatting)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6776_display_destroyyesnodialog.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6776_after_display_destroyyesnodialog)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6531_display_returntokeyboard.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6531_after_display_returntokeyboard)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6713_display_animatekeyboardcursor.o\"(.text)\n"
@@ -480,6 +486,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6773_display_asksavechat.o"
         "${C_BUILD_DIR}/union_room_chat_b6773_display_askoverwritesave.o"
         "${C_BUILD_DIR}/union_room_chat_b6773_display_askconfirmleaderleave.o"
+        "${C_BUILD_DIR}/union_room_chat_b6776_display_destroyyesnodialog.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -554,4 +561,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6773_display_asksavechat.o"
         "${C_BUILD_DIR}/union_room_chat_b6773_display_askoverwritesave.o"
         "${C_BUILD_DIR}/union_room_chat_b6773_display_askconfirmleaderleave.o"
+        "${C_BUILD_DIR}/union_room_chat_b6776_display_destroyyesnodialog.o"
     VERBATIM)

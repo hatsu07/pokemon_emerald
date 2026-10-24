@@ -724,3 +724,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sDisplayWork;extern void AddStdMessageWindow(u8,u8);extern void AddYesNoMenuAt(u8,u8,u8);extern void CopyWindowToVram(u8,u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);
 u8 Display_AskConfirmLeaderLeave(u8 *s){switch(*s){case 0:AddStdMessageWindow(10,0);AddYesNoMenuAt(23,10,1);CopyWindowToVram(sDisplayWork[0x1e],3);(*s)++;break;case 1:return ((u8)IsDma3ManagerBusyWithBgCopy());}return 1;}
 #endif /* B6773_UNION_ROOM_CHAT_DISPLAY_ASKCONFIRMLEADERLEAVE */
+
+
+/* batch6776: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6776_UNION_ROOM_CHAT_DISPLAY_DESTROYYESNODIALOG)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void HideStdMessageWindow(void);extern void HideYesNoMenuWindow(void);extern void CopyBgTilemapBufferToVram(u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);extern void DestroyStdMessageWindow(void);extern void DestroyYesNoMenuWindow(void);
+u8 Display_DestroyYesNoDialog(u8 *state){switch(*state){case 0:HideStdMessageWindow();HideYesNoMenuWindow();CopyBgTilemapBufferToVram(0);break;case 1:if(!IsDma3ManagerBusyWithBgCopy()){DestroyStdMessageWindow();DestroyYesNoMenuWindow();return 0;}return 1;}(*state)++;return 1;}
+#endif /* B6776_UNION_ROOM_CHAT_DISPLAY_DESTROYYESNODIALOG */

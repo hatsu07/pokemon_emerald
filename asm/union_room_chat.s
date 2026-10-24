@@ -2735,42 +2735,8 @@ _0801F5DC:
 	.section .text.b6773_after_display_askquitchatting, "ax", %progbits
 
 
-	thumb_func_start Display_DestroyYesNoDialog
-Display_DestroyYesNoDialog:
-	push {r4, lr}
-	adds r4, r0, #0
-	ldrb r0, [r4]
-	cmp r0, #0
-	beq _0801F64C
-	cmp r0, #1
-	beq _0801F65C
-	b _0801F672
-_0801F64C:
-	bl HideStdMessageWindow
-	bl HideYesNoMenuWindow
-	movs r0, #0
-	bl CopyBgTilemapBufferToVram
-	b _0801F672
-_0801F65C:
-	bl IsDma3ManagerBusyWithBgCopy
-	lsls r0, r0, #0x18
-	cmp r0, #0
-	bne _0801F678
-	bl DestroyStdMessageWindow
-	bl DestroyYesNoMenuWindow
-	movs r0, #0
-	b _0801F67A
-_0801F672:
-	ldrb r0, [r4]
-	adds r0, #1
-	strb r0, [r4]
-_0801F678:
-	movs r0, #1
-_0801F67A:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end Display_DestroyYesNoDialog
+	.section .text.b6776_after_display_destroyyesnodialog, "ax", %progbits
+
 
 	thumb_func_start Display_UpdateMessageBuffer
 Display_UpdateMessageBuffer:
