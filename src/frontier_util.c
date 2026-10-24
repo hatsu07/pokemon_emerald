@@ -427,3 +427,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u16 VarGet(u16);extern const u8 sFrontierBrainObjEventGfx[];
 u8 IsFrontierBrainFemale(void){u16 i=VarGet(0x40cf);const u8 *p=sFrontierBrainObjEventGfx;u32 j=(i*2);p+=1;return p[j];}
 #endif /* B6726_FRONTIER_UTIL_ISFRONTIERBRAINFEMALE */
+
+
+/* batch6734: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6734_FRONTIER_UTIL_SHOWRANKINGHALLRECORDSWINDOW)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 gRecordsWindowId;extern const u8 sRankingHallRecordsWindowTemplate[];extern u16 gSpecialVar_0x8005;extern u8 AddWindow(const void *);extern void ClearStdWindowAndFrame(u8,u8);extern void FillWindowPixelBuffer(u8,u8);extern void DomePrintPrevOrCurrentStreak(u16,u8);extern void PutWindowTilemap(u8);extern void CopyWindowToVram(u8,u8);
+void ShowRankingHallRecordsWindow(void){gRecordsWindowId=(u8)AddWindow(sRankingHallRecordsWindowTemplate);ClearStdWindowAndFrame(gRecordsWindowId,0);FillWindowPixelBuffer(gRecordsWindowId,0x11);DomePrintPrevOrCurrentStreak(gSpecialVar_0x8005,0);PutWindowTilemap(gRecordsWindowId);CopyWindowToVram(gRecordsWindowId,3);}
+#endif /* B6734_FRONTIER_UTIL_SHOWRANKINGHALLRECORDSWINDOW */

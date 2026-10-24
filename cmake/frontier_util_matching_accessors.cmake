@@ -130,6 +130,10 @@ add_agbcc_module(B6726_FRONTIER_UTIL_ISFRONTIERBRAINFEMALE frontier_util_b6726_i
     SOURCE frontier_util DEFINES B6726_FRONTIER_UTIL_ISFRONTIERBRAINFEMALE
     SYMBOL_SIZES "IsFrontierBrainFemale=32")
 
+add_agbcc_module(B6734_FRONTIER_UTIL_SHOWRANKINGHALLRECORDSWINDOW frontier_util_b6734_showrankinghallrecordswindow NO_APPEND
+    SOURCE frontier_util DEFINES B6734_FRONTIER_UTIL_SHOWRANKINGHALLRECORDSWINDOW
+    SYMBOL_SIZES "ShowRankingHallRecordsWindow=72")
+
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -195,6 +199,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6480_after_getfrontierbraintrainerclass)\n"
     "    \"${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.frontier_util_after_getfrontierbraintrainerpicindex)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6734_showrankinghallrecordswindow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6734_after_showrankinghallrecordswindow)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6520_scrollrankinghallrecordswindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6520_after_scrollrankinghallrecordswindow)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6686_printhyphens.o\"(.text)\n"
@@ -262,6 +268,7 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6686_printhyphens.o"
         "${C_BUILD_DIR}/frontier_util_b6686_frontierutil_getfrontierbraintrainerclass.o"
         "${C_BUILD_DIR}/frontier_util_b6726_isfrontierbrainfemale.o"
+        "${C_BUILD_DIR}/frontier_util_b6734_showrankinghallrecordswindow.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -304,4 +311,5 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6686_printhyphens.o"
         "${C_BUILD_DIR}/frontier_util_b6686_frontierutil_getfrontierbraintrainerclass.o"
         "${C_BUILD_DIR}/frontier_util_b6726_isfrontierbrainfemale.o"
+        "${C_BUILD_DIR}/frontier_util_b6734_showrankinghallrecordswindow.o"
     VERBATIM)

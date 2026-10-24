@@ -5235,36 +5235,8 @@ _081A468C:
 	.align 2, 0
 	thumb_func_end DomePrintPrevOrCurrentStreak
 
-	thumb_func_start ShowRankingHallRecordsWindow
-ShowRankingHallRecordsWindow:
-	push {r4, lr}
-	ldr r4, _081A46D8
-	ldr r0, _081A46DC
-	bl AddWindow
-	strb r0, [r4]
-	ldrb r0, [r4]
-	movs r1, #0
-	bl ClearStdWindowAndFrame
-	ldrb r0, [r4]
-	movs r1, #0x11
-	bl FillWindowPixelBuffer
-	ldr r0, _081A46E0
-	ldrh r0, [r0]
-	movs r1, #0
-	bl DomePrintPrevOrCurrentStreak
-	ldrb r0, [r4]
-	bl PutWindowTilemap
-	ldrb r0, [r4]
-	movs r1, #3
-	bl CopyWindowToVram
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081A46D8: .4byte gRecordsWindowId
-_081A46DC: .4byte sRankingHallRecordsWindowTemplate
-_081A46E0: .4byte gSpecialVar_0x8005
-	thumb_func_end ShowRankingHallRecordsWindow
+	.section .text.b6734_after_showrankinghallrecordswindow, "ax", %progbits
+
 
 	.section .text.b6520_after_scrollrankinghallrecordswindow, "ax", %progbits
 
