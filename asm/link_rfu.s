@@ -5825,45 +5825,8 @@ _0800EB70: .4byte 0x000008D4
 _0800EB74: .4byte 0x000008F2
 	thumb_func_end UpdateBackupQueue
 
-	thumb_func_start IsRfuRecvQueueEmpty
-IsRfuRecvQueueEmpty:
-	push {r4, lr}
-	ldr r0, _0800EB88
-	ldr r0, [r0]
-	ldrb r0, [r0, #6]
-	cmp r0, #0
-	bne _0800EB8C
-_0800EB84:
-	movs r0, #0
-	b _0800EBAC
-	.align 2, 0
-_0800EB88: .4byte sRfuManagerStatus
-_0800EB8C:
-	movs r3, #0
-	ldr r4, _0800EBB4
-_0800EB90:
-	movs r2, #0
-	lsls r0, r3, #4
-	adds r1, r0, r4
-_0800EB96:
-	ldrh r0, [r1]
-	cmp r0, #0
-	bne _0800EB84
-	adds r1, #2
-	adds r2, #1
-	cmp r2, #6
-	ble _0800EB96
-	adds r3, #1
-	cmp r3, #4
-	ble _0800EB90
-	movs r0, #1
-_0800EBAC:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0800EBB4: .4byte sLinkWork23
-	thumb_func_end IsRfuRecvQueueEmpty
+	.section .text.b6749_after_isrfurecvqueueempty, "ax", %progbits
+
 
 	thumb_func_start RfuMain1_Parent
 RfuMain1_Parent:

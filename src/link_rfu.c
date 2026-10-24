@@ -1067,3 +1067,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 sRfuLinkWork8[];extern u16 sRfuLinkWork5[];
 void RfuSetErrorParams(u32 x){u8 *p=(u8*)sRfuLinkWork8;if(!p[0xee]){*(u16*)(p+0x10)=sRfuLinkWork5[10];*(u16*)(p+0x12)=sRfuLinkWork5[11];*(u16*)(p+0x0a)=x;(void)*(volatile u8*)(p+0xee);p[0xee]=1;}}
 #endif /* B6737_LINK_RFU_RFUSETERRORPARAMS */
+
+
+/* batch6749: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6749_LINK_RFU_ISRFURECVQUEUEEMPTY)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sRfuManagerStatus;extern u16 sLinkWork23[];
+u8 IsRfuRecvQueueEmpty(void){s32 i;s32 j;if(sRfuManagerStatus[6]==0)return 0;for(i=0;i<=4;i++)for(j=0;j<=6;j++)if(*(u16*)((u8*)sLinkWork23+i*16+j*2)!=0)return 0;return 1;}
+#endif /* B6749_LINK_RFU_ISRFURECVQUEUEEMPTY */
