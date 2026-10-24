@@ -3933,40 +3933,8 @@ _080205A0: .4byte gScanlineEffectRegBuffers
 _080205A4: .4byte 0x1000090
 _080205A8: .4byte 0x1000010
 	thumb_func_end FinishSlidingKeyboard
+	.section .text.b6808_after_tryallocsprites, "ax", %progbits
 
-	thumb_func_start TryAllocSprites
-TryAllocSprites:
-	push {r4, r5, lr}
-	movs r5, #0
-	ldr r4, _080205D8
-_080205B2:
-	adds r0, r4, #0
-	bl LoadCompressedSpriteSheet
-	adds r4, #8
-	adds r5, #1
-	cmp r5, #4
-	bls _080205B2
-	ldr r0, _080205DC
-	bl LoadSpritePalette
-	ldr r4, _080205E0
-	movs r0, #0x18
-	bl Alloc
-	str r0, [r4]
-	cmp r0, #0
-	beq _080205E4
-	movs r0, #1
-	b _080205E6
-	.align 2, 0
-_080205D8: .4byte sUnionRoomChatSpriteSheets
-_080205DC: .4byte sUnionRoomChatSpritePalette
-_080205E0: .4byte sSpriteWork
-_080205E4:
-	movs r0, #0
-_080205E6:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end TryAllocSprites
 
 	.section .text.b6426_after_freesprites, "ax", %progbits
 

@@ -280,6 +280,11 @@ add_agbcc_module(B6806_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYCURSOR union_room_chat_
     SOURCE union_room_chat DEFINES B6806_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYCURSOR
     SYMBOL_SIZES "SpriteCB_TextEntryCursor=56")
 
+# batch6808: object/relocation-matched pure C at original ASM slot.
+add_agbcc_module(B6808_UNION_ROOM_CHAT_TRYALLOCSPRITES union_room_chat_b6808_tryallocsprites NO_APPEND
+    SOURCE union_room_chat DEFINES B6808_UNION_ROOM_CHAT_TRYALLOCSPRITES
+    SYMBOL_SIZES "TryAllocSprites=64")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -425,6 +430,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6520_after_drawkeyboardwindow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6550_loadkeyboardswapwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6550_after_loadkeyboardswapwindow)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6808_tryallocsprites.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6808_after_tryallocsprites)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6426_freesprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6426_after_freesprites)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6470_createkeyboardcursorsprite.o\"(.text)\n"
@@ -529,6 +536,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6785_showkeyboardswapmenu.o"
         "${C_BUILD_DIR}/union_room_chat_b6795_createrbuttonsprites.o"
         "${C_BUILD_DIR}/union_room_chat_b6806_spritecb_textentrycursor.o"
+        "${C_BUILD_DIR}/union_room_chat_b6808_tryallocsprites.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -610,4 +618,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6785_showkeyboardswapmenu.o"
         "${C_BUILD_DIR}/union_room_chat_b6795_createrbuttonsprites.o"
         "${C_BUILD_DIR}/union_room_chat_b6806_spritecb_textentrycursor.o"
+        "${C_BUILD_DIR}/union_room_chat_b6808_tryallocsprites.o"
     VERBATIM)

@@ -798,3 +798,24 @@ extern s32 GetTextEntryCursorPosition(void);
 
 void SpriteCB_TextEntryCursor(u8 * sprite){s32 idx=GetTextEntryCursorPosition();if(idx==15){((u8*)sprite)[62]|=4;}else{u8 b=((u8*)sprite)[62];s32 a=-5;a&=b;((u8*)sprite)[62]=a;*(u16*)((u8*)sprite+32)=(idx<<3)+76;}}
 #endif /* B6806_UNION_ROOM_CHAT_SPRITECB_TEXTENTRYCURSOR */
+
+
+/* batch6808: TryAllocSprites, exact C89 object proved in batch6807. */
+#if defined(B6808_UNION_ROOM_CHAT_TRYALLOCSPRITES)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+struct SpriteSheet {const void *data;u16 size;u16 tag;};
+extern const struct SpriteSheet sUnionRoomChatSpriteSheets[];
+extern const u8 sUnionRoomChatSpritePalette[];
+extern void LoadCompressedSpriteSheet(const void*);
+extern void LoadSpritePalette(const void*);
+extern void *Alloc(u32);
+extern u8 * sSpriteWork;
+
+u8 TryAllocSprites(void){u32 i;for(i=0;i<5;i++){LoadCompressedSpriteSheet(&sUnionRoomChatSpriteSheets[i]);}LoadSpritePalette(sUnionRoomChatSpritePalette);sSpriteWork=Alloc(24);if(!(sSpriteWork)){return 0;}return 1;}
+#endif /* B6808_UNION_ROOM_CHAT_TRYALLOCSPRITES */
