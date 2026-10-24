@@ -272,16 +272,8 @@ _080B4208: .4byte 0x41C64E6D
 _080B420C: .4byte 0x3039
 	thumb_func_end FeebasRandom
 
-	thumb_func_start FeebasSeedRng
-FeebasSeedRng:
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	ldr r1, _080B421C
-	str r0, [r1]
-	bx lr
-	.align 2, 0
-_080B421C: .4byte sFeebasRngValue
-	thumb_func_end FeebasSeedRng
+.section .text.b6905_wild_encounter_after_feebas_seed_rng, "ax", %progbits
+
 
 	thumb_func_start ChooseWildMonIndex_Land
 ChooseWildMonIndex_Land:
