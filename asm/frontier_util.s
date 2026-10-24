@@ -5529,23 +5529,8 @@ _081A49A0: .4byte gTrainers
 _081A49A4: .4byte sFrontierBrainTrainerIds
 	thumb_func_end CopyFrontierBrainTrainerName
 
-	thumb_func_start IsFrontierBrainFemale
-IsFrontierBrainFemale:
-	push {lr}
-	ldr r0, _081A49C0
-	bl VarGet
-	lsls r0, r0, #0x10
-	ldr r1, _081A49C4
-	lsrs r0, r0, #0xf
-	adds r1, #1
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	pop {r1}
-	bx r1
-	.align 2, 0
-_081A49C0: .4byte 0x000040CF
-_081A49C4: .4byte sFrontierBrainObjEventGfx
-	thumb_func_end IsFrontierBrainFemale
+	.section .text.b6726_after_isfrontierbrainfemale, "ax", %progbits
+
 
 	.section .text.b6458_after_setfrontierbraineventobjgfx_2, "ax", %progbits
 

@@ -126,6 +126,10 @@ add_agbcc_module(B6686_FRONTIER_UTIL_FRONTIERUTIL_GETFRONTIERBRAINTRAINERCLASS f
     SOURCE frontier_util DEFINES B6686_FRONTIER_UTIL_FRONTIERUTIL_GETFRONTIERBRAINTRAINERCLASS
     SYMBOL_SIZES "FrontierUtil_GetFrontierBrainTrainerClass=76")
 
+add_agbcc_module(B6726_FRONTIER_UTIL_ISFRONTIERBRAINFEMALE frontier_util_b6726_isfrontierbrainfemale NO_APPEND
+    SOURCE frontier_util DEFINES B6726_FRONTIER_UTIL_ISFRONTIERBRAINFEMALE
+    SYMBOL_SIZES "IsFrontierBrainFemale=32")
+
 set(B5771_FRONTIER_UTIL_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/frontier_util_matching_partial.ld")
 file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -197,6 +201,8 @@ file(WRITE "${B5771_FRONTIER_UTIL_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6686_after_printhyphens)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6686_frontierutil_getfrontierbraintrainerclass.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6686_after_frontierutil_getfrontierbraintrainerclass)\n"
+    "    \"${C_BUILD_DIR}/frontier_util_b6726_isfrontierbrainfemale.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6726_after_isfrontierbrainfemale)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6458_setfrontierbraineventobjgfx_2.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/frontier_util.o\"(.text.b6458_after_setfrontierbraineventobjgfx_2)\n"
     "    \"${C_BUILD_DIR}/frontier_util_b6681_getfrontierbrainmonspecies.o\"(.text)\n"
@@ -255,6 +261,7 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6683_pyramidprintrecordstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6686_printhyphens.o"
         "${C_BUILD_DIR}/frontier_util_b6686_frontierutil_getfrontierbraintrainerclass.o"
+        "${C_BUILD_DIR}/frontier_util_b6726_isfrontierbrainfemale.o"
     DEPENDS "${ASM_BUILD_DIR}/frontier_util.o"
         "${C_BUILD_DIR}/frontier_util_setfrontiertrainers.o"
         "${C_BUILD_DIR}/frontier_util_getfrontierbraintrainerpicindex.o"
@@ -296,4 +303,5 @@ add_custom_command(
         "${C_BUILD_DIR}/frontier_util_b6683_pyramidprintrecordstreak.o"
         "${C_BUILD_DIR}/frontier_util_b6686_printhyphens.o"
         "${C_BUILD_DIR}/frontier_util_b6686_frontierutil_getfrontierbraintrainerclass.o"
+        "${C_BUILD_DIR}/frontier_util_b6726_isfrontierbrainfemale.o"
     VERBATIM)
