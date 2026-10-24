@@ -998,38 +998,8 @@ _0802AF8A:
 	bx r1
 	thumb_func_end GameIntro_Leader
 
-	thumb_func_start GameIntro_Member
-GameIntro_Member:
-	push {r4, lr}
-	ldr r4, _0802AFA4
-	ldr r0, [r4]
-	ldrh r0, [r0, #8]
-	cmp r0, #0
-	beq _0802AFA8
-	cmp r0, #1
-	beq _0802AFBE
-	movs r0, #1
-	b _0802AFC2
-	.align 2, 0
-_0802AFA4: .4byte sPokemonJump
-_0802AFA8:
-	movs r0, #0
-	bl SetLinkTimeInterval
-	ldr r1, [r4]
-	adds r0, r1, #0
-	adds r0, #0x72
-	ldrh r0, [r0]
-	str r0, [r1, #0x24]
-	ldrh r0, [r1, #8]
-	adds r0, #1
-	strh r0, [r1, #8]
-_0802AFBE:
-	bl DoPokemonJumpIntro
-_0802AFC2:
-	pop {r4}
-	pop {r1}
-	bx r1
-	thumb_func_end GameIntro_Member
+	.section .text.b6756_after_gameintro_member, "ax", %progbits
+
 
 	thumb_func_start WaitRound_Leader
 WaitRound_Leader:
@@ -5030,37 +5000,8 @@ _0802D416:
 	.align 2, 0
 	thumb_func_end Msg_PokemonJumpCommunicationStandby
 
-	thumb_func_start DoPokeJumpCountdown
-DoPokeJumpCountdown:
-	push {r4, r5, lr}
-	ldr r5, _0802D434
-	ldr r0, [r5]
-	ldrh r4, [r0, #4]
-	cmp r4, #0
-	beq _0802D438
-	cmp r4, #1
-	beq _0802D446
-	b _0802D452
-	.align 2, 0
-_0802D434: .4byte sPokemonJumpGfx
-_0802D438:
-	bl StartPokeJumpCountdown
-	ldr r1, [r5]
-	ldrh r0, [r1, #4]
-	adds r0, #1
-	strh r0, [r1, #4]
-	b _0802D452
-_0802D446:
-	bl IsPokeJumpCountdownRunning
-	cmp r0, #0
-	bne _0802D452
-	ldr r0, [r5]
-	str r4, [r0]
-_0802D452:
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	thumb_func_end DoPokeJumpCountdown
+	.section .text.b6756_after_dopokejumpcountdown, "ax", %progbits
+
 
 	.section .text.b6406_after_setupresetvinegfx, "ax", %progbits
 

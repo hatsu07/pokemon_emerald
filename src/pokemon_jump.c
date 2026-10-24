@@ -984,3 +984,19 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sPokemonJump;
 u8 AllPlayersJumpedOrHit(void){u8 *p=sPokemonJump;u8 n=p[5];s32 i;s32 seen=0;for(i=0;i<n;i++){if(*(u32*)(p+0x82f8+i*36))seen++;}return (seen==n);}
 #endif /* B6754_POKEMON_JUMP_ALLPLAYERSJUMPEDORHIT */
+
+
+/* batch6756: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6756_POKEMON_JUMP_GAMEINTRO_MEMBER)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJump;extern void SetLinkTimeInterval(u8);extern u32 DoPokemonJumpIntro(void);
+u32 GameIntro_Member(void){u16 state=*(u16*)(sPokemonJump+8);u8 *p=sPokemonJump;if(state==0){SetLinkTimeInterval(0);p=sPokemonJump;*(u32*)(p+0x24)=*(u16*)(p+0x72);*(u16*)(p+8)+=1;}else if(state!=1)return 1;return DoPokemonJumpIntro();}
+#endif /* B6756_POKEMON_JUMP_GAMEINTRO_MEMBER */
+
+
+/* batch6756: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6756_POKEMON_JUMP_DOPOKEJUMPCOUNTDOWN)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJumpGfx;extern void StartPokeJumpCountdown(void);extern u32 IsPokeJumpCountdownRunning(void);
+void DoPokeJumpCountdown(void){u8 *p=sPokemonJumpGfx;u16 st=*(u16*)(p+4);switch(st){case 0:StartPokeJumpCountdown();{u8 *q=sPokemonJumpGfx;*(u16*)(q+4)=*(u16*)(q+4)+1;}break;case 1:if(IsPokeJumpCountdownRunning()==0){u8 *q=sPokemonJumpGfx;*(u32*)q=1;}break;default:break;}}
+#endif /* B6756_POKEMON_JUMP_DOPOKEJUMPCOUNTDOWN */

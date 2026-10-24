@@ -288,6 +288,13 @@ add_agbcc_module(B6754_POKEMON_JUMP_ALLPLAYERSJUMPEDORHIT pokemon_jump_b6754_all
     SOURCE pokemon_jump DEFINES B6754_POKEMON_JUMP_ALLPLAYERSJUMPEDORHIT
     SYMBOL_SIZES "AllPlayersJumpedOrHit=60")
 
+add_agbcc_module(B6756_POKEMON_JUMP_GAMEINTRO_MEMBER pokemon_jump_b6756_gameintro_member NO_APPEND
+    SOURCE pokemon_jump DEFINES B6756_POKEMON_JUMP_GAMEINTRO_MEMBER
+    SYMBOL_SIZES "GameIntro_Member=56")
+add_agbcc_module(B6756_POKEMON_JUMP_DOPOKEJUMPCOUNTDOWN pokemon_jump_b6756_dopokejumpcountdown NO_APPEND
+    SOURCE pokemon_jump DEFINES B6756_POKEMON_JUMP_DOPOKEJUMPCOUNTDOWN
+    SYMBOL_SIZES "DoPokeJumpCountdown=56")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -309,6 +316,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6713_after_setlinktimeinterval)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6495_sendlinkdata_leader.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6495_after_sendlinkdata_leader)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6756_gameintro_member.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6756_after_gameintro_member)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6522_gameround_member.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6522_after_gameround_member)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6695_giveprize_member.o\"(.text)\n"
@@ -409,6 +418,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6699_after_setuppokejumpgfxfunc)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6480_task_runpokejumpgfxfunc.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6480_after_task_runpokejumpgfxfunc)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6756_dopokejumpcountdown.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6756_after_dopokejumpcountdown)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6406_setupresetvinegfx.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6406_after_setupresetvinegfx)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6492_clearmessagewindow.o\"(.text)\n"
@@ -564,6 +575,8 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6730_hasenoughscoreforprize.o"
         "${C_BUILD_DIR}/pokemon_jump_b6742_updatevineswing.o"
         "${C_BUILD_DIR}/pokemon_jump_b6754_allplayersjumpedorhit.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6756_gameintro_member.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6756_dopokejumpcountdown.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -654,4 +667,6 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6730_hasenoughscoreforprize.o"
         "${C_BUILD_DIR}/pokemon_jump_b6742_updatevineswing.o"
         "${C_BUILD_DIR}/pokemon_jump_b6754_allplayersjumpedorhit.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6756_gameintro_member.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6756_dopokejumpcountdown.o"
     VERBATIM)
