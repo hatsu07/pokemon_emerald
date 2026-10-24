@@ -732,3 +732,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern void HideStdMessageWindow(void);extern void HideYesNoMenuWindow(void);extern void CopyBgTilemapBufferToVram(u8);extern u8 IsDma3ManagerBusyWithBgCopy(void);extern void DestroyStdMessageWindow(void);extern void DestroyYesNoMenuWindow(void);
 u8 Display_DestroyYesNoDialog(u8 *state){switch(*state){case 0:HideStdMessageWindow();HideYesNoMenuWindow();CopyBgTilemapBufferToVram(0);break;case 1:if(!IsDma3ManagerBusyWithBgCopy()){DestroyStdMessageWindow();DestroyYesNoMenuWindow();return 0;}return 1;}(*state)++;return 1;}
 #endif /* B6776_UNION_ROOM_CHAT_DISPLAY_DESTROYYESNODIALOG */
+
+
+/* batch6778: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6778_UNION_ROOM_CHAT_SETBGTILEMAPBUFFERS)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sDisplayWork;extern void SetBgTilemapBuffer(u32,const void *);
+void SetBgTilemapBuffers(void){SetBgTilemapBuffer(0,(sDisplayWork+0x128));SetBgTilemapBuffer(1,(sDisplayWork+0x928));SetBgTilemapBuffer(3,(sDisplayWork+0x1128));SetBgTilemapBuffer(2,(sDisplayWork+0x1928));}
+#endif /* B6778_UNION_ROOM_CHAT_SETBGTILEMAPBUFFERS */

@@ -3800,40 +3800,8 @@ ResetGpuBgState:
 _08020250: .4byte 0x000040F0
 	thumb_func_end ResetGpuBgState
 
-	thumb_func_start SetBgTilemapBuffers
-SetBgTilemapBuffers:
-	push {r4, lr}
-	ldr r4, _08020290
-	ldr r1, [r4]
-	movs r0, #0x94
-	lsls r0, r0, #1
-	adds r1, r1, r0
-	movs r0, #0
-	bl SetBgTilemapBuffer
-	ldr r1, [r4]
-	ldr r0, _08020294
-	adds r1, r1, r0
-	movs r0, #1
-	bl SetBgTilemapBuffer
-	ldr r1, [r4]
-	ldr r0, _08020298
-	adds r1, r1, r0
-	movs r0, #3
-	bl SetBgTilemapBuffer
-	ldr r1, [r4]
-	ldr r0, _0802029C
-	adds r1, r1, r0
-	movs r0, #2
-	bl SetBgTilemapBuffer
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08020290: .4byte sDisplayWork
-_08020294: .4byte 0x928
-_08020298: .4byte 0x1128
-_0802029C: .4byte 0x1928
-	thumb_func_end SetBgTilemapBuffers
+	.section .text.b6778_after_setbgtilemapbuffers, "ax", %progbits
+
 
 	.section .text.b6520_after_clearbg0, "ax", %progbits
 

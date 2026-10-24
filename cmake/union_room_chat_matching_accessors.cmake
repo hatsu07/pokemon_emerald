@@ -256,6 +256,10 @@ add_agbcc_module(B6776_UNION_ROOM_CHAT_DISPLAY_DESTROYYESNODIALOG union_room_cha
     SOURCE union_room_chat DEFINES B6776_UNION_ROOM_CHAT_DISPLAY_DESTROYYESNODIALOG
     SYMBOL_SIZES "Display_DestroyYesNoDialog=68")
 
+add_agbcc_module(B6778_UNION_ROOM_CHAT_SETBGTILEMAPBUFFERS union_room_chat_b6778_setbgtilemapbuffers NO_APPEND
+    SOURCE union_room_chat DEFINES B6778_UNION_ROOM_CHAT_SETBGTILEMAPBUFFERS
+    SYMBOL_SIZES "SetBgTilemapBuffers=76")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -381,6 +385,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6442_after_hidekeyboardswapmenu)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6628_printchatmessage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6627_after_union_room_chat_printchatmessage)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6778_setbgtilemapbuffers.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6778_after_setbgtilemapbuffers)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6520_clearbg0.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6520_after_clearbg0)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6721_loadkeyboardwindowgfx.o\"(.text)\n"
@@ -487,6 +493,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6773_display_askoverwritesave.o"
         "${C_BUILD_DIR}/union_room_chat_b6773_display_askconfirmleaderleave.o"
         "${C_BUILD_DIR}/union_room_chat_b6776_display_destroyyesnodialog.o"
+        "${C_BUILD_DIR}/union_room_chat_b6778_setbgtilemapbuffers.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -562,4 +569,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6773_display_askoverwritesave.o"
         "${C_BUILD_DIR}/union_room_chat_b6773_display_askconfirmleaderleave.o"
         "${C_BUILD_DIR}/union_room_chat_b6776_display_destroyyesnodialog.o"
+        "${C_BUILD_DIR}/union_room_chat_b6778_setbgtilemapbuffers.o"
     VERBATIM)
