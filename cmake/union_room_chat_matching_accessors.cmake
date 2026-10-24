@@ -285,6 +285,11 @@ add_agbcc_module(B6808_UNION_ROOM_CHAT_TRYALLOCSPRITES union_room_chat_b6808_try
     SOURCE union_room_chat DEFINES B6808_UNION_ROOM_CHAT_TRYALLOCSPRITES
     SYMBOL_SIZES "TryAllocSprites=64")
 
+# batch6810: byte- and relocation-exact pure C at original ASM slot.
+add_agbcc_module(B6810_UNION_ROOM_CHAT_INITSCANLINEEFFECT union_room_chat_b6810_initscanlineeffect NO_APPEND
+    SOURCE union_room_chat DEFINES B6810_UNION_ROOM_CHAT_INITSCANLINEEFFECT
+    SYMBOL_SIZES "InitScanlineEffect=80")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -430,6 +435,8 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6520_after_drawkeyboardwindow)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6550_loadkeyboardswapwindow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6550_after_loadkeyboardswapwindow)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6810_after_initscanlineeffect)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6808_tryallocsprites.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6808_after_tryallocsprites)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6426_freesprites.o\"(.text)\n"
@@ -537,6 +544,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6795_createrbuttonsprites.o"
         "${C_BUILD_DIR}/union_room_chat_b6806_spritecb_textentrycursor.o"
         "${C_BUILD_DIR}/union_room_chat_b6808_tryallocsprites.o"
+        "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
     DEPENDS "${ASM_BUILD_DIR}/union_room_chat.o"
         "${C_BUILD_DIR}/union_room_chat_getcurrentkeyboardpage.o"
         "${C_BUILD_DIR}/union_room_chat_getmessageentrybuffer.o"
@@ -619,4 +627,5 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6795_createrbuttonsprites.o"
         "${C_BUILD_DIR}/union_room_chat_b6806_spritecb_textentrycursor.o"
         "${C_BUILD_DIR}/union_room_chat_b6808_tryallocsprites.o"
+        "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
     VERBATIM)

@@ -3795,43 +3795,8 @@ _08020458: .4byte 0x2128
 	thumb_func_end LoadTextEntryWindow
 
 	.section .text.b6550_after_loadkeyboardswapwindow, "ax", %progbits
+	.section .text.b6810_after_initscanlineeffect, "ax", %progbits
 
-	thumb_func_start InitScanlineEffect
-InitScanlineEffect:
-	push {lr}
-	sub sp, #0x10
-	ldr r0, _080204C8
-	str r0, [sp, #4]
-	ldr r0, _080204CC
-	str r0, [sp]
-	mov r2, sp
-	movs r1, #0
-	movs r0, #1
-	strb r0, [r2, #8]
-	mov r0, sp
-	strb r1, [r0, #9]
-	ldr r0, _080204D0
-	ldr r0, [r0]
-	strh r1, [r0, #0x20]
-	str r1, [sp, #0xc]
-	add r0, sp, #0xc
-	ldr r1, _080204D4
-	ldr r2, _080204D8
-	bl CpuFastSet
-	ldr r0, [sp]
-	ldr r1, [sp, #4]
-	ldr r2, [sp, #8]
-	bl ScanlineEffect_SetParams
-	add sp, #0x10
-	pop {r0}
-	bx r0
-	.align 2, 0
-_080204C8: .4byte 0xA2600001
-_080204CC: .4byte REG_BG1HOFS
-_080204D0: .4byte sDisplayWork
-_080204D4: .4byte gScanlineEffectRegBuffers
-_080204D8: .4byte 0x010003C0
-	thumb_func_end InitScanlineEffect
 
 	thumb_func_start UpdateSlidingKeyboard
 UpdateSlidingKeyboard:

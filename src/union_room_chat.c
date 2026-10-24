@@ -819,3 +819,22 @@ extern u8 * sSpriteWork;
 
 u8 TryAllocSprites(void){u32 i;for(i=0;i<5;i++){LoadCompressedSpriteSheet(&sUnionRoomChatSpriteSheets[i]);}LoadSpritePalette(sUnionRoomChatSpritePalette);sSpriteWork=Alloc(24);if(!(sSpriteWork)){return 0;}return 1;}
 #endif /* B6808_UNION_ROOM_CHAT_TRYALLOCSPRITES */
+
+
+/* batch6810: InitScanlineEffect, pure C object proved in batch6809. */
+#if defined(B6810_UNION_ROOM_CHAT_INITSCANLINEEFFECT)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+struct ScanlineParams {u32 dst;u32 ctrl;u8 enable;u8 mode;u16 unused;};
+extern u8 * sDisplayWork;
+extern u32 gScanlineEffectRegBuffers[];
+extern void CpuFastSet(const void *,void *,u32);
+extern void ScanlineEffect_SetParams(struct ScanlineParams);
+
+void InitScanlineEffect(void){struct ScanlineParams p;u32 zero;p.ctrl=0xA2600001;p.dst=(u32)0x04000014;p.enable=1;p.mode=0;*(u16*)((u8*)sDisplayWork+32)=0;zero=0;CpuFastSet(&zero,gScanlineEffectRegBuffers,0x010003c0);ScanlineEffect_SetParams(p);}
+#endif /* B6810_UNION_ROOM_CHAT_INITSCANLINEEFFECT */
