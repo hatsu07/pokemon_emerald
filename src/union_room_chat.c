@@ -1014,3 +1014,41 @@ extern void StartSpriteAnim(void *,u8);
 
 u32 TryKeyboardCursorReopen(void){if(sSpriteWork->attempts>3)return 0;sSpriteWork->attempts++;if(sSpriteWork->attempts>3){if(GetCurrentKeyboardPage()!=4)StartSpriteAnim((*(u8 **)sSpriteWork),0);else StartSpriteAnim((*(u8 **)sSpriteWork),2);return 0;}return 1;}
 #endif /* B6820_UNION_ROOM_CHAT_TRYKEYBOARDCURSORREOPEN */
+
+
+/* JP: 定型チャット文10件をセーブデータ内の所定領域へコピーする。 */
+#if defined(B6827_UNION_ROOM_CHAT_COPY_STRINGS_TO_SAV1)
+typedef unsigned char u8;
+typedef unsigned short u16;
+typedef unsigned int u32;
+typedef signed char s8;
+typedef signed short s16;
+typedef int s32;
+
+extern u8 * gSaveBlock1Ptr;
+extern const u8 gEasyChatWordJP_Greetings_Index15_Copy1[];
+extern const u8 gEasyChatWord_Pokemon_Copy8[];
+extern const u8 gEasyChatWord_Trade_Copy2[];
+extern const u8 gEasyChatWordJP_Battle_Index28_Copy1[];
+extern const u8 gText_Lets[];
+extern const u8 gText_Ok[];
+extern const u8 gText_Sorry[];
+extern const u8 gText_YaySmileEmoji[];
+extern const u8 gEasyChatWordJP_Greetings_Index17_Copy1[];
+extern const u8 gText_ByeBye[];
+extern u8 * StringCopy(u8 *, const u8 *);
+
+void copy_strings_to_sav1(void)
+{
+    StringCopy((u8*)&gSaveBlock1Ptr[0x3c88], gEasyChatWordJP_Greetings_Index15_Copy1);
+    StringCopy((u8*)&gSaveBlock1Ptr[0x3c9d], gEasyChatWord_Pokemon_Copy8);
+    StringCopy((u8*)&gSaveBlock1Ptr[0x3cb2], gEasyChatWord_Trade_Copy2);
+    StringCopy((u8*)&gSaveBlock1Ptr[0x3cc7], gEasyChatWordJP_Battle_Index28_Copy1);
+    StringCopy((u8*)&gSaveBlock1Ptr[0x3cdc], gText_Lets);
+    StringCopy((u8*)&gSaveBlock1Ptr[0x3cf1], gText_Ok);
+    StringCopy((u8*)&gSaveBlock1Ptr[0x3d06], gText_Sorry);
+    StringCopy((u8*)&gSaveBlock1Ptr[0x3d1b], gText_YaySmileEmoji);
+    StringCopy((u8*)&gSaveBlock1Ptr[0x3d30], gEasyChatWordJP_Greetings_Index17_Copy1);
+    StringCopy((u8*)&gSaveBlock1Ptr[0x3d45], gText_ByeBye);
+}
+#endif /* B6827_UNION_ROOM_CHAT_COPY_STRINGS_TO_SAV1 */

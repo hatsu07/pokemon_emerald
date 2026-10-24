@@ -335,6 +335,11 @@ add_agbcc_module(B6820_UNION_ROOM_CHAT_TRYKEYBOARDCURSORREOPEN union_room_chat_b
     SOURCE union_room_chat DEFINES B6820_UNION_ROOM_CHAT_TRYKEYBOARDCURSORREOPEN
     SYMBOL_SIZES "TryKeyboardCursorReopen=76")
 
+# batch6827: object- and relocation-exact copy_strings_to_sav1.
+add_agbcc_module(B6827_UNION_ROOM_CHAT_COPY_STRINGS_TO_SAV1 union_room_chat_b6827_copy_strings_to_sav1 NO_APPEND
+    SOURCE union_room_chat DEFINES B6827_UNION_ROOM_CHAT_COPY_STRINGS_TO_SAV1
+    SYMBOL_SIZES "copy_strings_to_sav1=216")
+
 set(B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/union_room_chat_matching_partial.ld")
 file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -407,6 +412,7 @@ file(WRITE "${B5762_UNION_ROOM_CHAT_PARTIAL_SCRIPT}"
     "    \"${C_BUILD_DIR}/union_room_chat_b6690_getlastcharkeyboardpage.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.b6690_after_getlastcharkeyboardpage)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_getreceivedplayername.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/union_room_chat_b6827_copy_strings_to_sav1.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/union_room_chat.o\"(.text.union_room_chat_after_getreceivedplayername)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/union_room_chat_b6435_isdisplayloadgfxsubtaskactive.o\"(.text)\n"
@@ -609,6 +615,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6827_copy_strings_to_sav1.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_chat_join.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_display_switchpages.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_resetgpubgstate.o"
@@ -701,6 +708,7 @@ add_custom_command(
         "${C_BUILD_DIR}/union_room_chat_b6810_initscanlineeffect.o"
         "${C_BUILD_DIR}/union_room_chat_b6813_display_updatemessagebuffer.o"
         "${C_BUILD_DIR}/union_room_chat_b6815_tryallocdisplay.o"
+        "${C_BUILD_DIR}/union_room_chat_b6827_copy_strings_to_sav1.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_chat_join.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_display_switchpages.o"
         "${C_BUILD_DIR}/union_room_chat_b6818_resetgpubgstate.o"
