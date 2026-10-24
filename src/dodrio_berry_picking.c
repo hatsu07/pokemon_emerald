@@ -566,3 +566,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 sLinkWork23[];
 u32 RecvPacket_ReadyToEnd(u32 i){u8 *p; if(((*(u16*)sLinkWork23&0xff00)==0x2f00)){p=sLinkWork23+2+(i<<4);if(p[0]==4)goto good;}return 0;good:return *(u32*)(p+4);}
 #endif /* B6707_DODRIO_BERRY_PICKING_RECVPACKET_READYTOEND */
+
+
+/* batch6782: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6782_DODRIO_BERRY_PICKING_SENDPACKET_READYTOSTART)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern void Rfu_SendPacket(void *);
+void SendPacket_ReadyToStart(u32 x){struct Packet{u32 a;u32 b;};struct Packet v;u8 value;v.a=(v.a&0xffffff00u)|1;value=(u8)x;v.b=(v.b&0xffffff00u)|value;Rfu_SendPacket(&v);}
+#endif /* B6782_DODRIO_BERRY_PICKING_SENDPACKET_READYTOSTART */

@@ -169,6 +169,10 @@ add_agbcc_module(B6707_DODRIO_BERRY_PICKING_RECVPACKET_READYTOEND dodrio_berry_p
     SOURCE dodrio_berry_picking DEFINES B6707_DODRIO_BERRY_PICKING_RECVPACKET_READYTOEND
     SYMBOL_SIZES "RecvPacket_ReadyToEnd=52")
 
+add_agbcc_module(B6782_DODRIO_BERRY_PICKING_SENDPACKET_READYTOSTART dodrio_berry_picking_b6782_sendpacket_readytostart NO_APPEND
+    SOURCE dodrio_berry_picking DEFINES B6782_DODRIO_BERRY_PICKING_SENDPACKET_READYTOSTART
+    SYMBOL_SIZES "SendPacket_ReadyToStart=44")
+
 set(B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/dodrio_berry_picking_matching_partial.ld")
 file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -234,6 +238,8 @@ file(WRITE "${B5762_DODRIO_BERRY_PICKING_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6442_after_showdodrioberrypickingrecords)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6426_debug_updatenumplayers.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6426_after_debug_updatenumplayers)\n"
+    "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6782_sendpacket_readytostart.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6782_after_sendpacket_readytostart)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6707_recvpacket_readytostart.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/dodrio_berry_picking.o\"(.text.b6707_after_recvpacket_readytostart)\n"
     "    \"${C_BUILD_DIR}/dodrio_berry_picking_b6465_sendpacket_pickstate.o\"(.text)\n"
@@ -340,6 +346,7 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6704_resetgfxstate.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6707_recvpacket_readytostart.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6707_recvpacket_readytoend.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6782_sendpacket_readytostart.o"
     DEPENDS "${ASM_BUILD_DIR}/dodrio_berry_picking.o"
         "${C_BUILD_DIR}/dodrio_noop_1_b6075.o"
         "${C_BUILD_DIR}/dodrio_noop_2_b6075.o"
@@ -395,4 +402,5 @@ add_custom_command(
         "${C_BUILD_DIR}/dodrio_berry_picking_b6704_resetgfxstate.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6707_recvpacket_readytostart.o"
         "${C_BUILD_DIR}/dodrio_berry_picking_b6707_recvpacket_readytoend.o"
+        "${C_BUILD_DIR}/dodrio_berry_picking_b6782_sendpacket_readytostart.o"
     VERBATIM)

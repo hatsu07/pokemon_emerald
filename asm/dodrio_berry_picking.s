@@ -6281,30 +6281,8 @@ _08027AF4: .4byte gLinkPlayers_Player0Name
 _08027AF8: .4byte sDodrioBerryPickingDebugBerryResults
 	thumb_func_end Debug_SetPlayerNamesAndResults
 
-	thumb_func_start SendPacket_ReadyToStart
-SendPacket_ReadyToStart:
-	push {lr}
-	sub sp, #8
-	ldr r3, _08027B24
-	ldr r1, [sp]
-	ands r1, r3
-	movs r2, #1
-	orrs r1, r2
-	str r1, [sp]
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, [sp, #4]
-	ands r1, r3
-	orrs r1, r0
-	str r1, [sp, #4]
-	mov r0, sp
-	bl Rfu_SendPacket
-	add sp, #8
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08027B24: .4byte 0xFFFFFF00
-	thumb_func_end SendPacket_ReadyToStart
+	.section .text.b6782_after_sendpacket_readytostart, "ax", %progbits
+
 
 	.section .text.b6707_after_recvpacket_readytostart, "ax", %progbits
 
