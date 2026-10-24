@@ -1032,3 +1032,11 @@ typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typ
 extern u8 *sPokemonJump;extern void SetLinkTimeInterval(u8);extern void ResetPlayersJumpStates(void);
 u8 WaitRound_Leader(void){u8 *p=sPokemonJump;u16 state=*(u16*)(p+8);switch(state){case 0:ResetPlayersJumpStates();SetLinkTimeInterval(5);p=sPokemonJump;(*(u16*)(p+8))++;break;case 1:if(p[0x49]!=0){p[0x4c]=2;return 0;}break;}return 1;}
 #endif /* B6768_POKEMON_JUMP_WAITROUND_LEADER */
+
+
+/* batch6770: matching pure-C Thumb function from canonical ASM owner. */
+#if defined(B6770_POKEMON_JUMP_WAITROUND_MEMBER)
+typedef unsigned char u8;typedef unsigned short u16;typedef unsigned int u32;typedef signed char s8;typedef signed short s16;typedef int s32;
+extern u8 *sPokemonJump;extern void SetLinkTimeInterval(u8);extern void ResetPlayersJumpStates(void);extern u32 AreLinkQueuesEmpty(void);
+u8 WaitRound_Member(void){u16 state=*(u16*)(sPokemonJump+8);u8 *p=sPokemonJump;switch(state){case 0:ResetPlayersJumpStates();SetLinkTimeInterval(0);p=sPokemonJump;{u16 v=*(u16*)(p+0x72);*(u16*)(p+0x4a)=v;}(*(u16*)(p+8))++;case 1:if(AreLinkQueuesEmpty())return 0;return 1;default:return 1;}}
+#endif /* B6770_POKEMON_JUMP_WAITROUND_MEMBER */

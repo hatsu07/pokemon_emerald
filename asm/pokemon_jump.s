@@ -1004,47 +1004,8 @@ _0802AF8A:
 	.section .text.b6768_after_waitround_leader, "ax", %progbits
 
 
-	thumb_func_start WaitRound_Member
-WaitRound_Member:
-	push {r4, lr}
-	ldr r4, _0802B024
-	ldr r0, [r4]
-	ldrh r0, [r0, #8]
-	cmp r0, #0
-	beq _0802B028
-	cmp r0, #1
-	beq _0802B046
-	b _0802B052
-	.align 2, 0
-_0802B024: .4byte sPokemonJump
-_0802B028:
-	bl ResetPlayersJumpStates
-	movs r0, #0
-	bl SetLinkTimeInterval
-	ldr r1, [r4]
-	adds r0, r1, #0
-	adds r0, #0x72
-	ldrh r0, [r0]
-	adds r2, r1, #0
-	adds r2, #0x4a
-	strh r0, [r2]
-	ldrh r0, [r1, #8]
-	adds r0, #1
-	strh r0, [r1, #8]
-_0802B046:
-	bl AreLinkQueuesEmpty
-	cmp r0, #0
-	beq _0802B052
-	movs r0, #0
-	b _0802B054
-_0802B052:
-	movs r0, #1
-_0802B054:
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-	thumb_func_end WaitRound_Member
+	.section .text.b6770_after_waitround_member, "ax", %progbits
+
 
 	thumb_func_start GameRound_Leader
 GameRound_Leader:

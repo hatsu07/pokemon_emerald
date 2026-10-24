@@ -311,6 +311,10 @@ add_agbcc_module(B6768_POKEMON_JUMP_WAITROUND_LEADER pokemon_jump_b6768_waitroun
     SOURCE pokemon_jump DEFINES B6768_POKEMON_JUMP_WAITROUND_LEADER
     SYMBOL_SIZES "WaitRound_Leader=72")
 
+add_agbcc_module(B6770_POKEMON_JUMP_WAITROUND_MEMBER pokemon_jump_b6770_waitround_member NO_APPEND
+    SOURCE pokemon_jump DEFINES B6770_POKEMON_JUMP_WAITROUND_MEMBER
+    SYMBOL_SIZES "WaitRound_Member=76")
+
 set(B5762_POKEMON_JUMP_PARTIAL_SCRIPT "${CMAKE_BINARY_DIR}/pokemon_jump_matching_partial.ld")
 file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
@@ -336,6 +340,8 @@ file(WRITE "${B5762_POKEMON_JUMP_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6756_after_gameintro_member)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6768_waitround_leader.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6768_after_waitround_leader)\n"
+    "    \"${C_BUILD_DIR}/pokemon_jump_b6770_waitround_member.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6770_after_waitround_member)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6522_gameround_member.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/pokemon_jump.o\"(.text.b6522_after_gameround_member)\n"
     "    \"${C_BUILD_DIR}/pokemon_jump_b6695_giveprize_member.o\"(.text)\n"
@@ -605,6 +611,7 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6762_dosamejumptimebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6766_loadspritesheetsandpalettes.o"
         "${C_BUILD_DIR}/pokemon_jump_b6768_waitround_leader.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6770_waitround_member.o"
     DEPENDS "${ASM_BUILD_DIR}/pokemon_jump.o"
         "${C_BUILD_DIR}/pokemon_jump_getscorebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_getpokejumpmultiplayerid.o"
@@ -701,4 +708,5 @@ add_custom_command(
         "${C_BUILD_DIR}/pokemon_jump_b6762_dosamejumptimebonus.o"
         "${C_BUILD_DIR}/pokemon_jump_b6766_loadspritesheetsandpalettes.o"
         "${C_BUILD_DIR}/pokemon_jump_b6768_waitround_leader.o"
+        "${C_BUILD_DIR}/pokemon_jump_b6770_waitround_member.o"
     VERBATIM)
