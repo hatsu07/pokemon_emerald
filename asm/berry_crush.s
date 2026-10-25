@@ -278,17 +278,9 @@ _08020B50: .4byte sGame
 _08020B54: .4byte GetBerryFromBag
 	thumb_func_end ChooseBerry
 
-	thumb_func_start BerryCrush_SetVBlankCB
-BerryCrush_SetVBlankCB:
-	push {lr}
-	ldr r0, _08020B64
-	bl SetVBlankCallback
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08020B64: .4byte BerryCrushVBlankCB
-	thumb_func_end BerryCrush_SetVBlankCB
 
+
+	.section .text.b6913_after_berry_crush_set_vblank_cb, "ax", %progbits
 	thumb_func_start BerryCrush_InitVBlankCB
 BerryCrush_InitVBlankCB:
 	push {lr}

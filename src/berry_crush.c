@@ -31,3 +31,13 @@ B6879_CmdQuit_u8 Cmd_Quit(void)
     return 0;
 }
 #endif /* B6879_BERRY_CRUSH_CMD_QUIT */
+
+/* JP: きのみクラッシュのVBlankコールバックを登録する。 */
+#if defined(B6913_BERRY_CRUSH_SET_VBLANK_CB)
+extern void SetVBlankCallback();
+extern void BerryCrushVBlankCB(void);
+void BerryCrush_SetVBlankCB(void)
+{
+    SetVBlankCallback(BerryCrushVBlankCB);
+}
+#endif /* B6913_BERRY_CRUSH_SET_VBLANK_CB */
