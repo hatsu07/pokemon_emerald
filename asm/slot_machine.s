@@ -11025,16 +11025,7 @@ _0812F78C: .4byte 0x0000C0E0
 	.section .text.b6076_slot_after_4, "ax", %progbits
 	.align 2, 0
 
-	thumb_func_start EndDigitalDisplayScene_StopReel
-EndDigitalDisplayScene_StopReel:
-	push {lr}
-	movs r0, #0x4c
-	movs r1, #0
-	bl SetGpuReg
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end EndDigitalDisplayScene_StopReel
+
 
 	thumb_func_start EndDigitalDisplayScene_Win
 EndDigitalDisplayScene_Win:

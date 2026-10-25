@@ -15,3 +15,12 @@ void SpriteCB_DigitalDisplay_Static(void *sprite)
 }
 __asm__(".size SpriteCB_DigitalDisplay_Static, 8");
 #endif
+
+/* Batch6909: stop the Slot Machine digital display reel (ROM-exact C89). */
+#if defined(B6909_SLOT_STOP_REEL)
+extern void SetGpuReg(unsigned short reg, unsigned short value);
+void EndDigitalDisplayScene_StopReel(void)
+{
+    SetGpuReg(0x4c, 0);
+}
+#endif
