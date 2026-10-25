@@ -1,3 +1,10 @@
+# Batch6912: two exact 20-byte Battle Dome trainer metadata getters.
+add_agbcc_module(B6912_DOME_CALL_BATTLE_DOME_FUNCTION battle_dome_b6912_call_battle_dome_function NO_APPEND
+  SOURCE battle_dome DEFINES B6912_DOME_CALL_BATTLE_DOME_FUNCTION
+  SYMBOL_SIZES "CallBattleDomeFunction=20")
+add_agbcc_module(B6912_DOME_GET_DOME_BRAIN_TRAINER_CLASS battle_dome_b6912_get_dome_brain_trainer_class NO_APPEND
+  SOURCE battle_dome DEFINES B6912_DOME_GET_DOME_BRAIN_TRAINER_CLASS
+  SYMBOL_SIZES "GetDomeBrainTrainerClass=20")
 # Batch5774 original-position matching C composite for battle_dome
 add_agbcc_module(B5774_BATTLE_DOME_GETDOMEBRAINTRAINERPICID battle_dome_getdomebraintrainerpicid NO_APPEND
     SOURCE battle_dome DEFINES B5774_BATTLE_DOME_GETDOMEBRAINTRAINERPICID
@@ -16,6 +23,9 @@ file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.b6389_after_initdomefacilitytrainersandmons)\n"
     "    \"${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_getdomebraintrainerpicid)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_b6912_call_battle_dome_function.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_b6912_get_dome_brain_trainer_class.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.b6912_dome_after_trainer_class)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -23,9 +33,13 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/battle_dome_matching.o"
         "${ASM_BUILD_DIR}/battle_dome.o"
+    "${C_BUILD_DIR}/battle_dome_b6912_get_dome_brain_trainer_class.o"
+    "${C_BUILD_DIR}/battle_dome_b6912_call_battle_dome_function.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
         "${C_BUILD_DIR}/battle_dome_b6389_initdomefacilitytrainersandmons.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_dome.o"
+    "${C_BUILD_DIR}/battle_dome_b6912_get_dome_brain_trainer_class.o"
+    "${C_BUILD_DIR}/battle_dome_b6912_call_battle_dome_function.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
         "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/battle_dome_b6389_initdomefacilitytrainersandmons.o"

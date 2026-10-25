@@ -13826,30 +13826,9 @@ _08195508: .4byte 0x0000012B
 _0819550C: .4byte gFacilityTrainers
 	thumb_func_end CopyDomeTrainerName
 
-	thumb_func_start CallBattleDomeFunction
-CallBattleDomeFunction:
-	ldr r0, _0819551C
-	ldr r1, _08195520
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_0819551C: .4byte gTrainers
-_08195520: .4byte 0x000064C3
-	thumb_func_end CallBattleDomeFunction
 
-	thumb_func_start GetDomeBrainTrainerClass
-GetDomeBrainTrainerClass:
-	ldr r0, _08195530
-	ldr r1, _08195534
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	bx lr
-	.align 2, 0
-_08195530: .4byte gTrainers
-_08195534: .4byte 0x000064C1
-	thumb_func_end GetDomeBrainTrainerClass
 
+.section .text.b6912_dome_after_trainer_class, "ax", %progbits
 	thumb_func_start CopyDomeBrainTrainerName
 CopyDomeBrainTrainerName:
 	push {r4, lr}
