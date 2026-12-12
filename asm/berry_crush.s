@@ -281,14 +281,7 @@ _08020B54: .4byte GetBerryFromBag
 
 
 	.section .text.b6913_after_berry_crush_set_vblank_cb, "ax", %progbits
-	thumb_func_start BerryCrush_InitVBlankCB
-BerryCrush_InitVBlankCB:
-	push {lr}
-	movs r0, #0
-	bl SetVBlankCallback
-	pop {r0}
-	bx r0
-	thumb_func_end BerryCrush_InitVBlankCB
+	.section .text.b6914_after_berry_crush_init_vblank_cb, "ax", %progbits
 
 	thumb_func_start SaveResults
 SaveResults:
@@ -437,28 +430,9 @@ _08020C88: .4byte gSaveBlock2Ptr
 _08020C8C: .4byte sGame
 	thumb_func_end SaveResults
 
-	thumb_func_start BerryCrushVBlankCB
-BerryCrushVBlankCB:
-	push {lr}
-	bl TransferPlttBuffer
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end BerryCrushVBlankCB
+	.section .text.b6914_after_berry_crush_vblank_cb, "ax", %progbits
 
-	thumb_func_start BerryCrushMainCB
-BerryCrushMainCB:
-	push {lr}
-	bl RunTasks
-	bl RunTextPrinters
-	bl AnimateSprites
-	bl BuildOamBuffer
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end BerryCrushMainCB
+	.section .text.b6914_after_berry_crush_main_cb, "ax", %progbits
 
 	thumb_func_start MainTask
 MainTask:

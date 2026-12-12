@@ -1,3 +1,5 @@
+#include "berry_crush.h"
+
 #if defined(B6400_BERRY_CRUSH_SPRITECB_IMPACT)
 typedef unsigned char B6400_u8;
 typedef signed char B6400_s8;
@@ -41,3 +43,41 @@ void BerryCrush_SetVBlankCB(void)
     SetVBlankCallback(BerryCrushVBlankCB);
 }
 #endif /* B6913_BERRY_CRUSH_SET_VBLANK_CB */
+
+
+/* JP: きのみクラッシュのVBlankコールバックを初期化する。 */
+#if defined(B6914_BERRY_CRUSH_INIT_VBLANK_CB)
+extern void SetVBlankCallback(void (*callback)(void));
+void BerryCrush_InitVBlankCB(void)
+{
+    SetVBlankCallback(0);
+}
+#endif /* B6914_BERRY_CRUSH_INIT_VBLANK_CB */
+
+/* JP: きのみクラッシュのVBlank処理を行う。 */
+#if defined(B6914_BERRY_CRUSH_VBLANK_CB)
+extern void TransferPlttBuffer(void);
+extern void LoadOam(void);
+extern void ProcessSpriteCopyRequests(void);
+void BerryCrushVBlankCB(void)
+{
+    TransferPlttBuffer();
+    LoadOam();
+    ProcessSpriteCopyRequests();
+}
+#endif /* B6914_BERRY_CRUSH_VBLANK_CB */
+
+/* JP: きのみクラッシュのメインコールバックを実行する。 */
+#if defined(B6914_BERRY_CRUSH_MAIN_CB)
+extern void RunTasks(void);
+extern void RunTextPrinters(void);
+extern void AnimateSprites(void);
+extern void BuildOamBuffer(void);
+void BerryCrushMainCB(void)
+{
+    RunTasks();
+    RunTextPrinters();
+    AnimateSprites();
+    BuildOamBuffer();
+}
+#endif /* B6914_BERRY_CRUSH_MAIN_CB */

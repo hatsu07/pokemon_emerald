@@ -56,11 +56,40 @@ jobs:
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
-      - name: Configure and verify ROM checksum
+      - name: Configure and build Berry Crush proof target
         shell: bash
         run: |
           docker run --rm \
             --volume "$GITHUB_WORKSPACE:/workspace" \
             --workdir /workspace \
             pokemon-emerald-ci:latest \
-            bash -lc 'cmake -S . -B build && cmake --build build --target compare --parallel 2'
+            bash -lc 'cmake -S . -B build && cmake --build build --target berry_crush_b6914_proof --parallel 2'
+
+      - name: Verify Berry Crush symbols, relocations, and linker placement
+        shell: bash
+        run: |
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE:/workspace" \
+            --workdir /workspace \
+            pokemon-emerald-ci:latest \
+            bash -lc '
+              set -eu
+              arm-none-eabi-nm -n -S --defined-only \
+                build/c/berry_crush_b6914_init_vblank_cb.o \
+                build/c/berry_crush_b6914_vblank_cb.o \
+                build/c/berry_crush_b6914_main_cb.o
+              arm-none-eabi-nm -n -S --defined-only build/asm/berry_crush_matching.o \
+                | grep -E "BerryCrush_InitVBlankCB|BerryCrushVBlankCB|BerryCrushMainCB"
+              arm-none-eabi-objdump -r build/asm/berry_crush_matching.o
+              grep -nE "berry_crush_b6914_(init_vblank_cb|vblank_cb|main_cb)|b6914_after_berry_crush_(init_vblank_cb|vblank_cb|main_cb)" \
+                build/berry_crush_matching_partial.ld
+            '
+
+      - name: Build and verify ROM checksum
+        shell: bash
+        run: |
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE:/workspace" \
+            --workdir /workspace \
+            pokemon-emerald-ci:latest \
+            bash -lc 'cmake --build build --target compare --parallel 2'
