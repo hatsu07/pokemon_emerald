@@ -2074,7 +2074,7 @@ list(APPEND LINK_ASM_OBJECTS
     "${FIELD_TASKS_TASK_MUDDY_SLOPE_C_OBJECT}")
 list(APPEND LINK_ASM_OBJECTS "${MYSTERY_EVENT_SCRIPT_C_OBJECT}")
 # item_quantity is linked directly by the JP C-only linker layout.
-list(APPEND ALL_OBJECTS "${ITEM_QUANTITY_C_OBJECT}")
+list(APPEND LINK_ASM_OBJECTS "${ITEM_QUANTITY_C_OBJECT}")
 # wallclock is a proven whole-owner C replacement. The C object is
 # linked directly; no ASM anchor object is required.
 list(APPEND LINK_ASM_OBJECTS
