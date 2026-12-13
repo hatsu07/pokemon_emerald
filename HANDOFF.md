@@ -130,13 +130,13 @@ The CI proof path is generalized so new modules register proof data rather than 
 - Per-module reports are written under `build/matching_proofs/` and uploaded with partial linker scripts and the linker map, including on a failed run.
 - TEXT_SIZES verifies the real candidate object .text section size with arm-none-eabi-objdump -h; .size metadata alone is not sufficient. Run #16 demonstrated why: the brain-name C object reported symbol size 0x28 but actual .text size 0x2C.
 
-The generic proof is structural evidence, not a substitute for the full-ROM checksum gate. Both registered module proofs pass on the current candidate, but the ROM checksum failure remains unresolved.
+The generic proof is structural evidence, not a substitute for the full-ROM checksum gate. Run #15's original proof passed but did not inspect actual candidate .text section sizes. Run #16 added that check and failed on CopyDomeBrainTrainerName (actual .text 0x2C, expected 0x28). The new generated-assembly artifact also shows that CopyDomeTrainerName's instruction sequence differs from the original ASM despite its expected section size. The current candidate is not accepted.
 
 Next steps:
 
-1. Inspect the uploaded per-module reports and partial linker diagnostics for the exact candidate commit.
-2. Use those reports and the linker map to narrow the checksum mismatch to the affected Battle Dome scope; do not guess which function caused it.
-3. Correct or revert only the failing candidate scope, then rerun the cloud build and full-ROM checksum gate.
+1. Restore both CopyDomeTrainerName and CopyDomeBrainTrainerName to their original ASM bodies, preserving the earlier independent Battle Dome C conversions.
+2. Rerun the shared object .text / symbol / relocation / linker proof and full-ROM checksum gate to confirm the last known passing baseline.
+3. Reconsider either function for matching C only after comparing generated assembly with the original instruction sequence.
 4. Mark the candidate accepted only after every required gate passes for the exact candidate commit SHA.
 
 ## Permanent technical guidance
