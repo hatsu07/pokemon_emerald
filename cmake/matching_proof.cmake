@@ -27,7 +27,7 @@ function(register_matching_proof)
     cmake_parse_arguments(PROOF
         ""
         "NAME;COMPOSITE;PARTIAL_LINKER_SCRIPT"
-        "OBJECTS;SYMBOLS;RELOCATIONS;LINKER_SELECTORS"
+        "OBJECTS;SYMBOLS;TEXT_SIZES;RELOCATIONS;LINKER_SELECTORS"
         ${ARGN})
 
     if(PROOF_UNPARSED_ARGUMENTS)
@@ -85,6 +85,26 @@ function(register_matching_proof)
         endif()
     endforeach()
 
+    foreach(_spec IN LISTS PROOF_TEXT_SIZES)
+        string(REPLACE "|" ";" _parts "${_spec}")
+        list(LENGTH _parts _part_count)
+        if(NOT _part_count EQUAL 2)
+            message(FATAL_ERROR
+                "Invalid TEXT_SIZES entry for ${PROOF_NAME}: ${_spec}; expected object|size")
+        endif()
+        list(GET _parts 0 _text_object)
+        list(GET _parts 1 _text_size)
+        list(FIND PROOF_OBJECTS "${_text_object}" _object_index)
+        if(_object_index EQUAL -1)
+            message(FATAL_ERROR
+                "TEXT_SIZES object is not listed in OBJECTS for ${PROOF_NAME}: ${_text_object}")
+        endif()
+        if(NOT _text_size MATCHES "^[0-9]+$")
+            message(FATAL_ERROR
+                "Invalid TEXT_SIZES size for ${PROOF_NAME}: ${_spec}")
+        endif()
+    endforeach()
+
     foreach(_spec IN LISTS PROOF_RELOCATIONS)
         string(REPLACE "|" ";" _parts "${_spec}")
         list(LENGTH _parts _part_count)
@@ -132,6 +152,9 @@ function(register_matching_proof)
     endforeach()
     foreach(_spec IN LISTS PROOF_SYMBOLS)
         list(APPEND _proof_arguments --symbol "${_spec}")
+    endforeach()
+    foreach(_spec IN LISTS PROOF_TEXT_SIZES)
+        list(APPEND _proof_arguments --text-size "${_spec}")
     endforeach()
     foreach(_spec IN LISTS PROOF_RELOCATIONS)
         list(APPEND _proof_arguments --relocation "${_spec}")

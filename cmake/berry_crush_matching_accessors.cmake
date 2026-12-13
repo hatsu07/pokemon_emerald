@@ -85,6 +85,11 @@ register_matching_proof(
         "c/berry_crush_b6914_init_vblank_cb.o|BerryCrush_InitVBlankCB|12"
         "c/berry_crush_b6914_vblank_cb.o|BerryCrushVBlankCB|20"
         "c/berry_crush_b6914_main_cb.o|BerryCrushMainCB|24"
+    TEXT_SIZES
+        "c/berry_crush_b6913_set_vblank_cb.o|16"
+        "c/berry_crush_b6914_init_vblank_cb.o|12"
+        "c/berry_crush_b6914_vblank_cb.o|20"
+        "c/berry_crush_b6914_main_cb.o|24"
     RELOCATIONS
         "c/berry_crush_b6913_set_vblank_cb.o|SetVBlankCallback"
         "c/berry_crush_b6913_set_vblank_cb.o|BerryCrushVBlankCB"

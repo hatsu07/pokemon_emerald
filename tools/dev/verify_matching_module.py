@@ -66,6 +66,17 @@ def parse_spec(value, count, label):
     return fields
 
 
+def parse_objdump_section_size(output, section_name):
+    for line in output.splitlines():
+        fields = line.split()
+        if len(fields) >= 3 and fields[1] == section_name:
+            try:
+                return int(fields[2], 16)
+            except ValueError:
+                return None
+    return None
+
+
 def relocation_lines(output):
     return [
         line.strip()
@@ -93,6 +104,7 @@ def main():
     parser.add_argument("--objdump", required=True)
     parser.add_argument("--object", action="append", required=True)
     parser.add_argument("--symbol", action="append", required=True)
+    parser.add_argument("--text-size", action="append", default=[])
     parser.add_argument("--relocation", action="append", default=[])
     parser.add_argument("--linker-selector", action="append", required=True)
     args = parser.parse_args()
@@ -121,6 +133,7 @@ def main():
         object_paths = {}
         object_symbols = {}
         object_relocations = {}
+        object_text_sizes = {}
 
         for relative in args.object:
             path = resolve_build_path(build_dir, relative)
@@ -139,6 +152,16 @@ def main():
                 report,
             )
             object_relocations[relative] = relocation_lines(reloc_output)
+            section_output = run_tool(
+                [args.objdump, "-h", path],
+                f"objdump sections {relative}",
+                report,
+            )
+            text_size = parse_objdump_section_size(section_output, ".text")
+            if text_size is None:
+                raise ProofFailure(f"{relative}: .text section missing or has invalid size")
+            object_text_sizes[relative] = text_size
+            report.append(f"OBJECT SECTION {relative}: .text size=0x{text_size:X}")
             report.append(
                 f"OBJECT {relative}: {len(object_relocations[relative])} relocation record(s)"
             )
@@ -162,6 +185,23 @@ def main():
         )
         for line in composite_relocs:
             report.append(f"  {line}")
+
+        for spec in args.text_size:
+            relative, size_text = parse_spec(spec, 2, "text-size")
+            if relative not in object_text_sizes:
+                raise ProofFailure(
+                    f"text-size check references unregistered object: {relative}"
+                )
+            expected_text_size = int(size_text, 10)
+            actual_text_size = object_text_sizes[relative]
+            if actual_text_size != expected_text_size:
+                raise ProofFailure(
+                    f"{relative}: .text section size mismatch: "
+                    f"expected=0x{expected_text_size:X} actual=0x{actual_text_size:X}"
+                )
+            report.append(
+                f"TEXT SIZE {relative}: 0x{actual_text_size:X} (expected)"
+            )
 
         symbol_addresses = []
         for spec in args.symbol:
