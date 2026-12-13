@@ -83,14 +83,17 @@ Related files:
 
 The original ASM establishes trainer IDs `0x03FE` and `0x03FF`, facility-trainer entry stride `0x34`, name offset `4`, seven copied name bytes, and `0xFF` terminator. The original function spans are 120 and 40 bytes; these sizes are recorded in the matching-C module configuration.
 
-**Verification state: candidate only.** At the last Actions inspection, workflow run #13 for commit `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` was still in progress at the ROM checksum step. Fetch the latest Actions run for the current branch head before treating this candidate as verified. No completed Battle Dome-specific object/symbol/relocation/linker proof has been recorded in this handoff.
+**Verification state: candidate only; ROM checksum gate failed.** GitHub Actions run #13 for commit `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` completed with failure. Configuration, pinned toolchain build, Berry Crush proof, full ROM compile/link, and ROM generation completed; the final `sha1sum -c cmake/checksums/rom_jp.sha1` step reported that the generated ROM checksum did not match. The Battle Dome C objects were generated, but the workflow does not yet emit a completed Battle Dome-specific symbol/relocation/linker proof. This is a candidate ROM mismatch, not an infrastructure-only failure; do not accept it or attribute the mismatch to one function without further evidence.
+
+Actions run: https://github.com/hatsu07/pokemon_emerald/actions/runs/49054300697
 
 Next steps:
 
-1. Inspect the latest Actions run for the exact current branch head.
-2. Confirm the full build and `compare` checksum gate.
-3. Add/execute Battle Dome-specific symbol-size, relocation, and partial-link placement checks in GitHub Actions if they are not covered by the workflow.
-4. Mark the candidate accepted only after all required checks pass; otherwise fix only the failing Battle Dome scope.
+1. Inspect the latest Actions run for the current branch head and preserve the run #13 failure evidence.
+2. Add focused Battle Dome object, symbol-size/address, relocation, and partial-link placement diagnostics to GitHub Actions.
+3. Isolate the mismatch to the Battle Dome candidate scope using the CI-generated diagnostics and the last known passing baseline; do not guess which function caused it.
+4. Correct or revert only the failing candidate scope, then run the full cloud build and `compare` gate again.
+5. Mark the candidate accepted only after all required checks pass for the exact new commit SHA.
 
 ## Permanent technical guidance
 
