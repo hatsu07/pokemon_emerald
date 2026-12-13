@@ -30,7 +30,7 @@ Current workflow:
 - Runner: GitHub-hosted `ubuntu-22.04`
 - Toolchain: repository Dockerfile with pinned agbcc and build-tool revisions
 - Asset cache: converted outputs under `build/graphics` and `build/audio`
-- Current detailed module proof: Berry Crush symbols, relocations, and linker placement
+- Current registered module proofs: Berry Crush and Battle Dome, using the shared proof engine in `cmake/matching_proof.cmake` and `tools/dev/verify_matching_module.py`
 - ROM build/check: `cmake --build build --target compare --parallel 2`
 
 For each new C/ASM/linker candidate:
@@ -38,11 +38,11 @@ For each new C/ASM/linker candidate:
 1. Commit the candidate to the working branch.
 2. Inspect the Actions run for the exact candidate commit SHA.
 3. Confirm configuration and compilation succeeded.
-4. Confirm the affected module's object, symbol sizes/addresses, relocations, and linker placement. If the workflow does not yet prove that module, add a focused CI proof step rather than asking the user to run it locally.
+4. Confirm the affected module's object, symbol sizes/addresses, relocations, and linker placement. Register new modules with `register_matching_proof(...)` in their `cmake/<module>_matching_accessors.cmake`; do not duplicate module-specific shell steps in the workflow.
 5. Confirm the `compare` target passed.
 6. Inspect logs and any generated proof artifacts before classifying the candidate.
 
-The current `compare` target runs `sha1sum -c cmake/checksums/rom_jp.sha1` against the generated ROM. This is the repository's automated expected-ROM checksum gate. It is **not** a literal `cmp` against a `baserom.gba` file in the runner. Report it accurately as a ROM SHA-1/checksum match; do not claim that a direct byte-by-byte comparison against a baseline file ran unless the workflow actually performed one.
+The `compare` target depends on `matching_proof_all`, which runs every module registered through `register_matching_proof(...)`, and then runs `sha1sum -c cmake/checksums/rom_jp.sha1` against the generated ROM. This is the repository's automated expected-ROM checksum gate. It is **not** a literal `cmp` against a `baserom.gba` file in the runner. Report it accurately as a ROM SHA-1/checksum match; do not claim that a direct byte-by-byte comparison against a baseline file ran unless the workflow actually performed one.
 
 Do not ask the user to upload, attach, or send `baserom.gba`. Never include the ROM binary in a response or artifact.
 
@@ -57,7 +57,7 @@ Keep these states distinct:
 - **ROM checksum passed**: the `compare` target passed against the checked-in expected SHA-1.
 - **Accepted**: all required CI build, affected-module proof, and repository ROM checksum gates passed for the candidate's exact commit.
 
-A green workflow is not sufficient if a required candidate-specific proof is absent. A commit alone is never proof. Do not describe SHA-1 checksum verification as a literal binary `cmp`.
+A green workflow is not sufficient if a required candidate-specific proof is absent. The generic proof engine writes per-module reports under `build/matching_proofs/`, which the workflow uploads even when a later gate fails. A commit alone is never proof. Do not describe SHA-1 checksum verification as a literal binary `cmp`.
 
 If Actions is unavailable, disabled, cancelled, or fails for infrastructure reasons, report that state and diagnose or repair the workflow. Do not switch to local Ubuntu verification unless the user explicitly asks to use it.
 

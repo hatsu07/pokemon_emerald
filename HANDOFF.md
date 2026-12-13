@@ -83,17 +83,29 @@ Related files:
 
 The original ASM establishes trainer IDs `0x03FE` and `0x03FF`, facility-trainer entry stride `0x34`, name offset `4`, seven copied name bytes, and `0xFF` terminator. The original function spans are 120 and 40 bytes; these sizes are recorded in the matching-C module configuration.
 
-**Verification state: candidate only; ROM checksum gate failed.** GitHub Actions run #13 for commit `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` completed with failure. Configuration, pinned toolchain build, Berry Crush proof, full ROM compile/link, and ROM generation completed; the final `sha1sum -c cmake/checksums/rom_jp.sha1` step reported that the generated ROM checksum did not match. The Battle Dome C objects were generated, but the workflow does not yet emit a completed Battle Dome-specific symbol/relocation/linker proof. This is a candidate ROM mismatch, not an infrastructure-only failure; do not accept it or attribute the mismatch to one function without further evidence.
+**Verification state: candidate only; previous ROM checksum gate failed.** GitHub Actions run #13 for commit `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` completed with failure. Configuration, pinned toolchain build, Berry Crush proof, full ROM compile/link, and ROM generation completed; the final `sha1sum -c cmake/checksums/rom_jp.sha1` step reported that the generated ROM checksum did not match. This remains a candidate ROM mismatch; do not accept it or attribute the mismatch to one function without further evidence.
 
 Actions run: https://github.com/hatsu07/pokemon_emerald/actions/runs/49054300697
 
+## Shared module-proof infrastructure
+
+The CI proof path is generalized so new modules register proof data rather than adding workflow-specific shell steps.
+
+- `cmake/matching_proof.cmake` defines `register_matching_proof(...)` and the aggregate `matching_proof_all` target.
+- `tools/dev/verify_matching_module.py` checks candidate object presence, function symbol sizes and object offsets, composite symbol sizes/addresses/order, required relocation targets, and ordered partial-link selectors.
+- Berry Crush and Battle Dome are registered with the shared proof engine.
+- `compare` depends on `matching_proof_all`; the standard cloud build runs registered module proofs before the repository ROM checksum gate.
+- Per-module reports are written under `build/matching_proofs/` and uploaded with partial linker scripts and the linker map, including on a failed run.
+
+The generic proof is structural evidence, not a substitute for the full-ROM checksum gate. The previous run #13 failure remains unresolved until a later candidate passes `compare`.
+
 Next steps:
 
-1. Inspect the latest Actions run for the current branch head and preserve the run #13 failure evidence.
-2. Add focused Battle Dome object, symbol-size/address, relocation, and partial-link placement diagnostics to GitHub Actions.
-3. Isolate the mismatch to the Battle Dome candidate scope using the CI-generated diagnostics and the last known passing baseline; do not guess which function caused it.
-4. Correct or revert only the failing candidate scope, then run the full cloud build and `compare` gate again.
-5. Mark the candidate accepted only after all required checks pass for the exact new commit SHA.
+1. Inspect the GitHub Actions run for the exact new candidate commit SHA.
+2. Confirm both registered module proofs pass and inspect their reports.
+3. If the full ROM checksum still fails, use the object/symbol/relocation/linker reports and linker map to isolate the affected Battle Dome scope; do not guess which function caused it.
+4. Correct or revert only the failing candidate scope, then rerun the cloud build and full-ROM checksum gate.
+5. Mark the candidate accepted only after every required gate passes for the exact candidate commit SHA.
 
 ## Permanent technical guidance
 

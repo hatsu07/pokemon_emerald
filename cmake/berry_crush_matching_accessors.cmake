@@ -70,5 +70,46 @@ add_custom_command(
         "${C_BUILD_DIR}/berry_crush_b6879_cmd_quit.o"
     VERBATIM)
 
+# Register Berry Crush callback conversions with the shared proof engine.
+register_matching_proof(
+    NAME berry_crush
+    COMPOSITE "asm/berry_crush_matching.o"
+    PARTIAL_LINKER_SCRIPT "berry_crush_matching_partial.ld"
+    OBJECTS
+        "c/berry_crush_b6913_set_vblank_cb.o"
+        "c/berry_crush_b6914_init_vblank_cb.o"
+        "c/berry_crush_b6914_vblank_cb.o"
+        "c/berry_crush_b6914_main_cb.o"
+    SYMBOLS
+        "c/berry_crush_b6913_set_vblank_cb.o|BerryCrush_SetVBlankCB|16"
+        "c/berry_crush_b6914_init_vblank_cb.o|BerryCrush_InitVBlankCB|12"
+        "c/berry_crush_b6914_vblank_cb.o|BerryCrushVBlankCB|20"
+        "c/berry_crush_b6914_main_cb.o|BerryCrushMainCB|24"
+    RELOCATIONS
+        "c/berry_crush_b6913_set_vblank_cb.o|SetVBlankCallback"
+        "c/berry_crush_b6913_set_vblank_cb.o|BerryCrushVBlankCB"
+        "c/berry_crush_b6914_init_vblank_cb.o|SetVBlankCallback"
+        "c/berry_crush_b6914_vblank_cb.o|TransferPlttBuffer"
+        "c/berry_crush_b6914_vblank_cb.o|LoadOam"
+        "c/berry_crush_b6914_vblank_cb.o|ProcessSpriteCopyRequests"
+        "c/berry_crush_b6914_main_cb.o|RunTasks"
+        "c/berry_crush_b6914_main_cb.o|RunTextPrinters"
+        "c/berry_crush_b6914_main_cb.o|AnimateSprites"
+        "c/berry_crush_b6914_main_cb.o|BuildOamBuffer"
+    LINKER_SELECTORS
+        "berry_crush.o|.text"
+        "berry_crush_getberrycrushgame.o|.text"
+        "berry_crush.o|.text.berry_crush_after_getberrycrushgame"
+        "berry_crush_b6913_set_vblank_cb.o|.text"
+        "berry_crush.o|.text.b6913_after_berry_crush_set_vblank_cb"
+        "berry_crush_b6914_init_vblank_cb.o|.text"
+        "berry_crush.o|.text.b6914_after_berry_crush_init_vblank_cb"
+        "berry_crush_b6914_vblank_cb.o|.text"
+        "berry_crush.o|.text.b6914_after_berry_crush_vblank_cb"
+        "berry_crush_b6914_main_cb.o|.text"
+        "berry_crush.o|.text.b6914_after_berry_crush_main_cb"
+)
+
+# Preserve the former target name for existing callers.
 add_custom_target(berry_crush_b6914_proof
-    DEPENDS "${ASM_BUILD_DIR}/berry_crush_matching.o")
+    DEPENDS matching_proof_berry_crush)

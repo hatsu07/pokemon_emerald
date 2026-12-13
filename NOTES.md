@@ -757,9 +757,17 @@ cmake --build build --target compare --parallel 2
 pinned toolchain imageを構築してからROM build / compareを実行する。
 C / ASM / linker outputsはrunner上でbuildする。
 
-現行の詳細module proofはBerry Crush用である。
-新しいcandidate moduleに必要なobject / symbol / relocation / linker proofがworkflowにない場合、
-対象moduleのproof stepをworkflowへ追加する。repository-wide buildだけで代替しない。
+詳細module proofは共通エンジンで実行する。
+
+- `cmake/matching_proof.cmake` が `register_matching_proof(...)` と集約target `matching_proof_all` を提供する。
+- `tools/dev/verify_matching_module.py` がcandidate object、symbol size/address、relocation target、partial-link selectorの存在・順序を検証する。
+- `cmake/berry_crush_matching_accessors.cmake` と `cmake/battle_dome_matching_accessors.cmake` は共通registryへ登録済み。
+- `compare` は `matching_proof_all` に依存するため、標準の `cmake --build build --target compare --parallel 2` で登録済みmodule proofとROM checksum gateの両方が実行される。
+- 新しいmatching-C moduleは対応するaccessor CMake fileで `register_matching_proof(...)` を呼び出す。workflowへmodule専用shell stepを複製しない。
+- proof reportは `build/matching_proofs/<module>.txt` に出力され、Actions artifactとして保存する。
+
+この共通proofはobject / symbol / relocation / linker配置の構造検証であり、機械語byte一致そのものではない。
+最終hard gateは引き続き生成ROM全体のexpected SHA-1照合である。
 
 `compare` は生成ROMを `cmake/checksums/rom_jp.sha1` の期待SHA-1と照合する。
 これはrepositoryのexpected-ROM checksum gateであり、

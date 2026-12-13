@@ -462,6 +462,7 @@ endforeach()
 # ---------------------------------------------------------------------------
 
 include("${CMAKE_SOURCE_DIR}/cmake/agbcc_modules.cmake")
+include("${CMAKE_SOURCE_DIR}/cmake/matching_proof.cmake")
 include("${CMAKE_SOURCE_DIR}/cmake/contest_partial_link.cmake")
 include("${CMAKE_SOURCE_DIR}/cmake/contest_ai_matching_commands.cmake")
 # Batch5737: the composite replaces the original ASM as a FINAL link input.
@@ -3724,3 +3725,5 @@ add_custom_target(check_no_baserom_incbin
     VERBATIM
 )
 add_dependencies(compare check_no_baserom_incbin)
+# Run all registered module-specific proofs before the ROM checksum gate.
+add_dependencies(compare matching_proof_all)
