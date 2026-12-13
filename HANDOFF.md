@@ -57,7 +57,7 @@ Report SHA-1/checksum success accurately. The repository workflow's current chec
 
 The branch head at the start of this handoff update was:
 
-`678a02f8c5b96c0faaa92876fccfa9516def5b95`
+`21a6dfebbf5aec4d0c5aa7f74c858191b6c409ec`
 
 Always fetch the current branch head before starting another batch; this recorded SHA is a checkpoint, not a permanent branch-head assumption.
 
@@ -67,6 +67,7 @@ Recent commits:
 - `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` — clarify Battle Dome byte-pointer access and update this handoff.
 - `ec7b1e15bc1b5c9b4500b1620698f996d6eb38c6` — record the first Battle Dome ROM checksum failure.
 - `678a02f8c5b96c0faaa92876fccfa9516def5b95` — generalize module-specific matching-C proofs in CI.
+- `21a6dfebbf5aec4d0c5aa7f74c858191b6c409ec` — add candidate .text section-size proof and generated Battle Dome assembly/object artifacts.
 
 ## Current C candidate: Battle Dome
 
@@ -85,22 +86,34 @@ Related files:
 
 The original ASM establishes trainer IDs `0x03FE` and `0x03FF`, facility-trainer entry stride `0x34`, name offset `4`, seven copied name bytes, and `0xFF` terminator. The original function spans are 120 and 40 bytes; these sizes are recorded in the matching-C module configuration.
 
-**Verification state: candidate only; ROM checksum gate failed.** The earlier GitHub Actions run #13 for `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` failed the ROM checksum. The generalized CI run #15 for `678a02f8c5b96c0faaa92876fccfa9516def5b95` also completed with failure, but importantly:
+**Verification state: candidate only; ROM checksum mismatch isolated to CopyDomeBrainTrainerName.**
 
-- CMake configuration and pinned toolchain build passed.
-- The shared `matching_proof_all` target ran successfully.
-- Berry Crush module proof: **PASS**.
-- Battle Dome module proof: **PASS**.
-- Full ROM compilation, linking, and ROM generation completed.
-- The final `sha1sum -c cmake/checksums/rom_jp.sha1` check failed.
+Actions run #13 for `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` failed the repository ROM SHA-1 check. Run #15 for `678a02f8c5b96c0faaa92876fccfa9516def5b95` confirmed both old structural module proofs passed but the full ROM SHA-1 check failed.
 
-This confirms that the generic proof infrastructure is operational. The Battle Dome candidate still does not match the repository's expected ROM checksum and is not accepted. The module proof validates object/symbol/relocation/linker structure; it does not replace the full-ROM checksum gate. Do not attribute the mismatch to a specific function without further evidence.
+Run #16 for `21a6dfebbf5aec4d0c5aa7f74c858191b6c409ec` added actual candidate .text section-size checks and uploaded the generated C assembly/object files. It failed the new Battle Dome proof before the full-ROM checksum stage:
+
+- InitDomeFacilityTrainersAndMons: object .text size 0x20, expected 0x20.
+- GetDomeBrainTrainerPicId: 0x0C, expected 0x0C.
+- CopyDomeTrainerName: 0x78, expected 0x78.
+- CallBattleDomeFunction: 0x14, expected 0x14.
+- GetDomeBrainTrainerClass: 0x14, expected 0x14.
+- CopyDomeBrainTrainerName: **actual 0x2C, expected 0x28**.
+
+The generated assembly for CopyDomeBrainTrainerName loads gStevenTrainerName and then adds 0x40 in a separate instruction. The original ASM loads the literal gStevenTrainerName + 0x40 directly. The candidate C object therefore has four extra bytes. Its --symbol-size CopyDomeBrainTrainerName=40 override changes only ELF .size metadata; it does not reduce the actual .text section.
+
+The linker map from run #15 places CopyDomeBrainTrainerName at 0x08195538 and the next object at 0x08195564, a 0x2C span instead of the original 0x28. The extra four bytes shift the following Battle Palace code and explain the checksum mismatch. CopyDomeTrainerName and the other registered Battle Dome candidate objects have expected .text sizes.
+
+The candidate is **not accepted**. The safest next step is to retain CopyDomeTrainerName as matching C while restoring CopyDomeBrainTrainerName to its original ASM until a C implementation produces the exact original 0x28-byte code and passes the ROM checksum.
 
 Actions run #13: https://github.com/hatsu07/pokemon_emerald/actions/runs/49054300697
 
 Actions run #15: https://github.com/hatsu07/pokemon_emerald/actions/runs/49057208493
 
-Proof artifact: https://github.com/hatsu07/pokemon_emerald/actions/runs/49057208493/artifacts/16651763827
+Actions run #16: https://github.com/hatsu07/pokemon_emerald/actions/runs/49059680868
+
+Run #15 artifact: https://github.com/hatsu07/pokemon_emerald/actions/runs/49057208493/artifacts/16651763827
+
+Run #16 artifact: https://github.com/hatsu07/pokemon_emerald/actions/runs/49059680868/artifacts/16652998652
 
 ## Shared module-proof infrastructure
 
@@ -111,6 +124,7 @@ The CI proof path is generalized so new modules register proof data rather than 
 - Berry Crush and Battle Dome are registered with the shared proof engine.
 - `compare` depends on `matching_proof_all`; the standard cloud build runs registered module proofs before the repository ROM checksum gate.
 - Per-module reports are written under `build/matching_proofs/` and uploaded with partial linker scripts and the linker map, including on a failed run.
+- TEXT_SIZES verifies the real candidate object .text section size with arm-none-eabi-objdump -h; .size metadata alone is not sufficient. Run #16 demonstrated why: the brain-name C object reported symbol size 0x28 but actual .text size 0x2C.
 
 The generic proof is structural evidence, not a substitute for the full-ROM checksum gate. Both registered module proofs pass on the current candidate, but the ROM checksum failure remains unresolved.
 

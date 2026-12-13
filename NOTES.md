@@ -761,6 +761,9 @@ C / ASM / linker outputsはrunner上でbuildする。
 
 - `cmake/matching_proof.cmake` が `register_matching_proof(...)` と集約target `matching_proof_all` を提供する。
 - `tools/dev/verify_matching_module.py` がcandidate object、symbol size/address、relocation target、partial-link selectorの存在・順序を検証する。
+- TEXT_SIZES は arm-none-eabi-objdump -h でcandidate objectの実際の .text section sizeを検証する。ELFの .size metadataだけでは不十分。
+- tools/build_deps/compile_agbcc.py の --symbol-size は生成assembly末尾へ .size directiveを追加するだけで、machine codeや .text sectionを縮小しない。expected function sizeと実際の .text sizeの両方をproofする。
+
 - `cmake/berry_crush_matching_accessors.cmake` と `cmake/battle_dome_matching_accessors.cmake` は共通registryへ登録済み。
 - `compare` は `matching_proof_all` に依存するため、標準の `cmake --build build --target compare --parallel 2` で登録済みmodule proofとROM checksum gateの両方が実行される。
 - 新しいmatching-C moduleは対応するaccessor CMake fileで `register_matching_proof(...)` を呼び出す。workflowへmodule専用shell stepを複製しない。

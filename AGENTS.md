@@ -38,7 +38,7 @@ For each new C/ASM/linker candidate:
 1. Commit the candidate to the working branch.
 2. Inspect the Actions run for the exact candidate commit SHA.
 3. Confirm configuration and compilation succeeded.
-4. Confirm the affected module's object, symbol sizes/addresses, relocations, and linker placement. Register new modules with `register_matching_proof(...)` in their `cmake/<module>_matching_accessors.cmake`; do not duplicate module-specific shell steps in the workflow.
+4. Confirm the affected module's object .text section sizes (not only ELF .size metadata), symbol sizes/addresses, relocations, and linker placement. Register new modules with `register_matching_proof(...)` in their `cmake/<module>_matching_accessors.cmake`, including TEXT_SIZES for each candidate object's expected .text span; do not duplicate module-specific shell steps in the workflow.
 5. Confirm the `compare` target passed.
 6. Inspect logs and any generated proof artifacts before classifying the candidate.
 
@@ -57,7 +57,7 @@ Keep these states distinct:
 - **ROM checksum passed**: the `compare` target passed against the checked-in expected SHA-1.
 - **Accepted**: all required CI build, affected-module proof, and repository ROM checksum gates passed for the candidate's exact commit.
 
-A green workflow is not sufficient if a required candidate-specific proof is absent. The generic proof engine writes per-module reports under `build/matching_proofs/`, which the workflow uploads even when a later gate fails. A commit alone is never proof. Do not describe SHA-1 checksum verification as a literal binary `cmp`.
+A green workflow is not sufficient if a required candidate-specific proof is absent. The generic proof engine checks candidate object .text section sizes with arm-none-eabi-objdump -h as well as ELF symbol-size metadata, and writes per-module reports under build/matching_proofs/, which the workflow uploads even when a later gate fails. A commit alone is never proof. Do not describe SHA-1 checksum verification as a literal binary `cmp`.
 
 If Actions is unavailable, disabled, cancelled, or fails for infrastructure reasons, report that state and diagnose or repair the workflow. Do not switch to local Ubuntu verification unless the user explicitly asks to use it.
 
