@@ -16,6 +16,7 @@
 
 | 文書 | 内容 |
 |---|---|
+| [AGENTS.md](AGENTS.md) | **AI/作業エージェント向けプロジェクト指示**（GitHub直接編集・ローカル検証・ROM一致ルール） |
 | [docs/hacking.md](docs/hacking.md) | **ハック方法・ファイル対応表**（どれを直すと何が変わるか） |
 | [docs/text_editing.md](docs/text_editing.md) | 日本語セリフ（`.string`）の編集手順 |
 | [docs/text_extraction_guide.md](docs/text_extraction_guide.md) | **テキスト抽出ガイド**（自動化ツール使用方法） |
