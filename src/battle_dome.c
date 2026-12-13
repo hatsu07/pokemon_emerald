@@ -49,36 +49,46 @@ typedef unsigned char B6915_u8;
 typedef unsigned short B6915_u16;
 
 extern B6915_u8 *gSaveBlock2Ptr;
-extern B6915_u8 *gFacilityTrainers;
+extern B6915_u8 * volatile gFacilityTrainers;
 extern B6915_u8 SetFacilityPtrsGetLevel(void);
 extern void CopyDomeBrainTrainerName(B6915_u8 *str);
 
 /* JP: バトルドームのトレーナー名をtrainer IDに応じてコピーする。 */
 void CopyDomeTrainerName(B6915_u8 *str, B6915_u16 trainerId)
 {
-    register B6915_u8 *source asm("r2");
+    register B6915_u16 id asm("r5") = trainerId;
     register int i asm("r4") = 0;
+    register B6915_u8 *source asm("r2");
+    register B6915_u8 *terminator asm("r1");
 
     SetFacilityPtrsGetLevel();
-    if (trainerId == 0x03FE)
+    if (id == 0x03FE)
     {
         CopyDomeBrainTrainerName(str);
     }
     else
     {
-        if (trainerId == 0x03FF)
+        if (id == 0x03FF)
         {
             source = gSaveBlock2Ptr;
-            for (i = 0; i <= 6; i++)
+            do
+            {
                 str[i] = source[i];
+                i++;
+            } while (i <= 6);
         }
-        else if (trainerId <= 0x012B)
+        else if (id <= 0x012B)
         {
-            source = gFacilityTrainers + trainerId * 0x34 + 4;
-            for (i = 0; i <= 6; i++)
+            source = gFacilityTrainers;
+            source += id * 0x34 + 4;
+            do
+            {
                 str[i] = source[i];
+                i++;
+            } while (i <= 6);
         }
-        str[i] = 0xFF;
+        terminator = str + i;
+        *terminator = 0xFF;
     }
 }
 #endif /* B6915_DOME_COPY_TRAINER_NAME */
@@ -92,11 +102,16 @@ extern B6916_u8 gStevenTrainerNameAt0x40[] __asm__("gStevenTrainerName+0x40");
 void CopyDomeBrainTrainerName(B6916_u8 *str)
 {
     register B6916_u8 *dest asm("r3") = str;
-    register B6916_u8 *source asm("r4") = gStevenTrainerNameAt0x40;
     register int i asm("r2") = 0;
+    register B6916_u8 *source asm("r4") = gStevenTrainerNameAt0x40;
+    register B6916_u8 *terminator asm("r1");
 
-    for (i = 0; i <= 6; i++)
+    do
+    {
         dest[i] = source[i];
-    dest[i] = 0xFF;
+        i++;
+    } while (i <= 6);
+    terminator = dest + i;
+    *terminator = 0xFF;
 }
 #endif /* B6916_DOME_COPY_BRAIN_TRAINER_NAME */
