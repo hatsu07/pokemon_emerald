@@ -56,9 +56,10 @@ extern void CopyDomeBrainTrainerName(B6915_u8 *str);
 /* JP: バトルドームのトレーナー名をtrainer IDに応じてコピーする。 */
 void CopyDomeTrainerName(B6915_u8 *str, B6915_u16 trainerId)
 {
-    register B6915_u16 id asm("r5") = trainerId;
+    register unsigned int id asm("r5") = trainerId;
     register int i asm("r4") = 0;
     register B6915_u8 *source asm("r2");
+    register B6915_u8 *base asm("r1");
     register B6915_u8 *terminator asm("r1");
 
     SetFacilityPtrsGetLevel();
@@ -79,8 +80,8 @@ void CopyDomeTrainerName(B6915_u8 *str, B6915_u16 trainerId)
         }
         else if (id <= 0x012B)
         {
-            source = gFacilityTrainers;
-            source += id * 0x34 + 4;
+            base = gFacilityTrainers;
+            source = base + id * 0x34 + 4;
             do
             {
                 str[i] = source[i];
@@ -108,7 +109,7 @@ void CopyDomeBrainTrainerName(B6916_u8 *str)
 
     do
     {
-        dest[i] = source[i];
+        dest[i] = *(i + source);
         i++;
     } while (i <= 6);
     terminator = dest + i;
