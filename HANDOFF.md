@@ -101,9 +101,13 @@ Run #16 for `21a6dfebbf5aec4d0c5aa7f74c858191b6c409ec` added actual candidate .t
 
 The generated assembly for CopyDomeBrainTrainerName loads gStevenTrainerName and then adds 0x40 in a separate instruction. The original ASM loads the literal gStevenTrainerName + 0x40 directly. The candidate C object therefore has four extra bytes. Its --symbol-size CopyDomeBrainTrainerName=40 override changes only ELF .size metadata; it does not reduce the actual .text section.
 
-The linker map from run #15 places CopyDomeBrainTrainerName at 0x08195538 and the next object at 0x08195564, a 0x2C span instead of the original 0x28. The extra four bytes shift the following Battle Palace code and explain the checksum mismatch. CopyDomeTrainerName and the other registered Battle Dome candidate objects have expected .text sizes.
+The linker map from run #15 places CopyDomeBrainTrainerName at 0x08195538 and the next object at 0x08195564, a 0x2C span instead of the original 0x28. The extra four bytes shift the following Battle Palace code. This is a confirmed layout mismatch.
 
-The candidate is **not accepted**. The safest next step is to retain CopyDomeTrainerName as matching C while restoring CopyDomeBrainTrainerName to its original ASM until a C implementation produces the exact original 0x28-byte code and passes the ROM checksum.
+The generated assembly for CopyDomeTrainerName also differs from the original ASM in the facility-trainer copy loop: the C output uses an incrementing source pointer and an immediate-offset LDRB, while the original uses base-plus-index addressing. Its .text size (0x78) and recorded relocation positions match, but its instructions do not. Therefore, matching size/relocation structure is not evidence of byte-exact code.
+
+Both functions introduced by the e73bfe9 conversion batch are non-matching at the generated-instruction level. CopyDomeBrainTrainerName additionally overflows its original span by four bytes. Run #16 proves the latter with actual .text section sizes; the run #15 checksum failure predates that proof.
+
+The candidate is **not accepted**. The safe recovery is to restore both CopyDomeTrainerName and CopyDomeBrainTrainerName to their original ASM bodies, then rerun the full cloud checksum. After confirming the baseline is restored, the functions can be reconsidered individually with generated assembly reviewed against the original instruction sequence before acceptance.
 
 Actions run #13: https://github.com/hatsu07/pokemon_emerald/actions/runs/49054300697
 
