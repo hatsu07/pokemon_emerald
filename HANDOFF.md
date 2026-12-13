@@ -4,66 +4,69 @@ Updated: 2026-12-13
 
 ## Operating model
 
-This project now uses a **GitHub-first editing workflow**.
+This project uses **GitHub-first editing and GitHub Actions cloud verification**. Routine work must not depend on the user's local Ubuntu environment.
 
-1. Inspect the current GitHub working branch, files, and analogous historical commits.
+1. Inspect the current GitHub working branch, current files/blob SHAs, and analogous history.
 2. Edit repository files directly through the GitHub integration.
-3. Commit focused candidate changes to the intended working branch.
-4. The user synchronizes that branch into the Ubuntu checkout and runs only the local checks that require the build tree or ROM.
-5. The user shares the command output; analyze it and make any required follow-up edits directly on GitHub.
+3. Commit focused candidate changes to `issue28-generate_c`.
+4. Let `.github/workflows/rom-exact-build.yml` build and verify the exact pushed commit on GitHub-hosted Ubuntu.
+5. Inspect the Actions run, build logs, affected-module proof, and ROM checksum result.
+6. Fix only the failing candidate scope and push a new candidate commit.
 
-Do not generate, attach, or ask the user to download a `.sh` file. Do not use `guarded_sh_runner`, a downloads queue, a local bridge, or a Chrome extension as the repository editing/execution path. If GitHub access is unavailable, explain the limitation instead of falling back to the old runner workflow.
+Do not generate, attach, or ask the user to download a `.sh` file. Do not use `guarded_sh_runner`, a downloads queue, a local bridge, or a Chrome extension. Do not ask the user to run routine build/compare commands locally. If GitHub Actions is unavailable, explain and diagnose the CI limitation instead of switching automatically to local execution.
 
-## Repository and local environment
+Never ask the user to upload or send `baserom.gba`, and never include the ROM binary in a response or artifact.
+
+## Repository and cloud verification
 
 - Repository: https://github.com/hatsu07/pokemon_emerald
 - Working branch: `issue28-generate_c`
-- Local checkout: `/home/arash/workspaces/pokemon_emerald`
-- Build system: CMake
-- Standard local verification: `cmake --build build --target compare`
+- CI workflow: `.github/workflows/rom-exact-build.yml`
+- Runner: GitHub-hosted `ubuntu-22.04`
+- Toolchain: Dockerfile-pinned agbcc and build-tool revisions
+- Converted asset cache: `build/graphics` and `build/audio`
+- Standard CI ROM check: `cmake --build build --target compare --parallel 2`
 
-The assistant edits tracked source through GitHub. The user runs ROM-dependent commands in the local checkout. Never ask for `baserom.gba` to be uploaded or include the ROM binary in a response.
+The current workflow restores converted graphics/audio outputs from cache, builds the pinned toolchain image, performs the Berry Crush-specific symbol/relocation/linker proof, and builds/checks the ROM. Ordinary C/ASM/linker objects and linker outputs are rebuilt in the runner; unchanged converted graphics/audio assets are cached.
+
+The current CMake `compare` target checks the generated ROM against `cmake/checksums/rom_jp.sha1` using `sha1sum -c`. This is the repository's expected-ROM SHA-1 gate. It does **not** run a literal `cmp` against a `baserom.gba` file in Actions. Do not describe the result as direct byte-by-byte comparison unless a workflow step actually performs that operation. Do not request a ROM upload to make CI work.
+
+The workflow currently contains a detailed module-specific proof for Berry Crush. Add similarly focused proof steps for each new candidate module when its object/symbol/relocation/linker requirements are not already covered. A full successful build alone does not replace required candidate-specific proof.
 
 ## Authority and acceptance
 
-Keep these sources distinct:
+- GitHub working branch: authority for tracked repository files and remote history used for edits.
+- GitHub Actions run for the exact candidate SHA: authority for cloud build, compile/link, module proof, and repository checksum-gate results.
+- Do not rely on old local snapshots, local build artifacts, or past workflow runs for the current candidate.
+- A GitHub commit is a **candidate**, not proof.
+- A workflow result for another commit does not validate the current commit.
+- If a candidate fails, fix or revert only its affected scope and preserve independent proven work.
 
-- GitHub working branch: authority for tracked repository files and remote history used for assistant edits.
-- User's current Ubuntu checkout: authority for local uncommitted changes, build outputs, and generated artifacts. Do not assume an old checkout snapshot is synchronized with GitHub.
-- User-provided local command output: authority for build success, object/linker proof, and ROM byte equality.
+Acceptance states:
 
-A GitHub commit on the working branch is a **candidate**, not proof of ROM equality. Mark code changes accepted only after the required local verification passes. If a candidate fails, fix or revert only its affected scope and preserve independent proven work.
+1. GitHub-edited.
+2. Candidate committed.
+3. CI build passed.
+4. Affected-module proof passed.
+5. ROM checksum gate passed.
+6. Accepted after all required gates passed for the exact candidate commit.
+
+Report SHA-1/checksum success accurately. The repository workflow's current checksum check is not a literal comparison to a baseline ROM file.
 
 ## Current Git context
 
-The supplied local snapshot was captured on 2026-09-19. It is historical context, not a statement of the current local checkout state.
+The branch head at the start of this handoff update was:
 
-### Last captured local branch
+`fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74`
 
-```text
-issue28-generate_c
-```
+Always fetch the current branch head before starting another batch; this recorded SHA is a checkpoint, not a permanent branch-head assumption.
 
-### Last captured local HEAD
+Recent commits:
 
-```text
-9807e92cc1075d8bdff32026f4c20f878df5ac60
-```
+- `e73bfe9fd5cc9c8576add262e69662cbe2adad53` — convert Battle Dome trainer-name helpers to matching C.
+- `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` — clarify Battle Dome byte-pointer access and update this handoff.
 
-At the time of that snapshot, `git status --short` was empty. The recorded HEAD predates the GitHub-side instruction commits listed below, so the user should synchronize the working branch before relying on that checkout for new verification.
-
-### GitHub-side instruction and documentation commits
-
-- `1f8d469feb3b450973f71436f477e73caaecf383` — add `AGENTS.md` with GitHub-first project instructions.
-- `4ddfd22b80f283c30b45375e10bf361c6d0a70c1` — link `AGENTS.md` from `README.md`.
-- `bff754ca437e7e4e77d96d928b3edf1bbf7b6dff` — update this handoff for GitHub-first work.
-- `d09ce6be877ff3c023ce5c18827d1b6f5be4149c` — align permanent notes with GitHub-first candidate commits.
-
-## Current C candidate
-
-Candidate commit:
-
-`e73bfe9fd5cc9c8576add262e69662cbe2adad53`
+## Current C candidate: Battle Dome
 
 Feature owner: `battle_dome` / canonical source `src/battle_dome.c`.
 
@@ -75,36 +78,27 @@ Functions converted from the original ASM owner:
 Related files:
 
 - `src/battle_dome.c` — matching-C implementations.
-- `asm/battle_dome.s` — remove the two original function bodies while retaining their original section boundaries and all callers.
-- `cmake/battle_dome_matching_accessors.cmake` — compile both C candidates and insert their objects at the corresponding original positions in the Battle Dome partial-link composite.
+- `asm/battle_dome.s` — original function bodies removed while retaining callers and surrounding code.
+- `cmake/battle_dome_matching_accessors.cmake` — C candidate modules and their original-position insertion into the Battle Dome partial-link composite.
 
-The original ASM establishes the trainer IDs `0x03FE` and `0x03FF`, facility-trainer entry stride `0x34`, name offset `4`, seven copied name bytes, and `0xFF` terminator. The two original function spans are 120 and 40 bytes respectively; these sizes are recorded in the matching-C module configuration.
+The original ASM establishes trainer IDs `0x03FE` and `0x03FF`, facility-trainer entry stride `0x34`, name offset `4`, seven copied name bytes, and `0xFF` terminator. The original function spans are 120 and 40 bytes; these sizes are recorded in the matching-C module configuration.
 
-**Verification state: candidate only.** No local CMake build, incremental compare, object/symbol/relocation proof, or ROM byte-exact result has been supplied for this candidate. Do not mark it accepted until the user's Ubuntu verification passes.
+**Verification state: candidate only.** At the last Actions inspection, workflow run #13 for commit `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` was still in progress at the ROM checksum step. Fetch the latest Actions run for the current branch head before treating this candidate as verified. No completed Battle Dome-specific object/symbol/relocation/linker proof has been recorded in this handoff.
 
-## Verification status
+Next steps:
 
-For the Battle Dome candidate, the next local check is:
-
-`cmake --build build --target compare`
-
-Run it in the existing build directory after synchronizing the working branch. Do not use `distclean` or rebuild unchanged graphics/audio assets. If the result fails, use the affected object, symbol, relocation, and linker evidence to isolate this candidate; preserve independent proven work.
-
-For subsequent source changes, use the normal order:
-
-1. Incremental `compare` in the existing build tree.
-2. Object, symbol, relocation, layout, and linker proof for the affected scope.
-3. ROM byte-exact verification.
-
-Preserve converted graphics/audio assets during ordinary C, ASM, and linker verification. Do not use `distclean` unless a full asset regeneration is actually required.
+1. Inspect the latest Actions run for the exact current branch head.
+2. Confirm the full build and `compare` checksum gate.
+3. Add/execute Battle Dome-specific symbol-size, relocation, and partial-link placement checks in GitHub Actions if they are not covered by the workflow.
+4. Mark the candidate accepted only after all required checks pass; otherwise fix only the failing Battle Dome scope.
 
 ## Permanent technical guidance
 
-See [AGENTS.md](AGENTS.md) for the repository-wide agent workflow and safety rules, and [NOTES.md](NOTES.md) for the detailed permanent matching-C knowledge, toolchain facts, structure/relocation patterns, and proof procedures.
+See [AGENTS.md](AGENTS.md) for the canonical GitHub/Actions workflow and safety rules, and [NOTES.md](NOTES.md) for permanent matching-C knowledge, toolchain facts, structure/relocation patterns, and proof procedures.
 
 Important retained rules:
 
-- Preserve byte-for-byte ROM equality as the hard acceptance gate.
+- Preserve the repository ROM-matching criterion.
 - Investigate analogous commits before implementing a conversion.
 - Prefer existing macros, constants, directory layout, and shared headers.
 - Determine pointer targets through consumers, xrefs, symbols, relocations, ROM offsets, and ABI/layout evidence; do not guess.
@@ -112,14 +106,15 @@ Important retained rules:
 - Design C files around the real translation unit / feature owner, not artificial ASM split boundaries.
 - Put shared declarations in `.h` files and include existing shared headers instead of duplicating definitions.
 - Group related work where ownership and proof conditions are shared; isolate independent acceptance units.
-- Keep graphics/audio assets out of normal rebuilds and avoid broad cleanup.
+- Preserve converted graphics/audio assets during routine cloud builds.
 
 ## Next-session instructions
 
 1. Read `AGENTS.md`, this `HANDOFF.md`, and `NOTES.md`.
-2. Confirm the intended GitHub working branch and inspect its latest commit before editing.
-3. Check whether the user's local checkout has synchronized with that branch before requesting local verification.
+2. Confirm the current GitHub working branch head and inspect the latest relevant commits.
+3. Inspect the latest Actions run for the exact branch head; do not rely on stale run results.
 4. Continue the current workstream at a useful feature / translation-unit granularity; do not default to one function per batch.
-5. Make repository edits and candidate commits directly on GitHub.
-6. Request local commands only when build-tree or ROM access is necessary, as plain text rather than a downloadable script.
-7. Do not claim local build success or ROM equality without the user's verification output.
+5. Make source edits and candidate commits directly on GitHub.
+6. Ensure CI includes the affected module's required proof, not merely a repository-wide compile.
+7. Do not request local Ubuntu commands or a ROM upload as the default verification path.
+8. Do not claim build success, checksum success, or acceptance without the matching Actions evidence.

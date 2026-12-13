@@ -34,33 +34,42 @@
 
 一括batchでは候補を可能な限り独立したacceptance単位に分ける。
 
-GitHub-firstの各単位:
+GitHub-first / cloud-CIの各単位:
 
 ```text
 GitHub上でcandidate edit
 -> source / ownership / ABI / symbolの静的レビュー
--> 作業ブランチへcandidate commit（ROM検証前・未accept）
--> ユーザー環境でincremental compare
--> object / symbol / relocation / linker proof
--> ROM byte-exact verification
+-> 作業ブランチへcandidate commit（未accept）
+-> GitHub Actionsでcompile / link
+-> affected-module object / symbol / relocation / linker proof
+-> CMake compareの期待ROM checksum gate
 ```
 
 結果:
 
 ```text
-PASSした単位
+全required gateがPASS
     -> candidate commitを保持
-    -> ROM一致済みとしてaccept
+    -> repository CI基準でaccepted
 
-FAILした単位
+CI build / module proof / checksumのいずれかがFAIL
     -> 失敗した単位だけGitHub上で修正またはrevert
     -> failure diagnosticを残す
     -> 他の独立候補まで巻き戻さない
 ```
 
-GitHub上のcandidate commitは作業をローカルへ届けるための中間成果であり、
+GitHub上のcandidate commitは作業ブランチ上の中間成果であり、
 それ自体をROM一致済み・acceptedとは扱わない。
-既知のROM mismatchを意図的にaccepted状態へ取り込まない。
+既知のchecksum mismatchをaccepted状態へ取り込まない。
+
+現在の `compare` は生成ROMのSHA-1を `cmake/checksums/rom_jp.sha1` と照合する。
+これはrepositoryのexpected-ROM checksum gateであり、
+Actions内で `baserom.gba` とliteral `cmp` を実行するものではない。
+結果は「ROM SHA-1/checksum PASS」と記録し、
+実行していないbyte-by-byte `cmp` を主張しない。
+
+workflowに対象module固有のobject / symbol / relocation / linker proofがない場合は、
+CIへproof stepを追加する。full buildだけでmodule proofを代替しない。
 
 1候補の失敗を理由に、独立にproof済みの成功候補を捨てない。
 
@@ -71,9 +80,10 @@ GitHub上のcandidate commitは作業をローカルへ届けるための中間�
 絶対条件:
 
 ```text
-- ROM完全一致がhard acceptance gate
 - candidate commitとaccepted判定を混同しない
-- PASS / FAILはユーザーのローカル検証結果に基づいて判断
+- PASS / FAILは対象commit SHAに紐づくGitHub Actions resultに基づく
+- module-specific proofが不足しているcandidateをacceptedにしない
+- repository compareのSHA-1 gateとliteral byte comparisonを混同しない
 - default branchへのmergeやforce-pushは明示依頼時のみ
 ```
 
@@ -128,18 +138,18 @@ upstream correspondence when useful
 新しいChatGPTチャットでは:
 
 ```text
-1. HANDOFFの現在状態・対象branch・未同期の有無
+1. HANDOFFの現在状態・対象branch
 2. NOTESのこの「0. 最優先」節
 3. Authority / 絶対ルール / matching-C rules
 4. GitHub上の対象branchと直近の関連commit
-5. ユーザーが提示した最新のローカル検証結果
+5. 対象commit SHAに対応する最新のGitHub Actions run / jobs / logs / artifacts
 6. 現在workstreamの次アクション
 ```
 
 の順に解釈する。
 
-GitHubのtracked source、ローカルcheckoutの未commit変更、
-ローカルbuild artifact、ROM検証結果はそれぞれ別のauthorityとして扱う。
+GitHubのtracked sourceと、対象commitに紐づくGitHub Actionsのbuild/proof/checksum結果をauthorityとして扱う。
+ローカルcheckoutやローカルbuild artifactは通常作業の前提にしない。
 過去のrunner出力や古いsnapshotを現在状態として扱わない。
 
 過去の「1件ずつ進める」慣行や直近batchの細かい粒度が、
@@ -157,7 +167,7 @@ GitHubのtracked source、ローカルcheckoutの未commit変更、
 - matching-C toolchain
 - 再利用可能なmatching-C知識
 - 標準proof手順
-- GitHub直接編集とローカル検証の役割分担
+- GitHub直接編集とGitHub Actionsクラウド検証の役割分担
 ```
 
 含めないもの:
@@ -173,7 +183,7 @@ GitHubのtracked source、ローカルcheckoutの未commit変更、
 - 過去時点の進捗snapshot
 ```
 
-現在状態は `HANDOFF.md`、GitHubの対象branch、ユーザーが提示した最新のローカル検証結果で管理する。
+現在状態は `HANDOFF.md`、GitHubの対象branch、対象commitに紐づく最新のGitHub Actions resultで管理する。
 
 ---
 
@@ -185,17 +195,22 @@ GitHubのtracked source、ローカルcheckoutの未commit変更、
 tracked source / repository history
     -> GitHubの対象working branch
 
-local uncommitted changes / local build tree / generated artifacts
-    -> ユーザーの現在のUbuntu checkout
+build / compile / link / module proof / ROM checksum
+    -> 対象commit SHAに紐づくGitHub Actions runとそのlogs / artifacts
 
-ROM exactness / build success
-    -> ユーザーが現在のcheckoutで実行した検証結果
+local checkout / local build tree
+    -> routine workflowでは使用しない。ユーザーが明示的にlocal作業を依頼した場合のみ別途扱う
 ```
 
-GitHub上の対象working branchを、ChatGPTが編集するtracked sourceの基準とする。
-ただし、ローカルcheckoutに未commit変更がある可能性を無視して上書き・破棄してはならない。
-ローカル検証前にユーザーが対象branchを同期していることを確認し、
-同期前のlocal snapshotをGitHubの最新状態と同一視しない。
+GitHub上の対象working branchを、tracked sourceの唯一の編集基準とする。
+ファイル更新前に最新blob SHAを取得し、競合時は再取得してreconcileする。
+
+GitHub Actionsのresultは必ずcandidateの正確なcommit SHAと照合する。
+別commitの成功run、古いrun、cancelled runを現在candidateのproofとして流用しない。
+
+通常作業ではユーザーのUbuntu checkout、build tree、ROMを前提にせず、
+ローカル同期やローカルコマンドの実行を要求しない。
+ユーザーが明示的にlocal verificationを依頼した場合だけ、その依頼範囲で扱う。
 
 過去チャット、古いhandoff、古いrunner result、古いcommit一覧は
 現在状態のauthorityではない。古い状態へ合わせるためのresetはしない。
@@ -240,15 +255,19 @@ byte-exact asset data
 
 ```text
 - tracked sourceの編集基準はGitHubの対象working branch
-- ローカル未commit変更とbuild treeはユーザーのUbuntu checkoutを尊重する
-- ROM完全一致が hard acceptance gate
+- routine build / verificationはGitHub Actions cloud runnerで行う
+- candidate commitは対象commit SHAのActions resultが揃うまで未accept
+- ROM matchingのrepository gateはCMake compareのexpected SHA-1 check
+- compareのSHA-1 PASSをliteral byte-by-byte cmpと表現しない
+- workflowに対象moduleのproofがなければCIへproof stepを追加する
 - prototype / type / semanticsを推測だけで確定しない
 - consumer / xref / ELF / ROM / ABI / structure proofを優先
-- 各module単位のsymbol/layout/ROM-slice証明を維持する
-- 作業branchへのcandidate commitはローカルROM検証前でも可。ただしPASS前は未acceptとして明示する
-- ROM mismatchをaccepted状態にしない
+- 各module単位のsymbol/layout/relocation/ROM checksum証明を維持する
+- ROM checksum mismatchをaccepted状態にしない
 - default branchへのmergeやforce-pushは明示依頼時のみ
 - unrelated / untracked filesを触らない
+- baserom.gbaのupload / attachment / redistributionを要求しない
+- local Ubuntu作業を通常のfallbackにしない。ユーザーの明示依頼時のみ
 ```
 
 禁止:
@@ -258,16 +277,19 @@ git reset --hard
 git clean -fd
 unrelated file削除
 .git/info/exclude自動変更
-既知のROM mismatchをaccepted状態としてcommit / merge
+既知のROM checksum mismatchをaccepted状態としてcommit / merge
+repository編集用の.sh生成・ダウンロード・ローカルrunner実行
 ```
 
 失敗時:
 
 ```text
-- targeted backup / rollbackを使う
-- rollback後も必要なexact compareを確認
+- 対象Actions runのlogsを調査する
+- CI infrastructure failureとcandidate compile/proof failureを分離する
+- candidate failureは対象scopeだけGitHub上で修正またはrevert
+- workflow / verifier failureはcandidate failureと区別してCI側を修正
 - 既にproof済みのC candidateは不用意に捨てない
-- verifier / linker proof engineのバグとcandidate不一致を分離する
+- 修正後は新しいcommit SHAのActions runでproofをやり直す
 ```
 
 ---
@@ -283,6 +305,7 @@ unrelated file削除
 - analysis/document-onlyでは不要なbuildをしない
 - nm / objdump / readelf は対象symbolへ絞る
 - 成功commit後に別batchへ自動突入しない
+- CI proofは対象commit SHAとworkflow run IDを記録する
 ```
 
 matching-Cを複数moduleで進める場合の基本形:
@@ -294,18 +317,20 @@ matching-Cを複数moduleで進める場合の基本形:
     ->
 関連する候補をGitHub上でまとめてcandidate commit
     ->
-ユーザー環境でincremental compare
+GitHub Actionsでcompile / link
     ->
-対象moduleのobject / symbol / relocation / linker proof
+affected moduleのobject / symbol / relocation / linker proof
     ->
-full ROM byte-exact verification
+CMake compareのexpected ROM SHA-1 gate
     ->
-PASSしたmoduleだけaccepted
+全required gateがPASSしたmoduleだけaccepted
 ```
 
 FAILしたmoduleは対象scopeだけGitHub上で修正またはrevertする。
 1件失敗しても、独立にPASSしている候補のproofは捨てない。
-candidate commitは作業branch上の中間成果であり、ROM検証前にacceptedとは扱わない。
+candidate commitは作業branch上の中間成果であり、Actions proof前にacceptedとは扱わない。
+Actionsがinfra failure / cancelled / disabledの場合は、その状態を明記し、
+自動的にlocal Ubuntu作業へ切り替えない。
 
 ---
 
@@ -665,7 +690,7 @@ full ROM compare
 final ELF symbol compare
 ```
 
-### GitHub反映とローカルacceptance
+### GitHub反映とcloud acceptance
 
 ```text
 GitHub上で対象ファイルを直接編集
@@ -674,31 +699,26 @@ ASM -> C / semantic rename where proven
 all tracked references rewrite
 CMake/linker update
 対象ファイルだけcandidate commit
-ユーザーがworking branchをローカルcheckoutへ同期
-incremental compare
-object / symbol / relocation / linker proof
-ROM byte-exact verification
-PASS -> accepted
+GitHub Actions runを対象commit SHAで特定
+compile / link
+affected object / symbol / relocation / linker proof
+CMake compare expected SHA-1 gate
+PASS -> repository CI基準でaccepted
 FAIL -> 失敗scopeだけGitHub上で修正またはrevert
 ```
 
 ChatGPTはユーザーのlocal build treeやROMへアクセスしたと主張しない。
-ROM依存の検証はユーザーがローカルで実行し、その結果を受けて次のGitHub編集を行う。
+通常のverificationはGitHub Actionsで実施する。
+Actionsで必要なmodule-specific proofが不足していればworkflowへ追加する。
+GitHub Actionsが利用できない場合はその制約を説明し、local実行へ自動fallbackしない。
 
-ROM mismatch診断:
-
-```bash
-cmp -l baserom.gba build/pokeemerald_jp.gba | head -50
-arm-none-eabi-objdump -d build/pokeemerald_jp.elf | rg "target_symbol|target_address"
-arm-none-eabi-readelf -Ws build/pokeemerald_jp.elf | rg "target_symbol"
-```
-
-target-symbol filterで足りる場合は
-full `nm` / `objdump` / `readelf` をresultへ出さない。
+ROM mismatch診断はCI log / uploaded artifactから対象symbol、module slice、relocation、
+linker mapを絞って行う。literal `cmp` を行っていない場合、
+SHA-1 checksum matchをbyte-by-byte comparisonと表現しない。
 
 ---
 
-## 10. GitHub直接編集 / ローカル検証手順
+## 10. GitHub直接編集 / GitHub Actions cloud verification
 
 ### GitHub側で行うこと
 
@@ -710,53 +730,68 @@ current file contents / blob SHAを取得
 変更対象とdiffを確認
 作業branchへcandidate commit
 commit SHAと変更ファイルを再取得して確認
+対象commit SHAのActions runを確認
+compile / link / module proof / compare logsを確認
 ```
 
 - repositoryの変更にdownloadable `.sh` を使わない。
 - `guarded_sh_runner`、downloads queue、local bridge、Chrome extensionを作業経路にしない。
 - GitHub Connectorが利用できる場合、source edit / commitを直接行う。
 - GitHub APIが利用できない場合はその制約を説明し、`.sh` 方式へ戻さない。
-- candidate commitはROM検証前の未accept成果として扱う。
+- candidate commitはActionsのrequired gatesがPASSするまで未accept成果として扱う。
 - 同じファイルの更新前には必ず最新blob SHAを取得し、競合時は再取得してreconcileする。
 - default branchへのmerge、force-push、履歴書き換えは明示依頼なしに行わない。
 
-### ユーザーのUbuntu環境で行うこと
+### GitHub Actionsで行うこと
 
 ```text
-repository: /home/arash/workspaces/pokemon_emerald
-build system: CMake
-standard verification:
-cmake --build build --target compare
+workflow: .github/workflows/rom-exact-build.yml
+runner: GitHub-hosted ubuntu-22.04
+toolchain: repository Dockerfileのpinned agbcc / build tools
+asset cache: build/graphics と build/audio
+standard ROM check:
+cmake --build build --target compare --parallel 2
 ```
 
-ローカルでのみ可能な操作はユーザーが実行する。必要な場合はcommandを通常のテキストとして提示し、
-実行用 `.sh` の生成・添付・ダウンロードを求めない。
+現行workflowはconverted graphics/audio assetsをcacheから復元し、
+pinned toolchain imageを構築してからROM build / compareを実行する。
+C / ASM / linker outputsはrunner上でbuildする。
 
-ローカル検証前に、ユーザーが対象working branchの最新commitをcheckoutへ同期していることを確認する。
-ChatGPTはlocal checkout、`baserom.gba`、build artifactを直接読んだ・検証したと主張しない。
-ROMファイルのアップロードを依頼しない。
+現行の詳細module proofはBerry Crush用である。
+新しいcandidate moduleに必要なobject / symbol / relocation / linker proofがworkflowにない場合、
+対象moduleのproof stepをworkflowへ追加する。repository-wide buildだけで代替しない。
+
+`compare` は生成ROMを `cmake/checksums/rom_jp.sha1` の期待SHA-1と照合する。
+これはrepositoryのexpected-ROM checksum gateであり、
+Actions runnerに `baserom.gba` を置いてliteral `cmp` するものではない。
+resultは「ROM SHA-1/checksum PASS」として記録し、literal byte comparisonと混同しない。
+
+### Local environment
+
+通常の作業ではユーザーのUbuntu環境、local checkout、local build treeを使用しない。
+ユーザーにbranch同期、CMake build、ROM読み取りcommandを依頼しない。
+
+ユーザーが明示的にlocal作業を希望した場合だけ別途対応する。
+GitHub Actionsが利用できない場合も、まずCIの制約・原因を説明し、
+自動的にlocal実行へ切り替えない。
+
+`baserom.gba` のupload / attachment / redistributionを要求しない。
 
 ### Build hygiene
 
-- 変更していない画像・音声などのassetsは通常の検証で再ビルドしない。
+- 変更していない画像・音声などのassetsは通常のverificationで再変換しない。
+- 現行Actionsは `build/graphics` と `build/audio` の変換済み生成物をcacheする。
 - 通常のC / ASM / linker変更では `distclean` を使用しない。
 - `distclean` は `build/graphics` と `build/audio` の変換済み生成物も削除する強いcleanであり、assets全再生成時だけ使用する。
-- stale artifactが疑われる場合も、必要なC / ASM / linker生成物だけを限定的に再生成し、画像・音声assetsは保持する。
-- routine verificationのためにfresh build directoryを作らない。
+- stale artifactが疑われる場合も、CI内で必要なC / ASM / linker生成物だけを限定的に再生成し、画像・音声assetsは保持する。
+- routine verificationのためにassets-inclusive fresh buildを行わない。
 - `git archive` shadowはsource変更漏れの確認に使えるが、assetsを含むfull buildは原則行わない。
 
-### Local diagnostics
+### CI diagnostics
 
-必要な場合だけ、対象を絞ったcommandを提示する。例:
-
-```bash
-cmake --build build --target compare
-git status --short
-git log -5 --oneline --decorate
-```
-
-ROM mismatchの調査では、必要な範囲に絞ったsymbol / relocation / linker evidenceを確認する。
-`baserom.gba` 自体を回答・添付・再配布しない。
+必要なdiagnosticはActions logまたはartifactとして対象を絞って保存する。
+対象symbolの `nm` / `objdump` / `readelf`、relocation、partial-link section、
+linker mapを優先し、巨大なfull inventoryを出さない。
 
 ---
 
@@ -768,19 +803,21 @@ ChatGPTが担当する:
 - GitHub上の対象branch / file / historyを調査する
 - repository sourceをGitHub上で直接修正する
 - 変更内容をcandidate commitとしてGitHubへ反映する
-- commit / diff / affected pathsを確認して報告する
-- ユーザーのローカル検証結果を分析する
+- commit / diff / affected pathsを再取得して確認する
+- 対象commit SHAのGitHub Actions runを監視・調査する
+- CI build / module proof / ROM checksum結果を分析する
 - PASS / FAILに応じてGitHub上で追加修正する
+- candidate-specific proofが不足する場合はworkflowへ追加する
 ```
 
-ユーザーのUbuntu環境で行う:
+ユーザーに通常依頼しない作業:
 
 ```text
-- 必要なbranch同期
-- CMake build / compare
+- local checkoutへのbranch同期
+- local CMake build / compare
 - ROM読み取りを伴う検証
-- 必要なobject / symbol / relocation / linker proof
-- 検証結果をChatGPTへ返す
+- local object / symbol / relocation / linker proof
+- baserom.gbaのupload
 ```
 
 運用上の絶対条件:
@@ -788,8 +825,11 @@ ChatGPTが担当する:
 ```text
 - repository編集のために .sh を生成・ダウンロード・実行させない
 - queue runner / bridge / Chrome extensionを前提にしない
-- ROMのアップロードを要求しない
-- GitHub commitをROM一致の証明と混同しない
-- local verification未実施の変更は未acceptと明記する
-- local verificationの結果なしにROM完全一致を主張しない
+- ROMのuploadを要求しない
+- GitHub commitをCI proofの代わりにしない
+- CI resultは対象commit SHAと照合する
+- module-specific proofがないcandidateをacceptedにしない
+- compareのSHA-1 PASSをliteral byte-by-byte cmpと表現しない
+- local Ubuntu作業へ自動fallbackしない
+- required CI gates未実施の変更は未acceptと明記する
 ```
