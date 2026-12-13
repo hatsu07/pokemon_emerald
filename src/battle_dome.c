@@ -48,8 +48,8 @@ B6912_u8 GetDomeBrainTrainerClass(void)
 typedef unsigned char B6915_u8;
 typedef unsigned short B6915_u16;
 
-extern B6915_u8 *gSaveBlock2Ptr;
-extern B6915_u8 *gFacilityTrainers;
+extern void *gSaveBlock2Ptr;
+extern void *gFacilityTrainers;
 extern B6915_u8 SetFacilityPtrsGetLevel(void);
 extern void CopyDomeBrainTrainerName(B6915_u8 *str);
 
@@ -68,12 +68,12 @@ void CopyDomeTrainerName(B6915_u8 *str, B6915_u16 trainerId)
         if (trainerId == 0x03FF)
         {
             for (i = 0; i <= 6; i++)
-                str[i] = gSaveBlock2Ptr[i];
+                str[i] = ((B6915_u8 *)gSaveBlock2Ptr)[i];
         }
         else if (trainerId <= 0x012B)
         {
             for (i = 0; i <= 6; i++)
-                str[i] = gFacilityTrainers[trainerId * 0x34 + 4 + i];
+                str[i] = ((B6915_u8 *)gFacilityTrainers)[trainerId * 0x34 + 4 + i];
         }
         str[i] = 0xFF;
     }

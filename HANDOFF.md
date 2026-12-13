@@ -52,16 +52,43 @@ issue28-generate_c
 
 At the time of that snapshot, `git status --short` was empty. The recorded HEAD predates the GitHub-side instruction commits listed below, so the user should synchronize the working branch before relying on that checkout for new verification.
 
-### GitHub-side instruction commits already made
+### GitHub-side instruction and documentation commits
 
 - `1f8d469feb3b450973f71436f477e73caaecf383` — add `AGENTS.md` with GitHub-first project instructions.
 - `4ddfd22b80f283c30b45375e10bf361c6d0a70c1` — link `AGENTS.md` from `README.md`.
+- `bff754ca437e7e4e77d96d928b3edf1bbf7b6dff` — update this handoff for GitHub-first work.
+- `d09ce6be877ff3c023ce5c18827d1b6f5be4149c` — align permanent notes with GitHub-first candidate commits.
 
-The current documentation update adds this `HANDOFF.md` and revises `NOTES.md` on the same working branch.
+## Current C candidate
+
+Candidate commit:
+
+`e73bfe9fd5cc9c8576add262e69662cbe2adad53`
+
+Feature owner: `battle_dome` / canonical source `src/battle_dome.c`.
+
+Functions converted from the original ASM owner:
+
+- `CopyDomeTrainerName` — trainer ID dispatch, player-name copy, and facility-trainer name copy.
+- `CopyDomeBrainTrainerName` — Battle Dome brain name copy.
+
+Related files:
+
+- `src/battle_dome.c` — matching-C implementations.
+- `asm/battle_dome.s` — remove the two original function bodies while retaining their original section boundaries and all callers.
+- `cmake/battle_dome_matching_accessors.cmake` — compile both C candidates and insert their objects at the corresponding original positions in the Battle Dome partial-link composite.
+
+The original ASM establishes the trainer IDs `0x03FE` and `0x03FF`, facility-trainer entry stride `0x34`, name offset `4`, seven copied name bytes, and `0xFF` terminator. The two original function spans are 120 and 40 bytes respectively; these sizes are recorded in the matching-C module configuration.
+
+**Verification state: candidate only.** No local CMake build, incremental compare, object/symbol/relocation proof, or ROM byte-exact result has been supplied for this candidate. Do not mark it accepted until the user's Ubuntu verification passes.
 
 ## Verification status
 
-This handoff / notes update is documentation-only. No build or ROM comparison is required for these Markdown changes, and no new ROM-match claim is being made.
+For the Battle Dome candidate, the next local check is:
+
+`cmake --build build --target compare`
+
+Run it in the existing build directory after synchronizing the working branch. Do not use `distclean` or rebuild unchanged graphics/audio assets. If the result fails, use the affected object, symbol, relocation, and linker evidence to isolate this candidate; preserve independent proven work.
 
 For subsequent source changes, use the normal order:
 
