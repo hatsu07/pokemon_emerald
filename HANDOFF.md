@@ -27,11 +27,11 @@ Never ask the user to upload or send `baserom.gba`, and never include the ROM bi
 - Converted asset cache: `build/graphics` and `build/audio`
 - Standard CI ROM check: `cmake --build build --target compare --parallel 2`
 
-The current workflow restores converted graphics/audio outputs from cache, builds the pinned toolchain image, performs the Berry Crush-specific symbol/relocation/linker proof, and builds/checks the ROM. Ordinary C/ASM/linker objects and linker outputs are rebuilt in the runner; unchanged converted graphics/audio assets are cached.
+The current workflow restores converted graphics/audio outputs from cache, builds the pinned toolchain image, and runs `cmake --build build --target compare --parallel 2`. The `compare` target depends on `matching_proof_all`, which executes every module registered through the shared proof engine (currently Berry Crush and Battle Dome) before the ROM checksum command. Ordinary C/ASM/linker objects and linker outputs are rebuilt in the runner; unchanged converted graphics/audio assets are cached.
 
 The current CMake `compare` target checks the generated ROM against `cmake/checksums/rom_jp.sha1` using `sha1sum -c`. This is the repository's expected-ROM SHA-1 gate. It does **not** run a literal `cmp` against a `baserom.gba` file in Actions. Do not describe the result as direct byte-by-byte comparison unless a workflow step actually performs that operation. Do not request a ROM upload to make CI work.
 
-The workflow currently contains a detailed module-specific proof for Berry Crush. Add similarly focused proof steps for each new candidate module when its object/symbol/relocation/linker requirements are not already covered. A full successful build alone does not replace required candidate-specific proof.
+Module-specific proof configuration lives in each `cmake/<module>_matching_accessors.cmake` file and uses `register_matching_proof(...)`. Register candidate objects, expected symbol sizes, required relocation targets, and ordered partial-link selectors there. Do not add module-specific shell steps to the workflow. A full successful build alone does not replace required candidate-specific proof.
 
 ## Authority and acceptance
 
@@ -57,7 +57,7 @@ Report SHA-1/checksum success accurately. The repository workflow's current chec
 
 The branch head at the start of this handoff update was:
 
-`fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74`
+`678a02f8c5b96c0faaa92876fccfa9516def5b95`
 
 Always fetch the current branch head before starting another batch; this recorded SHA is a checkpoint, not a permanent branch-head assumption.
 
@@ -65,6 +65,8 @@ Recent commits:
 
 - `e73bfe9fd5cc9c8576add262e69662cbe2adad53` — convert Battle Dome trainer-name helpers to matching C.
 - `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` — clarify Battle Dome byte-pointer access and update this handoff.
+- `ec7b1e15bc1b5c9b4500b1620698f996d6eb38c6` — record the first Battle Dome ROM checksum failure.
+- `678a02f8c5b96c0faaa92876fccfa9516def5b95` — generalize module-specific matching-C proofs in CI.
 
 ## Current C candidate: Battle Dome
 
@@ -83,9 +85,22 @@ Related files:
 
 The original ASM establishes trainer IDs `0x03FE` and `0x03FF`, facility-trainer entry stride `0x34`, name offset `4`, seven copied name bytes, and `0xFF` terminator. The original function spans are 120 and 40 bytes; these sizes are recorded in the matching-C module configuration.
 
-**Verification state: candidate only; previous ROM checksum gate failed.** GitHub Actions run #13 for commit `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` completed with failure. Configuration, pinned toolchain build, Berry Crush proof, full ROM compile/link, and ROM generation completed; the final `sha1sum -c cmake/checksums/rom_jp.sha1` step reported that the generated ROM checksum did not match. This remains a candidate ROM mismatch; do not accept it or attribute the mismatch to one function without further evidence.
+**Verification state: candidate only; ROM checksum gate failed.** The earlier GitHub Actions run #13 for `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` failed the ROM checksum. The generalized CI run #15 for `678a02f8c5b96c0faaa92876fccfa9516def5b95` also completed with failure, but importantly:
 
-Actions run: https://github.com/hatsu07/pokemon_emerald/actions/runs/49054300697
+- CMake configuration and pinned toolchain build passed.
+- The shared `matching_proof_all` target ran successfully.
+- Berry Crush module proof: **PASS**.
+- Battle Dome module proof: **PASS**.
+- Full ROM compilation, linking, and ROM generation completed.
+- The final `sha1sum -c cmake/checksums/rom_jp.sha1` check failed.
+
+This confirms that the generic proof infrastructure is operational. The Battle Dome candidate still does not match the repository's expected ROM checksum and is not accepted. The module proof validates object/symbol/relocation/linker structure; it does not replace the full-ROM checksum gate. Do not attribute the mismatch to a specific function without further evidence.
+
+Actions run #13: https://github.com/hatsu07/pokemon_emerald/actions/runs/49054300697
+
+Actions run #15: https://github.com/hatsu07/pokemon_emerald/actions/runs/49057208493
+
+Proof artifact: https://github.com/hatsu07/pokemon_emerald/actions/runs/49057208493/artifacts/16651763827
 
 ## Shared module-proof infrastructure
 
@@ -97,15 +112,14 @@ The CI proof path is generalized so new modules register proof data rather than 
 - `compare` depends on `matching_proof_all`; the standard cloud build runs registered module proofs before the repository ROM checksum gate.
 - Per-module reports are written under `build/matching_proofs/` and uploaded with partial linker scripts and the linker map, including on a failed run.
 
-The generic proof is structural evidence, not a substitute for the full-ROM checksum gate. The previous run #13 failure remains unresolved until a later candidate passes `compare`.
+The generic proof is structural evidence, not a substitute for the full-ROM checksum gate. Both registered module proofs pass on the current candidate, but the ROM checksum failure remains unresolved.
 
 Next steps:
 
-1. Inspect the GitHub Actions run for the exact new candidate commit SHA.
-2. Confirm both registered module proofs pass and inspect their reports.
-3. If the full ROM checksum still fails, use the object/symbol/relocation/linker reports and linker map to isolate the affected Battle Dome scope; do not guess which function caused it.
-4. Correct or revert only the failing candidate scope, then rerun the cloud build and full-ROM checksum gate.
-5. Mark the candidate accepted only after every required gate passes for the exact candidate commit SHA.
+1. Inspect the uploaded per-module reports and partial linker diagnostics for the exact candidate commit.
+2. Use those reports and the linker map to narrow the checksum mismatch to the affected Battle Dome scope; do not guess which function caused it.
+3. Correct or revert only the failing candidate scope, then rerun the cloud build and full-ROM checksum gate.
+4. Mark the candidate accepted only after every required gate passes for the exact candidate commit SHA.
 
 ## Permanent technical guidance
 
