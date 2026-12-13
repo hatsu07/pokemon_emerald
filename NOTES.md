@@ -290,16 +290,22 @@ matching-Cを複数moduleで進める場合の基本形:
 ```text
 3-8 module程度を一括analysis
     ->
-2-5 module程度を一括matching-C proof
+2-5 module程度を一括source / ABI / symbol proof
     ->
-PASSしたmoduleをまとめてmaterialize
+関連する候補をGitHub上でまとめてcandidate commit
     ->
-full ROM exact compare
+ユーザー環境でincremental compare
     ->
-1 commit
+対象moduleのobject / symbol / relocation / linker proof
+    ->
+full ROM byte-exact verification
+    ->
+PASSしたmoduleだけaccepted
 ```
 
+FAILしたmoduleは対象scopeだけGitHub上で修正またはrevertする。
 1件失敗しても、独立にPASSしている候補のproofは捨てない。
+candidate commitは作業branch上の中間成果であり、ROM検証前にacceptedとは扱わない。
 
 ---
 
@@ -712,7 +718,7 @@ commit SHAと変更ファイルを再取得して確認
 - GitHub APIが利用できない場合はその制約を説明し、`.sh` 方式へ戻さない。
 - candidate commitはROM検証前の未accept成果として扱う。
 - 同じファイルの更新前には必ず最新blob SHAを取得し、競合時は再取得してreconcileする。
-- default branchへのmerge、force-push、履歴書き換えは明示依頼時に行う。
+- default branchへのmerge、force-push、履歴書き換えは明示依頼なしに行わない。
 
 ### ユーザーのUbuntu環境で行うこと
 
