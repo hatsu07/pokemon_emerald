@@ -42,3 +42,61 @@ B6912_u8 GetDomeBrainTrainerClass(void)
 }
 #endif
 #endif
+
+/* Batch6915: Battle Dome trainer-name selection and copying. */
+#if defined(B6915_DOME_COPY_TRAINER_NAME)
+typedef unsigned char B6915_u8;
+typedef unsigned short B6915_u16;
+
+extern B6915_u8 *gSaveBlock2Ptr;
+extern B6915_u8 *gFacilityTrainers;
+extern B6915_u8 SetFacilityPtrsGetLevel(void);
+extern void CopyDomeBrainTrainerName(B6915_u8 *str);
+
+/* JP: バトルドームのトレーナー名をtrainer IDに応じてコピーする。 */
+void CopyDomeTrainerName(B6915_u8 *str, B6915_u16 trainerId)
+{
+    register B6915_u8 *source asm("r2");
+    register int i asm("r4") = 0;
+
+    SetFacilityPtrsGetLevel();
+    if (trainerId == 0x03FE)
+    {
+        CopyDomeBrainTrainerName(str);
+    }
+    else
+    {
+        if (trainerId == 0x03FF)
+        {
+            source = gSaveBlock2Ptr;
+            for (i = 0; i <= 6; i++)
+                str[i] = source[i];
+        }
+        else if (trainerId <= 0x012B)
+        {
+            source = gFacilityTrainers + trainerId * 0x34 + 4;
+            for (i = 0; i <= 6; i++)
+                str[i] = source[i];
+        }
+        str[i] = 0xFF;
+    }
+}
+#endif /* B6915_DOME_COPY_TRAINER_NAME */
+
+/* Batch6916: Battle Dome brain trainer name. */
+#if defined(B6916_DOME_COPY_BRAIN_TRAINER_NAME)
+typedef unsigned char B6916_u8;
+extern B6916_u8 gStevenTrainerNameAt0x40[] __asm__("gStevenTrainerName+0x40");
+
+/* JP: バトルドームのブレーン名をコピーする。 */
+void CopyDomeBrainTrainerName(B6916_u8 *str)
+{
+    register B6916_u8 *dest asm("r3") = str;
+    register B6916_u8 *source asm("r4") = gStevenTrainerNameAt0x40;
+    register int i asm("r2") = 0;
+
+    for (i = 0; i <= 6; i++)
+        dest[i] = source[i];
+    dest[i] = 0xFF;
+}
+#endif /* B6916_DOME_COPY_BRAIN_TRAINER_NAME */

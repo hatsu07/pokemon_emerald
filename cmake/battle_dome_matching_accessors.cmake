@@ -5,6 +5,13 @@ add_agbcc_module(B6912_DOME_CALL_BATTLE_DOME_FUNCTION battle_dome_b6912_call_bat
 add_agbcc_module(B6912_DOME_GET_DOME_BRAIN_TRAINER_CLASS battle_dome_b6912_get_dome_brain_trainer_class NO_APPEND
   SOURCE battle_dome DEFINES B6912_DOME_GET_DOME_BRAIN_TRAINER_CLASS
   SYMBOL_SIZES "GetDomeBrainTrainerClass=20")
+# Batch6915/6916: Battle Dome trainer-name copies at their original positions.
+add_agbcc_module(B6915_DOME_COPY_TRAINER_NAME battle_dome_b6915_copy_trainer_name NO_APPEND
+  SOURCE battle_dome DEFINES B6915_DOME_COPY_TRAINER_NAME
+  SYMBOL_SIZES "CopyDomeTrainerName=120")
+add_agbcc_module(B6916_DOME_COPY_BRAIN_TRAINER_NAME battle_dome_b6916_copy_brain_trainer_name NO_APPEND
+  SOURCE battle_dome DEFINES B6916_DOME_COPY_BRAIN_TRAINER_NAME
+  SYMBOL_SIZES "CopyDomeBrainTrainerName=40")
 # Batch5774 original-position matching C composite for battle_dome
 add_agbcc_module(B5774_BATTLE_DOME_GETDOMEBRAINTRAINERPICID battle_dome_getdomebraintrainerpicid NO_APPEND
     SOURCE battle_dome DEFINES B5774_BATTLE_DOME_GETDOMEBRAINTRAINERPICID
@@ -23,9 +30,11 @@ file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.b6389_after_initdomefacilitytrainersandmons)\n"
     "    \"${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_getdomebraintrainerpicid)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_b6915_copy_trainer_name.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_b6912_call_battle_dome_function.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_b6912_get_dome_brain_trainer_class.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.b6912_dome_after_trainer_class)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_b6916_copy_brain_trainer_name.o\"(.text)\n"
     "  }\n"
     "}\n")
 add_custom_command(
@@ -33,11 +42,15 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/battle_dome_matching.o"
         "${ASM_BUILD_DIR}/battle_dome.o"
+        "${C_BUILD_DIR}/battle_dome_b6915_copy_trainer_name.o"
+        "${C_BUILD_DIR}/battle_dome_b6916_copy_brain_trainer_name.o"
     "${C_BUILD_DIR}/battle_dome_b6912_get_dome_brain_trainer_class.o"
     "${C_BUILD_DIR}/battle_dome_b6912_call_battle_dome_function.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
         "${C_BUILD_DIR}/battle_dome_b6389_initdomefacilitytrainersandmons.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_dome.o"
+        "${C_BUILD_DIR}/battle_dome_b6915_copy_trainer_name.o"
+        "${C_BUILD_DIR}/battle_dome_b6916_copy_brain_trainer_name.o"
     "${C_BUILD_DIR}/battle_dome_b6912_get_dome_brain_trainer_class.o"
     "${C_BUILD_DIR}/battle_dome_b6912_call_battle_dome_function.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
@@ -53,18 +66,24 @@ register_matching_proof(
     OBJECTS
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o"
         "c/battle_dome_getdomebraintrainerpicid.o"
+        "c/battle_dome_b6915_copy_trainer_name.o"
         "c/battle_dome_b6912_call_battle_dome_function.o"
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o"
+        "c/battle_dome_b6916_copy_brain_trainer_name.o"
     SYMBOLS
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|InitDomeFacilityTrainersAndMons|32"
         "c/battle_dome_getdomebraintrainerpicid.o|GetDomeBrainTrainerPicId|12"
         "c/battle_dome_b6912_call_battle_dome_function.o|CallBattleDomeFunction|20"
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o|GetDomeBrainTrainerClass|20"
+        "c/battle_dome_b6915_copy_trainer_name.o|CopyDomeTrainerName|120"
+        "c/battle_dome_b6916_copy_brain_trainer_name.o|CopyDomeBrainTrainerName|40"
     TEXT_SIZES
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|32"
         "c/battle_dome_getdomebraintrainerpicid.o|12"
         "c/battle_dome_b6912_call_battle_dome_function.o|20"
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o|20"
+        "c/battle_dome_b6915_copy_trainer_name.o|120"
+        "c/battle_dome_b6916_copy_brain_trainer_name.o|40"
     RELOCATIONS
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|gFacilityTrainerMons"
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|gFacilityTrainers"
@@ -73,13 +92,20 @@ register_matching_proof(
         "c/battle_dome_getdomebraintrainerpicid.o|ReducePlayerPartyToSelectedMons"
         "c/battle_dome_b6912_call_battle_dome_function.o|gTrainers"
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o|gTrainers"
+        "c/battle_dome_b6915_copy_trainer_name.o|SetFacilityPtrsGetLevel"
+        "c/battle_dome_b6915_copy_trainer_name.o|CopyDomeBrainTrainerName"
+        "c/battle_dome_b6915_copy_trainer_name.o|gSaveBlock2Ptr"
+        "c/battle_dome_b6915_copy_trainer_name.o|gFacilityTrainers"
+        "c/battle_dome_b6916_copy_brain_trainer_name.o|gStevenTrainerName"
     LINKER_SELECTORS
         "battle_dome.o|.text"
         "battle_dome_b6389_initdomefacilitytrainersandmons.o|.text"
         "battle_dome.o|.text.b6389_after_initdomefacilitytrainersandmons"
         "battle_dome_getdomebraintrainerpicid.o|.text"
         "battle_dome.o|.text.battle_dome_after_getdomebraintrainerpicid"
+        "battle_dome_b6915_copy_trainer_name.o|.text"
         "battle_dome_b6912_call_battle_dome_function.o|.text"
         "battle_dome_b6912_get_dome_brain_trainer_class.o|.text"
         "battle_dome.o|.text.b6912_dome_after_trainer_class"
+        "battle_dome_b6916_copy_brain_trainer_name.o|.text"
 )
