@@ -84,10 +84,6 @@ jobs:
             build/berry_crush_matching_partial.ld
             build/battle_dome_matching_partial.ld
             build/pokeemerald_jp.map
-            build/c/battle_dome_b6915_copy_trainer_name.s
-            build/c/battle_dome_b6915_copy_trainer_name.o
-            build/c/battle_dome_b6916_copy_brain_trainer_name.s
-            build/c/battle_dome_b6916_copy_brain_trainer_name.o
             build/asm/battle_dome_matching.o
           if-no-files-found: warn
           retention-days: 14

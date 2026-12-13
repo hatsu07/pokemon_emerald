@@ -57,7 +57,7 @@ Report SHA-1/checksum success accurately. The repository workflow's current chec
 
 The branch head at the start of this handoff update was:
 
-`21a6dfebbf5aec4d0c5aa7f74c858191b6c409ec`
+`8f53e2043facbd59e109110e76651762c8b98e9d`
 
 Always fetch the current branch head before starting another batch; this recorded SHA is a checkpoint, not a permanent branch-head assumption.
 
@@ -69,55 +69,21 @@ Recent commits:
 - `678a02f8c5b96c0faaa92876fccfa9516def5b95` — generalize module-specific matching-C proofs in CI.
 - `21a6dfebbf5aec4d0c5aa7f74c858191b6c409ec` — add candidate .text section-size proof and generated Battle Dome assembly/object artifacts.
 
-## Current C candidate: Battle Dome
+## Battle Dome recovery candidate
 
-Feature owner: `battle_dome` / canonical source `src/battle_dome.c`.
+The two non-matching trainer-name conversions introduced by e73bfe9 and amended by fa03d45 are restored to their original ASM bodies in this recovery candidate. The four earlier C conversions remain registered, including actual .text section-size checks.
 
-Functions converted from the original ASM owner:
+Static recovery checks:
+- asm/battle_dome.s and src/battle_dome.c reuse the exact blobs from the last checksum-passing commit d09ce6be877ff3c023ce5c18827d1b6f5be4149c (Actions run #11).
+- The partial-link build rules match that commit; the newer shared proof registration is retained for the four surviving C objects.
+- Failed trainer-name candidate objects are no longer linked or required by the proof.
 
-- `CopyDomeTrainerName` — trainer ID dispatch, player-name copy, and facility-trainer name copy.
-- `CopyDomeBrainTrainerName` — Battle Dome brain name copy.
+Prior failure evidence: run #15 reported ROM checksum FAIL; run #16 reported CopyDomeBrainTrainerName .text 0x2C instead of 0x28. CopyDomeTrainerName also had differing generated instructions despite its 0x78 span.
 
-Related files:
+Run #11: https://github.com/hatsu07/pokemon_emerald/actions/runs/49052469437
+Run #16: https://github.com/hatsu07/pokemon_emerald/actions/runs/49059680868
 
-- `src/battle_dome.c` — matching-C implementations.
-- `asm/battle_dome.s` — original function bodies removed while retaining callers and surrounding code.
-- `cmake/battle_dome_matching_accessors.cmake` — C candidate modules and their original-position insertion into the Battle Dome partial-link composite.
-
-The original ASM establishes trainer IDs `0x03FE` and `0x03FF`, facility-trainer entry stride `0x34`, name offset `4`, seven copied name bytes, and `0xFF` terminator. The original function spans are 120 and 40 bytes; these sizes are recorded in the matching-C module configuration.
-
-**Verification state: candidate only; ROM checksum mismatch isolated to CopyDomeBrainTrainerName.**
-
-Actions run #13 for `fa03d45e3e5ee32c8d81cedf00455ae08ff6fb74` failed the repository ROM SHA-1 check. Run #15 for `678a02f8c5b96c0faaa92876fccfa9516def5b95` confirmed both old structural module proofs passed but the full ROM SHA-1 check failed.
-
-Run #16 for `21a6dfebbf5aec4d0c5aa7f74c858191b6c409ec` added actual candidate .text section-size checks and uploaded the generated C assembly/object files. It failed the new Battle Dome proof before the full-ROM checksum stage:
-
-- InitDomeFacilityTrainersAndMons: object .text size 0x20, expected 0x20.
-- GetDomeBrainTrainerPicId: 0x0C, expected 0x0C.
-- CopyDomeTrainerName: 0x78, expected 0x78.
-- CallBattleDomeFunction: 0x14, expected 0x14.
-- GetDomeBrainTrainerClass: 0x14, expected 0x14.
-- CopyDomeBrainTrainerName: **actual 0x2C, expected 0x28**.
-
-The generated assembly for CopyDomeBrainTrainerName loads gStevenTrainerName and then adds 0x40 in a separate instruction. The original ASM loads the literal gStevenTrainerName + 0x40 directly. The candidate C object therefore has four extra bytes. Its --symbol-size CopyDomeBrainTrainerName=40 override changes only ELF .size metadata; it does not reduce the actual .text section.
-
-The linker map from run #15 places CopyDomeBrainTrainerName at 0x08195538 and the next object at 0x08195564, a 0x2C span instead of the original 0x28. The extra four bytes shift the following Battle Palace code. This is a confirmed layout mismatch.
-
-The generated assembly for CopyDomeTrainerName also differs from the original ASM in the facility-trainer copy loop: the C output uses an incrementing source pointer and an immediate-offset LDRB, while the original uses base-plus-index addressing. Its .text size (0x78) and recorded relocation positions match, but its instructions do not. Therefore, matching size/relocation structure is not evidence of byte-exact code.
-
-Both functions introduced by the e73bfe9 conversion batch are non-matching at the generated-instruction level. CopyDomeBrainTrainerName additionally overflows its original span by four bytes. Run #16 proves the latter with actual .text section sizes; the run #15 checksum failure predates that proof.
-
-The candidate is **not accepted**. The safe recovery is to restore both CopyDomeTrainerName and CopyDomeBrainTrainerName to their original ASM bodies, then rerun the full cloud checksum. After confirming the baseline is restored, the functions can be reconsidered individually with generated assembly reviewed against the original instruction sequence before acceptance.
-
-Actions run #13: https://github.com/hatsu07/pokemon_emerald/actions/runs/49054300697
-
-Actions run #15: https://github.com/hatsu07/pokemon_emerald/actions/runs/49057208493
-
-Actions run #16: https://github.com/hatsu07/pokemon_emerald/actions/runs/49059680868
-
-Run #15 artifact: https://github.com/hatsu07/pokemon_emerald/actions/runs/49057208493/artifacts/16651763827
-
-Run #16 artifact: https://github.com/hatsu07/pokemon_emerald/actions/runs/49059680868/artifacts/16652998652
+Recovery status: candidate only until the exact recovery commit passes the registered module proofs and ROM SHA-1 gate. Reattempt matching C with source-level changes informed by the original indexed loads and literal pool layout. Do not use symbol-size overrides to disguise real code growth.
 
 ## Shared module-proof infrastructure
 
@@ -130,14 +96,9 @@ The CI proof path is generalized so new modules register proof data rather than 
 - Per-module reports are written under `build/matching_proofs/` and uploaded with partial linker scripts and the linker map, including on a failed run.
 - TEXT_SIZES verifies the real candidate object .text section size with arm-none-eabi-objdump -h; .size metadata alone is not sufficient. Run #16 demonstrated why: the brain-name C object reported symbol size 0x28 but actual .text size 0x2C.
 
-The generic proof is structural evidence, not a substitute for the full-ROM checksum gate. Run #15's original proof passed but did not inspect actual candidate .text section sizes. Run #16 added that check and failed on CopyDomeBrainTrainerName (actual .text 0x2C, expected 0x28). The new generated-assembly artifact also shows that CopyDomeTrainerName's instruction sequence differs from the original ASM despite its expected section size. The current candidate is not accepted.
+The generic proof is structural evidence, not a substitute for the full-ROM checksum gate.
 
-Next steps:
-
-1. Restore both CopyDomeTrainerName and CopyDomeBrainTrainerName to their original ASM bodies, preserving the earlier independent Battle Dome C conversions.
-2. Rerun the shared object .text / symbol / relocation / linker proof and full-ROM checksum gate to confirm the last known passing baseline.
-3. Reconsider either function for matching C only after comparing generated assembly with the original instruction sequence.
-4. Mark the candidate accepted only after every required gate passes for the exact candidate commit SHA.
+Next steps: verify the recovery commit in Actions, then continue with the Battle Dome trainer-name functions. Compare actual generated instructions, relocation offsets/addends and section lengths before accepting. Continue routine repairs and C conversion batches without asking for per-batch authorization, preserving all required gates.
 
 ## Permanent technical guidance
 
