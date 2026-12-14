@@ -219,7 +219,7 @@ void VblankCb1_BattleDome(void)
 #endif
 #endif
 
-#if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID)
+#if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME)
 #include "core/global.h"
 
 typedef u32 bool32;
@@ -228,35 +228,10 @@ typedef u32 bool32;
 enum
 {
     DOME_SAVE_ROUND_OFFSET = 0xCB2,
-    DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET = 0xD24,
-    DOME_TRAINER_ID_MASK = 0x3FF,
 };
 
 extern u8 *gSaveBlock2Ptr;
 
-#if defined(DOME_GET_OPPONENT_TRAINER_ID)
-extern u32 TournamentIdOfOpponent(u32 round, u32 trainerId);
-
-struct DomeTournamentTrainer
-{
-    u16 trainerId : 10;
-    u16 : 6;
-};
-
-u16 TrainerIdOfPlayerOpponent(void)
-{
-    register u8 **saveBlockPtr asm("r0") = &gSaveBlock2Ptr;
-    register u8 *saveBlock asm("r4") = *saveBlockPtr;
-    register u32 opponent asm("r0");
-
-    opponent = TournamentIdOfOpponent(*(const u16 *)(saveBlock + DOME_SAVE_ROUND_OFFSET),
-                                       DOME_TRAINER_ID_MASK);
-    saveBlock += opponent * 4;
-    saveBlock += DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET;
-    /* Preserve the original halfword read when extracting the trainer ID. */
-    return ((const volatile struct DomeTournamentTrainer *)saveBlock)->trainerId;
-}
-#else
 extern u8 gStringVar1[];
 extern const u8 *const gRoundsStringTable[];
 
@@ -288,6 +263,5 @@ void BufferDomeOpponentName(void)
     CopyDomeRoundText();
     CopyDomeTrainerName(gStringVar2, gTrainerBattleOpponent_A);
 }
-#endif
 #endif
 #endif
