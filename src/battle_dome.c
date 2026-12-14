@@ -142,3 +142,79 @@ void SetDomeOpponentGraphicsId(void)
 }
 #endif
 #endif
+
+#if defined(DOME_MAIN_CALLBACK)
+#include "core/global.h"
+
+extern void AnimateSprites(void);
+extern void BuildOamBuffer(void);
+extern void RunTextPrinters(void);
+extern bool8 UpdatePaletteFade(void);
+extern void RunTasks(void);
+
+void CB2_BattleDome(void)
+{
+    AnimateSprites();
+    BuildOamBuffer();
+    RunTextPrinters();
+    UpdatePaletteFade();
+    RunTasks();
+}
+#endif
+
+#if defined(DOME_VBLANK_CALLBACK0) || defined(DOME_VBLANK_CALLBACK1)
+#include "bg.h"
+#include "graphics/scanline_effect.h"
+
+enum
+{
+    BG_COORD_ADD = 1,
+    BG_COORD_SUB = 2,
+};
+
+enum
+{
+    REG_OFFSET_BG0HOFS = 0x10,
+    REG_OFFSET_BG0VOFS = 0x12,
+    REG_OFFSET_BG1HOFS = 0x14,
+    REG_OFFSET_BG1VOFS = 0x16,
+    REG_OFFSET_BG2HOFS = 0x18,
+    REG_OFFSET_BG2VOFS = 0x1A,
+};
+
+extern void SetGpuReg(u8 regOffset, u16 value);
+extern void LoadOam(void);
+extern void ProcessSpriteCopyRequests(void);
+extern void TransferPlttBuffer(void);
+
+#if defined(DOME_VBLANK_CALLBACK0)
+void VblankCb0_BattleDome(void)
+{
+    ChangeBgX(3, 0x80, BG_COORD_ADD);
+    ChangeBgY(3, 0x80, BG_COORD_SUB);
+    SetGpuReg(REG_OFFSET_BG0HOFS, gBattle_BG0_X);
+    SetGpuReg(REG_OFFSET_BG0VOFS, gBattle_BG0_Y);
+    SetGpuReg(REG_OFFSET_BG1HOFS, gBattle_BG1_X);
+    SetGpuReg(REG_OFFSET_BG1VOFS, gBattle_BG1_Y);
+    SetGpuReg(REG_OFFSET_BG2HOFS, gBattle_BG2_X);
+    SetGpuReg(REG_OFFSET_BG2VOFS, gBattle_BG2_Y);
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    TransferPlttBuffer();
+}
+#elif defined(DOME_VBLANK_CALLBACK1)
+void VblankCb1_BattleDome(void)
+{
+    SetGpuReg(REG_OFFSET_BG0HOFS, gBattle_BG0_X);
+    SetGpuReg(REG_OFFSET_BG0VOFS, gBattle_BG0_Y);
+    SetGpuReg(REG_OFFSET_BG1HOFS, gBattle_BG1_X);
+    SetGpuReg(REG_OFFSET_BG1VOFS, gBattle_BG1_Y);
+    ChangeBgY(2, 0x80, BG_COORD_SUB);
+    ChangeBgY(3, 0x80, BG_COORD_ADD);
+    LoadOam();
+    ProcessSpriteCopyRequests();
+    TransferPlttBuffer();
+    ScanlineEffect_InitHBlankDmaTransfer();
+}
+#endif
+#endif

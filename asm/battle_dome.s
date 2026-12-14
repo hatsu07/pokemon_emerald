@@ -12090,68 +12090,7 @@ _0819474C: .4byte gPaletteFade
 _08194750: .4byte CB2_ReturnToFieldContinueScriptPlayMapMusic
 	thumb_func_end Task_HandleStaticTourneyTreeInput
 
-	thumb_func_start CB2_BattleDome
-CB2_BattleDome:
-	push {lr}
-	bl AnimateSprites
-	bl BuildOamBuffer
-	bl RunTextPrinters
-	bl UpdatePaletteFade
-	bl RunTasks
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end CB2_BattleDome
-
-	thumb_func_start VblankCb0_BattleDome
-VblankCb0_BattleDome:
-	push {lr}
-	movs r0, #3
-	movs r1, #0x80
-	movs r2, #1
-	bl ChangeBgX
-	movs r0, #3
-	movs r1, #0x80
-	movs r2, #2
-	bl ChangeBgY
-	ldr r0, _081947D4
-	ldrh r1, [r0]
-	movs r0, #0x10
-	bl SetGpuReg
-	ldr r0, _081947D8
-	ldrh r1, [r0]
-	movs r0, #0x12
-	bl SetGpuReg
-	ldr r0, _081947DC
-	ldrh r1, [r0]
-	movs r0, #0x14
-	bl SetGpuReg
-	ldr r0, _081947E0
-	ldrh r1, [r0]
-	movs r0, #0x16
-	bl SetGpuReg
-	ldr r0, _081947E4
-	ldrh r1, [r0]
-	movs r0, #0x18
-	bl SetGpuReg
-	ldr r0, _081947E8
-	ldrh r1, [r0]
-	movs r0, #0x1a
-	bl SetGpuReg
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	bl TransferPlttBuffer
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081947D4: .4byte gBattle_BG0_X
-_081947D8: .4byte gBattle_BG0_Y
-_081947DC: .4byte gBattle_BG1_X
-_081947E0: .4byte gBattle_BG1_Y
-_081947E4: .4byte gBattle_BG2_X
-_081947E8: .4byte gBattle_BG2_Y
-	thumb_func_end VblankCb0_BattleDome
-
+	.section .text.battle_dome_after_vblank_callback0, "ax", %progbits
 	thumb_func_start HblankCb_BattleDome
 HblankCb_BattleDome:
 	push {lr}
@@ -12265,46 +12204,6 @@ _081948D4:
 _081948DC: .4byte REG_WININ
 _081948E0: .4byte 0x00003F3F
 	thumb_func_end HblankCb_BattleDome
-
-	thumb_func_start VblankCb1_BattleDome
-VblankCb1_BattleDome:
-	push {lr}
-	ldr r0, _08194938
-	ldrh r1, [r0]
-	movs r0, #0x10
-	bl SetGpuReg
-	ldr r0, _0819493C
-	ldrh r1, [r0]
-	movs r0, #0x12
-	bl SetGpuReg
-	ldr r0, _08194940
-	ldrh r1, [r0]
-	movs r0, #0x14
-	bl SetGpuReg
-	ldr r0, _08194944
-	ldrh r1, [r0]
-	movs r0, #0x16
-	bl SetGpuReg
-	movs r0, #2
-	movs r1, #0x80
-	movs r2, #2
-	bl ChangeBgY
-	movs r0, #3
-	movs r1, #0x80
-	movs r2, #1
-	bl ChangeBgY
-	bl LoadOam
-	bl ProcessSpriteCopyRequests
-	bl TransferPlttBuffer
-	bl ScanlineEffect_InitHBlankDmaTransfer
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08194938: .4byte gBattle_BG0_X
-_0819493C: .4byte gBattle_BG0_Y
-_08194940: .4byte gBattle_BG1_X
-_08194944: .4byte gBattle_BG1_Y
-	thumb_func_end VblankCb1_BattleDome
 
 	.section .text.b6389_after_initdomefacilitytrainersandmons, "ax", %progbits
 

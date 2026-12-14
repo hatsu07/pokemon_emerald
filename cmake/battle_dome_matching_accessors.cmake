@@ -4,6 +4,15 @@ add_agbcc_module(DOME_SET_OPPONENT_ID battle_dome_set_dome_opponent_id NO_APPEND
 add_agbcc_module(DOME_SET_OPPONENT_GRAPHICS_ID battle_dome_set_dome_opponent_graphics_id NO_APPEND
     SOURCE battle_dome DEFINES DOME_SET_OPPONENT_GRAPHICS_ID
     SYMBOL_SIZES "SetDomeOpponentGraphicsId=20")
+add_agbcc_module(DOME_MAIN_CALLBACK battle_dome_main_callback NO_APPEND
+    SOURCE battle_dome DEFINES DOME_MAIN_CALLBACK
+    SYMBOL_SIZES "CB2_BattleDome=28")
+add_agbcc_module(DOME_VBLANK_CALLBACK0 battle_dome_vblank_callback0 NO_APPEND
+    SOURCE battle_dome DEFINES DOME_VBLANK_CALLBACK0
+    SYMBOL_SIZES "VblankCb0_BattleDome=124")
+add_agbcc_module(DOME_VBLANK_CALLBACK1 battle_dome_vblank_callback1 NO_APPEND
+    SOURCE battle_dome DEFINES DOME_VBLANK_CALLBACK1
+    SYMBOL_SIZES "VblankCb1_BattleDome=100")
 # Batch6912: two exact 20-byte Battle Dome trainer metadata getters.
 add_agbcc_module(B6912_DOME_CALL_BATTLE_DOME_FUNCTION battle_dome_b6912_call_battle_dome_function NO_APPEND
   SOURCE battle_dome DEFINES B6912_DOME_CALL_BATTLE_DOME_FUNCTION
@@ -35,6 +44,10 @@ file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_set_opponent_id)\n"
     "    \"${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_set_opponent_graphics_id)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_main_callback.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_vblank_callback0.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_vblank_callback0)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_vblank_callback1.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_b6389_initdomefacilitytrainersandmons.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.b6389_after_initdomefacilitytrainersandmons)\n"
     "    \"${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o\"(.text)\n"
@@ -55,6 +68,9 @@ add_custom_command(
     "${C_BUILD_DIR}/battle_dome_b6912_get_dome_brain_trainer_class.o"
     "${C_BUILD_DIR}/battle_dome_b6912_call_battle_dome_function.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
+        "${C_BUILD_DIR}/battle_dome_main_callback.o"
+        "${C_BUILD_DIR}/battle_dome_vblank_callback0.o"
+        "${C_BUILD_DIR}/battle_dome_vblank_callback1.o"
         "${C_BUILD_DIR}/battle_dome_b6389_initdomefacilitytrainersandmons.o"
         "${C_BUILD_DIR}/battle_dome_b6915_copy_trainer_name.o"
         "${C_BUILD_DIR}/battle_dome_b6916_copy_brain_trainer_name.o"
@@ -65,6 +81,9 @@ add_custom_command(
     "${C_BUILD_DIR}/battle_dome_b6912_call_battle_dome_function.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
         "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
+        "${C_BUILD_DIR}/battle_dome_main_callback.o"
+        "${C_BUILD_DIR}/battle_dome_vblank_callback0.o"
+        "${C_BUILD_DIR}/battle_dome_vblank_callback1.o"
         "${C_BUILD_DIR}/battle_dome_b6389_initdomefacilitytrainersandmons.o"
         "${C_BUILD_DIR}/battle_dome_b6915_copy_trainer_name.o"
         "${C_BUILD_DIR}/battle_dome_b6916_copy_brain_trainer_name.o"
@@ -78,6 +97,9 @@ register_matching_proof(
     OBJECTS
         "c/battle_dome_set_dome_opponent_id.o"
         "c/battle_dome_set_dome_opponent_graphics_id.o"
+        "c/battle_dome_main_callback.o"
+        "c/battle_dome_vblank_callback0.o"
+        "c/battle_dome_vblank_callback1.o"
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o"
         "c/battle_dome_getdomebraintrainerpicid.o"
         "c/battle_dome_b6915_copy_trainer_name.o"
@@ -87,6 +109,9 @@ register_matching_proof(
     SYMBOLS
         "c/battle_dome_set_dome_opponent_id.o|SetDomeOpponentId|20"
         "c/battle_dome_set_dome_opponent_graphics_id.o|SetDomeOpponentGraphicsId|20"
+        "c/battle_dome_main_callback.o|CB2_BattleDome|28"
+        "c/battle_dome_vblank_callback0.o|VblankCb0_BattleDome|124"
+        "c/battle_dome_vblank_callback1.o|VblankCb1_BattleDome|100"
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|InitDomeFacilityTrainersAndMons|32"
         "c/battle_dome_getdomebraintrainerpicid.o|GetDomeBrainTrainerPicId|12"
         "c/battle_dome_b6915_copy_trainer_name.o|CopyDomeTrainerName|120"
@@ -96,6 +121,9 @@ register_matching_proof(
     TEXT_SIZES
         "c/battle_dome_set_dome_opponent_id.o|20"
         "c/battle_dome_set_dome_opponent_graphics_id.o|20"
+        "c/battle_dome_main_callback.o|28"
+        "c/battle_dome_vblank_callback0.o|124"
+        "c/battle_dome_vblank_callback1.o|100"
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|32"
         "c/battle_dome_getdomebraintrainerpicid.o|12"
         "c/battle_dome_b6912_call_battle_dome_function.o|20"
@@ -107,6 +135,33 @@ register_matching_proof(
         "c/battle_dome_set_dome_opponent_id.o|gTrainerBattleOpponent_A"
         "c/battle_dome_set_dome_opponent_graphics_id.o|gTrainerBattleOpponent_A"
         "c/battle_dome_set_dome_opponent_graphics_id.o|SetBattleFacilityTrainerGfxId"
+        "c/battle_dome_main_callback.o|AnimateSprites"
+        "c/battle_dome_main_callback.o|BuildOamBuffer"
+        "c/battle_dome_main_callback.o|RunTextPrinters"
+        "c/battle_dome_main_callback.o|UpdatePaletteFade"
+        "c/battle_dome_main_callback.o|RunTasks"
+        "c/battle_dome_vblank_callback0.o|ChangeBgX"
+        "c/battle_dome_vblank_callback0.o|ChangeBgY"
+        "c/battle_dome_vblank_callback0.o|SetGpuReg"
+        "c/battle_dome_vblank_callback0.o|gBattle_BG0_X"
+        "c/battle_dome_vblank_callback0.o|gBattle_BG0_Y"
+        "c/battle_dome_vblank_callback0.o|gBattle_BG1_X"
+        "c/battle_dome_vblank_callback0.o|gBattle_BG1_Y"
+        "c/battle_dome_vblank_callback0.o|gBattle_BG2_X"
+        "c/battle_dome_vblank_callback0.o|gBattle_BG2_Y"
+        "c/battle_dome_vblank_callback0.o|LoadOam"
+        "c/battle_dome_vblank_callback0.o|ProcessSpriteCopyRequests"
+        "c/battle_dome_vblank_callback0.o|TransferPlttBuffer"
+        "c/battle_dome_vblank_callback1.o|SetGpuReg"
+        "c/battle_dome_vblank_callback1.o|gBattle_BG0_X"
+        "c/battle_dome_vblank_callback1.o|gBattle_BG0_Y"
+        "c/battle_dome_vblank_callback1.o|gBattle_BG1_X"
+        "c/battle_dome_vblank_callback1.o|gBattle_BG1_Y"
+        "c/battle_dome_vblank_callback1.o|ChangeBgY"
+        "c/battle_dome_vblank_callback1.o|LoadOam"
+        "c/battle_dome_vblank_callback1.o|ProcessSpriteCopyRequests"
+        "c/battle_dome_vblank_callback1.o|TransferPlttBuffer"
+        "c/battle_dome_vblank_callback1.o|ScanlineEffect_InitHBlankDmaTransfer"
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|gFacilityTrainerMons"
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|gFacilityTrainers"
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|gBattleFrontierMons"
@@ -125,6 +180,10 @@ register_matching_proof(
         "battle_dome.o|.text.battle_dome_after_set_opponent_id"
         "battle_dome_set_dome_opponent_graphics_id.o|.text"
         "battle_dome.o|.text.battle_dome_after_set_opponent_graphics_id"
+        "battle_dome_main_callback.o|.text"
+        "battle_dome_vblank_callback0.o|.text"
+        "battle_dome.o|.text.battle_dome_after_vblank_callback0"
+        "battle_dome_vblank_callback1.o|.text"
         "battle_dome_b6389_initdomefacilitytrainersandmons.o|.text"
         "battle_dome.o|.text.b6389_after_initdomefacilitytrainersandmons"
         "battle_dome_getdomebraintrainerpicid.o|.text"
