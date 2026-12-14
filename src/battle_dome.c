@@ -122,8 +122,8 @@ void CopyDomeBrainTrainerName(B6916_u8 *str)
 
 /* Battle Dome opponent setup. */
 #if defined(DOME_SET_OPPONENT_ID) || defined(DOME_SET_OPPONENT_GRAPHICS_ID)
-typedef unsigned char u8;
-typedef unsigned short u16;
+#include "core/global.h"
+
 extern u16 gTrainerBattleOpponent_A;
 
 #if defined(DOME_SET_OPPONENT_ID)
