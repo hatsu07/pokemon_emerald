@@ -119,3 +119,26 @@ void CopyDomeBrainTrainerName(B6916_u8 *str)
     *terminator = 0xFF;
 }
 #endif /* B6916_DOME_COPY_BRAIN_TRAINER_NAME */
+
+/* Battle Dome opponent setup. */
+#if defined(DOME_SET_OPPONENT_ID) || defined(DOME_SET_OPPONENT_GRAPHICS_ID)
+typedef unsigned char u8;
+typedef unsigned short u16;
+extern u16 gTrainerBattleOpponent_A;
+
+#if defined(DOME_SET_OPPONENT_ID)
+extern u16 TrainerIdOfPlayerOpponent(void);
+
+void SetDomeOpponentId(void)
+{
+    gTrainerBattleOpponent_A = TrainerIdOfPlayerOpponent();
+}
+#elif defined(DOME_SET_OPPONENT_GRAPHICS_ID)
+extern void SetBattleFacilityTrainerGfxId(u16 trainerId, u8 battlerId);
+
+void SetDomeOpponentGraphicsId(void)
+{
+    SetBattleFacilityTrainerGfxId(gTrainerBattleOpponent_A, 0);
+}
+#endif
+#endif

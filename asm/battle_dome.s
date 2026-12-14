@@ -3130,18 +3130,7 @@ _0818FEEE:
 	bx r1
 	thumb_func_end TournamentIdOfOpponent
 
-	thumb_func_start SetDomeOpponentId
-SetDomeOpponentId:
-	push {lr}
-	bl TrainerIdOfPlayerOpponent
-	ldr r1, _0818FF04
-	strh r0, [r1]
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818FF04: .4byte gTrainerBattleOpponent_A
-	thumb_func_end SetDomeOpponentId
-
+	.section .text.battle_dome_after_set_opponent_id, "ax", %progbits
 	thumb_func_start TrainerIdOfPlayerOpponent
 TrainerIdOfPlayerOpponent:
 	push {r4, lr}
@@ -3169,19 +3158,7 @@ _0818FF38: .4byte 0x000003FF
 _0818FF3C: .4byte 0x00000D24
 	thumb_func_end TrainerIdOfPlayerOpponent
 
-	thumb_func_start SetDomeOpponentGraphicsId
-SetDomeOpponentGraphicsId:
-	push {lr}
-	ldr r0, _0818FF50
-	ldrh r0, [r0]
-	movs r1, #0
-	bl SetBattleFacilityTrainerGfxId
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818FF50: .4byte gTrainerBattleOpponent_A
-	thumb_func_end SetDomeOpponentGraphicsId
-
+	.section .text.battle_dome_after_set_opponent_graphics_id, "ax", %progbits
 	thumb_func_start SaveDomeChallenge
 SaveDomeChallenge:
 	push {r4, lr}
