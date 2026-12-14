@@ -3013,34 +3013,6 @@ _0818FEEE:
 	bx r1
 	thumb_func_end TournamentIdOfOpponent
 
-	.section .text.battle_dome_after_set_opponent_id, "ax", %progbits
-	thumb_func_start TrainerIdOfPlayerOpponent
-TrainerIdOfPlayerOpponent:
-	push {r4, lr}
-	ldr r0, _0818FF30
-	ldr r4, [r0]
-	ldr r1, _0818FF34
-	adds r0, r4, r1
-	ldrh r0, [r0]
-	ldr r1, _0818FF38
-	bl TournamentIdOfOpponent
-	lsls r0, r0, #2
-	adds r4, r4, r0
-	ldr r0, _0818FF3C
-	adds r4, r4, r0
-	ldrh r0, [r4]
-	lsls r0, r0, #0x16
-	lsrs r0, r0, #0x16
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0818FF30: .4byte gSaveBlock2Ptr
-_0818FF34: .4byte 0x00000CB2
-_0818FF38: .4byte 0x000003FF
-_0818FF3C: .4byte 0x00000D24
-	thumb_func_end TrainerIdOfPlayerOpponent
-
 	.section .text.battle_dome_after_set_opponent_graphics_id, "ax", %progbits
 	thumb_func_start ShowDomeOpponentInfo
 ShowDomeOpponentInfo:

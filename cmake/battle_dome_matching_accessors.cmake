@@ -1,3 +1,6 @@
+add_agbcc_module(DOME_GET_OPPONENT_TRAINER_ID battle_dome_get_opponent_trainer_id NO_APPEND
+    SOURCE battle_dome DEFINES DOME_GET_OPPONENT_TRAINER_ID
+    SYMBOL_SIZES "TrainerIdOfPlayerOpponent=56")
 add_agbcc_module(DOME_SCROLL_MON_ICON_UP battle_dome_mon_icon_scroll_up NO_APPEND
     SOURCE battle_dome DEFINES DOME_SCROLL_MON_ICON_UP
     SYMBOL_SIZES "SpriteCb_MonIconCardScrollUp=124")
@@ -81,7 +84,7 @@ file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "    \"${C_BUILD_DIR}/battle_dome_get_trainer_mon_ivs.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_trainer_mon_ivs)\n"
     "    \"${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o\"(.text)\n"
-    "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_set_opponent_id)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_get_opponent_trainer_id.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_save_challenge.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_update_streaks.o\"(.text)\n"
@@ -121,6 +124,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_left.o"
         "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_right.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o"
+        "${C_BUILD_DIR}/battle_dome_get_opponent_trainer_id.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o"
         "${C_BUILD_DIR}/battle_dome_save_challenge.o"
         "${C_BUILD_DIR}/battle_dome_update_streaks.o"
@@ -144,6 +148,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_left.o"
         "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_right.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o"
+        "${C_BUILD_DIR}/battle_dome_get_opponent_trainer_id.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o"
         "${C_BUILD_DIR}/battle_dome_save_challenge.o"
         "${C_BUILD_DIR}/battle_dome_update_streaks.o"
@@ -170,6 +175,7 @@ register_matching_proof(
         "c/battle_dome_select_opponent_mon_bits.o"
         "c/battle_dome_get_trainer_mon_ivs.o"
         "c/battle_dome_set_dome_opponent_id.o"
+        "c/battle_dome_get_opponent_trainer_id.o"
         "c/battle_dome_set_dome_opponent_graphics_id.o"
         "c/battle_dome_save_challenge.o"
         "c/battle_dome_update_streaks.o"
@@ -193,6 +199,7 @@ register_matching_proof(
         "c/battle_dome_select_opponent_mon_bits.o|GetDomeTrainerMonCountInBits|68"
         "c/battle_dome_get_trainer_mon_ivs.o|GetDomeTrainerMonIvs|56"
         "c/battle_dome_set_dome_opponent_id.o|SetDomeOpponentId|20"
+        "c/battle_dome_get_opponent_trainer_id.o|TrainerIdOfPlayerOpponent|56"
         "c/battle_dome_set_dome_opponent_graphics_id.o|SetDomeOpponentGraphicsId|20"
         "c/battle_dome_save_challenge.o|SaveDomeChallenge|68"
         "c/battle_dome_update_streaks.o|UpdateDomeStreaks|124"
@@ -216,6 +223,7 @@ register_matching_proof(
         "c/battle_dome_select_opponent_mon_bits.o|68"
         "c/battle_dome_get_trainer_mon_ivs.o|56"
         "c/battle_dome_set_dome_opponent_id.o|20"
+        "c/battle_dome_get_opponent_trainer_id.o|56"
         "c/battle_dome_set_dome_opponent_graphics_id.o|20"
         "c/battle_dome_save_challenge.o|68"
         "c/battle_dome_update_streaks.o|124"
@@ -267,6 +275,8 @@ register_matching_proof(
         "c/battle_dome_mon_icon_scroll_right.o|FreeAndDestroyMonIconSprite"
         "c/battle_dome_set_dome_opponent_id.o|TrainerIdOfPlayerOpponent"
         "c/battle_dome_set_dome_opponent_id.o|gTrainerBattleOpponent_A"
+        "c/battle_dome_get_opponent_trainer_id.o|gSaveBlock2Ptr"
+        "c/battle_dome_get_opponent_trainer_id.o|TournamentIdOfOpponent"
         "c/battle_dome_set_dome_opponent_graphics_id.o|gTrainerBattleOpponent_A"
         "c/battle_dome_set_dome_opponent_graphics_id.o|SetBattleFacilityTrainerGfxId"
         "c/battle_dome_save_challenge.o|gSaveBlock2Ptr"
@@ -324,7 +334,7 @@ register_matching_proof(
         "battle_dome_get_trainer_mon_ivs.o|.text"
         "battle_dome.o|.text.battle_dome_after_trainer_mon_ivs"
         "battle_dome_set_dome_opponent_id.o|.text"
-        "battle_dome.o|.text.battle_dome_after_set_opponent_id"
+        "battle_dome_get_opponent_trainer_id.o|.text"
         "battle_dome_set_dome_opponent_graphics_id.o|.text"
         "battle_dome_save_challenge.o|.text"
         "battle_dome_update_streaks.o|.text"
