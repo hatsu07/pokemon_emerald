@@ -219,12 +219,13 @@ void VblankCb1_BattleDome(void)
 #endif
 #endif
 
+#define DOME_SAVE_ROUND_OFFSET 0xCB2
+
 #if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID)
 #include "core/global.h"
 
 enum
 {
-    DOME_SAVE_ROUND_OFFSET = 0xCB2,
     DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET = 0xD24,
     DOME_TRAINER_ID_MASK = 0x3FF,
     DOME_TRAINER_ID_SHIFT = 22,
@@ -430,7 +431,7 @@ void SpriteCb_MonIcon(struct Sprite *sprite)
 }
 #endif
 
-#if defined(DOME_SCROLL_MON_ICON_UP) || defined(DOME_SCROLL_MON_ICON_DOWN) || defined(DOME_SCROLL_MON_ICON_LEFT) || defined(DOME_SCROLL_MON_ICON_RIGHT) || defined(DOME_SCROLL_TRAINER_ICON_UP) || defined(DOME_SCROLL_TRAINER_ICON_DOWN) || defined(DOME_SCROLL_TRAINER_ICON_LEFT) || defined(DOME_SCROLL_TRAINER_ICON_RIGHT)
+#if defined(DOME_SCROLL_MON_ICON_UP) || defined(DOME_SCROLL_MON_ICON_DOWN) || defined(DOME_SCROLL_MON_ICON_LEFT) || defined(DOME_SCROLL_MON_ICON_RIGHT) || defined(DOME_SCROLL_TRAINER_ICON_UP) || defined(DOME_SCROLL_TRAINER_ICON_DOWN) || defined(DOME_SCROLL_TRAINER_ICON_LEFT) || defined(DOME_SCROLL_TRAINER_ICON_RIGHT) || defined(DOME_HORIZONTAL_SCROLL_ARROW) || defined(DOME_VERTICAL_SCROLL_ARROW)
 #include "core/global.h"
 #include "graphics/sprite.h"
 
@@ -446,6 +447,7 @@ enum
 struct BattleDomeInfoCard
 {
     u8 spriteIds[DOME_CARD_SPRITE_COUNT];
+    u8 page;
 };
 
 extern struct BattleDomeInfoCard *sInfoCard;
@@ -685,6 +687,85 @@ void SpriteCb_TrainerIconCardScrollRight(struct Sprite *icon)
         if (position <= -32)
             RemoveDomeCardTrainerIcon(sprite);
     }
+}
+#endif
+
+#elif defined(DOME_HORIZONTAL_SCROLL_ARROW) || defined(DOME_VERTICAL_SCROLL_ARROW)
+#include "core/task.h"
+
+#if defined(DOME_HORIZONTAL_SCROLL_ARROW)
+enum { DOME_SAVE_TRAINER_FLAGS_OFFSET = 0xD25 };
+extern u8 *gSaveBlock2Ptr;
+extern const u8 gBattleDomeTourneyTreeTrainerIds[];
+
+void SpriteCB_HorizontalScrollArrow(struct Sprite *arrow)
+{
+    struct Task *task = &gTasks[arrow->data[0]];
+    u8 trainerIndex = gBattleDomeTourneyTreeTrainerIds[gTasks[task->data[4]].data[1]];
+    const u8 *saveBlock = gSaveBlock2Ptr;
+    u16 round = *(const u16 *)(saveBlock + DOME_SAVE_ROUND_OFFSET);
+
+    if (task->data[3] == 1)
+    {
+        if (arrow->data[1] != 0)
+        {
+            u32 trainerOffset = trainerIndex * 4;
+            u8 flags = saveBlock[DOME_SAVE_TRAINER_FLAGS_OFFSET + trainerOffset];
+            if (flags & (1 << 2))
+            {
+                if (sInfoCard->page - 1 < ((flags >> 3) & 3))
+                    goto show;
+            }
+            if (!(gSaveBlock2Ptr[DOME_SAVE_TRAINER_FLAGS_OFFSET + trainerOffset] & (1 << 2)))
+            {
+                if (sInfoCard->page - 1 < round)
+                    goto show;
+            }
+            goto checkTask;
+        }
+        if (sInfoCard->page != 0)
+            goto show;
+    }
+    else if (arrow->data[1] != 0)
+    {
+        if (sInfoCard->page <= 1)
+            goto show;
+    }
+    else if (sInfoCard->page != 0)
+    {
+        goto show;
+    }
+
+checkTask:
+    if (task->data[0] == 2)
+        arrow->invisible = TRUE;
+    return;
+
+show:
+    arrow->invisible = FALSE;
+}
+#elif defined(DOME_VERTICAL_SCROLL_ARROW)
+void SpriteCB_VerticalScrollArrow(struct Sprite *arrow)
+{
+    register struct Sprite *sprite asm("r3") = arrow;
+    register struct Task *task asm("r1") = &gTasks[sprite->data[0]];
+
+    if (task->data[3] == 1)
+    {
+        if (sInfoCard->page == 0)
+            goto show;
+    }
+    else if (sInfoCard->page == 1)
+    {
+        goto show;
+    }
+
+    if (task->data[0] == 2)
+        sprite->invisible = TRUE;
+    return;
+
+show:
+    sprite->invisible = FALSE;
 }
 #endif
 #endif
