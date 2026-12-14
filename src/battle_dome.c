@@ -218,3 +218,67 @@ void VblankCb1_BattleDome(void)
 }
 #endif
 #endif
+
+#if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID)
+#include "core/global.h"
+#include "string_util.h"
+
+enum
+{
+    DOME_SAVE_ROUND_OFFSET = 0xCB2,
+    DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET = 0xD24,
+    DOME_TRAINER_ID_MASK = 0x3FF,
+};
+
+extern u8 *gSaveBlock2Ptr;
+
+#if defined(DOME_GET_OPPONENT_TRAINER_ID)
+extern u32 TournamentIdOfOpponent(u32 round, u32 trainerId);
+
+u16 TrainerIdOfPlayerOpponent(void)
+{
+    register u8 **saveBlockPtr asm("r0") = &gSaveBlock2Ptr;
+    register u8 *saveBlock asm("r4") = *saveBlockPtr;
+    register u32 opponent asm("r0");
+
+    opponent = TournamentIdOfOpponent(*(const u16 *)(saveBlock + DOME_SAVE_ROUND_OFFSET),
+                                       DOME_TRAINER_ID_MASK);
+    saveBlock += opponent * 4;
+    saveBlock += DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET;
+    return *(const u16 *)saveBlock & DOME_TRAINER_ID_MASK;
+}
+#else
+extern u8 gStringVar1[];
+extern const u8 *const gRoundsStringTable[];
+
+static inline void CopyDomeRoundText(void)
+{
+    register u8 *dest asm("r0") = gStringVar1;
+    register u32 roundNames asm("r2") = (u32)gRoundsStringTable;
+    register const u8 *saveBlock asm("r1") = gSaveBlock2Ptr;
+    register u32 entry asm("r1");
+
+    entry = *(const u16 *)(saveBlock + DOME_SAVE_ROUND_OFFSET);
+    entry <<= 2;
+    entry += roundNames;
+    StringCopy(dest, *(const u8 *const *)entry);
+}
+
+#if defined(DOME_BUFFER_ROUND_TEXT)
+void BufferDomeRoundText(void)
+{
+    CopyDomeRoundText();
+}
+#elif defined(DOME_BUFFER_OPPONENT_NAME)
+extern u8 gStringVar2[];
+extern u16 gTrainerBattleOpponent_A;
+extern void CopyDomeTrainerName(u8 *str, u16 trainerId);
+
+void BufferDomeOpponentName(void)
+{
+    CopyDomeRoundText();
+    CopyDomeTrainerName(gStringVar2, gTrainerBattleOpponent_A);
+}
+#endif
+#endif
+#endif

@@ -1944,58 +1944,7 @@ _0818F604: .4byte 0xFFFFFC00
 _0818F608: .4byte 0x00000D64
 	thumb_func_end SwapDomeTrainers
 
-	thumb_func_start BufferDomeRoundText
-BufferDomeRoundText:
-	push {lr}
-	ldr r0, _0818F62C
-	ldr r2, _0818F630
-	ldr r1, _0818F634
-	ldr r1, [r1]
-	ldr r3, _0818F638
-	adds r1, r1, r3
-	ldrh r1, [r1]
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldr r1, [r1]
-	bl StringCopy
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818F62C: .4byte gStringVar1
-_0818F630: .4byte gRoundsStringTable
-_0818F634: .4byte gSaveBlock2Ptr
-_0818F638: .4byte 0x00000CB2
-	thumb_func_end BufferDomeRoundText
-
-	thumb_func_start BufferDomeOpponentName
-BufferDomeOpponentName:
-	push {lr}
-	ldr r0, _0818F664
-	ldr r2, _0818F668
-	ldr r1, _0818F66C
-	ldr r1, [r1]
-	ldr r3, _0818F670
-	adds r1, r1, r3
-	ldrh r1, [r1]
-	lsls r1, r1, #2
-	adds r1, r1, r2
-	ldr r1, [r1]
-	bl StringCopy
-	ldr r0, _0818F674
-	ldr r1, _0818F678
-	ldrh r1, [r1]
-	bl CopyDomeTrainerName
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818F664: .4byte gStringVar1
-_0818F668: .4byte gRoundsStringTable
-_0818F66C: .4byte gSaveBlock2Ptr
-_0818F670: .4byte 0x00000CB2
-_0818F674: .4byte gStringVar2
-_0818F678: .4byte gTrainerBattleOpponent_A
-	thumb_func_end BufferDomeOpponentName
-
+	.section .text.battle_dome_after_buffer_opponent_name, "ax", %progbits
 	thumb_func_start InitDomeOpponentParty
 InitDomeOpponentParty:
 	push {r4, r5, lr}
@@ -3129,34 +3078,6 @@ _0818FEEE:
 	pop {r1}
 	bx r1
 	thumb_func_end TournamentIdOfOpponent
-
-	.section .text.battle_dome_after_set_opponent_id, "ax", %progbits
-	thumb_func_start TrainerIdOfPlayerOpponent
-TrainerIdOfPlayerOpponent:
-	push {r4, lr}
-	ldr r0, _0818FF30
-	ldr r4, [r0]
-	ldr r1, _0818FF34
-	adds r0, r4, r1
-	ldrh r0, [r0]
-	ldr r1, _0818FF38
-	bl TournamentIdOfOpponent
-	lsls r0, r0, #2
-	adds r4, r4, r0
-	ldr r0, _0818FF3C
-	adds r4, r4, r0
-	ldrh r0, [r4]
-	lsls r0, r0, #0x16
-	lsrs r0, r0, #0x16
-	pop {r4}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_0818FF30: .4byte gSaveBlock2Ptr
-_0818FF34: .4byte 0x00000CB2
-_0818FF38: .4byte 0x000003FF
-_0818FF3C: .4byte 0x00000D24
-	thumb_func_end TrainerIdOfPlayerOpponent
 
 	.section .text.battle_dome_after_set_opponent_graphics_id, "ax", %progbits
 	thumb_func_start SaveDomeChallenge

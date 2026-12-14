@@ -1,3 +1,12 @@
+add_agbcc_module(DOME_BUFFER_ROUND_TEXT battle_dome_buffer_round_text NO_APPEND
+    SOURCE battle_dome DEFINES DOME_BUFFER_ROUND_TEXT
+    SYMBOL_SIZES "BufferDomeRoundText=48")
+add_agbcc_module(DOME_BUFFER_OPPONENT_NAME battle_dome_buffer_opponent_name NO_APPEND
+    SOURCE battle_dome DEFINES DOME_BUFFER_OPPONENT_NAME
+    SYMBOL_SIZES "BufferDomeOpponentName=64")
+add_agbcc_module(DOME_GET_OPPONENT_TRAINER_ID battle_dome_get_opponent_trainer_id NO_APPEND
+    SOURCE battle_dome DEFINES DOME_GET_OPPONENT_TRAINER_ID
+    SYMBOL_SIZES "TrainerIdOfPlayerOpponent=56")
 add_agbcc_module(DOME_SET_OPPONENT_ID battle_dome_set_dome_opponent_id NO_APPEND
     SOURCE battle_dome DEFINES DOME_SET_OPPONENT_ID
     SYMBOL_SIZES "SetDomeOpponentId=20")
@@ -40,8 +49,11 @@ file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_buffer_round_text.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_buffer_opponent_name.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_buffer_opponent_name)\n"
     "    \"${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o\"(.text)\n"
-    "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_set_opponent_id)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_get_opponent_trainer_id.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_set_opponent_graphics_id)\n"
     "    \"${C_BUILD_DIR}/battle_dome_main_callback.o\"(.text)\n"
@@ -63,6 +75,9 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/battle_dome_matching.o"
         "${ASM_BUILD_DIR}/battle_dome.o"
+        "${C_BUILD_DIR}/battle_dome_buffer_round_text.o"
+        "${C_BUILD_DIR}/battle_dome_buffer_opponent_name.o"
+        "${C_BUILD_DIR}/battle_dome_get_opponent_trainer_id.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o"
     "${C_BUILD_DIR}/battle_dome_b6912_get_dome_brain_trainer_class.o"
@@ -75,6 +90,9 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_b6915_copy_trainer_name.o"
         "${C_BUILD_DIR}/battle_dome_b6916_copy_brain_trainer_name.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_dome.o"
+        "${C_BUILD_DIR}/battle_dome_buffer_round_text.o"
+        "${C_BUILD_DIR}/battle_dome_buffer_opponent_name.o"
+        "${C_BUILD_DIR}/battle_dome_get_opponent_trainer_id.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o"
     "${C_BUILD_DIR}/battle_dome_b6912_get_dome_brain_trainer_class.o"
@@ -95,7 +113,10 @@ register_matching_proof(
     COMPOSITE "asm/battle_dome_matching.o"
     PARTIAL_LINKER_SCRIPT "battle_dome_matching_partial.ld"
     OBJECTS
+        "c/battle_dome_buffer_round_text.o"
+        "c/battle_dome_buffer_opponent_name.o"
         "c/battle_dome_set_dome_opponent_id.o"
+        "c/battle_dome_get_opponent_trainer_id.o"
         "c/battle_dome_set_dome_opponent_graphics_id.o"
         "c/battle_dome_main_callback.o"
         "c/battle_dome_vblank_callback0.o"
@@ -107,7 +128,10 @@ register_matching_proof(
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o"
         "c/battle_dome_b6916_copy_brain_trainer_name.o"
     SYMBOLS
+        "c/battle_dome_buffer_round_text.o|BufferDomeRoundText|48"
+        "c/battle_dome_buffer_opponent_name.o|BufferDomeOpponentName|64"
         "c/battle_dome_set_dome_opponent_id.o|SetDomeOpponentId|20"
+        "c/battle_dome_get_opponent_trainer_id.o|TrainerIdOfPlayerOpponent|56"
         "c/battle_dome_set_dome_opponent_graphics_id.o|SetDomeOpponentGraphicsId|20"
         "c/battle_dome_main_callback.o|CB2_BattleDome|28"
         "c/battle_dome_vblank_callback0.o|VblankCb0_BattleDome|124"
@@ -119,7 +143,10 @@ register_matching_proof(
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o|GetDomeBrainTrainerClass|20"
         "c/battle_dome_b6916_copy_brain_trainer_name.o|CopyDomeBrainTrainerName|40"
     TEXT_SIZES
+        "c/battle_dome_buffer_round_text.o|48"
+        "c/battle_dome_buffer_opponent_name.o|64"
         "c/battle_dome_set_dome_opponent_id.o|20"
+        "c/battle_dome_get_opponent_trainer_id.o|56"
         "c/battle_dome_set_dome_opponent_graphics_id.o|20"
         "c/battle_dome_main_callback.o|28"
         "c/battle_dome_vblank_callback0.o|124"
@@ -131,6 +158,19 @@ register_matching_proof(
         "c/battle_dome_b6915_copy_trainer_name.o|120"
         "c/battle_dome_b6916_copy_brain_trainer_name.o|40"
     RELOCATIONS
+        "c/battle_dome_buffer_round_text.o|gStringVar1"
+        "c/battle_dome_buffer_round_text.o|gRoundsStringTable"
+        "c/battle_dome_buffer_round_text.o|gSaveBlock2Ptr"
+        "c/battle_dome_buffer_round_text.o|StringCopy"
+        "c/battle_dome_buffer_opponent_name.o|gStringVar1"
+        "c/battle_dome_buffer_opponent_name.o|gRoundsStringTable"
+        "c/battle_dome_buffer_opponent_name.o|gSaveBlock2Ptr"
+        "c/battle_dome_buffer_opponent_name.o|StringCopy"
+        "c/battle_dome_buffer_opponent_name.o|gStringVar2"
+        "c/battle_dome_buffer_opponent_name.o|gTrainerBattleOpponent_A"
+        "c/battle_dome_buffer_opponent_name.o|CopyDomeTrainerName"
+        "c/battle_dome_get_opponent_trainer_id.o|gSaveBlock2Ptr"
+        "c/battle_dome_get_opponent_trainer_id.o|TournamentIdOfOpponent"
         "c/battle_dome_set_dome_opponent_id.o|TrainerIdOfPlayerOpponent"
         "c/battle_dome_set_dome_opponent_id.o|gTrainerBattleOpponent_A"
         "c/battle_dome_set_dome_opponent_graphics_id.o|gTrainerBattleOpponent_A"
@@ -176,8 +216,11 @@ register_matching_proof(
         "c/battle_dome_b6916_copy_brain_trainer_name.o|gStevenTrainerName"
     LINKER_SELECTORS
         "battle_dome.o|.text"
+        "battle_dome_buffer_round_text.o|.text"
+        "battle_dome_buffer_opponent_name.o|.text"
+        "battle_dome.o|.text.battle_dome_after_buffer_opponent_name"
         "battle_dome_set_dome_opponent_id.o|.text"
-        "battle_dome.o|.text.battle_dome_after_set_opponent_id"
+        "battle_dome_get_opponent_trainer_id.o|.text"
         "battle_dome_set_dome_opponent_graphics_id.o|.text"
         "battle_dome.o|.text.battle_dome_after_set_opponent_graphics_id"
         "battle_dome_main_callback.o|.text"
