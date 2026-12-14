@@ -219,13 +219,12 @@ void VblankCb1_BattleDome(void)
 #endif
 #endif
 
-#define DOME_SAVE_ROUND_OFFSET 0xCB2
-
 #if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID)
 #include "core/global.h"
 
 enum
 {
+    DOME_SAVE_ROUND_OFFSET = 0xCB2,
     DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET = 0xD24,
     DOME_TRAINER_ID_MASK = 0x3FF,
     DOME_TRAINER_ID_SHIFT = 22,
@@ -431,7 +430,7 @@ void SpriteCb_MonIcon(struct Sprite *sprite)
 }
 #endif
 
-#if defined(DOME_SCROLL_MON_ICON_UP) || defined(DOME_SCROLL_MON_ICON_DOWN) || defined(DOME_SCROLL_MON_ICON_LEFT) || defined(DOME_SCROLL_MON_ICON_RIGHT) || defined(DOME_SCROLL_TRAINER_ICON_UP) || defined(DOME_SCROLL_TRAINER_ICON_DOWN) || defined(DOME_SCROLL_TRAINER_ICON_LEFT) || defined(DOME_SCROLL_TRAINER_ICON_RIGHT) || defined(DOME_HORIZONTAL_SCROLL_ARROW) || defined(DOME_VERTICAL_SCROLL_ARROW)
+#if defined(DOME_SCROLL_MON_ICON_UP) || defined(DOME_SCROLL_MON_ICON_DOWN) || defined(DOME_SCROLL_MON_ICON_LEFT) || defined(DOME_SCROLL_MON_ICON_RIGHT) || defined(DOME_SCROLL_TRAINER_ICON_UP) || defined(DOME_SCROLL_TRAINER_ICON_DOWN) || defined(DOME_SCROLL_TRAINER_ICON_LEFT) || defined(DOME_SCROLL_TRAINER_ICON_RIGHT) || defined(DOME_VERTICAL_SCROLL_ARROW)
 #include "core/global.h"
 #include "graphics/sprite.h"
 
@@ -690,82 +689,26 @@ void SpriteCb_TrainerIconCardScrollRight(struct Sprite *icon)
 }
 #endif
 
-#elif defined(DOME_HORIZONTAL_SCROLL_ARROW) || defined(DOME_VERTICAL_SCROLL_ARROW)
+#elif defined(DOME_VERTICAL_SCROLL_ARROW)
 #include "core/task.h"
 
-#if defined(DOME_HORIZONTAL_SCROLL_ARROW)
-enum { DOME_SAVE_TRAINER_FLAGS_OFFSET = 0xD25 };
-extern u8 *gSaveBlock2Ptr;
-extern const u8 gBattleDomeTourneyTreeTrainerIds[];
+enum { DOME_ARROW_FLAGS_OFFSET = 0x3E };
 
-void SpriteCB_HorizontalScrollArrow(struct Sprite *arrow)
+struct BattleDomeArrowFlags
 {
-    register struct Sprite *sprite asm("r3") = arrow;
-    register s32 taskId asm("r6") = sprite->data[0];
-    register struct Task *tasks asm("r2") = gTasks;
-    register struct Task *task asm("r4") = &tasks[taskId];
-    register s32 parentId asm("r1") = task->data[4];
-    register u32 trainerIndex asm("r10") = gBattleDomeTourneyTreeTrainerIds[tasks[parentId].data[1]];
-    register u8 *volatile *saveBlockPtr asm("r1") = (u8 *volatile *)&gSaveBlock2Ptr;
-    register const u8 *saveBlock asm("r5") = *saveBlockPtr;
-    register s32 round asm("r12") = *(const u16 *)(saveBlock + DOME_SAVE_ROUND_OFFSET);
-    register struct Task *savedTasks asm("r9") = tasks;
-    register u8 *volatile *savedBlockPtr asm("r8") = saveBlockPtr;
-    register s32 state asm("r0");
+    u8 inUse : 1;
+    u8 coordOffsetEnabled : 1;
+    u8 invisible : 1;
+    u8 : 5;
+};
 
-    if (task->data[3] == 1)
-    {
-        if (sprite->data[1] != 0)
-        {
-            register u32 trainerOffset asm("r4") = trainerIndex * 4;
-            register u32 flags asm("r2") = saveBlock[DOME_SAVE_TRAINER_FLAGS_OFFSET + trainerOffset];
-
-            if ((s32)(flags << 29) < 0)
-            {
-                u32 lossRound = (flags << 27) >> 30;
-                if (sInfoCard->page - 1 < (s32)lossRound)
-                    goto show;
-            }
-            if ((s32)((u32)(*savedBlockPtr)[DOME_SAVE_TRAINER_FLAGS_OFFSET + trainerOffset] << 29) >= 0)
-            {
-                if (sInfoCard->page - 1 < round)
-                    goto show;
-            }
-            state = savedTasks[taskId].data[0];
-            goto update;
-        }
-        if (sInfoCard->page != 0)
-            goto show;
-        goto checkTask;
-    }
-
-    if (sprite->data[1] != 0)
-    {
-        if (sInfoCard->page <= 1)
-            goto show;
-        state = task->data[0];
-        goto update;
-    }
-    if (sInfoCard->page == 0)
-        goto checkTask;
-
-show:
-    sprite->invisible = FALSE;
-    return;
-
-checkTask:
-    state = task->data[0];
-update:
-    if (state == 2)
-        sprite->invisible = TRUE;
-}
-#elif defined(DOME_VERTICAL_SCROLL_ARROW)
 void SpriteCB_VerticalScrollArrow(struct Sprite *arrow)
 {
     register struct Sprite *sprite asm("r3") = arrow;
     register s32 taskId asm("r1") = sprite->data[0];
     register struct Task *tasks asm("r2") = gTasks;
-    register struct Task *task asm("r1") = &tasks[taskId];
+    register u32 taskOffset asm("r0") = (u32)taskId * sizeof(*tasks);
+    register struct Task *task asm("r1") = (struct Task *)(taskOffset + (u32)tasks);
 
     if (task->data[3] == 1)
     {
@@ -781,17 +724,18 @@ void SpriteCB_VerticalScrollArrow(struct Sprite *arrow)
 checkTask:
     if (task->data[0] == 2)
     {
-        register struct Sprite *hideArrow asm("r0") = sprite;
-        hideArrow->invisible = TRUE;
+        register volatile struct BattleDomeArrowFlags *flags asm("r0") =
+            (volatile struct BattleDomeArrowFlags *)((u8 *)sprite + DOME_ARROW_FLAGS_OFFSET);
+        flags->invisible = TRUE;
     }
     return;
 
 show:
     {
-        register struct Sprite *showArrow asm("r2") = sprite;
-        showArrow->invisible = FALSE;
+        register volatile struct BattleDomeArrowFlags *flags asm("r2") =
+            (volatile struct BattleDomeArrowFlags *)((u8 *)sprite + DOME_ARROW_FLAGS_OFFSET);
+        flags->invisible = FALSE;
     }
 }
-#endif
 #endif
 #endif
