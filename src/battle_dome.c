@@ -800,7 +800,7 @@ extern void SetMonData(struct PokemonCompat *mon, s32 field, const void *data);
 void RestoreDomePlayerPartyHeldItems(void)
 {
     register int i asm("r4") = 0;
-    register u8 **saveBlock1Ptr asm("r7") = &gSaveBlock1Ptr;
+    register u8 **saveBlock1Ptr = &gSaveBlock1Ptr;
     register u32 monSize asm("r6") = sizeof(struct PokemonCompat);
     register u32 partyOffset asm("r5") = 0;
     u16 heldItem;
@@ -820,8 +820,7 @@ void RestoreDomePlayerPartyHeldItems(void)
         orderAddress += selected;
         slot = *(const u16 *)orderAddress;
         slot -= 1;
-        savedMonOffset = slot;
-        savedMonOffset *= monSize;
+        savedMonOffset = (u32)slot * monSize;
         savedMonOffset += DOME_SAVE_PARTY_OFFSET;
         heldItem = GetMonData((struct PokemonCompat *)(*saveBlock1Ptr + savedMonOffset),
                               DOME_MON_DATA_HELD_ITEM, 0);
