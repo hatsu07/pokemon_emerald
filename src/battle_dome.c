@@ -337,8 +337,8 @@ extern u32 SelectOpponentMons_Bad(u16 tournamentId, u8 forceSelection);
 
 u32 GetDomeTrainerMonCountInBits(u16 tournamentId)
 {
-    register u16 goodFirstId asm("r4") = tournamentId;
-    register u16 badFirstId asm("r5") = goodFirstId;
+    register u32 goodFirstId asm("r4") = tournamentId;
+    register u32 badFirstId asm("r5") = goodFirstId;
     u32 selected;
 
     if (Random() & 1)
@@ -360,9 +360,9 @@ u32 GetDomeTrainerMonCountInBits(u16 tournamentId)
 #if defined(DOME_GET_TRAINER_MON_IVS)
 #include "core/global.h"
 
-u8 GetDomeTrainerMonIvs(u16 trainerId)
+u32 GetDomeTrainerMonIvs(u16 trainerId)
 {
-    register u8 ivs asm("r1") = 3;
+    register u32 ivs asm("r1") = 3;
 
     if (trainerId <= 99)
         goto done;
