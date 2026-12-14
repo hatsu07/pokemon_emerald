@@ -71,9 +71,9 @@ register_matching_proof(
     SYMBOLS
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|InitDomeFacilityTrainersAndMons|32"
         "c/battle_dome_getdomebraintrainerpicid.o|GetDomeBrainTrainerPicId|12"
+        "c/battle_dome_b6915_copy_trainer_name.o|CopyDomeTrainerName|120"
         "c/battle_dome_b6912_call_battle_dome_function.o|CallBattleDomeFunction|20"
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o|GetDomeBrainTrainerClass|20"
-        "c/battle_dome_b6915_copy_trainer_name.o|CopyDomeTrainerName|120"
         "c/battle_dome_b6916_copy_brain_trainer_name.o|CopyDomeBrainTrainerName|40"
     TEXT_SIZES
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|32"
