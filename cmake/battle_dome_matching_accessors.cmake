@@ -1,3 +1,9 @@
+add_agbcc_module(DOME_SAVE_CHALLENGE battle_dome_save_challenge NO_APPEND
+    SOURCE battle_dome DEFINES DOME_SAVE_CHALLENGE
+    SYMBOL_SIZES "SaveDomeChallenge=68")
+add_agbcc_module(DOME_UPDATE_STREAKS battle_dome_update_streaks NO_APPEND
+    SOURCE battle_dome DEFINES DOME_UPDATE_STREAKS
+    SYMBOL_SIZES "UpdateDomeStreaks=124")
 add_agbcc_module(DOME_BUFFER_ROUND_TEXT battle_dome_buffer_round_text NO_APPEND
     SOURCE battle_dome DEFINES DOME_BUFFER_ROUND_TEXT
     SYMBOL_SIZES "BufferDomeRoundText=48")
@@ -52,6 +58,8 @@ file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "    \"${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_set_opponent_id)\n"
     "    \"${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_save_challenge.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_update_streaks.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_set_opponent_graphics_id)\n"
     "    \"${C_BUILD_DIR}/battle_dome_main_callback.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_vblank_callback0.o\"(.text)\n"
@@ -76,6 +84,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_buffer_opponent_name.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o"
+        "${C_BUILD_DIR}/battle_dome_save_challenge.o"
+        "${C_BUILD_DIR}/battle_dome_update_streaks.o"
     "${C_BUILD_DIR}/battle_dome_b6912_get_dome_brain_trainer_class.o"
     "${C_BUILD_DIR}/battle_dome_b6912_call_battle_dome_function.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
@@ -90,6 +100,8 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_buffer_opponent_name.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o"
+        "${C_BUILD_DIR}/battle_dome_save_challenge.o"
+        "${C_BUILD_DIR}/battle_dome_update_streaks.o"
     "${C_BUILD_DIR}/battle_dome_b6912_get_dome_brain_trainer_class.o"
     "${C_BUILD_DIR}/battle_dome_b6912_call_battle_dome_function.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
@@ -112,6 +124,8 @@ register_matching_proof(
         "c/battle_dome_buffer_opponent_name.o"
         "c/battle_dome_set_dome_opponent_id.o"
         "c/battle_dome_set_dome_opponent_graphics_id.o"
+        "c/battle_dome_save_challenge.o"
+        "c/battle_dome_update_streaks.o"
         "c/battle_dome_main_callback.o"
         "c/battle_dome_vblank_callback0.o"
         "c/battle_dome_vblank_callback1.o"
@@ -126,6 +140,8 @@ register_matching_proof(
         "c/battle_dome_buffer_opponent_name.o|BufferDomeOpponentName|64"
         "c/battle_dome_set_dome_opponent_id.o|SetDomeOpponentId|20"
         "c/battle_dome_set_dome_opponent_graphics_id.o|SetDomeOpponentGraphicsId|20"
+        "c/battle_dome_save_challenge.o|SaveDomeChallenge|68"
+        "c/battle_dome_update_streaks.o|UpdateDomeStreaks|124"
         "c/battle_dome_main_callback.o|CB2_BattleDome|28"
         "c/battle_dome_vblank_callback0.o|VblankCb0_BattleDome|124"
         "c/battle_dome_vblank_callback1.o|VblankCb1_BattleDome|100"
@@ -140,6 +156,8 @@ register_matching_proof(
         "c/battle_dome_buffer_opponent_name.o|64"
         "c/battle_dome_set_dome_opponent_id.o|20"
         "c/battle_dome_set_dome_opponent_graphics_id.o|20"
+        "c/battle_dome_save_challenge.o|68"
+        "c/battle_dome_update_streaks.o|124"
         "c/battle_dome_main_callback.o|28"
         "c/battle_dome_vblank_callback0.o|124"
         "c/battle_dome_vblank_callback1.o|100"
@@ -165,6 +183,12 @@ register_matching_proof(
         "c/battle_dome_set_dome_opponent_id.o|gTrainerBattleOpponent_A"
         "c/battle_dome_set_dome_opponent_graphics_id.o|gTrainerBattleOpponent_A"
         "c/battle_dome_set_dome_opponent_graphics_id.o|SetBattleFacilityTrainerGfxId"
+        "c/battle_dome_save_challenge.o|gSaveBlock2Ptr"
+        "c/battle_dome_save_challenge.o|gSpecialVar_0x8005"
+        "c/battle_dome_save_challenge.o|VarSet"
+        "c/battle_dome_save_challenge.o|SaveGameFrontier"
+        "c/battle_dome_update_streaks.o|gSaveBlock2Ptr"
+        "c/battle_dome_update_streaks.o|VarGet"
         "c/battle_dome_main_callback.o|AnimateSprites"
         "c/battle_dome_main_callback.o|BuildOamBuffer"
         "c/battle_dome_main_callback.o|RunTextPrinters"
@@ -212,6 +236,8 @@ register_matching_proof(
         "battle_dome_set_dome_opponent_id.o|.text"
         "battle_dome.o|.text.battle_dome_after_set_opponent_id"
         "battle_dome_set_dome_opponent_graphics_id.o|.text"
+        "battle_dome_save_challenge.o|.text"
+        "battle_dome_update_streaks.o|.text"
         "battle_dome.o|.text.battle_dome_after_set_opponent_graphics_id"
         "battle_dome_main_callback.o|.text"
         "battle_dome_vblank_callback0.o|.text"

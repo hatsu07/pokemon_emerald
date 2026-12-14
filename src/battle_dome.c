@@ -265,3 +265,65 @@ void BufferDomeOpponentName(void)
 }
 #endif
 #endif
+
+#if defined(DOME_SAVE_CHALLENGE) || defined(DOME_UPDATE_STREAKS)
+#include "core/global.h"
+
+enum
+{
+    VAR_TEMP_CHALLENGE_STATUS = 0x4000,
+    VAR_FRONTIER_BATTLE_MODE = 0x40CE,
+    DOME_MAX_STREAK = 999,
+};
+
+struct BattleDomeFrontierData
+{
+    u8 challengeStatus;
+    u8 lvlMode : 2;
+    u8 challengePaused : 1;
+    u8 disableRecordBattle : 1;
+    u8 fillerFlags : 4;
+    u8 filler02[0x62];
+    u16 winStreaks[2][2];
+    u16 recordWinStreaks[2][2];
+    u16 championships[2][2];
+};
+
+struct BattleDomeSaveBlock2
+{
+    u8 filler0000[0xCA8];
+    struct BattleDomeFrontierData frontier;
+};
+
+extern struct BattleDomeSaveBlock2 *gSaveBlock2Ptr;
+
+#if defined(DOME_SAVE_CHALLENGE)
+extern u16 gSpecialVar_0x8005;
+extern u8 VarSet(u16 varId, u16 value);
+extern void SaveGameFrontier(void);
+
+void SaveDomeChallenge(void)
+{
+    gSaveBlock2Ptr->frontier.challengeStatus = gSpecialVar_0x8005;
+    VarSet(VAR_TEMP_CHALLENGE_STATUS, 0);
+    gSaveBlock2Ptr->frontier.challengePaused = TRUE;
+    SaveGameFrontier();
+}
+#elif defined(DOME_UPDATE_STREAKS)
+extern u16 VarGet(u16 varId);
+
+void UpdateDomeStreaks(void)
+{
+    u8 lvlMode = gSaveBlock2Ptr->frontier.lvlMode;
+    u8 battleMode = VarGet(VAR_FRONTIER_BATTLE_MODE);
+
+    if (gSaveBlock2Ptr->frontier.winStreaks[battleMode][lvlMode] < DOME_MAX_STREAK)
+        gSaveBlock2Ptr->frontier.winStreaks[battleMode][lvlMode]++;
+    if (gSaveBlock2Ptr->frontier.championships[battleMode][lvlMode] < DOME_MAX_STREAK)
+        gSaveBlock2Ptr->frontier.championships[battleMode][lvlMode]++;
+    if (gSaveBlock2Ptr->frontier.winStreaks[battleMode][lvlMode] >
+        gSaveBlock2Ptr->frontier.recordWinStreaks[battleMode][lvlMode])
+        gSaveBlock2Ptr->frontier.recordWinStreaks[battleMode][lvlMode] = gSaveBlock2Ptr->frontier.winStreaks[battleMode][lvlMode];
+}
+#endif
+#endif
