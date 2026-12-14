@@ -3,7 +3,7 @@
 <!-- BEGIN NON_NEGOTIABLE_WORK_GRANULARITY_RULES -->
 ## 0. 最優先: 作業粒度・commit・C owner
 
-**この節は、HANDOFF / NOTES 内の他の効率・batch運用記述より優先する。**
+**この節は、NOTES内の他の効率・batch運用記述より優先する。**
 新しいChatGPTチャットでは、作業開始前に必ずこの節を固定ルールとして扱う。
 
 ### 0.1 できるだけ一括で処理する
@@ -138,12 +138,12 @@ upstream correspondence when useful
 新しいChatGPTチャットでは:
 
 ```text
-1. HANDOFFの現在状態・対象branch
+1. GitHub上の対象working branchの最新HEADとtracked files/blob SHA
 2. NOTESのこの「0. 最優先」節
 3. Authority / 絶対ルール / matching-C rules
 4. GitHub上の対象branchと直近の関連commit
-5. 対象commit SHAに対応する最新のGitHub Actions run / jobs / logs / artifacts
-6. 現在workstreamの次アクション
+5. 最新HEADと完全一致するGitHub Actions run / jobs / logs / artifacts
+6. GitHub上の未完了候補・proof状況から次アクションを決定
 ```
 
 の順に解釈する。
@@ -183,7 +183,7 @@ GitHubのtracked sourceと、対象commitに紐づくGitHub Actionsのbuild/proo
 - 過去時点の進捗snapshot
 ```
 
-現在状態は `HANDOFF.md`、GitHubの対象branch、対象commitに紐づく最新のGitHub Actions resultで管理する。
+現在状態はGitHubの対象working branch、commit履歴、および対象commit SHAに紐づくGitHub Actions resultだけで管理する。手動更新のHANDOFFや進捗snapshotは使用しない。
 
 ---
 
