@@ -42,3 +42,26 @@ B6912_u8 GetDomeBrainTrainerClass(void)
 }
 #endif
 #endif
+
+/* Batch6916: Battle Dome brain trainer name. */
+#if defined(B6916_DOME_COPY_BRAIN_TRAINER_NAME)
+typedef unsigned char B6916_u8;
+extern const B6916_u8 gStevenTrainerNameAt0x40[] __asm__("gStevenTrainerName+0x40");
+
+void CopyDomeBrainTrainerName(B6916_u8 *str)
+{
+    register B6916_u8 *dest asm("r3") = str;
+    register int i asm("r2") = 0;
+    register unsigned int source asm("r4") = (unsigned int)gStevenTrainerNameAt0x40;
+    register B6916_u8 *terminator asm("r1");
+
+    /* Match the Thumb add operand order by adding the index to an integer address. */
+    do
+    {
+        dest[i] = *(const B6916_u8 *)(i + source);
+        i++;
+    } while (i <= 6);
+    terminator = dest + i;
+    *terminator = 0xFF;
+}
+#endif /* B6916_DOME_COPY_BRAIN_TRAINER_NAME */

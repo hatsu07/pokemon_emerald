@@ -13825,30 +13825,3 @@ _08195502:
 _08195508: .4byte 0x0000012B
 _0819550C: .4byte gFacilityTrainers
 	thumb_func_end CopyDomeTrainerName
-
-
-
-.section .text.b6912_dome_after_trainer_class, "ax", %progbits
-	thumb_func_start CopyDomeBrainTrainerName
-CopyDomeBrainTrainerName:
-	push {r4, lr}
-	adds r3, r0, #0
-	movs r2, #0
-	ldr r4, _0819555C
-_08195540:
-	adds r0, r3, r2
-	adds r1, r2, r4
-	ldrb r1, [r1]
-	strb r1, [r0]
-	adds r2, #1
-	cmp r2, #6
-	ble _08195540
-	adds r1, r3, r2
-	movs r0, #0xff
-	strb r0, [r1]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0819555C: .4byte gStevenTrainerName + 0x40
-	thumb_func_end CopyDomeBrainTrainerName
