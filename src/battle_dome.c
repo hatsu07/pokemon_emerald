@@ -448,67 +448,90 @@ static inline void RemoveDomeCardMonIcon(struct Sprite *sprite)
 #if defined(DOME_SCROLL_MON_ICON_UP)
 void SpriteCb_MonIconCardScrollUp(struct Sprite *sprite)
 {
+    register u32 previous asm("r0");
     register u32 y asm("r1");
 
     AnimateDomeCardMonIcon(sprite);
-    y = (u16)sprite->y + 4;
+    previous = (u16)sprite->y;
+    y = previous + 4;
     sprite->y = (s16)y;
     if (sprite->data[0] != 0)
     {
-        if ((s16)y >= -16)
+        register s32 position asm("r0") = (s16)y;
+
+        if (position >= -16)
             sprite->invisible = FALSE;
         FinishDomeCardMonIconScroll(sprite, 40);
     }
-    else if ((s16)y > 175)
+    else
     {
-        RemoveDomeCardMonIcon(sprite);
+        register s32 position asm("r0") = (s16)y;
+
+        if (position > 175)
+            RemoveDomeCardMonIcon(sprite);
     }
 }
 #elif defined(DOME_SCROLL_MON_ICON_DOWN)
 void SpriteCb_MonIconCardScrollDown(struct Sprite *sprite)
 {
+    register u32 previous asm("r0");
     register u32 y asm("r1");
 
     AnimateDomeCardMonIcon(sprite);
-    y = (u16)sprite->y - 4;
+    previous = (u16)sprite->y;
+    y = previous - 4;
     sprite->y = (s16)y;
     if (sprite->data[0] != 0)
     {
-        if ((s16)y <= 176)
+        register s32 position asm("r0") = (s16)y;
+
+        if (position <= 176)
             sprite->invisible = FALSE;
         FinishDomeCardMonIconScroll(sprite, 40);
     }
-    else if ((s16)y <= -16)
+    else
     {
-        RemoveDomeCardMonIcon(sprite);
+        register s32 position asm("r0") = (s16)y;
+
+        if (position <= -16)
+            RemoveDomeCardMonIcon(sprite);
     }
 }
 #elif defined(DOME_SCROLL_MON_ICON_LEFT)
 void SpriteCb_MonIconCardScrollLeft(struct Sprite *sprite)
 {
+    register u32 previous asm("r0");
     register u32 x asm("r1");
 
     AnimateDomeCardMonIcon(sprite);
-    x = (u16)sprite->x + 4;
+    previous = (u16)sprite->x;
+    x = previous + 4;
     sprite->x = (s16)x;
     if (sprite->data[0] != 0)
     {
-        if ((s16)x >= -16)
+        register s32 position asm("r0") = (s16)x;
+
+        if (position >= -16)
             sprite->invisible = FALSE;
         FinishDomeCardMonIconScroll(sprite, 64);
     }
-    else if ((s16)x > 255)
+    else
     {
-        RemoveDomeCardMonIcon(sprite);
+        register s32 position asm("r0") = (s16)x;
+
+        if (position > 255)
+            RemoveDomeCardMonIcon(sprite);
     }
 }
 #elif defined(DOME_SCROLL_MON_ICON_RIGHT)
 void SpriteCb_MonIconCardScrollRight(struct Sprite *sprite)
 {
+    register u32 previous asm("r0");
     register u32 x asm("r1");
 
     AnimateDomeCardMonIcon(sprite);
-    x = (u16)sprite->x - 4;
+    previous = (u16)sprite->x;
+    x = previous - 4;
     sprite->x = (s16)x;
     if (sprite->data[0] != 0)
     {
@@ -516,9 +539,12 @@ void SpriteCb_MonIconCardScrollRight(struct Sprite *sprite)
             sprite->invisible = FALSE;
         FinishDomeCardMonIconScroll(sprite, 64);
     }
-    else if ((s16)x <= -16)
+    else
     {
-        RemoveDomeCardMonIcon(sprite);
+        register s32 position asm("r0") = (s16)x;
+
+        if (position <= -16)
+            RemoveDomeCardMonIcon(sprite);
     }
 }
 #endif
