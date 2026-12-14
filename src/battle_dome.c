@@ -403,3 +403,121 @@ void SpriteCb_MonIcon(struct Sprite *sprite)
         UpdateMonIconFrame(sprite);
 }
 #endif
+
+#if defined(DOME_SCROLL_MON_ICON_UP) || defined(DOME_SCROLL_MON_ICON_DOWN) || defined(DOME_SCROLL_MON_ICON_LEFT) || defined(DOME_SCROLL_MON_ICON_RIGHT)
+#include "core/global.h"
+#include "graphics/sprite_compat.h"
+
+enum
+{
+    DOME_MON_ICON_INVISIBLE = 1 << 2,
+    DOME_CARD_SPRITE_COUNT = 16,
+    DOME_UNUSED_SPRITE = 0xFF,
+};
+
+struct BattleDomeInfoCard
+{
+    u8 spriteIds[DOME_CARD_SPRITE_COUNT];
+};
+
+extern struct BattleDomeInfoCard *sInfoCard;
+extern u8 UpdateMonIconFrame(struct Sprite *sprite);
+extern void FreeAndDestroyMonIconSprite(struct Sprite *sprite);
+extern void SpriteCb_MonIcon(struct Sprite *sprite);
+
+static inline void AnimateDomeCardMonIcon(struct Sprite *sprite)
+{
+    if (sprite->data[3] == 0)
+        UpdateMonIconFrame(sprite);
+}
+
+static inline void FinishDomeCardMonIconScroll(struct Sprite *sprite, s16 frames)
+{
+    if (++sprite->data[1] == frames)
+        sprite->callback = SpriteCb_MonIcon;
+}
+
+static inline void RemoveDomeCardMonIcon(struct Sprite *sprite)
+{
+    sInfoCard->spriteIds[sprite->data[2]] = DOME_UNUSED_SPRITE;
+    FreeAndDestroyMonIconSprite(sprite);
+}
+
+#if defined(DOME_SCROLL_MON_ICON_UP)
+void SpriteCb_MonIconCardScrollUp(struct Sprite *sprite)
+{
+    s16 y;
+
+    AnimateDomeCardMonIcon(sprite);
+    y = sprite->y + 4;
+    sprite->y = y;
+    if (sprite->data[0] != 0)
+    {
+        if (y >= -16)
+            sprite->pad3E &= ~DOME_MON_ICON_INVISIBLE;
+        FinishDomeCardMonIconScroll(sprite, 40);
+    }
+    else if (y > 175)
+    {
+        RemoveDomeCardMonIcon(sprite);
+    }
+}
+#elif defined(DOME_SCROLL_MON_ICON_DOWN)
+void SpriteCb_MonIconCardScrollDown(struct Sprite *sprite)
+{
+    s16 y;
+
+    AnimateDomeCardMonIcon(sprite);
+    y = sprite->y - 4;
+    sprite->y = y;
+    if (sprite->data[0] != 0)
+    {
+        if (y <= 176)
+            sprite->pad3E &= ~DOME_MON_ICON_INVISIBLE;
+        FinishDomeCardMonIconScroll(sprite, 40);
+    }
+    else if (y <= -16)
+    {
+        RemoveDomeCardMonIcon(sprite);
+    }
+}
+#elif defined(DOME_SCROLL_MON_ICON_LEFT)
+void SpriteCb_MonIconCardScrollLeft(struct Sprite *sprite)
+{
+    s16 x;
+
+    AnimateDomeCardMonIcon(sprite);
+    x = sprite->x + 4;
+    sprite->x = x;
+    if (sprite->data[0] != 0)
+    {
+        if (x >= -16)
+            sprite->pad3E &= ~DOME_MON_ICON_INVISIBLE;
+        FinishDomeCardMonIconScroll(sprite, 64);
+    }
+    else if (x > 255)
+    {
+        RemoveDomeCardMonIcon(sprite);
+    }
+}
+#elif defined(DOME_SCROLL_MON_ICON_RIGHT)
+void SpriteCb_MonIconCardScrollRight(struct Sprite *sprite)
+{
+    s16 x;
+
+    AnimateDomeCardMonIcon(sprite);
+    x = sprite->x - 4;
+    sprite->x = x;
+    if (sprite->data[0] != 0)
+    {
+        if (x <= 256)
+            sprite->pad3E &= ~DOME_MON_ICON_INVISIBLE;
+        FinishDomeCardMonIconScroll(sprite, 64);
+    }
+    else if (x <= -16)
+    {
+        RemoveDomeCardMonIcon(sprite);
+    }
+}
+#endif
+#endif

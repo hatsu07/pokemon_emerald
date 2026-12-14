@@ -1,3 +1,15 @@
+add_agbcc_module(DOME_SCROLL_MON_ICON_UP battle_dome_mon_icon_scroll_up NO_APPEND
+    SOURCE battle_dome DEFINES DOME_SCROLL_MON_ICON_UP
+    SYMBOL_SIZES "SpriteCb_MonIconCardScrollUp=124")
+add_agbcc_module(DOME_SCROLL_MON_ICON_DOWN battle_dome_mon_icon_scroll_down NO_APPEND
+    SOURCE battle_dome DEFINES DOME_SCROLL_MON_ICON_DOWN
+    SYMBOL_SIZES "SpriteCb_MonIconCardScrollDown=124")
+add_agbcc_module(DOME_SCROLL_MON_ICON_LEFT battle_dome_mon_icon_scroll_left NO_APPEND
+    SOURCE battle_dome DEFINES DOME_SCROLL_MON_ICON_LEFT
+    SYMBOL_SIZES "SpriteCb_MonIconCardScrollLeft=124")
+add_agbcc_module(DOME_SCROLL_MON_ICON_RIGHT battle_dome_mon_icon_scroll_right NO_APPEND
+    SOURCE battle_dome DEFINES DOME_SCROLL_MON_ICON_RIGHT
+    SYMBOL_SIZES "SpriteCb_MonIconCardScrollRight=124")
 add_agbcc_module(DOME_SELECT_OPPONENT_MON_BITS battle_dome_select_opponent_mon_bits NO_APPEND
     SOURCE battle_dome DEFINES DOME_SELECT_OPPONENT_MON_BITS
     SYMBOL_SIZES "GetDomeTrainerMonCountInBits=68")
@@ -75,6 +87,10 @@ file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "    \"${C_BUILD_DIR}/battle_dome_update_streaks.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_set_opponent_graphics_id)\n"
     "    \"${C_BUILD_DIR}/battle_dome_mon_icon_callback.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_mon_icon_scroll_up.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_mon_icon_scroll_down.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_mon_icon_scroll_left.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_mon_icon_scroll_right.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_mon_icon)\n"
     "    \"${C_BUILD_DIR}/battle_dome_main_callback.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_vblank_callback0.o\"(.text)\n"
@@ -100,6 +116,10 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_select_opponent_mon_bits.o"
         "${C_BUILD_DIR}/battle_dome_get_trainer_mon_ivs.o"
         "${C_BUILD_DIR}/battle_dome_mon_icon_callback.o"
+        "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_up.o"
+        "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_down.o"
+        "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_left.o"
+        "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_right.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o"
         "${C_BUILD_DIR}/battle_dome_save_challenge.o"
@@ -119,6 +139,10 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_select_opponent_mon_bits.o"
         "${C_BUILD_DIR}/battle_dome_get_trainer_mon_ivs.o"
         "${C_BUILD_DIR}/battle_dome_mon_icon_callback.o"
+        "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_up.o"
+        "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_down.o"
+        "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_left.o"
+        "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_right.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_graphics_id.o"
         "${C_BUILD_DIR}/battle_dome_save_challenge.o"
@@ -150,6 +174,10 @@ register_matching_proof(
         "c/battle_dome_save_challenge.o"
         "c/battle_dome_update_streaks.o"
         "c/battle_dome_mon_icon_callback.o"
+        "c/battle_dome_mon_icon_scroll_up.o"
+        "c/battle_dome_mon_icon_scroll_down.o"
+        "c/battle_dome_mon_icon_scroll_left.o"
+        "c/battle_dome_mon_icon_scroll_right.o"
         "c/battle_dome_main_callback.o"
         "c/battle_dome_vblank_callback0.o"
         "c/battle_dome_vblank_callback1.o"
@@ -169,6 +197,10 @@ register_matching_proof(
         "c/battle_dome_save_challenge.o|SaveDomeChallenge|68"
         "c/battle_dome_update_streaks.o|UpdateDomeStreaks|124"
         "c/battle_dome_mon_icon_callback.o|SpriteCb_MonIcon|24"
+        "c/battle_dome_mon_icon_scroll_up.o|SpriteCb_MonIconCardScrollUp|124"
+        "c/battle_dome_mon_icon_scroll_down.o|SpriteCb_MonIconCardScrollDown|124"
+        "c/battle_dome_mon_icon_scroll_left.o|SpriteCb_MonIconCardScrollLeft|124"
+        "c/battle_dome_mon_icon_scroll_right.o|SpriteCb_MonIconCardScrollRight|124"
         "c/battle_dome_main_callback.o|CB2_BattleDome|28"
         "c/battle_dome_vblank_callback0.o|VblankCb0_BattleDome|124"
         "c/battle_dome_vblank_callback1.o|VblankCb1_BattleDome|100"
@@ -188,6 +220,10 @@ register_matching_proof(
         "c/battle_dome_save_challenge.o|68"
         "c/battle_dome_update_streaks.o|124"
         "c/battle_dome_mon_icon_callback.o|24"
+        "c/battle_dome_mon_icon_scroll_up.o|124"
+        "c/battle_dome_mon_icon_scroll_down.o|124"
+        "c/battle_dome_mon_icon_scroll_left.o|124"
+        "c/battle_dome_mon_icon_scroll_right.o|124"
         "c/battle_dome_main_callback.o|28"
         "c/battle_dome_vblank_callback0.o|124"
         "c/battle_dome_vblank_callback1.o|100"
@@ -213,6 +249,22 @@ register_matching_proof(
         "c/battle_dome_select_opponent_mon_bits.o|SelectOpponentMons_Good"
         "c/battle_dome_select_opponent_mon_bits.o|SelectOpponentMons_Bad"
         "c/battle_dome_mon_icon_callback.o|UpdateMonIconFrame"
+        "c/battle_dome_mon_icon_scroll_up.o|UpdateMonIconFrame"
+        "c/battle_dome_mon_icon_scroll_up.o|SpriteCb_MonIcon"
+        "c/battle_dome_mon_icon_scroll_up.o|sInfoCard"
+        "c/battle_dome_mon_icon_scroll_up.o|FreeAndDestroyMonIconSprite"
+        "c/battle_dome_mon_icon_scroll_down.o|UpdateMonIconFrame"
+        "c/battle_dome_mon_icon_scroll_down.o|SpriteCb_MonIcon"
+        "c/battle_dome_mon_icon_scroll_down.o|sInfoCard"
+        "c/battle_dome_mon_icon_scroll_down.o|FreeAndDestroyMonIconSprite"
+        "c/battle_dome_mon_icon_scroll_left.o|UpdateMonIconFrame"
+        "c/battle_dome_mon_icon_scroll_left.o|SpriteCb_MonIcon"
+        "c/battle_dome_mon_icon_scroll_left.o|sInfoCard"
+        "c/battle_dome_mon_icon_scroll_left.o|FreeAndDestroyMonIconSprite"
+        "c/battle_dome_mon_icon_scroll_right.o|UpdateMonIconFrame"
+        "c/battle_dome_mon_icon_scroll_right.o|SpriteCb_MonIcon"
+        "c/battle_dome_mon_icon_scroll_right.o|sInfoCard"
+        "c/battle_dome_mon_icon_scroll_right.o|FreeAndDestroyMonIconSprite"
         "c/battle_dome_set_dome_opponent_id.o|TrainerIdOfPlayerOpponent"
         "c/battle_dome_set_dome_opponent_id.o|gTrainerBattleOpponent_A"
         "c/battle_dome_set_dome_opponent_graphics_id.o|gTrainerBattleOpponent_A"
@@ -278,6 +330,10 @@ register_matching_proof(
         "battle_dome_update_streaks.o|.text"
         "battle_dome.o|.text.battle_dome_after_set_opponent_graphics_id"
         "battle_dome_mon_icon_callback.o|.text"
+        "battle_dome_mon_icon_scroll_up.o|.text"
+        "battle_dome_mon_icon_scroll_down.o|.text"
+        "battle_dome_mon_icon_scroll_left.o|.text"
+        "battle_dome_mon_icon_scroll_right.o|.text"
         "battle_dome.o|.text.battle_dome_after_mon_icon"
         "battle_dome_main_callback.o|.text"
         "battle_dome_vblank_callback0.o|.text"
