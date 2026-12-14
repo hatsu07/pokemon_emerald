@@ -237,6 +237,12 @@ extern u8 *gSaveBlock2Ptr;
 #if defined(DOME_GET_OPPONENT_TRAINER_ID)
 extern u32 TournamentIdOfOpponent(u32 round, u32 trainerId);
 
+struct DomeTournamentTrainer
+{
+    u16 trainerId : 10;
+    u16 : 6;
+};
+
 u16 TrainerIdOfPlayerOpponent(void)
 {
     register u8 **saveBlockPtr asm("r0") = &gSaveBlock2Ptr;
@@ -247,7 +253,7 @@ u16 TrainerIdOfPlayerOpponent(void)
                                        DOME_TRAINER_ID_MASK);
     saveBlock += opponent * 4;
     saveBlock += DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET;
-    return *(const u16 *)saveBlock & DOME_TRAINER_ID_MASK;
+    return ((const struct DomeTournamentTrainer *)saveBlock)->trainerId;
 }
 #else
 extern u8 gStringVar1[];
