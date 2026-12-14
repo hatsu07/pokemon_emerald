@@ -2239,41 +2239,7 @@ _0818F8C8:
 	.align 2, 0
 	thumb_func_end CreateDomeOpponentMons
 
-	thumb_func_start GetDomeTrainerMonCountInBits
-GetDomeTrainerMonCountInBits:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x10
-	lsrs r4, r0, #0x10
-	adds r5, r4, #0
-	bl Random
-	movs r1, #1
-	ands r1, r0
-	cmp r1, #0
-	beq _0818F8FE
-	adds r0, r4, #0
-	movs r1, #0
-	bl SelectOpponentMons_Good
-	cmp r0, #0
-	bne _0818F912
-	adds r0, r4, #0
-	movs r1, #1
-	bl SelectOpponentMons_Bad
-	b _0818F912
-_0818F8FE:
-	adds r0, r5, #0
-	movs r1, #0
-	bl SelectOpponentMons_Bad
-	cmp r0, #0
-	bne _0818F912
-	adds r0, r5, #0
-	movs r1, #1
-	bl SelectOpponentMons_Good
-_0818F912:
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	thumb_func_end GetDomeTrainerMonCountInBits
-
+	.section .text.battle_dome_after_opponent_mon_bits, "ax", %progbits
 	thumb_func_start SelectOpponentMons_Good
 SelectOpponentMons_Good:
 	push {r4, r5, r6, r7, lr}
@@ -2915,39 +2881,7 @@ _0818FDB2:
 	.align 2, 0
 	thumb_func_end GetTypeEffectivenessPoints
 
-	thumb_func_start GetDomeTrainerMonIvs
-GetDomeTrainerMonIvs:
-	push {lr}
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	movs r1, #3
-	cmp r0, #0x63
-	bls _0818FDF6
-	movs r1, #6
-	cmp r0, #0x77
-	bls _0818FDF6
-	movs r1, #9
-	cmp r0, #0x8b
-	bls _0818FDF6
-	movs r1, #0xc
-	cmp r0, #0x9f
-	bls _0818FDF6
-	movs r1, #0xf
-	cmp r0, #0xb3
-	bls _0818FDF6
-	movs r1, #0x12
-	cmp r0, #0xc7
-	bls _0818FDF6
-	movs r1, #0x1f
-	cmp r0, #0xdb
-	bhi _0818FDF6
-	movs r1, #0x15
-_0818FDF6:
-	adds r0, r1, #0
-	pop {r1}
-	bx r1
-	thumb_func_end GetDomeTrainerMonIvs
-
+	.section .text.battle_dome_after_trainer_mon_ivs, "ax", %progbits
 	thumb_func_start TournamentIdOfOpponent
 TournamentIdOfOpponent:
 	push {r4, r5, r6, r7, lr}
@@ -3773,22 +3707,7 @@ _0819058C:
 _08190590: .4byte sInfoCard
 	thumb_func_end SpriteCb_TrainerIconCardScrollRight
 
-	thumb_func_start SpriteCb_MonIcon
-SpriteCb_MonIcon:
-	push {lr}
-	adds r1, r0, #0
-	movs r2, #0x34
-	ldrsh r0, [r1, r2]
-	cmp r0, #0
-	bne _081905A6
-	adds r0, r1, #0
-	bl UpdateMonIconFrame
-_081905A6:
-	pop {r0}
-	bx r0
-	.align 2, 0
-	thumb_func_end SpriteCb_MonIcon
-
+	.section .text.battle_dome_after_mon_icon, "ax", %progbits
 	thumb_func_start SpriteCb_MonIconCardScrollUp
 SpriteCb_MonIconCardScrollUp:
 	push {r4, lr}

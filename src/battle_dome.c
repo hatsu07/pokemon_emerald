@@ -327,3 +327,78 @@ void UpdateDomeStreaks(void)
 }
 #endif
 #endif
+
+#if defined(DOME_SELECT_OPPONENT_MON_BITS)
+#include "core/global.h"
+
+extern u16 Random(void);
+extern u32 SelectOpponentMons_Good(u16 tournamentId, u8 forceSelection);
+extern u32 SelectOpponentMons_Bad(u16 tournamentId, u8 forceSelection);
+
+u32 GetDomeTrainerMonCountInBits(u16 tournamentId)
+{
+    register u16 goodFirstId asm("r4") = tournamentId;
+    register u16 badFirstId asm("r5") = goodFirstId;
+    u32 selected;
+
+    if (Random() & 1)
+    {
+        selected = SelectOpponentMons_Good(goodFirstId, 0);
+        if (selected == 0)
+            selected = SelectOpponentMons_Bad(goodFirstId, 1);
+    }
+    else
+    {
+        selected = SelectOpponentMons_Bad(badFirstId, 0);
+        if (selected == 0)
+            selected = SelectOpponentMons_Good(badFirstId, 1);
+    }
+    return selected;
+}
+#endif
+
+#if defined(DOME_GET_TRAINER_MON_IVS)
+#include "core/global.h"
+
+u8 GetDomeTrainerMonIvs(u16 trainerId)
+{
+    register u8 ivs asm("r1") = 3;
+
+    if (trainerId <= 99)
+        goto done;
+    ivs = 6;
+    if (trainerId <= 119)
+        goto done;
+    ivs = 9;
+    if (trainerId <= 139)
+        goto done;
+    ivs = 12;
+    if (trainerId <= 159)
+        goto done;
+    ivs = 15;
+    if (trainerId <= 179)
+        goto done;
+    ivs = 18;
+    if (trainerId <= 199)
+        goto done;
+    ivs = 31;
+    if (trainerId <= 219)
+        ivs = 21;
+
+done:
+    return ivs;
+}
+#endif
+
+#if defined(DOME_MON_ICON_CALLBACK)
+#include "core/global.h"
+#include "graphics/sprite_compat.h"
+
+extern u8 UpdateMonIconFrame(struct Sprite *sprite);
+
+void SpriteCb_MonIcon(struct Sprite *sprite)
+{
+    if (sprite->data[3] == 0)
+        UpdateMonIconFrame(sprite);
+}
+#endif
