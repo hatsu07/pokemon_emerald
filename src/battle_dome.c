@@ -127,7 +127,7 @@ void CopyDomeBrainTrainerName(B6916_u8 *str)
 extern u16 gTrainerBattleOpponent_A;
 
 #if defined(DOME_SET_OPPONENT_ID)
-extern u32 TrainerIdOfPlayerOpponent(void);
+extern u16 TrainerIdOfPlayerOpponent(void);
 
 void SetDomeOpponentId(void)
 {
@@ -235,7 +235,7 @@ extern u8 *gSaveBlock2Ptr;
 #if defined(DOME_GET_OPPONENT_TRAINER_ID)
 extern u32 TournamentIdOfOpponent(u32 round, u32 trainerId);
 
-u32 TrainerIdOfPlayerOpponent(void)
+u16 TrainerIdOfPlayerOpponent(void)
 {
     register u8 **saveBlockPtr asm("r0") = &gSaveBlock2Ptr;
     register u8 *saveBlock asm("r4") = *saveBlockPtr;
