@@ -430,7 +430,7 @@ void SpriteCb_MonIcon(struct Sprite *sprite)
 }
 #endif
 
-#if defined(DOME_SCROLL_MON_ICON_UP) || defined(DOME_SCROLL_MON_ICON_DOWN) || defined(DOME_SCROLL_MON_ICON_LEFT) || defined(DOME_SCROLL_MON_ICON_RIGHT)
+#if defined(DOME_SCROLL_MON_ICON_UP) || defined(DOME_SCROLL_MON_ICON_DOWN) || defined(DOME_SCROLL_MON_ICON_LEFT) || defined(DOME_SCROLL_MON_ICON_RIGHT) || defined(DOME_SCROLL_TRAINER_ICON_UP) || defined(DOME_SCROLL_TRAINER_ICON_DOWN) || defined(DOME_SCROLL_TRAINER_ICON_LEFT) || defined(DOME_SCROLL_TRAINER_ICON_RIGHT)
 #include "core/global.h"
 #include "graphics/sprite.h"
 
@@ -449,6 +449,8 @@ struct BattleDomeInfoCard
 };
 
 extern struct BattleDomeInfoCard *sInfoCard;
+
+#if defined(DOME_SCROLL_MON_ICON_UP) || defined(DOME_SCROLL_MON_ICON_DOWN) || defined(DOME_SCROLL_MON_ICON_LEFT) || defined(DOME_SCROLL_MON_ICON_RIGHT)
 extern u8 UpdateMonIconFrame(struct Sprite *sprite);
 extern void FreeAndDestroyMonIconSprite(struct Sprite *sprite);
 extern void SpriteCb_MonIcon(struct Sprite *sprite);
@@ -573,5 +575,117 @@ void SpriteCb_MonIconCardScrollRight(struct Sprite *sprite)
             RemoveDomeCardMonIcon(sprite);
     }
 }
+#endif
+
+#elif defined(DOME_SCROLL_TRAINER_ICON_UP) || defined(DOME_SCROLL_TRAINER_ICON_DOWN) || defined(DOME_SCROLL_TRAINER_ICON_LEFT) || defined(DOME_SCROLL_TRAINER_ICON_RIGHT)
+#include "trainer_pokemon_sprites.h"
+
+extern void gPriorityABattleAnimSpriteCallbackDummy(struct Sprite *sprite);
+
+static inline void FinishDomeCardTrainerIconScroll(struct Sprite *sprite, s16 frames)
+{
+    if (++sprite->data[1] == frames)
+        sprite->callback = gPriorityABattleAnimSpriteCallbackDummy;
+}
+
+static inline void RemoveDomeCardTrainerIcon(struct Sprite *sprite)
+{
+    sInfoCard->spriteIds[sprite->data[2]] = DOME_UNUSED_SPRITE;
+    FreeAndDestroyTrainerPicSprite((u16)sprite->data[3]);
+}
+
+#if defined(DOME_SCROLL_TRAINER_ICON_UP)
+void SpriteCb_TrainerIconCardScrollUp(struct Sprite *icon)
+{
+    register struct Sprite *sprite asm("r2") = icon;
+    register u32 previous asm("r0") = (u16)sprite->y;
+    register u32 y asm("r1") = previous + 4;
+
+    sprite->y = (s16)y;
+    if (sprite->data[0] != 0)
+    {
+        register s32 position asm("r0") = (s16)y;
+
+        if (position >= -32)
+            sprite->invisible = FALSE;
+        FinishDomeCardTrainerIconScroll(sprite, 40);
+    }
+    else
+    {
+        register s32 position asm("r0") = (s16)y;
+
+        if (position > 191)
+            RemoveDomeCardTrainerIcon(sprite);
+    }
+}
+#elif defined(DOME_SCROLL_TRAINER_ICON_DOWN)
+void SpriteCb_TrainerIconCardScrollDown(struct Sprite *icon)
+{
+    register struct Sprite *sprite asm("r2") = icon;
+    register u32 previous asm("r0") = (u16)sprite->y;
+    register u32 y asm("r1") = previous - 4;
+
+    sprite->y = (s16)y;
+    if (sprite->data[0] != 0)
+    {
+        register s32 position asm("r0") = (s16)y;
+
+        if (position <= 192)
+            sprite->invisible = FALSE;
+        FinishDomeCardTrainerIconScroll(sprite, 40);
+    }
+    else
+    {
+        register s32 position asm("r0") = (s16)y;
+
+        if (position <= -32)
+            RemoveDomeCardTrainerIcon(sprite);
+    }
+}
+#elif defined(DOME_SCROLL_TRAINER_ICON_LEFT)
+void SpriteCb_TrainerIconCardScrollLeft(struct Sprite *icon)
+{
+    register struct Sprite *sprite asm("r2") = icon;
+    register u32 previous asm("r0") = (u16)sprite->x;
+    register u32 x asm("r1") = previous + 4;
+
+    sprite->x = (s16)x;
+    if (sprite->data[0] != 0)
+    {
+        register s32 position asm("r0") = (s16)x;
+
+        if (position >= -32)
+            sprite->invisible = FALSE;
+        FinishDomeCardTrainerIconScroll(sprite, 64);
+    }
+    else
+    {
+        if ((s16)x > 271)
+            RemoveDomeCardTrainerIcon(sprite);
+    }
+}
+#elif defined(DOME_SCROLL_TRAINER_ICON_RIGHT)
+void SpriteCb_TrainerIconCardScrollRight(struct Sprite *icon)
+{
+    register struct Sprite *sprite asm("r2") = icon;
+    register u32 previous asm("r0") = (u16)sprite->x;
+    register u32 x asm("r1") = previous - 4;
+
+    sprite->x = (s16)x;
+    if (sprite->data[0] != 0)
+    {
+        if ((s16)x <= 272)
+            sprite->invisible = FALSE;
+        FinishDomeCardTrainerIconScroll(sprite, 64);
+    }
+    else
+    {
+        register s32 position asm("r0") = (s16)x;
+
+        if (position <= -32)
+            RemoveDomeCardTrainerIcon(sprite);
+    }
+}
+#endif
 #endif
 #endif
