@@ -221,6 +221,8 @@ void VblankCb1_BattleDome(void)
 
 #if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID)
 #include "core/global.h"
+
+typedef u32 bool32;
 #include "string_util.h"
 
 enum
