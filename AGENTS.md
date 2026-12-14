@@ -115,3 +115,10 @@ For every candidate, report:
 - Whether the candidate is accepted or remains a candidate.
 
 Do not ask the user to synchronize a local checkout or run commands as part of the default workflow. Only discuss local execution if the user explicitly requests a local path or a CI-only limitation must be explained; do not treat local execution as the automatic fallback.
+
+## Current-state tracking (no HANDOFF.md)
+
+- Do not create, maintain, or consult `HANDOFF.md` as a source of current project state. It is retired and must remain absent from the working branch.
+- At the start of every work batch, fetch the current working-branch head, tracked files and blob SHAs, relevant commit history, and GitHub Actions runs for the exact head SHA.
+- Current workstream, next candidate, and completion state are derived from the current GitHub branch, commits, and exact-SHA Actions logs/artifacts—not from a manually maintained snapshot.
+- Keep `NOTES.md` limited to durable technical knowledge, invariant rules, and reusable procedures. Do not put current HEADs, run IDs, batch status, or next actions there.
