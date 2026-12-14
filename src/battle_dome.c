@@ -332,8 +332,9 @@ void UpdateDomeStreaks(void)
 #include "core/global.h"
 
 extern u16 Random(void);
-extern u32 SelectOpponentMons_Good(u16 tournamentId, u8 forceSelection);
-extern u32 SelectOpponentMons_Bad(u16 tournamentId, u8 forceSelection);
+/* The ASM entry points narrow the tournament ID to 16 bits. */
+extern u32 SelectOpponentMons_Good(u32 tournamentId, u8 forceSelection);
+extern u32 SelectOpponentMons_Bad(u32 tournamentId, u8 forceSelection);
 
 u32 GetDomeTrainerMonCountInBits(u16 tournamentId)
 {
