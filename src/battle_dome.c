@@ -219,7 +219,7 @@ void VblankCb1_BattleDome(void)
 #endif
 #endif
 
-#if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID)
+#if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID) || defined(DOME_LOOK_UP_TOURNAMENT_SLOT)
 #include "core/global.h"
 
 enum
@@ -253,6 +253,36 @@ u16 TrainerIdOfPlayerOpponent(void)
     trainerId >>= DOME_TRAINER_ID_SHIFT;
     return trainerId;
 }
+#elif defined(DOME_LOOK_UP_TOURNAMENT_SLOT)
+
+u32 TrainerIdToDomeTournamentId(u16 trainerId)
+{
+    register u32 target asm("r3") = trainerId;
+    register s32 index asm("r2") = 0;
+    register u8 *volatile *saveBlockPtr asm("r4") = (u8 *volatile *)&gSaveBlock2Ptr;
+    register u32 entriesOffset asm("r1") = DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET;
+    register u32 candidate asm("r0");
+
+    candidate = *(const volatile u16 *)(*saveBlockPtr + entriesOffset);
+    candidate <<= DOME_TRAINER_ID_SHIFT;
+    candidate >>= DOME_TRAINER_ID_SHIFT;
+    if (candidate != target)
+    {
+        register u8 *volatile *savedPtr asm("r5") = saveBlockPtr;
+        register u32 savedOffset asm("r4") = entriesOffset;
+
+        do
+        {
+            if (++index > 15)
+                break;
+            candidate = *(const volatile u16 *)(*savedPtr + index * 4 + savedOffset);
+            candidate <<= DOME_TRAINER_ID_SHIFT;
+            candidate >>= DOME_TRAINER_ID_SHIFT;
+        } while (candidate != target);
+    }
+    return index;
+}
+
 #else
 typedef u32 bool32;
 #include "string_util.h"
@@ -738,4 +768,37 @@ show:
     }
 }
 #endif
+#endif
+
+#if defined(DOME_RESTORE_PARTY_HELD_ITEMS)
+#include "core/global.h"
+
+#include "pokemon/pokemon_compat.h"
+
+enum
+{
+    DOME_SAVE_SELECTED_PARTY_OFFSET = 0xCAA,
+    DOME_SAVE_PARTY_OFFSET = 0x238,
+    DOME_MON_DATA_HELD_ITEM = 0x0C,
+};
+
+extern u8 *gSaveBlock1Ptr;
+extern u8 *gSaveBlock2Ptr;
+extern u8 gSelectedOrderFromParty[];
+extern u32 GetMonData(struct PokemonCompat *mon, s32 field, u8 *data);
+extern void SetMonData(struct PokemonCompat *mon, s32 field, const void *data);
+
+void RestoreDomePlayerPartyHeldItems(void)
+{
+    int i;
+
+    for (i = 0; i < 2; i++)
+    {
+        const u16 *savedOrder = (const u16 *)(gSaveBlock2Ptr + DOME_SAVE_SELECTED_PARTY_OFFSET);
+        int slot = savedOrder[gSelectedOrderFromParty[i] - 1] - 1;
+        struct PokemonCompat *savedParty = (struct PokemonCompat *)(gSaveBlock1Ptr + DOME_SAVE_PARTY_OFFSET);
+        u16 heldItem = GetMonData(&savedParty[slot], DOME_MON_DATA_HELD_ITEM, 0);
+        SetMonData(&gPlayerParty[i], DOME_MON_DATA_HELD_ITEM, &heldItem);
+    }
+}
 #endif

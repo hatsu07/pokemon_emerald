@@ -11510,61 +11510,6 @@ _08194A3C: .4byte gSaveBlock1Ptr
 _08194A40: .4byte gPlayerParty
 	thumb_func_end RestoreDomePlayerParty
 
-	thumb_func_start RestoreDomePlayerPartyHeldItems
-RestoreDomePlayerPartyHeldItems:
-	push {r4, r5, r6, r7, lr}
-	sub sp, #4
-	movs r4, #0
-	ldr r7, _08194AA0
-	movs r6, #0x64
-	movs r5, #0
-_08194A50:
-	ldr r0, _08194AA4
-	ldr r1, [r0]
-	ldr r0, _08194AA8
-	adds r0, r4, r0
-	ldrb r0, [r0]
-	subs r0, #1
-	lsls r0, r0, #1
-	ldr r2, _08194AAC
-	adds r1, r1, r2
-	adds r1, r1, r0
-	ldrh r0, [r1]
-	subs r0, #1
-	adds r1, r0, #0
-	muls r1, r6, r1
-	movs r0, #0x8e
-	lsls r0, r0, #2
-	adds r1, r1, r0
-	ldr r0, [r7]
-	adds r0, r0, r1
-	movs r1, #0xc
-	movs r2, #0
-	bl GetMonData
-	mov r1, sp
-	strh r0, [r1]
-	ldr r0, _08194AB0
-	adds r0, r5, r0
-	movs r1, #0xc
-	mov r2, sp
-	bl SetMonData
-	adds r5, #0x64
-	adds r4, #1
-	cmp r4, #1
-	ble _08194A50
-	add sp, #4
-	pop {r4, r5, r6, r7}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08194AA0: .4byte gSaveBlock1Ptr
-_08194AA4: .4byte gSaveBlock2Ptr
-_08194AA8: .4byte gSelectedOrderFromParty
-_08194AAC: .4byte 0x00000CAA
-_08194AB0: .4byte gPlayerParty
-	thumb_func_end RestoreDomePlayerPartyHeldItems
-
-
 	.section .text.battle_dome_after_getdomebraintrainerpicid, "ax", %progbits
 
 	thumb_func_start GetPlayerSeededBeforeOpponent
@@ -12152,46 +12097,7 @@ _08194F50: .4byte gSaveBlock2Ptr
 _08194F54: .4byte 0x00000CA9
 	thumb_func_end InitRandomTourneyTreeResults
 
-	thumb_func_start TrainerIdToDomeTournamentId
-TrainerIdToDomeTournamentId:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	movs r2, #0
-	ldr r4, _08194F98
-	ldr r0, [r4]
-	ldr r1, _08194F9C
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	lsls r0, r0, #0x16
-	lsrs r0, r0, #0x16
-	cmp r0, r3
-	beq _08194F8E
-	adds r5, r4, #0
-	adds r4, r1, #0
-_08194F76:
-	adds r2, #1
-	cmp r2, #0xf
-	bgt _08194F8E
-	ldr r0, [r5]
-	lsls r1, r2, #2
-	adds r0, r0, r1
-	adds r0, r0, r4
-	ldrh r0, [r0]
-	lsls r0, r0, #0x16
-	lsrs r0, r0, #0x16
-	cmp r0, r3
-	bne _08194F76
-_08194F8E:
-	adds r0, r2, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08194F98: .4byte gSaveBlock2Ptr
-_08194F9C: .4byte 0x00000D24
-	thumb_func_end TrainerIdToDomeTournamentId
-
+	.section .text.battle_dome_after_tournament_slot_lookup, "ax", %progbits
 	thumb_func_start TrainerIdToTournamentId
 TrainerIdToTournamentId:
 	push {r4, r5, lr}
