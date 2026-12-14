@@ -253,7 +253,8 @@ u16 TrainerIdOfPlayerOpponent(void)
                                        DOME_TRAINER_ID_MASK);
     saveBlock += opponent * 4;
     saveBlock += DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET;
-    return ((const struct DomeTournamentTrainer *)saveBlock)->trainerId;
+    /* Preserve the original halfword read when extracting the trainer ID. */
+    return ((const volatile struct DomeTournamentTrainer *)saveBlock)->trainerId;
 }
 #else
 extern u8 gStringVar1[];
