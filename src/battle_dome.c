@@ -406,11 +406,13 @@ void SpriteCb_MonIcon(struct Sprite *sprite)
 
 #if defined(DOME_SCROLL_MON_ICON_UP) || defined(DOME_SCROLL_MON_ICON_DOWN) || defined(DOME_SCROLL_MON_ICON_LEFT) || defined(DOME_SCROLL_MON_ICON_RIGHT)
 #include "core/global.h"
-#include "graphics/sprite_compat.h"
+#include "graphics/sprite.h"
+
+typedef void (*SpriteCallback)(struct Sprite *);
+#include "graphics/sprite_full_compat.h"
 
 enum
 {
-    DOME_MON_ICON_INVISIBLE = 1 << 2,
     DOME_CARD_SPRITE_COUNT = 16,
     DOME_UNUSED_SPRITE = 0xFF,
 };
@@ -446,18 +448,18 @@ static inline void RemoveDomeCardMonIcon(struct Sprite *sprite)
 #if defined(DOME_SCROLL_MON_ICON_UP)
 void SpriteCb_MonIconCardScrollUp(struct Sprite *sprite)
 {
-    s16 y;
+    register u32 y asm("r1");
 
     AnimateDomeCardMonIcon(sprite);
-    y = sprite->y + 4;
-    sprite->y = y;
+    y = (u16)sprite->y + 4;
+    sprite->y = (s16)y;
     if (sprite->data[0] != 0)
     {
-        if (y >= -16)
-            sprite->pad3E &= ~DOME_MON_ICON_INVISIBLE;
+        if ((s16)y >= -16)
+            sprite->invisible = FALSE;
         FinishDomeCardMonIconScroll(sprite, 40);
     }
-    else if (y > 175)
+    else if ((s16)y > 175)
     {
         RemoveDomeCardMonIcon(sprite);
     }
@@ -465,18 +467,18 @@ void SpriteCb_MonIconCardScrollUp(struct Sprite *sprite)
 #elif defined(DOME_SCROLL_MON_ICON_DOWN)
 void SpriteCb_MonIconCardScrollDown(struct Sprite *sprite)
 {
-    s16 y;
+    register u32 y asm("r1");
 
     AnimateDomeCardMonIcon(sprite);
-    y = sprite->y - 4;
-    sprite->y = y;
+    y = (u16)sprite->y - 4;
+    sprite->y = (s16)y;
     if (sprite->data[0] != 0)
     {
-        if (y <= 176)
-            sprite->pad3E &= ~DOME_MON_ICON_INVISIBLE;
+        if ((s16)y <= 176)
+            sprite->invisible = FALSE;
         FinishDomeCardMonIconScroll(sprite, 40);
     }
-    else if (y <= -16)
+    else if ((s16)y <= -16)
     {
         RemoveDomeCardMonIcon(sprite);
     }
@@ -484,18 +486,18 @@ void SpriteCb_MonIconCardScrollDown(struct Sprite *sprite)
 #elif defined(DOME_SCROLL_MON_ICON_LEFT)
 void SpriteCb_MonIconCardScrollLeft(struct Sprite *sprite)
 {
-    s16 x;
+    register u32 x asm("r1");
 
     AnimateDomeCardMonIcon(sprite);
-    x = sprite->x + 4;
-    sprite->x = x;
+    x = (u16)sprite->x + 4;
+    sprite->x = (s16)x;
     if (sprite->data[0] != 0)
     {
-        if (x >= -16)
-            sprite->pad3E &= ~DOME_MON_ICON_INVISIBLE;
+        if ((s16)x >= -16)
+            sprite->invisible = FALSE;
         FinishDomeCardMonIconScroll(sprite, 64);
     }
-    else if (x > 255)
+    else if ((s16)x > 255)
     {
         RemoveDomeCardMonIcon(sprite);
     }
@@ -503,18 +505,18 @@ void SpriteCb_MonIconCardScrollLeft(struct Sprite *sprite)
 #elif defined(DOME_SCROLL_MON_ICON_RIGHT)
 void SpriteCb_MonIconCardScrollRight(struct Sprite *sprite)
 {
-    s16 x;
+    register u32 x asm("r1");
 
     AnimateDomeCardMonIcon(sprite);
-    x = sprite->x - 4;
-    sprite->x = x;
+    x = (u16)sprite->x - 4;
+    sprite->x = (s16)x;
     if (sprite->data[0] != 0)
     {
-        if (x <= 256)
-            sprite->pad3E &= ~DOME_MON_ICON_INVISIBLE;
+        if ((s16)x <= 256)
+            sprite->invisible = FALSE;
         FinishDomeCardMonIconScroll(sprite, 64);
     }
-    else if (x <= -16)
+    else if ((s16)x <= -16)
     {
         RemoveDomeCardMonIcon(sprite);
     }
