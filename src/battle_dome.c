@@ -885,3 +885,34 @@ void RestoreDomePlayerPartyHeldItems(void)
     } while (++i <= 1);
 }
 #endif
+
+#if defined(DOME_SHOW_TOURNEY_TREE) || defined(DOME_SHOW_NONINTERACTIVE_TOURNEY_TREE)
+#include "core/task.h"
+#include "main.h"
+
+extern void Task_ShowTourneyTree(u8 taskId);
+extern void CB2_BattleDome(void);
+
+#if defined(DOME_SHOW_TOURNEY_TREE)
+void ShowDomeTourneyTree(void)
+#else
+void ShowNonInteractiveDomeTourneyTree(void)
+#endif
+{
+    register u32 taskId asm("r0") = CreateTask(Task_ShowTourneyTree, 0);
+    register struct Task *tasks asm("r2") = gTasks;
+    register u32 taskOffset asm("r1") = taskId * sizeof(*tasks);
+    register volatile struct Task *task asm("r1") = (volatile struct Task *)(taskOffset + (u32)tasks);
+    register s32 zero asm("r2") = 0;
+
+    task->data[0] = zero;
+#if defined(DOME_SHOW_TOURNEY_TREE)
+    task->data[1] = zero;
+#else
+    task->data[1] = 1;
+#endif
+    task->data[2] = 2;
+    task->data[4] = zero;
+    SetMainCallback2(CB2_BattleDome);
+}
+#endif

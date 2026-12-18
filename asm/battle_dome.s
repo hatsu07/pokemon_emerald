@@ -8982,35 +8982,7 @@ _0819347C: .4byte gStringVar1
 _08193480: .4byte gBattleDomeMatchNumberTexts
 	thumb_func_end DisplayMatchInfoOnCard
 
-	thumb_func_start ShowDomeTourneyTree
-ShowDomeTourneyTree:
-	push {lr}
-	ldr r0, _081934B4
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _081934B8
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	movs r2, #0
-	strh r2, [r1, #8]
-	strh r2, [r1, #0xa]
-	movs r0, #2
-	strh r0, [r1, #0xc]
-	strh r2, [r1, #0x10]
-	ldr r0, _081934BC
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_081934B4: .4byte Task_ShowTourneyTree
-_081934B8: .4byte gTasks
-_081934BC: .4byte CB2_BattleDome
-	thumb_func_end ShowDomeTourneyTree
-
+	.section .text.battle_dome_after_show_tourney_tree, "ax", %progbits
 	thumb_func_start ShowPreviousDomeResultsTourneyTree
 ShowPreviousDomeResultsTourneyTree:
 	push {r4, lr}
@@ -9544,36 +9516,7 @@ _08193918: .4byte gSprites
 _0819391C: .4byte gTasks
 	thumb_func_end UpdateTourneyTreeCursor
 
-	thumb_func_start ShowNonInteractiveDomeTourneyTree
-ShowNonInteractiveDomeTourneyTree:
-	push {lr}
-	ldr r0, _08193950
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _08193954
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	movs r2, #0
-	strh r2, [r1, #8]
-	movs r0, #1
-	strh r0, [r1, #0xa]
-	movs r0, #2
-	strh r0, [r1, #0xc]
-	strh r2, [r1, #0x10]
-	ldr r0, _08193958
-	bl SetMainCallback2
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08193950: .4byte Task_ShowTourneyTree
-_08193954: .4byte gTasks
-_08193958: .4byte CB2_BattleDome
-	thumb_func_end ShowNonInteractiveDomeTourneyTree
-
+	.section .text.battle_dome_after_show_noninteractive_tourney_tree, "ax", %progbits
 	thumb_func_start ResolveDomeRoundWinners
 ResolveDomeRoundWinners:
 	push {r4, r5, r6, r7, lr}
