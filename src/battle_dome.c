@@ -294,15 +294,14 @@ u8 GetOpposingNPCTournamentIdByRound(u32 tournamentId, u32 round)
     asm("" : "+r"(result));
     firstEntrant = result[0];
     if (id == firstEntrant)
-        goto useSecondEntrant;
+    {
+        result = entrants;
+        asm("" : "+r"(result));
+        return result[1];
+    }
     result = entrants;
     asm("" : "+r"(result));
     return result[0];
-
-useSecondEntrant:
-    result = entrants;
-    asm("" : "+r"(result));
-    return result[1];
 }
 
 #elif defined(DOME_LOOK_UP_TOURNAMENT_SLOT) || defined(DOME_LOOK_UP_TOURNAMENT_ID)
