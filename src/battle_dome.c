@@ -823,15 +823,20 @@ void SpriteCB_HorizontalScrollArrow(struct Sprite *arrow)
         goto checkTask;
     }
 
-    if (sprite->data[1] != 0)
     {
-        if (sInfoCard->page <= 1)
-            goto show;
-        state = task->data[0];
-        goto update;
+        register s32 direction asm("r0") = sprite->data[1];
+        /* Keep the save-block pointer in r1 through the indexed halfword load. */
+        asm("" : : "r"(saveBlockPtr), "r"(direction));
+        if (direction != 0)
+        {
+            if (sInfoCard->page <= 1)
+                goto show;
+            state = task->data[0];
+            goto update;
+        }
+        if (sInfoCard->page == 0)
+            goto checkTask;
     }
-    if (sInfoCard->page == 0)
-        goto checkTask;
 
 show:
     {
