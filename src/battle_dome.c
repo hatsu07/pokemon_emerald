@@ -913,6 +913,7 @@ void ShowPreviousDomeResultsTourneyTree(void)
     register u32 previousMode asm("r1");
     register u32 flagsOffset asm("r0");
     register u32 flagsAddress asm("r2");
+    register u32 modeMask asm("r0");
     register u32 flags asm("r3");
     register u32 modeClearMask asm("r0");
     register u32 roundAddress asm("r0");
@@ -931,7 +932,9 @@ void ShowPreviousDomeResultsTourneyTree(void)
     previousMode = *(const u8 *)previousModeAddress - 1u;
     flagsOffset = DOME_SAVE_MODE_FLAGS_OFFSET;
     flagsAddress = saveAddress + flagsOffset;
-    previousMode &= DOME_SAVE_MODE_MASK;
+    modeMask = DOME_SAVE_MODE_MASK;
+    asm("" : "+r"(modeMask));
+    previousMode &= modeMask;
     flags = *(const u8 *)flagsAddress;
     modeClearMask = ~(u32)DOME_SAVE_MODE_MASK;
     modeClearMask &= flags;
