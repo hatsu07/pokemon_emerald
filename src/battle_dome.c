@@ -219,12 +219,13 @@ void VblankCb1_BattleDome(void)
 #endif
 #endif
 
+enum { DOME_SAVE_ROUND_OFFSET = 0xCB2 };
+
 #if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID) || defined(DOME_LOOK_UP_TOURNAMENT_SLOT)
 #include "core/global.h"
 
 enum
 {
-    DOME_SAVE_ROUND_OFFSET = 0xCB2,
     DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET = 0xD24,
     DOME_TRAINER_ID_MASK = 0x3FF,
     DOME_TRAINER_ID_SHIFT = 22,
