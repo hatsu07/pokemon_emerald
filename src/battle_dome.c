@@ -886,12 +886,35 @@ void RestoreDomePlayerPartyHeldItems(void)
 }
 #endif
 
-#if defined(DOME_SHOW_TOURNEY_TREE) || defined(DOME_SHOW_NONINTERACTIVE_TOURNEY_TREE)
+#if defined(DOME_SHOW_TOURNEY_TREE) || defined(DOME_SHOW_NONINTERACTIVE_TOURNEY_TREE) || defined(DOME_SHOW_OPPONENT_INFO)
 #include "core/task.h"
 #include "main.h"
 
-extern void Task_ShowTourneyTree(u8 taskId);
 extern void CB2_BattleDome(void);
+
+#if defined(DOME_SHOW_OPPONENT_INFO)
+extern void Task_ShowOpponentInfo(u8 taskId);
+extern u16 TrainerIdOfPlayerOpponent(void);
+extern u32 TrainerIdToDomeTournamentId(u16 trainerId);
+
+void ShowDomeOpponentInfo(void)
+{
+    register u32 taskId asm("r0") = CreateTask(Task_ShowOpponentInfo, 0);
+    register struct Task *tasks asm("r1") = gTasks;
+    register u32 taskOffset asm("r4") = taskId * sizeof(*tasks);
+    register struct Task *task asm("r4") = (struct Task *)(taskOffset + (u32)tasks);
+    register s32 zero asm("r5") = 0;
+    u16 trainerId;
+
+    task->data[0] = zero;
+    trainerId = TrainerIdOfPlayerOpponent();
+    task->data[1] = TrainerIdToDomeTournamentId(trainerId);
+    task->data[2] = zero;
+    task->data[3] = zero;
+    SetMainCallback2(CB2_BattleDome);
+}
+#else
+extern void Task_ShowTourneyTree(u8 taskId);
 
 #if defined(DOME_SHOW_TOURNEY_TREE)
 void ShowDomeTourneyTree(void)
@@ -915,4 +938,6 @@ void ShowNonInteractiveDomeTourneyTree(void)
     task->data[4] = zero;
     SetMainCallback2(CB2_BattleDome);
 }
+#endif
+
 #endif

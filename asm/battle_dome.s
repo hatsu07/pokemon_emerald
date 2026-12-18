@@ -3014,39 +3014,6 @@ _0818FEEE:
 	thumb_func_end TournamentIdOfOpponent
 
 	.section .text.battle_dome_after_set_opponent_graphics_id, "ax", %progbits
-	thumb_func_start ShowDomeOpponentInfo
-ShowDomeOpponentInfo:
-	push {r4, r5, lr}
-	ldr r0, _08190050
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r1, _08190054
-	lsls r4, r0, #2
-	adds r4, r4, r0
-	lsls r4, r4, #3
-	adds r4, r4, r1
-	movs r5, #0
-	strh r5, [r4, #8]
-	bl TrainerIdOfPlayerOpponent
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl TrainerIdToDomeTournamentId
-	strh r0, [r4, #0xa]
-	strh r5, [r4, #0xc]
-	strh r5, [r4, #0xe]
-	ldr r0, _08190058
-	bl SetMainCallback2
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08190050: .4byte Task_ShowOpponentInfo
-_08190054: .4byte gTasks
-_08190058: .4byte CB2_BattleDome
-	thumb_func_end ShowDomeOpponentInfo
-
 	thumb_func_start Task_ShowOpponentInfo
 Task_ShowOpponentInfo:
 	push {r4, r5, r6, r7, lr}
