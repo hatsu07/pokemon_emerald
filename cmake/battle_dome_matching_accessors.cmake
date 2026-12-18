@@ -1,6 +1,3 @@
-add_agbcc_module(DOME_HORIZONTAL_SCROLL_ARROW battle_dome_horizontal_scroll_arrow NO_APPEND
-    SOURCE battle_dome DEFINES DOME_HORIZONTAL_SCROLL_ARROW
-    SYMBOL_SIZES "SpriteCB_HorizontalScrollArrow=300")
 add_agbcc_module(DOME_RESTORE_PARTY_HELD_ITEMS battle_dome_restore_party_held_items NO_APPEND
     SOURCE battle_dome DEFINES DOME_RESTORE_PARTY_HELD_ITEMS
     SYMBOL_SIZES "RestoreDomePlayerPartyHeldItems=112")
@@ -10,6 +7,9 @@ add_agbcc_module(DOME_LOOK_UP_TOURNAMENT_SLOT battle_dome_lookup_tournament_slot
 add_agbcc_module(DOME_LOOK_UP_TOURNAMENT_ID battle_dome_lookup_tournament_id NO_APPEND
     SOURCE battle_dome DEFINES DOME_LOOK_UP_TOURNAMENT_ID
     SYMBOL_SIZES "TrainerIdToTournamentId=72")
+add_agbcc_module(DOME_GET_OPPOSING_NPC_TOURNAMENT_ID battle_dome_get_opposing_npc_tournament_id NO_APPEND
+    SOURCE battle_dome DEFINES DOME_GET_OPPOSING_NPC_TOURNAMENT_ID
+    SYMBOL_SIZES "GetOpposingNPCTournamentIdByRound=80")
 add_agbcc_module(DOME_VERTICAL_SCROLL_ARROW battle_dome_vertical_scroll_arrow NO_APPEND
     SOURCE battle_dome DEFINES DOME_VERTICAL_SCROLL_ARROW
     SYMBOL_SIZES "SpriteCB_VerticalScrollArrow=104")
@@ -125,7 +125,7 @@ file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "    \"${C_BUILD_DIR}/battle_dome_mon_icon_scroll_down.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_mon_icon_scroll_left.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_mon_icon_scroll_right.o\"(.text)\n"
-    "    \"${C_BUILD_DIR}/battle_dome_horizontal_scroll_arrow.o\"(.text)\n"
+    "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_horizontal_scroll_arrow)\n"
     "    \"${C_BUILD_DIR}/battle_dome_vertical_scroll_arrow.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_mon_icon)\n"
     "    \"${C_BUILD_DIR}/battle_dome_main_callback.o\"(.text)\n"
@@ -139,6 +139,7 @@ file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_getdomebraintrainerpicid)\n"
     "    \"${C_BUILD_DIR}/battle_dome_lookup_tournament_slot.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_lookup_tournament_id.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_get_opposing_npc_tournament_id.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_tournament_slot_lookup)\n"
     "    \"${C_BUILD_DIR}/battle_dome_b6915_copy_trainer_name.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_b6912_call_battle_dome_function.o\"(.text)\n"
@@ -164,7 +165,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_down.o"
         "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_left.o"
         "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_right.o"
-        "${C_BUILD_DIR}/battle_dome_horizontal_scroll_arrow.o"
         "${C_BUILD_DIR}/battle_dome_vertical_scroll_arrow.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o"
         "${C_BUILD_DIR}/battle_dome_get_opponent_trainer_id.o"
@@ -176,6 +176,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_restore_party_held_items.o"
         "${C_BUILD_DIR}/battle_dome_lookup_tournament_slot.o"
         "${C_BUILD_DIR}/battle_dome_lookup_tournament_id.o"
+        "${C_BUILD_DIR}/battle_dome_get_opposing_npc_tournament_id.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
         "${C_BUILD_DIR}/battle_dome_main_callback.o"
         "${C_BUILD_DIR}/battle_dome_vblank_callback0.o"
@@ -197,7 +198,6 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_down.o"
         "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_left.o"
         "${C_BUILD_DIR}/battle_dome_mon_icon_scroll_right.o"
-        "${C_BUILD_DIR}/battle_dome_horizontal_scroll_arrow.o"
         "${C_BUILD_DIR}/battle_dome_vertical_scroll_arrow.o"
         "${C_BUILD_DIR}/battle_dome_set_dome_opponent_id.o"
         "${C_BUILD_DIR}/battle_dome_get_opponent_trainer_id.o"
@@ -209,6 +209,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_restore_party_held_items.o"
         "${C_BUILD_DIR}/battle_dome_lookup_tournament_slot.o"
         "${C_BUILD_DIR}/battle_dome_lookup_tournament_id.o"
+        "${C_BUILD_DIR}/battle_dome_get_opposing_npc_tournament_id.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
         "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/battle_dome_main_callback.o"
@@ -243,7 +244,6 @@ register_matching_proof(
         "c/battle_dome_mon_icon_scroll_down.o"
         "c/battle_dome_mon_icon_scroll_left.o"
         "c/battle_dome_mon_icon_scroll_right.o"
-        "c/battle_dome_horizontal_scroll_arrow.o"
         "c/battle_dome_vertical_scroll_arrow.o"
         "c/battle_dome_main_callback.o"
         "c/battle_dome_vblank_callback0.o"
@@ -253,6 +253,7 @@ register_matching_proof(
         "c/battle_dome_getdomebraintrainerpicid.o"
         "c/battle_dome_lookup_tournament_slot.o"
         "c/battle_dome_lookup_tournament_id.o"
+        "c/battle_dome_get_opposing_npc_tournament_id.o"
         "c/battle_dome_b6915_copy_trainer_name.o"
         "c/battle_dome_b6912_call_battle_dome_function.o"
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o"
@@ -276,7 +277,6 @@ register_matching_proof(
         "c/battle_dome_mon_icon_scroll_down.o|SpriteCb_MonIconCardScrollDown|124"
         "c/battle_dome_mon_icon_scroll_left.o|SpriteCb_MonIconCardScrollLeft|124"
         "c/battle_dome_mon_icon_scroll_right.o|SpriteCb_MonIconCardScrollRight|124"
-        "c/battle_dome_horizontal_scroll_arrow.o|SpriteCB_HorizontalScrollArrow|300"
         "c/battle_dome_vertical_scroll_arrow.o|SpriteCB_VerticalScrollArrow|104"
         "c/battle_dome_main_callback.o|CB2_BattleDome|28"
         "c/battle_dome_vblank_callback0.o|VblankCb0_BattleDome|124"
@@ -286,6 +286,7 @@ register_matching_proof(
         "c/battle_dome_getdomebraintrainerpicid.o|GetDomeBrainTrainerPicId|12"
         "c/battle_dome_lookup_tournament_slot.o|TrainerIdToDomeTournamentId|72"
         "c/battle_dome_lookup_tournament_id.o|TrainerIdToTournamentId|72"
+        "c/battle_dome_get_opposing_npc_tournament_id.o|GetOpposingNPCTournamentIdByRound|80"
         "c/battle_dome_b6915_copy_trainer_name.o|CopyDomeTrainerName|120"
         "c/battle_dome_b6912_call_battle_dome_function.o|CallBattleDomeFunction|20"
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o|GetDomeBrainTrainerClass|20"
@@ -309,7 +310,6 @@ register_matching_proof(
         "c/battle_dome_mon_icon_scroll_down.o|124"
         "c/battle_dome_mon_icon_scroll_left.o|124"
         "c/battle_dome_mon_icon_scroll_right.o|124"
-        "c/battle_dome_horizontal_scroll_arrow.o|300"
         "c/battle_dome_vertical_scroll_arrow.o|104"
         "c/battle_dome_main_callback.o|28"
         "c/battle_dome_vblank_callback0.o|124"
@@ -321,6 +321,7 @@ register_matching_proof(
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o|20"
         "c/battle_dome_lookup_tournament_slot.o|72"
         "c/battle_dome_lookup_tournament_id.o|72"
+        "c/battle_dome_get_opposing_npc_tournament_id.o|80"
         "c/battle_dome_b6915_copy_trainer_name.o|120"
         "c/battle_dome_b6916_copy_brain_trainer_name.o|40"
     RELOCATIONS
@@ -367,10 +368,6 @@ register_matching_proof(
         "c/battle_dome_mon_icon_scroll_right.o|SpriteCb_MonIcon"
         "c/battle_dome_mon_icon_scroll_right.o|sInfoCard"
         "c/battle_dome_mon_icon_scroll_right.o|FreeAndDestroyMonIconSprite"
-        "c/battle_dome_horizontal_scroll_arrow.o|gTasks"
-        "c/battle_dome_horizontal_scroll_arrow.o|gBattleDomeTourneyTreeTrainerIds"
-        "c/battle_dome_horizontal_scroll_arrow.o|gSaveBlock2Ptr"
-        "c/battle_dome_horizontal_scroll_arrow.o|sInfoCard"
         "c/battle_dome_vertical_scroll_arrow.o|gTasks"
         "c/battle_dome_vertical_scroll_arrow.o|sInfoCard"
         "c/battle_dome_set_dome_opponent_id.o|TrainerIdOfPlayerOpponent"
@@ -420,6 +417,9 @@ register_matching_proof(
         "c/battle_dome_restore_party_held_items.o|SetMonData"
         "c/battle_dome_lookup_tournament_slot.o|gSaveBlock2Ptr"
         "c/battle_dome_lookup_tournament_id.o|gSaveBlock2Ptr"
+        "c/battle_dome_get_opposing_npc_tournament_id.o|BufferDomeWinString"
+        "c/battle_dome_get_opposing_npc_tournament_id.o|gBattleDomeTrainerAndRoundToLastMatchCardNum"
+        "c/battle_dome_get_opposing_npc_tournament_id.o|gBattleDomeTournamentIdToPairedTrainerIds"
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|gFacilityTrainerMons"
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|gFacilityTrainers"
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|gBattleFrontierMons"
@@ -456,7 +456,7 @@ register_matching_proof(
         "battle_dome_mon_icon_scroll_down.o|.text"
         "battle_dome_mon_icon_scroll_left.o|.text"
         "battle_dome_mon_icon_scroll_right.o|.text"
-        "battle_dome_horizontal_scroll_arrow.o|.text"
+        "battle_dome.o|.text.battle_dome_horizontal_scroll_arrow"
         "battle_dome_vertical_scroll_arrow.o|.text"
         "battle_dome.o|.text.battle_dome_after_mon_icon"
         "battle_dome_main_callback.o|.text"
@@ -470,6 +470,7 @@ register_matching_proof(
         "battle_dome.o|.text.battle_dome_after_getdomebraintrainerpicid"
         "battle_dome_lookup_tournament_slot.o|.text"
         "battle_dome_lookup_tournament_id.o|.text"
+        "battle_dome_get_opposing_npc_tournament_id.o|.text"
         "battle_dome.o|.text.battle_dome_after_tournament_slot_lookup"
         "battle_dome_b6915_copy_trainer_name.o|.text"
         "battle_dome_b6912_call_battle_dome_function.o|.text"
