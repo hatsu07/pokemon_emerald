@@ -260,18 +260,26 @@ extern const u8 gBattleDomeTrainerAndRoundToLastMatchCardNum[];
 extern const u8 gBattleDomeTournamentIdToPairedTrainerIds[];
 extern u32 BufferDomeWinString(u8 match, u8 *entrants);
 
-u8 GetOpposingNPCTournamentIdByRound(u8 tournamentId, u8 round)
+u8 GetOpposingNPCTournamentIdByRound(u32 tournamentId, u32 round)
 {
-    enum { FIRST_MATCH_CARD = 16 };
+    enum { FIRST_MATCH_CARD = 16, TOURNAMENT_BYTE_SHIFT = 24 };
     u8 entrants[2];
-    const volatile u8 *result = entrants;
     register u32 id asm("r4") = tournamentId;
     register u32 matchIndex asm("r1") = round;
-    register const u8 *matchCards asm("r2") = gBattleDomeTrainerAndRoundToLastMatchCardNum;
-    register u32 pairedIds asm("r0") = (u32)gBattleDomeTournamentIdToPairedTrainerIds;
+    register const u8 *matchCards asm("r2");
+    register u32 pairedIds asm("r0");
     register u32 pair asm("r0");
     register u32 card asm("r0");
+    register const volatile u8 *result asm("r0");
+    register u32 firstEntrant asm("r0");
 
+    asm("" : "+r"(id));
+    id <<= TOURNAMENT_BYTE_SHIFT;
+    id >>= TOURNAMENT_BYTE_SHIFT;
+    matchIndex <<= TOURNAMENT_BYTE_SHIFT;
+    matchIndex >>= TOURNAMENT_BYTE_SHIFT;
+    matchCards = gBattleDomeTrainerAndRoundToLastMatchCardNum;
+    pairedIds = (u32)gBattleDomeTournamentIdToPairedTrainerIds;
     pairedIds = id + pairedIds;
     pair = *(const u8 *)pairedIds;
     pair >>= 1;
@@ -281,8 +289,19 @@ u8 GetOpposingNPCTournamentIdByRound(u8 tournamentId, u8 round)
     card = *(const u8 *)matchIndex;
     BufferDomeWinString((u8)(card - FIRST_MATCH_CARD), entrants);
 
-    if (id != result[0])
-        return result[0];
+    /* Rematerialize the stack address for each result read. */
+    result = entrants;
+    asm("" : "+r"(result));
+    firstEntrant = result[0];
+    if (id == firstEntrant)
+        goto useSecondEntrant;
+    result = entrants;
+    asm("" : "+r"(result));
+    return result[0];
+
+useSecondEntrant:
+    result = entrants;
+    asm("" : "+r"(result));
     return result[1];
 }
 
