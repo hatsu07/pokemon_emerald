@@ -815,12 +815,7 @@ void SpriteCB_HorizontalScrollArrow(struct Sprite *arrow)
                         goto show;
                 }
             }
-            {
-                register struct Task *activeTask asm("r0") = &savedTasks[taskId];
-                register u32 taskStateOffset asm("r7") = (u32)&((struct Task *)0)->data[0];
-                asm("" : "+r"(taskStateOffset));
-                state = *(const s16 *)((const u8 *)activeTask + taskStateOffset);
-            }
+            state = savedTasks[taskId].data[0];
             goto update;
         }
         if (sInfoCard->page != 0)
@@ -828,22 +823,15 @@ void SpriteCB_HorizontalScrollArrow(struct Sprite *arrow)
         goto checkTask;
     }
 
+    if (sprite->data[1] != 0)
     {
-        register u32 directionOffset asm("r2") = (u32)&((struct Sprite *)0)->data[1];
-        asm("" : "+r"(directionOffset));
-        if (*(const s16 *)((const u8 *)sprite + directionOffset) != 0)
-        {
-            register u32 taskStateOffset asm("r7");
-            if (sInfoCard->page <= 1)
-                goto show;
-            taskStateOffset = (u32)&((struct Task *)0)->data[0];
-            asm("" : "+r"(taskStateOffset));
-            state = *(const s16 *)((const u8 *)task + taskStateOffset);
-            goto update;
-        }
-        if (sInfoCard->page == 0)
-            goto checkTask;
+        if (sInfoCard->page <= 1)
+            goto show;
+        state = task->data[0];
+        goto update;
     }
+    if (sInfoCard->page == 0)
+        goto checkTask;
 
 show:
     {
@@ -854,11 +842,7 @@ show:
     return;
 
 checkTask:
-    {
-        register u32 taskStateOffset asm("r1") = (u32)&((struct Task *)0)->data[0];
-        asm("" : "+r"(taskStateOffset));
-        state = *(const s16 *)((const u8 *)task + taskStateOffset);
-    }
+    state = task->data[0];
 update:
     if (state == 2)
     {
