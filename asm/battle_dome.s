@@ -3445,6 +3445,163 @@ _081903E4: .4byte gSprites
 _081903E8: .4byte gBattleDomeTourneyTreeHorizontalArrowSpriteTemplate
 	thumb_func_end Task_ShowOpponentInfo
 
+	.section .text.battle_dome_horizontal_scroll_arrow, "ax", %progbits
+	thumb_func_start SpriteCB_HorizontalScrollArrow
+SpriteCB_HorizontalScrollArrow:
+	push {r4, r5, r6, r7, lr}
+	mov r7, sl
+	mov r6, sb
+	mov r5, r8
+	push {r5, r6, r7}
+	adds r3, r0, #0
+	movs r0, #0x2e
+	ldrsh r6, [r3, r0]
+	ldr r2, _08190840
+	lsls r0, r6, #2
+	adds r0, r0, r6
+	lsls r0, r0, #3
+	adds r4, r0, r2
+	movs r7, #0x10
+	ldrsh r1, [r4, r7]
+	lsls r0, r1, #2
+	adds r0, r0, r1
+	lsls r0, r0, #3
+	adds r0, r0, r2
+	movs r1, #0xa
+	ldrsh r0, [r0, r1]
+	ldr r1, _08190844
+	adds r0, r0, r1
+	ldrb r0, [r0]
+	mov sl, r0
+	ldr r1, _08190848
+	ldr r5, [r1]
+	ldr r7, _0819084C
+	adds r0, r5, r7
+	ldrh r0, [r0]
+	mov ip, r0
+	movs r7, #0xe
+	ldrsh r0, [r4, r7]
+	mov sb, r2
+	mov r8, r1
+	cmp r0, #1
+	bne _08190868
+	movs r1, #0x30
+	ldrsh r0, [r3, r1]
+	cmp r0, #0
+	beq _08190858
+	mov r2, sl
+	lsls r0, r2, #2
+	adds r1, r5, r0
+	ldr r7, _08190850
+	adds r1, r1, r7
+	ldrb r2, [r1]
+	lsls r1, r2, #0x1d
+	adds r4, r0, #0
+	cmp r1, #0
+	bge _08190812
+	ldr r0, _08190854
+	ldr r0, [r0]
+	ldrb r1, [r0, #0x10]
+	subs r1, #1
+	lsls r0, r2, #0x1b
+	lsrs r0, r0, #0x1e
+	cmp r1, r0
+	blt _0819088E
+_08190812:
+	mov r1, r8
+	ldr r0, [r1]
+	adds r0, r0, r4
+	ldr r2, _08190850
+	adds r0, r0, r2
+	ldrb r0, [r0]
+	lsls r0, r0, #0x1d
+	cmp r0, #0
+	blt _08190830
+	ldr r0, _08190854
+	ldr r0, [r0]
+	ldrb r0, [r0, #0x10]
+	subs r0, #1
+	cmp r0, ip
+	blt _0819088E
+_08190830:
+	lsls r0, r6, #2
+	adds r0, r0, r6
+	lsls r0, r0, #3
+	add r0, sb
+	movs r7, #8
+	ldrsh r0, [r0, r7]
+	b _081908A8
+	.align 2, 0
+_08190840: .4byte gTasks
+_08190844: .4byte gBattleDomeTourneyTreeTrainerIds
+_08190848: .4byte gSaveBlock2Ptr
+_0819084C: .4byte 0x00000CB2
+_08190850: .4byte 0x00000D25
+_08190854: .4byte sInfoCard
+_08190858:
+	ldr r0, _08190864
+	ldr r0, [r0]
+	ldrb r0, [r0, #0x10]
+	cmp r0, #0
+	bne _0819088E
+	b _081908A4
+	.align 2, 0
+_08190864: .4byte sInfoCard
+_08190868:
+	movs r2, #0x30
+	ldrsh r0, [r3, r2]
+	cmp r0, #0
+	beq _08190884
+	ldr r0, _08190880
+	ldr r0, [r0]
+	ldrb r0, [r0, #0x10]
+	cmp r0, #1
+	bls _0819088E
+	movs r7, #8
+	ldrsh r0, [r4, r7]
+	b _081908A8
+	.align 2, 0
+_08190880: .4byte sInfoCard
+_08190884:
+	ldr r0, _081908A0
+	ldr r0, [r0]
+	ldrb r0, [r0, #0x10]
+	cmp r0, #0
+	beq _081908A4
+_0819088E:
+	adds r2, r3, #0
+	adds r2, #0x3e
+	ldrb r1, [r2]
+	movs r0, #5
+	rsbs r0, r0, #0
+	ands r0, r1
+	strb r0, [r2]
+	b _081908B8
+	.align 2, 0
+_081908A0: .4byte sInfoCard
+_081908A4:
+	movs r1, #8
+	ldrsh r0, [r4, r1]
+_081908A8:
+	cmp r0, #2
+	bne _081908B8
+	adds r0, r3, #0
+	adds r0, #0x3e
+	ldrb r1, [r0]
+	movs r2, #4
+	orrs r1, r2
+	strb r1, [r0]
+_081908B8:
+	pop {r3, r4, r5}
+	mov r8, r3
+	mov sb, r4
+	mov sl, r5
+	pop {r4, r5, r6, r7}
+	pop {r0}
+	bx r0
+	.align 2, 0
+	thumb_func_end SpriteCB_HorizontalScrollArrow
+
 	.section .text.battle_dome_after_mon_icon, "ax", %progbits
 	thumb_func_start Task_HandleInfoCardInput
 Task_HandleInfoCardInput:
@@ -11941,46 +12098,6 @@ _08194F54: .4byte 0x00000CA9
 	thumb_func_end InitRandomTourneyTreeResults
 
 	.section .text.battle_dome_after_tournament_slot_lookup, "ax", %progbits
-	thumb_func_start TrainerIdToTournamentId
-TrainerIdToTournamentId:
-	push {r4, r5, lr}
-	lsls r0, r0, #0x10
-	lsrs r3, r0, #0x10
-	movs r2, #0
-	ldr r4, _08194FE0
-	ldr r0, [r4]
-	ldr r1, _08194FE4
-	adds r0, r0, r1
-	ldrh r0, [r0]
-	lsls r0, r0, #0x16
-	lsrs r0, r0, #0x16
-	cmp r0, r3
-	beq _08194FD6
-	adds r5, r4, #0
-	adds r4, r1, #0
-_08194FBE:
-	adds r2, #1
-	cmp r2, #0xf
-	bgt _08194FD6
-	ldr r0, [r5]
-	lsls r1, r2, #2
-	adds r0, r0, r1
-	adds r0, r0, r4
-	ldrh r0, [r0]
-	lsls r0, r0, #0x16
-	lsrs r0, r0, #0x16
-	cmp r0, r3
-	bne _08194FBE
-_08194FD6:
-	adds r0, r2, #0
-	pop {r4, r5}
-	pop {r1}
-	bx r1
-	.align 2, 0
-_08194FE0: .4byte gSaveBlock2Ptr
-_08194FE4: .4byte 0x00000D24
-	thumb_func_end TrainerIdToTournamentId
-
 	thumb_func_start GetOpposingNPCTournamentIdByRound
 GetOpposingNPCTournamentIdByRound:
 	push {r4, lr}
