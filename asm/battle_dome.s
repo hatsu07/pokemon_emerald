@@ -8950,63 +8950,6 @@ _08193480: .4byte gBattleDomeMatchNumberTexts
 	thumb_func_end DisplayMatchInfoOnCard
 
 	.section .text.battle_dome_after_show_tourney_tree, "ax", %progbits
-	thumb_func_start ShowPreviousDomeResultsTourneyTree
-ShowPreviousDomeResultsTourneyTree:
-	push {r4, lr}
-	bl InitDomeFacilityTrainersAndMons
-	ldr r4, _08193520
-	ldr r2, [r4]
-	ldr r1, _08193524
-	adds r0, r2, r1
-	ldrb r1, [r0]
-	subs r1, #1
-	ldr r0, _08193528
-	adds r2, r2, r0
-	movs r0, #3
-	ands r1, r0
-	ldrb r3, [r2]
-	movs r0, #4
-	rsbs r0, r0, #0
-	ands r0, r3
-	orrs r0, r1
-	strb r0, [r2]
-	ldr r0, [r4]
-	ldr r1, _0819352C
-	adds r0, r0, r1
-	movs r4, #0
-	movs r1, #3
-	strh r1, [r0]
-	ldr r0, _08193530
-	movs r1, #0
-	bl CreateTask
-	lsls r0, r0, #0x18
-	lsrs r0, r0, #0x18
-	ldr r2, _08193534
-	lsls r1, r0, #2
-	adds r1, r1, r0
-	lsls r1, r1, #3
-	adds r1, r1, r2
-	strh r4, [r1, #8]
-	strh r4, [r1, #0xa]
-	movs r0, #2
-	strh r0, [r1, #0xc]
-	movs r0, #1
-	strh r0, [r1, #0x10]
-	ldr r0, _08193538
-	bl SetMainCallback2
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08193520: .4byte gSaveBlock2Ptr
-_08193524: .4byte 0x00000D0A
-_08193528: .4byte 0x00000CA9
-_0819352C: .4byte 0x00000CB2
-_08193530: .4byte Task_ShowTourneyTree
-_08193534: .4byte gTasks
-_08193538: .4byte CB2_BattleDome
-	thumb_func_end ShowPreviousDomeResultsTourneyTree
-
 	thumb_func_start Task_HandleTourneyTreeInput
 Task_HandleTourneyTreeInput:
 	push {r4, r5, r6, r7, lr}

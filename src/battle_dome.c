@@ -219,6 +219,8 @@ void VblankCb1_BattleDome(void)
 #endif
 #endif
 
+enum { DOME_SAVE_ROUND_OFFSET = 0xCB2 };
+
 #if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID) \
     || defined(DOME_LOOK_UP_TOURNAMENT_SLOT) || defined(DOME_LOOK_UP_TOURNAMENT_ID) \
     || defined(DOME_GET_OPPOSING_NPC_TOURNAMENT_ID)
@@ -226,7 +228,6 @@ void VblankCb1_BattleDome(void)
 
 enum
 {
-    DOME_SAVE_ROUND_OFFSET = 0xCB2,
     DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET = 0xD24,
     DOME_TRAINER_ID_MASK = 0x3FF,
     DOME_TRAINER_ID_SHIFT = 22,
@@ -886,13 +887,73 @@ void RestoreDomePlayerPartyHeldItems(void)
 }
 #endif
 
-#if defined(DOME_SHOW_TOURNEY_TREE) || defined(DOME_SHOW_NONINTERACTIVE_TOURNEY_TREE) || defined(DOME_SHOW_OPPONENT_INFO)
+#if defined(DOME_SHOW_TOURNEY_TREE) || defined(DOME_SHOW_NONINTERACTIVE_TOURNEY_TREE) || defined(DOME_SHOW_OPPONENT_INFO) || defined(DOME_SHOW_PREVIOUS_TOURNEY_TREE)
 #include "core/task.h"
 #include "main.h"
 
 extern void CB2_BattleDome(void);
+extern void Task_ShowTourneyTree(u8 taskId);
 
-#if defined(DOME_SHOW_OPPONENT_INFO)
+#if defined(DOME_SHOW_PREVIOUS_TOURNEY_TREE)
+extern void InitDomeFacilityTrainersAndMons(void);
+extern u8 *gSaveBlock2Ptr;
+
+void ShowPreviousDomeResultsTourneyTree(void)
+{
+    enum
+    {
+        DOME_SAVE_MODE_FLAGS_OFFSET = 0xCA9,
+        DOME_SAVE_PREVIOUS_MODE_OFFSET = 0xD0A,
+        DOME_SAVE_MODE_MASK = 3,
+    };
+    register u8 *volatile *saveBlockPtr asm("r4");
+    register u32 saveAddress asm("r2");
+    register u32 previousModeOffset asm("r1");
+    register u32 previousModeAddress asm("r0");
+    register u32 previousMode asm("r1");
+    register u32 flagsOffset asm("r0");
+    register u32 flagsAddress asm("r2");
+    register u32 flags asm("r3");
+    register u32 modeClearMask asm("r0");
+    register u32 roundAddress asm("r0");
+    register u32 roundOffset asm("r1");
+    register s32 zero asm("r4");
+    register u32 taskId asm("r0");
+    register struct Task *tasks asm("r2");
+    register u32 taskOffset asm("r1");
+    register struct Task *task asm("r1");
+
+    InitDomeFacilityTrainersAndMons();
+    saveBlockPtr = (u8 *volatile *)&gSaveBlock2Ptr;
+    saveAddress = (u32)*saveBlockPtr;
+    previousModeOffset = DOME_SAVE_PREVIOUS_MODE_OFFSET;
+    previousModeAddress = saveAddress + previousModeOffset;
+    previousMode = *(const u8 *)previousModeAddress - 1u;
+    flagsOffset = DOME_SAVE_MODE_FLAGS_OFFSET;
+    flagsAddress = saveAddress + flagsOffset;
+    previousMode &= DOME_SAVE_MODE_MASK;
+    flags = *(const u8 *)flagsAddress;
+    modeClearMask = ~(u32)DOME_SAVE_MODE_MASK;
+    modeClearMask &= flags;
+    modeClearMask |= previousMode;
+    *(u8 *)flagsAddress = modeClearMask;
+
+    roundAddress = (u32)*saveBlockPtr;
+    roundOffset = DOME_SAVE_ROUND_OFFSET;
+    roundAddress += roundOffset;
+    zero = 0;
+    *(u16 *)roundAddress = 3;
+    taskId = CreateTask(Task_ShowTourneyTree, 0);
+    tasks = gTasks;
+    taskOffset = taskId * sizeof(*tasks);
+    task = (struct Task *)(taskOffset + (u32)tasks);
+    task->data[0] = zero;
+    task->data[1] = zero;
+    task->data[2] = 2;
+    task->data[4] = 1;
+    SetMainCallback2(CB2_BattleDome);
+}
+#elif defined(DOME_SHOW_OPPONENT_INFO)
 extern void Task_ShowOpponentInfo(u8 taskId);
 extern u16 TrainerIdOfPlayerOpponent(void);
 extern u32 TrainerIdToDomeTournamentId(u16 trainerId);
@@ -914,7 +975,6 @@ void ShowDomeOpponentInfo(void)
     SetMainCallback2(CB2_BattleDome);
 }
 #else
-extern void Task_ShowTourneyTree(u8 taskId);
 
 #if defined(DOME_SHOW_TOURNEY_TREE)
 void ShowDomeTourneyTree(void)
