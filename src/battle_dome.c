@@ -902,7 +902,7 @@ void ShowNonInteractiveDomeTourneyTree(void)
     register u32 taskId asm("r0") = CreateTask(Task_ShowTourneyTree, 0);
     register struct Task *tasks asm("r2") = gTasks;
     register u32 taskOffset asm("r1") = taskId * sizeof(*tasks);
-    register volatile struct Task *task asm("r1") = (volatile struct Task *)(taskOffset + (u32)tasks);
+    register struct Task *task asm("r1") = (struct Task *)(taskOffset + (u32)tasks);
     register s32 zero asm("r2") = 0;
 
     task->data[0] = zero;
