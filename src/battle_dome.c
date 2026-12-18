@@ -219,13 +219,14 @@ void VblankCb1_BattleDome(void)
 #endif
 #endif
 
+enum { DOME_SAVE_ROUND_OFFSET = 0xCB2 };
+
 #if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID) \
     || defined(DOME_LOOK_UP_TOURNAMENT_SLOT) || defined(DOME_LOOK_UP_TOURNAMENT_ID)
 #include "core/global.h"
 
 enum
 {
-    DOME_SAVE_ROUND_OFFSET = 0xCB2,
     DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET = 0xD24,
     DOME_TRAINER_ID_MASK = 0x3FF,
     DOME_TRAINER_ID_SHIFT = 22,
@@ -474,7 +475,7 @@ void SpriteCb_MonIcon(struct Sprite *sprite)
 }
 #endif
 
-#if defined(DOME_SCROLL_MON_ICON_UP) || defined(DOME_SCROLL_MON_ICON_DOWN) || defined(DOME_SCROLL_MON_ICON_LEFT) || defined(DOME_SCROLL_MON_ICON_RIGHT) || defined(DOME_SCROLL_TRAINER_ICON_UP) || defined(DOME_SCROLL_TRAINER_ICON_DOWN) || defined(DOME_SCROLL_TRAINER_ICON_LEFT) || defined(DOME_SCROLL_TRAINER_ICON_RIGHT) || defined(DOME_VERTICAL_SCROLL_ARROW)
+#if defined(DOME_SCROLL_MON_ICON_UP) || defined(DOME_SCROLL_MON_ICON_DOWN) || defined(DOME_SCROLL_MON_ICON_LEFT) || defined(DOME_SCROLL_MON_ICON_RIGHT) || defined(DOME_SCROLL_TRAINER_ICON_UP) || defined(DOME_SCROLL_TRAINER_ICON_DOWN) || defined(DOME_SCROLL_TRAINER_ICON_LEFT) || defined(DOME_SCROLL_TRAINER_ICON_RIGHT) || defined(DOME_HORIZONTAL_SCROLL_ARROW) || defined(DOME_VERTICAL_SCROLL_ARROW)
 #include "core/global.h"
 #include "graphics/sprite.h"
 
@@ -733,7 +734,7 @@ void SpriteCb_TrainerIconCardScrollRight(struct Sprite *icon)
 }
 #endif
 
-#elif defined(DOME_VERTICAL_SCROLL_ARROW)
+#elif defined(DOME_HORIZONTAL_SCROLL_ARROW) || defined(DOME_VERTICAL_SCROLL_ARROW)
 #include "core/task.h"
 
 enum { DOME_ARROW_FLAGS_OFFSET = 0x3E };
@@ -746,6 +747,127 @@ struct BattleDomeArrowFlags
     u8 : 5;
 };
 
+#if defined(DOME_HORIZONTAL_SCROLL_ARROW)
+enum { DOME_SAVE_TRAINER_FLAGS_OFFSET = 0xD25 };
+extern u8 *gSaveBlock2Ptr;
+extern const u8 gBattleDomeTourneyTreeTrainerIds[];
+
+void SpriteCB_HorizontalScrollArrow(struct Sprite *arrow)
+{
+    register struct Sprite *sprite asm("r3") = arrow;
+    register s32 taskId asm("r6") = sprite->data[0];
+    register struct Task *tasks asm("r2") = gTasks;
+    register u32 taskOffset asm("r0") = (u32)taskId * sizeof(*tasks);
+    register struct Task *task asm("r4") = (struct Task *)(taskOffset + (u32)tasks);
+    register s32 parentId asm("r1") = task->data[4];
+    register u32 parentOffset asm("r0") = (u32)parentId * sizeof(*tasks);
+    register struct Task *parent asm("r0") = (struct Task *)(parentOffset + (u32)tasks);
+    register s32 treeSlot asm("r0") = parent->data[1];
+    register u32 trainerIds asm("r1") = (u32)gBattleDomeTourneyTreeTrainerIds;
+    register u32 trainerIndex asm("r10") = *(const u8 *)(treeSlot + trainerIds);
+    register u8 *volatile *saveBlockPtr asm("r1") = (u8 *volatile *)&gSaveBlock2Ptr;
+    register const u8 *saveBlock asm("r5") = *saveBlockPtr;
+    register s32 round asm("r12") = *(const u16 *)(saveBlock + DOME_SAVE_ROUND_OFFSET);
+    register s32 cardMode asm("r0") = task->data[3];
+    register struct Task *savedTasks asm("r9") = tasks;
+    register u8 *volatile *savedBlockPtr asm("r8") = saveBlockPtr;
+    register s32 state asm("r0");
+
+    if (cardMode == 1)
+    {
+        if (sprite->data[1] != 0)
+        {
+            register u32 index asm("r2") = trainerIndex;
+            register u32 byteIndex asm("r0");
+            register u32 address asm("r1");
+            register u32 offset asm("r7");
+            register u32 flags asm("r2");
+            register s32 lost asm("r1");
+            register u32 savedIndex asm("r4");
+
+            /* Keep agbcc's operands in the original registers without emitting instructions. */
+            asm("" : "+r"(index));
+            byteIndex = index * 4;
+            address = (u32)saveBlock + byteIndex;
+            offset = DOME_SAVE_TRAINER_FLAGS_OFFSET;
+            asm("" : "+r"(offset));
+            address += offset;
+            flags = *(const u8 *)address;
+            lost = (s32)(flags << 29);
+            savedIndex = byteIndex;
+            if (lost < 0)
+            {
+                register s32 pageRound asm("r1") = sInfoCard->page - 1;
+                register u32 lossRound asm("r0") = (flags << 27) >> 30;
+                if (pageRound < (s32)lossRound)
+                    goto show;
+            }
+
+            {
+                register u8 *volatile *currentSavePtr asm("r1") = savedBlockPtr;
+                register u32 entry asm("r0") = (u32)*currentSavePtr + savedIndex;
+                register u32 flagsOffset asm("r2") = DOME_SAVE_TRAINER_FLAGS_OFFSET;
+                asm("" : "+r"(flagsOffset));
+                entry += flagsOffset;
+                if ((s32)((u32)*(const u8 *)entry << 29) >= 0)
+                {
+                    if (sInfoCard->page - 1 < round)
+                        goto show;
+                }
+            }
+            {
+                register struct Task *activeTask asm("r0") = &savedTasks[taskId];
+                register u32 taskStateOffset asm("r7") = (u32)&((struct Task *)0)->data[0];
+                asm("" : "+r"(taskStateOffset));
+                state = *(const s16 *)((const u8 *)activeTask + taskStateOffset);
+            }
+            goto update;
+        }
+        if (sInfoCard->page != 0)
+            goto show;
+        goto checkTask;
+    }
+
+    {
+        register u32 directionOffset asm("r2") = (u32)&((struct Sprite *)0)->data[1];
+        asm("" : "+r"(directionOffset));
+        if (*(const s16 *)((const u8 *)sprite + directionOffset) != 0)
+        {
+            register u32 taskStateOffset asm("r7");
+            if (sInfoCard->page <= 1)
+                goto show;
+            taskStateOffset = (u32)&((struct Task *)0)->data[0];
+            asm("" : "+r"(taskStateOffset));
+            state = *(const s16 *)((const u8 *)task + taskStateOffset);
+            goto update;
+        }
+        if (sInfoCard->page == 0)
+            goto checkTask;
+    }
+
+show:
+    {
+        register volatile struct BattleDomeArrowFlags *flags asm("r2") =
+            (volatile struct BattleDomeArrowFlags *)((u8 *)sprite + DOME_ARROW_FLAGS_OFFSET);
+        flags->invisible = FALSE;
+    }
+    return;
+
+checkTask:
+    {
+        register u32 taskStateOffset asm("r1") = (u32)&((struct Task *)0)->data[0];
+        asm("" : "+r"(taskStateOffset));
+        state = *(const s16 *)((const u8 *)task + taskStateOffset);
+    }
+update:
+    if (state == 2)
+    {
+        register volatile struct BattleDomeArrowFlags *flags asm("r0") =
+            (volatile struct BattleDomeArrowFlags *)((u8 *)sprite + DOME_ARROW_FLAGS_OFFSET);
+        flags->invisible = TRUE;
+    }
+}
+#else
 void SpriteCB_VerticalScrollArrow(struct Sprite *arrow)
 {
     register struct Sprite *sprite asm("r3") = arrow;
@@ -781,6 +903,7 @@ show:
         flags->invisible = FALSE;
     }
 }
+#endif
 #endif
 #endif
 
