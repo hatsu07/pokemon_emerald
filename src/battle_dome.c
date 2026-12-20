@@ -223,7 +223,7 @@ enum { DOME_SAVE_ROUND_OFFSET = 0xCB2 };
 
 #if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID) \
     || defined(DOME_LOOK_UP_TOURNAMENT_SLOT) || defined(DOME_LOOK_UP_TOURNAMENT_ID) \
-    || defined(DOME_GET_OPPOSING_NPC_TOURNAMENT_ID)
+    || defined(DOME_GET_OPPOSING_NPC_TOURNAMENT_ID) || defined(DOME_SWAP_TRAINERS)
 #include "core/global.h"
 
 enum
@@ -256,6 +256,113 @@ u16 TrainerIdOfPlayerOpponent(void)
     trainerId >>= DOME_TRAINER_ID_SHIFT;
     return trainerId;
 }
+#elif defined(DOME_SWAP_TRAINERS)
+void SwapDomeTrainers(u32 leftIndex, u32 rightIndex, u16 *scores)
+{
+    enum { DOME_SAVE_TOURNAMENT_MONS_OFFSET = 0xD64 };
+    register u32 left asm("r0") = leftIndex;
+    register u32 right asm("r1") = rightIndex;
+    register u32 scoresAddress asm("r2") = (u32)scores;
+    register u32 leftOffset asm("r3") = left << 1;
+    register u32 leftIndexBytes asm("r12") = leftOffset;
+    register u16 *leftScore asm("r4") = (u16 *)(leftOffset + scoresAddress);
+    register u32 savedScore asm("r5") = *leftScore;
+    register u32 rightOffset asm("r7") = right << 1;
+    register u32 rightIndexBytes asm("r9") = rightOffset;
+    register u16 *rightScore asm("r2") = (u16 *)(scoresAddress + rightIndexBytes);
+    register u32 otherScore asm("r3") = *rightScore;
+
+    *leftScore = otherScore;
+    *rightScore = savedScore;
+
+    {
+        register u8 *volatile *saveBlockPtr asm("r2") = (u8 *volatile *)&gSaveBlock2Ptr;
+        register u32 saveAddress asm("r5") = (u32)*saveBlockPtr;
+        register u32 leftEntryAddress asm("r6") = saveAddress + (left << 2);
+        register u32 entriesOffset asm("r3") = DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET;
+        register u32 leftEntry asm("r7");
+        register u32 savedLeftEntry asm("r10");
+        register u32 shiftedId asm("r2");
+        register u32 leftTrainerId asm("r8");
+        register u32 rightEntryOffset asm("r2");
+        register u32 rightEntryAddress asm("r5");
+        register u32 rightTrainerId asm("r4");
+        register u32 idClearMask asm("r3");
+        register u32 updatedLeftEntry asm("r2");
+        register u32 entryBits asm("r7");
+        register u32 currentRightEntry asm("r2");
+
+        leftEntryAddress += entriesOffset;
+        leftEntry = *(const u16 *)leftEntryAddress;
+        savedLeftEntry = leftEntry;
+        shiftedId = savedLeftEntry;
+        shiftedId <<= DOME_TRAINER_ID_SHIFT;
+        leftTrainerId = shiftedId;
+
+        rightEntryOffset = right << 2;
+        rightEntryAddress = saveAddress + rightEntryOffset;
+        rightEntryAddress += entriesOffset;
+        rightTrainerId = *(const u16 *)rightEntryAddress;
+        rightTrainerId <<= DOME_TRAINER_ID_SHIFT;
+        rightTrainerId >>= DOME_TRAINER_ID_SHIFT;
+
+        idClearMask = ~(u32)DOME_TRAINER_ID_MASK;
+        updatedLeftEntry = idClearMask;
+        entryBits = savedLeftEntry;
+        updatedLeftEntry &= entryBits;
+        updatedLeftEntry |= rightTrainerId;
+        *(u16 *)leftEntryAddress = updatedLeftEntry;
+
+        shiftedId = leftTrainerId;
+        shiftedId >>= DOME_TRAINER_ID_SHIFT;
+        leftTrainerId = shiftedId;
+        currentRightEntry = *(const volatile u16 *)rightEntryAddress;
+        idClearMask &= currentRightEntry;
+        entryBits = leftTrainerId;
+        idClearMask |= entryBits;
+        *(u16 *)rightEntryAddress = idClearMask;
+    }
+
+    {
+        register u8 *volatile *saveBlockPtr asm("r2") = (u8 *volatile *)&gSaveBlock2Ptr;
+        register u8 *volatile *savedBlockPtr asm("r8") = saveBlockPtr;
+        register u32 index asm("r3");
+        register u32 leftMonOffset asm("r3");
+        register u32 rightMonOffset asm("r4");
+        register u32 leftMonIndex asm("r7");
+        register u32 monsOffset asm("r7");
+        register s32 mon asm("r6");
+
+        leftIndexBytes += left;
+        rightIndexBytes += right;
+        index = rightIndexBytes;
+        rightMonOffset = index << 1;
+        leftMonIndex = leftIndexBytes;
+        leftMonOffset = leftMonIndex << 1;
+        monsOffset = DOME_SAVE_TOURNAMENT_MONS_OFFSET;
+        mon = 2;
+
+        do
+        {
+            register u8 *volatile *currentSavePtr asm("r1") = savedBlockPtr;
+            register u32 monsAddress asm("r0") = (u32)*currentSavePtr;
+            register u32 leftMonAddress asm("r2");
+            register u32 leftMon asm("r5");
+            register u32 rightMon asm("r1");
+
+            monsAddress += monsOffset;
+            leftMonAddress = monsAddress + leftMonOffset;
+            leftMon = *(const u16 *)leftMonAddress;
+            monsAddress += rightMonOffset;
+            rightMon = *(const u16 *)monsAddress;
+            *(u16 *)leftMonAddress = rightMon;
+            *(u16 *)monsAddress = leftMon;
+            rightMonOffset += sizeof(u16);
+            leftMonOffset += sizeof(u16);
+        } while (--mon >= 0);
+    }
+}
+
 #elif defined(DOME_GET_OPPOSING_NPC_TOURNAMENT_ID)
 extern const u8 gBattleDomeTrainerAndRoundToLastMatchCardNum[];
 extern const u8 gBattleDomeTournamentIdToPairedTrainerIds[];

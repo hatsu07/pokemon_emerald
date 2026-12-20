@@ -1,3 +1,6 @@
+add_agbcc_module(DOME_SWAP_TRAINERS battle_dome_swap_trainers NO_APPEND
+    SOURCE battle_dome DEFINES DOME_SWAP_TRAINERS
+    SYMBOL_SIZES "SwapDomeTrainers=172")
 add_agbcc_module(DOME_GET_PLAYER_SEEDED_BEFORE_OPPONENT battle_dome_get_player_seeded_before_opponent NO_APPEND
     SOURCE battle_dome DEFINES DOME_GET_PLAYER_SEEDED_BEFORE_OPPONENT
     SYMBOL_SIZES "GetPlayerSeededBeforeOpponent=56")
@@ -118,6 +121,7 @@ file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "SECTIONS {\n"
     "  .text 0 : {\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_swap_trainers.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_buffer_round_text.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_buffer_opponent_name.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_buffer_opponent_name)\n"
@@ -174,6 +178,7 @@ add_custom_command(
     COMMAND ${LD} -r -T "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
         -o "${ASM_BUILD_DIR}/battle_dome_matching.o"
         "${ASM_BUILD_DIR}/battle_dome.o"
+        "${C_BUILD_DIR}/battle_dome_swap_trainers.o"
         "${C_BUILD_DIR}/battle_dome_buffer_round_text.o"
         "${C_BUILD_DIR}/battle_dome_buffer_opponent_name.o"
         "${C_BUILD_DIR}/battle_dome_select_opponent_mon_bits.o"
@@ -212,6 +217,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_b6915_copy_trainer_name.o"
         "${C_BUILD_DIR}/battle_dome_b6916_copy_brain_trainer_name.o"
     DEPENDS "${ASM_BUILD_DIR}/battle_dome.o"
+        "${C_BUILD_DIR}/battle_dome_swap_trainers.o"
         "${C_BUILD_DIR}/battle_dome_buffer_round_text.o"
         "${C_BUILD_DIR}/battle_dome_buffer_opponent_name.o"
         "${C_BUILD_DIR}/battle_dome_select_opponent_mon_bits.o"
@@ -258,6 +264,7 @@ register_matching_proof(
     COMPOSITE "asm/battle_dome_matching.o"
     PARTIAL_LINKER_SCRIPT "battle_dome_matching_partial.ld"
     OBJECTS
+        "c/battle_dome_swap_trainers.o"
         "c/battle_dome_buffer_round_text.o"
         "c/battle_dome_buffer_opponent_name.o"
         "c/battle_dome_select_opponent_mon_bits.o"
@@ -296,6 +303,7 @@ register_matching_proof(
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o"
         "c/battle_dome_b6916_copy_brain_trainer_name.o"
     SYMBOLS
+        "c/battle_dome_swap_trainers.o|SwapDomeTrainers|172"
         "c/battle_dome_buffer_round_text.o|BufferDomeRoundText|48"
         "c/battle_dome_buffer_opponent_name.o|BufferDomeOpponentName|64"
         "c/battle_dome_select_opponent_mon_bits.o|GetDomeTrainerMonCountInBits|68"
@@ -334,6 +342,7 @@ register_matching_proof(
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o|GetDomeBrainTrainerClass|20"
         "c/battle_dome_b6916_copy_brain_trainer_name.o|CopyDomeBrainTrainerName|40"
     TEXT_SIZES
+        "c/battle_dome_swap_trainers.o|172"
         "c/battle_dome_buffer_round_text.o|48"
         "c/battle_dome_buffer_opponent_name.o|64"
         "c/battle_dome_select_opponent_mon_bits.o|68"
@@ -374,6 +383,7 @@ register_matching_proof(
     RELOCATIONS
         "c/battle_dome_buffer_round_text.o|gStringVar1"
         "c/battle_dome_buffer_round_text.o|gRoundsStringTable"
+        "c/battle_dome_swap_trainers.o|gSaveBlock2Ptr"
         "c/battle_dome_buffer_round_text.o|gSaveBlock2Ptr"
         "c/battle_dome_buffer_round_text.o|StringCopy"
         "c/battle_dome_buffer_opponent_name.o|gStringVar1"
@@ -508,6 +518,7 @@ register_matching_proof(
         "c/battle_dome_b6916_copy_brain_trainer_name.o|gStevenTrainerName"
     LINKER_SELECTORS
         "battle_dome.o|.text"
+        "battle_dome_swap_trainers.o|.text"
         "battle_dome_buffer_round_text.o|.text"
         "battle_dome_buffer_opponent_name.o|.text"
         "battle_dome.o|.text.battle_dome_after_buffer_opponent_name"
