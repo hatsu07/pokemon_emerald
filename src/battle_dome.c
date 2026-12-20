@@ -272,8 +272,6 @@ void SwapDomeTrainers(u32 leftIndex, u32 rightIndex, u16 *scores)
     register u16 *rightScore asm("r2") = (u16 *)(scoresAddress + rightIndexBytes);
     register u32 otherScore asm("r3") = *rightScore;
 
-    /* Preserve the original callee-saved scratch register. */
-    asm("" : : : "r7");
     *leftScore = otherScore;
     *rightScore = savedScore;
 
@@ -339,7 +337,7 @@ void SwapDomeTrainers(u32 leftIndex, u32 rightIndex, u16 *scores)
         register u32 leftMonOffset asm("r3");
         register u32 rightMonOffset asm("r4");
         register u32 leftMonIndex asm("r7");
-        register u32 monsOffset asm("r7");
+        register u32 monsOffset;
         register s32 mon asm("r6");
 
         leftIndexBytes += left;
