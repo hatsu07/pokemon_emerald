@@ -223,7 +223,8 @@ enum { DOME_SAVE_ROUND_OFFSET = 0xCB2 };
 
 #if defined(DOME_BUFFER_ROUND_TEXT) || defined(DOME_BUFFER_OPPONENT_NAME) || defined(DOME_GET_OPPONENT_TRAINER_ID) \
     || defined(DOME_LOOK_UP_TOURNAMENT_SLOT) || defined(DOME_LOOK_UP_TOURNAMENT_ID) \
-    || defined(DOME_GET_OPPOSING_NPC_TOURNAMENT_ID) || defined(DOME_SWAP_TRAINERS)
+    || defined(DOME_GET_OPPOSING_NPC_TOURNAMENT_ID) || defined(DOME_SWAP_TRAINERS) \
+    || defined(DOME_BUFFER_LAST_WINNER_NAME)
 #include "core/global.h"
 
 enum
@@ -256,6 +257,67 @@ u16 TrainerIdOfPlayerOpponent(void)
     trainerId >>= DOME_TRAINER_ID_SHIFT;
     return trainerId;
 }
+#elif defined(DOME_BUFFER_LAST_WINNER_NAME)
+extern void InitDomeFacilityTrainersAndMons(void);
+extern void CopyDomeTrainerName(u8 *dest, u16 trainerId);
+extern u8 gStringVar1[];
+
+void BufferLastDomeWinnerName(void)
+{
+    enum { DOME_SAVE_TRAINER_FLAGS_OFFSET = 0xD25, DOME_TRAINER_FLAGS_SHIFT = 29 };
+    register s32 index asm("r2");
+    register u8 *volatile *saveBlockPtr asm("r3");
+    register u32 address asm("r0");
+    register u32 flagsOffset asm("r1");
+    register u32 flags asm("r0");
+
+    InitDomeFacilityTrainersAndMons();
+    index = 0;
+    saveBlockPtr = (u8 *volatile *)&gSaveBlock2Ptr;
+    address = (u32)*saveBlockPtr;
+    flagsOffset = DOME_SAVE_TRAINER_FLAGS_OFFSET;
+    address += flagsOffset;
+    flags = *(const u8 *)address;
+    flags <<= DOME_TRAINER_FLAGS_SHIFT;
+    if ((s32)flags < 0)
+    {
+        register u8 *volatile *savedPtr asm("r4") = saveBlockPtr;
+        register u32 savedOffset asm("r3") = flagsOffset;
+
+        do
+        {
+            register u32 entry asm("r0");
+            register u32 byteIndex asm("r1");
+
+            if (++index > 15)
+                break;
+            entry = (u32)*savedPtr;
+            byteIndex = index * 4;
+            entry += byteIndex;
+            entry += savedOffset;
+            flags = *(const u8 *)entry;
+            flags <<= DOME_TRAINER_FLAGS_SHIFT;
+        } while ((s32)flags < 0);
+    }
+
+    {
+        register u8 *dest asm("r0") = gStringVar1;
+        register u8 *volatile *currentSavePtr asm("r1") = (u8 *volatile *)&gSaveBlock2Ptr;
+        register u32 entry asm("r1") = (u32)*currentSavePtr;
+        register u32 byteIndex asm("r2") = index * 4;
+        register u32 entriesOffset asm("r2");
+        register u32 trainerId asm("r1");
+
+        entry += byteIndex;
+        entriesOffset = DOME_SAVE_TOURNAMENT_TRAINERS_OFFSET;
+        entry += entriesOffset;
+        trainerId = *(const u16 *)entry;
+        trainerId <<= DOME_TRAINER_ID_SHIFT;
+        trainerId >>= DOME_TRAINER_ID_SHIFT;
+        CopyDomeTrainerName(dest, trainerId);
+    }
+}
+
 #elif defined(DOME_SWAP_TRAINERS)
 void SwapDomeTrainers(u32 leftIndex, u32 rightIndex, u16 *scores)
 {

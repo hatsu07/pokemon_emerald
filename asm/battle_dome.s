@@ -11278,55 +11278,6 @@ _08194A40: .4byte gPlayerParty
 
 	.section .text.battle_dome_after_getdomebraintrainerpicid, "ax", %progbits
 
-	thumb_func_start BufferLastDomeWinnerName
-BufferLastDomeWinnerName:
-	push {r4, lr}
-	bl InitDomeFacilityTrainersAndMons
-	movs r2, #0
-	ldr r3, _08194B48
-	ldr r0, [r3]
-	ldr r1, _08194B4C
-	adds r0, r0, r1
-	ldrb r0, [r0]
-	lsls r0, r0, #0x1d
-	cmp r0, #0
-	bge _08194B2A
-	adds r4, r3, #0
-	adds r3, r1, #0
-_08194B14:
-	adds r2, #1
-	cmp r2, #0xf
-	bgt _08194B2A
-	ldr r0, [r4]
-	lsls r1, r2, #2
-	adds r0, r0, r1
-	adds r0, r0, r3
-	ldrb r0, [r0]
-	lsls r0, r0, #0x1d
-	cmp r0, #0
-	blt _08194B14
-_08194B2A:
-	ldr r0, _08194B50
-	ldr r1, _08194B48
-	ldr r1, [r1]
-	lsls r2, r2, #2
-	adds r1, r1, r2
-	ldr r2, _08194B54
-	adds r1, r1, r2
-	ldrh r1, [r1]
-	lsls r1, r1, #0x16
-	lsrs r1, r1, #0x16
-	bl CopyDomeTrainerName
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08194B48: .4byte gSaveBlock2Ptr
-_08194B4C: .4byte 0x00000D25
-_08194B50: .4byte gStringVar1
-_08194B54: .4byte 0x00000D24
-	thumb_func_end BufferLastDomeWinnerName
-
 	thumb_func_start InitRandomTourneyTreeResults
 InitRandomTourneyTreeResults:
 	push {r4, r5, r6, r7, lr}
