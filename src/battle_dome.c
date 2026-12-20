@@ -272,6 +272,8 @@ void SwapDomeTrainers(u32 leftIndex, u32 rightIndex, u16 *scores)
     register u16 *rightScore asm("r2") = (u16 *)(scoresAddress + rightIndexBytes);
     register u32 otherScore asm("r3") = *rightScore;
 
+    /* Preserve the original callee-saved scratch register. */
+    asm("" : : : "r7");
     *leftScore = otherScore;
     *rightScore = savedScore;
 
@@ -311,6 +313,7 @@ void SwapDomeTrainers(u32 leftIndex, u32 rightIndex, u16 *scores)
 
         idClearMask = ~(u32)DOME_TRAINER_ID_MASK;
         updatedLeftEntry = idClearMask;
+        asm("" : "+r"(updatedLeftEntry));
         entryBits = savedLeftEntry;
         asm("" : "+r"(entryBits));
         updatedLeftEntry &= entryBits;
@@ -318,8 +321,10 @@ void SwapDomeTrainers(u32 leftIndex, u32 rightIndex, u16 *scores)
         *(u16 *)leftEntryAddress = updatedLeftEntry;
 
         shiftedId = leftTrainerId;
+        asm("" : "+r"(shiftedId));
         shiftedId >>= DOME_TRAINER_ID_SHIFT;
         leftTrainerId = shiftedId;
+        asm("" : "+h"(leftTrainerId));
         currentRightEntry = *(const volatile u16 *)rightEntryAddress;
         idClearMask &= currentRightEntry;
         entryBits = leftTrainerId;
@@ -342,6 +347,7 @@ void SwapDomeTrainers(u32 leftIndex, u32 rightIndex, u16 *scores)
         rightIndexBytes += right;
         asm("" : "+h"(rightIndexBytes));
         index = rightIndexBytes;
+        asm("" : "+r"(index));
         rightMonOffset = index << 1;
         leftMonIndex = leftIndexBytes;
         leftMonOffset = leftMonIndex << 1;
