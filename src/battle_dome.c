@@ -295,9 +295,12 @@ void SwapDomeTrainers(u32 leftIndex, u32 rightIndex, u16 *scores)
         leftEntryAddress += entriesOffset;
         leftEntry = *(const u16 *)leftEntryAddress;
         savedLeftEntry = leftEntry;
+        asm("" : "+h"(savedLeftEntry));
         shiftedId = savedLeftEntry;
+        asm("" : "+r"(shiftedId));
         shiftedId <<= DOME_TRAINER_ID_SHIFT;
         leftTrainerId = shiftedId;
+        asm("" : "+h"(leftTrainerId));
 
         rightEntryOffset = right << 2;
         rightEntryAddress = saveAddress + rightEntryOffset;
@@ -309,6 +312,7 @@ void SwapDomeTrainers(u32 leftIndex, u32 rightIndex, u16 *scores)
         idClearMask = ~(u32)DOME_TRAINER_ID_MASK;
         updatedLeftEntry = idClearMask;
         entryBits = savedLeftEntry;
+        asm("" : "+r"(entryBits));
         updatedLeftEntry &= entryBits;
         updatedLeftEntry |= rightTrainerId;
         *(u16 *)leftEntryAddress = updatedLeftEntry;
@@ -334,7 +338,9 @@ void SwapDomeTrainers(u32 leftIndex, u32 rightIndex, u16 *scores)
         register s32 mon asm("r6");
 
         leftIndexBytes += left;
+        asm("" : "+h"(leftIndexBytes));
         rightIndexBytes += right;
+        asm("" : "+h"(rightIndexBytes));
         index = rightIndexBytes;
         rightMonOffset = index << 1;
         leftMonIndex = leftIndexBytes;
