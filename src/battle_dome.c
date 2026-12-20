@@ -1214,3 +1214,41 @@ void GetPlayerSeededBeforeOpponent(void)
     *result = value;
 }
 #endif
+
+#if defined(DOME_INIT_OPPONENT_PARTY)
+#include "core/global.h"
+#include "pokemon/pokemon_compat.h"
+
+extern u32 gPlayerPartyLostHP;
+extern u32 sPlayerPartyMaxHP;
+extern u16 gTrainerBattleOpponent_A;
+extern u32 GetMonData(struct PokemonCompat *mon, s32 field, void *data);
+extern u8 CalculatePlayerPartyCount(void);
+extern u32 TrainerIdToDomeTournamentId(u16 trainerId);
+extern void CreateDomeOpponentMons(u16 tournamentId);
+
+void InitDomeOpponentParty(void)
+{
+    enum { MON_DATA_MAX_HP = 0x3A };
+    register u32 *lostHP asm("r1") = &gPlayerPartyLostHP;
+    register struct PokemonCompat *mon asm("r4");
+    register u32 *partyMaxHP asm("r5");
+    register u32 maxHP asm("r0");
+    register u32 accumulatedHP asm("r1");
+    u16 tournamentId;
+
+    *lostHP = 0;
+    mon = gPlayerParty;
+    maxHP = GetMonData(mon, MON_DATA_MAX_HP, NULL);
+    partyMaxHP = &sPlayerPartyMaxHP;
+    *partyMaxHP = maxHP;
+    mon++;
+    maxHP = GetMonData(mon, MON_DATA_MAX_HP, NULL);
+    accumulatedHP = *partyMaxHP;
+    accumulatedHP += maxHP;
+    *partyMaxHP = accumulatedHP;
+    CalculatePlayerPartyCount();
+    tournamentId = TrainerIdToDomeTournamentId(gTrainerBattleOpponent_A);
+    CreateDomeOpponentMons(tournamentId);
+}
+#endif

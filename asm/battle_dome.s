@@ -1858,44 +1858,6 @@ _0818F55C: .4byte gSpeciesInfo
 	thumb_func_end CalcDomeMonStats
 
 	.section .text.battle_dome_after_buffer_opponent_name, "ax", %progbits
-	thumb_func_start InitDomeOpponentParty
-InitDomeOpponentParty:
-	push {r4, r5, lr}
-	ldr r1, _0818F6C0
-	movs r0, #0
-	str r0, [r1]
-	ldr r4, _0818F6C4
-	adds r0, r4, #0
-	movs r1, #0x3a
-	movs r2, #0
-	bl GetMonData
-	ldr r5, _0818F6C8
-	str r0, [r5]
-	adds r4, #0x64
-	adds r0, r4, #0
-	movs r1, #0x3a
-	movs r2, #0
-	bl GetMonData
-	ldr r1, [r5]
-	adds r1, r1, r0
-	str r1, [r5]
-	bl CalculatePlayerPartyCount
-	ldr r0, _0818F6CC
-	ldrh r0, [r0]
-	bl TrainerIdToDomeTournamentId
-	lsls r0, r0, #0x10
-	lsrs r0, r0, #0x10
-	bl CreateDomeOpponentMons
-	pop {r4, r5}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_0818F6C0: .4byte gPlayerPartyLostHP
-_0818F6C4: .4byte gPlayerParty
-_0818F6C8: .4byte sPlayerPartyMaxHP
-_0818F6CC: .4byte gTrainerBattleOpponent_A
-	thumb_func_end InitDomeOpponentParty
-
 	thumb_func_start CreateDomeOpponentMon
 CreateDomeOpponentMon:
 	push {r4, r5, r6, r7, lr}
