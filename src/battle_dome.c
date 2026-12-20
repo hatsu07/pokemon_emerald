@@ -1004,3 +1004,34 @@ void ShowNonInteractiveDomeTourneyTree(void)
 #endif
 
 #endif
+
+#if defined(DOME_GET_PLAYER_SEEDED_BEFORE_OPPONENT)
+#include "field/event_data_compat.h"
+
+extern u16 gTrainerBattleOpponent_A;
+extern u32 TrainerIdToDomeTournamentId(u16 trainerId);
+
+void GetPlayerSeededBeforeOpponent(void)
+{
+    enum { DOME_PLAYER_TRAINER_ID = 0x3FF };
+    register s32 opponentSeed asm("r4") = TrainerIdToDomeTournamentId(gTrainerBattleOpponent_A);
+    register s32 playerSeed asm("r0") = TrainerIdToDomeTournamentId(DOME_PLAYER_TRAINER_ID);
+    register u16 *result asm("r1");
+    register u32 value asm("r0");
+
+    /* Preserve the separate result pointer loads in the original branches. */
+    if (opponentSeed > playerSeed)
+    {
+        result = &gSpecialVar_Result;
+        asm("" : "+r"(result));
+        value = 1;
+    }
+    else
+    {
+        result = &gSpecialVar_Result;
+        asm("" : "+r"(result));
+        value = 2;
+    }
+    *result = value;
+}
+#endif

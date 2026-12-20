@@ -1,3 +1,6 @@
+add_agbcc_module(DOME_GET_PLAYER_SEEDED_BEFORE_OPPONENT battle_dome_get_player_seeded_before_opponent NO_APPEND
+    SOURCE battle_dome DEFINES DOME_GET_PLAYER_SEEDED_BEFORE_OPPONENT
+    SYMBOL_SIZES "GetPlayerSeededBeforeOpponent=56")
 add_agbcc_module(DOME_SHOW_PREVIOUS_TOURNEY_TREE battle_dome_show_previous_tourney_tree NO_APPEND
     SOURCE battle_dome DEFINES DOME_SHOW_PREVIOUS_TOURNEY_TREE
     SYMBOL_SIZES "ShowPreviousDomeResultsTourneyTree=124")
@@ -154,6 +157,7 @@ file(WRITE "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.b6389_after_initdomefacilitytrainersandmons)\n"
     "    \"${C_BUILD_DIR}/battle_dome_restore_party_held_items.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o\"(.text)\n"
+    "    \"${C_BUILD_DIR}/battle_dome_get_player_seeded_before_opponent.o\"(.text)\n"
     "    \"${ASM_BUILD_DIR}/battle_dome.o\"(.text.battle_dome_after_getdomebraintrainerpicid)\n"
     "    \"${C_BUILD_DIR}/battle_dome_lookup_tournament_slot.o\"(.text)\n"
     "    \"${C_BUILD_DIR}/battle_dome_lookup_tournament_id.o\"(.text)\n"
@@ -197,6 +201,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_lookup_tournament_id.o"
         "${C_BUILD_DIR}/battle_dome_get_opposing_npc_tournament_id.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
+        "${C_BUILD_DIR}/battle_dome_get_player_seeded_before_opponent.o"
         "${C_BUILD_DIR}/battle_dome_show_tourney_tree.o"
         "${C_BUILD_DIR}/battle_dome_show_previous_tourney_tree.o"
         "${C_BUILD_DIR}/battle_dome_show_noninteractive_tourney_tree.o"
@@ -234,6 +239,7 @@ add_custom_command(
         "${C_BUILD_DIR}/battle_dome_lookup_tournament_id.o"
         "${C_BUILD_DIR}/battle_dome_get_opposing_npc_tournament_id.o"
         "${C_BUILD_DIR}/battle_dome_getdomebraintrainerpicid.o"
+        "${C_BUILD_DIR}/battle_dome_get_player_seeded_before_opponent.o"
         "${B5774_BATTLE_DOME_PARTIAL_SCRIPT}"
         "${C_BUILD_DIR}/battle_dome_show_tourney_tree.o"
         "${C_BUILD_DIR}/battle_dome_show_previous_tourney_tree.o"
@@ -281,6 +287,7 @@ register_matching_proof(
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o"
         "c/battle_dome_restore_party_held_items.o"
         "c/battle_dome_getdomebraintrainerpicid.o"
+        "c/battle_dome_get_player_seeded_before_opponent.o"
         "c/battle_dome_lookup_tournament_slot.o"
         "c/battle_dome_lookup_tournament_id.o"
         "c/battle_dome_get_opposing_npc_tournament_id.o"
@@ -318,6 +325,7 @@ register_matching_proof(
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|InitDomeFacilityTrainersAndMons|32"
         "c/battle_dome_restore_party_held_items.o|RestoreDomePlayerPartyHeldItems|112"
         "c/battle_dome_getdomebraintrainerpicid.o|GetDomeBrainTrainerPicId|12"
+        "c/battle_dome_get_player_seeded_before_opponent.o|GetPlayerSeededBeforeOpponent|56"
         "c/battle_dome_lookup_tournament_slot.o|TrainerIdToDomeTournamentId|72"
         "c/battle_dome_lookup_tournament_id.o|TrainerIdToTournamentId|72"
         "c/battle_dome_get_opposing_npc_tournament_id.o|GetOpposingNPCTournamentIdByRound|80"
@@ -355,6 +363,7 @@ register_matching_proof(
         "c/battle_dome_b6389_initdomefacilitytrainersandmons.o|32"
         "c/battle_dome_restore_party_held_items.o|112"
         "c/battle_dome_getdomebraintrainerpicid.o|12"
+        "c/battle_dome_get_player_seeded_before_opponent.o|56"
         "c/battle_dome_b6912_call_battle_dome_function.o|20"
         "c/battle_dome_b6912_get_dome_brain_trainer_class.o|20"
         "c/battle_dome_lookup_tournament_slot.o|72"
@@ -478,6 +487,9 @@ register_matching_proof(
         "c/battle_dome_restore_party_held_items.o|GetMonData"
         "c/battle_dome_restore_party_held_items.o|SetMonData"
         "c/battle_dome_lookup_tournament_slot.o|gSaveBlock2Ptr"
+        "c/battle_dome_get_player_seeded_before_opponent.o|TrainerIdToDomeTournamentId"
+        "c/battle_dome_get_player_seeded_before_opponent.o|gTrainerBattleOpponent_A"
+        "c/battle_dome_get_player_seeded_before_opponent.o|gSpecialVar_Result"
         "c/battle_dome_lookup_tournament_id.o|gSaveBlock2Ptr"
         "c/battle_dome_get_opposing_npc_tournament_id.o|BufferDomeWinString"
         "c/battle_dome_get_opposing_npc_tournament_id.o|gBattleDomeTrainerAndRoundToLastMatchCardNum"
@@ -535,6 +547,7 @@ register_matching_proof(
         "battle_dome.o|.text.b6389_after_initdomefacilitytrainersandmons"
         "battle_dome_restore_party_held_items.o|.text"
         "battle_dome_getdomebraintrainerpicid.o|.text"
+        "battle_dome_get_player_seeded_before_opponent.o|.text"
         "battle_dome.o|.text.battle_dome_after_getdomebraintrainerpicid"
         "battle_dome_lookup_tournament_slot.o|.text"
         "battle_dome_lookup_tournament_id.o|.text"

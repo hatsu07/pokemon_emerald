@@ -11365,36 +11365,6 @@ _08194A40: .4byte gPlayerParty
 
 	.section .text.battle_dome_after_getdomebraintrainerpicid, "ax", %progbits
 
-	thumb_func_start GetPlayerSeededBeforeOpponent
-GetPlayerSeededBeforeOpponent:
-	push {r4, lr}
-	ldr r0, _08194ADC
-	ldrh r0, [r0]
-	bl TrainerIdToDomeTournamentId
-	adds r4, r0, #0
-	ldr r0, _08194AE0
-	bl TrainerIdToDomeTournamentId
-	cmp r4, r0
-	ble _08194AE8
-	ldr r1, _08194AE4
-	movs r0, #1
-	b _08194AEC
-	.align 2, 0
-_08194ADC: .4byte gTrainerBattleOpponent_A
-_08194AE0: .4byte 0x000003FF
-_08194AE4: .4byte gSpecialVar_Result
-_08194AE8:
-	ldr r1, _08194AF4
-	movs r0, #2
-_08194AEC:
-	strh r0, [r1]
-	pop {r4}
-	pop {r0}
-	bx r0
-	.align 2, 0
-_08194AF4: .4byte gSpecialVar_Result
-	thumb_func_end GetPlayerSeededBeforeOpponent
-
 	thumb_func_start BufferLastDomeWinnerName
 BufferLastDomeWinnerName:
 	push {r4, lr}
